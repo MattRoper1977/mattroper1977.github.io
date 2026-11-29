@@ -23,8 +23,8 @@ const childProcess = require('child_process');
 const crypto = require('crypto');
 
 const ROOT = path.resolve(__dirname, '..');
-// Release acceptance for 3.5.1 with games round 2 batch 7 (24 Nov 2026): 1,016,901 raw bytes,
-// SHA-256 1df017195da3f2af5a0ccf5a0b3afadfd4ed75b852af85f50c63feae5cff7f2c.
+// Release acceptance for the 3.5.1 AAA upgrade with games round 2 batch 7 (28 Nov 2026): 963,879 raw bytes,
+// SHA-256 ef1c42bbf73d7fb063e7685bf416d397c89f3868a6c0e87528520ad7d5ca271a.
 // The former 400 KiB limit described 2.0.1. Keep a bounded 1 MiB raw-file
 // ceiling for this release; functional, furniture and accessibility gates stay.
 const RELEASE_VERSION = '3.5.1';
