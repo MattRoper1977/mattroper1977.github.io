@@ -165,7 +165,87 @@
   .toast-desc { font-size: 14px; color: var(--text); }
 
   /* BOTTOM HUD */
-  .hud-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+
+  /* PRO FREE KICK SET-PIECE ROUTINE BAR, TIMING METER & CONTACT SPIN PAD */
+  .hud-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+  .hud-bottom-left { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; pointer-events: none; }
+  .hud-bottom-center { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin-left: auto; max-width: 100%; pointer-events: none; }
+
+  #fk-routine-bar {
+    display: none; align-items: center; gap: 5px; flex-wrap: wrap;
+    background: linear-gradient(135deg, rgba(10, 18, 34, 0.92), rgba(16, 28, 52, 0.88));
+    backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.18);
+    padding: 5px 7px; border-radius: 12px; pointer-events: auto;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  }
+  body.mode-freekick #fk-routine-bar { display: flex; }
+  .fk-btn {
+    min-height: 44px; min-width: 44px; padding: 6px 10px; border-radius: 9px;
+    border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06);
+    color: var(--text); font-size: 12px; font-weight: 800; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    transition: all 0.14s ease;
+  }
+  .fk-btn:hover { border-color: var(--accent2); color: var(--accent2); }
+  .fk-btn.selected {
+    background: linear-gradient(135deg, rgba(0,245,160,0.22), rgba(0,217,245,0.18));
+    border-color: var(--accent); color: var(--accent); box-shadow: 0 0 12px rgba(0,245,160,0.28);
+  }
+
+  #fk-timing-pill {
+    position: fixed; left: 50%; bottom: 162px; transform: translateX(-50%); z-index: 16;
+    display: none; flex-direction: column; align-items: center; gap: 5px;
+    background: rgba(7, 13, 28, 0.94); border: 2px solid var(--gold); border-radius: 14px;
+    padding: 8px 16px; min-width: min(300px, 88vw); pointer-events: none;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.62);
+  }
+  #fk-timing-pill.show { display: flex; }
+  #fk-timing-label { font-size: 12px; font-weight: 900; letter-spacing: 0.8px; color: var(--gold); text-transform: uppercase; }
+  #fk-timing-pill.sweet { border-color: var(--accent); }
+  #fk-timing-pill.sweet #fk-timing-label { color: var(--accent); }
+  .fk-timing-track {
+    position: relative; width: 100%; height: 10px; border-radius: 99px;
+    background: linear-gradient(90deg, rgba(255,71,87,0.45) 0%, rgba(255,204,51,0.5) 60%, rgba(0,245,160,0.88) 76%, rgba(0,245,160,0.88) 92%, rgba(255,71,87,0.5) 100%);
+    border: 1px solid rgba(255,255,255,0.24); overflow: visible;
+  }
+  #fk-timing-cursor {
+    position: absolute; top: -4px; left: 4%; width: 6px; height: 16px; border-radius: 3px;
+    background: #fff; box-shadow: 0 0 10px #fff; transform: translateX(-50%);
+  }
+
+  #spin-pad-wrap {
+    display: flex; align-items: center; gap: 7px; pointer-events: auto;
+    background: linear-gradient(135deg, rgba(10,18,34,0.9), rgba(16,28,52,0.85));
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; padding: 5px 8px;
+    backdrop-filter: blur(12px);
+  }
+  body.mode-keeper #spin-pad-wrap { display: none; }
+  #spin-pad {
+    position: relative; width: 46px; height: 46px; border-radius: 50%; cursor: crosshair; touch-action: none;
+    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #dbeafe 42%, #94a3b8 100%);
+    border: 2px solid rgba(255,255,255,0.75); box-shadow: inset 0 -4px 10px rgba(15,23,42,0.45), 0 4px 12px rgba(0,0,0,0.45);
+    flex-shrink: 0;
+  }
+  #spin-pad::before, #spin-pad::after {
+    content: ""; position: absolute; background: rgba(15,23,42,0.22); pointer-events: none;
+  }
+  #spin-pad::before { left: 50%; top: 4px; bottom: 4px; width: 1px; }
+  #spin-pad::after { top: 50%; left: 4px; right: 4px; height: 1px; }
+  #spin-dot {
+    position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; border-radius: 50%;
+    background: #ef4444; border: 2px solid #fff; box-shadow: 0 0 8px rgba(239,68,68,0.9);
+    transform: translate(-50%, -50%); pointer-events: none;
+  }
+  .spin-meta { display: flex; flex-direction: column; gap: 2px; min-width: 66px; }
+  .spin-cap { font-size: 10px; font-weight: 800; letter-spacing: 0.4px; color: var(--muted); text-transform: uppercase; }
+  #spin-readout { font-size: 11px; font-weight: 800; color: var(--accent2); white-space: nowrap; }
+  #btn-spin-reset {
+    min-width: 44px; min-height: 44px; padding: 4px 8px; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06);
+    color: var(--text); font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+  #btn-spin-reset:hover { border-color: var(--accent); color: var(--accent); }
+
   .shot-dots {
     display: flex; gap: 7px; align-items: center; flex-wrap: wrap;
     background: var(--panel); padding: 8px 12px; border-radius: 10px;
@@ -200,7 +280,12 @@
     .btn-icon { padding: 8px 10px; font-size: 14px; min-height: 44px; min-width: 44px; }
     #btn-open-shop, #btn-open-trophies, #btn-weather, #btn-cam, #btn-calm { display: none; }
     .telemetry-bar { display: none; }
-    .hint-pill { font-size: 14px; padding: 8px 12px; }
+    .hint-pill { font-size: 13px; padding: 7px 11px; }
+    #fk-routine-bar { width: 100%; justify-content: center; }
+    .fk-btn { font-size: 11.5px; padding: 6px 8px; flex: 1 1 auto; justify-content: center; }
+    #fk-timing-pill { bottom: 174px; }
+    #spin-pad-wrap { gap: 5px; padding: 4px 6px; }
+    #spin-pad-wrap .spin-meta { display: none; }
     .center-banner { top: 50%; }
     #replay-badge { top: auto; bottom: 72px; left: 10px; }
     #trophy-toast { bottom: 96px; left: 10px; }
@@ -213,7 +298,9 @@
     body.mbm-has-home .hud { padding-left: 112px; }
     #btn-open-trophies, #btn-weather, #btn-cam, .telemetry-bar { display: none; }
     .center-banner { top: 52%; }
-    .hint-pill { font-size: 14px; padding: 6px 12px; }
+    .hint-pill { font-size: 12.5px; padding: 6px 10px; }
+    #spin-pad-wrap { display: none; }
+    #fk-timing-pill { bottom: 96px; }
   }
 
   body.calm-mode .live-dot, body.calm-mode #ta-time.low { animation: none; }
@@ -443,9 +530,32 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
     </div>
   </div>
 
+  <div id="fk-timing-pill" aria-live="polite">
+    <span id="fk-timing-label">TEAMMATE CROSS INCOMING</span>
+    <div class="fk-timing-track"><i id="fk-timing-cursor"></i></div>
+  </div>
+
   <div class="hud-bottom">
-    <div class="shot-dots" id="shot-dots"></div>
-    <div class="hint-pill" id="hud-hint"><strong>Swipe up</strong> to strike · <strong>Curve your path</strong> to bend around the wall</div>
+    <div class="hud-bottom-left">
+      <div class="shot-dots" id="shot-dots"></div>
+      <div id="spin-pad-wrap" title="Drag ball contact point for Topspin, Curl or Knuckle bias">
+        <div id="spin-pad" role="slider" aria-label="Strike contact point" tabindex="0"><span id="spin-dot"></span></div>
+        <div class="spin-meta">
+          <span class="spin-cap">Contact</span>
+          <span id="spin-readout">CENTER</span>
+        </div>
+        <button type="button" id="btn-spin-reset" title="Reset strike contact to center">RST</button>
+      </div>
+    </div>
+    <div class="hud-bottom-center">
+      <div id="fk-routine-bar" role="group" aria-label="Pro Free Kick Set-Piece Routines">
+        <button type="button" class="fk-btn selected" data-fk="direct">1 Dummy</button>
+        <button type="button" class="fk-btn" data-fk="layoff">2 Lay-Off</button>
+        <button type="button" class="fk-btn" data-fk="cross">3 Whip Cross</button>
+        <button type="button" class="fk-btn" data-fk="receive">4 Get Cross</button>
+      </div>
+      <div class="hint-pill" id="hud-hint"><strong>Swipe up</strong> to strike · <strong>Curve your path</strong> to bend around the wall</div>
+    </div>
   </div>
 </div>
 
@@ -478,7 +588,7 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
     <div class="section-label">1. Select Game Mode (9 Modes Available)</div>
     <div class="mode-grid" id="mode-grid">
       <div class="mode-card selected" data-mode="tour"><h3>🏆 World Tour</h3><p>10 progressive stages from Academy trials to 33m gale-force Stadium Finals.</p></div>
-      <div class="mode-card" data-mode="freekick"><h3>🧱 Pro Free Kicks</h3><p>Bend dead-balls over and around jumping 3-to-6 man walls from tight angles.</p></div>
+      <div class="mode-card" data-mode="freekick"><h3>🧱 Pro Free Kicks</h3><p>Match set-pieces: decoy dummy runs, teammate lay-offs, draught-excluder walls &amp; whipped teammate crosses!</p></div>
       <div class="mode-card" data-mode="timeattack"><h3>⏱️ 60s Time Attack <span class="new-tag">NEW</span></h3><p>Instant respawns, Fever multipliers up to 5×, and Gold Time Rings worth +4.0s.</p></div>
       <div class="mode-card" data-mode="corner"><h3>📐 Corner Kick Whip <span class="new-tag">NEW</span></h3><p>Whip in-swingers from the flag: bend a Corner Curler or find your striker's head.</p></div>
       <div class="mode-card" data-mode="keeper"><h3>🧤 Keeper Glove Mode</h3><p>YOU are the Goalkeeper! Read the AI striker's run-up and swipe/tap to dive & parry.</p></div>
@@ -1931,6 +2041,48 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
   striker.visible = false;
   scene.add(striker);
 
+  const referee = buildPlayerModel(0xfacc15, 0x111827, { number: '', skinIdx: 2, hairIdx: 0 });
+  const refBadge = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.08, 0.03), new THREE.MeshBasicMaterial({ color: 0x111827 }));
+  refBadge.position.set(0.08, 1.24, 0.16);
+  referee.add(refBadge);
+  referee.visible = false;
+  scene.add(referee);
+
+  const decoyRunner = buildPlayerModel(0x00d9f5, 0x0f172a, { number: '8', skinIdx: 1, hairIdx: 2 });
+  decoyRunner.visible = false;
+  scene.add(decoyRunner);
+
+  const boxRunner = buildPlayerModel(0x00d9f5, 0x0f172a, { number: '9', skinIdx: 4, hairIdx: 1 });
+  boxRunner.visible = false;
+  scene.add(boxRunner);
+
+  const boxDefender1 = buildPlayerModel(0xe11d48, 0x1e293b, { sharedMats: { kitMat: wallKitMat, shortMat: wallShortMat }, skinIdx: 2, hairIdx: 3 });
+  boxDefender1.visible = false;
+  scene.add(boxDefender1);
+
+  const boxDefender2 = buildPlayerModel(0xe11d48, 0x1e293b, { sharedMats: { kitMat: wallKitMat, shortMat: wallShortMat }, skinIdx: 0, hairIdx: 4 });
+  boxDefender2.visible = false;
+  scene.add(boxDefender2);
+
+  // Tactical Free-Kick AR Pitch Overlay (9.15m distance arc + goal corridor sighting lines)
+  const fkArcGroup = new THREE.Group();
+  const fkArcMat = new THREE.MeshBasicMaterial({ color: 0x00d9f5, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false });
+  const fkRailMat = new THREE.MeshBasicMaterial({ color: 0x00f5a0, transparent: true, opacity: 0.24, side: THREE.DoubleSide, depthWrite: false });
+  const fkArcDashes = [];
+  for (let i = 0; i < 9; i++) {
+    const dash = new THREE.Mesh(new THREE.PlaneGeometry(0.65, 0.11), fkArcMat);
+    dash.rotation.x = -Math.PI / 2;
+    fkArcGroup.add(dash);
+    fkArcDashes.push(dash);
+  }
+  const fkLeftRail = new THREE.Mesh(new THREE.PlaneGeometry(0.09, 1), fkRailMat);
+  fkLeftRail.rotation.x = -Math.PI / 2;
+  const fkRightRail = new THREE.Mesh(new THREE.PlaneGeometry(0.09, 1), fkRailMat);
+  fkRightRail.rotation.x = -Math.PI / 2;
+  fkArcGroup.add(fkLeftRail, fkRightRail);
+  fkArcGroup.visible = false;
+  scene.add(fkArcGroup);
+
   const wallGroup = new THREE.Group();
   scene.add(wallGroup);
   const targetGroup = new THREE.Group();
@@ -2009,6 +2161,12 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
     keeperDiveX: 0, keeperDiveY: 0, keeperFinalX: 0, keeperFinalY: 1.1, keeperDelay: 0, keeperReacted: false,
     isKnuckle: false, knucklePhase: 0, woodShake: 0, liveAim: null, fovBoost: 0,
     assistTriggered: false, assistKind: null, assistT: 0,
+    fkRoutine: 'direct', fkPhase: null, fkWaitT: 0, fkCrossTime: 0, fkCrossDur: 1.32,
+    fkCrossSide: 1, fkCrossStart: new THREE.Vector3(), fkCrossTarget: new THREE.Vector3(),
+    fkCrossVel: new THREE.Vector3(), fkCrossSpin: new THREE.Vector3(), fkQueuedStrike: null,
+    fkPassTarget: new THREE.Vector3(), fkBallOrig: new THREE.Vector3(), fkPassTapSfx: false,
+    fkBonusPts: 0, fkBonusLabel: null, spinBiasX: 0, spinBiasY: 0,
+    decoyFrom: new THREE.Vector3(), decoyTo: new THREE.Vector3(),
     pendingKick: null, kickT: 0, kickFrom: new THREE.Vector3(), kickTo: new THREE.Vector3(),
     aiRunT: 0, aiFrom: new THREE.Vector3(), aiTo: new THREE.Vector3(),
     sprayFading: false, crossing: null,
@@ -2035,7 +2193,7 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
     const now = performance.now();
     state.timers.forEach(t => { t.due = now + t.remaining; t.id = setTimeout(t.run, t.remaining); });
   }
-  const LIVE_PHASES = ['aiming', 'kicking', 'in_flight', 'settled', 'replay'];
+  const LIVE_PHASES = ['aiming', 'kicking', 'in_flight', 'settled', 'replay', 'fk_incoming'];
   function holdMatch() {
     if (!LIVE_PHASES.includes(state.phase)) return false;
     state.heldPhase = state.phase;
@@ -2068,6 +2226,8 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
     const kk = (state.mode === 'shootout2p' && state.activePlayer === 2) ? rivalKit(kit.id) : kit;
     setKit(kicker, kk.jersey, kk.shorts);
     setKit(striker, kit.jersey, kit.shorts);
+    setKit(decoyRunner, kk.jersey, kk.shorts);
+    setKit(boxRunner, kk.jersey, kk.shorts);
     // In Keeper Glove Mode YOU are the keeper, so the keeper wears your kit
     if (state.mode === 'keeper') setKit(keeper, kit.jersey, kit.shorts);
     else setKit(keeper, KEEPER_KIT.jersey, KEEPER_KIT.shorts);
@@ -2150,6 +2310,8 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
     if (adFlashMode !== 'normal') drawAdBoard('normal');
     state.manualKeeperDir = null;
     state.assistTriggered = false; state.assistKind = null;
+    state.fkPhase = null; state.fkWaitT = 0; state.fkCrossTime = 0; state.fkQueuedStrike = null;
+    state.fkPassTapSfx = false; state.fkBonusPts = 0; state.fkBonusLabel = null;
     state.pendingKick = null; state.kickT = 0; state.aiRunT = 0;
     state.history = []; state.outcomeFrame = -1; state.netHitFrame = -1; state.netHitData = null;
     state.crossing = null; state.sprayFading = false;
@@ -2157,10 +2319,18 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
     sprayMat.opacity = 0.85;
     document.getElementById('replay-badge').style.display = 'none';
     document.getElementById('radar').classList.remove('show');
+    document.getElementById('fk-timing-pill').classList.remove('show', 'sweet');
+    document.body.classList.toggle('mode-freekick', state.mode === 'freekick');
+    document.body.classList.toggle('mode-keeper', state.mode === 'keeper');
+    document.querySelectorAll('.fk-btn').forEach(b => b.classList.toggle('selected', b.dataset.fk === state.fkRoutine));
     setDiveButtons(null);
     postMat.color.setHex(state.mode === 'crossbar' ? 0xffcc33 : 0xffffff);
 
     if (state.mode === 'shootout2p') state.activePlayer = (state.shotIndex % 2) + 1;
+
+    const isFK = state.mode === 'freekick';
+    const fkR = isFK ? state.fkRoutine : null;
+    const isFKWide = isFK && (fkR === 'cross' || fkR === 'receive');
 
     let dist = stg.dist;
     let angleDeg = stg.forceAngle || ((Math.random() - 0.5) * 28);
@@ -2181,11 +2351,16 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
       state.spawnPos.set(side * 24, BALL_R, 0.6);
       // A straight swipe crosses onto the striker's ring; bending it in direct is the skill shot
       state.cornerAim.set(side * (-1.5 + Math.random() * 4), 0, 5.5 + Math.random() * 3.5);
+    } else if (isFKWide) {
+      const side = state.shotIndex % 2 === 0 ? 1 : -1;
+      state.fkCrossSide = side;
+      state.spawnPos.set(side * (14.5 + Math.random() * 2.6), BALL_R, 20.5 + Math.random() * 3.5);
     } else {
       const rad = THREE.MathUtils.degToRad(angleDeg);
       state.spawnPos.set(Math.sin(rad) * dist, BALL_R, Math.cos(rad) * dist);
     }
     const sx = state.spawnPos.x, sz = state.spawnPos.z;
+    state.fkBallOrig.copy(state.spawnPos);
     state.ballPos.copy(state.spawnPos);
     state.ballVel.set(0, 0, 0);
     state.ballSpin.set(0, 0, 0);
@@ -2196,7 +2371,8 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
     applyEquippedCosmetics();
 
     keeper.visible = (state.mode !== 'targets' && state.mode !== 'crossbar');
-    keeper.position.set(state.mode === 'corner' ? state.cornerSide * 1.1 : sx * 0.06, 0, 0.35);
+    const fkKeeperBias = (isFK && (fkR === 'direct' || fkR === 'layoff')) ? (-Math.sign(sx || 1) * 1.15) : (sx * 0.06);
+    keeper.position.set(state.mode === 'corner' ? state.cornerSide * 1.1 : (isFKWide ? state.fkCrossSide * 0.85 : fkKeeperBias), 0, 0.35);
     keeper.rotation.set(0, 0, 0);
     keeper.userData.lArm.rotation.set(-0.35, 0, 0.35);
     keeper.userData.rArm.rotation.set(-0.35, 0, -0.35);
@@ -2205,15 +2381,82 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
 
     const dir = dirToAim(), perp = perpOf(dir);
 
-    // Kicker avatar (your kit). Hidden in the low Pro cam, where it would fill the screen.
-    kicker.visible = state.mode !== 'keeper' && state.camMode !== 1;
-    // Stands beside-and-behind the ball (left of it, right-footed) so it never sits between camera and ball
-    state.kickFrom.set(sx - dir.x * 1.0 - perp.x * 1.6, 0, sz - dir.z * 1.0 - perp.z * 1.6);
-    state.kickTo.set(sx - dir.x * 0.35 - perp.x * 0.32, 0, sz - dir.z * 0.35 - perp.z * 0.32);
-    kicker.position.copy(state.kickFrom);
-    kicker.lookAt(sx + dir.x * 6, 0, sz + dir.z * 6);
-    kicker.userData.lLeg.rotation.x = 0;
-    kicker.userData.rLeg.rotation.x = 0;
+    // Kicker, decoy & referee staging
+    decoyRunner.visible = false;
+    decoyRunner.userData.lLeg.rotation.x = 0; decoyRunner.userData.rLeg.rotation.x = 0;
+    decoyRunner.userData.lArm.rotation.set(0, 0, 0.16); decoyRunner.userData.rArm.rotation.set(0, 0, -0.16);
+    boxRunner.visible = false;
+    boxDefender1.visible = false;
+    boxDefender2.visible = false;
+    fkArcGroup.visible = false;
+
+    if (isFK && fkR === 'receive') {
+      kicker.visible = true;
+      const side = state.fkCrossSide;
+      const crossPt = new THREE.Vector3(-side * 0.7, 1.72, 7.8);
+      state.fkCrossStart.copy(state.spawnPos);
+      state.fkCrossTarget.copy(crossPt);
+      const dur = 1.32;
+      state.fkCrossDur = dur;
+      const sideSpin = side * 12.0;
+      const vx = (crossPt.x - sx) / dur - sideSpin * 0.11;
+      const vy = (crossPt.y - BALL_R + 0.5 * 9.81 * dur * dur) / dur;
+      const vz = (crossPt.z - sz) / dur;
+      state.fkCrossVel.set(vx, vy, vz);
+      state.fkCrossSpin.set(2.5, sideSpin, 0);
+
+      // Teammate #8 takes the wide free kick
+      decoyRunner.visible = true;
+      state.decoyFrom.set(sx - dir.x * 1.9 + perp.x * 1.1, 0, sz - dir.z * 1.9 + perp.z * 1.1);
+      state.decoyTo.set(sx - dir.x * 0.35 + perp.x * 0.25, 0, sz - dir.z * 0.35 + perp.z * 0.25);
+      decoyRunner.position.copy(state.decoyFrom);
+      decoyRunner.lookAt(crossPt.x, 0, crossPt.z);
+
+      // YOU (#10) wait in the box to attack the cross
+      state.kickFrom.set(-side * 2.2, 0, 11.4);
+      state.kickTo.set(crossPt.x, 0, crossPt.z);
+      kicker.position.copy(state.kickFrom);
+      kicker.lookAt(0, 0, 0);
+      kicker.userData.lLeg.rotation.x = 0; kicker.userData.rLeg.rotation.x = 0;
+    } else if (isFK && fkR === 'layoff') {
+      const openDir = sx >= 0 ? -1 : 1;
+      state.fkPassTarget.set(sx + perp.x * openDir * 2.05, BALL_R, sz + perp.z * openDir * 2.05);
+      decoyRunner.visible = true;
+      state.decoyFrom.set(sx - dir.x * 0.85 - perp.x * openDir * 0.75, 0, sz - dir.z * 0.85 - perp.z * openDir * 0.75);
+      state.decoyTo.set(sx - dir.x * 0.2 - perp.x * openDir * 0.25, 0, sz - dir.z * 0.2 - perp.z * openDir * 0.25);
+      decoyRunner.position.copy(state.decoyFrom);
+      decoyRunner.lookAt(state.fkPassTarget.x, 0, state.fkPassTarget.z);
+
+      kicker.visible = state.camMode !== 1;
+      state.kickFrom.set(state.fkPassTarget.x - dir.x * 2.1 + perp.x * openDir * 0.65, 0, state.fkPassTarget.z - dir.z * 2.1 + perp.z * openDir * 0.65);
+      state.kickTo.set(state.fkPassTarget.x - dir.x * 0.32 - perp.x * 0.28, 0, state.fkPassTarget.z - dir.z * 0.32 - perp.z * 0.28);
+      kicker.position.copy(state.kickFrom);
+      kicker.lookAt(0, 0, 0);
+      kicker.userData.lLeg.rotation.x = 0; kicker.userData.rLeg.rotation.x = 0;
+    } else if (isFK && fkR === 'direct') {
+      kicker.visible = state.camMode !== 1;
+      // Realistic angled 2.9m free-kick run-up + opposite decoy dummy runner #8
+      state.kickFrom.set(sx - dir.x * 2.0 - perp.x * 2.0, 0, sz - dir.z * 2.0 - perp.z * 2.0);
+      state.kickTo.set(sx - dir.x * 0.35 - perp.x * 0.32, 0, sz - dir.z * 0.35 - perp.z * 0.32);
+      kicker.position.copy(state.kickFrom);
+      kicker.lookAt(sx + dir.x * 6, 0, sz + dir.z * 6);
+      kicker.userData.lLeg.rotation.x = 0; kicker.userData.rLeg.rotation.x = 0;
+
+      decoyRunner.visible = state.camMode !== 1;
+      state.decoyFrom.set(sx - dir.x * 1.4 + perp.x * 1.75, 0, sz - dir.z * 1.4 + perp.z * 1.75);
+      state.decoyTo.set(sx + dir.x * 1.2 - perp.x * 1.35, 0, sz + dir.z * 1.2 - perp.z * 1.35);
+      decoyRunner.position.copy(state.decoyFrom);
+      decoyRunner.lookAt(sx + dir.x * 4, 0, sz + dir.z * 4);
+    } else {
+      // Standard kicker placement (World Tour, Top Bins, Cross, Corner, etc.)
+      kicker.visible = state.mode !== 'keeper' && state.camMode !== 1;
+      state.kickFrom.set(sx - dir.x * 1.0 - perp.x * 1.6, 0, sz - dir.z * 1.0 - perp.z * 1.6);
+      state.kickTo.set(sx - dir.x * 0.35 - perp.x * 0.32, 0, sz - dir.z * 0.35 - perp.z * 0.32);
+      kicker.position.copy(state.kickFrom);
+      kicker.lookAt(sx + dir.x * 6, 0, sz + dir.z * 6);
+      kicker.userData.lLeg.rotation.x = 0;
+      kicker.userData.rLeg.rotation.x = 0;
+    }
 
     // AI striker in Keeper Glove Mode — its run-up is the tell
     if (state.mode === 'keeper') {
@@ -2227,15 +2470,15 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
       aiShooter.visible = false;
     }
 
-    // Defensive wall (shared geometry + materials)
+    // Defensive wall (shared geometry + materials + Pro Free Kick draught excluder!)
     while (wallGroup.children.length) wallGroup.remove(wallGroup.children[0]);
     let wallCount = stg.wall;
-    if (state.mode === 'freekick') wallCount = Math.max(3, stg.wall);
+    if (state.mode === 'freekick') wallCount = isFKWide ? 2 : Math.max(4, stg.wall);
     if (['targets', 'volley', 'crossbar', 'keeper', 'timeattack', 'corner'].includes(state.mode)) wallCount = 0;
     if (state.mode === 'shootout2p') wallCount = state.shotIndex >= 4 ? 3 : 0;
     const wallCenter = new THREE.Vector3(sx + dir.x * 9.15, 0, sz + dir.z * 9.15);
+    const sideBias = sx >= 0 ? -0.45 : 0.45;
     if (wallCount > 0) {
-      const sideBias = sx >= 0 ? -0.45 : 0.45;
       for (let i = 0; i < wallCount; i++) {
         const offset = (i - (wallCount - 1) / 2) * 0.54 + sideBias;
         const defender = buildPlayerModel(0, 0, { sharedMats: { kitMat: wallKitMat, shortMat: wallShortMat }, isWall: true, skinIdx: i, hairIdx: i + 1 });
@@ -2243,6 +2486,53 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
         defender.lookAt(sx, 0, sz);
         wallGroup.add(defender);
       }
+      // Match-authentic Draught Excluder defender lying behind standing free-kick walls
+      if (isFK && !isFKWide && wallCount >= 4) {
+        const blocker = buildPlayerModel(0, 0, { sharedMats: { kitMat: wallKitMat, shortMat: wallShortMat }, isWall: true, skinIdx: 3, hairIdx: 2 });
+        blocker.rotation.order = 'YXZ';
+        blocker.rotation.z = Math.PI / 2;
+        blocker.rotation.y = Math.atan2(perp.z, -perp.x);
+        const bx = wallCenter.x + perp.x * (sideBias - 0.82) + dir.x * 0.44;
+        const bz = wallCenter.z + perp.z * (sideBias - 0.82) + dir.z * 0.44;
+        blocker.position.set(bx, 0.24, bz);
+        blocker.userData.isBlocker = true;
+        blocker.userData.centerPos = new THREE.Vector3(wallCenter.x + perp.x * sideBias + dir.x * 0.44, 0.24, wallCenter.z + perp.z * sideBias + dir.z * 0.44);
+        blocker.userData.perpVec = perp.clone();
+        blocker.userData.dirVec = dir.clone();
+        wallGroup.add(blocker);
+      }
+    }
+
+    // Referee managing the 9.15m distance in Free Kicks & Tour wall stages
+    if (isFK || (state.mode === 'tour' && wallCount >= 3)) {
+      referee.visible = true;
+      const refSide = sx >= 0 ? -1 : 1;
+      referee.position.set(wallCenter.x + perp.x * refSide * 4.2 - dir.x * 1.6, 0, wallCenter.z + perp.z * refSide * 4.2 - dir.z * 1.6);
+      referee.lookAt(wallCenter.x, 0, wallCenter.z);
+      referee.userData.rArm.rotation.set(-1.35, 0, -0.15);
+      referee.userData.lArm.rotation.set(-0.2, 0, 0.2);
+    } else {
+      referee.visible = false;
+    }
+
+    // Tactical AR 9.15m arc & corridor overlay on pitch for Pro Free Kicks
+    if (isFK && !isFKWide) {
+      fkArcGroup.visible = true;
+      const baseAngle = Math.atan2(dir.z, dir.x);
+      for (let i = 0; i < fkArcDashes.length; i++) {
+        const a = baseAngle + (i - (fkArcDashes.length - 1) / 2) * 0.14;
+        fkArcDashes[i].position.set(sx + Math.cos(a) * 9.15, 0.024, sz + Math.sin(a) * 9.15);
+        fkArcDashes[i].rotation.z = -a - Math.PI / 2;
+      }
+      const setRail = (mesh, postX) => {
+        const lx = postX - sx, lz = -sz;
+        const len = Math.hypot(lx, lz);
+        mesh.scale.y = Math.max(1, len);
+        mesh.position.set((sx + postX) * 0.5, 0.022, sz * 0.5);
+        mesh.rotation.z = -Math.atan2(lx, -lz);
+      };
+      setRail(fkLeftRail, -GOAL_W / 2 + 0.15);
+      setRail(fkRightRail, GOAL_W / 2 - 0.15);
     }
 
     // Vanishing spray for dead-ball modes
@@ -2251,7 +2541,6 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
     sprayArc.position.set(sx, 0.02, sz);
     sprayLineGroup.visible = deadBall && wallCount > 0;
     if (wallCount > 0) {
-      const sideBias = sx >= 0 ? -0.45 : 0.45;
       sprayLineGroup.position.set(wallCenter.x + perp.x * sideBias, 0.021, wallCenter.z + perp.z * sideBias);
       sprayLineGroup.rotation.y = Math.atan2(-perp.z, perp.x);
       sprayLine.scale.x = wallCount * 0.54 + 0.9;
@@ -2288,7 +2577,7 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
       }
     }
 
-    // Volley runner / corner header target
+    // Volley runner / corner header / Pro Free Kick box runners
     if (state.mode === 'volley') {
       const side = sx > 0 ? -1 : 1;
       striker.visible = true; assistZoneRing.visible = true;
@@ -2299,11 +2588,29 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
       const zx = state.cornerAim.x, zz = state.cornerAim.z;
       assistZoneRing.position.set(zx, 0.03, zz);
       striker.position.set(zx - state.cornerSide * 1.5, 0, zz + 4);
+    } else if (isFK && fkR === 'cross') {
+      const side = state.fkCrossSide;
+      striker.visible = true; assistZoneRing.visible = true;
+      assistZoneRing.position.set(-side * 1.15, 0.032, 7.6);
+      striker.position.set(-side * 2.1, 0, 14.2);
+      boxRunner.visible = true; boxRunner.position.set(side * 2.2, 0, 13.4); boxRunner.lookAt(0, 0, 0);
+      boxDefender1.visible = true; boxDefender1.position.set(-side * 0.4, 0, 11.4); boxDefender1.lookAt(0, 0, 16);
+      boxDefender2.visible = true; boxDefender2.position.set(side * 2.6, 0, 10.6); boxDefender2.lookAt(0, 0, 16);
+    } else if (isFK && fkR === 'receive') {
+      const side = state.fkCrossSide;
+      striker.visible = false;
+      assistZoneRing.visible = true;
+      assistZoneRing.position.set(state.fkCrossTarget.x, 0.032, state.fkCrossTarget.z);
+      boxRunner.visible = true; boxRunner.position.set(side * 2.1, 0, 11.2); boxRunner.lookAt(0, 0, 0);
+      boxDefender1.visible = true; boxDefender1.position.set(state.fkCrossTarget.x + side * 0.85, 0, 9.2); boxDefender1.lookAt(sx, 0, sz);
+      boxDefender2.visible = true; boxDefender2.position.set(side * 2.7, 0, 8.8); boxDefender2.lookAt(sx, 0, sz);
     } else {
       striker.visible = false; assistZoneRing.visible = false;
     }
     striker.userData.lLeg.rotation.x = 0;
     striker.userData.rLeg.rotation.x = 0;
+    boxRunner.userData.lLeg.rotation.x = 0;
+    boxRunner.userData.rLeg.rotation.x = 0;
     if (striker.visible) striker.lookAt(0, 0, 0);
     cornerFlags.visible = state.mode === 'corner';
 
@@ -2312,6 +2619,18 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
     ballShadow.scale.setScalar(1);
     resetTrailAt(state.ballPos);
     vortexRings.forEach(r => { r.visible = false; });
+
+    if (isFK && fkR === 'receive') {
+      state.phase = 'fk_incoming';
+      state.fkPhase = 'wait_pass';
+      state.fkWaitT = 0;
+      document.getElementById('fk-timing-pill').classList.add('show');
+      document.getElementById('fk-timing-label').textContent = '#8 TAKING FREE KICK — GET READY TO VOLLEY!';
+      document.getElementById('fk-timing-cursor').style.left = '6%';
+      if (state.shotIndex === 0) sfx.whistle();
+    } else if (isFK && state.shotIndex === 0) {
+      sfx.whistle();
+    }
 
     positionCameraForShot(true);
     updateHUD();
@@ -2374,17 +2693,30 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
       camera.lookAt(state.spawnPos.x * 0.5, 1.15, state.spawnPos.z * 0.65);
       return;
     }
+    if (state.mode === 'freekick' && state.fkRoutine === 'receive') {
+      const kp = kicker.position;
+      const inCross = (state.phase === 'fk_incoming' && state.fkPhase === 'cross_flight');
+      const blend = state.phase === 'fk_incoming' ? (inCross ? Math.min(1, state.fkWaitT / 0.85) : 0.12) : 1;
+      const camX = THREE.MathUtils.lerp(kp.x - state.fkCrossSide * 2.2, kp.x + state.fkCrossSide * 0.7, blend);
+      const camZ = THREE.MathUtils.lerp(kp.z + 6.4, kp.z + 5.3, blend);
+      const targetCam = new THREE.Vector3(camX, 2.45, camZ);
+      if (instant) camera.position.copy(targetCam); else camera.position.lerp(targetCam, 0.11);
+      const lookX = THREE.MathUtils.lerp(state.fkCrossStart.x * 0.34, state.fkCrossTarget.x * 0.55, blend);
+      const lookZ = THREE.MathUtils.lerp(Math.min(11, state.fkCrossStart.z * 0.35), 2.8, blend);
+      state.camLook.set(lookX, 1.32, lookZ);
+      camera.lookAt(state.camLook);
+      return;
+    }
     const sx = state.spawnPos.x, sz = state.spawnPos.z;
     const dir = dirToAim(), aim = aimPoint();
     let distBack = 5.6, height = 2.05, lookY = 1.25;
     if (state.camMode === 1) { distBack = 3.8; height = 1.45; lookY = 1.1; }
     if (state.camMode === 2) { distBack = 8.5; height = 4.2; lookY = 1.0; }
-    // Portrait phones have a narrow horizontal view — pull back so kicker, ball and goal all fit
-    if (camera.aspect < 0.8) { distBack += 2.2; height += 0.5; }
-    if (state.mode === 'corner') {
-      distBack += 1.4; height += 2.4;
-      // look part-way down the cross so the ball stays in the lower third and the box fills the frame
-      state.camLook.set(sx + (aim.x - sx) * 0.35, 0.3, sz + (aim.z - sz) * 0.35);
+    // Portrait phones have a narrow horizontal view — pull back & lower lookY so ball sits above bottom HUD
+    if (camera.aspect < 0.8) { distBack += 3.0; height += 0.75; lookY = 0.78; }
+    if (state.mode === 'corner' || (state.mode === 'freekick' && state.fkRoutine === 'cross')) {
+      distBack += 1.2; height += 2.1;
+      state.camLook.set(sx + (aim.x - sx) * 0.38, 0.45, sz + (aim.z - sz) * 0.38);
     } else {
       state.camLook.set(aim.x, lookY, aim.z);
     }
@@ -2442,7 +2774,7 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
       isSwiping = true; swipePts = [pt];
       return;
     }
-    if (state.phase !== 'aiming') return;
+    if (state.phase !== 'aiming' && state.phase !== 'fk_incoming') return;
     isSwiping = true; swipePts = [pt];
   });
   swipeCanvas.addEventListener('pointermove', (e) => {
@@ -2454,7 +2786,7 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
       if (state.phase === 'aiming' || state.phase === 'in_flight') directKeeperDiveFromScreen(pt.x, pt.y);
       return;
     }
-    if (state.phase === 'aiming' && save.assist && swipePts.length >= 4) {
+    if ((state.phase === 'aiming' || state.phase === 'fk_incoming') && save.assist && swipePts.length >= 4) {
       const params = analyzeSwipe(swipePts);
       if (params) updateForecastLine(params.vel, params.spin, !!params.isKnuckle);
     }
@@ -2464,6 +2796,11 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
     const pts = swipePts;
     endSwipe();
     if (state.mode === 'keeper') return;
+    if (state.phase === 'fk_incoming' && pts.length >= 3) {
+      const params = analyzeSwipe(pts);
+      if (params) triggerReceiveSwipe(params);
+      return;
+    }
     if (state.phase !== 'aiming' || pts.length < 3) return;
     const params = analyzeSwipe(pts);
     if (params) startKick(params);
@@ -2484,10 +2821,13 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
     const distScale = Math.max(0.8, Math.sqrt(Math.hypot(aim.x - sx, aim.z - sz) / 22));
     const speedMs = (23.5 + powerRatio * 11.5) * distScale;
     const loftAngle = THREE.MathUtils.clamp(kbAim.loft, 0.14, 0.46);
+    const biasX = state.spinBiasX || 0, biasY = state.spinBiasY || 0;
+    const layBoost = (state.mode === 'freekick' && state.fkRoutine === 'layoff') ? 1.08 : 1.0;
+    const adjSpeed = speedMs * layBoost;
     return {
-      vel: new THREE.Vector3(Math.sin(yaw) * Math.cos(loftAngle) * speedMs, Math.sin(loftAngle) * speedMs, Math.cos(yaw) * Math.cos(loftAngle) * speedMs),
-      spin: new THREE.Vector3(THREE.MathUtils.clamp(powerRatio * 9.5, 4, 14), THREE.MathUtils.clamp(kbAim.spin, -26, 26), 0),
-      powerRatio
+      vel: new THREE.Vector3(Math.sin(yaw) * Math.cos(loftAngle) * adjSpeed, Math.sin(loftAngle) * adjSpeed, Math.cos(yaw) * Math.cos(loftAngle) * adjSpeed),
+      spin: new THREE.Vector3(THREE.MathUtils.clamp(powerRatio * 9.5 + biasY * 7.2, -4.5, 17.5), THREE.MathUtils.clamp(kbAim.spin - biasX * 13.5, -28, 28), 0),
+      powerRatio: THREE.MathUtils.clamp(powerRatio * layBoost, 0.48, 1.2)
     };
   }
   function refreshKbPreview() {
@@ -2545,7 +2885,12 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
       if (k === 'd' || k === 'arrowright') { e.preventDefault(); state.keeperDiveX = 2.6; state.keeperDiveY = 1.3; state.keeperReacted = true; }
       return;
     }
-    if (state.phase === 'aiming' && state.mode !== 'keeper') {
+    if (state.mode === 'freekick' && ['1', '2', '3', '4'].includes(e.key) && (state.phase === 'aiming' || state.phase === 'fk_incoming')) {
+      const map = { '1': 'direct', '2': 'layoff', '3': 'cross', '4': 'receive' };
+      setFkRoutine(map[e.key]);
+      return;
+    }
+    if ((state.phase === 'aiming' || state.phase === 'fk_incoming') && state.mode !== 'keeper') {
       if (e.key === 'ArrowLeft' || k === 'a') { e.preventDefault(); kbAim.yaw = THREE.MathUtils.clamp(kbAim.yaw + 0.05, -0.45, 0.45); refreshKbPreview(); return; }
       if (e.key === 'ArrowRight' || k === 'd') { e.preventDefault(); kbAim.yaw = THREE.MathUtils.clamp(kbAim.yaw - 0.05, -0.45, 0.45); refreshKbPreview(); return; }
       if (e.key === 'ArrowUp' || k === 'w') { e.preventDefault(); kbAim.loft = THREE.MathUtils.clamp(kbAim.loft + 0.03, 0.14, 0.46); refreshKbPreview(); return; }
@@ -2563,11 +2908,12 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
     if (!kbAim.charging) return;
     if (e.code === 'Space' || e.key === 'Enter') {
       kbAim.charging = false;
-      if (state.phase !== 'aiming' || state.mode === 'keeper' || activeModalId()) return;
+      if ((state.phase !== 'aiming' && state.phase !== 'fk_incoming') || state.mode === 'keeper' || activeModalId()) return;
       const held = performance.now() - kbAim.chargeStart;
       const power = held < 140 ? 0.78 : THREE.MathUtils.clamp(0.50 + (held / 1100) * 0.65, 0.50, 1.15);
       const params = buildKeyboardKickParams(power);
-      startKick(params);
+      if (state.phase === 'fk_incoming') triggerReceiveSwipe(params);
+      else startKick(params);
     }
   });
 
@@ -2601,13 +2947,17 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
     const speedMs = (23.5 + powerRatio * 11.5) * distScale;
     // Non-linear realistic dipping loft curve: keeps short & medium swipes crisp under the bar, high swipes clear tall walls
     const loftAngle = THREE.MathUtils.clamp(0.14 + Math.pow(THREE.MathUtils.clamp(riseFrac / 0.48, 0, 1.25), 0.78) * 0.235, 0.14, 0.42);
-    const isKnuckle = state.mode !== 'corner' && state.mode !== 'volley' && powerRatio >= 0.88 && Math.abs(maxDeviation) < 15 && riseFrac > 0.18;
-    const sideSpin = isKnuckle ? THREE.MathUtils.clamp(-maxDeviation * 0.08, -2.5, 2.5) : THREE.MathUtils.clamp(-maxDeviation * 0.34, -27, 27);
-    const topSpin = isKnuckle ? 2.2 : THREE.MathUtils.clamp(powerRatio * 10.6, 4.5, 15.2);
+    const biasX = state.spinBiasX || 0, biasY = state.spinBiasY || 0;
+    const lowDipKnuckle = biasY < -0.55 && Math.abs(biasX) < 0.25 && powerRatio >= 0.72;
+    const isKnuckle = state.mode !== 'corner' && state.mode !== 'volley' && (lowDipKnuckle || (powerRatio >= 0.88 && Math.abs(maxDeviation) < 15 && riseFrac > 0.18));
+    const sideSpin = isKnuckle ? THREE.MathUtils.clamp(-maxDeviation * 0.08 - biasX * 2.0, -3.2, 3.2) : THREE.MathUtils.clamp(-maxDeviation * 0.34 - biasX * 13.5, -28, 28);
+    const topSpin = isKnuckle ? 2.2 : THREE.MathUtils.clamp(powerRatio * 10.6 + biasY * 7.2, -4.5, 17.5);
+    const layBoost = (state.mode === 'freekick' && state.fkRoutine === 'layoff') ? 1.08 : 1.0;
+    const adjSpeed = speedMs * layBoost;
     return {
-      vel: new THREE.Vector3(Math.sin(yaw) * Math.cos(loftAngle) * speedMs, Math.sin(loftAngle) * speedMs, Math.cos(yaw) * Math.cos(loftAngle) * speedMs),
+      vel: new THREE.Vector3(Math.sin(yaw) * Math.cos(loftAngle) * adjSpeed, Math.sin(loftAngle) * adjSpeed, Math.cos(yaw) * Math.cos(loftAngle) * adjSpeed),
       spin: new THREE.Vector3(topSpin, sideSpin, 0),
-      powerRatio,
+      powerRatio: THREE.MathUtils.clamp(powerRatio * layBoost, 0.48, 1.2),
       isKnuckle
     };
   }
@@ -2752,6 +3102,52 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
     pos.addScaledVector(vel, dt);
   }
 
+  function triggerReceiveSwipe(params) {
+    if (state.phase !== 'fk_incoming') return;
+    const dCross = state.ballPos.distanceTo(state.fkCrossTarget);
+    if (state.fkPhase === 'cross_flight' && dCross <= 2.75 && state.ballPos.y <= 3.35) {
+      executeReceiveFinish(params, dCross);
+    } else {
+      state.fkQueuedStrike = params;
+      document.getElementById('fk-timing-label').textContent = 'VOLLEY TIMED — LOCKED IN!';
+    }
+  }
+
+  function executeReceiveFinish(params, dCross) {
+    const p = state.ballPos;
+    // Redirect from live contact point toward the goal mouth preserving swipe aim & curve
+    const curSpd = params.vel.length();
+    const origDir = params.vel.clone().normalize();
+    const targetX = THREE.MathUtils.clamp(-origDir.x * 18, -GOAL_W / 2 - 1.2, GOAL_W / 2 + 1.2);
+    const targetY = THREE.MathUtils.clamp((origDir.y - 0.14) * 9.5 + 0.85, 0.35, GOAL_H + 0.75);
+    const finishVec = new THREE.Vector3(targetX - p.x, targetY - p.y, -p.z);
+    const flightT = THREE.MathUtils.clamp(finishVec.length() / Math.max(20, curSpd), 0.25, 0.72);
+    const newVel = new THREE.Vector3(
+      finishVec.x / flightT - params.spin.y * 0.12,
+      finishVec.y / flightT + 0.5 * 9.81 * flightT,
+      finishVec.z / flightT
+    );
+    state.spawnPos.copy(p);
+    kicker.position.set(p.x, Math.max(0, p.y - 1.15), p.z + 0.25);
+    kicker.lookAt(0, 0, 0);
+    const isHeader = p.y >= 1.28;
+    kicker.userData.rLeg.rotation.x = isHeader ? 0.1 : -1.35;
+    kicker.userData.lArm.rotation.x = -0.8;
+    kicker.userData.rArm.rotation.x = 0.7;
+    if (dCross < 1.35) {
+      state.fkBonusPts = 100;
+      state.fkBonusLabel = 'PERFECT TIMED ' + (isHeader ? 'HEADER! +100' : 'VOLLEY! +100');
+    } else {
+      state.fkBonusPts = 60;
+      state.fkBonusLabel = (isHeader ? 'DIVING HEADER +60' : 'CRISP FINISH +60');
+    }
+    document.getElementById('fk-timing-pill').classList.remove('show', 'sweet');
+    forecastRibbon.visible = false; aimReticle.visible = false; state.liveAim = null;
+    fkArcGroup.visible = false;
+    showBanner(isHeader ? 'BULLET HEADER!' : 'THUNDER FINISH!', state.fkBonusLabel);
+    launchBall(newVel, params.spin, params.powerRatio, !!params.isKnuckle);
+  }
+
   // Run-up: the swipe is banked, the kicker strides in and swings through, then the ball goes
   function startKick(params) {
     state.pendingKick = params;
@@ -2759,18 +3155,64 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
     state.phase = 'kicking';
     forecastRibbon.visible = false;
     aimReticle.visible = false;
+    fkArcGroup.visible = false;
     state.liveAim = null;
+    if (referee.visible) referee.userData.rArm.rotation.set(0, 0, -0.16);
+    if (state.mode === 'freekick' && state.fkRoutine === 'layoff') {
+      state.fkBonusPts = 50;
+      state.fkBonusLabel = 'LAY-OFF BLAST +50';
+    }
   }
   const KICK_TIME = 0.3;
   function updateKick(dt) {
     state.kickT += dt;
-    const runTime = kicker.visible ? KICK_TIME : 0;
+    const isFK = state.mode === 'freekick';
+    const dur = isFK && state.fkRoutine === 'layoff' ? 0.44 : (isFK && state.fkRoutine === 'direct' ? 0.36 : KICK_TIME);
+    const runTime = (kicker.visible || (isFK && state.fkRoutine === 'layoff')) ? dur : 0;
     const p = runTime ? Math.min(1, state.kickT / runTime) : 1;
-    kicker.position.lerpVectors(state.kickFrom, state.kickTo, p);
-    kicker.userData.lLeg.rotation.x = Math.sin(p * Math.PI * 3) * 0.68;
-    kicker.userData.rLeg.rotation.x = p < 0.7 ? 0.95 * (p / 0.7) : -1.25;
-    kicker.userData.lArm.rotation.x = -kicker.userData.lLeg.rotation.x * 0.6;
-    kicker.userData.rArm.rotation.x = -kicker.userData.rLeg.rotation.x * 0.5;
+
+    if (isFK && state.fkRoutine === 'direct' && decoyRunner.visible) {
+      // Teammate #8 sprints across first as a decoy dummy runner!
+      const dp = Math.min(1, p / 0.62);
+      decoyRunner.position.lerpVectors(state.decoyFrom, state.decoyTo, dp);
+      decoyRunner.userData.lLeg.rotation.x = Math.sin(dp * Math.PI * 3.2) * 0.72;
+      decoyRunner.userData.rLeg.rotation.x = -Math.sin(dp * Math.PI * 3.2) * 0.72;
+      const kp = THREE.MathUtils.clamp((p - 0.18) / 0.82, 0, 1);
+      kicker.position.lerpVectors(state.kickFrom, state.kickTo, kp);
+      kicker.userData.lLeg.rotation.x = Math.sin(kp * Math.PI * 3) * 0.72;
+      kicker.userData.rLeg.rotation.x = kp < 0.7 ? 0.98 * (kp / 0.7) : -1.3;
+      kicker.userData.lArm.rotation.x = -kicker.userData.lLeg.rotation.x * 0.65;
+      kicker.userData.rArm.rotation.x = -kicker.userData.rLeg.rotation.x * 0.55;
+    } else if (isFK && state.fkRoutine === 'layoff') {
+      // First half: #8 taps lay-off pass laterally across foam; Second half: #10 blasts it!
+      const p1 = Math.min(1, p / 0.48);
+      decoyRunner.position.lerpVectors(state.decoyFrom, state.decoyTo, p1);
+      decoyRunner.userData.rLeg.rotation.x = p1 < 0.6 ? 0.6 * (p1 / 0.6) : -0.7;
+      if (p >= 0.18) {
+        const slideT = THREE.MathUtils.clamp((p - 0.18) / 0.34, 0, 1);
+        if (!state.fkPassTapSfx) { state.fkPassTapSfx = true; sfx.kick(0.35); }
+        state.ballPos.lerpVectors(state.fkBallOrig, state.fkPassTarget, slideT);
+        ballMesh.position.copy(state.ballPos);
+        ballShadow.position.set(state.ballPos.x, 0.018, state.ballPos.z);
+        ballMesh.rotation.z -= dt * 14;
+      }
+      const kp = THREE.MathUtils.clamp((p - 0.25) / 0.75, 0, 1);
+      if (kicker.visible) {
+        kicker.position.lerpVectors(state.kickFrom, state.kickTo, kp);
+        kicker.userData.lLeg.rotation.x = Math.sin(kp * Math.PI * 3) * 0.75;
+        kicker.userData.rLeg.rotation.x = kp < 0.7 ? 1.05 * (kp / 0.7) : -1.35;
+        kicker.userData.lArm.rotation.x = -kicker.userData.lLeg.rotation.x * 0.65;
+        kicker.userData.rArm.rotation.x = -kicker.userData.rLeg.rotation.x * 0.55;
+      }
+      if (p >= 1) state.spawnPos.copy(state.fkPassTarget);
+    } else {
+      kicker.position.lerpVectors(state.kickFrom, state.kickTo, p);
+      kicker.userData.lLeg.rotation.x = Math.sin(p * Math.PI * 3) * 0.68;
+      kicker.userData.rLeg.rotation.x = p < 0.7 ? 0.95 * (p / 0.7) : -1.25;
+      kicker.userData.lArm.rotation.x = -kicker.userData.lLeg.rotation.x * 0.6;
+      kicker.userData.rArm.rotation.x = -kicker.userData.rLeg.rotation.x * 0.5;
+    }
+
     if (p >= 1) {
       const k = state.pendingKick;
       state.pendingKick = null;
@@ -2965,6 +3407,11 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
     let kind;
     if (state.mode === 'volley') { if (p.y >= 2.2) return false; kind = 'volley'; }
     else if (state.mode === 'corner') { if (p.y <= 0.2 || p.y >= 3.4) return false; kind = p.y >= 1.15 ? 'header' : 'volley'; }
+    else if (state.mode === 'freekick' && state.fkRoutine === 'cross') {
+      if (p.y <= 0.2 || p.y >= 3.35) return false;
+      kind = p.y >= 1.15 ? 'header' : 'volley';
+      state.fkBonusPts = 75; state.fkBonusLabel = 'SET-PIECE CROSS +75';
+    }
     else return false;
 
     state.assistTriggered = true;
@@ -2974,7 +3421,7 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
     // Cross quality decides placement: in the corner mode a ball met near head height (~2.0m) and close to the
     // runner is guided into the corner; a scuffed contact sprays — possibly wide or over.
     let q = 1;
-    if (state.mode === 'corner') {
+    if (state.mode === 'corner' || (state.mode === 'freekick' && state.fkRoutine === 'cross')) {
       const dh = Math.hypot(p.x - striker.position.x, p.z - striker.position.z);
       q = THREE.MathUtils.clamp(1 - Math.abs(p.y - 2.0) / 1.6, 0, 1) * THREE.MathUtils.clamp(1.25 - dh / 1.9, 0.3, 1);
     }
@@ -3011,7 +3458,7 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
         state.wallJumpY = 0;
         state.wallJumping = false;
       }
-      wallGroup.children.forEach(def => { def.position.y = state.wallJumpY; });
+      wallGroup.children.forEach(def => { if (!def.userData.isBlocker) def.position.y = state.wallJumpY; });
     }
 
     // Corner keeper reads the ball live and comes across as it arrives
@@ -3039,6 +3486,18 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
       striker.userData.lLeg.rotation.x = Math.sin(state.flightTime * 18) * 0.6;
       striker.userData.rLeg.rotation.x = -Math.sin(state.flightTime * 18) * 0.6;
     }
+    if (boxRunner.visible) {
+      boxRunner.position.z = THREE.MathUtils.lerp(boxRunner.position.z, 5.2, 1.8 * dt);
+      boxRunner.userData.lLeg.rotation.x = Math.sin(state.flightTime * 17 + 1) * 0.55;
+      boxRunner.userData.rLeg.rotation.x = -Math.sin(state.flightTime * 17 + 1) * 0.55;
+    }
+    if (boxDefender1.visible && striker.visible) {
+      boxDefender1.position.z = THREE.MathUtils.lerp(boxDefender1.position.z, striker.position.z + 1.0, 1.5 * dt);
+      boxDefender1.position.x = THREE.MathUtils.lerp(boxDefender1.position.x, striker.position.x + 0.9, 1.5 * dt);
+    }
+    if (boxDefender2.visible && boxRunner.visible) {
+      boxDefender2.position.z = THREE.MathUtils.lerp(boxDefender2.position.z, boxRunner.position.z + 0.9, 1.5 * dt);
+    }
     if (state.mode === 'keeper' && aiShooter.visible) {
       aiShooter.userData.rLeg.rotation.x = THREE.MathUtils.lerp(aiShooter.userData.rLeg.rotation.x, 0, 4 * dt);
     }
@@ -3051,11 +3510,20 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
 
       tryAssistContact();
 
-      // Defensive wall
+      // Defensive wall + horizontal Draught Excluder blocker
       for (const def of wallGroup.children) {
-        const dx = Math.abs(state.ballPos.x - def.position.x), dz = Math.abs(state.ballPos.z - def.position.z);
-        const dy = state.ballPos.y - def.position.y;
-        if (dx < 0.28 && dz < 0.25 && dy > 0 && dy < 1.75) {
+        let hitWall = false;
+        if (def.userData.isBlocker) {
+          const rel = state.ballPos.clone().sub(def.userData.centerPos);
+          const along = Math.abs(rel.dot(def.userData.perpVec));
+          const depth = Math.abs(rel.dot(def.userData.dirVec));
+          hitWall = along < 0.92 && depth < 0.28 && state.ballPos.y < 0.44;
+        } else {
+          const dx = Math.abs(state.ballPos.x - def.position.x), dz = Math.abs(state.ballPos.z - def.position.z);
+          const dy = state.ballPos.y - def.position.y;
+          hitWall = dx < 0.28 && dz < 0.25 && dy > 0 && dy < 1.75;
+        }
+        if (hitWall) {
           sfx.kick(0.5);
           state.ballVel.z = Math.abs(state.ballVel.z) * 0.45;
           state.ballVel.x *= 0.5;
@@ -3264,7 +3732,9 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
       const mult = state.mode === 'timeattack' ? feverFor(state.streak) : 1;
       state.fever = mult;
       if (mult === 5) unlockTrophy('fever_5');
-      state.score += (pts + state.streak * 25) * mult;
+      const setPieceBonus = state.fkBonusPts || 0;
+      state.score += (pts + setPieceBonus + state.streak * 25) * mult;
+      if (state.fkBonusLabel) sub += ' · ' + state.fkBonusLabel;
       save.goals++;
       save.credits += 45;
       if (state.score > save.bestScore) save.bestScore = state.score;
@@ -3488,7 +3958,13 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
 
     const hints = {
       tour: '<strong>Swipe up</strong> to strike · <strong>Bow your swipe</strong> to bend around the wall & keeper',
-      freekick: '<strong>Pro Free Kick:</strong> Curve your swipe path wide of the jumping wall so it bends back inside the post',
+      freekick: state.fkRoutine === 'layoff'
+        ? '<strong>Lay-Off Blast (2):</strong> Swipe at goal — teammate #8 taps it past the wall for a +10% rocket (+50 pts)!'
+        : state.fkRoutine === 'cross'
+        ? '<strong>Whipped Cross (3):</strong> Bend it onto the green zone for your crashing runners (+75 pts) or curl far post!'
+        : state.fkRoutine === 'receive'
+        ? '<strong>Teammate Cross (4):</strong> Watch #8 whip it in — swipe toward goal right as the cursor enters green!'
+        : '<strong>Direct + Dummy (1):</strong> Bend it around the jumping wall &amp; draught excluder — tap ball icon bottom-left for extra spin!',
       keeper: '<strong>Keeper Glove Mode:</strong> Watch the run-up, then tap or swipe across the goal mouth (or press A/S/D) to dive!',
       targets: '<strong>Top Bins Blitz:</strong> Smash the oscillating corner rings for 200–300 bonus points!',
       volley: '<strong>Cross & Volley:</strong> Swing your pass into the green ring so your sprinting striker volleys it home!',
@@ -3719,6 +4195,7 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
 
   function startMatch() {
     clearTimers();
+    hideBanner();
     clampStageForMode();
     const stg = getActiveStage();
     state.shotIndex = 0;
@@ -3787,6 +4264,47 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
   });
   document.getElementById('btn-sound').addEventListener('click', () => { save.sound = !save.sound; persistSave(); syncToggleButtons(); });
   document.getElementById('btn-calm').addEventListener('click', toggleCalmSetting);
+  function setFkRoutine(routine) {
+    if (!['direct', 'layoff', 'cross', 'receive'].includes(routine)) return;
+    state.fkRoutine = routine;
+    document.querySelectorAll('.fk-btn').forEach(b => b.classList.toggle('selected', b.dataset.fk === routine));
+    if (state.mode === 'freekick' && !activeModalId()) { hideBanner(); clearTimers(); setupShot(); }
+  }
+  document.querySelectorAll('.fk-btn').forEach(b => b.addEventListener('click', () => setFkRoutine(b.dataset.fk)));
+
+  (function initSpinPad() {
+    const pad = document.getElementById('spin-pad'), dot = document.getElementById('spin-dot'),
+          ro = document.getElementById('spin-readout'), rst = document.getElementById('btn-spin-reset');
+    if (!pad || !dot || !ro) return;
+    let pid = null;
+    const syncUi = () => {
+      const bx = state.spinBiasX, by = state.spinBiasY;
+      dot.style.left = (50 + bx * 36) + '%';
+      dot.style.top = (50 + by * 36) + '%';
+      if (Math.hypot(bx, by) < 0.14) ro.textContent = 'CENTER';
+      else if (by < -0.55 && Math.abs(bx) < 0.25) ro.textContent = 'KNUCKLE';
+      else ro.textContent = (by > 0.25 ? 'DIP ' : (by < -0.25 ? 'LOFT ' : '')) + (bx < -0.2 ? 'L-CURL' : (bx > 0.2 ? 'R-CURL' : 'DRIVE'));
+    };
+    const updateFromEv = (e) => {
+      const r = pad.getBoundingClientRect();
+      let nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      let ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      const d = Math.hypot(nx, ny);
+      if (d > 1) { nx /= d; ny /= d; }
+      state.spinBiasX = Math.abs(nx) < 0.1 ? 0 : +nx.toFixed(2);
+      state.spinBiasY = Math.abs(ny) < 0.1 ? 0 : +ny.toFixed(2);
+      syncUi();
+      if (kbAim.active && state.phase === 'aiming') refreshKbPreview();
+    };
+    pad.addEventListener('pointerdown', (e) => { e.stopPropagation(); pid = e.pointerId; try { pad.setPointerCapture(pid); } catch (_) {} updateFromEv(e); });
+    pad.addEventListener('pointermove', (e) => { if (e.pointerId === pid) { e.stopPropagation(); updateFromEv(e); } });
+    const end = (e) => { if (e.pointerId === pid) pid = null; };
+    pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end);
+    const resetBias = () => { state.spinBiasX = 0; state.spinBiasY = 0; syncUi(); if (kbAim.active && state.phase === 'aiming') refreshKbPreview(); };
+    pad.addEventListener('dblclick', resetBias);
+    if (rst) rst.addEventListener('click', resetBias);
+    syncUi();
+  })();
   document.getElementById('btn-hub-calm').addEventListener('click', toggleCalmSetting);
   let resetArmed = false, resetTimer = null;
   document.getElementById('btn-reset-save').addEventListener('click', (e) => {
@@ -3896,8 +4414,70 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
       });
     }
 
-    if (state.phase === 'aiming' && keeper.visible && state.mode !== 'keeper') {
+    if ((state.phase === 'aiming' || state.phase === 'fk_incoming') && keeper.visible && state.mode !== 'keeper') {
       keeper.position.y = Math.abs(Math.sin(now * 0.006)) * 0.08;
+      if (state.mode === 'freekick' && wallGroup.children.length > 0 && !calm) {
+        keeper.userData.lArm.rotation.z = 0.85 + Math.sin(now * 0.009) * 0.35;
+        keeper.userData.lArm.rotation.x = -0.75;
+      }
+    }
+    if (live && state.phase === 'fk_incoming') {
+      state.fkWaitT += dt;
+      const pill = document.getElementById('fk-timing-pill');
+      const lbl = document.getElementById('fk-timing-label');
+      const cur = document.getElementById('fk-timing-cursor');
+      if (state.fkPhase === 'wait_pass') {
+        const rp = Math.min(1, state.fkWaitT / 0.72);
+        decoyRunner.position.lerpVectors(state.decoyFrom, state.decoyTo, rp);
+        decoyRunner.userData.lLeg.rotation.x = Math.sin(rp * Math.PI * 3.5) * 0.7;
+        decoyRunner.userData.rLeg.rotation.x = rp < 0.72 ? 0.9 * (rp / 0.72) : -1.25;
+        cur.style.left = (6 + rp * 22) + '%';
+        if (rp >= 1) {
+          state.fkPhase = 'cross_flight';
+          state.fkWaitT = 0;
+          state.ballVel.copy(state.fkCrossVel);
+          state.ballSpin.copy(state.fkCrossSpin);
+          resetTrailAt(state.ballPos);
+          sfx.kick(0.82);
+          lbl.textContent = 'CROSS IN FLIGHT — SWIPE TO VOLLEY!';
+        }
+      } else if (state.fkPhase === 'cross_flight') {
+        const SUB = 3, sdt = dt / SUB;
+        for (let s = 0; s < SUB; s++) {
+          stepAerodynamics(state.ballPos, state.ballVel, state.ballSpin, sdt, false, state.fkWaitT);
+          state.fkWaitT += sdt;
+        }
+        ballMesh.position.copy(state.ballPos);
+        ballShadow.position.set(state.ballPos.x, 0.018, state.ballPos.z);
+        ballMesh.rotation.x -= state.ballVel.z * dt * 2;
+        pushTrailPoint(state.ballPos, state.ballVel.length(), Math.abs(state.ballSpin.y) + Math.abs(state.ballSpin.x));
+        kicker.position.z = THREE.MathUtils.lerp(kicker.position.z, state.fkCrossTarget.z + 0.5, 2.2 * dt);
+        kicker.position.x = THREE.MathUtils.lerp(kicker.position.x, state.fkCrossTarget.x, 2.2 * dt);
+        kicker.userData.lLeg.rotation.x = Math.sin(state.fkWaitT * 16) * 0.55;
+        kicker.userData.rLeg.rotation.x = -Math.sin(state.fkWaitT * 16) * 0.55;
+        if (boxRunner.visible) {
+          boxRunner.position.z = THREE.MathUtils.lerp(boxRunner.position.z, 5.4, 1.9 * dt);
+          boxRunner.userData.lLeg.rotation.x = Math.sin(state.fkWaitT * 16 + 1) * 0.55;
+          boxRunner.userData.rLeg.rotation.x = -Math.sin(state.fkWaitT * 16 + 1) * 0.55;
+        }
+        const totalD = Math.max(1, state.fkCrossStart.distanceTo(state.fkCrossTarget));
+        const remD = state.ballPos.distanceTo(state.fkCrossTarget);
+        const prog = THREE.MathUtils.clamp(1 - remD / totalD, 0, 1.08);
+        cur.style.left = THREE.MathUtils.clamp(28 + prog * 62, 6, 96) + '%';
+        const inZone = remD <= 2.4 && state.ballPos.y <= 3.35;
+        pill.classList.toggle('sweet', inZone);
+        if (inZone && state.fkQueuedStrike) {
+          const qs = state.fkQueuedStrike; state.fkQueuedStrike = null;
+          executeReceiveFinish(qs, remD);
+        } else if (inZone) {
+          lbl.textContent = 'SWEET SPOT — SWIPE NOW!';
+        } else if (state.fkWaitT > 2.35 || state.ballPos.z < 1.2 || (state.ballPos.y <= BALL_R + 0.04 && state.fkWaitT > 0.7)) {
+          pill.classList.remove('show', 'sweet');
+          state.phase = 'in_flight';
+          finishShot('miss', 'CROSS MISSED!', 'Swipe upward right as #8 drops the cross into the box');
+        }
+      }
+      positionCameraForShot(false);
     }
     if (state.phase === 'aiming' && state.mode === 'keeper') updateAIRunUp(dt);
 
@@ -4005,6 +4585,7 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
       }
       state.replayFrame += state.replayRate * dt;
     } else if (live) {
+      if (state.phase === 'fk_incoming') positionCameraForShot(false);
       updatePhysics(dt);
     }
 
