@@ -367,28 +367,85 @@ kbd{
 .medal-silver{color:#d8e2ec;}
 .medal-bronze{color:#df925c;}
 
-/* ON-SCREEN TOUCH CONTROLS */
+/* ON-SCREEN MOTOCROSS HANDLEBAR COCKPIT */
 #touchLayer{position:fixed;inset:0;pointer-events:none;z-index:20;}
-.touch-group-left{
-  position:absolute;left:12px;bottom:122px;display:grid;
-  grid-template-columns:56px 56px;grid-template-rows:44px 52px;gap:6px;
+.moto-cockpit-left{
+  position:absolute;left:10px;bottom:112px;display:flex;flex-direction:column;
+  align-items:flex-start;gap:5px;pointer-events:none;
 }
-.touch-group-right{
-  position:absolute;right:12px;bottom:122px;display:grid;
-  grid-template-columns:54px 54px 64px;grid-template-rows:44px 52px;gap:6px;
+.moto-clutch-row{display:flex;align-items:center;gap:5px;pointer-events:none;}
+.moto-bar-row{display:flex;align-items:flex-end;gap:6px;pointer-events:none;}
+.moto-bar-pad{
+  display:flex;gap:5px;padding:4px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(24,34,48,0.72),rgba(10,16,24,0.84));
+  border:1.5px solid rgba(255,255,255,0.22);backdrop-filter:blur(5px);
+  pointer-events:auto;touch-action:none;position:relative;
 }
+.moto-gauge{
+  width:186px;height:7px;border-radius:99px;position:relative;overflow:hidden;
+  background:rgba(12,18,28,0.76);border:1px solid rgba(255,255,255,0.22);
+}
+#barSteerNeedle{
+  position:absolute;top:0;bottom:0;left:50%;width:22px;border-radius:99px;
+  background:linear-gradient(90deg,#22b8a6,#8bf7ea);transform:translateX(-50%);
+  box-shadow:0 0 8px rgba(34,184,166,0.75);transition:left .05s linear;
+}
+.moto-weight-col{display:flex;flex-direction:column;gap:4px;pointer-events:none;}
+.moto-cockpit-right{
+  position:absolute;right:10px;bottom:112px;display:flex;flex-direction:column;
+  align-items:flex-end;gap:5px;pointer-events:none;
+}
+.moto-right-grid{display:flex;align-items:flex-end;gap:6px;pointer-events:none;}
+.moto-brake-col{display:flex;flex-direction:column;align-items:flex-end;gap:5px;pointer-events:none;}
 .tbtn{
   pointer-events:auto;touch-action:none;cursor:pointer;
-  border-radius:13px;border:1px solid rgba(255,255,255,0.26);
-  background:rgba(16,24,36,0.64);color:#fff;font-size:10.5px;font-weight:800;
-  display:flex;align-items:center;justify-content:center;text-align:center;
-  backdrop-filter:blur(4px);
+  border-radius:12px;border:1.5px solid rgba(255,255,255,0.26);
+  background:rgba(14,22,34,0.78);color:#fff;font-size:10px;font-weight:800;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;line-height:1.12;letter-spacing:0.3px;backdrop-filter:blur(5px);
+  min-width:46px;min-height:46px;padding:4px 7px;transition:transform .07s,border-color .1s,background .1s;
 }
-.tbtn.pressed{background:rgba(34,184,166,0.58);border-color:#98fff3;transform:scale(0.95);}
-.tbtn.gas{background:rgba(34,184,166,0.34);border-color:rgba(34,184,166,0.75);}
-.tbtn.brake{background:rgba(226,85,74,0.28);border-color:rgba(226,85,74,0.65);}
-.tbtn.kick{background:rgba(230,157,44,0.30);border-color:rgba(230,157,44,0.72);}
-.tbtn.nos{background:rgba(56,200,255,0.30);border-color:rgba(56,200,255,0.78);color:#c2f2ff;}
+.tbtn.pressed{background:rgba(34,184,166,0.62);border-color:#98fff3;transform:scale(0.95);}
+.moto-lever{
+  border-radius:18px 8px 10px 14px;min-height:44px;min-width:66px;
+  background:linear-gradient(135deg,rgba(195,210,226,0.24),rgba(36,48,64,0.82));
+  border-color:rgba(218,232,248,0.45);
+}
+.moto-lever.clutch{border-color:rgba(230,157,44,0.78);color:#ffe4a6;background:linear-gradient(135deg,rgba(230,157,44,0.28),rgba(28,36,48,0.84));}
+.moto-lever.fbrake{border-radius:8px 18px 14px 10px;border-color:rgba(226,85,74,0.78);color:#ffd2cd;background:linear-gradient(225deg,rgba(226,85,74,0.34),rgba(28,24,34,0.84));}
+.moto-kill{border-color:rgba(226,85,74,0.78);background:rgba(92,20,24,0.72);color:#ffd5d0;min-width:48px;min-height:44px;}
+.moto-kill.off{border-color:#64e3ff;background:rgba(18,52,72,0.82);color:#bdf3ff;}
+.moto-steer-btn{
+  min-width:64px;min-height:64px;border-radius:11px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,0.06) 0 4px,rgba(8,14,22,0.82) 4px 8px);
+  border-color:rgba(158,247,236,0.42);font-size:11px;
+}
+.moto-steer-btn.pressed{background:linear-gradient(135deg,rgba(34,184,166,0.68),rgba(16,96,88,0.85));border-color:#aafff4;}
+.moto-weight-btn{min-width:56px;min-height:46px;font-size:9.5px;border-color:rgba(126,188,242,0.45);background:rgba(16,28,44,0.82);}
+.moto-pedal{
+  min-width:64px;min-height:50px;border-radius:8px 14px 8px 14px;
+  background:repeating-linear-gradient(-35deg,rgba(226,85,74,0.32) 0 5px,rgba(30,22,28,0.86) 5px 10px);
+  border-color:rgba(226,85,74,0.75);color:#ffd8d4;
+}
+.moto-twist-grip{
+  position:relative;overflow:hidden;min-width:66px;width:66px;height:132px;
+  border-radius:16px;padding:6px 4px;justify-content:space-between;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,0.08) 0 4px,rgba(12,18,26,0.88) 4px 9px);
+  border:2px solid rgba(34,184,166,0.78);box-shadow:0 8px 24px rgba(0,0,0,0.45);
+}
+#throttleFill{
+  position:absolute;left:0;right:0;bottom:0;height:0%;pointer-events:none;
+  background:linear-gradient(0deg,rgba(34,184,166,0.42),rgba(230,157,44,0.58),rgba(226,85,74,0.72));
+  transition:height .04s linear;z-index:0;
+}
+.twist-lbl{position:relative;z-index:1;font-size:9.5px;font-weight:900;letter-spacing:0.5px;text-shadow:0 1px 3px #000;}
+.twist-pct{position:relative;z-index:1;font-size:11px;font-weight:900;color:#b9fff5;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000;}
+.moto-tilt-box{
+  display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;
+  min-width:140px;height:64px;border-radius:12px;background:rgba(12,22,34,0.78);
+  border:1.5px solid rgba(56,200,255,0.55);color:#bfefff;font-size:10px;font-weight:800;text-align:center;
+}
+.tbtn.nos{background:rgba(56,200,255,0.28);border-color:rgba(56,200,255,0.82);color:#c2f2ff;min-width:64px;min-height:44px;}
 
 
 /* === R1 ACCESSIBILITY, >=44PX TARGETS, TOP-LEFT EXIT CLEARANCE & RESPONSIVE LAYOUTS === */
@@ -462,41 +519,7 @@ kbd{
   display:flex;justify-content:space-between;align-items:center;gap:6px;
 }
 
-/* ANALOG DUAL-PAD TOUCH CONTROLS (ALL BUTTONS >= 46x50px FOR M12!) */
-#steerPad{
-  position:absolute;left:14px;bottom:100px;width:120px;height:120px;border-radius:50%;
-  pointer-events:auto;touch-action:none;
-  background:radial-gradient(circle, rgba(34,184,166,0.18) 0%, rgba(12,20,30,0.68) 76%);
-  border:2px solid rgba(255,255,255,0.28);backdrop-filter:blur(4px);
-  box-shadow:0 8px 24px rgba(0,0,0,0.38);display:flex;align-items:center;justify-content:center;
-}
-#steerKnob{
-  width:46px;height:46px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle at 35% 30%, #7ef5e7, #1ca696);
-  border:2px solid rgba(255,255,255,0.85);box-shadow:0 4px 14px rgba(0,0,0,0.45);
-  transition:transform .04s linear;
-}
-.pad-lbl{
-  position:absolute;bottom:7px;left:0;right:0;text-align:center;
-  font-size:8.5px;font-weight:800;letter-spacing:0.6px;color:rgba(230,248,245,0.82);pointer-events:none;
-}
-#lookPad{
-  position:absolute;right:16px;bottom:218px;width:76px;height:76px;border-radius:50%;
-  pointer-events:auto;touch-action:none;
-  background:radial-gradient(circle, rgba(230,157,44,0.16) 0%, rgba(12,20,30,0.62) 78%);
-  border:1.5px solid rgba(255,255,255,0.26);backdrop-filter:blur(4px);
-  display:flex;align-items:center;justify-content:center;
-}
-#lookKnob{
-  width:28px;height:28px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle at 35% 30%, #ffe29e, #d98d24);
-  border:1.5px solid rgba(255,255,255,0.8);
-}
-.touch-group-right{
-  position:absolute;right:12px;bottom:100px;display:grid;
-  grid-template-columns:54px 54px 66px;grid-template-rows:48px 54px;gap:6px;
-}
-.tbtn{min-width:48px;min-height:48px;font-size:10px;}
+/* MOTO COCKPIT RESPONSIVE OVERRIDES BELOW */
 
 /* Hide secondary HUD buttons on compact viewports (all reachable inside Menu!) */
 @media(max-width:1120px){
@@ -530,12 +553,20 @@ kbd{
   #speedVal{font-size:24px;}
   .gear-pill{width:20px;height:20px;font-size:10.5px;}
   .bike-mini-name{font-size:8.5px;}
-  #steerPad{left:10px;bottom:68px;width:108px;height:108px;}
-  #steerKnob{width:40px;height:40px;}
-  .touch-group-right{right:8px;bottom:68px;grid-template-columns:50px 50px 58px;grid-template-rows:46px 50px;gap:5px;}
-  .tbtn{min-width:46px;min-height:46px;font-size:9px;border-radius:10px;}
-  #lookPad{right:186px;bottom:74px;width:70px;height:70px;}
-  #lookKnob{width:26px;height:26px;}
+  .moto-cockpit-left{left:8px;bottom:8px;gap:4px;}
+  .moto-cockpit-right{right:8px;bottom:8px;gap:4px;}
+  body.touch-ui .hud-bottom{left:196px;right:134px;justify-content:center;gap:6px;}
+  body.touch-ui #bikeDiag{padding:4px 6px;gap:4px;}
+  body.touch-ui #speedo{min-width:108px;padding:4px 8px;}
+  .moto-gauge{width:154px;height:6px;}
+  .tbtn{min-width:44px;min-height:44px;font-size:9px;padding:3px 5px;border-radius:10px;}
+  .moto-lever{min-width:58px;min-height:44px;}
+  .moto-kill{min-width:46px;min-height:44px;}
+  .moto-steer-btn{min-width:56px;min-height:54px;font-size:10px;}
+  .moto-weight-btn{min-width:50px;min-height:44px;font-size:8.5px;}
+  .moto-pedal{min-width:56px;min-height:44px;}
+  .moto-twist-grip{min-width:58px;width:58px;height:108px;}
+  .moto-tilt-box{min-width:118px;height:54px;font-size:9px;}
   /* M10: Phone Landscape Title 2-Column Compact Fit inside 412px height! */
   .overlay.title-layout{padding:8px 10px 8px 102px;align-items:center;}
   .title-card{
@@ -594,12 +625,15 @@ kbd{
   #speedVal{font-size:26px;}
   .gear-pill{width:20px;height:20px;font-size:11px;}
   .bike-mini-name{font-size:9px;}
-  #steerPad{left:10px;bottom:94px;width:116px;height:116px;}
-  #steerKnob{width:44px;height:44px;}
-  .touch-group-right{right:8px;bottom:94px;grid-template-columns:52px 52px 62px;grid-template-rows:48px 54px;gap:6px;}
-  .tbtn{min-width:48px;min-height:48px;font-size:9.5px;border-radius:11px;}
-  #lookPad{right:12px;bottom:212px;width:72px;height:72px;}
-  #lookKnob{width:26px;height:26px;}
+  .moto-cockpit-left{left:8px;bottom:92px;gap:4px;}
+  .moto-cockpit-right{right:8px;bottom:92px;gap:4px;}
+  .moto-gauge{width:176px;}
+  .moto-lever{min-width:60px;min-height:44px;}
+  .moto-kill{min-width:46px;min-height:44px;}
+  .moto-steer-btn{min-width:60px;min-height:60px;}
+  .moto-weight-btn{min-width:52px;min-height:44px;font-size:9px;}
+  .moto-pedal{min-width:58px;min-height:48px;}
+  .moto-twist-grip{min-width:64px;width:64px;height:126px;}
   .small-card{max-height:calc(100vh - 72px);overflow-y:auto;}
   .controls-grid{display:none;}
   .garage-card{max-height:54vh;}
@@ -709,23 +743,41 @@ kbd{
   <button id="btnExitPhoto" class="btn-sec">Exit [O]</button>
 </div>
 
-<!-- ON-SCREEN DUAL-PAD TOUCH CONTROLS -->
+<!-- ON-SCREEN MOTOCROSS HANDLEBAR COCKPIT -->
 <div id="touchLayer" class="hidden">
-  <div id="steerPad">
-    <div id="steerKnob"></div>
-    <span class="pad-lbl">STEER / LEAN</span>
+  <div class="moto-cockpit-left">
+    <div class="moto-clutch-row">
+      <button id="btnClutchLever" type="button" class="tbtn moto-lever clutch" data-tact="clutch">CLUTCH<br>KICK</button>
+      <button id="btnKillSwitch" type="button" class="tbtn moto-kill" data-tact="kill">KILL<br>SW</button>
+      <button id="btnTouchSteer" type="button" class="tbtn" title="Switch handlebar steer or phone tilt">BARS</button>
+    </div>
+    <div class="moto-gauge" aria-hidden="true"><div id="barSteerNeedle"></div></div>
+    <div class="moto-bar-row">
+      <div id="barSteerWrap" class="moto-bar-pad">
+        <button id="btnBarLeft" type="button" class="tbtn moto-steer-btn" data-tact="left">◀<br>BAR</button>
+        <button id="btnBarRight" type="button" class="tbtn moto-steer-btn" data-tact="right">▶<br>BAR</button>
+      </div>
+      <div id="tiltSteerReadout" class="moto-tilt-box hidden">TILT BIKE<br>TO STEER</div>
+      <div class="moto-weight-col">
+        <button id="btnLeanFwd" type="button" class="tbtn moto-weight-btn" data-tact="leanFwd">TUCK ▲</button>
+        <button id="btnLeanBack" type="button" class="tbtn moto-weight-btn" data-tact="leanBack">WHEELIE ▼</button>
+      </div>
+    </div>
   </div>
-  <div id="lookPad">
-    <div id="lookKnob"></div>
-    <span class="pad-lbl" style="bottom:4px;font-size:7.5px;">LOOK</span>
-  </div>
-  <div class="touch-group-right">
-    <button class="tbtn" data-tact="kill">COAST<br>OFF</button>
-    <button class="tbtn kick" data-tact="clutch">CLUTCH<br>KICK</button>
-    <button class="tbtn nos" data-tact="nos">NOS<br>BOOST</button>
-    <button class="tbtn brake" data-tact="rbrake">REAR<br>BRAKE</button>
-    <button class="tbtn brake" data-tact="fbrake">FRONT<br>BRAKE</button>
-    <button class="tbtn gas" data-tact="throttle">GAS</button>
+  <div class="moto-cockpit-right">
+    <div class="moto-right-grid">
+      <div class="moto-brake-col">
+        <button id="btnTouchNos" type="button" class="tbtn nos hidden" data-tact="nos">NOS<br>BOOST</button>
+        <button id="btnFrontBrake" type="button" class="tbtn moto-lever fbrake" data-tact="fbrake">FRONT<br>BRAKE</button>
+        <button id="btnRearBrake" type="button" class="tbtn moto-pedal" data-tact="rbrake">REAR<br>BRAKE</button>
+      </div>
+      <div id="throttleGrip" class="tbtn moto-twist-grip" role="slider" aria-label="Motorcycle Twist Grip Throttle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" data-tact="throttle">
+        <div id="throttleFill"></div>
+        <span class="twist-lbl">FULL ▲</span>
+        <span class="twist-pct" id="throttlePct">GAS</span>
+        <span class="twist-lbl">ROLL ▼</span>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -775,10 +827,13 @@ kbd{
         <button id="btnOpenDaily" class="btn-sec">Daily (0/3)</button>
         <button id="btnOpenStoryList" class="btn-sec">Story (0/8)</button>
       </div>
-      <div class="btn-row3">
+      <div class="btn-row">
         <button id="btnTitleTod" class="btn-sec">Sky: NOON</button>
         <button id="btnTitleMute" class="btn-sec">Sound: ON</button>
+      </div>
+      <div class="btn-row">
         <button id="btnTitleTouch" class="btn-sec">Touch: Auto</button>
+        <button id="btnTitleSteer" class="btn-sec">Steer: BARS</button>
       </div>
     </div>
   </div>
@@ -953,8 +1008,8 @@ kbd{
     </div>
     <div class="btn-row3">
       <button id="btnPauseTouch" class="btn-sec">Touch: OFF</button>
+      <button id="btnPauseSteer" class="btn-sec">Steer: BARS</button>
       <button id="btnPausePhoto" class="btn-sec">Photo Mode</button>
-      <button id="btnPauseCam" class="btn-sec">Switch Cam</button>
     </div>
     <button id="btnBackTitle" class="btn-sec">Main Menu</button>
     <div class="controls-grid">
@@ -5241,8 +5296,9 @@ const AudioSys = {
    ============================================================================ */
 const Input = {
   keys: Object.create(null),
-  touch: { throttle:0, rbrake:0, fbrake:0, left:0, right:0, leanBack:0, leanFwd:0, clutch:0, nos:0 },
+  touch: { throttle:0, rbrake:0, fbrake:0, left:0, right:0, leanBack:0, leanFwd:0, clutch:0, nos:0, barSlide:0, barActive:false, tiltSteer:0, steerSmooth:0 },
   throttle:0, rbrake:0, fbrake:0, steer:0, lean:0, clutch:0, nos:0,
+  tiltListening: false,
   gpPrev: {},
 
   init() {
@@ -5273,16 +5329,20 @@ const Input = {
 
     document.querySelectorAll(".tbtn").forEach(btn => {
       const act = btn.dataset.tact;
+      if (!act || act === "throttle" || act === "left" || act === "right") return;
+      if (act === "kill") {
+        btn.addEventListener("click", e => { e.preventDefault(); AudioSys.unlock(); Bike.toggleEngine(); App.syncCockpitIndicators(); });
+        return;
+      }
       const down = e => {
         e.preventDefault(); AudioSys.unlock();
         try { btn.setPointerCapture(e.pointerId); } catch(err){}
         btn.classList.add("pressed");
-        if (act === "kill") { Bike.toggleEngine(); return; }
         this.touch[act] = 1;
       };
       const up = e => {
         e.preventDefault(); btn.classList.remove("pressed");
-        if (act !== "kill") this.touch[act] = 0;
+        this.touch[act] = 0;
       };
       btn.addEventListener("pointerdown", down);
       btn.addEventListener("pointerup", up);
@@ -5290,53 +5350,69 @@ const Input = {
       btn.addEventListener("lostpointercapture", up);
     });
 
-    this.touch.analogSteer = 0; this.touch.analogLean = 0;
-    const sp = document.getElementById("steerPad"), sk = document.getElementById("steerKnob");
-    if (sp && sk) {
-      let spId = null;
-      const upd = e => {
-        const r = sp.getBoundingClientRect();
-        const cx = r.left + r.width * 0.5, cy = r.top + r.height * 0.5, maxR = r.width * 0.36;
-        let dx = e.clientX - cx, dy = e.clientY - cy;
-        const d = Math.hypot(dx, dy);
-        if (d > maxR) { dx = dx / d * maxR; dy = dy / d * maxR; }
-        sk.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
-        this.touch.analogSteer = clamp(-dx / maxR, -1, 1);
-        this.touch.analogLean  = clamp( dy / maxR, -1, 1);
+    // Authentic Motorcycle Twist-Grip Throttle (analog vertical roll: 0.25..1.00)
+    const tg = document.getElementById("throttleGrip");
+    const tf = document.getElementById("throttleFill");
+    const tp = document.getElementById("throttlePct");
+    if (tg && tf && tp) {
+      let tgId = null;
+      const syncGrip = val => {
+        const pct = Math.round(val * 100);
+        tf.style.height = pct + "%";
+        tp.textContent = val > 0.02 ? (pct + "%") : "GAS";
+        tg.setAttribute("aria-valuenow", String(pct));
+        tg.classList.toggle("pressed", val > 0.02);
       };
-      const end = () => { spId = null; sk.style.transform = "translate(0px,0px)"; this.touch.analogSteer = 0; this.touch.analogLean = 0; };
-      sp.addEventListener("pointerdown", e => { e.preventDefault(); AudioSys.unlock(); spId = e.pointerId; try{sp.setPointerCapture(spId);}catch(err){} upd(e); });
-      sp.addEventListener("pointermove", e => { if (e.pointerId === spId) { e.preventDefault(); upd(e); } });
-      sp.addEventListener("pointerup", e => { if (e.pointerId === spId) end(); });
-      sp.addEventListener("pointercancel", e => { if (e.pointerId === spId) end(); });
-      sp.addEventListener("lostpointercapture", () => end());
+      const updGrip = e => {
+        const r = tg.getBoundingClientRect();
+        const frac = clamp(1 - (e.clientY - r.top) / Math.max(24, r.height), 0, 1);
+        const val = clamp(0.28 + frac * 0.72, 0.28, 1);
+        this.touch.throttle = val;
+        syncGrip(val);
+      };
+      const endGrip = () => { tgId = null; this.touch.throttle = 0; syncGrip(0); };
+      tg.addEventListener("pointerdown", e => { e.preventDefault(); AudioSys.unlock(); tgId = e.pointerId; try{tg.setPointerCapture(tgId);}catch(err){} updGrip(e); });
+      tg.addEventListener("pointermove", e => { if (e.pointerId === tgId) { e.preventDefault(); updGrip(e); } });
+      tg.addEventListener("pointerup", e => { if (e.pointerId === tgId) endGrip(); });
+      tg.addEventListener("pointercancel", e => { if (e.pointerId === tgId) endGrip(); });
+      tg.addEventListener("lostpointercapture", () => endGrip());
     }
 
-    const lp = document.getElementById("lookPad"), lk = document.getElementById("lookKnob");
-    if (lp && lk) {
-      let lpId = null, lx0 = 0, ly0 = 0;
-      const endL = () => { lpId = null; lk.style.transform = "translate(0px,0px)"; Cam.dragging = false; };
-      lp.addEventListener("pointerdown", e => {
-        e.preventDefault(); lpId = e.pointerId; lx0 = e.clientX; ly0 = e.clientY;
-        Cam.dragging = true; Cam.lookIdle = 0;
-        try{lp.setPointerCapture(lpId);}catch(err){}
-      });
-      lp.addEventListener("pointermove", e => {
-        if (e.pointerId !== lpId) return;
-        e.preventDefault();
-        const r = lp.getBoundingClientRect(), maxR = r.width * 0.34;
-        const ddx = e.clientX - lx0, ddy = e.clientY - ly0;
-        lx0 = e.clientX; ly0 = e.clientY;
-        Cam.lookYaw = clamp(Cam.lookYaw - ddx * 0.0052, -2.1, 2.1);
-        Cam.lookPitch = clamp(Cam.lookPitch + ddy * 0.0038, -0.35, 0.55);
-        Cam.lookIdle = 0;
-        let ox = e.clientX - (r.left + r.width*0.5), oy = e.clientY - (r.top + r.height*0.5);
-        const od = Math.hypot(ox, oy); if (od > maxR) { ox = ox/od*maxR; oy = oy/od*maxR; }
-        lk.style.transform = `translate(${ox.toFixed(1)}px, ${oy.toFixed(1)}px)`;
-      });
-      lp.addEventListener("pointerup", e => { if (e.pointerId === lpId) endL(); });
-      lp.addEventListener("pointercancel", e => { if (e.pointerId === lpId) endL(); });
-      lp.addEventListener("lostpointercapture", () => endL());
+    // Handlebar Steer Zone (supports both individual L/R grip hold AND continuous slide across bars!)
+    const barWrap = document.getElementById("barSteerWrap");
+    const bL = document.getElementById("btnBarLeft"), bR = document.getElementById("btnBarRight");
+    if (barWrap && bL && bR) {
+      let barId = null, startX = 0, sliding = false, pressedDir = 0;
+      const updBar = e => {
+        const r = barWrap.getBoundingClientRect();
+        const cx = r.left + r.width * 0.5;
+        if (!sliding && Math.abs(e.clientX - startX) > 10) sliding = true;
+        if (sliding) {
+          const v = clamp(-(e.clientX - cx) / Math.max(24, r.width * 0.44), -1, 1);
+          this.touch.barActive = true;
+          this.touch.barSlide = v;
+          this.touch.left = v > 0.15 ? 1 : 0;
+          this.touch.right = v < -0.15 ? 1 : 0;
+        } else {
+          const isLeft = e.clientX < cx;
+          pressedDir = isLeft ? 1 : -1;
+          this.touch.barActive = false;
+          this.touch.left = isLeft ? 1 : 0;
+          this.touch.right = isLeft ? 0 : 1;
+        }
+        bL.classList.toggle("pressed", this.touch.left > 0);
+        bR.classList.toggle("pressed", this.touch.right > 0);
+      };
+      const endBar = () => {
+        barId = null; sliding = false; pressedDir = 0;
+        this.touch.barActive = false; this.touch.barSlide = 0; this.touch.left = 0; this.touch.right = 0;
+        bL.classList.remove("pressed"); bR.classList.remove("pressed");
+      };
+      barWrap.addEventListener("pointerdown", e => { e.preventDefault(); AudioSys.unlock(); barId = e.pointerId; startX = e.clientX; sliding = false; try{barWrap.setPointerCapture(barId);}catch(err){} updBar(e); });
+      barWrap.addEventListener("pointermove", e => { if (e.pointerId === barId) { e.preventDefault(); updBar(e); } });
+      barWrap.addEventListener("pointerup", e => { if (e.pointerId === barId) endBar(); });
+      barWrap.addEventListener("pointercancel", e => { if (e.pointerId === barId) endBar(); });
+      barWrap.addEventListener("lostpointercapture", () => endBar());
     }
 
     const cv = document.getElementById("glCanvas");
@@ -5380,8 +5456,11 @@ const Input = {
 
   clear() {
     for (const k in this.keys) this.keys[k] = false;
-    for (const k in this.touch) this.touch[k] = 0;
+    for (const k in this.touch) this.touch[k] = (k === "barActive") ? false : 0;
     document.querySelectorAll(".tbtn.pressed").forEach(b => b.classList.remove("pressed"));
+    const tf = document.getElementById("throttleFill"), tp = document.getElementById("throttlePct");
+    if (tf) tf.style.height = "0%";
+    if (tp) tp.textContent = "GAS";
   },
 
   onKeyPress(code) {
@@ -5403,16 +5482,20 @@ const Input = {
 
   sample() {
     const k = this.keys, t = this.touch;
-    let thr = (k.KeyW || k.ArrowUp || t.throttle) ? 1 : 0;
-    let rbr = (k.KeyS || k.ArrowDown || t.rbrake) ? 1 : 0;
-    let fbr = (k.Space || t.fbrake) ? 1 : 0;
+    let thr = (k.KeyW || k.ArrowUp) ? 1 : clamp(t.throttle || 0, 0, 1);
+    let rbr = (k.KeyS || k.ArrowDown) ? 1 : clamp(t.rbrake || 0, 0, 1);
+    let fbr = k.Space ? 1 : clamp(t.fbrake || 0, 0, 1);
     let clu = (k.KeyG || t.clutch) ? 1 : 0;
     let nos = (k.KeyN || t.nos) ? 1 : 0;
-    let st = ((k.KeyA || k.ArrowLeft || t.left) ? 1 : 0) - ((k.KeyD || k.ArrowRight || t.right) ? 1 : 0);
+    const targetBar = t.barActive ? (t.barSlide || 0) : ((t.left ? 1 : 0) - (t.right ? 1 : 0));
+    t.steerSmooth = lerp(t.steerSmooth || 0, targetBar, 0.28);
+    if (Math.abs(targetBar) === 0 && Math.abs(t.steerSmooth) < 0.02) t.steerSmooth = 0;
+    const kbSt = ((k.KeyA || k.ArrowLeft) ? 1 : 0) - ((k.KeyD || k.ArrowRight) ? 1 : 0);
+    let st = clamp(kbSt + (t.steerSmooth || 0) + (App.touchSteerMode === "tilt" ? (t.tiltSteer || 0) : 0), -1, 1);
     let ln = ((k.ShiftLeft || k.ShiftRight || k.KeyQ || t.leanBack) ? 1 : 0)
            - ((k.KeyC || k.KeyE || k.ControlLeft || k.ControlRight || t.leanFwd) ? 1 : 0);
-    if (Math.abs(t.analogSteer || 0) > 0.08) st = clamp(st + t.analogSteer, -1, 1);
-    if (Math.abs(t.analogLean || 0) > 0.12) ln = clamp(ln + t.analogLean, -1, 1);
+    const needle = document.getElementById("barSteerNeedle");
+    if (needle) needle.style.left = (50 - st * 42) + "%";
 
     const pads = navigator.getGamepads ? navigator.getGamepads() : [];
     for (let i = 0; i < pads.length; i++) {
@@ -8495,6 +8578,7 @@ function updateHudLive() {
 
 const App = {
   screen: "title", paused: false, modal: null, touchShown: false, photoMode: false,
+  touchSteerMode: Storage.get("touchSteerMode", "bars"),
   pendingBriefAction: null, pendingNextStory: -1,
 
   init() {
@@ -8507,6 +8591,7 @@ const App = {
     Input.init();
 
     const isTouch = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
+    this.setTouchSteerMode(this.touchSteerMode === "tilt" ? "tilt" : "bars", false);
     this.setTouchUI(isTouch);
     GL.todIdx = clamp(Storage.get("todIdx", 0), 0, SKY_MOODS.length - 1);
     updateTodButtons();
@@ -8568,11 +8653,58 @@ const App = {
   },
 
   // Fixes speedometer showing a frozen speed while Garage/Pause/Photo Mode is open!
+  syncCockpitIndicators() {
+    const ks = document.getElementById("btnKillSwitch");
+    if (ks) {
+      ks.classList.toggle("off", !Bike.engineOn);
+      ks.innerHTML = Bike.engineOn ? "KILL<br>SW" : "ENG<br>OFF";
+    }
+    const nosBtn = document.getElementById("btnTouchNos");
+    if (nosBtn) nosBtn.classList.toggle("hidden", !Save.hasPart("nos"));
+  },
+
+  setTouchSteerMode(mode, persist = true) {
+    const m = (mode === "tilt") ? "tilt" : "bars";
+    this.touchSteerMode = m;
+    if (persist) Storage.set("touchSteerMode", m);
+    const lbl = "Steer: " + (m === "tilt" ? "TILT" : "BARS");
+    const bt = document.getElementById("btnTitleSteer"); if (bt) bt.textContent = lbl;
+    const bp = document.getElementById("btnPauseSteer"); if (bp) bp.textContent = lbl;
+    const bh = document.getElementById("btnTouchSteer"); if (bh) { bh.textContent = m === "tilt" ? "TILT" : "BARS"; bh.classList.toggle("pressed", m === "tilt"); }
+    const bw = document.getElementById("barSteerWrap"); if (bw) bw.classList.toggle("hidden", m === "tilt");
+    const tr = document.getElementById("tiltSteerReadout"); if (tr) tr.classList.toggle("hidden", m !== "tilt");
+    if (m === "tilt") {
+      if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+        DeviceOrientationEvent.requestPermission().then(res => { if (res === "granted") this.enableTiltListener(); }).catch(() => {});
+      } else {
+        this.enableTiltListener();
+      }
+    } else {
+      Input.touch.tiltSteer = 0;
+    }
+  },
+
+  enableTiltListener() {
+    if (Input.tiltListening) return;
+    Input.tiltListening = true;
+    window.addEventListener("deviceorientation", e => {
+      if (App.touchSteerMode !== "tilt" || e.gamma == null || e.beta == null) return;
+      const ang = (window.screen && window.screen.orientation && window.screen.orientation.angle) || 0;
+      let rollDeg = ang === 90 ? e.beta : (ang === -90 || ang === 270 ? -e.beta : e.gamma);
+      const dead = 4.0, full = 26.0;
+      if (Math.abs(rollDeg) <= dead) Input.touch.tiltSteer = 0;
+      else Input.touch.tiltSteer = clamp(-(Math.sign(rollDeg) * (Math.abs(rollDeg) - dead)) / (full - dead), -1, 1);
+    });
+  },
+
   syncHudVisibility() {
     const showHud = (this.screen === "play" && !this.paused && !this.modal && !this.photoMode);
+    const touchVisible = !!(showHud && this.touchShown);
     document.getElementById("hud").classList.toggle("hidden", !showHud);
-    document.getElementById("touchLayer").classList.toggle("hidden", !showHud || !this.touchShown);
-    if (!showHud) document.getElementById("speedVal").textContent = "0";
+    document.getElementById("touchLayer").classList.toggle("hidden", !touchVisible);
+    document.body.classList.toggle("touch-ui", touchVisible);
+    if (showHud) this.syncCockpitIndicators();
+    else document.getElementById("speedVal").textContent = "0";
   },
 
   togglePhotoMode(force) {
@@ -8673,6 +8805,10 @@ const App = {
     on("btnPauseTod", () => this.cycleTimeOfDay());
     on("btnTitleTouch", () => this.setTouchUI(!this.touchShown));
     on("btnTouchHud", () => this.setTouchUI(!this.touchShown));
+    const flipSteer = () => this.setTouchSteerMode(this.touchSteerMode === "tilt" ? "bars" : "tilt", true);
+    on("btnTitleSteer", flipSteer);
+    on("btnPauseSteer", flipSteer);
+    on("btnTouchSteer", flipSteer);
     on("btnBikesHud", () => this.openGarage(true));
     on("btnCamHud", () => { Cam.mode = (Cam.mode + 1) % 3; showCallout(["CHASE FAR","CHASE CLOSE","VISOR VIEW"][Cam.mode]); });
     on("btnPauseHud", () => this.setPaused(true, "Paused"));
