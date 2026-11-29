@@ -121,63 +121,83 @@
     $('yesterday-bar').innerHTML = yg ? '<span>Yesterday’s pick:</span> <a class="yesterday-link" href="' + esc(yg.route) + '" data-play="' + esc(yg.id) + '">' + esc(title(yg)) + '</a>' : '';
   }
 
-  /* ---- hero clip motion: muted, visible-only, off for reduced motion / Calm / low-tier ---- */
-  const isLowTier = () => {
-    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    if (conn && (conn.saveData || /(^|-)2g$/i.test(conn.effectiveType || ''))) return true;
-    if (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-data: reduce)').matches) return true;
-    if (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 2) return true;
-    if (coarse() && typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4) return true;
-    return false;
-  };
+  /* ---- hero showcase inline video player (zero pre-click download; explicit user toggle) ---- */
   function initHeroMotion() {
-    const media = $('hero-media');
-    if (!media) return;
-    const videoSrc = media.dataset.heroVideo, posterSrc = media.dataset.heroPoster || '';
-    if (!videoSrc) return;
-    let inView = false, video = null;
-    const canPlay = () => !reducedMotion() && !document.documentElement.classList.contains('calm') && !isLowTier();
-    heroTeardown = () => {
-      if (!video) return;
-      video.pause();
-      video.removeAttribute('src');
-      video.load();
-      video.remove();
-      video = null;
-    };
-    heroSync = () => {
-      if (!canPlay()) { heroTeardown(); return; }
-      if (!inView || document.hidden) { if (video) video.pause(); return; }
-      if (!video) {
-        video = document.createElement('video');
-        video.muted = true;
-        video.defaultMuted = true;
-        video.loop = true;
-        video.playsInline = true;
-        video.preload = 'metadata';
-        if (posterSrc) video.poster = posterSrc;
-        video.setAttribute('aria-hidden', 'true');
-        video.setAttribute('tabindex', '-1');
-        video.addEventListener('error', heroTeardown, {once: true});
-        video.src = videoSrc;
-        media.append(video);
+    const cards = [...document.querySelectorAll('#hero-section .hero-card')];
+    if (!cards.length) return;
+    let activeCard = null, activeVideo = null, activeBtn = null;
+    const statusEl = $('hero-media-status');
+    const stopActive = restoreFocus => {
+      if (activeVideo) {
+        activeVideo.pause();
+        activeVideo.removeAttribute('src');
+        activeVideo.load();
+        activeVideo.remove();
+        activeVideo = null;
       }
-      video.play().catch(() => {});
+      if (activeCard) {
+        activeCard.classList.remove('is-playing');
+        const m = activeCard.querySelector('.hero-media');
+        if (m) m.classList.remove('is-playing');
+        activeCard = null;
+      }
+      if (activeBtn) {
+        activeBtn.setAttribute('aria-expanded', 'false');
+        const lbl = activeBtn.querySelector('span');
+        if (lbl) lbl.textContent = 'Watch clip';
+        if (restoreFocus && activeBtn.isConnected) activeBtn.focus();
+        activeBtn = null;
+      }
+      if (statusEl) statusEl.textContent = '';
     };
-    if (typeof IntersectionObserver === 'function') {
-      new IntersectionObserver(entries => {
-        for (const entry of entries) inView = entry.isIntersecting && entry.intersectionRatio >= 0.25;
-        heroSync();
-      }, {threshold: [0, 0.25, 0.5]}).observe(media);
-    } else {
-      inView = true;
-      heroSync();
-    }
+    heroTeardown = () => stopActive(false);
+    heroSync = () => { if (document.hidden) stopActive(false); };
+    const startCard = (card, btn) => {
+      const media = card.querySelector('.hero-media');
+      if (!media || !media.dataset.heroVideo) return;
+      if (activeCard === card) { stopActive(true); return; }
+      stopActive(false);
+      const v = document.createElement('video');
+      v.controls = true;
+      v.playsInline = true;
+      v.muted = true;
+      v.defaultMuted = true;
+      v.loop = true;
+      v.preload = 'auto';
+      if (media.dataset.heroPoster) v.poster = media.dataset.heroPoster;
+      const ttl = (card.querySelector('.hero-title') || {}).textContent || 'Game';
+      v.setAttribute('aria-label', ttl + ' gameplay preview');
+      v.addEventListener('error', () => {
+        if (activeCard === card) {
+          stopActive(false);
+          if (statusEl) statusEl.textContent = 'Clip unavailable right now. Use Play to launch the game.';
+        }
+      }, {once: true});
+      v.src = media.dataset.heroVideo;
+      media.append(v);
+      card.classList.add('is-playing');
+      media.classList.add('is-playing');
+      if (btn) {
+        btn.setAttribute('aria-expanded', 'true');
+        const lbl = btn.querySelector('span');
+        if (lbl) lbl.textContent = 'Stop clip';
+      }
+      activeCard = card; activeVideo = v; activeBtn = btn || null;
+      if (statusEl) statusEl.textContent = ttl + ' gameplay clip playing.';
+      v.play().catch(() => {});
+    };
+    cards.forEach(card => {
+      const media = card.querySelector('.hero-media'), btn = card.querySelector('.hero-clip-btn');
+      if (!media || !media.dataset.heroVideo) return;
+      if (btn) {
+        btn.hidden = false;
+        btn.addEventListener('click', () => startCard(card, btn));
+      }
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && activeCard === card) { e.preventDefault(); stopActive(true); }
+      });
+    });
     document.addEventListener('visibilitychange', heroSync);
-    if (typeof matchMedia === 'function') {
-      const mq = matchMedia('(prefers-reduced-motion: reduce)');
-      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', heroSync);
-    }
   }
 
   /* ---- moods: primary matches first, then secondary; kept in #mood= ---- */
@@ -316,7 +336,7 @@
   function shareUrl(g) { const u = new URL(location.href); u.search = ''; u.hash = ''; u.searchParams.set('game', g.id); return u.href; }
   function openInfo(g, trigger) {
     if (!g || typeof dialog.showModal !== 'function') return;
-    stopMedia(); activeGame = g; returnFocus = trigger || returnFocus;
+    heroTeardown(); stopMedia(); activeGame = g; returnFocus = trigger || returnFocus;
     $('dialog-title').textContent = title(g); $('dialog-kind').textContent = g.group === 'games' && moods.get(d(g).primary) ? moods.get(d(g).primary).label : 'Lesson activity';
     $('dialog-description').textContent = g.description + (g.chapter ? ' New chapter: ' + g.chapter + '.' : '');
     const facts = g.details || {};
