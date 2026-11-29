@@ -69,7 +69,7 @@
       + (extra.today ? '<span class="today-ribbon">Today</span>' : '')
       + (x.keysOnly ? '<span class="kb-badge" data-needs-keyboard' + (coarse() ? '' : ' hidden') + '>' + KEYS_ICON + '<span>Needs keyboard</span></span>' : '') + '</span>'
       + '<span class="card-body"><span class="card-head"><span class="card-title">' + esc(title(g)) + '</span><span class="play-tri" aria-hidden="true">' + TRI + '</span></span>'
-      + '<span class="card-hook">' + esc(x.hook) + '</span></span></a>'
+      + '<span class="card-hook">' + esc(x.hook) + '</span>' + (x.time ? '<span class="card-time">' + esc(x.time) + '</span>' : '') + '</span></a>'
       + '<button type="button" class="fav-btn" data-favourite="' + esc(g.id) + '" aria-pressed="' + String(favourites.includes(g.id)) + '" aria-label="Save ' + esc(title(g)) + '">' + HEART + '</button></article>';
   }
   function bindImages(root) {
@@ -338,7 +338,7 @@
     if (!g || typeof dialog.showModal !== 'function') return;
     heroTeardown(); stopMedia(); activeGame = g; returnFocus = trigger || returnFocus;
     $('dialog-title').textContent = title(g); $('dialog-kind').textContent = g.group === 'games' && moods.get(d(g).primary) ? moods.get(d(g).primary).label : 'Lesson activity';
-    $('dialog-description').textContent = g.description + (g.chapter ? ' New chapter: ' + g.chapter + '.' : '');
+    $('dialog-description').textContent = (d(g).blurb || g.description) + (g.chapter ? ' New chapter: ' + g.chapter + '.' : '');
     const facts = g.details || {};
     $('dialog-mood').hidden = !g.moodReason; $('dialog-mood').textContent = g.moodReason || '';
     const usefulInstructions = g.instructions && !/Player modes|Command one campaign|Single pilot|Source documents|Same-device|Two players on one device/.test(g.instructions);
@@ -355,7 +355,11 @@
     const editions = $('dialog-editions'), members = (g.editions || []).map(id => byId.get(id)).filter(Boolean);
     editions.hidden = members.length < 2;
     editions.querySelector('ul').innerHTML = members.map(m => '<li' + (m.id === g.id ? ' aria-current="true"' : '') + '><button type="button" class="btn edition-open" data-edition="' + esc(m.id) + '">' + esc(title(m)) + '</button><a class="btn btn-primary play small" data-play="' + esc(m.id) + '" href="' + esc(m.route) + '">Play<span class="sr-only"> ' + esc(title(m)) + '</span></a></li>').join('');
-    const lines = g.whatYouDo || [], pills = (g.inputs || []).map(i => '<span class="chip pill-input">' + esc(i) + '</span>').join('') + (bandLabel(g) ? '<span class="chip pill-session">' + esc(bandLabel(g)) + '</span>' : '');
+    // Shelf notes (shelf.json): three first-30-seconds steps and a time badge replace the catalogue lines when present.
+    const first30 = d(g).first30 || [], lines = first30.length ? first30 : g.whatYouDo || [];
+    const timePill = d(g).time ? '<span class="chip pill-time">' + esc(d(g).time) + '</span>' : (bandLabel(g) ? '<span class="chip pill-session">' + esc(bandLabel(g)) + '</span>' : '');
+    const pills = (g.inputs || []).map(i => '<span class="chip pill-input">' + esc(i) + '</span>').join('') + timePill;
+    $('dialog-what-title').textContent = first30.length ? 'Your first 30 seconds' : 'What you do';
     $('dialog-what-you-do').hidden = !lines.length;
     $('dialog-what-list').innerHTML = lines.map(l => '<li>' + esc(l) + '</li>').join('');
     $('dialog-inputs').innerHTML = lines.length ? pills : '';
