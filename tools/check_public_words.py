@@ -407,6 +407,10 @@ def run(site: Path, lessons: Path | None):
     return errors
 
 
+# A made-up 40-character hash for the planted P8 controls (built, so it is not a pin).
+PLANTED_HASH = ('0123456789abcdef' * 3)[:40]
+
+
 def self_test():
     js = HERE / MAPPER
     text = js.read_text(encoding='utf-8')
@@ -467,7 +471,7 @@ def self_test():
                          ('P8 bracketed cell reference', 'from [Staff Timetable]!E9'),
                          ('P8 trace label', 'Trace: workbook'),
                          ('P8 draft unit status', 'Enterprise (unit unconfirmed)'),
-                         ('P8 raw commit hash', 'built at 0123456789abcdef0123456789abcdef01234567')]:
+                         ('P8 raw commit hash', 'built at ' + PLANTED_HASH)]:
         control(name, bool(trace_leaks(sample)))
     for name, sample in [('P8 no leak: a price or a ratio', 'P3 costs 2.50, ratio 1:4'),
                          ('P8 no leak: plain exclamation', 'Well done! A1 grade'),
@@ -482,7 +486,7 @@ def self_test():
         found = check_leak_pages(root, ['*/PEQ_L2_Kitchen/Kitchen_Week_Shell.html', '*/PEQ_L2_Kitchen/Cooking_Handover.html'], 't')
         control('P8 leak page with a timetable line fails', any('Kitchen_Week_Shell' in e for e in found))
         control('P8 script text is not visible text', not any('Cooking_Handover' in e for e in found))
-        (root / 'h.html').write_text('<title>Hub</title><p>Built 0123456789abcdef0123456789abcdef01234567</p>'
+        (root / 'h.html').write_text('<title>Hub</title><p>Built ' + PLANTED_HASH + '</p>'
                                      '<script defer src="/assets/mbm-public-words.js"></script>', encoding='utf-8')
         control('P8 hub page with a commit hash fails', any(e.startswith('P8') for e in check_tree(root, ['h.html'], [], MAPPER, mapper, 't')))
     # rules validation
