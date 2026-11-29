@@ -61,7 +61,7 @@ class Page(HTMLParser):
         self.main_first_id = None
         self.h1_count = 0
         self.skip_href = None
-        self.hero = {'hrefs': [], 'img_alt': None, 'text': ''}
+        self.hero = {'hrefs': [], 'img_alt': None, 'img_alts': [], 'text': ''}
         self.in_start = self.in_trust = 0
         self.start = []          # Start here cards: {'id','hrefs'}
         self.trust_hrefs = []    # Play links inside the Safe for schools strip (there must be none)
@@ -103,8 +103,10 @@ class Page(HTMLParser):
             self.start.append({'id': a['data-start'], 'hrefs': []})
         if a.get('id') == 'classroom':
             self.in_class = len(self.stack)
-        if self.in_hero and tag == 'img' and self.hero['img_alt'] is None:
-            self.hero['img_alt'] = a.get('alt')
+        if self.in_hero and tag == 'img':
+            if self.hero['img_alt'] is None:
+                self.hero['img_alt'] = a.get('alt')
+            self.hero['img_alts'].append(a.get('alt'))
         if 'data-card' in a and self.in_grid:
             self.cards.append({'id': a['data-card'], 'games': a.get('data-games', ''), 'mood': a.get('data-mood', ''), 'hrefs': []})
         if 'data-activity' in a:
@@ -272,10 +274,25 @@ def limbs(page: dict, out: Path, manifest: list, discovery: dict, moods: dict) -
         if not b or b['count'] != str(n) or b['aria'] != m['label'] + ', ' + str(n) + ' games':
             errors.append('mood count is not derived: ' + m['id'])
 
-    # 5. Hero of the week: hero-week.json valid, first in <main>, single <h1>, skip target, alt text, no date
+    # 5. Hero of the week (and optional companion showcase): hero-week.json valid, first in <main>, single <h1>, skip target, alt text, no date
     hero_spec_path = Path(__file__).resolve().with_name('hero-week.json')
     hero_spec = json.loads(hero_spec_path.read_text(encoding='utf-8')) if hero_spec_path.is_file() else None
     hero = page.get('hero') or {}
+    def _find_hero_row(slug):
+        hm = [
+            g for g in catalogue if slug and (
+                g['id'] == slug or g['id'].removeprefix('game-') == slug
+                or key(g['route']) == key(slug)
+                or ('/' not in key(g['route']).lstrip('/') and key(g['route']).lstrip('/') == slug)
+            )
+        ]
+        if not hm:
+            hm = [
+                g for g in catalogue if slug and spec.get(key(g['route']), {}).get('picture', '').startswith('/assets/play2/covers/')
+                and Path(spec[key(g['route'])]['picture']).stem == slug
+            ]
+        return hm[0] if len(hm) == 1 else None
+
     if not isinstance(hero_spec, dict):
         errors.append('hero-week.json missing or invalid')
     else:
@@ -284,21 +301,23 @@ def limbs(page: dict, out: Path, manifest: list, discovery: dict, moods: dict) -
         week = str(hero_spec.get('week') or '').strip()
         if not line or len(line) > 90:
             errors.append('hero-week.json line is empty or over 90 characters')
-        hero_matches = [
-            g for g in catalogue if slug and (
-                g['id'] == slug or g['id'].removeprefix('game-') == slug
-                or key(g['route']) == key(slug)
-                or ('/' not in key(g['route']).lstrip('/') and key(g['route']).lstrip('/') == slug)
-            )
-        ]
-        if not hero_matches:
-            hero_matches = [
-                g for g in catalogue if slug and spec.get(key(g['route']), {}).get('picture', '').startswith('/assets/play2/covers/')
-                and Path(spec[key(g['route'])]['picture']).stem == slug
-            ]
-        hero_row = hero_matches[0] if len(hero_matches) == 1 else None
+        hero_row = _find_hero_row(slug)
         if not hero_row:
             errors.append('hero-week.json slug is not a live Play game: ' + slug)
+        comp_row = None
+        comp_spec = hero_spec.get('companion')
+        if comp_spec is not None:
+            if not isinstance(comp_spec, dict):
+                errors.append('hero-week.json companion is invalid')
+            else:
+                cslug = str(comp_spec.get('slug') or '').strip()
+                cline = str(comp_spec.get('line') or '').strip()
+                clabel = str(comp_spec.get('label') or '').strip()
+                if not cline or len(cline) > 90 or not clabel or len(clabel) > 32:
+                    errors.append('hero-week.json companion line or label invalid')
+                comp_row = _find_hero_row(cslug)
+                if not comp_row or (hero_row and comp_row['id'] == hero_row['id']):
+                    errors.append('hero-week.json companion slug is not a distinct live Play game: ' + cslug)
         if page.get('main_first_id') != 'hero-section':
             errors.append('hero section is not the first child in <main>')
         if page.get('h1_count') != 1:
@@ -306,11 +325,14 @@ def limbs(page: dict, out: Path, manifest: list, discovery: dict, moods: dict) -
         if page.get('skip_href') != '#hero-section':
             errors.append('skip link does not target #hero-section')
         hero_hrefs = hero.get('hrefs') or []
-        if len(hero_hrefs) != 1 or not on_disk(out, hero_hrefs[0]):
-            errors.append('hero section does not hold one valid Play href on disk')
-        elif hero_row and key(hero_hrefs[0]) != key(hero_row['route']):
+        expected_rows = [hero_row] + ([comp_row] if comp_row else [])
+        expected_hrefs = [r['route'] for r in expected_rows if r]
+        if len(hero_hrefs) != len(expected_rows) or not all(on_disk(out, h) for h in hero_hrefs):
+            errors.append('hero section does not hold valid Play hrefs on disk')
+        elif len(expected_hrefs) == len(hero_hrefs) and [key(h) for h in hero_hrefs] != [key(h) for h in expected_hrefs]:
             errors.append('hero Play href does not match hero-week.json slug')
-        if not (hero.get('img_alt') or '').strip():
+        alts = hero.get('img_alts') if hero.get('img_alts') is not None else [hero.get('img_alt')]
+        if not (hero.get('img_alt') or '').strip() or len(alts) != len(expected_rows) or any(not (a or '').strip() for a in alts):
             errors.append('hero image is missing alt text')
         if week and week in (hero.get('text') or ''):
             errors.append('hero section leaks week date text')
@@ -377,8 +399,9 @@ def self_test(page, out, manifest, discovery, moods):
     bites('hero-not-first', lambda p, m: p.__setitem__('main_first_id', 'pick-section'), 'not the first child')
     bites('two-h1s', lambda p, m: p.__setitem__('h1_count', 2), 'exactly one <h1>')
     bites('hero-broken-href', lambda p, m: p['hero']['hrefs'].__setitem__(0, '/no-such-game/'), 'valid Play href')
-    bites('hero-missing-alt', lambda p, m: p['hero'].__setitem__('img_alt', ''), 'missing alt text')
-    bites('hero-date-leak', lambda p, m: p['hero'].__setitem__('text', '2026-11-23'), 'leaks week date')
+    bites('hero-missing-alt', lambda p, m: (p['hero'].__setitem__('img_alt', ''), p['hero'].__setitem__('img_alts', ['' for _ in (p['hero'].get('img_alts') or [''])])), 'missing alt text')
+    hero_week_val = json.loads(Path(__file__).resolve().with_name('hero-week.json').read_text(encoding='utf-8')).get('week', '2026-11-23')
+    bites('hero-date-leak', lambda p, m: p['hero'].__setitem__('text', hero_week_val), 'leaks week date')
     bites('trust-strip-moved', lambda p, m: p.__setitem__('main_ids', [i for i in p['main_ids'] if i != 'trust-strip']), 'straight under the game of the week')
     bites('trust-strip-play-link', lambda p, m: p['trust_hrefs'].append(p['cards'][0]['hrefs'][0]), 'carries a Play link')
     bites('start-after-moods', lambda p, m: p.__setitem__('main_ids', [i for i in p['main_ids'] if i != 'start-section'] + ['start-section']), 'between More to play')

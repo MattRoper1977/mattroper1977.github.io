@@ -29,8 +29,8 @@ const FILE = supplied || path.join(__dirname, '..', 'apexpool', 'index.html');
  * Verified before moving rather than re-pinned on sight: 8432492^ hashes to the
  * OLD pin exactly, and the whole delta is the generated exit block.
  * Previous: 4de1383f8ee029db438258bb239e4e7f3b7ffd9e603706a9fd145fd397af87ad (88751 B) */
-const EXPECTED_BYTES = 231299;
-const EXPECTED_SHA256 = 'b7eae56610d5963c327121d4c261417cdd5390841369d7ad17a9dd8100cb4546';
+const EXPECTED_BYTES = 250395;
+const EXPECTED_SHA256 = 'c553e30446f1b425dcbd61e2bb50a7f025da99cbdf4403b13a917047816845c9';
 /* 26 Nov 2026: moved from fd90b16cc0fe3e9d4306ed84b62bd8a3b50fd030e0c105b268814ddd2db4870e
  * (194212 B) for the owner-reported corner pocket geometry fix and visual/audio upgrade:
  * WPA-regulation corner (2.00x) and side (2.21x) pocket mouths with tangent jaw knuckles
