@@ -513,8 +513,8 @@ def refresh(output, review=False, source_revisions=None):
     template = (HERE/'index.html').read_text()
     # Use the exact supplied mark approved by the user, with a checked file hash.
     brand = read('brand.json', {})
-    if not review and (brand.get('status') not in {'verified-original', 'user-approved'} or len(clips_by_route) != 6):
-        raise ValueError('Play release held: verified approved logo and six accepted fresh clips are required. Use the isolated review entrypoint for unfinished work.')
+    if not review and (brand.get('status') not in {'verified-original', 'user-approved'} or len(clips_by_route) < 6):
+        raise ValueError('Play release held: verified approved logo and at least six accepted fresh clips are required. Use the isolated review entrypoint for unfinished work.')
     logo = ''
     footer_logo = ''
     if brand.get('status') in {'verified-original', 'user-approved'}:
@@ -537,7 +537,13 @@ def refresh(output, review=False, source_revisions=None):
     classroom = ''.join(activity_item(r) for r in activities)
     hero_data = {'id': hero['row']['id'], 'slug': hero['slug']}
     if hero['video']:
-        hero_data.update(video=hero['video'], poster=hero['poster'])
+        hero_data.update(video=hero['video'], poster=hero['poster'], duration=hero['duration'])
+    if hero.get('companion'):
+        c = hero['companion']
+        comp_data = {'id': c['row']['id'], 'slug': c['slug']}
+        if c['video']:
+            comp_data.update(video=c['video'], poster=c['poster'], duration=c['duration'])
+        hero_data['companion'] = comp_data
     data = {'counts': counts, 'catalogue': len(games), 'genres': [{'name': g, 'count': genre_counts[g]} for g in genres],
             'bandLabels': {b: band_labels[b] for b in sorted({r['sessionBand'] for r in games if r.get('sessionBand')})},
             'series': series, 'moods': [{'id': m['id'], 'label': m['label'], 'icon': m['icon'], 'count': mood_counts[m['id']]} for m in discovery['moods']],
@@ -571,7 +577,7 @@ def refresh(output, review=False, source_revisions=None):
             'staff_on_page':0,
             'updated_rail':[r['id'] for r in sorted([r for r in rows if r.get('updated')], key=lambda r: r['updated']['date'], reverse=True)],
             'line_sources':dict(Counter(r['lineSource'] for r in rows)),
-            'hero':{'slug':hero['slug'],'id':hero['row']['id'],'has_clip':bool(hero['video'])},
+            'hero':{'slug':hero['slug'],'id':hero['row']['id'],'has_clip':bool(hero['video']),'companion':(hero['companion']['slug'] if hero.get('companion') else None)},
             'start_here':start_ids,
             'changed_game_payloads':0,'canonical_origin':ORIGIN,'shared_runtime_changed':False,
             'omitted_discovery':omitted_discovery}
@@ -758,26 +764,10 @@ def activity_item(row):
             '<span class="activity-name">' + esc(shown_title(row)) + '</span><span class="activity-sub">Lesson activity</span></a></li>')
 
 
-def hero_week_join(games, discovery_rows, target, path=None):
-    """Validate hero-week.json against the live Play catalogue and emitted covers/clips."""
-    spec_path = Path(path) if path is not None else HERO_WEEK
-    if not spec_path.is_file():
-        raise ValueError('hero-week.json is missing')
-    raw = json.loads(spec_path.read_text(encoding='utf-8'))
-    if not isinstance(raw, dict):
-        raise ValueError('hero-week.json must be a JSON object')
-    week = raw.get('week')
-    if not isinstance(week, str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', week):
-        raise ValueError('hero-week.json week must be an ISO YYYY-MM-DD date')
-    try:
-        date.fromisoformat(week)
-    except ValueError as err:
-        raise ValueError('hero-week.json week is not a valid calendar date: ' + week) from err
-    slug = raw.get('slug')
-    if not isinstance(slug, str) or not slug.strip():
+def _resolve_hero_entry(live_games, discovery_rows, target, slug, line):
+    slug = str(slug or '').strip()
+    if not slug:
         raise ValueError('hero-week.json slug must be a non-empty string')
-    slug = slug.strip()
-    live_games = [r for r in games if r.get('group', 'games') == 'games']
     matches = []
     for r in live_games:
         rk = key(r['route'])
@@ -795,7 +785,6 @@ def hero_week_join(games, discovery_rows, target, path=None):
     if len(matches) != 1:
         raise ValueError('hero-week.json slug is not a live Play game: ' + slug)
     row = matches[0]
-    line = raw.get('line')
     if not isinstance(line, str) or not line.strip():
         raise ValueError('hero-week.json line must be a non-empty string')
     line = line.strip()
@@ -812,42 +801,97 @@ def hero_week_join(games, discovery_rows, target, path=None):
     m = row.get('media') or {}
     video = m.get('video') or ''
     poster = m.get('poster') or ''
+    duration = int(round(m.get('duration_seconds') or 0))
     has_clip = bool(video and poster and (target / video.lstrip('/')).is_file() and (target / poster.lstrip('/')).is_file())
     if has_clip:
         still, still_kind = poster, 'poster'
     else:
-        still, video, poster = cover, '', ''
+        still, video, poster, duration = cover, '', '', 0
         still_kind = d.get('pictureKind') or 'cover'
     return {
         'slug': slug, 'row': row, 'discovery': d, 'line': line,
         'cover': cover, 'still': still, 'still_kind': still_kind,
-        'video': video, 'poster': poster,
+        'video': video, 'poster': poster, 'duration': duration,
     }
 
 
-def hero_section(hero):
-    """Render the static PLAY-D5 Game-of-the-week hero block as the first child of <main>."""
-    row = hero['row']
-    d = hero['discovery']
+def hero_week_join(games, discovery_rows, target, path=None):
+    """Validate hero-week.json against the live Play catalogue and emitted covers/clips."""
+    spec_path = Path(path) if path is not None else HERO_WEEK
+    if not spec_path.is_file():
+        raise ValueError('hero-week.json is missing')
+    raw = json.loads(spec_path.read_text(encoding='utf-8'))
+    if not isinstance(raw, dict):
+        raise ValueError('hero-week.json must be a JSON object')
+    week = raw.get('week')
+    if not isinstance(week, str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', week):
+        raise ValueError('hero-week.json week must be an ISO YYYY-MM-DD date')
+    try:
+        date.fromisoformat(week)
+    except ValueError as err:
+        raise ValueError('hero-week.json week is not a valid calendar date: ' + week) from err
+    live_games = [r for r in games if r.get('group', 'games') == 'games']
+    primary = _resolve_hero_entry(live_games, discovery_rows, target, raw.get('slug'), raw.get('line'))
+    companion = None
+    comp_raw = raw.get('companion')
+    if comp_raw is not None:
+        if not isinstance(comp_raw, dict):
+            raise ValueError('hero-week.json companion must be an object')
+        label = comp_raw.get('label')
+        if not isinstance(label, str) or not label.strip() or len(label.strip()) > 32 or '<' in label or '>' in label or HERO_DATE_RE.search(label):
+            raise ValueError('hero-week.json companion label is invalid')
+        companion = _resolve_hero_entry(live_games, discovery_rows, target, comp_raw.get('slug'), comp_raw.get('line'))
+        if companion['row']['id'] == primary['row']['id']:
+            raise ValueError('hero-week.json companion must differ from primary slug')
+        companion['label'] = label.strip()
+    primary['companion'] = companion
+    return primary
+
+
+def _hero_card_html(entry, is_primary=True):
+    row = entry['row']
+    d = entry['discovery']
     title = shown_title(row)
-    if hero['still_kind'] == 'poster':
+    if entry['still_kind'] == 'poster':
         alt = title + ' gameplay preview'
-    elif hero['still_kind'] == 'cover':
+    elif entry['still_kind'] == 'cover':
         alt = title + ' cover'
     else:
         alt = title + ' game screen'
-    media_attrs = (' data-hero-video="' + esc(hero['video']) + '" data-hero-poster="' + esc(hero['poster']) + '"') if hero['video'] else ''
-    return ('<section class="sec hero-sec" id="hero-section" aria-labelledby="hero-title" tabindex="-1">'
-            '<div class="hero-card" data-hero="' + esc(row['id']) + '" data-mood="' + esc(d.get('primary', '')) + '">'
-            '<div class="hero-media" id="hero-media"' + media_attrs + '>'
-            '<img src="' + esc(hero['still']) + '" alt="' + esc(alt) + '" width="640" height="360" loading="eager" fetchpriority="high" decoding="async">'
-            '<span class="thumb-title" aria-hidden="true">' + esc(title) + '</span></div>'
+    sfx = '' if is_primary else '-companion'
+    media_id = 'hero-media' + sfx
+    label_id = 'hero-label' if is_primary else 'hero-companion-label'
+    title_id = 'hero-title' if is_primary else 'hero-companion-title'
+    line_id = 'hero-line' if is_primary else 'hero-companion-line'
+    play_id = 'hero-play' if is_primary else 'hero-companion-play'
+    clip_id = 'hero-clip-btn' if is_primary else 'hero-companion-clip-btn'
+    label_text = 'Game of the week' if is_primary else entry.get('label', 'Featured showcase')
+    tag = 'h1' if is_primary else 'h2'
+    role_cls = 'hero-card-primary' if is_primary else 'hero-card-companion'
+    media_attrs = (' data-hero-video="' + esc(entry['video']) + '" data-hero-poster="' + esc(entry['poster']) + '"') if entry['video'] else ''
+    clip_pill = ('<span class="hero-clip-pill" aria-hidden="true">' + TRI + '<span>' + str(entry['duration'] or 16) + 's clip</span></span>') if entry['video'] else ''
+    clip_btn = ('<button type="button" class="btn btn-sec hero-clip-btn" id="' + clip_id + '" data-hero-clip="' + esc(row['id']) + '" aria-controls="' + media_id + '" aria-expanded="false" hidden>' + TRI + '<span>Watch clip</span></button>') if entry['video'] else ''
+    return ('<article class="hero-card ' + role_cls + '" data-hero="' + esc(row['id']) + '" data-mood="' + esc(d.get('primary', '')) + '">'
+            '<div class="hero-media" id="' + media_id + '"' + media_attrs + '>'
+            '<img src="' + esc(entry['still']) + '" alt="' + esc(alt) + '" width="640" height="360" loading="eager" fetchpriority="high" decoding="async">'
+            + clip_pill + '<span class="thumb-title" aria-hidden="true">' + esc(title) + '</span></div>'
             '<div class="hero-body">'
-            '<p class="hero-label" id="hero-label">Game of the week</p>'
-            '<h1 class="hero-title" id="hero-title">' + esc(title) + '</h1>'
-            '<p class="hero-line" id="hero-line">' + esc(hero['line']) + '</p>'
-            '<div class="hero-actions"><a class="btn btn-primary hero-play" id="hero-play" href="' + esc(row['route']) + '" data-play="' + esc(row['id']) + '" aria-label="Play ' + esc(title) + '">' + TRI + '<span>Play</span></a></div>'
-            '</div></div></section>')
+            '<p class="hero-label' + ('' if is_primary else ' hero-label-companion') + '" id="' + label_id + '">' + esc(label_text) + '</p>'
+            '<' + tag + ' class="hero-title" id="' + title_id + '">' + esc(title) + '</' + tag + '>'
+            '<p class="hero-line" id="' + line_id + '">' + esc(entry['line']) + '</p></div>'
+            '<div class="hero-actions"><a class="btn btn-primary hero-play" id="' + play_id + '" href="' + esc(row['route']) + '" data-play="' + esc(row['id']) + '" aria-label="Play ' + esc(title) + '">' + TRI + '<span>Play</span></a>'
+            + clip_btn + '</div>'
+            '</article>')
+
+
+def hero_section(hero):
+    """Render the static PLAY-D5 top showcase block (single or dual spotlight) as first child of <main>."""
+    comp = hero.get('companion')
+    cards = _hero_card_html(hero, is_primary=True) + (_hero_card_html(comp, is_primary=False) if comp else '')
+    duo_cls = 'hero-duo hero-duo-2' if comp else 'hero-duo hero-duo-1'
+    return ('<section class="sec hero-sec" id="hero-section" aria-labelledby="hero-title" tabindex="-1">'
+            '<div class="' + duo_cls + '">' + cards + '</div>'
+            '<p class="sr-only" id="hero-media-status" aria-live="polite"></p></section>')
 
 if __name__ == '__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--output',required=True,type=Path);ap.add_argument('--review',action='store_true');args=ap.parse_args()
