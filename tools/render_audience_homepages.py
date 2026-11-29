@@ -222,7 +222,11 @@ def scripts(audience: dict[str, Any] | None = None) -> str:
             '<script defer src="/assets/mbm-audience.js"></script>'
             '<script defer src="/assets/mbm-search.js"></script>'
             '<script defer src="/assets/mbm-recent.js"></script>'
-            '<script defer src="/assets/mbm-platform.js"></script>')
+            '<script defer src="/assets/mbm-platform.js"></script>'
+            # Public words on catalogue text (BASE/TRACK/SUMMIT, general words
+            # for names); see assets/mbm-public-words.js and
+            # tools/check_public_words.py.
+            '<script defer src="/assets/mbm-public-words.js"></script>')
     if audience is not None and not audience.get("adultFeatures"):
         base += '<script defer src="/assets/mbm-pupil-search.js"></script>'
     return base
