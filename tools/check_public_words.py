@@ -22,7 +22,15 @@ What fails (exit 1):
   P4  a catalogue record's shown text would still show one after the mapping;
   P5  the Python and browser mappers disagree on the parity vectors (node);
   P6  a Lessons copy of the mapper differs from the Site copy;
-  P7  the rules block is malformed or a name key is not 16 hex characters.
+  P7  the rules block is malformed or a name key is not 16 hex characters;
+  P8  a working-file trace shows on a public page or shown record (after the
+      mapping): a timetable period with a clock time, a spreadsheet cell
+      reference ('Sheet'!C51, [Sheet]!E9), a "Trace:" label, "(unit
+      unconfirmed)" or a raw 40-character commit hash. Checked on the hub
+      pages, the shown catalogue records and LEAK_PAGES (pages already fixed).
+
+  --leak-census prints P8 counts over every tracked public HTML page without
+  failing, for planning a wider sweep.
 
 Usage:
   python3 tools/check_public_words.py                 # Site checkout (cwd)
@@ -66,11 +74,28 @@ SITE_DATA = [
     'data/resource-collections.json', 'data/resources.json',
 ]
 LESSONS_DATA = ['resources.json', 'assets/catalogue/display-titles.json']
+# Lessons pages fixed for P8 on 29 Nov 2026 (matched by pattern so no folder
+# name is spelled here). They do not load the mapper, so only P8 applies.
+LESSONS_LEAK_PAGES = [
+    'Humanities/LAUNCH_W1-W8_2026-27/LAUNCH_HUM_W6_A_Structured_Account_From_Evidence.html',
+    '*/PEQ_L2_Kitchen/Kitchen_Week_Shell.html',
+    '*/PEQ_L2_Kitchen/Cooking_Handover.html',
+]
+LEAK_PATTERNS = {
+    'timetable period and time': re.compile(r'\b(?:P|Period ?)[1-7]\b[^\n.;|]{0,25}?\b\d{1,2}:[0-5]\d\b'),
+    'spreadsheet cell reference': re.compile(
+        r"'[^'\n<>]{2,60}'!\$?[A-Z]{1,3}\$?\d{1,5}\b|\[[^\]\n<>]{1,60}\]!\$?[A-Z]{1,3}\$?\d{1,5}\b"
+        r"|\b[A-Z][\w&+ -]{1,40}!\$?[A-Z]{1,3}\$?\d{1,5}\b"),
+    'trace label': re.compile(r'\bTrace:'),
+    'draft unit status': re.compile(r'\(unit unconfirmed\)', re.I),
+    'raw commit hash': re.compile(r'(?<![0-9A-Fa-f])[0-9a-f]{40}(?![0-9A-Fa-f])'),
+}
 HIDDEN_KEYS = {
     'file', 'url', 'id', 'path', 'href', 'download', 'keywords', 'tags', 'slug', 'key',
     'route', 'src', 'image', 'img', 'icon', 'thumb', 'poster', 'sha256', 'digest', 'hash',
     'tier', 'pathway', 'card', 'family_key', 'aliases', 'alias', 'search', 'terms',
     'originalTitle', 'companionOf', 'kind', 'type', 'format', 'ext', 'lessonCode', 'code',
+    'commit', 'sourceProvenance',
 }
 
 PATH_RE = re.compile(r'(^|[^A-Za-z0-9_/.=\-])(BUILD|GROW|LAUNCH)(?![A-Za-z0-9_\-])')
@@ -256,6 +281,45 @@ def shown_strings(obj, out, hidden=False):
             shown_strings(v, out, hidden or hidden_key(str(k)))
 
 
+def trace_leaks(text: str):
+    return [name for name, pat in LEAK_PATTERNS.items() if pat.search(text or '')]
+
+
+def expand(root: Path, patterns):
+    out = []
+    for pat in patterns:
+        out.extend(sorted(p.relative_to(root).as_posix() for p in root.glob(pat) if p.is_file()))
+    return out
+
+
+def check_leak_pages(root: Path, patterns, label: str):
+    errors = []
+    for rel in expand(root, patterns):
+        page = parse(root / rel)
+        for line in page.head + page.text:
+            for leak in trace_leaks(line):
+                errors.append(f'P8 {label}:{rel}: shows a {leak}')
+    return errors
+
+
+def leak_census(root: Path):
+    files = subprocess.run(['git', '-C', str(root), 'ls-files', '*.html'], capture_output=True, text=True,
+                           check=True).stdout.split('\n')
+    pages = {n: 0 for n in LEAK_PATTERNS}
+    hits = {n: 0 for n in LEAK_PATTERNS}
+    for rel in files:
+        if not rel or rel.startswith(('_', '.')) or '/_' in rel or not (root / rel).is_file():
+            continue
+        page = parse(root / rel)
+        text = '\n'.join(page.head + page.text)
+        for name, pat in LEAK_PATTERNS.items():
+            n = len(pat.findall(text))
+            if n:
+                pages[name] += 1
+                hits[name] += n
+    return pages, hits
+
+
 def check_tree(root: Path, pages, data, mapper_rel, mapper: Mapper, label: str):
     errors = []
     for rel in pages:
@@ -267,12 +331,16 @@ def check_tree(root: Path, pages, data, mapper_rel, mapper: Mapper, label: str):
         for line in page.head:
             for leak in mapper.leaks(line):
                 errors.append(f'P1 {label}:{rel}: page title/description shows {leak}')
+            for leak in trace_leaks(line):
+                errors.append(f'P8 {label}:{rel}: page title/description shows a {leak}')
         if not loads:
             errors.append(f'P3 {label}:{rel}: renders catalogue text but does not load the public words mapper')
         for line in page.text:
             shown = mapper.map(line) if loads else line
             for leak in mapper.leaks(shown):
                 errors.append(f'P2 {label}:{rel}: visible text shows {leak}')
+            for leak in trace_leaks(shown):
+                errors.append(f'P8 {label}:{rel}: visible text shows a {leak}')
     for rel in data:
         path = root / rel
         if not path.is_file():
@@ -280,8 +348,11 @@ def check_tree(root: Path, pages, data, mapper_rel, mapper: Mapper, label: str):
         out = []
         shown_strings(json.loads(path.read_text(encoding='utf-8')), out)
         for s in out:
-            for leak in mapper.leaks(mapper.map(s)):
+            shown = mapper.map(s)
+            for leak in mapper.leaks(shown):
                 errors.append(f'P4 {label}:{rel}: shown record text still shows {leak}')
+            for leak in trace_leaks(shown):
+                errors.append(f'P8 {label}:{rel}: shown record text shows a {leak}')
     return errors
 
 
@@ -291,6 +362,7 @@ PARITY = [
     'Classic-chassis lesson from the reviewed 33-pack (LAUNCH · Autumn 2 · Week 1), served beside the existing lesson for the same week; the existing lesson keeps its standing.',
     '8 weekly plans + year plan: WellbLeE3 spine + six-slot Version A provision. Anonymised.',
     'Portfolio tracker — WellbLeE3 live.', 'plain text with no rule', '',
+    'Careers & work — world of work; ABC (unit unconfirmed).', 'ABC enterprise (unit unconfirmed) · links',
 ]
 
 
@@ -331,6 +403,7 @@ def run(site: Path, lessons: Path | None):
         if not copy.is_file() or copy.read_bytes() != js.read_bytes():
             errors.append(f'P6 lessons:{LESSONS_MAPPER} is missing or differs from the Site copy')
         errors += check_tree(lessons, LESSONS_PAGES, LESSONS_DATA, LESSONS_MAPPER, mapper, 'lessons')
+        errors += check_leak_pages(lessons, LESSONS_LEAK_PAGES, 'lessons')
     return errors
 
 
@@ -388,6 +461,30 @@ def self_test():
         bm.map = lambda s: s
         control('P4 record fails when the mapper does not cover it',
                 any(e.startswith('P4') for e in check_tree(root, [], ['data/r.json'], MAPPER, bm, 't')))
+    # P8 working-file traces
+    for name, sample in [('P8 period with time', 'Taught in: Wed P5 12:50-13:30'),
+                         ('P8 quoted cell reference', "SoW: 'Weekly - Autumn'!C51"),
+                         ('P8 bracketed cell reference', 'from [Staff Timetable]!E9'),
+                         ('P8 trace label', 'Trace: workbook'),
+                         ('P8 draft unit status', 'Enterprise (unit unconfirmed)'),
+                         ('P8 raw commit hash', 'built at 0123456789abcdef0123456789abcdef01234567')]:
+        control(name, bool(trace_leaks(sample)))
+    for name, sample in [('P8 no leak: a price or a ratio', 'P3 costs 2.50, ratio 1:4'),
+                         ('P8 no leak: plain exclamation', 'Well done! A1 grade'),
+                         ('P8 no leak: a 64-hex digest is not a commit hash', 'f' * 64)]:
+        control(name, not trace_leaks(sample))
+    control('P8 mapper drops the draft unit status', not trace_leaks(mapper.map('Careers; ABC (unit unconfirmed).')))
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / 'x/PEQ_L2_Kitchen').mkdir(parents=True)
+        (root / 'x/PEQ_L2_Kitchen/Kitchen_Week_Shell.html').write_text('<p><b>Taught in:</b> Mon P4 11:40-12:20</p>', encoding='utf-8')
+        (root / 'x/PEQ_L2_Kitchen/Cooking_Handover.html').write_text('<p>Plain page</p><script>var t="Trace:"</script>', encoding='utf-8')
+        found = check_leak_pages(root, ['*/PEQ_L2_Kitchen/Kitchen_Week_Shell.html', '*/PEQ_L2_Kitchen/Cooking_Handover.html'], 't')
+        control('P8 leak page with a timetable line fails', any('Kitchen_Week_Shell' in e for e in found))
+        control('P8 script text is not visible text', not any('Cooking_Handover' in e for e in found))
+        (root / 'h.html').write_text('<title>Hub</title><p>Built 0123456789abcdef0123456789abcdef01234567</p>'
+                                     '<script defer src="/assets/mbm-public-words.js"></script>', encoding='utf-8')
+        control('P8 hub page with a commit hash fails', any(e.startswith('P8') for e in check_tree(root, ['h.html'], [], MAPPER, mapper, 't')))
     # rules validation
     for name, bad in [('P7 missing markers', text.replace(START, '')),
                       ('P7 bad name key', text.replace('"names":{', '"names":{"xyz":"a",')),
@@ -417,9 +514,15 @@ def main(argv=None):
     ap.add_argument('--site', type=Path, default=HERE)
     ap.add_argument('--lessons', type=Path)
     ap.add_argument('--self-test', action='store_true')
+    ap.add_argument('--leak-census', type=Path, metavar='ROOT', help='print P8 counts over ROOT (no failure)')
     args = ap.parse_args(argv)
     if args.self_test:
         return self_test()
+    if args.leak_census:
+        pages, hits = leak_census(args.leak_census)
+        for name in LEAK_PATTERNS:
+            print(f'{name:28} pages {pages[name]:5}  hits {hits[name]:6}')
+        return 0
     errors = run(args.site, args.lessons)
     for e in errors:
         print(e)

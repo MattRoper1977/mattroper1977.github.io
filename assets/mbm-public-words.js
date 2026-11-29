@@ -29,7 +29,9 @@
       ["\\s*[\\u2014-]\\s*WellbLeE3 live\\.","."],
       ["WellbLeE3","wellbeing"],
       ["\\bcurrent chassis\\b","latest layout"],
-      ["\\bclassroom chassis\\b","classroom layout"]
+      ["\\bclassroom chassis\\b","classroom layout"],
+      ["\\s*;\\s*[A-Z]{2,4}\\s*\\(unit unconfirmed\\)",""],
+      ["\\s*\\(unit unconfirmed\\)",""]
     ],
     "names":{
       "3f1c6c7741c98991":"",
@@ -50,7 +52,8 @@
       "53ac381fa109abdd":"bridge",
       "cb088b70ad5b884e":"coast",
       "1a41479bcf50f815":"ironworks",
-      "956ca9b89d0334ae":"block"
+      "956ca9b89d0334ae":"block",
+      "35b421b0799d97aa":"unit award"
     }
   }/*END-MBM-PUBLIC-WORDS-RULES*/;
 
