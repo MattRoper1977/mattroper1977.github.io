@@ -37,6 +37,7 @@ from __future__ import annotations
 import argparse
 import html.parser
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -300,9 +301,10 @@ def parity(js: Path, mapper: Mapper, extra=()):
         return []
     vectors = list(PARITY) + list(extra)
     prog = ("global.window={};global.document={readyState:'complete',body:null,title:''};"
-            "require(process.argv[1]);const v=JSON.parse(require('fs').readFileSync(0,'utf8'));"
+            "require(process.env.MBM_MAPPER);const v=JSON.parse(require('fs').readFileSync(0,'utf8'));"
             "process.stdout.write(JSON.stringify(v.map(s=>window.MBM_PUBLIC_WORDS(s))));")
-    got = json.loads(subprocess.run([node, '-e', prog, str(js)], input=json.dumps(vectors),
+    env = dict(os.environ, MBM_MAPPER=str(Path(js).resolve()))
+    got = json.loads(subprocess.run([node, '-e', prog], input=json.dumps(vectors), env=env,
                                     capture_output=True, text=True, check=True).stdout)
     return [f'P5 parity: browser {g!r} != python {mapper.map(v)!r}' for v, g in zip(vectors, got) if g != mapper.map(v)]
 
