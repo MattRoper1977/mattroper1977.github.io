@@ -43,7 +43,7 @@ PLAY_WWW = 'https://www.madebymatt-play.uk'
 _DOMAIN_SPLIT = str(HERE.parent / 'domain-split')
 if _DOMAIN_SPLIT not in sys.path:
     sys.path.insert(0, _DOMAIN_SPLIT)
-from play.route_renames import RENAMES, destination as renamed_destination  # noqa: E402
+from play.route_renames import RENAMES  # noqa: E402
 
 
 def renamed_target(route: str | None) -> str | None:
@@ -52,7 +52,8 @@ def renamed_target(route: str | None) -> str | None:
         return None
     for m in RENAMES:
         if route in (m['old_route'], m['route'], m['old_route'].removesuffix('/'), m['route'].removesuffix('/')):
-            return PLAY_WWW + renamed_destination(route)
+            # Every spelling, old or new, slash or not, lands on the move's one serving route.
+            return PLAY_WWW + m['route']
     return None
 
 
@@ -171,6 +172,7 @@ def self_test():
     edu = lambda body, route=R: judge(body, 200, 'madebymatt.uk', 'madebymatt.uk', route)
     control('run 1: a to-spec renamed stub is green on its new route', edu(rn) == [])
     control('run 1: and on its old route', edu(rn, OLD) == [])
+    control('run 1: and on both spellings without the slash', edu(rn, R.rstrip('/')) == [] and edu(rn, OLD.rstrip('/')) == [])
     control('run 2: renamed stub without noindex reds', 'no noindex' in edu(rn.replace(b'<meta name="robots" content="noindex">', b'')))
     control('run 2: renamed stub without a refresh reds', any('not exactly one meta refresh' in p for p in edu(re.sub(rb'<meta http-equiv="refresh"[^>]*>', b'', rn))))
     two = rn.replace(b'<title>', b'<meta http-equiv="refresh" content="0; url=' + to.encode() + b'"><title>')
