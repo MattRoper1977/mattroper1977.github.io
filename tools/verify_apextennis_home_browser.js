@@ -13,7 +13,10 @@ const HOME_PATH=fs.existsSync(path.join(ROOT,'main','index.html'))?path.join(ROO
 const HOME_ROUTE=HOME_PATH.endsWith(path.join('main','index.html'))?'/main/':'/';
 const HOME=fs.readFileSync(HOME_PATH,'utf8');
 const rootHref=h=>{const s=String(h||'');return !s||s.startsWith('/')||/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(s)?s:'/'+s.replace(/^\.\//,'');};
-const EXPECT=(SITE.doors||[]).map(d=>({title:d.title,href:rootHref(d.href),sourceHref:d.href,zone:d.zone}));
+// Public words, 29 Nov 2026: when the home page loads the display-only public words mapper, a door shows its
+// title as the mapper writes it, so the expected title is that same exact string (checks stay exact).
+const PUBLIC_WORDS=/\/assets\/mbm-public-words\.js/.test(HOME)?(()=>{const w={};new Function('window','document',fs.readFileSync(path.join(ROOT,'assets','mbm-public-words.js'),'utf8'))(w,{readyState:'complete',body:null,title:''});return w.MBM_PUBLIC_WORDS;})():(t=>t);
+const EXPECT=(SITE.doors||[]).map(d=>({title:PUBLIC_WORDS(d.title),href:rootHref(d.href),sourceHref:d.href,zone:d.zone}));
 const EXPECT_DOORS=EXPECT.length;
 const EXPECT_GAMES=EXPECT.filter(d=>d.zone==='games').length;
 

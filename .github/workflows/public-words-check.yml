@@ -1,0 +1,43 @@
+name: Public words
+
+# Public pages show the pathway words BASE, TRACK and SUMMIT and no real names
+# of bodies, places or products. The catalogue records keep their internal
+# pathway keys and source labels; assets/mbm-public-words.js maps what a
+# visitor reads, and tools/check_public_words.py proves the mapping covers
+# every public hub page and every shown record field. See that file's header
+# for the rule codes (P1-P7).
+#
+# It runs on every pull request and push, with no path filter: a record can
+# start leaking from a data change anywhere, not only from the mapper or a
+# page. The self-test plants each failure first, so a green run means the
+# check could have gone red.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  public-words:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Mapper parses
+        run: node --check assets/mbm-public-words.js
+      - name: Planted failures go red
+        run: python3 tools/check_public_words.py --self-test
+      - name: No school pathway word, listed name or shorthand on a public page
+        run: python3 tools/check_public_words.py --site .
