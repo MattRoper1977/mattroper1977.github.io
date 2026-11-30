@@ -310,6 +310,8 @@ function verifySitemapMatcher() {
     ['plain http', map('http://madebymatt-play.uk/housegames/'), 0],
     ['other route', map('https://madebymatt-play.uk/housegames/extra/'), 0],
     ['query', map('https://madebymatt-play.uk/housegames/?x=1'), 0],
+    ['fragment', map('https://madebymatt-play.uk/housegames/#x'), 0],
+    ['other port', map('https://madebymatt-play.uk:8443/housegames/'), 0],
     ['missing', map('https://madebymatt-play.uk/titanforge/'), 0],
     ['duplicate', map('https://madebymatt-play.uk/housegames/', 'https://www.madebymatt-play.uk/housegames/'), 2]
   ];
@@ -399,7 +401,7 @@ async function verifyLivePublication() {
   }
   const sitemap = await (await fetch(`${origin}/sitemap.xml`, { cache: 'no-store' })).text();
   for (const game of GAMES) {
-    const hits = playSitemapHits(sitemap, game.route, LIVE_ORIGIN);
+    const hits = playSitemapHits(sitemap, game.route, origin);
     assert.equal(hits, 1, `${game.id}: play sitemap loc (same-site host, exact route, once; found ${hits})`);
   }
   gate('live-sitemap', `${GAMES.length} game locs in the play sitemap, each once on the play host`);
