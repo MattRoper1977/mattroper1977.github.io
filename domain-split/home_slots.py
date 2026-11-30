@@ -154,10 +154,12 @@ TOOL_LABELS = {'resources': 'Resources', 'apps': 'Apps & tools', 'tools': 'Tools
 # bylines 4, pathway bylines 3, maker's note 1): spec b3d3df9b section 6, an input of record under uz-6.
 OWNER_WORDS = {
     'masthead': ['99430eaeb5f88364df1988e01c527a5936f2fe0e9e168a95d54109dd600ba3e0'],
+    # 30 Nov 2026 (coordinator, after flight 98): the fourth door byline says 'no pupil accounts, no pupil data taken', so the
+    # promise is exact about whose data; only that byline's pin moves.
     'door bylines': ['cf588dc7913034ba792da89707c20e4dd413ba805278140127335548e4b58efd',
                      '3af663135ec09ce91d65f807afaeb4fd0758820a654b2f2008baadab2d8f1890',
                      'efc1930059d2b78aeb1189bd84a85b0fb7471701bce6215b9f71c3698dff9f21',
-                     '5246e29e2bfa47995508bb98803643cb92398d1fadf60636112776c6053dec53'],
+                     'b93d6b507fecb8fbe8377d8a087861312e07be31f4849af8f4bc9a17352879f4'],
     'pathway bylines': ['6169dec5ccba933f8bd3c32ef822dcb8a8c8e8e7b784595ce155353bc7fcd858',
                         '48b7c74e554c72172f525c8c93d1f8aaaf2f015c1be0be8bcb7d43eb4860355d',
                         'a72151587225ae8be9a73e1e59ead704779a47ae3f1bc34a6f51dfc91c3f24c4'],
