@@ -459,7 +459,8 @@ def main():
     put(games, 'CNAME', 'madebymatt-play.uk\n')
     put(games, '.nojekyll', '')
     put(games, 'robots.txt', 'User-agent: *\nAllow: /\nSitemap: '+PLAY_CANONICAL_ORIGIN+'/sitemap.xml\n')
-    urls = [PLAY_CANONICAL_ORIGIN+r for r in ['/', '/games/'] + PLAY_UTILITY_ROUTES + [quote(unquote(r['normalizedDecodedRoute']), safe='/') for r in rows]]
+    # /stats/ stays served but out of the sitemap (noindex) until shared statistics are live.
+    urls = [PLAY_CANONICAL_ORIGIN+r for r in ['/', '/games/'] + [u for u in PLAY_UTILITY_ROUTES if u != '/stats/'] + [quote(unquote(r['normalizedDecodedRoute']), safe='/') for r in rows]]
     put(games, 'sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join('<url><loc>'+html.escape(u)+'</loc></url>' for u in urls) + '</urlset>')
     not_found_html = (
         '<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
