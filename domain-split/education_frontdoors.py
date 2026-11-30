@@ -23,7 +23,7 @@ def esc(value):
 def search(kind):
     ident = 'home-resource-query' if kind == 'home' else kind + '-q'
     placeholder = {'home': 'Try Science, Humanities or PDF Studio', 'teachers': 'Try Science or PDF Studio', 'pupils': 'Type the name your teacher gave you'}[kind]
-    label = 'Find your activity' if kind == 'pupils' else 'Search lessons and resources'
+    label = 'Type the name or code of your activity' if kind == 'pupils' else 'Search lessons and resources'
     button = 'Find it' if kind == 'pupils' else 'Search'
     if kind == 'home':
         button = line_icon('search')
