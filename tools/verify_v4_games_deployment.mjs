@@ -38,6 +38,16 @@ const liveSameSite = href => {
   const live = new URL(LIVE_ORIGIN), url = new URL(href), bare = h => h.replace(/^www\./, '');
   return url.protocol === live.protocol && url.port === live.port && bare(url.hostname) === bare(live.hostname);
 };
+// A play sitemap loc counts for a game only when it is on the live site's own host (bare or www),
+// names the game's exact route, and carries no query or fragment. Each game must appear exactly once.
+const playSitemapHits = (sitemap, route, liveOrigin) => {
+  const live = new URL(liveOrigin), bare = h => h.replace(/^www\./, '');
+  return [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].filter(([, loc]) => {
+    let url; try { url = new URL(loc.trim()); } catch { return false; }
+    return url.protocol === live.protocol && url.port === live.port && bare(url.hostname) === bare(live.hostname)
+      && url.pathname === route && !url.search && !url.hash;
+  }).length;
+};
 const liveBytes = bytes => (LIVE_ORIGIN && new URL(LIVE_ORIGIN).hostname.includes('madebymatt-play'))
   ? Buffer.from(bytes.toString('utf8').split(EDU_LITERAL).join(PLAY_LITERAL), 'utf8') : bytes;
 
@@ -250,7 +260,7 @@ function verifyDiscovery() {
   }
 
   const sitemap = text('sitemap.xml');
-  for (const game of GAMES) assert.equal(count(sitemap, new RegExp(`<loc>${game.canonical.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</loc>`, 'g')), 1, `${game.id}: sitemap record count`);
+  for (const game of GAMES) assert.equal(count(sitemap, new RegExp(`<loc>${(EDU_LITERAL + game.route).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</loc>`, 'g')), 1, `${game.id}: sitemap record count`);
   gate('discovery surfaces', `${GAMES.length} unique shelf, search and sitemap records · mirror sha256 ${sha256(mirrorBytes)}`);
 }
 
@@ -287,7 +297,28 @@ function verifyLedger() {
   gate('route shell ledger', `${appliedCount} maker splashes applied · ${heldCount} held at a previous region · ${ownScreenCount} declined-own-screen · 7 inline exits · 1 canonical HUD route`);
 }
 
+// The live sitemap matcher must refuse what it is meant to refuse, so it proves itself before any run.
+function verifySitemapMatcher() {
+  const origin = 'https://madebymatt-play.uk', route = '/housegames/';
+  const map = (...locs) => locs.map(loc => `<url><loc>${loc}</loc></url>`).join('');
+  const cases = [
+    ['bare host', map('https://madebymatt-play.uk/housegames/'), 1],
+    ['www host', map('https://www.madebymatt-play.uk/housegames/'), 1],
+    ['education host', map('https://madebymatt.uk/housegames/'), 0],
+    ['look-alike host', map('https://madebymatt-play.uk.example.net/housegames/'), 0],
+    ['look-alike prefix', map('https://evilmadebymatt-play.uk/housegames/'), 0],
+    ['plain http', map('http://madebymatt-play.uk/housegames/'), 0],
+    ['other route', map('https://madebymatt-play.uk/housegames/extra/'), 0],
+    ['query', map('https://madebymatt-play.uk/housegames/?x=1'), 0],
+    ['missing', map('https://madebymatt-play.uk/titanforge/'), 0],
+    ['duplicate', map('https://madebymatt-play.uk/housegames/', 'https://www.madebymatt-play.uk/housegames/'), 2]
+  ];
+  for (const [label, sitemap, want] of cases) assert.equal(playSitemapHits(sitemap, route, origin), want, `sitemap matcher self-test: ${label}`);
+  gate('sitemap matcher', `${cases.length} accept/refuse cases hold`);
+}
+
 function staticMain() {
+  verifySitemapMatcher();
   verifyInputs();
   verifyPayloads();
   verifyDiscovery();
@@ -367,8 +398,11 @@ async function verifyLivePublication() {
     if (round === 1) await new Promise(resolve => setTimeout(resolve, 10000));
   }
   const sitemap = await (await fetch(`${origin}/sitemap.xml`, { cache: 'no-store' })).text();
-  for (const game of GAMES) assert(sitemap.includes(`<loc>${liveBytes(Buffer.from(game.canonical)).toString('utf8')}</loc>`), `${game.id}: play sitemap loc`);
-  gate('live-sitemap', `${GAMES.length} game locs in the play sitemap`);
+  for (const game of GAMES) {
+    const hits = playSitemapHits(sitemap, game.route, LIVE_ORIGIN);
+    assert.equal(hits, 1, `${game.id}: play sitemap loc (same-site host, exact route, once; found ${hits})`);
+  }
+  gate('live-sitemap', `${GAMES.length} game locs in the play sitemap, each once on the play host`);
   if (EDU_ORIGIN) {
     for (const game of GAMES) {
       const r = await fetch(`${EDU_ORIGIN}${game.route}`, { redirect: 'follow', cache: 'no-store' });

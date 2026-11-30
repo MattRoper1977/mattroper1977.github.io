@@ -95,6 +95,10 @@ def load_records(shelf=SHELF, census=CENSUS, policy=POLICY, builder=BUILDER, con
     try:
         shelf_rows = json.loads(Path(shelf).read_text(encoding='utf-8'))['games']
         census_rows = json.loads(Path(census).read_text(encoding='utf-8'))['rows']
+        # The census is frozen; read it through the builder's own rename projection so both sides match.
+        sys.path.insert(0, str(ROOT / 'domain-split'))
+        from play.route_renames import project
+        census_rows = project(census_rows)
         policy_src = Path(policy).read_text(encoding='utf-8')
         builder_src = Path(builder).read_text(encoding='utf-8')
         cfg = json.loads(Path(config).read_text(encoding='utf-8'))
