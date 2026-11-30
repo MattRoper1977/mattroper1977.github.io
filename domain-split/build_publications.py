@@ -138,7 +138,9 @@ def extra_subject_tiles(lessons):
         if str(row.get('type', '')).lower() == 'game': continue
         key = card_of(row)
         if key.startswith('x-') and key not in names: names[key] = str(row.get('subject') or key)
-    return sorted(names.items(), key=lambda kv: kv[1])
+    # The hub orders these with localeCompare, which ignores case ('Rivers' before 'RSE'); a plain code-unit
+    # sort put capitals first and the teacher and pupil tiles drifted from the hub's card order.
+    return sorted(names.items(), key=lambda kv: (kv[1].casefold(), kv[1]))
 
 
 AUDIENCE_RECORD = ROOT / 'data/audience-homepages.json'  # s16: audience routes come from the record, never a literal
@@ -457,7 +459,8 @@ def main():
     put(games, 'CNAME', 'madebymatt-play.uk\n')
     put(games, '.nojekyll', '')
     put(games, 'robots.txt', 'User-agent: *\nAllow: /\nSitemap: '+PLAY_CANONICAL_ORIGIN+'/sitemap.xml\n')
-    urls = [PLAY_CANONICAL_ORIGIN+r for r in ['/', '/games/'] + PLAY_UTILITY_ROUTES + [quote(unquote(r['normalizedDecodedRoute']), safe='/') for r in rows]]
+    # /stats/ stays served but out of the sitemap (noindex) until shared statistics are live.
+    urls = [PLAY_CANONICAL_ORIGIN+r for r in ['/', '/games/'] + [u for u in PLAY_UTILITY_ROUTES if u != '/stats/'] + [quote(unquote(r['normalizedDecodedRoute']), safe='/') for r in rows]]
     put(games, 'sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join('<url><loc>'+html.escape(u)+'</loc></url>' for u in urls) + '</urlset>')
     not_found_html = (
         '<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'

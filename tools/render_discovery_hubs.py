@@ -191,6 +191,8 @@ def footer() -> str:
         '<script defer src="/assets/mbm-search.js"></script>',
         '<script defer src="/assets/mbm-recent.js"></script>',
         '<script defer src="/assets/mbm-platform.js"></script>',
+        # Public words on catalogue text; see tools/check_public_words.py.
+        '<script defer src="/assets/mbm-public-words.js"></script>',
         "</body></html>",
     )
 
