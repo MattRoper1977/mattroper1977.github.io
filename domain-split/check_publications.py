@@ -36,9 +36,13 @@ def main():
     assert 'Sitemap: https://www.madebymatt-play.uk/sitemap.xml' in robots_txt
     sitemap_xml = (games/'sitemap.xml').read_text(encoding='utf-8')
     locs = re.findall(r'<loc>([^<]+)</loc>', sitemap_xml)
-    assert len(locs) == 82 and all(u.startswith('https://www.madebymatt-play.uk/') and ' ' not in u and '(' not in u and ')' not in u for u in locs)
-    for util_r in ('/privacy/', '/game-saves/', '/stats/', '/stats/on-this-device/'):
+    assert len(locs) == 81 and all(u.startswith('https://www.madebymatt-play.uk/') and ' ' not in u and '(' not in u and ')' not in u for u in locs)
+    for util_r in ('/privacy/', '/game-saves/', '/stats/on-this-device/'):
         assert f'https://www.madebymatt-play.uk{util_r}' in locs
+    # Shared statistics are not active on Play: /stats/ is noindex and kept out of the sitemap.
+    assert 'https://www.madebymatt-play.uk/stats/' not in locs
+    play_stats = (games/'stats/index.html').read_text(encoding='utf-8')
+    assert '<meta name="robots" content="noindex,follow">' in play_stats and '/owner/stats/' not in play_stats
     assert len(report['payloads'])==76
     for item in report['payloads']:
         p=games/item['path'];assert p.is_file()
