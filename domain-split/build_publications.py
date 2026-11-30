@@ -448,11 +448,20 @@ def main():
         'a:focus-visible,button:focus-visible,input:focus-visible{outline:2.5px solid #5ef2d6;outline-offset:3px}'
         '</style></head>'
     )
-    put(games, 'game-saves/index.html', (games / 'game-saves/index.html').read_text().replace(
+    play_saves = (games / 'game-saves/index.html').read_text().replace(
         '<title>Move your saved progress · Made by Matt</title>',
         '<link rel="canonical" href="'+PLAY_CANONICAL_ORIGIN+'/game-saves/"><title>Move your saved progress · Made by Matt</title>',
         1,
-    ).replace('</head>', play_saves_css, 1).replace('https://madebymatt-play.uk/game-saves/', PLAY_CANONICAL_ORIGIN+'/game-saves/'))
+    ).replace('</head>', play_saves_css, 1).replace('https://madebymatt-play.uk/game-saves/', PLAY_CANONICAL_ORIGIN+'/game-saves/')
+    # Play only: someone who saved on the education address starts there. The education copy is untouched.
+    first_step = '<section><h2>1. Download your saves</h2>'
+    if play_saves.count(first_step) != 1:
+        raise ValueError('Play save page: the first step heading moved; the start-elsewhere step has no anchor')
+    play_saves = play_saves.replace(first_step,
+        '<p id="saves-start-elsewhere"><strong>Played on madebymatt.uk before?</strong> '
+        '<a href="'+config['education_origin']+'/game-saves/">Open your old saves there first</a>, '
+        'download them, then choose that file here.</p>' + first_step, 1)
+    put(games, 'game-saves/index.html', play_saves)
     # Preserve the canonical shelf bytes for existing mirror consumers.
     for path in ['games.json', 'Games/games.json', 'data/source-manifests/games.json']:
         copy_file(ROOT / 'data/source-manifests/games.json', games, path)
