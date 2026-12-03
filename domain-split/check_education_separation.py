@@ -575,9 +575,9 @@ def check(output):
                     if asset(value,route): fail(route,'Recreational media reference: '+value)
                     if game(value,route) and not moved: fail(route,'Recreational navigation/embed: '+value)
                     if (tag,attr,value) in parser.automatic and 'madebymatt-play.uk' in value: fail(route,'Automatic Play request: '+value)
-                if re.search(r'(?:serviceWorker\s*\.\s*register|caches\s*\.\s*open)\s*\(',text): fail(route,'New offline cache requires boundary review')
+                if offline_cache_unreviewed(route,path.read_bytes()): fail(route,'New offline cache requires boundary review')
             elif path.suffix=='.js':
-                if re.search(r'(?:serviceWorker\s*\.\s*register|caches\s*\.\s*open)\s*\(',path.read_text(errors='replace')): fail(route,'New offline cache requires boundary review')
+                if offline_cache_unreviewed(route,path.read_bytes()): fail(route,'New offline cache requires boundary review')
             elif path.suffix=='.xml':
                 from lxml import etree
                 for loc in etree.fromstring(path.read_bytes()).xpath('//*[local-name()="loc"]/text()'):
@@ -592,6 +592,26 @@ def check(output):
     (output/'education-separation-check.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
     return not failures
+
+
+# Reviewed offline exception (owner's typed ruling on Site PR #871, 3 Dec 2026): My tools may keep one copy of its own
+# page on the device, so it opens when the school network is slow. Exactly two routes are reviewed. The worker is pinned to
+# its emitted bytes. The page may carry the reviewed registration call exactly once, and nothing else this rule matches.
+# Any other route, the worker at any other bytes, a second registration, any other worker or any cache call on the page
+# stays red. A change to the worker therefore needs its own boundary review; a change elsewhere in the page does not.
+OFFLINE_CACHE_RE=r'(?:serviceWorker\s*\.\s*register|caches\s*\.\s*open)\s*\('
+REVIEWED_OFFLINE_WORKER={'/Lessons/kits/class_tools/my_tools_sw.js':'6c510d436c046634b4689f081db8ade2bce193f65940fbf7a3e7b6d04896d750'}
+REVIEWED_OFFLINE_PAGE={'/Lessons/kits/class_tools/My_tools.html':"navigator.serviceWorker.register('my_tools_sw.js', { scope: './My_tools.html' })"}
+
+
+def offline_cache_unreviewed(route,data,worker=None,page=None):
+    """True when these bytes at this route register a service worker or open a cache outside the reviewed exception."""
+    worker=REVIEWED_OFFLINE_WORKER if worker is None else worker; page=REVIEWED_OFFLINE_PAGE if page is None else page
+    text=data.decode('utf-8',errors='replace')
+    if not re.search(OFFLINE_CACHE_RE,text): return False
+    if route in worker: return sha256(data).hexdigest()!=worker[route]
+    if route in page: return text.count(page[route])!=1 or bool(re.search(OFFLINE_CACHE_RE,text.replace(page[route],'',1)))
+    return True
 
 
 def self_test():
@@ -757,6 +777,34 @@ def self_test():
     errors,retained=registry_partition(other+[ict_a2]+reviewed,{ict:installed_gc1_rows(reviewed,True)},{ict:True})
     passed=len(errors)==0 and retained==other+[ict_a2]; ok=ok and passed
     print(f"  [{'ok' if passed else 'FAIL'}] ICT Autumn 2 Public rows stay in retained: {len(errors)} error(s), retained {len(retained)}")
+    # The reviewed offline exception, proved on planted bytes and on the real tables. Only the reviewed worker bytes and the
+    # reviewed page call pass; every other route, byte change, second call or cache call is red.
+    wr,pr_='/Lessons/kits/class_tools/w.js','/Lessons/kits/class_tools/p.html'
+    wb=b"self.addEventListener('fetch',e=>{caches.open('x')})"; call="navigator.serviceWorker.register('w.js', { scope: './p.html' })"
+    tw,tp={wr:sha256(wb).hexdigest()},{pr_:call}
+    off_cases=[  # (label, route, bytes, expected red)
+        ('the reviewed worker at its pinned bytes', wr, wb, False),
+        ('the reviewed worker with one byte added', wr, wb+b' ', True),
+        ('the reviewed worker bytes at another route', '/Lessons/kits/class_tools/other.js', wb, True),
+        ('the reviewed worker bytes on the Apps estate', '/Apps/w.js', wb, True),
+        ('the reviewed page with the call once', pr_, ('<script>'+call+'</script>').encode(), False),
+        ('the reviewed page with the call twice', pr_, ('<script>'+call+call+'</script>').encode(), True),
+        ('the reviewed page with the call and a cache call', pr_, ('<script>'+call+";caches.open('x')</script>").encode(), True),
+        ('the reviewed page registering another worker', pr_, b"<script>navigator.serviceWorker.register('evil.js')</script>", True),
+        ('the reviewed call on another page', '/Lessons/Science/x.html', ('<script>'+call+'</script>').encode(), True),
+        ('a page with no offline code', '/Lessons/Science/x.html', b'<p>plain</p>', False),
+    ]
+    for label,route,data,expected in off_cases:
+        passed=offline_cache_unreviewed(route,data,tw,tp)==expected; ok=ok and passed
+        print(f"  [{'ok' if passed else 'FAIL'}] offline exception: {label} -> {'red' if expected else 'passes'}")
+    real_page=next(iter(REVIEWED_OFFLINE_PAGE.values()))
+    passed=(list(REVIEWED_OFFLINE_WORKER)==['/Lessons/kits/class_tools/my_tools_sw.js'] and list(REVIEWED_OFFLINE_PAGE)==['/Lessons/kits/class_tools/My_tools.html']
+            and REVIEWED_OFFLINE_WORKER['/Lessons/kits/class_tools/my_tools_sw.js']=='6c510d436c046634b4689f081db8ade2bce193f65940fbf7a3e7b6d04896d750'
+            and offline_cache_unreviewed('/Lessons/Science/x.html',('<script>'+real_page+'</script>').encode())
+            and offline_cache_unreviewed('/Lessons/kits/class_tools/my_tools_sw.js',b"caches.open('x')")
+            and not offline_cache_unreviewed('/Lessons/kits/class_tools/My_tools.html',('<script>'+real_page+'</script>').encode()))
+    ok=ok and passed
+    print(f"  [{'ok' if passed else 'FAIL'}] the real exception is two My tools routes, the worker pinned at 6c510d43; CONTROL: the real call on another page and other worker bytes are red")
     for markup,expected in cases:
         p=Refs(); p.feed(markup)
         named=any('madebymatt-play.uk' in v for (t,a,v) in p.automatic)
