@@ -93,6 +93,10 @@ HUB_LINKS = [('/Lessons/', 'Lessons'), ('/resources/', 'Resources'),
 ACCOUNT = [('/account/', 'Account and members'), ('/mailing-list/', 'Teacher updates'),
            ('/privacy/', 'Privacy and statistics')]
 ACCOUNT_SHARED = [('/privacy/', 'Privacy and statistics')]
+# Site #525 (D4, 5b92a600, 31 Oct 2026) made /tools/ the one Tools hub and the Apps catalogue one of its
+# shelves, so the catalogue has no menu row of its own. On the catalogue the Tools link marks the section the
+# reader is in (aria-current="true"), never "page": the Tools link is not this page.
+SECTION_OF = {'/Matt-s-Apps-/': '/tools/'}
 # The surfaces whose footer never carried the canonical link group (see refresh()).
 SHARED_FOOTER = {'/for/pupils/', '/resources/', '/stats/', '/stats/on-this-device/',
                  '/Lessons/subject.html', '/Lessons/primary/'}
@@ -237,7 +241,8 @@ def audience_rows(site_source):
 def header(route, audiences, adult=False, pupil=False, theme=False, primary=False, search=SEARCH_FALLBACK):
     def link(item, remember=False):
         href, label = item
-        current = ' aria-current="page"' if href == route and '?' not in href else ''
+        current = (' aria-current="page"' if href == route and '?' not in href
+                   else ' aria-current="true"' if href == SECTION_OF.get(route) else '')
         remember = ' data-primary-global="/Lessons/"' if remember else ''
         return '<a href="' + escape(href, quote=True) + '"' + current + remember + '>' + escape(label) + '</a>'
 
