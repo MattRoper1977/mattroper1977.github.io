@@ -320,7 +320,7 @@ def main():
     if config['education_origin'] != 'https://madebymatt.uk' or config['games_origin'] != 'https://madebymatt-play.uk':
         raise ValueError('Purchased-domain allocation has changed; update the deployment plan first')
     rows = project_game_routes(json.loads(CENSUS.read_text())['rows'])
-    assert len(rows) == len({normal(r['normalizedDecodedRoute']) for r in rows}) == 76
+    assert len(rows) == len({normal(r['normalizedDecodedRoute']) for r in rows}) == 77
     entries = json.loads((ROOT / 'data/mbm-search-index.json').read_text())['entries']
     search_by_route = {normal(e['route']): e for e in entries if e['category'] == 'game'}
     payloads = []
@@ -483,7 +483,7 @@ def main():
         '<body><main><h1>That game address was not found.</h1><p><a href="/">Find your game on the games homepage</a></p></main></body></html>'
     )
     put(games, '404.html', not_found_html)
-    # Verify every declared initial-load reference for the 69 payloads.
+    # Verify every declared initial-load reference for the 70 payloads.
     missing = []
     external = []
     for item in payloads:
@@ -505,7 +505,7 @@ def main():
               'education_origin':config['education_origin'],'games_origin':config['games_origin'],
               'source_heads':{name:source_head(path) for name,path in roots.items()},
               'source_census_sha256':sha(CENSUS),
-              'counts':{'canonical_games':69,'additional_classroom_activities':7,'game_payloads':len(payloads),
+              'counts':{'canonical_games':70,'additional_classroom_activities':7,'game_payloads':len(payloads),
                         'game_output_files':sum(p.is_file() for p in games.rglob('*')),
                         'education_overlay_pages':5,'missing_initial_load_refs':len(missing),
                         'external_initial_load_refs':len(external)},
