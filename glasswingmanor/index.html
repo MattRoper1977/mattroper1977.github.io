@@ -2600,10 +2600,24 @@ window.GM_ASSETS={"pbr":{"parquet":{"id":"herringbone_parquet","diff":"data:imag
     var AS = root.GM_ASSETS;
     if (!THREE || !THREE.EffectComposer || !SH || !AS) return false;
 
-    var renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(root.devicePixelRatio || 1, 1.8));
+    var perfMode = false;
+    try {
+      var probeC = document.createElement('canvas');
+      var probeGL = probeC.getContext('webgl2') || probeC.getContext('webgl');
+      if (probeGL) {
+        var pExt = probeGL.getExtension('WEBGL_debug_renderer_info');
+        var pRend = pExt ? String(probeGL.getParameter(pExt.UNMASKED_RENDERER_WEBGL) || '') : String(probeGL.getParameter(probeGL.RENDERER) || '');
+        perfMode = /SwiftShader|llvmpipe|Software|Basic Render|Mesa OffScreen/i.test(pRend);
+        var loseExt = probeGL.getExtension('WEBGL_lose_context');
+        if (loseExt) loseExt.loseContext();
+      }
+    } catch (_e) {}
+    var hemi;
+    var renderer = new THREE.WebGLRenderer({ antialias: !perfMode, powerPreference: 'high-performance' });
+    var dprCap = perfMode ? 0.5 : 1.5;
+    renderer.setPixelRatio(Math.min(root.devicePixelRatio || 1, dprCap));
     renderer.setSize(root.innerWidth, root.innerHeight);
-    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.enabled = !perfMode;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.domElement.id = 'gm-canvas';
     document.body.insertBefore(renderer.domElement, document.body.firstChild);
@@ -2619,14 +2633,28 @@ window.GM_ASSETS={"pbr":{"parquet":{"id":"herringbone_parquet","diff":"data:imag
     var composer = new THREE.EffectComposer(renderer);
     composer.addPass(new THREE.RenderPass(scene, camera));
     var bloomPass = new THREE.UnrealBloomPass(new THREE.Vector2(root.innerWidth, root.innerHeight), 0.34, 0.35, 0.84);
+    bloomPass.enabled = !perfMode;
     composer.addPass(bloomPass);
     var grade = SH.createNoirGradePass();
     composer.addPass(grade.pass);
+    function enterPerfMode() {
+      if (perfMode) return;
+      perfMode = true;
+      renderer.shadowMap.enabled = false;
+      bloomPass.enabled = false;
+      scene.environment = null;
+      if (typeof hemi !== 'undefined') hemi.intensity = 1.35;
+      var pr = Math.min(root.devicePixelRatio || 1, 0.5);
+      renderer.setPixelRatio(pr);
+      renderer.setSize(root.innerWidth, root.innerHeight);
+      composer.setPixelRatio(pr);
+      composer.setSize(root.innerWidth, root.innerHeight);
+    }
 
     // ----------------------------------------------------------
     // DECODE POLY HAVEN PBR TEXTURES & HDRI ENVIRONMENT
     // ----------------------------------------------------------
-    var maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
+    var maxAniso = perfMode ? 1 : Math.min(8, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
     function loadTex(dataUrl, srgb, rx, ry, equirect) {
       var tex = new THREE.Texture();
       tex.wrapS = equirect ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping;
@@ -2659,7 +2687,7 @@ window.GM_ASSETS={"pbr":{"parquet":{"id":"herringbone_parquet","diff":"data:imag
       World.pbrLoadedCount++;
     });
 
-    if (AS.hdri && AS.hdri.manor) {
+    if (!perfMode && AS.hdri && AS.hdri.manor) {
       var envTex = loadTex(AS.hdri.manor, true, 1, 1, true);
       scene.environment = envTex;
     }
@@ -2707,7 +2735,7 @@ window.GM_ASSETS={"pbr":{"parquet":{"id":"herringbone_parquet","diff":"data:imag
     // ----------------------------------------------------------
     // LIGHTING: WARM CHANDELIERS + HEARTH FIRE + PLAYER TORCH/UV
     // ----------------------------------------------------------
-    var hemi = new THREE.HemisphereLight(0xffe6c7, 0x362d42, 0.88);
+    hemi = new THREE.HemisphereLight(0xffe6c7, 0x362d42, perfMode ? 1.35 : 0.88);
     scene.add(hemi);
 
     var moonLight = new THREE.DirectionalLight(0x7ca2e0, 0.45);
@@ -2896,8 +2924,6 @@ window.GM_ASSETS={"pbr":{"parquet":{"id":"herringbone_parquet","diff":"data:imag
 
       var fl = new THREE.PointLight(0xff8433, 18, 12, 1.5);
       fl.position.set(0.85, 0.95, 0);
-      fl.castShadow = true;
-      fl.shadow.mapSize.set(512, 512);
       g.add(fl);
       g.position.set(x, 0, z);
       g.rotation.y = rotY;
@@ -3311,10 +3337,20 @@ window.GM_ASSETS={"pbr":{"parquet":{"id":"herringbone_parquet","diff":"data:imag
     // ----------------------------------------------------------
     var lastTime = performance.now();
     var clockAcc = 0;
+    var titleFrames = 0;
+    var lastRenderAt = 0;
+    var slowFrames = 0;
+    var reducedMotion = !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var tmpDir = new THREE.Vector3();
 
     function frame(now) {
       requestAnimationFrame(frame);
+      if (document.hidden) return;
+      if (World.mode === 'TITLE' && titleFrames >= 2) {
+        var titleInterval = perfMode ? 250 : 85;
+        if (reducedMotion || (now - lastRenderAt < titleInterval)) return;
+      }
+      lastRenderAt = now;
       var dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
       clockAcc += dt;
@@ -3336,6 +3372,7 @@ window.GM_ASSETS={"pbr":{"parquet":{"id":"herringbone_parquet","diff":"data:imag
       }
 
       if (World.mode === 'TITLE') {
+        titleFrames++;
         // Cinematic slow glide in Grand Foyer looking through the open Study archway
         var t = clockAcc * 0.18;
         camera.position.set(2.2 + Math.sin(t) * 1.4, 2.35 + Math.sin(clockAcc * 0.4) * 0.15, 8.6 + Math.cos(t) * 1.1);
@@ -3463,13 +3500,27 @@ window.GM_ASSETS={"pbr":{"parquet":{"id":"herringbone_parquet","diff":"data:imag
 
       grade.material.uniforms.uTime.value = clockAcc;
       grade.material.uniforms.uLightning.value = World.lightning;
-      composer.render();
+      var r0 = performance.now();
+      if (perfMode) renderer.render(scene, camera);
+      else composer.render();
+      var rMs = performance.now() - r0;
+      if (!perfMode) {
+        if (rMs > 85) {
+          slowFrames++;
+          if (slowFrames >= 3) enterPerfMode();
+        } else {
+          slowFrames = 0;
+        }
+      }
     }
 
     addEventListener('resize', function () {
       camera.aspect = root.innerWidth / root.innerHeight;
       camera.updateProjectionMatrix();
+      var pr = Math.min(root.devicePixelRatio || 1, perfMode ? 0.5 : 1.5);
+      renderer.setPixelRatio(pr);
       renderer.setSize(root.innerWidth, root.innerHeight);
+      composer.setPixelRatio(pr);
       composer.setSize(root.innerWidth, root.innerHeight);
     });
 
