@@ -1665,13 +1665,13 @@ THE SOFTWARE.
     });
   }
   function validate(data, rules) {
-    if (!plain(data) || data.format !== FORMAT || data.version !== 1 || !plain(data.localStorage) || !plain(data.sharedProfiles) || !Array.isArray(data.touchline)) throw Error('This is not a supported Made by Matt game-save file.');
+    if (!plain(data) || data.format !== FORMAT || data.version !== 1 || !plain(data.localStorage) || !plain(data.sharedProfiles) || !Array.isArray(data.touchline)) throw Error('This is not a supported Made by Matt save file.');
     for (const [key, value] of Object.entries(data.localStorage)) {
-      if (!allowedKey(key, rules) || typeof value !== 'string' || value.length > 12000000) throw Error('The file contains an unrecognised game-save entry.');
+      if (!allowedKey(key, rules) || typeof value !== 'string' || value.length > 12000000) throw Error('The file contains an unrecognised save entry.');
     }
     for (const [key, games] of Object.entries(data.sharedProfiles)) {
       const rule = rules.sharedGameProfileSubtrees.find(r => r.key === key);
-      if (!rule || !plain(games) || Object.keys(games).some(k => !rule.gameIds.includes(k))) throw Error('The file contains an unrecognised game profile.');
+      if (!rule || !plain(games) || Object.keys(games).some(k => !rule.gameIds.includes(k))) throw Error('The file contains an unrecognised profile.');
     }
     const slots = rules.indexedDB[0].stores[0].allowedKeys;
     if (data.touchline.length > slots.length || new Set(data.touchline.map(x => x.slotId)).size !== data.touchline.length) throw Error('Duplicate career slots.');
@@ -1706,7 +1706,7 @@ THE SOFTWARE.
     for (const [key, games] of Object.entries(data.sharedProfiles)) {
       const old = storage.getItem(key);
       let current; try { current = JSON.parse(old || 'null'); } catch (_) {}
-      if (old !== null && !plain(current)) throw Error('An existing game profile is unreadable; export it before replacing it.');
+      if (old !== null && !plain(current)) throw Error('An existing profile is unreadable; export it before replacing it.');
       current = current || { version: 6, schema: 6, games: {} };
       if (!plain(current.games)) current.games = {};
       let changed = false;
