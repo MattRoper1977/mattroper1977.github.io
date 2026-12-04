@@ -621,6 +621,41 @@ def sprite(discovery):
 def needs_keys(row):
     return bool(row['controls']) and 'touch' not in row['controls']
 
+SHELF = HERE / 'shelf.json'
+LINTER = HERE / 'play_catalogue_lint.py'
+
+def shelf_join(out, by_key, rows_by_route):
+    """Shelf notes (29 Nov 2026): a time badge, three first-30-seconds steps and
+    a short blurb for some games. The linter (names rule, no placeholders, plain
+    steps) must pass, every item must be a catalogue game, and its title and hook
+    must equal the discovery row so a hook keeps one home. Raises on the first
+    broken rule; adds time/first30/blurb to the joined rows."""
+    import importlib.util, contextlib, io
+    spec_ = importlib.util.spec_from_file_location('play_catalogue_lint', LINTER)
+    import sys
+    lint = importlib.util.module_from_spec(spec_); sys.modules['play_catalogue_lint'] = lint; spec_.loader.exec_module(lint)
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as err:
+        if lint.run_selftests() != 0: raise ValueError('play_catalogue_lint.py self-test failed: ' + err.getvalue())
+    import os
+    if os.environ.get('PLAY_NAMES_TERMS_FILE'): lint.set_extra_terms(lint.load_terms_file(Path(os.environ['PLAY_NAMES_TERMS_FILE'])))
+    report = lint.lint_catalogue_file(SHELF)
+    if not report.ok or report.warn_count:
+        raise ValueError('shelf.json fails play_catalogue_lint.py:\n' + '\n'.join(f'{f.severity} {f.code} {f.item_id}: {f.message}' for f in report.findings))
+    shelf = json.loads(SHELF.read_text(encoding='utf-8'))
+    if shelf.get('schema') != 1: raise ValueError('Unsupported shelf.json schema')
+    seen = set()
+    for item in shelf['items']:
+        k = key(item['url'])
+        if k not in by_key: raise ValueError('shelf.json names a url that is not a catalogue game: ' + item['url'])
+        if k in seen: raise ValueError('shelf.json repeats a game: ' + item['url'])
+        seen.add(k)
+        row, spec_row = by_key[k], rows_by_route[k]
+        if item['title'] != spec_row['title']: raise ValueError('shelf.json title differs from discovery-moods.json: ' + item['title'])
+        if item['hook'] != spec_row['hook']: raise ValueError('shelf.json hook differs from discovery-moods.json (hooks live there): ' + item['title'])
+        for field in ('time', 'first30', 'blurb'):
+            if field not in item: raise ValueError('shelf.json item needs time, first30 and blurb: ' + item['title'])
+        out[row['id']].update(time=item['time'], first30=list(item['first30']), blurb=item['blurb'])
+
 def discovery_join(games, target):
     """Join discovery-moods.json to the catalogue by route and prove every rule the
     D2 brief sets for it. Raises on the first broken rule; returns the joined data."""
@@ -678,6 +713,7 @@ def discovery_join(games, target):
                           'wholeClass': spec_row['whole_class'] is True, 'twoPlayer': spec_row['two_player'] is True,
                           'keysOnly': needs_keys(row), 'words': ' '.join(str(spec_row.get('words', '')).split())}
     if used_covers != set(covers): raise ValueError('recorded covers that no game uses: ' + json.dumps(sorted(set(covers) - used_covers)))
+    shelf_join(out, by_key, rows_by_route)
     ready = lambda gid: 'touch' in by_id_of(games)[gid]['controls'] and not out[gid]['wholeClass']
     def ids(routes, label):
         found = []
@@ -742,8 +778,12 @@ def game_card(row, d, eager, moods):
             '<a class="card-link" href="' + esc(row['route']) + '" data-play="' + esc(row['id']) + '" aria-label="Play ' + esc(title) + (', ' + esc(updated_text(row).lower()) if row.get('updated') else '') + '">'
             + card_media(row, d, eager, moods) +
             '<span class="card-body"><span class="card-head"><span class="card-title">' + esc(title) + '</span><span class="play-tri" aria-hidden="true">' + TRI + '</span></span>'
-            '<span class="card-hook">' + esc(d['hook']) + '</span></span></a>'
+            '<span class="card-hook">' + esc(d['hook']) + '</span>' + card_time(d) + '</span></a>'
             '<button type="button" class="fav-btn" data-favourite="' + esc(row['id']) + '" aria-pressed="false" aria-label="Save ' + esc(title) + '" hidden>' + HEART + '</button></article>')
+
+def card_time(d):
+    """Shelf notes time badge (shelf.json), outside .card-hook so the hook stays one sentence."""
+    return ('<span class="card-time">' + esc(d['time']) + '</span>') if d.get('time') else ''
 
 def start_card(row, d, moods):
     """Start here card: the grid card's picture, title and hook as ONE Play link, with no
@@ -757,7 +797,7 @@ def start_card(row, d, moods):
             '<span class="thumb-title" aria-hidden="true">' + esc(title) + '</span>'
             '<span class="media-tags"><span class="mood-chip" aria-hidden="true">' + icon_svg(mood) + '<span>' + esc(moods[mood]['label']) + '</span></span></span></span>'
             '<span class="card-body"><span class="card-head"><span class="card-title">' + esc(title) + '</span><span class="play-tri" aria-hidden="true">' + TRI + '</span></span>'
-            '<span class="card-hook">' + esc(d['hook']) + '</span></span></a></article>')
+            '<span class="card-hook">' + esc(d['hook']) + '</span>' + card_time(d) + '</span></a></article>')
 
 def activity_item(row):
     return ('<li class="activity-item" data-activity="' + esc(row['id']) + '"><a class="activity-link" data-play="' + esc(row['id']) + '" href="' + esc(row['route']) + '">'
