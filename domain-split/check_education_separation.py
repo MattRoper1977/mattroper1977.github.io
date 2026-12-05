@@ -600,8 +600,12 @@ def check(output):
 # its emitted bytes. The page may carry the reviewed registration call exactly once, and nothing else this rule matches.
 # Any other route, the worker at any other bytes, a second registration, any other worker or any cache call on the page
 # stays red. A change to the worker therefore needs its own boundary review; a change elsewhere in the page does not.
+# Re-reviewed 5 Dec 2026 (owner's typed ruling on the Site PR that moves this pin): the worker moves 6c510d43 -> 4e67e10c.
+# The only change saves the page copy when the worker installs (first visit) and answers a 'save-page' message from the page
+# with ok true/false. Same cache name, same fetch handler, same scope; it still fetches only its own scope URL, same-origin.
+# The two routes, the page call and every red case below are unchanged; the old bytes are no longer reviewed.
 OFFLINE_CACHE_RE=r'(?:serviceWorker\s*\.\s*register|caches\s*\.\s*open)\s*\('
-REVIEWED_OFFLINE_WORKER={'/Lessons/kits/class_tools/my_tools_sw.js':'6c510d436c046634b4689f081db8ade2bce193f65940fbf7a3e7b6d04896d750'}
+REVIEWED_OFFLINE_WORKER={'/Lessons/kits/class_tools/my_tools_sw.js':'4e67e10cfe76f7f333d50ffddb3ef9f04962f24eb762ba45d9d158560130d392'}
 REVIEWED_OFFLINE_PAGE={'/Lessons/kits/class_tools/My_tools.html':"navigator.serviceWorker.register('my_tools_sw.js', { scope: './My_tools.html' })"}
 
 
@@ -800,12 +804,12 @@ def self_test():
         print(f"  [{'ok' if passed else 'FAIL'}] offline exception: {label} -> {'red' if expected else 'passes'}")
     real_page=next(iter(REVIEWED_OFFLINE_PAGE.values()))
     passed=(list(REVIEWED_OFFLINE_WORKER)==['/Lessons/kits/class_tools/my_tools_sw.js'] and list(REVIEWED_OFFLINE_PAGE)==['/Lessons/kits/class_tools/My_tools.html']
-            and REVIEWED_OFFLINE_WORKER['/Lessons/kits/class_tools/my_tools_sw.js']=='6c510d436c046634b4689f081db8ade2bce193f65940fbf7a3e7b6d04896d750'
+            and REVIEWED_OFFLINE_WORKER['/Lessons/kits/class_tools/my_tools_sw.js']=='4e67e10cfe76f7f333d50ffddb3ef9f04962f24eb762ba45d9d158560130d392'
             and offline_cache_unreviewed('/Lessons/Science/x.html',('<script>'+real_page+'</script>').encode())
             and offline_cache_unreviewed('/Lessons/kits/class_tools/my_tools_sw.js',b"caches.open('x')")
             and not offline_cache_unreviewed('/Lessons/kits/class_tools/My_tools.html',('<script>'+real_page+'</script>').encode()))
     ok=ok and passed
-    print(f"  [{'ok' if passed else 'FAIL'}] the real exception is two My tools routes, the worker pinned at 6c510d43; CONTROL: the real call on another page and other worker bytes are red")
+    print(f"  [{'ok' if passed else 'FAIL'}] the real exception is two My tools routes, the worker pinned at 4e67e10c; CONTROL: the real call on another page and other worker bytes are red")
     for markup,expected in cases:
         p=Refs(); p.feed(markup)
         named=any('madebymatt-play.uk' in v for (t,a,v) in p.automatic)
