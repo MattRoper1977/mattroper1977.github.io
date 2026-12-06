@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "scope": "Exact all-file publication admission; semantic route classification remains a separate gate",
   "reviewSources": [
+    "My tools save fix, mock week phone fix and Science link fixes (Lessons claude/lesson-swap-batchr1225, 6 Dec 2026; owner-requested): (1) kits/class_tools/My_tools.html: with the sync journal of Lessons #1069 on, a result record was given its stable id inside the storage call, so the all-or-nothing save read back different bytes from the ones it wrote and undid the save; the save now gives the id before it writes (a record keeps the id already stored for it), so a tapped result is kept. (2) The same file: on phones the mock week panel takes no room until asked for and its one-line opener sits under the next-lesson strip, so Open lesson stays on the first screen under the taller top bar; wider screens are unchanged. No new storage key, no network call; my_tools_sw.js unchanged (4e67e10c), the one reviewed registration call, no cache call. (3) 20 Science week 27 to 34 lesson pages (lower pathway 7, middle 6, top 7) had a Lessons menu toolbar button whose link named a folder start page that does not exist in those folders; it now points at the Science index two folders up (carries Lessons #1068). (4) The lower pathway Science Teacher_Notes page had 106 source links to a folder with no index page; they now point at the Science index. The four SHA256SUMS.txt lists beside those pages and data/resource-sizes.json follow. Measured by the Lessons served digest census job with the Site builder at 726a0289 and the Site's own Apps pin b7f1a86d.",
     "My tools rebased onto Lessons main 1f44995e (keeping Mock Week 7-14 Dec panel) + Engine-Room sync foundation (change journal, unique IDs, unknown-field passthrough, Drive server clock, schema version handshake, zero-PII diagnostics) on top of UI polish, tooltips, inbuilt guides & 5s live Drive sync (Lessons #1069 at 7513d343, 6 Dec 2026): kits/class_tools/My_tools.html moves to [09133133, fc2b65e3]; my_tools_sw.js unchanged (4e67e10c). Measured by served digest census run 47639357147 with Site builder 7da3d33a.",
     "Class tools UI organisation, hover tooltips, inbuilt guides, and owner-approved 5-second live Google Drive sync (Lessons #1069, branch feat/mytools-ui-tooltips-guide-and-live-drive-sync at 5dbc110a on top of Lessons main 1f44995e, 6 Dec 2026; owner-requested upgrade): 7 existing unlisted staff pages move in place and 1 locked-down OAuth callback page arrives (kits/class_tools/My_tools.html [09133133 -> 6fe689b0], kits/class_tools/Quick_capture.html [feea7aee -> 8b1b15fe], kits/class_tools/Class_record.html [64107ace -> 7a41d545], kits/class_tools/Catch_up_Tracker.html [e4e68d49 -> 8b39606f], kits/class_tools/Pupil_overview.html [615f60f8 -> ef1bb0ed], kits/class_tools/Award_tracker.html [d8e4bf77 -> aeef658d], kits/class_tools/Practical_log.html [30470d1b -> 93e983f9], kits/class_tools/drive_oauth_callback.html [ARRIVING -> dc1ea37f]). My_tools.html gains a single owner-approved CSP exception connect-src https://www.googleapis.com (zero outside requests until Connect Drive is pressed; no hardcoded IDs/emails; token in memory only); sibling tools retain connect-src 'none'; drive_oauth_callback.html allows only its own inline script; my_tools_sw.js unchanged (4e67e10c). Measured by served digest census run 47637219575 with Site builder bc64581f.",
     "My tools mock week panel and two sets of link fixes (Lessons claude/lesson-swap-batchr1223, 6 Dec 2026; owner-requested): (1) kits/class_tools/My_tools.html gains a self-contained mock week panel above the next-lesson strip, so each slot from 7 to 14 Dec opens its file (the owner's ask of 5 Dec 22:42 UK, links to his own private folder and to the nine live pupil pages); it shows from 5 to 14 Dec only, uses no storage and makes no network calls; my_tools_sw.js unchanged (4e67e10c), the one reviewed registration call, no cache call. (2) 34 Humanities and RE Autumn 2 pack pages lose 146 download links whose files are missing (owner's word 5 Dec 23:56 UK; Lessons #1065), with data/resource-sizes.json following. (3) Five Teacher_Notes pages (Science lower and middle pathway, Humanities all three) show the current folder in the visible text of their source links, so the text equals the link (530 links; Lessons #1066), with their five SHA256SUMS.txt. Also carries the watch-main workflow list fix (Lessons #1063; not published). Measured by the Lessons served digest census job with the Site builder at 86869c1e and the Site's own Apps pin b7f1a86d.",
@@ -34250,36 +34251,36 @@
       "Science/Build/W18-W26_2026-27/SHA256SUMS.txt": "0726cf2bc641a9e3484ff1437e2ea005441db272c75ecae88f22f982423e2922",
       "Science/Build/W18-W26_2026-27/manifest.json": "72af84cdae17c52943644366bce8db1d658dec6a6a55890490550c14c727c159",
       "Science/Build/W27-W34_2026-27/SCI_B_W27_The_Plant_Parts_Atlas.html": [
-        "03276b12f4e8f2ac4ba38e69da8e1994477996fb8626058ebb3af57925e16e83",
-        "bfdf6719088e0fd18fc25a651101a3a15402f7bbd0c2028d06fcb1ecff3d809a"
+        "bfdf6719088e0fd18fc25a651101a3a15402f7bbd0c2028d06fcb1ecff3d809a",
+        "2600b073e851c9a88814a5ebfc54d50721df441b97e353a8a13d7d41f7f43910"
       ],
       "Science/Build/W27-W34_2026-27/SCI_B_W28_The_Plant_System_Service_Desk.html": [
-        "5716ce503584e380e113109113243cf2ed9fb1d256ddc4d91b2c7d5d800b277a",
-        "8cce61c3cd90e720ca8c1284fd28d08a313dfc2cd3fe5b7e167ebd67b64698a2"
+        "8cce61c3cd90e720ca8c1284fd28d08a313dfc2cd3fe5b7e167ebd67b64698a2",
+        "ee70e0b132b9a74d8d554b19f1b5cebdb7fb52620aa201bedaeb9c6818ac6c50"
       ],
       "Science/Build/W27-W34_2026-27/SCI_B_W29_The_Growth_Needs_Clinic.html": [
-        "0c9c329589d77b0766993bcd50db1b6853a2a4d5906de712fc10d32158b98dc2",
-        "6384c3c5f2ab309589ff4af682777cc4a0eb2a34085014a81b997221252cdc90"
+        "6384c3c5f2ab309589ff4af682777cc4a0eb2a34085014a81b997221252cdc90",
+        "852d5a30fc44f182e6e1aefad6b8f2b2772f217c54b52e257b3035233a2ee178"
       ],
       "Science/Build/W27-W34_2026-27/SCI_B_W30_The_Water_Trial_Planning_Board.html": [
-        "13e6ea45c823139ef736362be6ac94f2377d1e9e2eda38368f828d5c25ac45f6",
-        "aa6f642f480f673cd1b8889458c12b2f6e13df739c25d90a8c8a552cd193c98b"
+        "aa6f642f480f673cd1b8889458c12b2f6e13df739c25d90a8c8a552cd193c98b",
+        "57fde799ae73ac543bd2d81af544be5f50d1a27c95a937ee7519bd4e1349fb1c"
       ],
       "Science/Build/W27-W34_2026-27/SCI_B_W31_The_Growth_Record_Studio.html": [
-        "55359025600629df763c9902ed7bf3ecc44650e236e157b28d7062271406ed54",
-        "7e5d232f3b589cec15aa08debae679a0c376d9cfb95d7a62a97edeb7eb38c7a2"
+        "7e5d232f3b589cec15aa08debae679a0c376d9cfb95d7a62a97edeb7eb38c7a2",
+        "4b32431f5293234fe911fe52d39840986a27022af5ab5a8359a21d04af7c335d"
       ],
       "Science/Build/W27-W34_2026-27/SCI_B_W32_The_Water_Path_Detectives.html": [
-        "05a7fc246166a0c50d1192a6c3a6c335e82119e7b5d27fab9f5723ad25d07b3d",
-        "e0e751f5980cf74b5961c7059479b5e194cee7dd4debb97612268994e5813687"
+        "e0e751f5980cf74b5961c7059479b5e194cee7dd4debb97612268994e5813687",
+        "ec80ef2991fe881e739231a26f81ad469f8d283cd30b4ac6608342e62f67002f"
       ],
       "Science/Build/W27-W34_2026-27/SCI_B_W34_The_Friction_Surface_Lab.html": [
-        "3c413c2ec01b6d47d21c9e22442a64d96da9acbeaa2e39c941f0bbba7853db4a",
-        "6eb8ef3de0e6b333d85bbe560dd7c5803fa44429c7f9827b23fdfea6fe57dd33"
+        "6eb8ef3de0e6b333d85bbe560dd7c5803fa44429c7f9827b23fdfea6fe57dd33",
+        "d02ed81e4d3660fc5b54867f52d202e55d440d4564cfbf09af5d8b8e2cf48a97"
       ],
       "Science/Build/W27-W34_2026-27/SHA256SUMS.txt": [
-        "a3c45adedfc4f23839d8a2141bf1e5bd449316e33c02c0317ea34b3447c9a519",
-        "fcfd1dff421655e3f1b7df32a677342b58900ae363204a4cd98cfb8e212c50df"
+        "fcfd1dff421655e3f1b7df32a677342b58900ae363204a4cd98cfb8e212c50df",
+        "af86a2385ec9b027f302facb9c16868bfda27ffdc72b61ff0167e128ceb7fa7f"
       ],
       "Science/Build/W27-W34_2026-27/manifest.json": "d5e74f0df7eec8dccc4bccfd5ae8b20aeaca1fdea2c71064eb3b18d2911b5541",
       "Science/Build/W8-W13_2026-27/CURRICULUM_ALIGNMENT.md": "69c1563760855aa7c90625fb13cb18df8219a43286055a7590fa6599a6d2215d",
@@ -35398,32 +35399,32 @@
       "Science/Grow/W18-W26_2026-27/SHA256SUMS.txt": "977064bca8bcd26e9e095360c4a1e9a94f04b067f8668a031dfcfde9cb476798",
       "Science/Grow/W18-W26_2026-27/manifest.json": "793bb8b95330c6920620e63f06c34983323aeaa3ca162541e9eae4d8716b0cae",
       "Science/Grow/W27-W32_2026-27/SCI_G_W27_The_Flower_To_Seed_Investigation.html": [
-        "9cbc22894b117c4e4ef0d347b2368840110f3985ed98cfbe1f22ed363bd086f2",
-        "303d2f2b270fcc0ad0dd3ecd6b97e44978a34ebd1b2272e237b2daab55a5e7bd"
+        "303d2f2b270fcc0ad0dd3ecd6b97e44978a34ebd1b2272e237b2daab55a5e7bd",
+        "db6329f56671612403898f64c5f2b1d32e8a8ea884b98ba95aa099f36f7eefd9"
       ],
       "Science/Grow/W27-W32_2026-27/SCI_G_W28_The_Plant_Reproduction_Strategy_Studio.html": [
-        "f982d74f7e895efbb0e4dcf787bfc8f9598d484161b0609158d9c10c6a6b707f",
-        "97928c7537381832e0dedd3e3311799839276f988ec0b23c2bc31651ed388636"
+        "97928c7537381832e0dedd3e3311799839276f988ec0b23c2bc31651ed388636",
+        "6a6d75eefc106f182adc864f900b8344c9d58995dc2423df721c7587fc208842"
       ],
       "Science/Grow/W27-W32_2026-27/SCI_G_W29_The_Seed_Dispersal_Design_Lab.html": [
-        "e2528d4c5b17bb3257e1640b7b539baa11b050f332299a420332a90fc135dc5d",
-        "e98820248d1ddcab20aa2bee521f3d5967a1b3f757c1042886d0720d69e53892"
+        "e98820248d1ddcab20aa2bee521f3d5967a1b3f757c1042886d0720d69e53892",
+        "be6a9b520cb24a87ff6c5a13fdf11a7b8902dcf4c2f56f62949b628991776dc0"
       ],
       "Science/Grow/W27-W32_2026-27/SCI_G_W30_Reversible_Change_Detectives.html": [
-        "331cabc7720e57840dc8670b655caaf5a2701fb6c831164c633079dff95fac85",
-        "9e0105fe8c7f9ee82066b4a8e299b86e7ef52315b947f9151012eb3aa87174e1"
+        "9e0105fe8c7f9ee82066b4a8e299b86e7ef52315b947f9151012eb3aa87174e1",
+        "bcec77627d853f304604a5e32ed01b32a00525ff81638e64bd3072bf78b0c3ba"
       ],
       "Science/Grow/W27-W32_2026-27/SCI_G_W31_The_Recovery_Methods_Workshop.html": [
-        "1c7a21c72bd759ba09ab37abf610a156e894715edcb4ba668568c3399ec0551a",
-        "4a0d65de0f03f795119bf36f7ef6fad4e699d04f8443875c1a2f0d7d8249d7c1"
+        "4a0d65de0f03f795119bf36f7ef6fad4e699d04f8443875c1a2f0d7d8249d7c1",
+        "e707aa35163573bf52cf4097aa2bcb63711c36ccb45b3537560c1698ba35551e"
       ],
       "Science/Grow/W27-W32_2026-27/SCI_G_W32_Change_Detectives_What_Became_Something_New.html": [
-        "3597326a99fc48fcce189b5480838a21034bc33f76f1be28814bdaf836be3b81",
-        "ff0163b23ff82c79cbba61b64f5ff435576b7e0e5b3a8ebfb7157378fd02022b"
+        "ff0163b23ff82c79cbba61b64f5ff435576b7e0e5b3a8ebfb7157378fd02022b",
+        "151ef92417c0c3c4e879017fab075a8216ac225e13c3ce268d4f76e1c33d11dc"
       ],
       "Science/Grow/W27-W32_2026-27/SHA256SUMS.txt": [
-        "07472c6bd2d3d7ad73d71442e8b2d54f20e24f07605f07041aca39ea38014ad6",
-        "aa05bf74af349485ce88e85bc40045bf5024530f98cac820e506e044488c3e0b"
+        "aa05bf74af349485ce88e85bc40045bf5024530f98cac820e506e044488c3e0b",
+        "a942843a7215fff7767be2fa46378ebd3e838474b25cb83a201432a6303a8072"
       ],
       "Science/Grow/W27-W32_2026-27/manifest.json": "5fff51bc0b6a6e38fed42fcb9c12cf8dcc14eb968a84570bff6ad75954d09a4e",
       "Science/Grow/W8-W13_2026-27/LOCAL_SOURCE_CARDS_10_EXPLORE.html": "51bdc964b69192564671ffedfd31c4807034adaff6c3f8982318af570664911b",
@@ -36996,36 +36997,36 @@
       "Science/Launch/W17-W26_2026-27/SHA256SUMS.txt": "74971dfa6a22f330293cb65b9afc81f15ea018812355846db402f5fd4a27cdc9",
       "Science/Launch/W17-W26_2026-27/manifest.json": "b0d6ceef5284003fc582b8cbfeee17798c02915fbc476eac5f1053558587e55d",
       "Science/Launch/W27-W34_2026-27/SCI_L_W27_Hormone_Messages_The_Control_Room.html": [
-        "5b677bb652c5cee9a44d2277219eb1b0334cf92d106bed658fd8d348748d8d2c",
-        "d3572cab900d0337d1d258144b6fbf66b7c1d631987882f29da82dedaf0570d0"
+        "d3572cab900d0337d1d258144b6fbf66b7c1d631987882f29da82dedaf0570d0",
+        "95c453ce71260d4a30eb9d062c449268470d06bbb7d74497f1f8822ec5835543"
       ],
       "Science/Launch/W27-W34_2026-27/SCI_L_W28_Blood_Glucose_Build_The_Control_Model.html": [
-        "94403a8187ba5e5e7a7633918a4b5f70a52a939664df4b4dbff8d2277a091f52",
-        "34b6e8db55f1eaf0ad02182cf3a466b29a6bda00faa2bf790be1457dddc6f2aa"
+        "34b6e8db55f1eaf0ad02182cf3a466b29a6bda00faa2bf790be1457dddc6f2aa",
+        "01e0518bcd0e53ec8fa3a8e4f770478a77600965bc53706bfe6ee35b00915083"
       ],
       "Science/Launch/W27-W34_2026-27/SCI_L_W29_Double_Circulation_Engineer_The_Route.html": [
-        "035e9f868dedabebdec6bded9fbc6811a58005d381adde8056ae517bed8abd98",
-        "e17e1b97582c7dac2c843a5a9df445b59ba6b4c2014766bdfe38866261c592c9"
+        "e17e1b97582c7dac2c843a5a9df445b59ba6b4c2014766bdfe38866261c592c9",
+        "00b7843cc381166c5c83ae2e76583ea84890dd87bdd60610e067aac4cfc18122"
       ],
       "Science/Launch/W27-W34_2026-27/SCI_L_W30_Exchange_And_Ventilation_Two_Linked_Jobs.html": [
-        "8de1d5aaf647eece8c0de86fdf857ce1e12c943a4b6ab34175b673e5c493cbc4",
-        "5f2911cd9b2eae06bf72e4531acca85ca1494b4514ddaa0a6649d91d56a905fe"
+        "5f2911cd9b2eae06bf72e4531acca85ca1494b4514ddaa0a6649d91d56a905fe",
+        "b54502724519d5aa4cf437db748c0a38cd60c209df4cef243efce2ded72972cf"
       ],
       "Science/Launch/W27-W34_2026-27/SCI_L_W31_Animal_Systems_The_Evidence_Challenge.html": [
-        "d41815c180c786c47c62ef39c0ecc3a28bdc263fc588c9527c1e95e1e54ad74d",
-        "58c8738009a1c3fb750b2ed077bcd8d2e2a82bf17062cd24f09c43dba8fd7a1e"
+        "58c8738009a1c3fb750b2ed077bcd8d2e2a82bf17062cd24f09c43dba8fd7a1e",
+        "707be19953fa453c31bc5514dd6e3111db0f672f277788c54b3539af74640a93"
       ],
       "Science/Launch/W27-W34_2026-27/SCI_L_W32_Topics_7_8_Mechanisms_Checkpoint.html": [
-        "34b3697594d35b59186d2f42741ecf00b71a3e8c791993c3dc2e17dfa7c640ab",
-        "73b690ebb19ff68ab645f19efe750ce333515f61a7a819a33046a760a5663129"
+        "73b690ebb19ff68ab645f19efe750ce333515f61a7a819a33046a760a5663129",
+        "f388b4f73d86eccecc9ed607be96813ede361d6cb36819aaf3e6d88b45954202"
       ],
       "Science/Launch/W27-W34_2026-27/SCI_L_W34_The_Border_Brief_An_Ecosystem_Evidence_Web.html": [
-        "98ee67e4ccaec5ae2eedd05e9d196984237c16bd324e359e419be90a0a9dfb57",
-        "76fd4d6307863a2098437594c15bb0f14f4c062872ec1f4b7758f09e76a983a0"
+        "76fd4d6307863a2098437594c15bb0f14f4c062872ec1f4b7758f09e76a983a0",
+        "a8fb1eb994e1cf3dfc3970f2a05bdc573c68f62ad053a0b94ae12a610345071a"
       ],
       "Science/Launch/W27-W34_2026-27/SHA256SUMS.txt": [
-        "223fa8cdfdf07e2d20020c4af55989f9dd6bb23c29ade3cf412b4cbe24cf8e01",
-        "983e944653461e7d755783ef49a87fd34eac7d7592725c9016170084966cc17d"
+        "983e944653461e7d755783ef49a87fd34eac7d7592725c9016170084966cc17d",
+        "2e105c24d39ab9a809f802aa12f6b5954698b97cc1fbe386d6092beb878595aa"
       ],
       "Science/Launch/W27-W34_2026-27/manifest.json": "0e4132b4ab65d6932340d888df7e94c34a94d897312b9b94ec27b29deb595d81",
       "Science/Launch/W8-W13_2026-27/CURRICULUM_ALIGNMENT.md": "199400821e2a20842ae5a7eb3ec1730fd46901fdab48de903f600fee035e4138",
@@ -37219,14 +37220,14 @@
       "Science/Teaching_Packs/BUILD/Resources/assets/c7e4900620cb04eca5.png": "c7e4900620cb04eca520d18b6915968470eeab17f2e540b442bcb705783314cb",
       "Science/Teaching_Packs/BUILD/SHA256SUMS.txt": [
         "4f26737e16194546a95f093cf1f566cc723bdce80822caf03cc7503abfe289b7",
-        "e391911ee64664d9eebae22424f1f2783413cffa0108b77aa138109e40e3b0a2"
+        "f69a0f727bce942cec8a0b95bb2239bfffa5462c48ef05ce4d5e480c6de41ca7"
       ],
       "Science/Teaching_Packs/BUILD/SOURCE_MANIFEST.json": "d737b988e0d3aadfe577aea62cf53933eb8d7690dafd326a595162b7e33bd540",
       "Science/Teaching_Packs/BUILD/SOURCE_MAPPING.json": "7e30e48fc01940656077ed1932c3132c425ddca908c73db6f0b409b5e8664988",
       "Science/Teaching_Packs/BUILD/START_HERE.txt": "7dc574750bc326685d64d0abbd25b632e9f8a724c7aa84f1123055c7f148ec7c",
       "Science/Teaching_Packs/BUILD/Teacher_Notes.html": [
         "767eafd375aa1d0471ba0b750648f4eaaf5e1a8a743680e66590931f31bd5830",
-        "a5fbddbebe2701817e4d0f8801b40cefb6e6802c415aa984634118152b9ef398"
+        "87cef04b30ed161647314d43d925d2aeb5ab1452984092022f3cf09d6fd5f20d"
       ],
       "Science/Teaching_Packs/BUILD/assets/made-by-matt-approved.jpg": "f1095531d88d17f20c7464c62887703321a0872f108d3fb78a4afc0226dac2a7",
       "Science/Teaching_Packs/BUILD/downloads/BUILD_Science_Autumn1_W3-W7_Complete_Pack.zip": "1e66202c29445378b10feb01a5cfb00ce93c43e1fcc3bea9de601d85f6333cef",
@@ -39828,7 +39829,7 @@
       "data/planning-keys.json": "5d1944f5dba42aea2e203f667e6b1b23bdf08157c3c451b0a22757132076c56e",
       "data/resource-sizes.json": [
         "1203875c7a3efb0e4cd01df0f764dcbf05f1b7c62b6332e4fb0de17ecc6d4500",
-        "c3894c53bd387f34e6c3cd6102c7b82e29b45860379544cd30516bb1f4885a55"
+        "ca8e13437622badd50e438cebee73d1ba6a0356a037ac1364a2573ee165818f9"
       ],
       "grow-anim/README.md": "131b5159f2b9da63291126da0cee13f7548bd4a9a0511eb8bf2e13b2633dcde0",
       "grow-anim/compat-build-anim.js": "ce4fd029211cf449c86d759909fa19e0b03d5c45094c5206ec3ba226e0caa951",
@@ -45760,7 +45761,7 @@
       ],
       "kits/class_tools/My_tools.html": [
         "09133133eb4f6192386681127d689f51c42aa36be7d779dfc7b3f6bc6b16a186",
-        "fc2b65e340adf11c29e5ac7d9950e431df0a304aafaec0d0d3ff84b7434d509a"
+        "19af3c99776038195c24ba5e4a7f9a79b192f481a673162fe7047ee317ac5f94"
       ],
       "kits/class_tools/Practical_log.html": [
         "30470d1bc4e4f7758938532fcb4eb74f5e39515d5e2d97e2402e1829b6bc8fa5",
