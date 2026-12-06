@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "scope": "Exact all-file publication admission; semantic route classification remains a separate gate",
   "reviewSources": [
+    "Class tools UI organisation, hover tooltips, inbuilt guides, and owner-approved 5-second live Google Drive sync (Lessons #1069, branch feat/mytools-ui-tooltips-guide-and-live-drive-sync at 5dbc110a on top of Lessons main 1f44995e, 6 Dec 2026; owner-requested upgrade): 7 existing unlisted staff pages move in place and 1 locked-down OAuth callback page arrives (kits/class_tools/My_tools.html [09133133 -> 6fe689b0], kits/class_tools/Quick_capture.html [feea7aee -> 8b1b15fe], kits/class_tools/Class_record.html [64107ace -> 7a41d545], kits/class_tools/Catch_up_Tracker.html [e4e68d49 -> 8b39606f], kits/class_tools/Pupil_overview.html [615f60f8 -> ef1bb0ed], kits/class_tools/Award_tracker.html [d8e4bf77 -> aeef658d], kits/class_tools/Practical_log.html [30470d1b -> 93e983f9], kits/class_tools/drive_oauth_callback.html [ARRIVING -> dc1ea37f]). My_tools.html gains a single owner-approved CSP exception connect-src https://www.googleapis.com (zero outside requests until Connect Drive is pressed; no hardcoded IDs/emails; token in memory only); sibling tools retain connect-src 'none'; drive_oauth_callback.html allows only its own inline script; my_tools_sw.js unchanged (4e67e10c). Measured by served digest census run 47637219575 with Site builder bc64581f.",
     "My tools mock week panel and two sets of link fixes (Lessons claude/lesson-swap-batchr1223, 6 Dec 2026; owner-requested): (1) kits/class_tools/My_tools.html gains a self-contained mock week panel above the next-lesson strip, so each slot from 7 to 14 Dec opens its file (the owner's ask of 5 Dec 22:42 UK, links to his own private folder and to the nine live pupil pages); it shows from 5 to 14 Dec only, uses no storage and makes no network calls; my_tools_sw.js unchanged (4e67e10c), the one reviewed registration call, no cache call. (2) 34 Humanities and RE Autumn 2 pack pages lose 146 download links whose files are missing (owner's word 5 Dec 23:56 UK; Lessons #1065), with data/resource-sizes.json following. (3) Five Teacher_Notes pages (Science lower and middle pathway, Humanities all three) show the current folder in the visible text of their source links, so the text equals the link (530 links; Lessons #1066), with their five SHA256SUMS.txt. Also carries the watch-main workflow list fix (Lessons #1063; not published). Measured by the Lessons served digest census job with the Site builder at 86869c1e and the Site's own Apps pin b7f1a86d.",
     "My tools auto-resume banner escapeHTML fix and 1-click readwrite unlock (Lessons #1064, branch fix/my-tools-resume-banner at c345f309 on top of Lessons main d5d8ade2, 5 Dec 2026; owner-requested bugfix): single existing unlisted staff page kits/class_tools/My_tools.html moves in place from [09133133, b03ae8fa]. my_tools_sw.js unchanged (4e67e10c); reviewed registration call remains once with zero extra cache calls; connect-src 'none' intact. Measured by served digest census run 47585167363 with Site builder a10e4e55.",
     "My tools 1-click Auto-Resume Latest Backup banner on page open (Lessons #1062, branch feat/mytools-autoresume-newest-sync at d1f3d743 on top of Lessons main 681cd0f4, 5 Dec 2026; owner-requested upgrade): single existing unlisted staff page kits/class_tools/My_tools.html moves in place from [09133133, 9394ca4b]. my_tools_sw.js unchanged (4e67e10c); reviewed registration call remains once with zero extra cache calls; connect-src 'none' intact. Measured by served digest census run 47580723604 with Site builder 55b69f14.",
@@ -45742,7 +45743,7 @@
       ],
       "kits/class_tools/Catch_up_Tracker.html": [
         "e4e68d49eb00ae4620416ae83678f38ec055edce3ee97b6cd3d87b9676d1a636",
-        "afe3a58f7c98b66907dd2156d93a35b44d48895080bb6efba6bcad279b32d1c4"
+        "8b39606f132a3d3ce9d9624133ea9f3e4cf588e84d2a7385dd03511f305d2602"
       ],
       "kits/class_tools/Class_names.html": [
         "dd4fd1e696ed3fa4eb47b9e0a9bec4da622189b93215cfd39dfe323421eaca5e",
@@ -45750,7 +45751,7 @@
       ],
       "kits/class_tools/Class_record.html": [
         "64107acecd5a044e11eb42afec20cece325b334c2bd35143a668660245e4b701",
-        "7e8a7aa13861de9a3679bc87b856ba738c42e1fb693a2e0bcc9f27dbd0807f7d"
+        "7a41d545291be9baa90c57097b88d8463b18553331d5870e9255bfd6d3dd4846"
       ],
       "kits/class_tools/How_to_use.html": [
         "20763b49ac800a20651695f0e95d5ea9ea869f735d5113808763d5056fb152d9",
@@ -45758,11 +45759,11 @@
       ],
       "kits/class_tools/My_tools.html": [
         "09133133eb4f6192386681127d689f51c42aa36be7d779dfc7b3f6bc6b16a186",
-        "f939e83c973b56d1003025db8fe63de0fd28eb83f16fbf1f292641b7e1f461e0"
+        "6fe689b01c8c85d216bd2fe1767b1caccc5850f3ca26308a24aa4964d7f39bb4"
       ],
       "kits/class_tools/Practical_log.html": [
         "30470d1bc4e4f7758938532fcb4eb74f5e39515d5e2d97e2402e1829b6bc8fa5",
-        "fcf6a2f039875139222ea4cfdd8f43eb226f5b5272aad6e0bd46b11516dc32a2"
+        "93e983f96a8b7820b0a37792af52c74a50d4f3f415cbd83d3defb8c907c9be2d"
       ],
       "kits/class_tools/Requests.html": [
         "a6e1a12b71d46b164a785e77064e455f901d47353ab9042e46035a44431934f1",
@@ -45866,7 +45867,7 @@
       ],
       "kits/class_tools/Quick_capture.html": [
         "feea7aee9138e0080f355d46399cf8ad6b50c08b5619438bcd3eb683bd0bd821",
-        "ccc5398436e41963e4d469b1e5185b0ac357697770c28c52b94f15a6647c87b7"
+        "8b1b15fe863148c174731eb1b9aafb6aba64e5299b68d33d3c1dfed8480d6981"
       ],
       "kits/class_tools/Lesson_extras.html": [
         "d18bf6976607a5825c2894753f48eb25713fd5c09e9356430e0ea778bbb1292c",
@@ -45886,7 +45887,7 @@
       ],
       "kits/class_tools/Award_tracker.html": [
         "d8e4bf772a0bcd8b5e8b1edf5cb03406aaeb73ff1b1781e3c7fa15191af82363",
-        "549d143e5d6fd6e49a497d73cb412536121df736f33a55e22268fa80b92954a1"
+        "aeef658d5026e2303dd7763e486174d596cc0df57a2106e6da276c745ace777e"
       ],
       "kits/class_tools/term_pack_A2.json": [
         "8187b250d42f2910ae3f482bc6b69a5179e1279ad7e1db3dc67c50c7e4f62c08",
@@ -47034,7 +47035,7 @@
       ],
       "kits/class_tools/Pupil_overview.html": [
         "615f60f81e76a9e96f136c5059a08b506fedfb7ba48eb73c73f08053c81fcaa4",
-        "470eeef612271b83ef336caae47d51f13a9576fcf588a518eb800b3659469c6d"
+        "ef1bb0edf029c98bbd699da313a7e7501086a7b2083ead80e97477534ba69432"
       ],
       "Art/Build/CREATIVE_ARTS_A2_W04/Public/ART_BUILD_A2_W04_P2_Classroom.html": [
         "5e4c71b769ff85a6596d23f48b3d6804675cdb4eb203c8ba3d6c6b14f116bd14",
@@ -47495,6 +47496,10 @@
       "Revision/Autumn_2_2026-27/Mock_week/P5_LAUNCH_RE_Lights_in_the_Dark_Quiz.html": [
         "a101f9743d56d51f8c6a4a7c804c794afb45b8448d047baa30dc7039b198c6b3",
         "ARRIVING"
+      ],
+      "kits/class_tools/drive_oauth_callback.html": [
+        "ARRIVING",
+        "dc1ea37f454735c3b64111eb6be94adbcb116bcf415ffeab2c4024d0e3895f34"
       ]
     },
     "education-apps": {
