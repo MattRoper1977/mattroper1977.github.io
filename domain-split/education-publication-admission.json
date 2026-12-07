@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "scope": "Exact all-file publication admission; semantic route classification remains a separate gate",
   "reviewSources": [
+    "Class tools browser School OneDrive OAuth PKCE cloud bridge, Register link & past-day roll upgrades, and Pupil 1 BUILD default pathway (Lessons feat/onedrive-register-and-p1-build #1080, 7 Dec 2026): kits/class_tools/My_tools.html adds client-side Microsoft OAuth 2.0 PKCE (S256) sign-in and Microsoft Graph v1.0 cloud folder resolution, two-way copying, Office exports, inline text editing, two-way folder pair sync, and a zero-admin docked login window (tokens strictly in JS closure memory only; zero network calls on unconfigured load); fixes Register URL auto-detection, direct cloud-sheet import, MIS HTML input/select/data-mark cell parsing, weekday-suffixed date headers, middle-name and synced-initials matching, and upgrades Tab 2 / Past days with half-term W1-W7 day chips, P1-P6 per-lesson roll filtering, and 1-tap backfill from saved lesson tallies; moves Pupil 1 from GROW to BUILD in DEFAULT_GROUPS / GROUPS / defOrder across My_tools.html, Class_names.html, Requests.html, Award_tracker.html, Lesson_extras.html, Quick_capture.html, Retrieval_builder.html, Coverage_map.html, Missed_last_week.html, and Practical_log.html, with profile.group precedence and Class_names tracker sync; my_tools_sw.js unchanged (4e67e10c). Measured by the Lessons served digest census job (run 47823330464) with the Site builder at 23b614f1.",
     "My tools layout, school-day clock, and catch-up tracker performance pass (Lessons perf/my-tools-speedup-r3 #1079, 7 Dec 2026): kits/class_tools/My_tools.html: switches body overflow-wrap from anywhere to break-word and adds content-visibility:auto on off-screen All-tools groups/boxes; pre-tucks #dayLauncher before initial layout on school days, defers #launchList cards while #launchDetails is hidden, and guards initDayLauncher pageshow/focus/visibilitychange/60s refreshes; avoids no-op clock textContent writes and batches applyMorningTuck MutationObserver via signature check; memoizes matchTrackerPupilNumber per roster, indexes tracker.marks by pupil (c1MarkKeysForPupil), memoizes per-pupil plan reads in compileArrivalCatchupSnapshots and task-scoped triShortContext in describeSlotTriangulationShort, and records lastKnownStamp on un-applicable Drive sync files; no new storage key, no network call when unconfigured, my_tools_sw.js unchanged (4e67e10c). Measured by the Lessons served digest census job (run 47805903374) with the Site builder at 6f77da0e.",
     "My tools startup, render, and tab-switch performance optimisation (Lessons perf/my-tools-speedup #1078, 7 Dec 2026): kits/class_tools/My_tools.html: guards pageshow with e.persisted and removes duplicate visibilitychange full rebuilds; persists tab and all-in-one view changes via saveOwlViewOnly so tab clicks do not trigger full redraws or background sync pushes; adds version-keyed read caches and O(1) slot/pupil/code indexes for tallies, queues, roster, term overrides, register attendance, and early-warning alerts; lazy-renders closed/hidden drawers (Past days, Paperwork, Offline hub, Day routines) on open; caches the 1s radar timer and moves the opt-in school-PC autoConnectOnOpen silent OAuth redirect into head; no new storage key, no network call when unconfigured, my_tools_sw.js unchanged (4e67e10c). Measured by the Lessons served digest census job (run 47791586509) with the Site builder at e5424abb.",
     "My tools mock week panel tidy-up (Lessons claude/lesson-swap-batchr1231, 6 Dec 2026; two faults seen on the live page after batch 1229; rebuilt on Lessons main 4bc8709d so the folder connect change of Lessons 1074 is kept): kits/class_tools/My_tools.html: the \"Share with pupils\" box opens with its title and address just under the sticky top bar instead of partly behind it, and the topic check rows no longer show the slot map's working note or a file id; no new storage key, no network call; my_tools_sw.js unchanged (4e67e10c). Measured by the Lessons served digest census job with the Site builder at 8447bd41 and the Site's own Apps pin b7f1a86d.",
@@ -45757,7 +45758,7 @@
       ],
       "kits/class_tools/Class_names.html": [
         "dd4fd1e696ed3fa4eb47b9e0a9bec4da622189b93215cfd39dfe323421eaca5e",
-        "9fed8bcdf6b09d5f951bf6966da645fe647f1aba52f65e98619373bb2235c984"
+        "f7514723eb3400a964fe38083c7590a1ba3d26ca365acef06c4e9ae7a7b128c1"
       ],
       "kits/class_tools/Class_record.html": [
         "64107acecd5a044e11eb42afec20cece325b334c2bd35143a668660245e4b701",
@@ -45769,15 +45770,15 @@
       ],
       "kits/class_tools/My_tools.html": [
         "09133133eb4f6192386681127d689f51c42aa36be7d779dfc7b3f6bc6b16a186",
-        "6f8aad9fadf6bdfbce7d58be6aac0b60b15fa9ab44f4f47d4433c5c26e7e629b"
+        "5788afbd5e5538ff7218af23a7e46632a4eaf9b474f99773c2114c9b3e55ee6b"
       ],
       "kits/class_tools/Practical_log.html": [
         "30470d1bc4e4f7758938532fcb4eb74f5e39515d5e2d97e2402e1829b6bc8fa5",
-        "93e983f96a8b7820b0a37792af52c74a50d4f3f415cbd83d3defb8c907c9be2d"
+        "354a621b05ed6523f730a220a7c0a8fedeade656aef0e3071b541fa1c9199d4e"
       ],
       "kits/class_tools/Requests.html": [
         "a6e1a12b71d46b164a785e77064e455f901d47353ab9042e46035a44431934f1",
-        "200aa08b72e95a5f9ad66f3d797354911f5b62eb7ff2c02b81d82a328a9fb341"
+        "8ae5ce9829841f02e82659eb4d2b8333ffb3e458acc0ff31319d0bd8d891cc53"
       ],
       "Tutor_Time/Autumn_2_2026-27/START_HERE.html": [
         "f6d56f9c8b295936daf262f7cc0b5d8f940eba34e29f6ed9e311d934f16f0355",
@@ -45873,23 +45874,23 @@
       ],
       "kits/class_tools/Missed_last_week.html": [
         "8809861ec801543f93a871d6a4d78efad986b23f37f1830a77bd70f2bc51b778",
-        "a81ed0346b0cbc12e303c695823939e8b76a4cb39dc6be3f2e17cbb9b8a751a9"
+        "96fba155993e177f4d743b8f677089f691de289245c4e266cd6a1311f5fd8ace"
       ],
       "kits/class_tools/Quick_capture.html": [
         "feea7aee9138e0080f355d46399cf8ad6b50c08b5619438bcd3eb683bd0bd821",
-        "8b1b15fe863148c174731eb1b9aafb6aba64e5299b68d33d3c1dfed8480d6981"
+        "145f9c09e9031bf48fdd57b1b3af803edb1105a8bcf5998458ca4dbfd63f34b2"
       ],
       "kits/class_tools/Lesson_extras.html": [
         "d18bf6976607a5825c2894753f48eb25713fd5c09e9356430e0ea778bbb1292c",
-        "8dabd9f8f66564e626aaa6b86eb78de8969664da377331616ddabfb771d12084"
+        "39702aeca5bd75f4d5f3431db32363e732280839bad6af931535d7c836934ca9"
       ],
       "kits/class_tools/Retrieval_builder.html": [
         "bcf4d1c1c3ff8e0e67820aa857155307f2ebb86d1ae20d062de4558880d71b8b",
-        "ffe7613e42d02539f9179d9c4642c4969ff786f1d999d31fb39378abacedc2bd"
+        "6f6544f97853bcd33d6a2a38a6321242f11eab19040307d5b9dd8d8ae4cd0bd2"
       ],
       "kits/class_tools/Coverage_map.html": [
         "74242cb707d8a16e027273956bbe3516726ac2aabb0d82fc99a23dc46493b56d",
-        "98512c47abd6fc4d9aec77f091beac117cce92a917e6272c3d2d6265985c3120"
+        "7d511c9edcd8deb6eaa0b2d970ed9baad436308d8e4d5c4b970e3cd21b64a7ca"
       ],
       "kits/class_tools/Spooky_Story.html": [
         "3f923d81d4e589ce1e98753212a04eef3eb9d884eeba644113b8274486adc875",
@@ -45897,7 +45898,7 @@
       ],
       "kits/class_tools/Award_tracker.html": [
         "d8e4bf772a0bcd8b5e8b1edf5cb03406aaeb73ff1b1781e3c7fa15191af82363",
-        "aeef658d5026e2303dd7763e486174d596cc0df57a2106e6da276c745ace777e"
+        "b1147b6588635548425a12fca00f6b27b30338346cca0e52ce55c25100cce520"
       ],
       "kits/class_tools/term_pack_A2.json": [
         "8187b250d42f2910ae3f482bc6b69a5179e1279ad7e1db3dc67c50c7e4f62c08",
