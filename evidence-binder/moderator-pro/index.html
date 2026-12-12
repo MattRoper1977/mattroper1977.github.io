@@ -653,11 +653,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Inter","Hel
             <button type="button" id="diagnosticBtn" class="btn">🩺 Scan &amp; repair database</button>
             <button type="button" id="backupBtn" class="btn primary">📦 Download complete backup</button>
             <button type="button" id="restoreBtn" class="btn">📥 Restore backup</button>
-            <button type="button" id="wipeDeviceBtn" class="btn danger">Delete all data on this device</button>
+            <button type="button" id="wipeDeviceBtn" class="btn danger">Clear Moderator Pro</button>
           </div>
           <div id="wipeDeviceConfirm" class="actions wrap-actions hidden" style="margin-top:8px">
-            <span class="note" style="color:var(--danger);font-weight:700">Permanently delete every binder, learner, unit and evidence photo stored on this device?</span>
-            <button type="button" id="wipeDeviceYesBtn" class="btn danger">Confirm delete all data</button>
+            <span class="note" style="color:var(--danger);font-weight:700">Delete all Moderator Pro binders, evidence, drafts and settings in this browser? Back up first. Other apps are unaffected.</span>
+            <button type="button" id="wipeDeviceYesBtn" class="btn danger">Delete Moderator Pro data</button>
             <button type="button" id="wipeDeviceNoBtn" class="btn">Cancel</button>
           </div>
           <div class="encryption-panel">
@@ -1263,13 +1263,15 @@ class EvidenceDB {
     const stores = ["binders", "units", "pupils", "evidence", "blobs", "settings"];
     return new Promise((resolve, reject) => {
       const tx = this.db.transaction(stores, "readwrite");
-      stores.forEach(name => tx.objectStore(name).clear());
-      asArray(data.binders).forEach(v => tx.objectStore("binders").put(v));
-      asArray(data.units).forEach(v => tx.objectStore("units").put(v));
-      asArray(data.pupils).forEach(v => tx.objectStore("pupils").put(v));
-      asArray(data.evidence).forEach(v => tx.objectStore("evidence").put(v));
-      asArray(data.settings).forEach(v => tx.objectStore("settings").put(v));
-      asArray(blobRecords).forEach(v => tx.objectStore("blobs").put(v));
+      try {
+        stores.forEach(name => tx.objectStore(name).clear());
+        asArray(data.binders).forEach(v => tx.objectStore("binders").put(v));
+        asArray(data.units).forEach(v => tx.objectStore("units").put(v));
+        asArray(data.pupils).forEach(v => tx.objectStore("pupils").put(v));
+        asArray(data.evidence).forEach(v => tx.objectStore("evidence").put(v));
+        asArray(data.settings).forEach(v => tx.objectStore("settings").put(v));
+        asArray(blobRecords).forEach(v => tx.objectStore("blobs").put(v));
+      } catch (error) { tx.abort(); reject(error); return; }
       tx.oncomplete = () => resolve(true);
       tx.onerror = () => reject(tx.error || new Error("Restore transaction failed."));
       tx.onabort = () => reject(tx.error || new Error("Restore transaction was rolled back."));
@@ -2719,6 +2721,7 @@ async function prepareNewRestore(files) {
   if (Number(manifest.schemaVersion || 0) > 4) throw new Error("This backup was created by a newer, unsupported schema version.");
   const declared = manifest.integrity || {};
   const names = Object.keys(declared);
+  if(Number(manifest.schemaVersion)===4 && !declared["database.json"])throw new Error("The database checksum is missing.");
   for (let i=0;i<names.length;i++) {
     const name = names[i];
     $("busyDetail").textContent = `Validating ${i + 1} of ${names.length}: ${name}`;
@@ -2726,6 +2729,12 @@ async function prepareNewRestore(files) {
     if (!(await verifyHash(files[name],declared[name]))) throw new Error(`Manifest integrity check failed for ${name}.`);
   }
   const report = validateDatabaseShape(data);
+  if(report.errors.length)throw new Error(report.errors.slice(0,8).join(" "));
+  const counts={binders:data.binders.length,units:data.units.length,pupils:data.pupils.length,evidenceItems:data.evidence.length,photos:data.evidence.filter(item=>item.hasImage).length};
+  for(const [key,count] of Object.entries(counts)){
+    if(manifest.counts?.[key]!=null&&manifest.counts[key]!==count)throw new Error("The backup count does not match for "+key+".");
+  }
+  manifest.counts=counts;
   data.evidence.forEach(item => { if (item.hasImage && (!item.imagePath || !files[item.imagePath])) report.errors.push(`${item.evNumber || item.id} is missing its linked image file.`); });
   if (report.errors.length) throw new Error(`Restore validation failed:\n• ${report.errors.slice(0,8).join("\n• ")}`);
   const blobRecords = [];
@@ -2733,6 +2742,8 @@ async function prepareNewRestore(files) {
     const item = data.evidence[i];
     if (!item.hasImage) { delete item.imagePath; delete item.thumbPath; continue; }
     $("busyDetail").textContent = `Preparing image ${i + 1} of ${data.evidence.length}`;
+    if(!files[item.imagePath].length || (Number(manifest.schemaVersion)===4 && !declared[item.imagePath]))throw new Error("Photo or photo checksum missing.");
+    if(item.imageHash && !(await verifyHash(files[item.imagePath],item.imageHash)))throw new Error("A stored evidence photo has changed.");
     const imageBlob = new Blob([files[item.imagePath]],{type:"image/jpeg"});
     let thumbBlob = item.thumbPath && files[item.thumbPath] ? new Blob([files[item.thumbPath]],{type:"image/jpeg"}) : null;
     if (!thumbBlob) thumbBlob = (await ImagePipeline.process(imageBlob,{maxDimension:360,quality:.72,rotation:0,crop:{x:0,y:0,w:1,h:1}})).blob;
@@ -2755,7 +2766,7 @@ async function prepareLegacyRestore(files) {
   const evidence = [], blobRecords = [], warnings = [];
   for (let i=0;i<sorted.length;i++) {
     const old = sorted[i]; const img = files[`img/${old.id}.jpg`]; const th = files[`thumb/${old.id}.jpg`];
-    if (!img) warnings.push(`Legacy item ${old.id} has no image and was restored as a metadata-only record.`);
+    if (!img?.length) throw new Error("The legacy binder is missing a photo. No data changed.");
     const id = String(old.id||uid("evidence"));
     const record = {id,binderId,evNumber:`EV-${pad(i+1,3)}`,unitId:String(old.unitId||""),pupilIds:asArray(old.pupilIds).map(String),outcomeIds:asArray(old.outcomeIds).map(String),method:"photo",decision:"pending",independence:"not_recorded",date:new Date(old.ts||Date.now()).toISOString().slice(0,10),timestamp:old.ts||Date.now()+i,assessor:binder.assessorName,note:old.note||"",witnessName:"",witnessRole:"",witnessStatement:"",oralQuestion:"",oralAnswer:"",oralJudgement:"",hasImage:!!img,imageSize:img?.length||0,imageWidth:0,imageHeight:0,createdAt:new Date(old.ts||Date.now()).toISOString(),updatedAt:now};
     evidence.push(record);
@@ -2881,17 +2892,29 @@ function wireEvents() {
   $("wipeDeviceBtn")?.addEventListener("click",()=>{$("wipeDeviceConfirm")?.classList.remove("hidden");$("wipeDeviceYesBtn")?.focus();});
   $("wipeDeviceNoBtn")?.addEventListener("click",()=>{$("wipeDeviceConfirm")?.classList.add("hidden");$("wipeDeviceBtn")?.focus();});
   $("wipeDeviceYesBtn")?.addEventListener("click",async()=>{
-    wipingDevice=true;
-    clearMediaQueue();
-    state.binders=[];state.units=[];state.pupils=[];state.evidence=[];state.activeBinderId=null;state.binder=null;
-    try{localStorage.removeItem(ACTIVE_BINDER_KEY);localStorage.removeItem(STICKY_KEY);localStorage.removeItem(IQA_POLICY_KEY);localStorage.removeItem(VoiceDictation.consentKey);localStorage.clear();}catch(_){}
-    try{sessionStorage.removeItem("mbm_splash_evidencebinder");sessionStorage.clear();}catch(_){}
-    try{if(window.caches&&typeof caches.keys==="function"){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}}catch(_){}
-    if(state.db&&state.db.db){try{state.db.db.close();}catch(_){}state.db.db=null;}
-    const dbs=new Set([DB_NAME]);
-    try{if(indexedDB.databases){for(const d of await indexedDB.databases())if(d&&d.name)dbs.add(d.name);}}catch(_){}
-    for(const n of dbs){await new Promise(r=>{try{const rq=indexedDB.deleteDatabase(n);rq.onsuccess=rq.onerror=rq.onblocked=()=>r();}catch(_){r();}});}
-    window.name="mbm_wiped_modpro";
+    if(wipingDevice)return;
+     wipingDevice=true;
+     try {
+       // Only the six stores in the Moderator Pro database, in one transaction.
+       await state.db.replaceAll({}, []);
+     } catch(error) {
+       wipingDevice=false;
+       alert("Could not clear Moderator Pro. The database was left unchanged.");
+       return;
+     }
+     state.activeBinderId=null;
+     clearMediaQueue();
+     try {
+       for(const key of [ACTIVE_BINDER_KEY, STICKY_KEY, IQA_POLICY_KEY, VoiceDictation.consentKey]) localStorage.removeItem(key);
+       sessionStorage.removeItem("mbm_splash_evidencebinder");
+       for(let i=sessionStorage.length-1;i>=0;i--){
+         const key=sessionStorage.key(i);
+         if(key?.startsWith(DRAFT_KEY_PREFIX+":"))sessionStorage.removeItem(key);
+       }
+     } catch(error) {
+       alert("The Moderator Pro database was cleared. This browser blocked removal of some drafts or settings.");
+     }
+     window.name="mbm_wiped_modpro";
     location.reload();
   });
 

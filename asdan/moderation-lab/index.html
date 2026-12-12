@@ -310,9 +310,10 @@ main{max-width:1480px;margin:0 auto;padding:20px 16px 90px}.view{display:none}.v
     </div>
     <div class="panel">
       <div class="panel-head"><h2>Last three rolling snapshots</h2><button class="btn secondary small" id="refresh-snapshots">Refresh</button></div><div id="snapshot-list"></div>
+      <button class="btn secondary" id="recover-lab">Recover records and images from before the last import or demo reset</button>
     </div>
     <div class="panel">
-      <h2>Demonstration data</h2><p class="subtle">The Lab opens with fictional records so every workflow can be explored safely. Anything printed while demonstration data is loaded is stamped <b>DEMONSTRATION DATA</b> so it can never be mistaken for real centre paperwork. Clear it before you enter real candidates.</p><div class="row"><button class="btn secondary" id="reset-demo">Reset fictional demo</button><button class="btn danger" id="wipe-test">Delete everything in the Lab</button><button type="button" class="btn danger" id="wipe-device-btn">Delete all data on this device</button></div><div class="row" id="wipe-device-confirm" style="display:none;margin-top:8px;align-items:center"><span class="subtle" style="color:var(--danger);font-weight:700">Permanently delete all local databases, snapshots and caches on this device?</span><button type="button" class="btn danger" id="wipe-device-yes">Confirm delete all data</button><button type="button" class="btn secondary" id="wipe-device-no">Cancel</button></div>
+      <h2>Demonstration data</h2><p class="subtle">The Lab opens with fictional records so every workflow can be explored safely. Anything printed while demonstration data is loaded is stamped <b>DEMONSTRATION DATA</b> so it can never be mistaken for real centre paperwork. Clear it before you enter real candidates.</p><div class="row"><button class="btn secondary" id="reset-demo">Reset fictional demo</button><button type="button" class="btn danger" id="wipe-device-btn">Clear Moderation Lab</button></div><div class="row" id="wipe-device-confirm" style="display:none;margin-top:8px;align-items:center"><span class="subtle" style="color:var(--danger);font-weight:700">Delete all Moderation Lab records, images, snapshots and recovery data in this browser? Back up first. Other apps are unaffected.</span><button type="button" class="btn danger" id="wipe-device-yes">Delete Moderation Lab data</button><button type="button" class="btn secondary" id="wipe-device-no">Cancel</button></div>
     </div>
   </div>
 </section>
@@ -359,7 +360,7 @@ main{max-width:1480px;margin:0 auto;padding:20px 16px 90px}.view{display:none}.v
 
 <div class="modal-back" id="evidence-view-modal"><div class="modal"><div class="modal-head"><div><h2 id="evidence-view-title">Evidence</h2><div class="subtle" id="evidence-view-sub"></div></div><button class="close-btn" data-close="evidence-view-modal">×</button></div><div id="evidence-view-body"></div><div class="row" style="margin-top:12px"><button class="btn danger" id="delete-evidence-link">Delete this candidate reference</button></div></div></div>
 
-<div class="modal-back" id="import-mode-modal"><div class="modal"><div class="modal-head"><div><h2>Import backup</h2><div class="subtle" id="import-summary">Choose how to apply this file.</div></div><button class="close-btn" data-close="import-mode-modal">×</button></div><div class="notice info">Safe merge preserves existing programme tracking and fills missing pupil metadata. Replace deletes current test data before importing.</div><div class="row"><button class="btn" id="import-merge">Merge safely</button><button class="btn danger" id="import-replace">Replace test data</button><button class="btn secondary" data-close="import-mode-modal">Cancel</button></div></div></div>
+<div class="modal-back" id="import-mode-modal"><div class="modal"><div class="modal-head"><div><h2>Import backup</h2><div class="subtle" id="import-summary">Choose how to apply this file.</div></div><button class="close-btn" data-close="import-mode-modal">×</button></div><div class="notice info">Safe merge preserves existing programme tracking and fills missing pupil metadata. Replace is available only for full backups. Each import keeps one recovery copy in Settings.</div><div class="row"><button class="btn" id="import-merge">Merge safely</button><button class="btn danger" id="import-replace">Replace test data</button><button class="btn secondary" data-close="import-mode-modal">Cancel</button></div></div></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-text"></span><button id="toast-undo" hidden>Undo</button><button class="x" id="toast-close" aria-label="Close">×</button></div>
 
@@ -549,14 +550,6 @@ async function assetDelete(id){
   tx.objectStore(STORE_ASSETS).delete(id);
   await txDone(tx);
 }
-async function assetClear(){
-  assetURLCache.forEach(url=>URL.revokeObjectURL(url));
-  assetURLCache.clear();
-  if(!db)return;
-  const tx=db.transaction(STORE_ASSETS,"readwrite");
-  tx.objectStore(STORE_ASSETS).clear();
-  await txDone(tx);
-}
 async function snapshotAll(){
   if(!db)return [];
   const tx=db.transaction(STORE_SNAPSHOTS,"readonly");
@@ -576,12 +569,6 @@ async function snapshotAdd(label){
     await txDone(trim);
   }
 }
-async function snapshotClear(){
-  const tx=db.transaction(STORE_SNAPSHOTS,"readwrite");
-  tx.objectStore(STORE_SNAPSHOTS).clear();
-  await txDone(tx);
-}
-
 /* ------------------------- State Model & Seed ------------------------- */
 function blankState(){
   return {
@@ -699,10 +686,13 @@ function migrateState(input){
 }
 async function ensureDemoAsset(){
   if(await assetGet("asset-demo-worksheet"))return;
+  await assetPut(await demoAsset());
+}
+async function demoAsset(){
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850"><rect width="1200" height="850" fill="#f3f7f6"/><rect x="60" y="50" width="1080" height="750" rx="18" fill="white" stroke="#78948d" stroke-width="5"/><text x="110" y="125" font-family="Arial" font-size="42" font-weight="700" fill="#173f39">WORKPLACE COMMUNICATION SCENARIOS</text><line x1="110" x2="1090" y1="150" y2="150" stroke="#9bb0ab" stroke-width="3"/><text x="110" y="230" font-family="Arial" font-size="30" fill="#365a53">1. Urgent safety message</text><rect x="110" y="260" width="430" height="90" rx="12" fill="#e3f3ef"/><text x="145" y="315" font-family="Arial" font-size="28" fill="#173f39">Face-to-face + handover note</text><circle cx="500" cy="305" r="22" fill="#0d514b" stroke="#fff" stroke-width="3"/><text x="500" y="312" font-family="Arial" font-size="18" font-weight="bold" fill="#fff" text-anchor="middle">1</text><text x="110" y="430" font-family="Arial" font-size="30" fill="#365a53">2. Confirming a future appointment</text><rect x="110" y="460" width="430" height="90" rx="12" fill="#e7f0fb"/><text x="145" y="515" font-family="Arial" font-size="28" fill="#173f39">Formal email</text><circle cx="500" cy="505" r="22" fill="#0d514b" stroke="#fff" stroke-width="3"/><text x="500" y="512" font-family="Arial" font-size="18" font-weight="bold" fill="#fff" text-anchor="middle">2</text><text x="110" y="630" font-family="Arial" font-size="27" fill="#526f69">Reason: a written record can be checked later.</text><circle cx="1030" cy="690" r="55" fill="#e3f4e9" stroke="#197647" stroke-width="5"/><text x="1002" y="710" font-family="Arial" font-size="55" font-weight="700" fill="#197647">✓</text></svg>`;
   const blob=new Blob([svg],{type:"image/svg+xml"});
   const sha256=await blobSha256(blob);
-  await assetPut({id:"asset-demo-worksheet",blob,sha256,mimeType:blob.type,width:1200,height:850,sizeBytes:blob.size,originalSizeBytes:blob.size,createdAt:new Date().toISOString(),name:"fictional-demo-worksheet.svg"});
+  return {id:"asset-demo-worksheet",blob,sha256,mimeType:blob.type,width:1200,height:850,sizeBytes:blob.size,originalSizeBytes:blob.size,createdAt:new Date().toISOString(),name:"fictional-demo-worksheet.svg"};
 }
 function getProgramme(id){return S.programmes.find(p=>p.id===id);}
 function getPupil(id){return S.pupils.find(p=>p.id===id);}
@@ -1752,9 +1742,9 @@ function dataURLToBlob(dataURL){
   const [head,data]=String(dataURL||"").split(",");if(!data)return new Blob([],{type:"application/octet-stream"});const mime=(head.match(/data:([^;]+)/)||[])[1]||"application/octet-stream";const bin=atob(data),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type:mime});
 }
 async function exportFullBackup(){
-  const assetMeta=await assetAll();const rawBytes=assetMeta.reduce((t,a)=>t+(a.sizeBytes||a.blob?.size||0),0);
+  const state=deepClone(S),assetMeta=await assetAll();const rawBytes=assetMeta.reduce((t,a)=>t+(a.sizeBytes||a.blob?.size||0),0);
   if(rawBytes>25*1024*1024&&!confirm(`This backup carries ${(rawBytes/1048576).toFixed(0)} MB of images and is built in memory. On a school laptop that can stall or fail. Continue?`))return;
-  showToast("Preparing full backup…");const assets=[];for(const a of await assetAll()){const{blob,...meta}=a;assets.push({...meta,dataURL:await blobToDataURL(blob)});}downloadJSON({app:APP_ID,schemaVersion:SCHEMA_VERSION,exportedAt:new Date().toISOString(),state:S,assets},`ASDAN_Moderation_Lab_Backup_${todayISO()}.json`);showToast("Full backup downloaded");
+  showToast("Preparing full backup…");const assets=[];for(const a of assetMeta){const{blob,...meta}=a;assets.push({...meta,dataURL:await blobToDataURL(blob)});}downloadJSON({app:APP_ID,schemaVersion:SCHEMA_VERSION,exportedAt:new Date().toISOString(),state,stateChecksum:await stateChecksum(state),assets},`ASDAN_Moderation_Lab_Backup_${todayISO()}.json`);showToast("Full backup downloaded");
 }
 function suiteSchema(){
   return {schemaVersion:"2026.2",exportedAt:new Date().toISOString(),centre:{name:S.centre.name,centreNumber:S.centre.number},pupils:S.pupils.map(p=>({id:p.id,name:`${p.forename} ${p.surname}`.trim(),forename:p.forename,surname:p.surname,candidateNo:p.candidateNo||"",uln:p.uln||"",group:p.group||""})),asdan:{pathways:[...new Set(S.programmes.map(p=>p.pathway).filter(Boolean))],enrolments:S.enrolments.map(e=>{const p=getProgramme(e.programId);return{pupilId:e.pupilId,programmeId:e.programId,courseCode:p?.code||"",targetCredits:p?.targetCredits||p?.creditValue||0,loggedMinutes:programHoursMinutes(e.programId,e.pupilId),closingDocs:e.closingDocs};})}};
@@ -1775,25 +1765,146 @@ function mergeStates(base,incoming){
   for(const key of ["hours","slots","registers","evidenceLinks","witnessStatements","ivSamples"]){for(const row of incoming[key]||[])if(!out[key].some(x=>x.id===row.id))out[key].push(deepClone(row));}
   for(const [k,v] of Object.entries(incoming.centre||{}))if(!out.centre[k]&&v)out.centre[k]=v;
   for(const p of out.programmes){p.enrolled=p.enrolled||[];for(const e of out.enrolments.filter(e=>e.programId===p.id))if(!p.enrolled.includes(e.pupilId))p.enrolled.push(e.pupilId);}
-  out.demo=out.demo&&incoming.demo;return migrateState(out);
+  out.demo=!!(out.demo||incoming.demo);return migrateState(out);
+}
+function labIds(rows,key){
+  if(!Array.isArray(rows))throw new Error("Missing records in "+key+".");
+  const ids=new Set();
+  for(const row of rows){
+    if(typeof row?.id!=="string"||!row.id.trim()||/[\x00-\x1f<>"'\\]/.test(row.id)||ids.has(row.id))throw new Error("Invalid or duplicate ID in "+key+".");
+    ids.add(row.id);
+  }
+  return ids;
+}
+function checkLabRecords(state,assets){
+  if(!state?.centre||typeof state.centre!=="object"||Array.isArray(state.centre))throw new Error("Missing centre details.");
+  const ids={assets:labIds(assets,"images")};
+  for(const key of ["pupils","programmes","enrolments","hours","slots","registers","evidenceLinks","witnessStatements","ivSamples","auditLog"])ids[key]=labIds(state[key],key);
+  for(const p of state.programmes){
+    if(!["peq","short"].includes(p.kind)||!Array.isArray(p.enrolled)||p.enrolled.some(id=>!ids.pupils.has(id)))throw new Error("Invalid programme or pupil list.");
+    if(p.kind==="peq")labIds(p.criteria||p.outcomes,"criteria");
+    else{
+      labIds(p.modules,"modules");
+      for(const m of p.modules)labIds(m.challenges,"challenges");
+    }
+  }
+  for(const key of ["enrolments","hours","evidenceLinks","witnessStatements","ivSamples"]){
+    for(const row of state[key]){
+      if(!ids.pupils.has(row.pupilId)||!ids.programmes.has(row.programId))throw new Error("Missing pupil or programme in "+key+".");
+    }
+  }
+  if(state.hours.some(row=>!Number.isFinite(Number(row.minutes))||Number(row.minutes)<0))throw new Error("Invalid time entry.");
+  if(state.slots.some(row=>!ids.programmes.has(row.programId))||state.registers.some(row=>!ids.slots.has(row.slotId)))throw new Error("Missing programme or register slot.");
+  if(state.evidenceLinks.some(row=>!ids.assets.has(row.assetId)))throw new Error("An evidence photo is missing.");
 }
 async function normaliseImport(data){
-  if(data?.state&&typeof data.app==="string"&&data.app.startsWith("asdan_register_moderation")){const assets=(data.assets||[]).map(a=>{const{dataURL,...meta}=a;const blob=dataURLToBlob(dataURL);return{...meta,blob,sizeBytes:meta.sizeBytes||blob.size,mimeType:meta.mimeType||blob.type};});return{state:migrateState(data.state),assets,kind:"test backup"};}
-  const pupils=extractPupilArray(data).map(normalisePupil);if(pupils.length){const state=blankState();state.pupils=pupils;return{state,assets:[],kind:"shared pupil file",pupilsOnly:true};}
-  throw new Error("No compatible ASDAN Register data found.");
+  const legacy=typeof data?.app==="string"&&/^asdan_register_moderation(?:_[\w.-]+)?$/.test(data.app);
+  if(data?.state||data?.assets||data?.app===APP_ID||legacy){
+    if(data.app!==APP_ID&&!legacy)throw new Error("This is not a Moderation Lab backup.");
+    const state=data.state;
+    if(!state||(!legacy&&(data.schemaVersion!==SCHEMA_VERSION||state.schemaVersion!==SCHEMA_VERSION||state.app!==APP_ID)))throw new Error("Unsupported or incomplete Lab backup version.");
+    if(data.stateChecksum!==undefined&&data.stateChecksum!==await stateChecksum(state))throw new Error("The backup record checksum does not match.");
+    checkLabRecords(state,data.assets);
+    const assets=[];
+    for(const {dataURL,...meta} of data.assets){
+      if(typeof dataURL!=="string"||!/^data:image\/(jpeg|png|webp|svg\+xml);base64,[a-z0-9+/]+=*$/i.test(dataURL))throw new Error("Invalid image data.");
+      const blob=dataURLToBlob(dataURL);
+      if(!blob.size||meta.sizeBytes!==blob.size||meta.mimeType!==blob.type||meta.sha256!==await blobSha256(blob))throw new Error("Image size, type or checksum mismatch.");
+      if(blob.type==="image/svg+xml"){
+        if(meta.id!=="asset-demo-worksheet"||meta.sha256!==(await demoAsset()).sha256)throw new Error("Unrecognised demonstration image.");
+      }else{
+        const image=new Image(),url=URL.createObjectURL(blob);
+        try{image.src=url;await image.decode();}finally{URL.revokeObjectURL(url);}
+      }
+      assets.push({...meta,blob});
+    }
+    return {state:migrateState({...deepClone(state),app:APP_ID}),assets,kind:"Lab backup "+(data.schemaVersion||"legacy")};
+  }
+  const roster=extractPupilArray(data);
+  if(!roster.length||roster.some(p=>!p||!(p.name||p.forename||p.firstName||p.firstname||p.surname||p.lastName)))throw new Error("No compatible pupil list found.");
+  const state=blankState();state.pupils=roster.map(normalisePupil);labIds(state.pupils,"pupils");
+  return {state,assets:[],kind:"shared pupil list (merge only)",pupilsOnly:true};
+}
+function labCounts(state,assets){
+  return state.pupils.length+" pupils, "+state.programmes.length+" programmes, "+state.hours.length+" time entries, "+state.evidenceLinks.length+" evidence links and "+assets.length+(assets.length===1?" image":" images");
+}
+// Keep a single complete recovery copy with the old snapshots. A failed write leaves all stores intact.
+async function writeLabCopy(next,assets,label,{wipe=false,snapshots=[]}={}){
+  if(!db)await openDB();
+  const checksum=await stateChecksum(next);
+  const tx=db.transaction([STORE_KV,STORE_ASSETS,STORE_SNAPSHOTS],"readwrite");
+  const kv=tx.objectStore(STORE_KV),images=tx.objectStore(STORE_ASSETS),history=tx.objectStore(STORE_SNAPSHOTS);
+  await new Promise((resolve,reject)=>{
+    tx.oncomplete=()=>resolve();
+    tx.onabort=()=>reject(tx.error||new Error("Lab transaction cancelled."));
+    const old=kv.get(STATE_KEY),photos=wipe?null:images.getAll(),rows=wipe?old:history.getAll();
+    rows.onsuccess=()=>{
+      try{
+        const prior=old.result?.value;
+        if(prior&&prior.updatedAt!==S.updatedAt)throw new Error("Another tab changed the Lab. Reload and try again.");
+        if(wipe)kv.clear();
+        else kv.put({key:"beforeImport",value:{state:prior||S,assets:photos.result,snapshots:rows.result}});
+        images.clear();history.clear();
+        for(const asset of assets)images.put(asset);
+        for(const row of snapshots)history.put(row);
+        kv.put({key:STATE_KEY,value:next});
+        kv.put({key:"state_checksum",value:checksum});
+        kv.put({key:"last_good_write",value:{checksum,at:next.updatedAt,label}});
+      }catch(error){tx.abort();reject(error);}
+    };
+  });
+  assetURLCache.forEach(url=>URL.revokeObjectURL(url));assetURLCache.clear();
+  S=next;undoStack=[];pendingImport=null;selectedProgrammeId=S.programmes[0]?.id||"";
+}
+let changingLab=false;
+async function changeLab(task){
+  if(changingLab)return;
+  changingLab=true;
+  try{
+    const queued=commitQueue.then(task,task);commitQueue=queued;
+    if(!await queued)return;
+  }catch(error){alert("No data changed. "+(error.message||error));return;}
+  finally{changingLab=false;}
+  modalClose("import-mode-modal");updateGlobalUI();await renderCurrentView();await updateStorageStats();
+  showToast("Saved. Use Settings to recover the previous Lab copy.");
 }
 async function applyPendingImport(mode){
-  if(!pendingImport)return;let normal;try{normal=await normaliseImport(pendingImport);}catch(error){alert(error.message||error);return;}
-  if(mode==="replace"&&!confirm("Replace every record in the test database with this import?"))return;
-  if(mode==="replace"){
-    undoStack.push({state:deepClone(S),label:"Replace import"});await assetClear();await snapshotClear();S=migrateState(normal.state);for(const a of normal.assets||[])await assetPut(a);await persistState(`Imported ${normal.kind} (replace)`,true);
-  }else{
-    const before=deepClone(S);S=normal.pupilsOnly?mergeStates(S,{...blankState(),pupils:normal.state.pupils}):mergeStates(S,normal.state);for(const a of normal.assets||[])if(!(await assetGet(a.id)))await assetPut(a);undoStack.push({state:before,label:"Import merge"});await persistState(`Imported ${normal.kind} (safe merge)`,true);
-  }
-  pendingImport=null;modalClose("import-mode-modal");updateGlobalUI();await renderCurrentView();await updateStorageStats();showToast("Import completed",true);
+  const file=pendingImport;
+  if(!file||!["merge","replace"].includes(mode))return;
+  if(mode==="replace"&&file.pupilsOnly){alert("A pupil list can only be merged.");return;}
+  if(mode==="replace"&&!confirm("Replace the current Lab records and images? This keeps one recovery copy."))return;
+  await changeLab(async()=>{
+    const merge=mode==="merge";
+    const next=merge?mergeStates(S,file.state):deepClone(file.state);
+    const assets=new Map((merge?await assetAll():[]).map(a=>[a.id,a]));
+    for(const item of file.assets){
+      if(assets.has(item.id)&&assets.get(item.id).sha256!==item.sha256)throw new Error("Two different images share an ID. Merge cancelled.");
+      assets.set(item.id,item);
+    }
+    const combined=Array.from(assets.values());
+    checkLabRecords(next,combined);
+    await writeLabCopy(next,combined,"Import "+mode,{snapshots:merge?await snapshotAll():[]});
+    return true;
+  });
+}
+async function recoverLab(){
+  await changeLab(async()=>{
+    const prior=await kvGet("beforeImport");
+    if(!prior){alert("No recovery copy is available yet.");return false;}
+    if(!confirm("Restore "+labCounts(prior.state,prior.assets)+"? Current records will become the recovery copy."))return false;
+    await writeLabCopy(prior.state,prior.assets,"Recovery",{snapshots:prior.snapshots});
+    return true;
+  });
 }
 async function handleFullImportFile(file){
-  try{pendingImport=JSON.parse(await file.text());const normal=await normaliseImport(pendingImport);$("#import-summary").textContent=`Detected ${normal.kind}: ${normal.state.pupils.length} pupils, ${normal.state.programmes.length} programmes and ${(normal.assets||[]).length} image assets.`;modalOpen("import-mode-modal");}catch(error){pendingImport=null;alert(`Import failed: ${error.message||error}`);}
+  pendingImport=null;
+  try{
+    const checked=await normaliseImport(JSON.parse(await file.text()));
+    const current=labCounts(S,await assetAll());
+    $("#import-summary").textContent="Checked "+checked.kind+" · "+labCounts(checked.state,checked.assets)+". Currently here · "+current+".";
+    $("#import-replace").disabled=!!checked.pupilsOnly;
+    pendingImport=checked;modalOpen("import-mode-modal");
+  }catch(error){alert("Import failed. "+(error.message||error));}
 }
 async function importSharedPupils(file){
   try{const data=JSON.parse(await file.text()),incoming=extractPupilArray(data).map(normalisePupil);if(!incoming.length)throw new Error("No pupil array found.");let added=0,filled=0;await commit(`Shared pupil import: ${incoming.length} read`,()=>{for(const pu of incoming){const ex=S.pupils.find(x=>x.id===pu.id);if(ex){const before=JSON.stringify(ex);mergePupilRecords(ex,pu);if(JSON.stringify(ex)!==before)filled++;}else{S.pupils.push(pu);added++;}}});showToast(`${added} added · ${filled} existing records filled`,true);}catch(error){alert(`Pupil import failed: ${error.message||error}`);}
@@ -1874,21 +1985,22 @@ function bindEvents(){
   $("#export-backup").addEventListener("click",exportFullBackup);$("#export-suite-schema").addEventListener("click",()=>downloadJSON(suiteSchema(),`ASDAN_Suite_Schema_${todayISO()}.json`));
   $("#import-backup").addEventListener("click",()=>$("#import-backup-file").click());$("#import-backup-file").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(f)await handleFullImportFile(f);});$("#import-merge").addEventListener("click",()=>applyPendingImport("merge"));$("#import-replace").addEventListener("click",()=>applyPendingImport("replace"));
   $("#refresh-snapshots").addEventListener("click",renderSnapshots);
-  $("#reset-demo").addEventListener("click",async()=>{if(!confirm("Reset the Lab to fictional demonstration data? Anything you have entered here will be replaced."))return;await assetClear();await snapshotClear();S=seedDemoState();undoStack=[];await ensureDemoAsset();await persistState("Fictional demo reset",true);selectedProgrammeId=S.programmes[0]?.id||"";await renderCurrentView();updateGlobalUI();await updateStorageStats();showToast("Fictional demo restored");});
-  $("#wipe-test").addEventListener("click",async()=>{if(!confirm("Delete every record and image from the Lab? The daily ASDAN Register is not affected."))return;if(!confirm("This test data will be removed. Continue?"))return;await assetClear();await snapshotClear();S=blankState();undoStack=[];await persistState("Isolated test database cleared",true);selectedProgrammeId="";UI={trackProgramme:"",trackPupil:"",matrixProgramme:"",readyProgramme:"",ivProgramme:"",evidencePupil:"",evidenceProgramme:"",printProgramme:"",printPupil:""};await renderCurrentView();updateGlobalUI();await updateStorageStats();showToast("All isolated test data deleted");});
+  $("#recover-lab").addEventListener("click",recoverLab);
+  $("#reset-demo").addEventListener("click",()=>changeLab(async()=>{
+    if(!confirm("Replace the Lab with fictional demonstration data? This keeps one recovery copy."))return false;
+    await writeLabCopy(seedDemoState(),[await demoAsset()],"Demo reset");
+    return true;
+  }));
   $("#wipe-device-btn")?.addEventListener("click",()=>{const bar=$("#wipe-device-confirm");if(bar){bar.style.display="flex";$("#wipe-device-yes")?.focus();}});
   $("#wipe-device-no")?.addEventListener("click",()=>{const bar=$("#wipe-device-confirm");if(bar)bar.style.display="none";$("#wipe-device-btn")?.focus();});
   $("#wipe-device-yes")?.addEventListener("click",async()=>{
-    assetURLCache.forEach(u=>URL.revokeObjectURL(u));assetURLCache.clear();
-    S=blankState();undoStack=[];
-    try{localStorage.clear();}catch(e){}
-    try{sessionStorage.removeItem("mbm_splash_asdanlab");sessionStorage.clear();}catch(e){}
-    try{if(window.caches&&typeof caches.keys==="function"){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}}catch(e){}
-    if(db){try{db.close();}catch(e){}db=null;}
-    const dbs=new Set([DB_NAME,"asdan_moderation_lab_v1"]);
-    try{if(indexedDB.databases){for(const d of await indexedDB.databases())if(d&&d.name)dbs.add(d.name);}}catch(e){}
-    for(const n of dbs){await new Promise(r=>{try{const rq=indexedDB.deleteDatabase(n);rq.onsuccess=rq.onerror=rq.onblocked=()=>r();}catch(e){r();}});}
-    window.name="mbm_wiped_modlab";
+    if(changingLab)return;
+    changingLab=true;
+    try{
+      await commitQueue.catch(()=>{});
+      await writeLabCopy(blankState(),[],"Lab cleared",{wipe:true});
+    }catch(error){changingLab=false;alert("Could not clear the Lab. "+(error.message||error));return;}
+    try{sessionStorage.removeItem("mbm_splash_asdanlab");}catch(_){}
     location.reload();
   });
 }

@@ -371,7 +371,7 @@ def render(kind, origin, bp):
         shortcuts = [
             ('/Lessons/?view=saved', 'Saved lessons', 'Return to lessons saved on this device.'),
             ('/resources/', 'Planning and evidence', 'Find schemes of work and evidence packs.'),
-            ('/Matt-s-Apps-/', 'Classroom tools', 'Open tools for your lesson.'),
+            ('/tools/', 'Classroom tools', 'Open tools for your lesson.'),
         ]
         if primary:
             shortcuts.append(('/Lessons/primary/', 'Primary lessons', 'Explore lessons for primary pupils.'))

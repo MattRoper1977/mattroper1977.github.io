@@ -131,13 +131,106 @@
     const hayWords = hayLower.split(/[^a-z0-9]+/).filter(Boolean);
     return words.every(tok => {
       if (hayLower.includes(tok)) return true;
-      const syns = SYNONYMS[tok] || [];
+      const syns = Array.isArray(SYNONYMS[tok]) ? SYNONYMS[tok] : [];
       if (syns.some(s => hayLower.includes(s))) return true;
       return fuzzyWordMatch(hayWords, tok);
     });
   }
 
-  window.MBM_EDU_SEARCH = Object.freeze({ SYNONYMS, fuzzyWordMatch, tokensMatch });
+  // The route is the stable ID. The hub still supplies labels, descriptions and
+  // audience decisions. These aliases describe actions actually available there.
+  const APPS = '/Matt-s-Apps-/';
+  const KIT = '/Lessons/kits/class_tools/';
+  const aliases = new Map([
+    ['Classroom_Toolkit.html', 'lesson timer|timer|countdown|clock|picker|name picker|random names|groups|noise meter'],
+    ['Exit_Ticket.html', 'exit ticket|quick marks|fresh check|check understanding|quick check|next steps'],
+    ['Rubric_Studio.html', 'next step|next steps|feedback|marking|mark|rubric'],
+    ['Seating_Studio.html', 'seating|seat|seat plan|room plan|desk|arrange desks'],
+    ['StageSightlineStudio.html', 'choreostudio|choreo studio|choreography|sightlines|stage plan'],
+    ['NowNext_Board.html', 'now next|help them start|visual timetable|visual schedule|return to task'],
+    ['Whiteboard.html', 'model one|model an example|draw|board'],
+    ['PDF_Studio.html', 'merge pdf|pdf generator|merge|combine pdf|join pdf|split|extract|annotate|reorder pages'],
+    ['FieldOps_Teacher_Studio.html', 'science|field ops|build v4 fieldops|bridge|estuary|process chemistry|wind|science mission'],
+    ['mbm-master-hub.html', 'science|science portfolio|science diagnostics|six axis|portfolio hub'],
+    ['orbit-vector-diagnostic.html', 'science|simulation|physics|orbit|vector|satellite'],
+    ['enzyme-reactor-overdrive.html', 'science|simulation|biology|enzymes|bioreactor'],
+    ['wave-interference-iridescence-engine-v2-3.html', 'science|simulation|physics|waves|light|interference'],
+    ['ohms-law-fault-finder-v2-3.html', 'science|simulation|physics|electricity|voltage|resistance|circuits|ohms law'],
+    ['LundyLoop_Professional_OS.html', 'participation professional os|lundy loop|pupil voice|review date'],
+    ['Teesside_Maker_Lab_PRO/index.html', 'teesside maker lab|maker passport|maker lab|moderation'],
+    ['Data_Manager_Studio.html', 'data manager|evidence gaps|review queue|criteria|tracking'],
+    ['Evidence_Binder.html', 'evidence|binder|portfolio|collect work'],
+    ['Graph_Studio.html', 'graph|chart|results table|plot results'],
+    ['Writing_Frames.html', 'sentence starters|writing frame|writing support'],
+    ['Message_Studio.html', 'write an email|email|messages'],
+    ['Quiz_Studio.html', 'flash cards|revision|recall|quiz'],
+    ['Mindmap_Studio.html', 'mindmap|mind map|ideas'],
+    ['Feelings_Checkin.html', 'feelings|check in'],
+    ['Regulation_Station.html', 'calm|quiet break|breathing|grounding'],
+    ['/uas/', 'uas|unit award|unit awards register|outcomes|register'],
+    ['/asdan/', 'asdan|course credits register|short courses|register'],
+    ['/asdan/moderation-lab/', 'moderation|moderator|iv sampling|moderation lab'],
+    ['/artsaward/', 'arts award|arts evidence|artsaward'],
+    ['/evidence-binder/moderator-pro/', 'moderator pro|moderation|portfolio|evidence binder'],
+    ['/spring-1/', 'spring|spring 1|spring one|spring term|spring lessons|s1'],
+  ].map(([id, tasks]) => [id.startsWith('/') ? id : APPS + id, tasks.split('|')]));
+
+  function words(text) {
+    return String(text || '').toLowerCase().replace(/['’]/g, '').match(/[a-z0-9]+/g) || [];
+  }
+
+  function typo(tokens, term) {
+    if (term.length < 5 || term.length > 30) return false;
+    if (fuzzyWordMatch(tokens, term)) return true;
+    for (let i = 1; i < term.length; i++) {
+      const swapped = term.slice(0, i - 1) + term[i] + term[i - 1] + term.slice(i + 1);
+      if (tokens.includes(swapped)) return true;
+    }
+    return false;
+  }
+
+  function toolScore(route, title, detail, query) {
+    const terms = words(query);
+    if (!terms.length) return String(query || '').trim() ? 0 : 1;
+    const q = terms.join(' ');
+    const name = words(title);
+    const tasks = aliases.get(route) || [];
+    if (name.join(' ') === q) return 100;
+    if (terms.every(t => name.includes(t))) return 90;
+    if (tasks.includes(q)) return 80;
+    const tokens = name.concat(words(detail), words(tasks.join(' ')));
+    if (terms.every(t => tokens.includes(t))) return 60;
+    // Match a partial final word while typing. Never match "late" in
+    // "isolate" or "room" in "classroom". Limit expensive typo checks.
+    if (terms.every((t, i) => tokens.includes(t) ||
+      (i === terms.length - 1 && t.length >= 3 && tokens.some(w => w.startsWith(t))))) return 40;
+    return terms.every(t => tokens.includes(t) || typo(tokens, t)) ? 20 : 0;
+  }
+
+  const staffActions = [
+    [KIT + 'My_tools.html', 'My tools', 'my tools|teacher desk|teacher tools'],
+    [KIT + 'Catch_up_Tracker.html', 'Catch-up Tracker', 'catch up|catchup|missed lesson'],
+    [KIT + 'My_tools.html#start-here', 'Rejoin the current lesson', 'late|late arrival|rejoin|catch up|get them back in'],
+    [KIT + 'My_tools.html#ta', 'TA view', 'ta|ta view|teaching assistant|ta slip'],
+    [KIT + 'Quick_capture.html', 'Quick capture', 'quick capture|record one check|record a check'],
+  ];
+
+  function staffMatches(query) {
+    const q = words(query).join(' ');
+    return staffActions.filter(([, title, phrases]) => !query ||
+      [words(title).join(' '), ...phrases.split('|')].includes(q));
+  }
+
+  function toolLink(route, label, className) {
+    const a = document.createElement('a');
+    a.href = route;
+    a.className = className;
+    a.textContent = label;
+    return a;
+  }
+
+  window.MBM_EDU_SEARCH = Object.freeze({ SYNONYMS, fuzzyWordMatch, tokensMatch, toolScore, staffMatches, toolLink });
+
 
   const header = document.querySelector('[data-mbm-navigation="education"]');
   const menu = header?.querySelector('.mbm-unified-menu');
@@ -228,6 +321,104 @@
   const planning = /^https:\/\/github\.com\/mattroper1977\/Lessons\/tree\/main\/Planning\/(?:BUILD|GROW|LAUNCH)$/;
   const archive = /^https:\/\/github\.com\/MattRoper1977\/Lessons\/raw\/[a-f0-9]{40}\/([^?#]+)$/;
 
+  // Progressive enhancement of the published SW2 Apps hub. Its existing
+  // renderer owns all cards, counts, category filters and audience badges.
+  // Leave other pages (including standalone apps) entirely alone.
+  function enhanceApps() {
+    const hub = document.querySelector('main[data-sw2-apps-hub]');
+    if (!hub || !/^\/Matt-s-Apps-\/(index\.html)?$/.test(location.pathname) ||
+        typeof window.render !== 'function' || typeof window.matches !== 'function' ||
+        typeof window.audOf !== 'function' || typeof window.chips !== 'function' ||
+        typeof Q !== 'string' || typeof AUD !== 'string' || typeof CAT !== 'string') return;
+    const groups = hub.querySelector('#groups');
+    const search = hub.querySelector('#search');
+    const status = hub.querySelector('#status');
+    if (!groups || !status || !search) return;
+    const shortcuts = document.createElement('nav');
+    shortcuts.className = 'chiprow';
+    shortcuts.setAttribute('aria-label', 'Classroom actions');
+    status.after(shortcuts);
+    const support = [
+      [APPS + 'NowNext_Board.html', 'Help them start'],
+      [APPS + 'Whiteboard.html', 'Model one'],
+      [KIT + 'My_tools.html#start-here', 'Get them back in'],
+      [KIT + 'Quick_capture.html', 'Record one check'],
+    ];
+    function showActions() {
+      shortcuts.replaceChildren();
+      // Student filtering never opens a route into staff records.
+      if (AUD === 'g') {
+        shortcuts.append('TA · ');
+        for (const [route, label] of support) shortcuts.append(toolLink(route, label, 'chip'));
+      } else if (AUD === 't') {
+        shortcuts.append(toolLink('/tools/', 'Full tools shelf', 'chip'));
+        for (const [route, label] of staffMatches(Q)) shortcuts.append(toolLink(route, label, 'chip'));
+      } else if (!AUD && Q && staffMatches(Q).length) {
+        shortcuts.textContent = 'Choose Teacher to see matching staff shortcuts.';
+      } else if (!AUD && !Q && !CAT) {
+        shortcuts.append(toolLink('/tools/', 'All tools, including site-only tools', 'chip'));
+      }
+      if (!AUD && Q && !CAT && !groups.querySelector('.card')) {
+        shortcuts.append(toolLink('/tools/?q=' + encodeURIComponent(Q), 'Search the full shelf', 'chip'));
+      }
+      shortcuts.hidden = !shortcuts.childNodes.length;
+    }
+    // Use an app's manifest path as its identity, including the registers on Site.
+    const rank = it => toolScore(new URL(it.f, location.href).pathname, it.n, it.d, Q);
+    const renderHub = window.render;
+    const matchesAudience = window.matches;
+    window.matches = it => {
+      // Reuse the source visibility rules without its substring query.
+      const previous = Q;
+      try { Q = ''; if (!matchesAudience(it)) return false; }
+      finally { Q = previous; }
+      return !Q || rank(it) > 0;
+    };
+    let initial = true;
+    window.render = () => {
+      if (initial) {
+        initial = false;
+        const params = new URL(location.href).searchParams;
+        const buttons = [...hub.querySelectorAll('.seg[data-aud]')];
+        if (buttons.some(b => b.dataset.aud === params.get('aud'))) AUD = params.get('aud');
+        if (DATA.spaces.some(s => s.cat === params.get('cat'))) CAT = params.get('cat');
+        buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.aud === AUD)));
+        window.chips();
+      }
+      renderHub();
+      if (Q) {
+        // Keep the category headings with their grids. Within a heading
+        // the highest scoring card goes first, in DOM and keyboard order.
+        const scores = new Map();
+        for (const space of DATA.spaces) {
+          for (const item of space.items) scores.set(new URL(item.f, location.href).href, rank(item));
+        }
+        const byScore = node => scores.get(node.querySelector('a.open')?.href) || 0;
+        const rows = [];
+        for (const grid of groups.querySelectorAll('.grid')) {
+          const heading = grid.previousElementSibling;
+          if (!heading?.classList.contains('cat')) continue;
+          const cards = [...grid.children].sort((a, b) => byScore(b) - byScore(a));
+          grid.replaceChildren(...cards);
+          rows.push({grid, heading, score: byScore(grid)});
+        }
+        for (const {heading, grid} of rows.sort((a, b) => b.score - a.score)) groups.append(heading, grid);
+      }
+      showActions();
+      const url = new URL(location.href);
+      for (const [key, value] of [['q', search.value.trim()], ['cat', CAT], ['aud', AUD]]) {
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+      }
+      if (url.href !== location.href) {
+        try { history.replaceState(history.state, '', url); } catch (_) { /* local preview */ }
+      }
+    };
+    // apps.json may have completed before or after this deferred script.
+    if (typeof DATA === 'object' && DATA?.spaces) window.render();
+  }
+  if (!pupilPage) enhanceApps();
+
   function searchRoute(value, memberPath) {
     if (typeof value !== 'string' || !value) return '';
     try {
@@ -302,6 +493,57 @@
     return searchLoading;
   }
 
+  function quickMatches(query, kind) {
+    const current = (searchEntries || []).filter(item => !kind || item.kind === kind);
+    if (!query || pupilPage) return current.filter(item => tokensMatch(item.hay || (item.title + ' ' + item.meta), query));
+    const rows = new Map();
+    const wordsInQuery = words(query);
+    function add(item, score) {
+      if (!score || !searchRoute(item.route)) return;
+      if (score > (rows.get(item.route)?.score || 0)) rows.set(item.route, {item, score});
+    }
+    if (current.length && (!kind || kind === 'tools')) {
+      // Supplemental routes appear only with a query. No change to the
+      // approved pupil feed, empty-state census or offline page fallback.
+      const extras = [
+        ['/spring-1/', 'Spring 1'],
+        ['/artsaward/', 'Arts evidence studio'],
+        ['/asdan/moderation-lab/', 'Moderation lab'],
+        ['/evidence-binder/moderator-pro/', 'Evidence Binder · Moderator Pro'],
+      ];
+      for (const [route, title] of extras) {
+        add({route, title, kind: 'tools', meta: 'Classroom tools'}, toolScore(route, title, '', query));
+      }
+      const staff = staffMatches(query);
+      const teacher = /^\/(for\/teachers|teach)\//.test(location.pathname) ||
+        document.querySelector('[data-staff-shortcuts][aria-pressed="true"], main[data-sw2-apps-hub] .seg[data-aud="t"][aria-pressed="true"]');
+      if (teacher) {
+        for (const [route, title] of staff) add({route, title, kind: 'tools', meta: 'Staff shortcut'}, 95);
+      } else if (staff.length) {
+        add({route: '/tools/?q=' + encodeURIComponent(query), title: 'Staff shortcuts', kind: 'tools',
+          meta: 'Choose Staff shortcuts for ' + staff[0][1]}, 95);
+      }
+    }
+    const hasStage = current.some(item => item.route === APPS + 'StageSightlineStudio.html');
+    for (const item of current) {
+      if (hasStage && item.route === APPS + 'ChoreoStudio.html') continue;
+      if (item.kind === 'tools') add(item, toolScore(item.route, item.title, item.hay || item.meta, query));
+      else {
+        const hay = item.hay || (item.title + ' ' + item.meta);
+        // Keep lesson synonyms and code search, without substring accidents
+        // such as "late" in "isolate" competing with the rejoin action.
+        const titleWords = words(item.title);
+        const hayWords = words(hay);
+        const matches = (list, word) => list.some(w => w === word || (word.length >= 3 && w.startsWith(word)));
+        if (wordsInQuery.length && wordsInQuery.every(t => matches(titleWords, t))) add(item, 75);
+        else if (wordsInQuery.length && wordsInQuery.every(t => matches(hayWords, t) ||
+          (Array.isArray(SYNONYMS[t]) && SYNONYMS[t].some(s => hayWords.includes(s))) ||
+          (t.length <= 30 && fuzzyWordMatch(hayWords, t)))) add(item, 10);
+      }
+    }
+    return [...rows.values()].sort((a, b) => b.score - a.score).map(row => row.item);
+  }
+
   function ensureCmdDialog() {
     let dlg = document.getElementById('edu-cmd-dialog');
     if (dlg) return dlg;
@@ -333,9 +575,10 @@
 
     function renderResults() {
       const q = (input.value || '').trim();
-      const rows = (searchEntries || []).filter(item => (!cmdKind || item.kind === cmdKind) && tokensMatch(item.hay || (item.title + ' ' + item.meta), q));
+      const rows = quickMatches(q, cmdKind);
       const shown = rows.slice(0, 12);
       status.textContent = !searchEntries?.length ? 'Quick find is unavailable. Please use the page search.' : q ? `${rows.length} matches${rows.length > 12 ? ' (showing first 12)' : ''}` : `${rows.length} items indexed`;
+      if (q && searchEntries?.length && !rows.length) status.textContent = pupilPage || cmdKind === 'lessons' || cmdKind === 'packs' ? 'No matches. Try a subject or a shorter word.' : 'No matches. Try seating, lesson timer or merge PDF.';
       listEl.replaceChildren();
       shown.forEach(item => {
         const li = document.createElement('li');
