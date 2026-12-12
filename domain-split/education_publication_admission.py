@@ -22,29 +22,38 @@ SPECIAL = {'.nojekyll', 'CNAME', 'LICENSE'}
 
 
 # Only the Scratch projects linked from the ten GROW Computing pages.
-# Lessons 0e5b5ca7f0c7c44d5c696c7b1a7df7b5821bc7e2. The normal SHA-256
+# Pinned from Lessons 37e45afd969d500cdd0666bf26a9f3d471b6d020 on 2026-12-12.
+# Each value is a Git blob ID for a reviewed project. The normal SHA-256
 # publication registry still has to approve each exact path and digest.
 GROW_PROJECTS = {
+    # Week 01 · Expected GROW project blobs from Lessons 37e45afd, checked 2026-12-12.
     'ICT/Teaching_Packs/GROW_Computing/Week_01/Scratch_Projects/W01_Start.sb3': 'b3dd4d4e510563251c3863ce7c1f1932d207c798',
     'ICT/Teaching_Packs/GROW_Computing/Week_01/Teacher_Only/W01_Teacher_Model.sb3': 'a59c506e118be38923a33cafbb7dd3fc0faf2c6d',
+    # Week 02 · Expected GROW project blobs from Lessons 37e45afd, checked 2026-12-12.
     'ICT/Teaching_Packs/GROW_Computing/Week_02/Scratch_Projects/W02_Bug_Hunt.sb3': '623e0af22d7e121775dcce8d2fd4e1fae5c0dffb',
     'ICT/Teaching_Packs/GROW_Computing/Week_02/Scratch_Projects/W02_Recovery_Horizontal.sb3': '02fd5002ee33d5c388c5d5b6567582b089971b66',
     'ICT/Teaching_Packs/GROW_Computing/Week_02/Scratch_Projects/W02_Start.sb3': 'fd8fa39df69ec7b82417e24a5822518effc13789',
     'ICT/Teaching_Packs/GROW_Computing/Week_02/Teacher_Only/W02_Teacher_Model.sb3': '90e676e276406f9e49c7655c15e948f5811fb1a7',
+    # Week 03 · Expected GROW project blobs from Lessons 37e45afd, checked 2026-12-12.
     'ICT/Teaching_Packs/GROW_Computing/Week_03/Scratch_Projects/W03_Blank.sb3': '81e4475b4e12c4c0bfac069177fcf324d47823ca',
     'ICT/Teaching_Packs/GROW_Computing/Week_03/Teacher_Only/W03_Teacher_Model.sb3': '6316ff446fba7d231b387516fbd090001e9d2544',
+    # Week 04 · Expected GROW project blobs from Lessons 37e45afd, checked 2026-12-12.
     'ICT/Teaching_Packs/GROW_Computing/Week_04/Scratch_Projects/W04_Bug_Hunt.sb3': '298713e69b223a44bc3af7f2a314110b31a8fe83',
     'ICT/Teaching_Packs/GROW_Computing/Week_04/Scratch_Projects/W04_Recovery_No_Controls.sb3': '6316ff446fba7d231b387516fbd090001e9d2544',
     'ICT/Teaching_Packs/GROW_Computing/Week_04/Teacher_Only/W04_Teacher_Model.sb3': '78490ce3b111df90a1934ca80044be07eebaf173',
+    # Week 05 · Expected GROW project blobs from Lessons 37e45afd, checked 2026-12-12.
     'ICT/Teaching_Packs/GROW_Computing/Week_05/Scratch_Projects/W05_Bug_Hunt.sb3': '43def87dcf5d6f9c48ab1e2397c1762ae004d6a7',
     'ICT/Teaching_Packs/GROW_Computing/Week_05/Scratch_Projects/W05_Recovery_Controls.sb3': '78490ce3b111df90a1934ca80044be07eebaf173',
     'ICT/Teaching_Packs/GROW_Computing/Week_05/Teacher_Only/W05_Teacher_Model.sb3': '9408638090a125fe285836820b16b509bd23ec84',
+    # Week 06 · Expected GROW project blobs from Lessons 37e45afd, checked 2026-12-12.
     'ICT/Teaching_Packs/GROW_Computing/Week_06/Scratch_Projects/W06_Bug_Hunt.sb3': '0dc7b646fb154a3e21054cb4cc288bdc98a6078e',
     'ICT/Teaching_Packs/GROW_Computing/Week_06/Scratch_Projects/W06_Recovery_Collision.sb3': '9408638090a125fe285836820b16b509bd23ec84',
     'ICT/Teaching_Packs/GROW_Computing/Week_06/Teacher_Only/W06_Teacher_Model.sb3': '05aebb9ebd544a57265be2f5d3a60c1c13304254',
+    # Week 07 · Expected GROW project blobs from Lessons 37e45afd, checked 2026-12-12.
     'ICT/Teaching_Packs/GROW_Computing/Week_07/Scratch_Projects/W07_Bug_Hunt.sb3': 'f4837c40338769a87af705c596741ee7ef062db7',
     'ICT/Teaching_Packs/GROW_Computing/Week_07/Scratch_Projects/W07_Recovery_Win.sb3': 'c03d0110badb722abb7eeccfef748b3b736b51c0',
     'ICT/Teaching_Packs/GROW_Computing/Week_07/Teacher_Only/W07_Teacher_Model.sb3': '57568c5ca606701cb86a3d029c2c548140c88893',
+    # Week 08 · Expected GROW project blobs from Lessons 37e45afd, checked 2026-12-12.
     'ICT/Teaching_Packs/GROW_Computing/Week_08/Scratch_Projects/W08_Bug_Hunt.sb3': '22b7fb0b6c6ffe01b58c387f3b7a5e67aca65f1a',
     'ICT/Teaching_Packs/GROW_Computing/Week_08/Scratch_Projects/W08_Recovery_Challenge.sb3': '57568c5ca606701cb86a3d029c2c548140c88893',
     'ICT/Teaching_Packs/GROW_Computing/Week_08/Teacher_Only/W08_Teacher_Model.sb3': '57568c5ca606701cb86a3d029c2c548140c88893',
