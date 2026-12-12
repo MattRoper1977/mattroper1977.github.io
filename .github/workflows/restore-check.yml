@@ -1,0 +1,43 @@
+name: Restored lesson boards browser checks
+on:
+  push:
+    branches: [review/original-boards-browser-2027]
+permissions:
+  contents: read
+jobs:
+  boards:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            spring-1
+            .github/review
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.54.2
+          npx playwright install --with-deps chromium
+      - name: Test the shelf, direct links and phone layout
+        id: shelf
+        run: node .github/review/shelf.cjs spring-1
+      - name: Upload screenshots for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Board_previews
+          path: previews/
+          retention-days: 3
+      - name: Run the original controls, activities and print previews
+        if: always()
+        run: node .github/review/original.cjs spring-1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Spring_1_Original_Boards
+          path: spring-1/
+          retention-days: 30
+          if-no-files-found: error
