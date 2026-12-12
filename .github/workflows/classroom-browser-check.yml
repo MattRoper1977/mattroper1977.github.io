@@ -81,14 +81,14 @@ jobs:
           retention-days: 30
           if-no-files-found: error
   publication-inventory:
-    name: Identify unadmitted files across the review branches
+    name: Verify admission and links for the complete review
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
           path: Site
-          ref: b1bc147d24bc632680a0899e60aa1b8948175f7f
+          ref: a7879ad145986636419b9d6bc9bc169f704e8f85
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -145,6 +145,18 @@ jobs:
           PY
           python Lessons/tools/health/centre.py --root . --out health --build-status "$BUILD_STATUS"
           cat health/summary.md >> "$GITHUB_STEP_SUMMARY"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          record=json.load(open('health/health.json'))
+          assert record['build']=='success'
+          assert not record['drift']
+          assert json.load(open('proposed-differences.json'))==[]
+          assert not [r for r in record['issues'] if r[0]!='Overlapping route']
+          assert len(record['issues'])==8
+          assert Path('Site/domain-split/output/education-site/spring-1/index.html').read_bytes()==Path('Spring/spring-1/index.html').read_bytes()
+          print(record['counts'])
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
