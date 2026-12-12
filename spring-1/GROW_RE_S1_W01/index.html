@@ -493,7 +493,29 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
 .newunit .newbar>.eyebrow{font-size:.78em}
 @media(max-width:920px){.newunit .source{max-height:none}}
 
-.veiled>*{visibility:hidden!important}.veiled{background:#d8e7e3!important}#newHinge~div[hidden]{display:none!important}.teach-only{display:none!important}</style></head>
+.veiled>*{visibility:hidden!important}.veiled{background:#d8e7e3!important}#newHinge~div[hidden]{display:none!important}.teach-only{display:none!important}</style><style>
+/* Keep all the original controls within reach on narrow screens. */
+@media screen and (max-width:760px){
+  header.topbar{position:relative;padding:8px;gap:7px}
+  .topbar .ttl-wrap{flex:1 1 100%;margin:0}
+  .topbar .brand{margin:0}
+  .topbar .top-tools{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .topbar .top-tools .tbtn{padding:6px 3px;margin:0;font-size:clamp(12px,3.35vw,14px);min-height:40px;white-space:normal;overflow-wrap:anywhere}
+  #tkaPaceBtn{grid-column:span 2}
+  .stage-bar{padding:6px 8px;gap:5px}
+  .stage-bar nav.stages{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stage-bar nav.stages button{min-width:0;min-height:43px;padding:4px;white-space:normal}
+  .stage-bar nav.stages button span{font-size:clamp(11px,3.05vw,13px)}
+  .stage-bar nav.stages button small{font-size:11px;white-space:normal}
+  .lo-toggle{width:100%;min-height:38px}
+  .lo-drawer.open{max-height:none}
+  .disp-pop{max-height:calc(100dvh - 70px);overflow:auto}
+  .grid2,.newgrid{grid-template-columns:minmax(0,1fr)}
+  .stage-head .sh-left,.card,.newtile,.newunit{min-width:0;overflow-wrap:anywhere}
+  main.deck{padding:10px 8px 20px}
+}
+</style>
+</head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -511,7 +533,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
     <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
     <button id="packsTopBtn" class="tbtn accent-btn" title="Choose a task card, adjust its layout and print">Print cards</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
-    
+
     <button id="playbookBtn" class="tbtn" title="40-min plan, Prompt Ladder, Adaptive Playbook &amp; Run Sheet">Staff guide</button>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
@@ -634,7 +656,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       <div class="book-frame"><b>✎ In your book (frame only)</b>1) A changed plan does ___ prove people failed. 2) Guessing someone&#x27;s belief is not ___. 3) Support can include safe help, rest, or a new ___.</div>
       <div class="stretch-box" id="arrPlusBox"><b>★+ Next Step+ early-finisher challenge:</b> Why is it helpful in RE to test worldview ideas on an invented neutral case rather than asking about someone&#x27;s private life?</div>
       <div class="late-tip">↪ <b>Arrived late?</b> Ask an adult for your short-sequence card.</div>
-      
+
     </div>
   </div>
 </section>
@@ -688,10 +710,10 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>A ·</b> True — whenever an event plan has to move, it proves every helper failed at their role.</div><div class="opt-why">✗ Outside events like strong wind can force any sensible plan to move without making the planners failures.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>B ·</b> False — a plan can fail or change when facts shift without making the people failures.</div><div class="opt-why">✓ Correct: False — a plan can fail or change when facts shift without proving that the people have failed.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C ·</b> True — changing any plan means the group must give up and never ask anyone for support.</div><div class="opt-why">✗ When a plan changes, seeking safe support and building a new plan helps people cope constructively.</div></button></div>
       <div class="tally-bar noprint">
         <b>Silent tally:</b>
-        
-        
-        
-        
+
+
+
+
       </div>
       <div class="book-frame">
         <b>✎ In your book (board frames)</b>
@@ -705,7 +727,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
         <div data-fshow="stFrame" data-ft="asp" hidden>Which part of the claim can you test using the facts about the garden?</div>
       </div>
       <div class="late-tip">↪ <b>Joining now?</b> Write the title, choose A, B or C on your own, and circle the deciding word.</div>
-      
+
     </div>
   </div>
 </section>
@@ -753,7 +775,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Read Card B</button><button class="tab-btn" data-idotab="1">2 · Link to Case C</button><button class="tab-btn" data-idotab="2">3 · Use &#x27;could&#x27;</button><button class="tab-btn" data-idotab="3">4 · Honest limit</button></div>
       <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 1 · Read Card B (a humanist account)</p><p style="margin:0 0 7px;">Mark any note from I do as &#x27;model&#x27;, not your own assessed evidence.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Card B uses reason, evidence, and care for others; it asks people to consider effects and listen.</li><li>A person can change a plan when new facts arrive. Humanism is a non-religious worldview (not all non-religious people).</li></ul><div class="wo"><span class="wl">Source detail (Card B):</span><span class="wp">Tap or write with pen…</span><span class="wa">Use reason, evidence, listening, and care when new facts change a plan.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Report the source fairly in third-person words.</div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 2 · Connect Card B to neutral Case C</p><p style="margin:0 0 7px;">Case C (invented): strong wind damages a shared garden; no one is hurt, open day must move, one helper feels the plan failed.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>A helper guided by Card B&#x27;s ideas could ask what is safe to repair, listen to the group, and seek help for a new plan.</li><li>This links a specific source value (reason + care) to a practical coping action.</li></ul><div class="wo"><span class="wl">Belief-action link:</span><span class="wp">Tap or write with pen…</span><span class="wa">Reason &amp; care -&gt; check what is safe, listen to the group, and agree a new plan.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Keep the action safe — never enter a damaged unsafe area.</div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 3 · Say &#x27;could&#x27; — do not guess personal beliefs</p><p style="margin:0 0 7px;">Case C is an invented neutral community case, not a believer&#x27;s testimony.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>We say &#x27;a helper could…&#x27; because we do not know what the unnamed helper in Case C personally believes.</li><li>Different worldviews can motivate a similar kind action for different reasons.</li></ul><div class="wo"><span class="wl">Fair qualifier:</span><span class="wp">Tap or write with pen…</span><span class="wa">&#x27;A helper could…&#x27; (authored application, never a guess about personal identity).</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Private beliefs and personal stories are never required in RE.</div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 4 · Your turn (faded): State what is NOT promised</p><p style="margin:0 0 7px;">Tell your partner or think quietly: what can Card B NOT promise about the windy garden?</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Using reason, care, and support helps people cope, yet it does NOT promise the garden will be fixed right away.</li><li>Keeping claims small and fair protects accuracy.</li></ul><div class="wo"><span class="wl">What it helps:</span><span class="wp">Tap or write with pen…</span><span class="wa">Helps a helper cope safely and plan next steps with support.</span></div><div class="wo"><span class="wl">Honest limit:</span><span class="wp">Tap or write with pen…</span><span class="wa">Does NOT promise the damaged garden is fixed at once or that hard change disappears.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Every strong RE explanation includes one clear limit.</div></div></div>
-      
+
     </div>
   </div>
 </section>
@@ -792,7 +814,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
         <ol><li class="cur">Take 10 seconds to trace the method and pinpoint the exact missing step.</li><li class="dim">Show 1, 2 or 3 fingers (or pass) — watch the live board update.</li></ol>
       </div>
       <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">Gap A</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">Find the missing source step (Event A Note P): We read Note P — a short attributed account saying some believers draw patient hope from faith and look out for neighbours when plans stall. Which detail actually comes from Note P?</div><div class="wd-clue" id="clue-wd1-0"><b>Spot the clue:</b> Check Note P’s exact wording on patient hope and looking out for neighbours.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">1 · It links patient hope with looking out for neighbours when plans stall.</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">2 · It promises that delayed workshop parcels always arrive before noon.</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">3 · It claims every member of that tradition responds in one identical way.</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Gap B</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">Find the missing application step (Case L · Event A): A lantern delivery for two Event A workshops is delayed overnight. Using Note P’s neighbour-care idea, what safe coping step COULD a coordinator take?</div><div class="wd-clue" id="clue-wd1-1"><b>Spot the clue:</b> Which plan checks the needs of the people waiting?</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">1 · List the work both rooms can do and wait for a new van time.</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">2 · Ask each room what it needs and agree a safe task while it waits.</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">3 · Use the last room list and move both workshops to a later slot.</button></div><div class="wd-fb" id="fb-wd1-1"></div></div><div class="wd-item" id="wdi-wd1-2"><div class="wd-head"><span class="wd-code">Gap C</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-2">Deciding clue</button></div><div class="wd-text">Find the missing fair-limit step (Case L · Event A): To finish our guided link between Note P and Event A’s lantern delay fairly, which boundary must we include?</div><div class="wd-clue" id="clue-wd1-2"><b>Spot the clue:</b> Check whether Case L states the coordinator’s worldview and whether Note P promises the van will arrive early.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="0">1 · State that Note P proves the lanterns arrive tonight and the coordinator shares Note P’s faith.</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="1">2 · State that a delayed lantern van proves the workshop team failed and should stop meeting.</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="2">3 · Use &#x27;could&#x27; without guessing the coordinator’s faith, and note Note P promises no instant delivery.</button></div><div class="wd-fb" id="fb-wd1-2"></div></div>
-      
+
     </div>
   </div>
 </section>
@@ -845,7 +867,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
           <div><b>3 · Secure</b><br>Start Box 1 on your card straight away</div>
         </div>
       </div>
-      
+
     </div>
   </div>
 </div></section>
@@ -927,7 +949,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="1" data-idx="0"><div><b>1 ·</b> Card A links hope and kindness. A helper could check a warm room while repairs are pending.</div><div class="opt-why">✓ Correct: quotes Card A&#x27;s Christian hope and kindness accurately, uses &#x27;could&#x27; for a safe practical response, guesses no belief, and avoids promising instant repair.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>2 ·</b> Card A links hope and kindness. Checking the warm room shows the helper shares that belief.</div><div class="opt-why">✗ The note records what the helper did. It gives no evidence of their personal belief.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3 ·</b> Card A links hope and kindness. Checking the warm room shows the heating is ready again.</div><div class="opt-why">✗ Finding a warm space is an act of care. It tells us nothing about the boiler repair.</div></button></div>
       <div class="book-frame"><b>Method depth check:</b> In Case W1-C, why would Card B (humanist account) ALSO support checking another warm room, even though its reason differs from Card A?</div>
       <div class="late-tip">↪ Everyone joins this hinge check together, whichever box you reached in My task.</div>
-      
+
     </div>
   </div>
 </section>

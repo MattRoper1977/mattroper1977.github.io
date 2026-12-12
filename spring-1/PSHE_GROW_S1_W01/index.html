@@ -493,7 +493,29 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
 .newunit .newbar>.eyebrow{font-size:.78em}
 @media(max-width:920px){.newunit .source{max-height:none}}
 
-.veiled>*{visibility:hidden!important}.veiled{background:#d8e7e3!important}#newHinge~div[hidden]{display:none!important}.teach-only{display:none!important}</style></head>
+.veiled>*{visibility:hidden!important}.veiled{background:#d8e7e3!important}#newHinge~div[hidden]{display:none!important}.teach-only{display:none!important}</style><style>
+/* Keep all the original controls within reach on narrow screens. */
+@media screen and (max-width:760px){
+  header.topbar{position:relative;padding:8px;gap:7px}
+  .topbar .ttl-wrap{flex:1 1 100%;margin:0}
+  .topbar .brand{margin:0}
+  .topbar .top-tools{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .topbar .top-tools .tbtn{padding:6px 3px;margin:0;font-size:clamp(12px,3.35vw,14px);min-height:40px;white-space:normal;overflow-wrap:anywhere}
+  #tkaPaceBtn{grid-column:span 2}
+  .stage-bar{padding:6px 8px;gap:5px}
+  .stage-bar nav.stages{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stage-bar nav.stages button{min-width:0;min-height:43px;padding:4px;white-space:normal}
+  .stage-bar nav.stages button span{font-size:clamp(11px,3.05vw,13px)}
+  .stage-bar nav.stages button small{font-size:11px;white-space:normal}
+  .lo-toggle{width:100%;min-height:38px}
+  .lo-drawer.open{max-height:none}
+  .disp-pop{max-height:calc(100dvh - 70px);overflow:auto}
+  .grid2,.newgrid{grid-template-columns:minmax(0,1fr)}
+  .stage-head .sh-left,.card,.newtile,.newunit{min-width:0;overflow-wrap:anywhere}
+  main.deck{padding:10px 8px 20px}
+}
+</style>
+</head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -511,7 +533,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
     <button id="nsTopBtn" class="tbtn accent-btn" title="Open Feedback check &amp; Next Step Plus Studio">Next Step+</button>
     <button id="packsTopBtn" class="tbtn accent-btn" title="Choose a task card, adjust its layout and print">Print cards</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
-    
+
     <button id="playbookBtn" class="tbtn" title="40-min plan, Prompt Ladder, Adaptive Playbook &amp; Run Sheet">Staff guide</button>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
@@ -607,7 +629,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       <div class="book-frame"><b>✎ In your book (frame only)</b>1) Early cue job: ___ · 2) Small steps help by: ___ · 3) School adult route: ___</div>
       <div class="stretch-box" id="arrPlusBox"><b>★+ Next Step+ early-finisher challenge:</b> Compare why a 90-second breathing pause plus a 3-point list works better than breathing alone when a talk starts in 15 minutes.</div>
       <div class="late-tip">↪ <b>Arrived late?</b> Ask an adult quietly for the short-sequence card or read the 30-second reset.</div>
-      
+
     </div>
   </div>
 </section>
@@ -650,10 +672,10 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>A ·</b> Rewrite all six sheets from scratch in tiny handwriting while pacing the corridor fast</div><div class="opt-why">Rewriting six full sheets in 20 minutes while pacing fast increases physical rush and time panic.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>B ·</b> Do 90 seconds of 4-count breathing, then pick 3 key bullet cards with Mentor K</div><div class="opt-why">Matches both cues: 4-count breathing steadies shallow breaths and 3 bullet cards fix note muddle within 20 minutes.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C ·</b> Leave the building without telling staff so nobody asks about the display stand</div><div class="opt-why">Walking out unannounced creates a safety concern and leaves the stressor unresolved next session.</div></button></div>
       <div class="tally-bar noprint">
         <b>Silent tally:</b>
-        
-        
-        
-        
+
+
+
+
       </div>
       <div class="book-frame">
         <b>✎ Starter · your way in (matches your card)</b>
@@ -667,7 +689,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
         <div data-fshow="stFrame" data-ft="asp" hidden>Pick the strongest first move for Pupil A and explain how calming physical cues helps working memory sort the sheets.</div>
       </div>
       <div class="late-tip">↪ <b>Just arrived?</b> Read the Starter prompt on your card, pick A, B or C, and note one deciding clue.</div>
-      
+
     </div>
   </div>
 </section>
@@ -707,7 +729,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">Step 1 · Spot Cues</button><button class="tab-btn" data-idotab="1">Step 2 · Sort Options</button><button class="tab-btn" data-idotab="2">Step 3 · Sequence Plan</button><button class="tab-btn" data-idotab="3">Step 4 · Your Fade</button></div>
       <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Separate what the body feels from what the desk holds</p><p style="margin:0 0 7px;">Pupil B has 75 minutes of tasks between 18:30 and 21:00 (150 minutes available), yet staring at both tasks together triggers panic.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Emotion: overwhelmed under dual-task pressure.</li><li>Body cue: restless tapping and warm neck before any line is written.</li><li>Thought cue: all-or-nothing belief that work must run nonstop without pause.</li></ul><div class="wo"><span class="wl">Total task time</span><span class="wp">Tap or write with pen…</span><span class="wa">45 min + 30 min = 75 min inside a 150-min evening window</span></div><div class="wo"><span class="wl">Deciding signal</span><span class="wp">Tap or write with pen…</span><span class="wa">Two open books at once drive overload before starting</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Naming the emotion and cue stops vague panic and shows what needs steadying first.</div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Test what happens two hours later, not only in the first ten seconds</p><p style="margin:0 0 7px;">Slamming folders shut feels fast for ten seconds, yet leaves all 75 minutes waiting at 08:00.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Healthy reset keeps sleep intact before the 21:00 wind-down.</li><li>Single-tasking removes visual clutter immediately.</li><li>Muting chat notifications stops fresh distractions mid-block.</li></ul><div class="wo"><span class="wl">Unhelpful choice rejected</span><span class="wp">Tap or write with pen…</span><span class="wa">Staying up late cuts sleep and worsens next-day focus</span></div><div class="wo"><span class="wl">Reset kept</span><span class="wp">Tap or write with pen…</span><span class="wa">Three 25-min single-task blocks with 5-min water breaks</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Every kept action reduces physical tension OR shrinks the task queue safely.</div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Attach real clock blocks so the brain sees a finish line</p><p style="margin:0 0 7px;">Once Pupil B sees everything finishes by 20:05, the &#x27;midnight panic&#x27; thought disappears.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Body reset comes first (5 min) so heart rate drops before writing.</li><li>Two 25-min blocks clear the 45-min poster with 5 min spare margin.</li><li>Bag is packed at 20:05, leaving nearly an hour of screen-free rest.</li></ul><div class="wo"><span class="wl">Finish time check</span><span class="wp">Tap or write with pen…</span><span class="wa">18:30 + 95 minutes = 20:05 finish, 55 min before 21:00</span></div><div class="wo"><span class="wl">Backup route</span><span class="wp">Tap or write with pen…</span><span class="wa">If one poster label sticks, write a 1-line note for Tutor R at 08:40</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> A concrete timetable plus an adult backup removes all-or-nothing pressure.</div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Why include an early trusted-adult check-in option?</p><p style="margin:0 0 7px;">Predict the reason with your partner before tapping the step reveal below.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Plans sometimes hit one unexpected snag such as a missing sheet.</li><li>Knowing Tutor R can review a draft at 08:40 stops a 5-minute snag turning into a 2-hour spiral.</li><li>Keep Pupil B&#x27;s evening homework case separate from today&#x27;s Craft Bench and Study Room cases.</li></ul><div class="wo"><span class="wl">Backup rule</span><span class="wp">Tap or write with pen…</span><span class="wa">Cap stuck time at 10 min, jot the question, and ask Tutor R early</span></div><div class="wo"><span class="wl">Review check</span><span class="wp">Tap or write with pen…</span><span class="wa">Breathing steady, sleep protected, work chunked</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Now apply the same 4-step rule together on Case 3 at the Practice Craft Bench.</div></div></div>
-      
+
     </div>
   </div>
 </section>
@@ -745,7 +767,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
         <ol><li class="cur">Take 10 seconds to inspect the practice case and find the deciding clue.</li><li class="dim">Show 1, 2 or 3 fingers (or pass) — watch the live board stamp update.</li></ol>
       </div>
       <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">C1</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">Pupil C feels chest tightness, steps to the quiet bay for 90 seconds of slow breathing, and takes a sip of water.</div><div class="wd-clue" id="clue-wd1-0"><b>Spot the clue:</b> Check whether 90 seconds of slow breathing lowers physical arousal without creating extra mess.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">1 · Healthy reset that lowers physical tension first</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">2 · Unhelpful choice that ruins the whole afternoon</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">3 · Avoidance breach that requires an urgent exclusion</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">C2</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">Pupil C snaps at a table partner and shoves wet paint brushes into a closed timber drawer to hide them.</div><div class="wd-clue" id="clue-wd1-1"><b>Spot the clue:</b> Ask what happens tomorrow morning when wet paint dries inside a shared drawer and conflict lingers.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">1 · Healthy reset because the bench surface looks clear fast</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">2 · Unhelpful choice that damages kit and adds peer conflict</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">3 · Neutral time-saver recommended by workshop staff</button></div><div class="wd-fb" id="fb-wd1-1"></div></div><div class="wd-item" id="wdi-wd1-2"><div class="wd-head"><span class="wd-code">C3</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-2">Deciding clue</button></div><div class="wd-text">Pupil C divides the 30 minutes into three 10-minute jobs: trays first, stools second, brush count with Mentor K third.</div><div class="wd-clue" id="clue-wd1-2"><b>Spot the clue:</b> Test whether three 10-minute blocks equal 30 minutes and replace one big blur with clear checkpoints.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="0">1 · Unhelpful choice because writing three lines wastes thirty minutes</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="1">2 · Unhelpful delay that ignores the brush count completely</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="2">3 · Healthy reset that chunks workload and uses adult support</button></div><div class="wd-fb" id="fb-wd1-2"></div></div>
-      
+
     </div>
   </div>
 </section>
@@ -797,7 +819,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
           <div><b>3 · Secure</b><br>Start Box 1 on your card straight away</div>
         </div>
       </div>
-      
+
     </div>
   </div>
 </div></section>
@@ -840,7 +862,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1 ·</b> Kick the metal locker door repeatedly and yell down the busy corridor</div><div class="opt-why">Escalates physical anger, risks injury/damage, and leaves the zip jammed.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>2 ·</b> Pause for four slow breaths, then ask the duty tutor nearby for help</div><div class="opt-why">Steadies the racing-pulse cue in ~20 seconds and solves the practical trigger within the 6-minute window.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3 ·</b> Hide on the back stairwell for forty minutes until the lesson finishes</div><div class="opt-why">Turns a small 2-minute equipment snag into a 40-minute missing-pupil safeguarding worry.</div></button></div>
       <div class="book-frame"><b>Key check takeaway:</b> Healthy stress management pairs a fast physical calm step with practical problem-solving or adult help.</div>
       <div class="late-tip">↪ Everyone joins this hinge check together, whichever box you reached in My task.</div>
-      
+
     </div>
   </div>
 </section>

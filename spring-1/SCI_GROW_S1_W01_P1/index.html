@@ -493,7 +493,29 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
 .newunit .newbar>.eyebrow{font-size:.78em}
 @media(max-width:920px){.newunit .source{max-height:none}}
 
-.veiled>*{visibility:hidden!important}.veiled{background:#d8e7e3!important}#newHinge~div[hidden]{display:none!important}.teach-only{display:none!important}</style></head>
+.veiled>*{visibility:hidden!important}.veiled{background:#d8e7e3!important}#newHinge~div[hidden]{display:none!important}.teach-only{display:none!important}</style><style>
+/* Keep all the original controls within reach on narrow screens. */
+@media screen and (max-width:760px){
+  header.topbar{position:relative;padding:8px;gap:7px}
+  .topbar .ttl-wrap{flex:1 1 100%;margin:0}
+  .topbar .brand{margin:0}
+  .topbar .top-tools{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .topbar .top-tools .tbtn{padding:6px 3px;margin:0;font-size:clamp(12px,3.35vw,14px);min-height:40px;white-space:normal;overflow-wrap:anywhere}
+  #tkaPaceBtn{grid-column:span 2}
+  .stage-bar{padding:6px 8px;gap:5px}
+  .stage-bar nav.stages{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stage-bar nav.stages button{min-width:0;min-height:43px;padding:4px;white-space:normal}
+  .stage-bar nav.stages button span{font-size:clamp(11px,3.05vw,13px)}
+  .stage-bar nav.stages button small{font-size:11px;white-space:normal}
+  .lo-toggle{width:100%;min-height:38px}
+  .lo-drawer.open{max-height:none}
+  .disp-pop{max-height:calc(100dvh - 70px);overflow:auto}
+  .grid2,.newgrid{grid-template-columns:minmax(0,1fr)}
+  .stage-head .sh-left,.card,.newtile,.newunit{min-width:0;overflow-wrap:anywhere}
+  main.deck{padding:10px 8px 20px}
+}
+</style>
+</head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -511,7 +533,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
     <button id="nsTopBtn" class="tbtn accent-btn" title="Open Feedback check &amp; Next Step Plus Studio">Next Step+</button>
     <button id="packsTopBtn" class="tbtn accent-btn" title="Choose a task card, adjust its layout and print">Print cards</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
-    
+
     <button id="playbookBtn" class="tbtn" title="40-min plan, Prompt Ladder, Adaptive Playbook &amp; Run Sheet">Staff guide</button>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
@@ -606,7 +628,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       <div class="book-frame"><b>✎ In your book (frame only)</b>1. Fair controls: ___.  2. Lamp lights: ___.  3. 1.5 V safety: ___.  Lead-in object: ___.</div>
       <div class="stretch-box" id="arrPlusBox"><b>★+ Next Step+ early-finisher challenge:</b> Explain why testing a 1 mm metal foil against a 10 mm wooden block makes a dent comparison unfair.</div>
       <div class="late-tip">↪ <b>Arrived late?</b> Ask an adult quietly for the short-sequence card or read the 30-second reset.</div>
-      
+
     </div>
   </div>
 </section>
@@ -649,10 +671,10 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="1" data-idx="0"><div><b>A ·</b> Copper has the shallowest 0.1 mm scratch and lights the 1.5 V lamp.</div><div class="opt-why">✓ Matches both readings: copper is hardest at 0.1 mm scratch depth and conducts electricity to light the 1.5 V lamp.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>B ·</b> Pine wood has the shallowest 0.1 mm scratch and lights the 1.5 V lamp brightly.</div><div class="opt-why">✗ Pine wood dents to 1.4 mm under the steel nail and insulates, so the 1.5 V lamp stays off.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C ·</b> Soft wax resists the steel nail best while copper keeps the 1.5 V lamp switched off.</div><div class="opt-why">✗ Soft wax gouges deeply to 3.2 mm and blocks current, whereas copper lights the 1.5 V lamp.</div></button></div>
       <div class="tally-bar noprint">
         <b>Silent tally:</b>
-        
-        
-        
-        
+
+
+
+
       </div>
       <div class="book-frame">
         <b>✎ Starter · your way in (matches your card)</b>
@@ -666,7 +688,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
         <div data-fshow="stFrame" data-ft="asp" hidden>Pick A, B or C and state both the scratch-depth reading in mm and the 1.5 V lamp result that rule out the other two 5 mm strips.</div>
       </div>
       <div class="late-tip">↪ <b>Just arrived?</b> Read the Starter prompt on your card, pick A, B or C, and note one deciding clue.</div>
-      
+
     </div>
   </div>
 </section>
@@ -706,7 +728,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Fair controls</button><button class="tab-btn" data-idotab="1">2 · Scratch test</button><button class="tab-btn" data-idotab="2">3 · Lamp &amp; heat</button><button class="tab-btn" data-idotab="3">4 · Faded group</button></div>
       <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 1: Keep dimensions, push load and test time identical</p><p style="margin:0 0 7px;">We test Aluminium, Acrylic plastic, Chalk and Rubber cut to 60 mm × 15 mm × 4 mm.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Changed variable: the material sample being tested.</li><li>Controlled variables: 4 mm thickness, steel-point push force, 1.5 V cell, and 60 s in adult-poured 45 °C water.</li><li>Safety: low-voltage 1.5 V cell only, eye protection on, wipe any water drips at once.</li></ul><div class="wo"><span class="wl">What we change:</span><span class="wp">Tap or write with pen…</span><span class="wa">Material sample only (Aluminium, Acrylic, Chalk, Rubber)</span></div><div class="wo"><span class="wl">Three locked controls:</span><span class="wp">Tap or write with pen…</span><span class="wa">60 × 15 × 4 mm size, steel-point load, 60 s timing</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> If Chalk were 12 mm thick and Acrylic were 1 mm thin, a bend or dent test would be confounded.</div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 2: Rank hardness from smallest scratch depth to deepest groove</p><p style="margin:0 0 7px;">A harder surface resists the steel point and leaves a smaller groove depth in millimetres.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Aluminium (0.2 mm) and Acrylic plastic (0.6 mm) both stay under 1.0 mm: group as Hard.</li><li>Rubber (1.5 mm cut) and Chalk (2.4 mm powdery groove) mark deeply: group as Soft.</li></ul><div class="wo"><span class="wl">Hardest demo strip:</span><span class="wp">Tap or write with pen…</span><span class="wa">Aluminium strip at 0.2 mm scratch depth</span></div><div class="wo"><span class="wl">Softest demo sample:</span><span class="wp">Tap or write with pen…</span><span class="wa">Chalk block at 2.4 mm powdery groove</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Watch the inverse scale: 0.2 mm is harder than 2.4 mm because less material scratched away.</div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 3: Test electrical current and thermal transfer separately</p><p style="margin:0 0 7px;">Each strip is clipped into the 1.5 V lamp circuit, then a dry twin strip stands in lidded 45 °C water for 60 s.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Aluminium lights the 1.5 V lamp brightly and warms its top temperature strip by +14 °C in 60 s.</li><li>Acrylic plastic, Rubber and Chalk keep the 1.5 V lamp OFF and rise by only +1 °C to +2 °C.</li></ul><div class="wo"><span class="wl">Electrical &amp; thermal conductor:</span><span class="wp">Tap or write with pen…</span><span class="wa">Aluminium (lamp ON, +14 °C in 60 s)</span></div><div class="wo"><span class="wl">Hard insulator surprise:</span><span class="wp">Tap or write with pen…</span><span class="wa">Acrylic plastic (0.6 mm hard, yet lamp OFF and +1.5 °C)</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Never assume a hard or smooth solid conducts; test the 1.5 V lamp and thermal strip directly.</div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 4 (Faded): Place each sample into the two-property matrix</p><p style="margin:0 0 7px;">Tell your partner the exact group and two figures for Acrylic plastic and Chalk before tapping.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Two-property groups separate Aluminium (Hard + Conductor) from Acrylic (Hard + Insulator).</li><li>Next lesson adds Week 1&#x27;s third property, solubility in water, so outdoor wet jobs are safe too.</li></ul><div class="wo"><span class="wl">Acrylic plastic group + proof:</span><span class="wp">Tap or write with pen…</span><span class="wa">Hard + Insulator (0.6 mm scratch, lamp OFF, +1.5 °C)</span></div><div class="wo"><span class="wl">Why Chalk fails a casing brief:</span><span class="wp">Tap or write with pen…</span><span class="wa">Soft + Insulator (2.4 mm groove wears away fast)</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Every conclusion names both properties and quotes the mm, lamp and °C evidence.</div></div></div>
-      
+
     </div>
   </div>
 </section>
@@ -744,7 +766,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
         <ol><li class="cur">Take 10 seconds to inspect the practice case and find the deciding clue.</li><li class="dim">Show 1, 2 or 3 fingers (or pass) — watch the live board stamp update.</li></ol>
       </div>
       <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">Row D1</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">Read Materials Bench Table 1: which sample is hard at 0.1 mm scratch depth yet acts as an electrical and thermal insulator?</div><div class="wd-clue" id="clue-wd1-0"><b>Spot the clue:</b> Find the 0.1 mm scratch row where the 1.5 V circuit stays unlit and temperature rises by only 1.5 °C.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">1 · Steel strip with 0.1 mm scratch and bright lamp</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">2 · Glass strip with 0.1 mm scratch and lamp off</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">3 · Balsa wood strip with 2.8 mm groove and lamp off</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Row D2</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">Which non-metal sample in Table 1 scratches deeply to 1.8 mm yet still lights the 1.5 V lamp?</div><div class="wd-clue" id="clue-wd1-1"><b>Spot the clue:</b> Scan for a deeper 1.8 mm groove row that still switches the low-voltage circuit on.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">1 · Balsa wood strip with lamp off and +0.5 °C rise</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">2 · Glass strip with lamp off and +1.5 °C end rise</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">3 · Graphite rod with lamp on and +9 °C rise</button></div><div class="wd-fb" id="fb-wd1-1"></div></div><div class="wd-item" id="wdi-wd1-2"><div class="wd-head"><span class="wd-code">Row D3</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-2">Deciding clue</button></div><div class="wd-text">Which sample belongs in the Hard AND Electrical Conductor group from Table 1?</div><div class="wd-clue" id="clue-wd1-2"><b>Spot the clue:</b> Match a shallow 0.1 mm scratch reading with both a lit 1.5 V lamp and +12 °C heat rise.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="0">1 · Steel strip with 0.1 mm scratch and lamp on</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="1">2 · Graphite rod with 1.8 mm scratch and lamp on</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="2">3 · Glass strip with 0.1 mm scratch and lamp switched off</button></div><div class="wd-fb" id="fb-wd1-2"></div></div>
-      
+
     </div>
   </div>
 </section>
@@ -796,7 +818,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
           <div><b>3 · Secure</b><br>Start Box 1 on your card straight away</div>
         </div>
       </div>
-      
+
     </div>
   </div>
 </div></section>
@@ -839,7 +861,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1 ·</b> Soft silicone foam: 2.5 mm scratch depth, 1.5 V lamp OFF, +1 °C temp rise.</div><div class="opt-why">✗ Passes insulation (+1 °C, lamp OFF) but fails scratch hardness with a deep 2.5 mm gouge on metal racks.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>2 ·</b> Rigid phenolic plastic: 0.3 mm scratch, lamp OFF, +1 °C end rise.</div><div class="opt-why">✓ Meets both rules: hard-wearing at 0.3 mm scratch depth AND thermal/electrical insulator (+1 °C, lamp OFF).</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3 ·</b> Solid copper alloy bar: 0.2 mm scratch, 1.5 V lamp ON, +15 °C temp rise.</div><div class="opt-why">✗ Passes hardness (0.2 mm) but fails insulation badly: conducts heat (+15 °C) and current, so the handle gets hot.</div></button></div>
       <div class="book-frame"><b>Key check takeaway:</b> A material passes a multi-property brief only when every required property meets the evidence threshold.</div>
       <div class="late-tip">↪ Everyone joins this hinge check together, whichever box you reached in My task.</div>
-      
+
     </div>
   </div>
 </section>

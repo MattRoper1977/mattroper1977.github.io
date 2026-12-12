@@ -493,7 +493,29 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
 .newunit .newbar>.eyebrow{font-size:.78em}
 @media(max-width:920px){.newunit .source{max-height:none}}
 
-.veiled>*{visibility:hidden!important}.veiled{background:#d8e7e3!important}#newHinge~div[hidden]{display:none!important}.teach-only{display:none!important}</style></head>
+.veiled>*{visibility:hidden!important}.veiled{background:#d8e7e3!important}#newHinge~div[hidden]{display:none!important}.teach-only{display:none!important}</style><style>
+/* Keep all the original controls within reach on narrow screens. */
+@media screen and (max-width:760px){
+  header.topbar{position:relative;padding:8px;gap:7px}
+  .topbar .ttl-wrap{flex:1 1 100%;margin:0}
+  .topbar .brand{margin:0}
+  .topbar .top-tools{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .topbar .top-tools .tbtn{padding:6px 3px;margin:0;font-size:clamp(12px,3.35vw,14px);min-height:40px;white-space:normal;overflow-wrap:anywhere}
+  #tkaPaceBtn{grid-column:span 2}
+  .stage-bar{padding:6px 8px;gap:5px}
+  .stage-bar nav.stages{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stage-bar nav.stages button{min-width:0;min-height:43px;padding:4px;white-space:normal}
+  .stage-bar nav.stages button span{font-size:clamp(11px,3.05vw,13px)}
+  .stage-bar nav.stages button small{font-size:11px;white-space:normal}
+  .lo-toggle{width:100%;min-height:38px}
+  .lo-drawer.open{max-height:none}
+  .disp-pop{max-height:calc(100dvh - 70px);overflow:auto}
+  .grid2,.newgrid{grid-template-columns:minmax(0,1fr)}
+  .stage-head .sh-left,.card,.newtile,.newunit{min-width:0;overflow-wrap:anywhere}
+  main.deck{padding:10px 8px 20px}
+}
+</style>
+</head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -511,7 +533,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
     <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
     <button id="packsTopBtn" class="tbtn accent-btn" title="Choose a task card, adjust its layout and print">Print cards</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
-    
+
     <button id="playbookBtn" class="tbtn" title="40-min plan, Prompt Ladder, Adaptive Playbook &amp; Run Sheet">Staff guide</button>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
@@ -605,7 +627,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">In a strip of three week cards, what does first tell you?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Run your finger from the start of the strip. Stop at the first event you reach.</div><div class="ans">The event at the start</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">One event has already happened when another begins. Which word describes the one that has gone by?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Imagine pointing back along the strip. Which word tells a listener you are looking back in time?</div><div class="ans">Earlier</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">What should one event card tell a reader about your week?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Think of one moment you could show or tell. Finish the thought: On this card, someone ___.</div><div class="ans">One thing that happened</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">Look at choice of week. What will you need to find out?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Point to the material or record that led you to that decision.</div><div class="ans">Use three moments from one week. Draw or tell one on each card.</div></div><div class="book-frame">Answer the three recall questions in your book or usual mode.</div>
       <div class="stretch-box" id="arrPlusBox">Give each event a short name so a friend can follow it.</div>
       <div class="late-tip">Use your short-sequence card.</div>
-      
+
     </div>
   </div>
 </section>
@@ -649,10 +671,10 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>A ·</b> Finding the empty bag</div><div class="opt-why">↻ Look between the opening and closing events.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>B ·</b> Putting the books in</div><div class="opt-why">✓ The empty bag starts the week. Closing the zip ends it. The books went in between.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C ·</b> Closing the top zip</div><div class="opt-why">↻ Look between the opening and closing events.</div></button></div>
       <div class="tally-bar noprint">
         <b>Silent tally:</b>
-        
-        
-        
-        
+
+
+
+
       </div>
       <div class="book-frame">
         <b>In your book · one response</b>
@@ -666,7 +688,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
         <div data-fshow="stFrame" data-ft="asp" hidden>Name the middle event in the bag week. Tell how both the empty bag and the zipped bag help you place it.</div>
       </div>
       <div class="late-tip">Start with one choice. Tell an adult quietly if you prefer.</div>
-      
+
     </div>
   </div>
 </section>
@@ -746,7 +768,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
         <ol><li class="cur">Look for the deciding detail.</li><li class="dim">Compare your reasons.</li></ol>
       </div>
       <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">First case</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">A roll was blank, then stamped, then tied. Which event came just before tying?</div><div class="wd-clue" id="clue-wd1-0">Move back one place from the end.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">Stamping the roll</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">Tying up the roll</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">Taking a blank roll</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Second case</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">A cup was on a shelf before it went onto a tray. Which event happened first?</div><div class="wd-clue" id="clue-wd1-1">Follow the word before.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">Cup on the tray</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">Both at one time</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">Cup on the shelf</button></div><div class="wd-fb" id="fb-wd1-1"></div></div>
-      
+
     </div>
   </div>
 </section>
@@ -786,7 +808,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       </div>
       <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Rehearse</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">A tag was cut first and hung last. A hole was punched between them. What follows cutting?</div><div class="wd-clue" id="clue-wd2-0">Find the step between first and last.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">Cutting out the tag</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">Punching the hole</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">Hanging up the tag</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Hinge</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">A sheet was drawn on after it was opened. It was stored after drawing. Which link is right?</div><div class="wd-clue" id="clue-wd2-1">Read the two links one at a time.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">Opened before drawing</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">Stored before drawing</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">Drawn before opening</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div>
       <div class="self-check">Point to the detail that supports your decision.</div>
-      
+
     </div>
   </div>
 </div></section>
@@ -830,7 +852,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1 ·</b> Finding the cap</div><div class="opt-why">↻ Look one place later than the middle.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>2 ·</b> Washing the cap</div><div class="opt-why">↻ Look one place later than the middle.</div></button><button class="opt-btn" data-ok="1" data-idx="2"><div><b>3 ·</b> Wearing the cap</div><div class="opt-why">✓ Finding belongs at the start. Washing is the middle event itself.</div></button></div>
       <div class="book-frame">My deciding detail was ___.</div>
       <div class="late-tip">Join this case wherever you got to on your card.</div>
-      
+
     </div>
   </div>
 </section>

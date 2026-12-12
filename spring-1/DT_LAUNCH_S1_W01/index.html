@@ -493,7 +493,29 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
 .newunit .newbar>.eyebrow{font-size:.78em}
 @media(max-width:920px){.newunit .source{max-height:none}}
 
-.veiled>*{visibility:hidden!important}.veiled{background:#d8e7e3!important}#newHinge~div[hidden]{display:none!important}.teach-only{display:none!important}</style></head>
+.veiled>*{visibility:hidden!important}.veiled{background:#d8e7e3!important}#newHinge~div[hidden]{display:none!important}.teach-only{display:none!important}</style><style>
+/* Keep all the original controls within reach on narrow screens. */
+@media screen and (max-width:760px){
+  header.topbar{position:relative;padding:8px;gap:7px}
+  .topbar .ttl-wrap{flex:1 1 100%;margin:0}
+  .topbar .brand{margin:0}
+  .topbar .top-tools{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .topbar .top-tools .tbtn{padding:6px 3px;margin:0;font-size:clamp(12px,3.35vw,14px);min-height:40px;white-space:normal;overflow-wrap:anywhere}
+  #tkaPaceBtn{grid-column:span 2}
+  .stage-bar{padding:6px 8px;gap:5px}
+  .stage-bar nav.stages{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stage-bar nav.stages button{min-width:0;min-height:43px;padding:4px;white-space:normal}
+  .stage-bar nav.stages button span{font-size:clamp(11px,3.05vw,13px)}
+  .stage-bar nav.stages button small{font-size:11px;white-space:normal}
+  .lo-toggle{width:100%;min-height:38px}
+  .lo-drawer.open{max-height:none}
+  .disp-pop{max-height:calc(100dvh - 70px);overflow:auto}
+  .grid2,.newgrid{grid-template-columns:minmax(0,1fr)}
+  .stage-head .sh-left,.card,.newtile,.newunit{min-width:0;overflow-wrap:anywhere}
+  main.deck{padding:10px 8px 20px}
+}
+</style>
+</head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -511,7 +533,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
     <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
     <button id="packsTopBtn" class="tbtn accent-btn" title="Choose a task card, adjust its layout and print">Print cards</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
-    
+
     <button id="playbookBtn" class="tbtn" title="40-min plan, Prompt Ladder, Adaptive Playbook &amp; Run Sheet">Staff guide</button>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
@@ -605,7 +627,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">A shelf shows £1 for a pack. What is that price in pence?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Imagine paying with two 50p coins. Write the shelf price with p as the unit.</div><div class="ans">100 pence on the shelf</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">Which ingredient in a lunch is a pulse?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Picture how each food grows. Look for a dried seed from a pod, then name its food group.</div><div class="ans">Dried split peas</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">What does a spending cap apply to when you buy three packs for one meal?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Find the thing being limited. Finish the thought: The cook must keep the whole order within ___.</div><div class="ans">The highest total for the meal</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">Look at brief. What will you need to find out?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Point to the material or record that led you to that decision.</div><div class="ans">Mark a base, a protein food and a vegetable on the strip.</div></div><div class="book-frame">Answer the three recall questions in your book or usual mode.</div>
       <div class="stretch-box" id="arrPlusBox">Explain a different mix that still covers the groups.</div>
       <div class="late-tip">Use your short-sequence card.</div>
-      
+
     </div>
   </div>
 </section>
@@ -649,10 +671,10 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>A ·</b> About one quarter</div><div class="opt-why">↻ Round the two costs before comparing with the cap.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>B ·</b> About half a pound</div><div class="opt-why">✓ The first two packs already cost £1.05. That leaves 45p.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C ·</b> About three quarters</div><div class="opt-why">↻ Round the two costs before comparing with the cap.</div></button></div>
       <div class="tally-bar noprint">
         <b>Silent tally:</b>
-        
-        
-        
-        
+
+
+
+
       </div>
       <div class="book-frame">
         <b>In your book · one response</b>
@@ -666,7 +688,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
         <div data-fshow="stFrame" data-ft="asp" hidden>Estimate the room for a third pack, then check it using the actual prices. Explain why your estimate is closest.</div>
       </div>
       <div class="late-tip">Start with one choice. Tell an adult quietly if you prefer.</div>
-      
+
     </div>
   </div>
 </section>
@@ -746,7 +768,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
         <ol><li class="cur">Look for the deciding detail.</li><li class="dim">Compare your reasons.</li></ol>
       </div>
       <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">First case</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">A grain pot costs 48p, beans 37p and peas 29p. What should the till show?</div><div class="wd-clue" id="clue-wd1-0">Add tens and ones separately.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">114p for the pot</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">104p for the pot</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">124p for the pot</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Second case</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">A £1.30 lunch has 42p bread and 36p egg. Which side fits and adds a vegetable?</div><div class="wd-clue" id="clue-wd1-1">Check both the food group and the money left.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">Pepper strips for 54p</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">Rice crackers for 42p</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">Carrot batons for 43p</button></div><div class="wd-fb" id="fb-wd1-1"></div></div>
-      
+
     </div>
   </div>
 </section>
@@ -786,7 +808,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       </div>
       <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Rehearse</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">Two diners share one £1.64 pack. What is the cost per diner?</div><div class="wd-clue" id="clue-wd2-0">Halve the pounds in pence, then the rest.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">92p for each diner</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">82p for each diner</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">84p for each diner</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Hinge</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">A £1.72 salad gains 16p of tomato and loses 24p of slaw. Which is its new price?</div><div class="wd-clue" id="clue-wd2-1">Cross off the removed item before adding its replacement.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">164p for the salad</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">180p for the salad</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">212p for the salad</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div>
       <div class="self-check">Point to the detail that supports your decision.</div>
-      
+
     </div>
   </div>
 </div></section>
@@ -830,7 +852,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1 ·</b> 37p still available</div><div class="opt-why">↻ Add the three packs before finding change.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>2 ·</b> 17p still available</div><div class="opt-why">↻ Add the three packs before finding change.</div></button><button class="opt-btn" data-ok="1" data-idx="2"><div><b>3 ·</b> 27p still available</div><div class="opt-why">✓ The till shows 133p. Counting on to 160p gives 27p.</div></button></div>
       <div class="book-frame">My deciding detail was ___.</div>
       <div class="late-tip">Join this case wherever you got to on your card.</div>
-      
+
     </div>
   </div>
 </section>
