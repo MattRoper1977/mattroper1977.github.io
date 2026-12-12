@@ -1,0 +1,45 @@
+name: Subject page checks for the original boards
+on:
+  push:
+    branches: [review/spring-subject-checks]
+permissions:
+  contents: read
+jobs:
+  subjects:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Site
+          persist-credentials: false
+          sparse-checkout: |
+            .github/review
+            domain-split
+            spring-1
+      - uses: actions/checkout@v4
+        with:
+          path: Lessons
+          repository: MattRoper1977/Lessons
+          ref: 37e45afd969d500cdd0666bf26a9f3d471b6d020
+          persist-credentials: false
+          sparse-checkout: |
+            assets
+            data
+            Science/data
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.54.2
+          npx playwright install --with-deps chromium
+      - name: Check direct links, earlier versions, pathways and lesson controls
+        run: node Site/.github/review/test.cjs
+      - name: Review responsive subject pages
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Board_previews
+          path: previews/
+          retention-days: 3
