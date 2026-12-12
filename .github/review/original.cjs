@@ -164,7 +164,8 @@ async function exerciseTools(page, mark) {
   };
   await click('#timer');
   mark('timer tick');
-  await page.waitForFunction(() => parseFloat(document.getElementById('timerBar').style.width) > 0);
+  await verify('#timer:has-text("4:")');
+  if (!await page.locator('#timerBar').evaluate(b => parseFloat(b.style.width) > 0)) throw Error('Timer bar');
   await click('#timer');
   await verify('#timer:has-text("▶")');
   mark('timer reset');
@@ -308,7 +309,7 @@ async function run() {
         // Only controlled labels, never HTML, URLs, user data, or exception bodies.
         const check = /CHECK\[([a-zA-Z0-9 ]+)\]/.exec(err.message)?.[1];
         const line = /exerciseBoard [^(]*\([^)]*:(\d+):\d+\)/.exec(err.stack)?.[1];
-        console.error(code, check || phase, line ? 'line ' + line : '', 'errors=' + faults, 'requests=' + network);
+        console.error(err.name, err.message.split('\n')[0].slice(0,120),code, check || phase, line ? 'line ' + line : '', 'errors=' + faults, 'requests=' + network);
         failed++;
       } finally {
         await page.close();

@@ -493,7 +493,29 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
 .newunit .newbar>.eyebrow{font-size:.78em}
 @media(max-width:920px){.newunit .source{max-height:none}}
 
-.veiled>*{visibility:hidden!important}.veiled{background:#d8e7e3!important}#newHinge~div[hidden]{display:none!important}.teach-only{display:none!important}</style></head>
+.veiled>*{visibility:hidden!important}.veiled{background:#d8e7e3!important}#newHinge~div[hidden]{display:none!important}.teach-only{display:none!important}</style><style>
+/* Keep all the original controls within reach on narrow screens. */
+@media screen and (max-width:760px){
+  header.topbar{position:relative;padding:8px;gap:7px}
+  .topbar .ttl-wrap{flex:1 1 100%;margin:0}
+  .topbar .brand{margin:0}
+  .topbar .top-tools{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .topbar .top-tools .tbtn{padding:6px 3px;margin:0;font-size:clamp(12px,3.35vw,14px);min-height:40px;white-space:normal;overflow-wrap:anywhere}
+  #tkaPaceBtn{grid-column:span 2}
+  .stage-bar{padding:6px 8px;gap:5px}
+  .stage-bar nav.stages{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stage-bar nav.stages button{min-width:0;min-height:43px;padding:4px;white-space:normal}
+  .stage-bar nav.stages button span{font-size:clamp(11px,3.05vw,13px)}
+  .stage-bar nav.stages button small{font-size:11px;white-space:normal}
+  .lo-toggle{width:100%;min-height:38px}
+  .lo-drawer.open{max-height:none}
+  .disp-pop{max-height:calc(100dvh - 70px);overflow:auto}
+  .grid2,.newgrid{grid-template-columns:minmax(0,1fr)}
+  .stage-head .sh-left,.card,.newtile,.newunit{min-width:0;overflow-wrap:anywhere}
+  main.deck{padding:10px 8px 20px}
+}
+</style>
+</head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -511,7 +533,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
     <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
     <button id="packsTopBtn" class="tbtn accent-btn" title="Choose a task card, adjust its layout and print">Print cards</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
-    
+
     <button id="playbookBtn" class="tbtn" title="40-min plan, Prompt Ladder, Adaptive Playbook &amp; Run Sheet">Staff guide</button>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
@@ -606,7 +628,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       <div class="book-frame"><b>✎ In your book (frame only)</b>Handling both options first helps because ___.</div>
       <div class="stretch-box" id="arrPlusBox"><b>★+ Next Step+ early-finisher challenge:</b> Why might two workers on two different benches choose opposite containers and BOTH be right?</div>
       <div class="late-tip">↪ <b>Arrived late?</b> Ask an adult for your short-sequence card.</div>
-      
+
     </div>
   </div>
 </section>
@@ -650,10 +672,10 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="1" data-idx="0"><div><b>A ·</b> False — a short trial tests how well the choice actually works, so keeping or switching with a reason is smart.</div><div class="opt-why">✓ Exact workplace judgment! Testing a choice and reviewing honestly improves how well the task runs.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>B ·</b> True — changing your mind after a quick trial breaks desk rules even if sheets keep sliding onto the floor.</div><div class="opt-why">✗ Workplace reviews exist so you can improve a setup that snags — keeping a broken choice wastes time.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C ·</b> True — workers should cross out their first choice secretly instead of recording what happened in the trial.</div><div class="opt-why">✗ Keep your first choice visible and record your review separately so others see what you learned.</div></button></div>
       <div class="tally-bar noprint">
         <b>Silent tally:</b>
-        
-        
-        
-        
+
+
+
+
       </div>
       <div class="book-frame">
         <b>✎ In your book (frames only — use your card)</b>
@@ -667,7 +689,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
         <div data-fshow="stFrame" data-ft="asp" hidden>Judge the claim and explain why keeping the original choice visible makes a switch trustworthy.</div>
       </div>
       <div class="late-tip">↪ <b>Just arrived?</b> Write the title, pick A, B or C on your own, and circle the deciding word.</div>
-      
+
     </div>
   </div>
 </section>
@@ -708,7 +730,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Compare Both</button><button class="tab-btn" data-idotab="1">2 · Choose + Why</button><button class="tab-btn" data-idotab="2">3 · Trial &amp; Review</button><button class="tab-btn" data-idotab="3">4 · Model Fades</button></div>
       <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Match both options to the three desk needs</p><p style="margin:0 0 7px;">Check what the job demands: keep 2 sheets together, slide on the table, find 1 sheet.</p><ul style="margin:0 0 8px;padding-left:20px;"><li><b>Folder with a flap:</b> closes over both sheets so edges stay tucked in and protected.</li><li><b>Low open tray:</b> keeps the top sheet immediately visible for a fast hands-free glance.</li><li>Keep materials light, plain, and within reach on one clear table.</li></ul><div class="wo"><span class="wl">Compare step</span><span class="wp">Tap or write with pen…</span><span class="wa">Folder = closed protection · Tray = instant top-sheet visibility.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Both real options matched to the three desk needs.</div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Make a real choice + practical &#x27;because&#x27;</p><p style="margin:0 0 7px;">Connect your pick directly to how it handles the two plain sheets.</p><ul style="margin:0 0 8px;padding-left:20px;"><li><b>Weak reason:</b> 'I chose the tray because I like the colour.' (No job link.)</li><li><b>Practical reason:</b> 'I chose the folder <b>because</b> the flap stops sheets slipping when I slide them.'</li><li>Or: 'I chose the tray <b>because</b> I can spot Sheet 1 straight away without opening a flap.'</li></ul><div class="wo"><span class="wl">Practical reason</span><span class="wp">Tap or write with pen…</span><span class="wa">Always state what the container DOES for your two sheets.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Choice linked clearly to the desk job.</div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Run the brief 2-sheet trial &amp; review honestly</p><p style="margin:0 0 7px;">Test your pick on the same clear desk, then decide honestly: keep or switch?</p><ul style="margin:0 0 8px;padding-left:20px;"><li><b>1. Put</b> 2 plain sheets inside. <b>2. Slide</b> calmly along the clear table. <b>3. Pull</b> Sheet 2 out.</li><li>Keep your first choice logged — never rub it out if something snagged.</li><li><b>Review:</b> Keeping a smooth choice OR switching with a trial reason are both smart!</li></ul><div class="wo"><span class="wl">Honest review</span><span class="wp">Tap or write with pen…</span><span class="wa">First choice stays logged + keep or switch backed by trial proof.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Trial and honest review routine clear.</div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Your go (faded): 3 needs, practical reason &amp; trial review</p><p style="margin:0 0 7px;">Cover Steps 1–3. Tell your partner the 3 desk needs, what makes a reason practical, and what happens if a trial snags.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Three desk needs: keep together, ___ along the table, and ___ one sheet.</li><li>If your first pick snags during the trial, what do you do with your first record and next choice?</li></ul><div class="wo"><span class="wl">3 needs &amp; reason</span><span class="wp">Tap or write with pen…</span><span class="wa">Keep together, slide cleanly, find 1 sheet · Link &#x27;because&#x27; to sheet handling.</span></div><div class="wo"><span class="wl">Honest review</span><span class="wp">Tap or write with pen…</span><span class="wa">Keep your first pick logged and record switching with your trial reason.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Ready to decide for three fictional desk clients.</div></div></div>
-      
+
     </div>
   </div>
 </section>
@@ -747,7 +769,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
         <ol><li class="cur">Read the question and locate the detail it asks about.</li><li class="dim">Choose an option. Show, point to or say your reason.</li></ol>
       </div>
       <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">Question 1</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">At Desk A a packer chooses between a clear lidded sleeve and an open shallow rack for three long sample labels. A draught lifts loose label ends. Which holder would secure them?</div><div class="wd-clue" id="clue-wd1-0">Compare what covers the label edges.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">1 · Open rack</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">2 · Lidded sleeve</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">3 · Bare bench</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Question 2</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">At Desk A a packer chooses between a clear lidded sleeve and an open shallow rack for three long sample labels. At a sheltered station labels must be lifted one by one with one hand. Which holder offers direct access?</div><div class="wd-clue" id="clue-wd1-1">Count the actions before a label can be lifted.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">1 · Closed sleeve</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">2 · Tied bundle</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">3 · Open rack</button></div><div class="wd-fb" id="fb-wd1-1"></div></div><div class="wd-item" id="wdi-wd1-2"><div class="wd-head"><span class="wd-code">Question 3</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-2">Deciding clue</button></div><div class="wd-text">At Desk A a packer chooses between a clear lidded sleeve and an open shallow rack for three long sample labels. The labels must pass a narrow shelf edge without catching. Which feature matters most?</div><div class="wd-clue" id="clue-wd1-2">Trace the exposed ends past the edge.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="0">1 · Covered ends</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="1">2 · Wide open sides</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="2">3 · A brighter label colour</button></div><div class="wd-fb" id="fb-wd1-2"></div></div>
-      
+
     </div>
   </div>
 </section>
@@ -836,7 +858,7 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
       <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1 ·</b> Keep the open tray anyway so you never have to change your original choice on the sheet.</div><div class="opt-why">✗ Ignoring a snag leaves sheets slipping every time you move them across the table.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>2 ·</b> Keep your first choice logged, switch to the folder with a flap, and explain the trial snag.</div><div class="opt-why">✓ Strong honest review! Keeping the original pick visible and explaining why you switched shows real learning.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3 ·</b> Rub out your first choice completely and write that the tray worked cleanly from the start.</div><div class="opt-why">✗ Never erase your first choice or fake a trial result — record the honest review separately.</div></button></div>
       <div class="book-frame"><b>Depth check:</b> Honest workplace reviews keep initial records intact and turn real trial snags into smarter equipment choices.</div>
       <div class="late-tip">↪ Everyone joins this hinge check, whichever box you reached in My task.</div>
-      
+
     </div>
   </div>
 </section>
