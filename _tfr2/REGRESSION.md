@@ -1,7 +1,7 @@
 # TFR2 P6 — regression (final bytes)
 
 Build: `_tfr2/titanforge.html` 2242893 bytes, sha256 76f3928f2ace6532db4e59711fdd3022ac9ad2966058a6fdf59a0c446ba298d9.
-Runner: `tools/p6.sh` (rep harness, p6_regression, check_scripts, p3_reduced, phone_proof, perf_budget ×3). Output `_tfr2/shots/p6.txt`.
+Runner: `tools/p6.sh` (rep harness, p6_regression, check_scripts, p3_reduced, phone_proof, perf_budget ×3). Output `_tfr2/shots/p6.txt`. [Archived P6 screenshots](https://github.com/MattRoper1977/mattroper1977.github.io/tree/a4a49b50b7330ecda670cfb746f0429373695500/_tfr2/shots/p6).
 
 ```
 PASS 6 tri-phase reps: combo 1..6, GAINS x1.9 at 6/6, doubled strength after a flawless set (ratio 2.00)

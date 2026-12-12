@@ -2,7 +2,7 @@
 
 Sources: `src/v5-qr.js` (QR encoder only), `src/v5-duel.js`, `src/v5-duel.css`; one asserted patch exports
 the V4 announcer so every duel announcement goes through the single `.mbm-v4-live` region.
-Gate: `tools/p4_duel.mjs` (two contexts in one Chromium, UI-driven). Screenshots in `_tfr2/shots/p4/`.
+Gate: `tools/p4_duel.mjs` (two contexts in one Chromium, UI-driven). Screenshots in [`_tfr2/shots/p4/`](https://github.com/MattRoper1977/mattroper1977.github.io/tree/a4a49b50b7330ecda670cfb746f0429373695500/_tfr2/shots/p4) and [the control capture folder](https://github.com/MattRoper1977/mattroper1977.github.io/tree/a4a49b50b7330ecda670cfb746f0429373695500/_tfr2/shots/p4red).
 
 ## Mechanism
 - `RTCPeerConnection({iceServers:[]})` — host/mDNS candidates only. Host creates the data channel `duel`
