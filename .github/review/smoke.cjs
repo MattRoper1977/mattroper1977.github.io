@@ -82,6 +82,44 @@ const file=f=>pathToFileURL(path.resolve(f)).href;
     await page.waitForTimeout(250);assert((await page.locator('body').innerText()).length>15);assert.deepEqual(errors,[]);await page.close()
    });
   }
+  for(const width of [390,1366])await run('teacher demonstration '+width,async()=>{
+    const page=await b.newPage({viewport:{width,height:width===390?844:768}});
+    const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+    page.setDefaultTimeout(5500);
+    await page.route('**/*',r=>/^https?:/.test(r.request().url())?r.abort():r.continue());
+    await page.goto(file('Lessons/kits/class_tools/My_tools.html'));
+    await page.locator('#lcOpen').evaluate(btn=>btn.click());
+    await page.locator('#lcExample').click();
+    const dialog=page.locator('#lcStaff'),board=page.locator('#lcBoard');
+    const staff=name=>dialog.getByRole('button',{name,exact:true}).first();
+    assert((await dialog.locator('#lcMode').innerText()).includes('fictional'));
+    await staff('One joins').click();
+    await staff('18 minutes').click();
+    const solo=staff('Working solo');if(await solo.isEnabled()&&await solo.getAttribute('aria-pressed')!=='true')await solo.click();
+    await staff(/^Apply \d changes?$/).click();
+    assert(await staff('Undo last plan').isEnabled());
+    await staff('Show calm board').click();
+    await board.waitFor({state:'visible'});assert(!await dialog.isVisible());
+    assert(!/P\d+\b|Private staff checks|Pending checks|TA checks|Revision \d/i.test(await board.innerText()));
+    const title=board.locator('#lcTask'),initial=await title.innerText();
+    const action=name=>board.getByRole('button',{name,exact:true});
+    await action('Next').click();assert.notEqual(await title.innerText(),initial);
+    await page.waitForTimeout(490);await action('Undo').click();assert.equal(await title.innerText(),initial);
+    await action('Pause').click();await action('Rejoin').click();await action('Finish').click();await page.waitForTimeout(640);
+    await action('Return to staff').click();assert(await dialog.isVisible());await staff('Undo last plan').click();
+    assert.deepEqual(errors,[]);await page.close();
+  });
+  const manifest=JSON.parse(fs.readFileSync('Site/.github/review/manifest.json','utf8'));
+  for(const {path:route} of manifest.filter(f=>f.area==='Apps'&&f.path.endsWith('.html'))){
+   await run('initialise '+route,async()=>{
+    const page=await b.newPage({viewport:{width:1366,height:768}});page.setDefaultTimeout(8500);
+    const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+    await page.route('**/*',r=>/^https?:/.test(r.request().url())?r.abort():r.continue());
+    await page.goto(file('Apps/'+route),{waitUntil:'load'});await page.waitForTimeout(170);
+    assert((await page.locator('body').innerText()).length>10);
+    assert.deepEqual(errors,[]);await page.close()
+   });
+  }
  }finally{await b.close()}
  if(problems) process.exitCode=1
 })().catch(e=>{console.error(e);process.exitCode=1})

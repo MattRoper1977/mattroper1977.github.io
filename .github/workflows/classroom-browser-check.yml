@@ -80,77 +80,46 @@ jobs:
           path: Reviewed/
           retention-days: 30
           if-no-files-found: error
-  publication-inventory:
-    name: Identify unadmitted files across the review branches
+  rollback-inventory:
+    name: Measure already admitted rollback copies
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
           path: Site
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          path: Spring
-          ref: 70d870218ec7395cbd87d9ad30313c258c9e9330
-          sparse-checkout: spring-1
+          ref: 939df1ef4bbab17f155bc7cbb7412c6ad4ef6980
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: MattRoper1977/Matt-s-Apps-
           path: Apps
-          ref: b64c9fa8c78791fa4983b5158113cc32001575a0
+          ref: 23dcde20d2e7890273d28fdbc8aa6e5ff20f30df
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: MattRoper1977/Lessons
           path: Lessons
-          ref: df3d0ab0b1410b78d344822355d8b49e3cdc9d6e
+          ref: 99d7a3b6eefc8fc343464aae580dd99a7b2a2985
           persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          repository: MattRoper1977/Games
-          path: Games
-          ref: dc9ffa73c107d431830a3094ddc820b11a24a306
-          persist-credentials: false
-      - name: Build a disposable copy for inspection
-        id: candidate
+      - name: Verify the exact rollback output and measure the three publications
         run: |
           python -m pip install lxml==6.0.1
-          cp -r Spring/spring-1 Site/spring-1
           python Site/domain-split/build_publications.py --lessons Lessons
           python Site/domain-split/build_education.py --lessons Lessons --apps Apps
-      - name: Inventory exact output differences, leaving admission as checked in
-        if: always() && steps.candidate.outcome != 'skipped'
-        env:
-          BUILD_STATUS: ${{ steps.candidate.outcome }}
-        run: |
           python - <<'PY'
-          import sys, json
+          import sys,json
           from pathlib import Path
           sys.path.insert(0,'Site/domain-split')
           import education_publication_admission as adm
-          base=adm.load_registry()['trees']
-          diffs=[]
-          for tree,registry in base.items():
-              current=adm.census(Path('Site/domain-split/output',tree))
-              for p,h in current.items():
-                  if p not in registry or h not in adm.admitted(registry[p]):
-                      diffs.append([tree,p,h,'add' if p not in registry else 'update'])
-              for p in registry.keys()-current.keys():
-                  if not adm.may_be_absent(registry[p]):diffs.append([tree,p,None,'missing'])
-          print('Output hashes to review',len(diffs))
-          Path('proposed-differences.json').write_text(json.dumps(diffs,indent=2))
+          out=Path('Site/domain-split/output')
+          adm.verify(out)
+          hashes={t:adm.census(out/t) for t in adm.TREES}
+          Path('fallback.json').write_text(json.dumps(hashes))
           PY
-          python Lessons/tools/health/centre.py --root . --out health --build-status "$BUILD_STATUS"
-          cat health/summary.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: Publication_inventory_for_review
-          path: |
-            proposed-differences.json
-            health/health.json
-            health/summary.md
-          retention-days: 14
+          name: Verified_rollback_digests
+          path: fallback.json
+          retention-days: 7
           if-no-files-found: error
