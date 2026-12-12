@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#102e39">
+<title>Spring 1 · Week 1 · Lesson boards</title>
+<style>:root{--fg:#162f39;--paper:rgb(245,245,239);--dark:#102e39;--accent:#096655;--border:#c8d6d3;--pale:rgb(229,243,237);--gold:#fcdd80;font:17px/1.44 system-ui,sans-serif;color:var(--fg);background:var(--paper)}
+*{box-sizing:border-box}body,p,h1,h2,h3{margin:0}button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--border);background:white;min-height:46px;font-weight:650;border-radius:12px;padding:.56rem .92rem;touch-action:manipulation}button:hover{box-shadow:inset 0 0 0 2px var(--accent)}button:disabled{opacity:.45;cursor:default}button:focus-visible,h1:focus-visible,h2:focus-visible{outline:4px solid #ce5f08;outline-offset:4px}button[aria-pressed=true],#next{background:var(--accent);color:white;border-color:var(--accent)}[hidden],#printout{display:none!important}header,.brand,#actions,.results,.heading,.sourcetitle,#move{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:10px max(3vw,calc((100vw - 1420px)/2));background:var(--dark);color:white;flex-wrap:wrap}.brand{font-size:1.25rem;letter-spacing:-.025em;font-weight:750}.brand span{font-size:.8rem;border-left:1px solid #97adab;padding-left:14px;letter-spacing:.05em;font-weight:550;color:#bcddd1}
+#actions{flex-wrap:wrap;gap:8px}header button{background:#1c424c;color:white;border-color:#65858c;font-size:.88rem}header button[aria-pressed=true],header button:hover{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+main{margin:auto;width:min(94%,1420px);padding:1.2rem 0 2rem}.hero{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#dfede4;border-radius:24px;padding:1.5rem 2rem 0;overflow:hidden}.hero>div{max-width:690px;padding-bottom:1.6rem}.hero svg{width:34%;max-width:410px;align-self:flex-end}.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.1em;color:var(--accent)}h1,h2,h3{line-height:1.15;letter-spacing:-.025em}h1{font-size:2.05rem}.hero h1{font-size:clamp(2.25rem,4.2vw,3.5rem);margin:.45rem 0}.hero p:last-child{font-size:1.13rem}
+#paths,#topics,#routes{display:flex;flex-wrap:wrap;gap:7px}#paths{margin:1rem 0 .6rem}#topics button{font-size:.9rem;border-radius:30px;padding:.3em .85em}#topics{padding-bottom:1rem;border-bottom:1px solid var(--border)}.results{margin:1rem 0}.results h2{font-size:1.28rem}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,305px),1fr));gap:13px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;padding:1.1rem 1.2rem;text-align:left;min-height:178px;box-shadow:0 3px 0 #1439380c;position:relative;overflow:hidden;border-radius:18px}
+.tile:before{content:"";width:6px;background:var(--mark);position:absolute;inset:0 auto 0 0}.tile small{display:block;font-size:.75rem;letter-spacing:.035em;color:var(--tone);font-weight:800}.tile strong{font-size:1.35rem;line-height:1.17;letter-spacing:-.02em}.tile span{font-size:.91rem;font-weight:450}.tile b{margin-top:auto;font-size:.84rem;color:var(--accent)}.build{--mark:#24987a;--tone:#005945}.grow{--mark:#3673b9;--tone:#22548d}.launch{--mark:#8b66bb;--tone:#684193}.all{--mark:#ee9b32;--tone:#814709}.foot{font-size:.9rem;color:#456068;margin-top:1.5rem}
+.heading{margin-bottom:1rem}.heading h1{margin-top:.25rem}.heading>div{flex:1}.heading>p{max-width:52%;font-size:1.08rem;font-weight:550;border-left:4px solid #59a08d;padding-left:1rem}
+#stages{display:grid;gap:6px;grid-template-columns:repeat(8,1fr);margin-bottom:1rem}#stages button{font-size:.86rem;min-height:48px;padding:.45em;border-radius:9px}#stages [aria-current=step]{background:var(--dark);color:white;border-color:var(--dark)}
+#work{display:grid;grid-template-columns:1.5fr 1fr;gap:1rem}.maincard,aside{padding:clamp(17px,2vw,32px);border-radius:20px;border:1px solid var(--border);background:white;min-width:0}aside{background:var(--pale)}.maincard h2{font-size:clamp(1.7rem,2.7vw,2.6rem);margin:.42rem 0 .8rem}#body{font-size:clamp(1.19rem,1.62vw,1.7rem)}#body p{margin:.65em 0}#body button{font-size:.92em;text-align:left;padding:.65em .8em}#body .small{font-size:.82em;color:#456068}#body .choices{display:grid;gap:.46em}.answer{border-left:5px solid #27896f;background:var(--pale);padding:.8em 1em;border-radius:4px 12px 12px 4px;font-size:.92em;margin:.7em 0}.answer:empty{display:none}#routes{margin-bottom:.8em}#routes button{font-size:.78em}aside h2{font-size:1.25rem}aside>p{margin:.15rem 0 .65rem;color:#375958}.sourcetitle button{font-size:.85rem;background:transparent}#clues{display:grid;gap:8px}#clues button{display:flex;gap:.6em;align-items:center;text-align:left;font-size:clamp(1rem,1.37vw,1.35rem);font-weight:540;padding:.6em .75em}#clues strong{display:grid;place-items:center;min-width:1.8em;min-height:1.8em;border-radius:50%;background:#dcece7;color:#214e43}
+#clues [aria-pressed=true] strong{background:var(--gold);color:#143d38}#move{padding:1rem 0}#move button{min-width:120px;min-height:52px;font-size:1.1rem}#soft{text-align:center;color:#3e5659;font-weight:550}#next:hover{background:#024c41}.big #body,.big #clues button{font-size:1.55rem}.big .tile span{font-size:1.11rem}.quiet .hero svg,.quiet #soft,.quiet aside>p,.quiet .tile span,.quiet #stages button:not([aria-current]),.quiet #aim{display:none}.quiet #stages{grid-template-columns:1fr}.quiet #work{grid-template-columns:1fr}.quiet #clues{grid-template-columns:repeat(2,1fr)}.quiet #stages button{justify-self:start}.quiet .tile{min-height:auto}
+@media(min-width:1650px){:root{font-size:21px}main{width:min(95%,1710px)}#body,#clues button{font-size:1.45rem}}
+@media(max-width:850px){:root{font-size:16px}#work{grid-template-columns:1fr}#stages{grid-template-columns:repeat(4,1fr)}.heading{align-items:stretch;flex-direction:column}.heading>p{max-width:none}.hero{padding:1.25rem 1.3rem 0}.hero svg{display:none}#topics{flex-wrap:nowrap;overflow:auto;padding:6px 0 12px}#topics button{white-space:nowrap;flex-shrink:0}#actions{gap:5px}header button{font-size:.85rem;padding:.4em .6em}#move{position:sticky;bottom:0;background:var(--paper)}#soft{font-size:.86rem}.quiet #clues{grid-template-columns:1fr}}
+@media(max-width:570px){#actions{width:100%;justify-content:flex-start}header{gap:7px;padding:9px 3%}.brand{font-size:1.15rem}.brand svg{width:36px;height:30px}#paths{display:grid;grid-template-columns:repeat(4,1fr)}#paths button{padding:.4em;font-size:.9rem}main{padding-top:.75rem}.hero h1{font-size:2rem}.hero p:last-child{font-size:1rem}.tile{min-height:auto}#move button{min-width:95px}#soft{font-size:.8rem}.heading h1{font-size:1.6rem}#stages button{font-size:.78rem}#routes button{font-size:.75rem;padding:.55em}.maincard h2{font-size:1.7rem}#body{font-size:1.17rem}#actions button{font-size:.8rem}.big #body,.big #clues button{font-size:1.38rem}}
+@media print{@page{size:A4;margin:15mm}header,main{display:none!important}body,html{background:white;color:#162f39;font:12pt/1.38 system-ui}#printout{display:block!important}#printout h1{font-size:22pt;margin:7pt 0}#printout h2{font-size:14pt;margin:16pt 0 4pt}#printout p{margin:6pt 0}#printout li{margin-bottom:5pt}#printout section{break-inside:avoid}}
+</style>
+</head>
+<body data-mbm-adult-features="off">
+<header>
+<div class="brand"><svg viewBox="0 0 54 44" width="48" height="40" aria-hidden="true"><circle cx="27" cy="18" r="13" fill="#ffda81"/><path d="M3 28Q20 18 29 27T51 24M6 35H47" fill="none" stroke="rgb(164,224,205)" stroke-width="4" stroke-linecap="round"/></svg>Spring 1 <span>Week 1</span></div>
+<div id="actions"><button id="home" hidden>All lessons</button><button id="size" aria-pressed="false">Bigger text</button><button id="calm" aria-pressed="false">Quiet view</button><button id="paper" hidden>Print task</button></div>
+</header>
+<main>
+<section id="shelf">
+<div class="hero">
+<div><p class="eyebrow">LESSON BOARDS &nbsp; / &nbsp; 40 MINUTES</p><h1 tabindex="-1" id="intro">Pick a lesson</h1><p>Choose a subject or pathway. Open a board, work in a book and check one idea at a time.</p></div>
+<svg viewBox="0 0 350 164" aria-hidden="true">
+<circle cx="196" cy="82" r="74" fill="#ffd16a"/>
+<path d="M100 154Q151 57 254 100T350 76V164H100" fill="#479981"/><path d="M32 164Q140 43 258 147L279 164Z" fill="#113f4d"/><path d="M160 164Q250 76 350 113V164Z" fill="#136757"/><g fill="none" stroke="#146155" stroke-width="4" stroke-linecap="round"><path d="M135 60Q123 49 108 55M135 60Q139 46 154 45M91 38Q82 28 67 30M91 38Q96 26 109 25"/></g><path d="M290 106Q240 145 295 164H232Q219 141 290 106" fill="#fbf1c7"/></svg>
+</div>
+<div id="paths" role="group" aria-label="Filter by pathway"></div>
+<div id="topics" role="group" aria-label="Filter by subject"></div>
+<div class="results"><h2 id="total" aria-live="polite"></h2><button id="reset">Show all</button></div>
+<div id="grid"></div>
+<p class="foot">All examples are fictional or about the subject. The board keeps no records. Close the page to reset.</p>
+</section>
+<section id="room" hidden>
+<div class="heading"><div><p id="over" class="eyebrow"></p><h1 id="title"></h1></div><p id="aim"></p></div>
+<nav id="stages" aria-label="Lesson steps"></nav>
+<div id="work">
+<section class="maincard"><div id="time" class="eyebrow"></div><h2 id="step" tabindex="-1"></h2><div id="body"></div></section>
+<aside><div class="sourcetitle"><h2>Clue cards</h2><button id="clear">Clear marks</button></div><p>Tap a clue to mark it.</p><div id="clues"></div></aside>
+</div>
+<div id="move"><button id="back">← Back</button><div id="soft">Point, say it, draw or write. You can pass.</div><button id="next">Next →</button></div>
+</section>
+<noscript>This interactive edition needs JavaScript to show the lesson cards.</noscript>
+</main>
+<article id="printout"></article>
+<script type="application/json" id="bank">[
+ {
+  "code": "ART_BUILD_S1_W01_P1",
+  "lane": "BUILD",
+  "subject": "Art",
+  "title": "The colour of waiting",
+  "aim": "Use a change in one colour to suggest a feeling.",
+  "cards": [
+   "Closed · a small strip of colour shows",
+   "Half open · more colour appears",
+   "Open · the colour fills the space"
+  ],
+  "arrive": "Which shape feels most crowded? Point to the smallest gap. Which stage could feel like a long wait?",
+  "start": "Make two marks with one pencil, one faint and one strong. Put the marks side by side.",
+  "show": "A pale blue strip becomes dark blue as a paper flap opens. I keep its shape the same so the change in colour is easy to spot.",
+  "join": "Try a second reveal with a folded page. Take turns pointing to where the mood changes. Different readings are welcome.",
+  "hinge": [
+   "Which trial isolates the effect of colour?",
+   "Change shape, size and colour",
+   "Keep the shape and change the colour",
+   "One change makes the effect easier to interpret.",
+   1
+  ],
+  "task": "Make a tiny opening shutter with a folded page. Put two strengths of one colour beneath it. Show waiting and release. Add a short reason for the change.",
+  "help": "Use a pencil. Press lightly for one patch and more firmly for the next.",
+  "deepen": "Make the same two patches suggest the opposite mood by reversing the reveal. Judge which order reads more clearly.",
+  "review": "Show the reveal before saying the feeling. Compare what was noticed with what you intended. Change one patch.",
+  "exit": [
+   "What makes a useful comment?",
+   "The darker strip made the gap feel smaller",
+   "It is good",
+   "Naming a visible change helps the maker decide what to keep.",
+   0
+  ]
+ },
+ {
+  "code": "ART_BUILD_S1_W01_P2",
+  "lane": "BUILD",
+  "subject": "Art",
+  "title": "A four-beat door",
+  "aim": "Join a sound and a colour change to suggest one feeling.",
+  "cards": [
+   "Beat 1 · closed",
+   "Beat 2 · a thin line shows",
+   "Beat 3 · half open",
+   "Beat 4 · full colour"
+  ],
+  "arrive": "Count four slow beats on your fingers. Show a closed hand. On which beat might a colour first appear?",
+  "start": "Choose a quiet tap or a silent finger movement. Try one cue across four even beats.",
+  "show": "My page stays still for two beats. On beat three I show a dark patch and tap once. I leave the last beat silent so the change stands out.",
+  "join": "Practise the four beats together. Move the tap from the second beat to the fourth. Keep the page movement the same.",
+  "hinge": [
+   "What should stay the same when testing the timing of the tap?",
+   "The colour and page movement",
+   "Nothing at all",
+   "Keeping the reveal steady lets you hear what the timing changes.",
+   0
+  ],
+  "task": "Draw four boxes. Show the colour in each and mark one sound or silent cue. Perform twice, moving just that cue. Circle the version that best shows your feeling.",
+  "help": "Use one dot for a tap and a dash for quiet. A silent hand cue works too.",
+  "deepen": "Place the sound just before the colour in one version and just after in the other. Explain which creates more suspense.",
+  "review": "Perform your favourite score once from the boxes. Edit a sign a second performer might misread.",
+  "exit": [
+   "What tells a performer when to make a sound?",
+   "The page size",
+   "A dot in the chosen beat box",
+   "The position of the sign carries the timing.",
+   1
+  ]
+ },
+ {
+  "code": "ART_GROW_S1_W01_P1",
+  "lane": "GROW",
+  "subject": "Art",
+  "title": "A pattern that carries on",
+  "aim": "Show how one repeated shape can adapt to a break in its path.",
+  "cards": [
+   "Start · three upright bars with even gaps",
+   "Break · a block interrupts the next space",
+   "Return · the bars lean around it, then stand upright again"
+  ],
+  "arrive": "Tap the pattern with a finger. Where does the rhythm stop? What could continue past the block?",
+  "start": "Repeat a simple mark four times. Change just the last one. Which feature still connects them?",
+  "show": "I repeat three circles, squeeze one into an oval beside a barrier and repeat the circle beyond it. The return helps the viewer recognise the original form.",
+  "join": "Test a path above and a path below the block. Decide what must stay recognisable in both versions.",
+  "hinge": [
+   "Which sequence makes adaptation easiest to spot?",
+   "One shape bends and returns",
+   "Each mark is unrelated",
+   "A recognisable form lets a viewer follow the change across the break.",
+   0
+  ],
+  "task": "Make two strips with the same repeating form. Interrupt both in the same place. Change how the form continues. Mark which reads most clearly as carrying on.",
+  "help": "Start with a row of short lines. Keep the line length and vary the angle.",
+  "deepen": "Keep the marks fixed in a second trial. Use only spacing to alter how long the interruption feels.",
+  "review": "Ask a viewer to trace the movement, or trace it yourself after a pause. Edit the point where the path becomes unclear.",
+  "exit": [
+   "Which detail gives evidence of continuity?",
+   "A bigger sheet",
+   "The first form returns beyond the gap",
+   "The returning form lets a viewer connect the two sides.",
+   1
+  ]
+ },
+ {
+  "code": "ART_GROW_S1_W01_P2",
+  "lane": "GROW",
+  "subject": "Art",
+  "title": "A moving line",
+  "aim": "Adapt a gesture across three still images to show persistence.",
+  "cards": [
+   "Frame 1 · a figure reaches across a gap",
+   "Frame 2 · a barrier interrupts the reach",
+   "Frame 3 · the direction changes and the reach continues"
+  ],
+  "arrive": "Follow the line of a reaching arm in the air or on paper. Where could it pause? Which part could change?",
+  "start": "Draw the same simple figure twice. Alter one angle. What movement do you read?",
+  "show": "I draw a figure leaning forward. In the middle frame the elbows fold. In the last frame one arm reaches above the barrier. The raised arm connects the attempt to its result.",
+  "join": "Try the middle frame as a straight line and then a curve. Keep the first and last frames fixed. Compare how much effort you see.",
+  "hinge": [
+   "Which trial tests the middle gesture?",
+   "Change the entire sequence",
+   "Keep the ends and change the middle",
+   "The fixed ends help a viewer judge the effect of the new gesture.",
+   1
+  ],
+  "task": "Make three still frames using drawn figures, paper shapes or comfortable hand positions. Show a reach, a pause and a new route. Repeat after changing just one angle.",
+  "help": "Use one line for the arm in each frame. Mark the same starting point every time.",
+  "deepen": "Keep the angle and alter only the distance between frames. Compare the effect on perceived pace.",
+  "review": "Ask a viewer to point to the moment the plan changes, or check it yourself. Edit a line to make that moment clearer.",
+  "exit": [
+   "Which comment gives evidence?",
+   "The bent arm shows where the movement paused",
+   "I prefer this one",
+   "A visible feature links the viewer’s reading to the work.",
+   0
+  ]
+ },
+ {
+  "code": "CAREERS_BUILD_S1_W01",
+  "lane": "BUILD",
+  "subject": "Careers",
+  "title": "Where did the coins go?",
+  "aim": "Track spending and check the money left in a practice purse.",
+  "cards": [
+   "Start · £10.00",
+   "First day · £2.40 for travel",
+   "Next day · £1.35 for a snack",
+   "Last day · set £2.00 aside inside the purse"
+  ],
+  "arrive": "Which amount starts the week? Which two amounts leave? Which amount stays in the purse?",
+  "start": "Make £1 with two different sets of pretend coins. Check both totals.",
+  "show": "A purse holds £6. I pay £1.50. It now holds £4.50. I put £1 into a pocket inside it. The purse still holds £4.50, with £3.50 free to spend.",
+  "join": "Work out the balance after travel. Draw a box for money set aside. Why should that box stay inside the purse?",
+  "hinge": [
+   "Does setting £2 aside inside the purse count as paying a shop?",
+   "Yes, it has gone",
+   "No, it is still in the purse",
+   "It is saved inside the purse. It is unavailable for other spending but has not left.",
+   1
+  ],
+  "task": "Make a three-line spending diary. Show what left, the balance and the amount free to use. Check by adding spent, saved and free money back to £10.",
+  "help": "Start in pence with 1000. Cross out 240 and 135 in turn. Ring 200 of what remains.",
+  "deepen": "Find the mistake in a diary that counts saved money as spent and subtracts it again.",
+  "review": "Check the purse contains £6.25, including £2 set aside. Show the £4.25 that is free. Correct one line if needed.",
+  "exit": [
+   "A purse holds £5 including £1 saved. How much is free?",
+   "£4",
+   "£6",
+   "The £1 is already inside the £5. Taking it out of the free amount leaves £4.",
+   0
+  ]
+ },
+ {
+  "code": "CAREERS_LAUNCH_S1_W01",
+  "lane": "LAUNCH",
+  "subject": "Careers",
+  "title": "Ready for the shift",
+  "aim": "Plan a reliable arrival and apply the rules in a fictional workplace.",
+  "cards": [
+   "Shift · 09:00, arrive 15 minutes early",
+   "Journey · 25 minutes plus 5 minutes to walk in",
+   "Site rule · closed shoes and personal devices in a locker. Keep rota details private",
+   "If absent · call the shift lead before the shift"
+  ],
+  "arrive": "When should you arrive? Which part of the journey is easy to forget? What needs to stay private?",
+  "start": "Work backwards 15 minutes from 10:00. How would a delayed journey affect the plan?",
+  "show": "A shift starts at 11:00 and asks for arrival at 10:45. Travel takes 20 minutes. Leaving at 10:25 meets that target with no travel delay.",
+  "join": "Work back from 09:00 and include both journey parts. Suggest a plan for an unexpected delay. Keep all details invented.",
+  "hinge": [
+   "What is the latest departure that meets the arrival target with no delay?",
+   "08:15",
+   "08:30",
+   "The target is 08:45. The two journey parts take 30 minutes in total.",
+   0
+  ],
+  "task": "Make a ready-for-work strip with departure, arrival, clothing and device rules. Add a response to an absence and a request for a photo of a private rota. Follow the fictional rules.",
+  "help": "Start at 08:45. Subtract 5 minutes, then 25. Add a locker symbol and a short absence line.",
+  "deepen": "A bus could be ten minutes late. Revise the departure and explain how the extra time differs from the arrival buffer.",
+  "review": "Check the strip against all four cards. Remove any sharing of rota details. Use the approved contact route.",
+  "exit": [
+   "Which response protects the rota?",
+   "Send a photo to a friend",
+   "Decline the photo and direct the request to the shift lead",
+   "The rota may contain private information. The authorised person can decide what to share.",
+   1
+  ]
+ },
+ {
+  "code": "CHALLENGE_ALL_S1_W01",
+  "lane": "ALL",
+  "subject": "Challenge",
+  "title": "Build a £12 kit tray",
+  "aim": "Choose a kit within a limit, prove the change and set a goal.",
+  "cards": [
+   "Budget · £12.00 in practice money",
+   "Required · notebook £3.40 and pencils £2.60",
+   "Optional · ruler £1.25 or marker set £4.75",
+   "Challenge · buy both required items and at least one extra"
+  ],
+  "arrive": "Which items are required? Estimate their total. Can both extras fit?",
+  "start": "Write £12 in pence. Make £1.25 in two ways using pretend coins or drawings.",
+  "show": "A practice basket costs £8.70. I count 30p to £9 and £3 to £12. The change is £3.30. I check by adding the change back.",
+  "join": "Calculate the required pair. Add the ruler. Count up to £12 together and show each jump.",
+  "hinge": [
+   "The required pair costs £6. What happens if both extras are added?",
+   "The order goes over budget",
+   "The order uses exactly £12",
+   "£1.25 plus £4.75 equals £6. Together with the pair that makes £12.",
+   1
+  ],
+  "task": "Build a tray using the required pair and one extra. Record the total and show exact change with practice coins. Prove it by adding back. Set a checkable goal for a repeat.",
+  "help": "Start at £6. Add your extra. Draw jumps from that total to £12.",
+  "deepen": "Swap the extra and work out how much the change moves without starting the whole calculation again.",
+  "review": "Check that your goal describes a visible action, such as checking the change twice. Correct any missing coin.",
+  "exit": [
+   "An order is £10.75. How much change comes from £12?",
+   "£1.25",
+   "£2.25",
+   "25p reaches £11, then £1 reaches £12.",
+   0
+  ]
+ },
+ {
+  "code": "COMMUNITY_GROW_S1_W01_L1",
+  "lane": "GROW",
+  "subject": "Community",
+  "title": "What worked in the project?",
+  "aim": "Use evidence to decide what to keep or check next.",
+  "cards": [
+   "Brief · make a shared box easier to use",
+   "Trial A · three of five people found the tape without help",
+   "Change · a picture label was added",
+   "Trial B · four of five people found it without help"
+  ],
+  "arrive": "Find what changed. Point to the result before and after. Did everyone manage without help?",
+  "start": "Sketch a picture label for one everyday object. How could you see whether it helped?",
+  "show": "A group added a handle to a tray. Four people could lift it before. Four could lift it after. The result gives no evidence of an increase in that trial.",
+  "join": "Compare the two tape trials. Explain what improved and why the numbers cannot prove that the label caused the change.",
+  "hinge": [
+   "Which statement stays close to the evidence?",
+   "One more person found the tape in trial B",
+   "Everyone found the tape",
+   "Four out of five is one more than three out of five. It still leaves one person needing help.",
+   0
+  ],
+  "task": "Draw a before-and-after review of this fictional box. Mark the action, one result and one feature to keep or test again. Add how you could check the choice.",
+  "help": "Use two rows of five dots. Shade three, then four. Point to the difference.",
+  "deepen": "Explain how repeating the task could itself improve performance. Propose a fairer comparison.",
+  "review": "Underline the number that supports your decision. If the number is missing, add it.",
+  "exit": [
+   "What would make a second trial easier to compare?",
+   "Change the item and the task",
+   "Keep the same search task and change one label",
+   "A consistent task helps isolate the effect of the label.",
+   1
+  ]
+ },
+ {
+  "code": "COMMUNITY_GROW_S1_W01_L2",
+  "lane": "GROW",
+  "subject": "Community",
+  "title": "Two ideas, one need",
+  "aim": "Compare two responses to a shared need and propose a small trial.",
+  "cards": [
+   "Need · make a shared shelf easier to use",
+   "Idea A · picture labels on each tray",
+   "Idea B · one large shelf map",
+   "Trial limit · ten minutes and one sheet of paper"
+  ],
+  "arrive": "Who might use the shelf? Which idea could be seen from a distance? Which gives a clue at the tray?",
+  "start": "Choose one thing you could count to see whether finding an item becomes easier.",
+  "show": "A queue needs clearer directions. I compare a single sign with arrows on the floor. A sign uses less paper, but people who pass it might miss the clue.",
+  "join": "Choose a fair test for the shelf. Discuss how to keep the item and starting point the same. Choose a way to hear a quiet response.",
+  "hinge": [
+   "Which result would help judge the trial?",
+   "How many people found the right tray unaided",
+   "The number of colours on the map",
+   "Finding the right tray matches the need. A colour count alone cannot show whether the map helped.",
+   0
+  ],
+  "task": "Make a one-page proposal. Compare both ideas against the need and the time limit. Sketch your preferred option and explain a fair test. Share by showing, pointing or speaking.",
+  "help": "Use four boxes, need, two choices, decision and check. A partner can read your decision aloud.",
+  "deepen": "Choose a result that would make you change your recommendation. Explain why.",
+  "review": "Check that the proposal includes one reason for each option. Let feedback change one detail and mark the edit.",
+  "exit": [
+   "How could a quiet user give feedback?",
+   "Insist on a speech to the whole group",
+   "Offer a choice of two sketches to point to",
+   "Pointing gives a way to share a view without public speaking.",
+   1
+  ]
+ },
+ {
+  "code": "DT_LAUNCH_S1_W01",
+  "lane": "LAUNCH",
+  "subject": "Design and technology",
+  "title": "Two bowls, one budget",
+  "aim": "Plan two equal bowls with three food groups and check the cost.",
+  "cards": [
+   "Per bowl · rice 35p or pasta 45p",
+   "Per bowl · beans 40p or lentils 50p",
+   "Per bowl · carrots 20p or peas 30p",
+   "Budget · £2.20 for two bowls"
+  ],
+  "arrive": "Point to a base, a protein source and a vegetable. Which figures have to be doubled?",
+  "start": "Show £2.20 in pence. Estimate half of the total. What can one bowl cost at most?",
+  "show": "In a practice order a wrap costs 40p, a filling 30p and some salad 15p. One costs 85p. Two cost £1.70. I check the total against the whole order.",
+  "join": "Build a bowl of rice, beans and carrots. Add the three costs before doubling. Where could a second serving be missed?",
+  "hinge": [
+   "How much do two rice, bean and carrot bowls cost?",
+   "95p",
+   "£1.90",
+   "One bowl costs 95p. The order asks for two equal servings.",
+   1
+  ],
+  "task": "Sketch a different pair of identical bowls. Use one item from each group. Show one-bowl cost, double it and calculate what remains from £2.20.",
+  "help": "Set out three prices in pence. Add once, then double. Check the total is at most 220p.",
+  "deepen": "Change one ingredient to improve variety without breaking the budget. Show the price difference for two.",
+  "review": "Check that both bowls have the same portions. Exchange the cost line with a partner or recalculate in a different order.",
+  "exit": [
+   "Two bowls cost £2.10. What remains?",
+   "10p",
+   "£1.10",
+   "220 pence minus 210 pence leaves 10 pence.",
+   0
+  ]
+ },
+ {
+  "code": "HOSP_LAUNCH_S1_W01_L1",
+  "lane": "LAUNCH",
+  "subject": "Hospitality",
+  "title": "Four journeys to a table",
+  "aim": "Show how a guest gets food and drink in four different businesses.",
+  "cards": [
+   "Dining car · choose at a table, a server brings the meal",
+   "Kiosk · pay at the hatch, take the bag",
+   "Buffet · fill a plate from a shared counter",
+   "Hotel · order from a room, a tray arrives at the door"
+  ],
+  "arrive": "Which guest could eat without leaving their seat? Which guest fills a plate? Show where each order ends.",
+  "start": "Draw two arrows for a snack from a machine. Who collects it?",
+  "show": "At a counter the guest orders, pays and collects. I draw the handover at the counter because that is where the food changes hands.",
+  "join": "Trace the buffet journey together. Where would the final arrow go if a server brought the plate instead?",
+  "hinge": [
+   "A guest fills a plate from a display. Which detail identifies self-service?",
+   "A price is displayed",
+   "The guest takes the food",
+   "A guest choosing and serving the food is the deciding clue. A price can appear in any service.",
+   1
+  ],
+  "task": "Make a four-frame travel guide. For each business show the order, the handover and a food or drink. Caption each final arrow.",
+  "help": "Draw two boxes first. Label who has the food in each.",
+  "deepen": "Change one service so a guest can stay seated. Explain which arrow moves and why.",
+  "review": "Cover the business names. Can a partner identify each service from the arrows alone? Repair one unclear caption.",
+  "exit": [
+   "A drink arrives at a guest’s seat. Which part shows table service?",
+   "A server delivers it",
+   "The guest paid earlier",
+   "Delivery to the seat distinguishes the service. Payment timing alone tells us little.",
+   0
+  ]
+ },
+ {
+  "code": "HOSP_LAUNCH_S1_W01_L2",
+  "lane": "LAUNCH",
+  "subject": "Hospitality",
+  "title": "Four menus, one carriage",
+  "aim": "Compare four food and drink offers and recommend an item for a small café car.",
+  "cards": [
+   "Counter · cold wrap and bottled water · £4",
+   "Dining room · hot bowl and tea · £6",
+   "Kiosk · fruit pot and juice · £3",
+   "Room tray · soup and hot drink · £5"
+  ],
+  "arrive": "Which offers are cold? Which include a hot drink? Find the cheapest pair.",
+  "start": "Sort the menus by food type and drink type. Choose a symbol for food that needs heating.",
+  "show": "A mobile stall has no heater and needs a light snack. A cold fruit pot fits those needs. The price alone cannot tell me whether it fits the service.",
+  "join": "The carriage wants a filling cold lunch and a drink for at most £4. Compare the counter and the kiosk. Which word in the brief separates them?",
+  "hinge": [
+   "Which pair best matches the filling cold lunch brief?",
+   "Wrap and water",
+   "Hot bowl and tea",
+   "The wrap is cold and the pair costs exactly £4. The bowl is hot and costs more.",
+   0
+  ],
+  "task": "Create a four-row comparison. Record food, drink, service needs and cost. Recommend one pair for the carriage and explain why the closest alternative loses.",
+  "help": "Cross out any offer above £4. Then check the remaining offers against the lunch brief.",
+  "deepen": "Change the brief to a light snack under £4. Show which evidence now changes your decision.",
+  "review": "Check that the recommendation covers a drink, the food type and a price. Replace a vague opinion with a menu detail.",
+  "exit": [
+   "Which pair fits the new brief of a light snack under £4?",
+   "Wrap and water at £4",
+   "Fruit pot and juice at £3",
+   "Under £4 excludes exactly £4. The £3 pair fits.",
+   1
+  ]
+ },
+ {
+  "code": "HUM_BUILD_S1_W01",
+  "lane": "BUILD",
+  "subject": "Humanities",
+  "title": "A week in three moments",
+  "aim": "Put three events in order and use before and after.",
+  "cards": [
+   "Friday · the poster goes on display",
+   "Monday · the artist sketches a shape",
+   "Wednesday · the artist adds colour"
+  ],
+  "arrive": "Which card shows the end? Which day comes first? What must happen before the poster can go on display?",
+  "start": "Show first, next and last with three fingers. Put the days in order.",
+  "show": "A maker folds a page, draws on it and then shows it. Drawing comes after folding and before showing.",
+  "join": "Place the Monday and Friday clues at opposite ends. Find a place for the missing day and say why it belongs there.",
+  "hinge": [
+   "What happens just before the poster is displayed in this story?",
+   "The artist adds colour",
+   "The artist starts a sketch",
+   "Wednesday is the middle event. It comes before Friday and after Monday.",
+   0
+  ],
+  "task": "Make a three-picture strip for this made-up week. Put a day under each picture. Tell the story using before and after.",
+  "help": "Copy one symbol per card. Try pencil, colour, wall. Point to them in order.",
+  "deepen": "Tell the same story starting with the last picture. Use earlier to keep the order clear.",
+  "review": "Check your middle picture against both ends. Fix one time word if it points the wrong way.",
+  "exit": [
+   "An artist plans, paints and then packs. What happens after painting?",
+   "Planning",
+   "Packing",
+   "Packing follows painting in that sequence.",
+   1
+  ]
+ },
+ {
+  "code": "HUM_GROW_S1_W01",
+  "lane": "GROW",
+  "subject": "Humanities",
+  "title": "Votes and voices",
+  "aim": "Use dates to order events, calculate gaps and test a claim about causes.",
+  "cards": [
+   "1918 · some women gained the parliamentary vote",
+   "1832 · reform extended voting rights to more men",
+   "1928 · women and men could vote on equal terms",
+   "1838 · a charter called for wider political rights"
+  ],
+  "arrive": "Which event came first? Which two dates are in the nineteenth century? Which change took place last?",
+  "start": "Place 1900 and 1901 on opposite sides of a century boundary. Which begins the twentieth century?",
+  "show": "An event in 1880 came 15 years before one in 1895. Both were in the nineteenth century. The order alone does not establish a cause.",
+  "join": "Put the two nineteenth-century events in order. Use subtraction to check their gap. Could the later charter have caused the earlier reform?",
+  "hinge": [
+   "Which gap is correct?",
+   "1832 to 1838 is eight years",
+   "1918 to 1928 is ten years",
+   "1928 minus 1918 is 10. The earlier gap is six years.",
+   1
+  ],
+  "task": "Draw a British voting rights timeline with all four dates. Mark both centuries and calculate each gap. Explain why the 1838 demand cannot have caused the 1832 reform.",
+  "help": "Order the two dates starting 18 first. Use later year minus earlier year for each gap.",
+  "deepen": "Explain what additional evidence could support a claim that a campaign influenced a later reform.",
+  "review": "Check for gaps of 6, 80 and 10 years. Mark uneven spacing if your line is only a sequence rather than a scale.",
+  "exit": [
+   "Which year belongs to the nineteenth century?",
+   "1900",
+   "1901",
+   "The nineteenth century ends in 1900. The next one begins in 1901.",
+   0
+  ]
+ },
+ {
+  "code": "HUM_LAUNCH_S1_W01",
+  "lane": "LAUNCH",
+  "subject": "Humanities",
+  "title": "Why did a crisis spread?",
+  "aim": "Link long-term tensions to the immediate trigger of the First World War.",
+  "cards": [
+   "Before 1914 · rival powers built up forces and made alliances",
+   "June 1914 · an assassination triggered a crisis",
+   "July 1914 · demands, rejected terms and a declaration of war followed",
+   "Early August · mobilisation and further declarations widened the conflict"
+  ],
+  "arrive": "Which card covers years? Which describes one event? Which shows the crisis widening?",
+  "start": "Sort three words into background and action. Use rivalry, mistrust and mobilisation. Explain one decision.",
+  "show": "Two rival groups already mistrust each other. A sudden dispute leads one to call for support. The dispute explains timing. The older mistrust helps explain the response.",
+  "join": "Link the June and July cards with a decision rather than an arrow alone. What further choice could widen a local dispute?",
+  "hinge": [
+   "Which explains why the conflict widened?",
+   "June came before July",
+   "Governments mobilised and chose to support allies",
+   "Dates establish sequence. Decisions and existing commitments help explain escalation.",
+   1
+  ],
+  "task": "Create a four-link account. Use one long-term tension, the trigger, a decision and a widening effect. Finish with why the trigger alone is an incomplete explanation.",
+  "help": "Start with mistrust. Continue with the crisis, the response and the effect. Use because once.",
+  "deepen": "Identify a point where an alternative decision might have changed the outcome. Make the uncertainty clear.",
+  "review": "Underline one cause and box the action it influenced. Replace any claim that every alliance automatically led to war.",
+  "exit": [
+   "Which is a long-term condition?",
+   "Rival powers building up forces over years",
+   "A single declaration in July",
+   "A build-up over years is a background condition. A declaration is a particular event.",
+   0
+  ]
+ },
+ {
+  "code": "ICT_LAUNCH_S1_W01",
+  "lane": "LAUNCH",
+  "subject": "ICT",
+  "title": "Which shelf needs attention?",
+  "aim": "Sort stock records and use the result to give a precise instruction.",
+  "cards": [
+   "Shelf C · clips · 18",
+   "Shelf A · pens · 5",
+   "Shelf D · pads · 12",
+   "Shelf B · tape · 3"
+  ],
+  "arrive": "Which count is smallest? Which shelf holds it? Which detail would disappear if you copied only the number?",
+  "start": "Make three headings for a stock grid. Point along one row to show a complete record.",
+  "show": "A row says shelf F, folders, 4. When the count moves to the top, the shelf and item must travel with it. I check the row against the original slip.",
+  "join": "Enter the four records in a grid on paper or in a spreadsheet. Choose the whole table. Keep the headings fixed and sort by count from low to high.",
+  "hinge": [
+   "What is the first complete record after sorting?",
+   "Shelf C, clips, 3",
+   "Shelf B, tape, 3",
+   "Three belongs to the tape on B. Moving the count alone breaks the record.",
+   1
+  ],
+  "task": "Show the sorted table. Write a two-line restock message for the two lowest counts. Give the item, shelf and count. Check each against the slips.",
+  "help": "Copy each row onto a strip. Move the strips as whole pieces before writing the table.",
+  "deepen": "A delivery adds 10 rolls of tape. Repeat the sort and explain how the first two instructions change.",
+  "review": "Touch each original count and trace across its new row. Correct any item that lost its shelf.",
+  "exit": [
+   "A new item has 9 left. Where does it go in the original sorted counts?",
+   "Between 5 and 12",
+   "After 18",
+   "The ascending counts are 3, 5, 9, 12 and 18.",
+   0
+  ]
+ },
+ {
+  "code": "PSHE_GROW_S1_W01",
+  "lane": "GROW",
+  "subject": "PSHE",
+  "title": "Notice the first clue",
+  "aim": "Use a fictional situation to plan a calm next action.",
+  "cards": [
+   "Before · the maker is following a drawing",
+   "Change · several requests come at once",
+   "Clue · the maker grips the pencil and goes quiet",
+   "Choice · pause or ask for one instruction"
+  ],
+  "arrive": "Stick to the story. Which thing changed first? Which clue can you see? Which feeling is only a possibility?",
+  "start": "Find the difference between a body clue and a guess about a feeling. Point or pass.",
+  "show": "A traveller checks the clock three times after a delay. I can see the checking. They might be worried, but I cannot tell for certain.",
+  "join": "Choose one way to reduce the demands on the maker. Practise a short line asking for just the next step.",
+  "hinge": [
+   "What can we say for certain?",
+   "The maker is angry",
+   "The maker grips the pencil",
+   "A tight grip is visible. Different feelings can look similar.",
+   1
+  ],
+  "task": "Create a three-part plan for the maker. Show a possible trigger, a visible clue and a helpful pause. Add how to return to one small task or ask for support.",
+  "help": "Choose one clue and one action from the cards. Finish the line, When this happens, the maker could…",
+  "deepen": "Give a second possible interpretation and a check that leaves the character in control.",
+  "review": "Remove any claim that guesses a feeling as fact. Add a way to ask a trusted adult for help if the problem continues.",
+  "exit": [
+   "Which line makes returning easier?",
+   "Show me just the next step, please",
+   "I must finish everything now",
+   "One clear instruction can make a return more manageable. The character can also choose help.",
+   0
+  ]
+ },
+ {
+  "code": "BUILD_RE_S1_W01",
+  "lane": "BUILD",
+  "subject": "RE",
+  "title": "Where is the care?",
+  "aim": "Find an act of care in a story and show how it helps.",
+  "cards": [
+   "A traveller is hurt and left alone",
+   "Two people see the traveller and pass by",
+   "Someone from another community stops to help",
+   "The helper finds a safe place for the traveller to rest"
+  ],
+  "arrive": "Who needs help? Who stops? What changes for the traveller?",
+  "start": "Choose an action from the story and show it with your hands. A quiet pointing choice is fine.",
+  "show": "In a short story a stranger carries a heavy bag for someone. Carrying is the action. A lighter load is the effect.",
+  "join": "This retelling comes from a Christian story about being a neighbour. Compare seeing the traveller with stopping. What does stopping make possible?",
+  "hinge": [
+   "Which clue shows practical care?",
+   "The helper finds a place to rest",
+   "The path is long",
+   "The place to rest meets a need. A long path describes the setting.",
+   0
+  ],
+  "task": "Draw or tell the story in three moments. Mark the need, the action and the difference it made. Finish with what the story might teach about neighbours.",
+  "help": "Begin with the hurt traveller. Point to the helper. Show where the traveller can rest.",
+  "deepen": "Explain why the helper coming from another community might matter to a listener.",
+  "review": "Check that your middle picture shows an action. Add an arrow to the change it caused.",
+  "exit": [
+   "A story says someone shares a seat. What shows the effect?",
+   "A chair was blue",
+   "Someone tired could sit down",
+   "An effect tells what changed because of the action.",
+   1
+  ]
+ },
+ {
+  "code": "GROW_RE_S1_W01",
+  "lane": "GROW",
+  "subject": "RE",
+  "title": "When a plan changes",
+  "aim": "Explain how a belief or value could guide a response to change.",
+  "cards": [
+   "Plan · an outdoor garden gathering",
+   "Change · heavy rain closes the outdoor space",
+   "View A · caring for neighbours matters in a Christian tradition",
+   "View B · humanists can use reason and care for others to guide decisions"
+  ],
+  "arrive": "Which part of the plan must change? What could still happen? Which value occurs in both views?",
+  "start": "Separate a belief, an action and a result. Try kindness, offering shelter and people staying dry.",
+  "show": "A group values welcoming others. When a venue closes, it could move an activity indoors so more people can join. A value can guide the response without removing the problem.",
+  "join": "Compare an indoor seed display with postponing the gathering. How could concern for others support either decision?",
+  "hinge": [
+   "Which statement leaves room for different choices?",
+   "Someone could move it indoors to include more people",
+   "Everyone who shares a belief must act alike",
+   "The word could connects a value with one possible response without speaking for everyone.",
+   0
+  ],
+  "task": "Choose a view on the cards. Explain a possible action, who it helps and one limit. Give another response that could fit the same value. Use the fictional event only.",
+  "help": "Try, Someone who values … could … because … . One limit is …",
+  "deepen": "Compare two different reasons for choosing the same action. Identify what extra information would help decide.",
+  "review": "Check the chain from value to action to effect. Soften any sweeping claim about an entire community.",
+  "exit": [
+   "What makes a response an explanation?",
+   "Listing two activities",
+   "Showing how a value influenced a choice",
+   "The connection between the idea and the action is the key.",
+   1
+  ]
+ },
+ {
+  "code": "RSE_LAUNCH_S1_W01",
+  "lane": "LAUNCH",
+  "subject": "RSE",
+  "title": "Reading the pattern",
+  "aim": "Use fictional clues over time to choose an early support step.",
+  "cards": [
+   "Log A · one busy evening and a late finish",
+   "Log A · rest and usual routine return the next day",
+   "Log B · repeated late work, less sleep and low mood",
+   "Log B · usual activities are getting harder"
+  ],
+  "arrive": "Use only the fictional logs. Which clue is about time? Which is about daily life? You may pass.",
+  "start": "Sort the phrases one evening, repeated and harder to join in. Which describe duration and which describe impact?",
+  "show": "A person is tired after a late trip and feels rested the next day. That tells me about a short period. It cannot tell me everything about their wellbeing.",
+  "join": "Compare both logs. Identify a change in routine and an adult the character could ask for support. A person can ask before a difficulty grows.",
+  "hinge": [
+   "Which clue gives the strongest reason to offer support early in B?",
+   "A single busy evening",
+   "A repeated pattern affecting daily activities",
+   "Repetition and impact matter together. A short log cannot establish a diagnosis.",
+   1
+  ],
+  "task": "Create a two-line comparison using one clue from each log. Suggest two routine anchors for B, such as a work stopping point and a planned check-in with a trusted adult. Keep the case invented.",
+  "help": "Use A changed for … . B continued … . One person they could approach is … . You may point or pass.",
+  "deepen": "Explain what these logs cannot tell you. Add an open question that would give the person a choice about help.",
+  "review": "Check that your plan offers support now, makes no diagnosis and avoids asking anyone to share personal experiences.",
+  "exit": [
+   "Which is a helpful first response?",
+   "Offer a private conversation with a trusted adult",
+   "Wait for a label before offering help",
+   "A person can ask for support without needing a label.",
+   0
+  ]
+ },
+ {
+  "code": "RSHE_BUILD_S1_W01",
+  "lane": "BUILD",
+  "subject": "RSHE",
+  "title": "A choice that counts",
+  "aim": "Tell respect from pressure in a made-up friendship.",
+  "cards": [
+   "One person wants to sit out a game",
+   "A friend offers a quiet seat and accepts the answer",
+   "Another person keeps asking and threatens to leave them out",
+   "A trusted adult is available"
+  ],
+  "arrive": "Use the made-up story only. Which action gives a choice? Which action takes a choice away? You can pass.",
+  "start": "Point to the words that show a decision. Show a pause with an open hand if you prefer.",
+  "show": "Someone says they do not want to share a drawing. A friend says fine and changes the subject. Accepting the answer shows respect.",
+  "join": "Compare a single invitation with repeated asking after a clear refusal. Choose a calm line that could end the pressure.",
+  "hinge": [
+   "Which response respects a choice?",
+   "Do it or you are out",
+   "That is fine, you can watch",
+   "Accepting an answer leaves the choice with that person. A threat creates pressure.",
+   1
+  ],
+  "task": "Make two speech bubbles for the story. Show one respectful response and one warning sign. Add how the character could step away and ask a trusted adult for help. Passing is fine.",
+  "help": "Choose between accepts and pressures. Point to the action that gave you the clue.",
+  "deepen": "A person apologises and then repeats the threat. Explain why the repeated action matters.",
+  "review": "Check that your answer uses the fictional situation only. A character can ask for help without confronting anyone.",
+  "exit": [
+   "The pressure continues. Which option gives support?",
+   "Ask a trusted adult for help",
+   "Keep it a secret to protect the friendship",
+   "The character deserves support and can tell another trusted adult if help is still needed.",
+   0
+  ]
+ },
+ {
+  "code": "SCI_BUILD_S1_W01_P1",
+  "lane": "BUILD",
+  "subject": "Science",
+  "title": "A shell in stone",
+  "aim": "Order the steps that can turn a buried shell into a fossil.",
+  "cards": [
+   "A shell settles on a muddy bed",
+   "More sediment covers the shell",
+   "Pressure and minerals help turn sediment into rock",
+   "Waves wear away rock and expose the fossil"
+  ],
+  "arrive": "Point to the shell. What could cover it? Which part happens last?",
+  "start": "Draw three thin layers. Mark the oldest one if the layers have stayed the right way up.",
+  "show": "A leaf falls into mud. More mud covers it. A mark can stay as the mud becomes rock. A fossil can form even if the leaf is gone.",
+  "join": "Use your hands as layers. Show burial first, then show how part of the top layer might wear away.",
+  "hinge": [
+   "What can expose a fossil after it forms?",
+   "New mud covering it",
+   "Rock wearing away",
+   "Erosion removes material. Burial adds a cover and can help preserve remains.",
+   1
+  ],
+  "task": "Draw four boxes from shell to visible fossil. Use arrows and the words cover, rock and uncover. Add one clue a fossil collector could record from a picture.",
+  "help": "Draw the same shell in each box. Change the layers around it.",
+  "deepen": "Explain why a fossil can be much older than the day it becomes visible.",
+  "review": "Point to burial and then erosion. Fix an arrow if those stages appear in the wrong order.",
+  "exit": [
+   "A shell is still buried under solid rock. What might make it visible?",
+   "Erosion of the rock above",
+   "More layers forming on top",
+   "The cover has to be removed for that buried fossil to show.",
+   0
+  ]
+ },
+ {
+  "code": "SCI_BUILD_S1_W01_P2",
+  "lane": "BUILD",
+  "subject": "Science",
+  "title": "A track or a shell?",
+  "aim": "Tell a body fossil from a trace and distinguish a mould from a cast.",
+  "cards": [
+   "Specimen A · a preserved piece of shell",
+   "Specimen B · a track left in mud",
+   "Specimen C · a hollow in rock where a shell once lay",
+   "Specimen D · material fills that hollow and hardens"
+  ],
+  "arrive": "Which clue shows movement? Which is part of a body? Where is there a gap?",
+  "start": "Trace a fingertip around an imaginary shell. Point to the inside and the outside of its shape.",
+  "show": "An ancient footprint shows what an animal did. It is a trace. A preserved tooth was part of the animal. It is a body fossil.",
+  "join": "Imagine pressing a shell into soft material and lifting it away. What shape remains? What happens if that shape fills and sets?",
+  "hinge": [
+   "Which specimen shows an activity?",
+   "B, the track",
+   "A, the shell piece",
+   "The track records movement. The shell was part of the animal.",
+   0
+  ],
+  "task": "Make four museum labels from the cards. Use body, trace, mould and cast. Add one observation a fossil collector should record about the layer around a find.",
+  "help": "Match the track and shell first. A mould is a hollow. A cast fills the hollow.",
+  "deepen": "Explain why body or trace describes what is preserved, while mould or cast describes how a shape is preserved.",
+  "review": "Swap the hollow and filled labels on purpose. Point to the clue that lets you put them back.",
+  "exit": [
+   "A shell-shaped gap is filled by minerals. What has formed inside it?",
+   "An empty mould",
+   "A cast",
+   "The original hollow is the mould. The solid shape filling it is the cast.",
+   1
+  ]
+ },
+ {
+  "code": "SCI_GROW_S1_W01_P1",
+  "lane": "GROW",
+  "subject": "Science",
+  "title": "Two tests, two properties",
+  "aim": "Use fair test results to compare scratch hardness and electrical conductivity.",
+  "cards": [
+   "Strip A · scratched, lamp off",
+   "Strip B · no scratch, lamp on",
+   "Strip C · scratched, lamp on",
+   "Each trial · same point and force, same working test circuit"
+  ],
+  "arrive": "Which two strips have the same lamp result? Which two have the same mark? Which strip appears in both pairs?",
+  "start": "Sketch a table with one column per test. What would make a scratch comparison unfair?",
+  "show": "Two samples meet the same point with equal force. One shows a line and one stays smooth. The smooth sample resists this scratch better. Its electrical result is still unknown.",
+  "join": "Enter A and B together. Predict the effect of changing the force on only one sample. How would you remove that unfairness?",
+  "hinge": [
+   "Which pair lets you compare scratch results while both conduct in this test?",
+   "B and C",
+   "A and B",
+   "B and C both light the lamp. A and B change both properties at once.",
+   0
+  ],
+  "task": "Complete the two-property table. A maker wants a strip that lights the lamp and resists the point. Recommend one using both results. Sketch a fair repeat.",
+  "help": "Use two headings, mark and lamp. Tick each requirement separately.",
+  "deepen": "Give a reason why a lamp might stay dark even with a conductor. Propose a control check.",
+  "review": "Try to disprove your choice with the third strip. Keep or edit your reason using a result.",
+  "exit": [
+   "A lamp lights with a new strip. What else follows?",
+   "It must be hard",
+   "Its scratch result is still unknown",
+   "The lamp tests electrical conduction. A separate test measures scratch resistance.",
+   1
+  ]
+ },
+ {
+  "code": "SCI_GROW_S1_W01_P2",
+  "lane": "GROW",
+  "subject": "Science",
+  "title": "Choose a material that fits",
+  "aim": "Combine three test results to judge a material against a brief.",
+  "cards": [
+   "P · resists the mark, conducts, does not dissolve",
+   "Q · resists the mark, does not conduct, does not dissolve",
+   "R · marks easily, does not conduct, dissolves",
+   "Brief · a hard, insulating label that stays intact in water"
+  ],
+  "arrive": "Which two samples resist the mark? Which two insulate in this test? Which one dissolves?",
+  "start": "Plan a fair comparison using equal masses of sample. What should stay the same about the water?",
+  "show": "For a different brief I need a conductor that stays solid in water. I keep P after the electrical test and check its water result before recommending it.",
+  "join": "Agree on equal volumes, temperature, stirring and waiting time. Is a sample that disappears from sight always gone from the water?",
+  "hinge": [
+   "Which material meets all three label tests?",
+   "Q",
+   "P",
+   "P conducts. Q resists the mark, insulates in this test and stays undissolved.",
+   0
+  ],
+  "task": "Draw a three-column test grid for P, Q and R. Recommend a label. Give a test result that rules out each other option. Add a fair way to repeat the water test.",
+  "help": "Give each requirement a tick or cross. A choice must have three ticks.",
+  "deepen": "Explain why a short test cannot prove how a label will behave over a year. Suggest one further comparison.",
+  "review": "Read the brief against each result, one word at a time. Check that dissolving and melting have separate meanings.",
+  "exit": [
+   "Which change would make a solubility comparison unfair?",
+   "Equal stirring times",
+   "Using hot water for only one sample",
+   "Temperature can affect how much dissolves and how quickly. Keep it the same.",
+   1
+  ]
+ },
+ {
+  "code": "SCI_LAUNCH_S1_W01_L1",
+  "lane": "LAUNCH",
+  "subject": "Science",
+  "title": "How a trait spreads",
+  "aim": "Connect inherited variation, survival and reproduction to a population change.",
+  "cards": [
+   "Start · some beetles have dark shells and some have pale shells",
+   "Habitat · dark bark makes dark beetles harder for birds to see",
+   "Inheritance · shell shade can pass to offspring",
+   "Evidence · more dark beetles survive to reproduce"
+  ],
+  "arrive": "What varies? Which shell stands out? What must be passed on for the group to change over time?",
+  "start": "Make two headings, one beetle and many generations. Where does a change in the proportion belong?",
+  "show": "In a windy habitat, some plants inherit shorter stems. If fewer short stems break, more short plants may set seed. After many generations the proportion with short stems may rise.",
+  "join": "Explain the step between being hard to spot and having more offspring. Could a survivor leave no offspring?",
+  "hinge": [
+   "What can make the inherited dark trait more common?",
+   "Dark beetles leave more offspring on average",
+   "Each beetle chooses to darken",
+   "The population changes through differences in reproductive success. The useful shade already varies.",
+   0
+  ],
+  "task": "Build a five-arrow explanation from variation to a higher proportion of dark shells. Use the habitat and evidence cards. Add one limit to this model.",
+  "help": "Begin with two shell colours. Use hidden, survives, offspring and generations as stepping stones.",
+  "deepen": "Change the background to pale bark. Predict a possible reversal and state what else you would need to know.",
+  "review": "Read the chain backwards. Mark the link that needs inheritance. Replace any suggestion that an animal chooses its traits.",
+  "exit": [
+   "What would weaken this explanation?",
+   "Shell shade is inherited",
+   "Both shades leave the same average number of surviving offspring per original beetle",
+   "The proposed rise relies on a difference in descendants. Survival by itself is insufficient.",
+   1
+  ]
+ },
+ {
+  "code": "SCI_LAUNCH_S1_W01_L2",
+  "lane": "LAUNCH",
+  "subject": "Science",
+  "title": "What the counts show",
+  "aim": "Compare population data and separate a measured change from a possible cause.",
+  "cards": [
+   "Survey A · generation 1 · 8 dark beetles in 40",
+   "Survey B · generation 5 · 20 dark beetles in 40",
+   "Survey C · generation 9 · 36 dark beetles in 60",
+   "Field note · the bark became darker"
+  ],
+  "arrive": "Which surveys have the same total? Which has the largest count? Would a count alone make a fair comparison?",
+  "start": "Convert 10 out of 50 to a percentage. Show the numerator and denominator.",
+  "show": "For a new sample, 18 dark beetles out of 30 gives 60%. That is an observation. A suggestion about why the beetles were hard to see is an explanation to test.",
+  "join": "Convert A and B together. Use their letters in a statement about the change. Decide what the field note cannot establish alone.",
+  "hinge": [
+   "Which statement describes an observation?",
+   "Dark beetles rose from 20% to 50% between A and B",
+   "Dark beetles rose because birds missed them",
+   "The percentages come from the survey. There are no bird observations in these records.",
+   0
+  ],
+  "task": "Plot the three proportions against generation. State the change from A to C in percentage points. Suggest a possible explanation using the field note and identify missing evidence.",
+  "help": "For each survey divide the dark count by the total and multiply by 100. Keep the generation on the horizontal axis.",
+  "deepen": "Explain why 36 compared with 20 overstates the relative change. Suggest a fair repeat sample.",
+  "review": "Check your points are 20%, 50% and 60%. The change from A to C is 40 percentage points. Mark the sentence that remains a hypothesis.",
+  "exit": [
+   "A new sample shows 30 dark beetles in 50. Compared with C, what changed?",
+   "The proportion fell",
+   "The proportion stayed the same",
+   "Both samples are 60% dark despite different totals.",
+   1
+  ]
+ },
+ {
+  "code": "SCI_LAUNCH_S1_W01_L3",
+  "lane": "LAUNCH",
+  "subject": "Science",
+  "title": "Repair the explanation",
+  "aim": "Build a five-link explanation of natural selection and state a limit of the evidence.",
+  "cards": [
+   "A · two inherited wing patterns are present before the habitat changes",
+   "B · on pale ground, spotted insects are easier to see",
+   "C · plain insects leave more surviving offspring on average",
+   "D · over many generations the plain pattern rises from 30% to 65%"
+  ],
+  "arrive": "What varied at the start? Which clue mentions reproduction? Which clue records a population change?",
+  "start": "Repair this claim, Each insect decided to change its pattern. Which card challenges it?",
+  "show": "In a model population some plants already flower earlier. If early flowering is inherited and those plants leave more seed, early flowering can become more common over generations.",
+  "join": "Link A to B and then to C. Identify which step is an observation and which explanation about being spotted still needs testing.",
+  "hinge": [
+   "Which link is essential to the proposed explanation?",
+   "Individuals learn a new wing pattern",
+   "The pattern can be inherited",
+   "The trait needs to be passed to offspring for selection on that trait to explain a change across generations.",
+   1
+  ],
+  "task": "Draw a chain of variation, environmental pressure, reproductive difference, inheritance and population change. Cite A to D. Correct the claim that all insects changed and add one limit.",
+  "help": "Use one card letter under each link. Finish with a change in the proportion and include both percentages.",
+  "deepen": "Ask whether migration could also change the proportion. Describe one extra observation that would test that alternative.",
+  "review": "Count five linked steps and check the difference is 35 percentage points. Mark where the model goes beyond direct evidence.",
+  "exit": [
+   "A classmate says 65% proves the other pattern disappeared. What follows from D?",
+   "35% still have the other pattern",
+   "Every insect now has the plain pattern",
+   "With two patterns, 100% minus 65% leaves 35% with the other pattern.",
+   0
+  ]
+ },
+ {
+  "code": "VOC_BUILD_S1_W01",
+  "lane": "BUILD",
+  "subject": "Vocational",
+  "title": "Folder or tray?",
+  "aim": "Choose a holder for two sheets and explain a practical trade-off.",
+  "cards": [
+   "Job · keep two sheets together",
+   "Move · slide the holder across a clear table",
+   "Find · take the top sheet out again",
+   "Options · a folder with a flap or a low open tray"
+  ],
+  "arrive": "Which option closes? Where can you see the top page? Which might take longer to open?",
+  "start": "List three actions, keep, slide and find. Make a simple tick grid.",
+  "show": "A closed box keeps cards together on a short move. The lid adds a step when I need the top card. One good result can come with a drawback.",
+  "join": "Use two blank sheets in each trial, or draw what you predict. Keep the distance the same. Agree what will count as a slip.",
+  "hinge": [
+   "Which comparison is fairer?",
+   "Use the same sheets and distance",
+   "Move only the tray and leave the folder still",
+   "Both holders need to face the same job for a useful comparison.",
+   0
+  ],
+  "task": "Test or model both holders. Give each a result for keeping, sliding and finding. Choose one for frequent moves. State one reason and one cost of your choice.",
+  "help": "Point to the strongest result in your grid. Try, I choose … because … . The drawback is …",
+  "deepen": "Change the job to frequent access with no moving. Use the same results to reconsider your choice.",
+  "review": "Separate what you observed from what you predicted. Mark a result that supports your reason.",
+  "exit": [
+   "Which comment explains a choice?",
+   "I like the folder",
+   "The flap held both pages when I moved it",
+   "The second comment links a feature to the result of the test.",
+   1
+  ]
+ }
+]</script>
+<script>'use strict';
+(()=>{
+ const el=id=>document.getElementById(id);
+ const rows=JSON.parse(el('bank').textContent);
+ const make=(tag,txt,style)=>{
+  const x=document.createElement(tag);
+  if(txt!==undefined)x.textContent=txt;
+  if(style)x.className=style;
+  return x;
+ };
+ const button=(text,fn,style)=>{
+  const b=make('button',text,style);
+  b.type='button';b.addEventListener('click',fn);return b;
+ };
+ const pressed=(b,v)=>b.setAttribute('aria-pressed',String(v));
+ const stages=['Arrive','Starter','I do','We do','Check','Your turn','Review','Exit'];
+ const spans=['0–5','5–8','8–13','13–20','20–25','25–33','33–37','37–40'];
+ const titles=['Make a first choice','Get ready','Follow an example','Try it together','Make a decision','In your book','Check and change','One last check'];
+ const meet=['Supported','Independent','Aspire'];
+ let lane='ALL',topic='All subjects',current=null,stage=0,route=1,sourceTile=null;
+ const marked=new Set();
+ const text=(target,value)=>{el(target).textContent=value;};
+ const toggle=(id,key)=>el(id).addEventListener('click',()=>pressed(el(id),document.body.classList.toggle(key)));
+ toggle('size','big');toggle('calm','quiet');
+ const desc=r=>r.subject+' · '+(r.lane==='ALL'?'All pathways':r.lane);
+ const fits=(r,a=lane)=>a==='ALL'||r.lane===a||r.lane==='ALL';
+ const keys=a=>Array.from(new Set(a)).sort();
+ function filterBar(id,list,sel,change){
+  const box=el(id);box.replaceChildren();
+  list.forEach(k=>{
+   const b=button(k==='ALL'?'All':k,()=>{change(k);shelf();Array.from(el(id).children).find(p=>p.textContent===b.textContent)?.focus();});
+   pressed(b,k===sel);box.append(b);
+  });
+ }
+ function shelf(){
+  const subjects=keys(rows.filter(r=>fits(r)).map(r=>r.subject));
+  if(!subjects.includes(topic))topic='All subjects';
+  filterBar('paths',['ALL','BUILD','GROW','LAUNCH'],lane,val=>{lane=val;topic='All subjects';});
+  filterBar('topics',['All subjects',...subjects],topic,val=>{topic=val;});
+  const shown=rows.filter(r=>fits(r)&&(topic==='All subjects'||topic===r.subject));
+  text('total',shown.length+(shown.length===1?' lesson':' lessons'));
+  const grid=el('grid');grid.replaceChildren();
+  for(const r of shown){
+   const b=button('',()=>enter(r,b),'tile '+r.lane.toLowerCase());
+   b.append(make('small',desc(r)),make('strong',r.title),make('span',r.aim),make('b','Open lesson →'));
+   grid.append(b);
+  }
+ }
+ function setPage(active){
+  el('shelf').hidden=active;el('room').hidden=!active;
+  el('paper').hidden=el('home').hidden=!active;
+ }
+ function home(){
+  current=null;marked.clear();setPage(false);el('printout').replaceChildren();
+  document.title='Spring 1 · Week 1 · Lesson boards';
+  const place=sourceTile&&sourceTile.isConnected?sourceTile:el('intro');
+  place.focus({preventScroll:true});place.scrollIntoView({block:'center'});
+ }
+ function enter(r,b=null){
+  sourceTile=b;current=r;stage=0;route=1;marked.clear();setPage(true);
+  document.title=r.title+' · Spring 1';
+  text('title',r.title);text('aim',r.aim);text('over',desc(r));
+  clues();step(0);
+ }
+ function clues(){
+  const box=el('clues');box.replaceChildren();
+  current.cards.forEach((card,i)=>{
+   const b=button('',()=>{if(marked.has(i))marked.delete(i);else marked.add(i);pressed(b,marked.has(i));});
+   b.append(make('strong',String(i+1)),make('span',card));pressed(b,marked.has(i));box.append(b);
+  });
+ }
+ function reveal(box,label,note){
+  const detail=make('div',note,'answer');detail.hidden=true;
+  const b=button(label,()=>{detail.hidden=!detail.hidden;b.textContent=detail.hidden?label:'Hide';b.setAttribute('aria-expanded',String(!detail.hidden));});
+  b.setAttribute('aria-expanded','false');box.append(b,detail);
+ }
+ function choice(box,q){
+  const list=make('div',undefined,'choices');
+  const reply=make('div',undefined,'answer');reply.setAttribute('role','status');
+  box.append(make('p',q[0]),list,reply);
+  [0,1].forEach(i=>{
+   const b=button(q[i+1],()=>{
+    Array.from(list.children).forEach((a,k)=>pressed(a,k===i));
+    reply.textContent=(i===q[4]?'That fits. ':'Look again. ')+q[3]+(i===q[4]?'':' Try the other choice when ready.');
+   });
+   pressed(b,false);list.append(b);
+  });
+  box.append(make('p','Think first. Point or say your reason before choosing.','small'));
+ }
+ function own(box){
+  const strip=make('div');strip.id='routes';strip.setAttribute('role','group');strip.setAttribute('aria-label','Choose support');
+  const note=make('p',undefined,'answer');note.setAttribute('role','status');
+  const pick=i=>{
+   route=i;Array.from(strip.children).forEach((a,k)=>pressed(a,k===i));
+   note.textContent=[current.help,'Use the clues to show how you reached your decision.',current.deepen][route];
+   printCard();
+  };
+  meet.forEach((m,i)=>strip.append(button(m,()=>pick(i))));
+  box.append(make('p',current.task),strip,note,make('p','Show one change after feedback. Use the same colour, the same page or your usual way.','small'));pick(route);
+ }
+ function step(i){
+  if(!current||i<0||i>7)return;
+  stage=i;const r=current,bar=el('stages'),box=el('body');
+  bar.replaceChildren();box.replaceChildren();
+  stages.forEach((label,k)=>{
+   const b=button((k+1)+' '+label,()=>step(k));if(k===stage)b.setAttribute('aria-current','step');bar.append(b);
+  });
+  text('time','STEP '+(stage+1)+' OF 8   ·   '+spans[stage]+' MIN');text('step',titles[stage]);
+  if(stage===0){box.append(make('p',r.arrive));reveal(box,'Joining now?','Choose one clue. Show what it tells you. '+r.aim);}
+  if(stage===1){box.append(make('p',r.start));reveal(box,'A first step',r.help);}
+  if(stage===2){box.append(make('p','What would you try first? Watch for the choice and the reason.'));reveal(box,'Show worked example',r.show);}
+  if(stage===3){box.append(make('p',r.join));reveal(box,'Compare with the model',r.show);}
+  if(stage===4)choice(box,r.hinge);
+  if(stage===5)own(box);
+  if(stage===6){box.append(make('p',r.review));reveal(box,'Check the aim',r.aim);}
+  if(stage===7){choice(box,r.exit);box.append(make('p','Finish with one thing to keep and one to practise.','small'));}
+  el('back').disabled=stage===0;text('next',stage===7?'Finish ✓':'Next →');
+  printCard();el('step').focus({preventScroll:true});window.scrollTo(0,0);
+ }
+ function printCard(){
+  const out=el('printout');out.replaceChildren();
+  if(!current)return;
+  const r=current;
+  out.append(make('p','Spring 1 · Week 1 · '+desc(r)),make('h1',r.title),make('p',r.aim),make('h2','Clues'));
+  const list=make('ol');r.cards.forEach(c=>list.append(make('li',c)));out.append(list);
+  for(const [title,detail] of [['Get started',r.start],['In your book',r.task],[meet[route],[r.help,'Show how the clues support your choice.',r.deepen][route]],['Review',r.review],['Before you finish',r.exit[0]+'   A. '+r.exit[1]+'   B. '+r.exit[2]]]){
+   const part=make('section');part.append(make('h2',title),make('p',detail));out.append(part);
+  }
+  out.append(make('p','You can point, say it, draw or write. You can pass.'));
+ }
+ el('home').addEventListener('click',home);
+ el('paper').addEventListener('click',()=>window.print());
+ el('back').addEventListener('click',()=>step(stage-1));
+ el('next').addEventListener('click',()=>stage===7?home():step(stage+1));
+ el('clear').addEventListener('click',()=>{marked.clear();clues();});
+ el('reset').addEventListener('click',()=>{lane='ALL';topic='All subjects';shelf();el('intro').focus();});
+ document.addEventListener('keydown',e=>{
+  if(!current||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(stage+(e.key==='ArrowRight'?1:-1));}
+  if(e.key==='Escape')home();
+ });
+ shelf();
+ const selected=new URL(document.URL).searchParams.get('lesson');
+ const found=rows.find(r=>r.code===selected);
+ if(found)enter(found);
+})();
+</script>
+</body>
+</html>
