@@ -301,8 +301,21 @@ async function run() {
         activities += await page.evaluate(exerciseBoard, code);
         if (examples.has(code)) {
           await exerciseTools(page, mark);
-          await exercisePrint(page, mark);
         }
+        await exercisePrint(page, mark);
+        mark('mobile layout');
+        await page.setViewportSize({width:390,height:844});
+        const overflow = await page.evaluate(() => {
+          const widths = [];
+          const tabs = [...document.querySelectorAll('nav.stages button')];
+          tabs.forEach((b, i) => {
+            b.click();
+            const excess = document.documentElement.scrollWidth - innerWidth;
+            if (excess > 1) widths.push([i+1, excess]);
+          });
+          return widths;
+        });
+        if (overflow.length) console.log('Width review ' + code + ' ' + JSON.stringify(overflow));
         mark('runtime');
         if (faults || network) throw Error();
       } catch (err) {
@@ -322,7 +335,7 @@ async function run() {
   if (failed) process.exitCode = 1;
   else console.log('PASS ' + codes.length + ' boards, ' + codes.length * 8 + ' stages, ' +
     activities + ' guided activities, ' + examples.size + ' toolbar sets, ' +
-    examples.size * 4 + ' print previews, no network requests or page errors.');
+    codes.length * 4 + ' print previews, no network requests or page errors.');
 }
 run().catch(() => {
   console.error('Could not run offline board checks. Check Chromium installation and root argument.');
