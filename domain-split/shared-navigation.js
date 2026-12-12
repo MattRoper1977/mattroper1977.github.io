@@ -224,40 +224,80 @@
   let cmdKind = '';
   let lastOpener = null;
 
+  const pupilPage = document.body.dataset.page === 'pupils' || /^\/for\/pupils(?:\/(?:index\.html)?)?$/.test(location.pathname);
+  const planning = /^https:\/\/github\.com\/mattroper1977\/Lessons\/tree\/main\/Planning\/(?:BUILD|GROW|LAUNCH)$/;
+  const archive = /^https:\/\/github\.com\/MattRoper1977\/Lessons\/raw\/[a-f0-9]{40}\/([^?#]+)$/;
+
+  function searchRoute(value, memberPath) {
+    if (typeof value !== 'string' || !value) return '';
+    try {
+      if (planning.test(value) && !memberPath && !pupilPage) return value;
+      const match = archive.exec(value);
+      const path = decodeURIComponent(match ? match[1] : value.split(/[?#]/, 1)[0]);
+      if (/[\\\x00-\x1f\x7f]/.test(decodeURIComponent(value)) || /[:%]|\/\/|(?:^|\/)\.{1,2}(?:\/|$)/.test(path)) return '';
+      if (match) {
+        if (path.startsWith('/') || (memberPath && path !== memberPath)) return '';
+        return value;
+      }
+      return !memberPath && value.startsWith('/') && new URL(value, location.origin).origin === location.origin ? value : '';
+    } catch (_) { return ''; }
+  }
+
+  function fallbackEntries() {
+    // The general hub and page anchors may include teacher-only resources.
+    if (pupilPage) return [];
+    const fallback = [];
+    const known = new Set();
+    const rows = window.MBM_HUB?.state?.rows;
+    if (Array.isArray(rows)) rows.forEach(r => {
+      const path = r._path || r.file || r.url;
+      if (!path) return;
+      const local = path.startsWith('/') || planning.test(path) ? path : '/Lessons/' + path;
+      const member = r.kind === 'pack' && r.files?.find(f => f.path === path);
+      const route = member?.download ? searchRoute(member.download, path) : searchRoute(local);
+      known.add(local);
+      if (!route || (planning.test(route) && r.type !== 'teacher')) return;
+      known.add(route);
+      fallback.push({
+        title: r.displayTitle || r.title || path,
+        route,
+        kind: r.kind === 'pack' ? 'packs' : 'lessons',
+        meta: [r.subject, r.halfTerm, r._tier].filter(Boolean).join(' · '),
+        hay: [r.displayTitle, r.title, r.subject, r.family, r.unit, r.halfTerm, ...(r.keywords || [])].join(' '),
+      });
+    });
+    document.querySelectorAll('main a[href]').forEach(a => {
+      const href = searchRoute(a.getAttribute('href'));
+      const text = (a.textContent || '').replace(/\s+/g, ' ').trim();
+      if (href.startsWith('/') && text && !known.has(href)) {
+        known.add(href);
+        fallback.push({ title: text, route: href, kind: 'tools', meta: href, hay: text + ' ' + href });
+      }
+    });
+    return fallback;
+  }
+
   function loadUnifiedEntries() {
     if (searchEntries) return Promise.resolve(searchEntries);
     if (searchLoading) return searchLoading;
-    searchLoading = fetch('/data/mbm-unified-search.json', { credentials: 'same-origin' })
+    // Use the existing reviewed pupil search feed, including its explicit
+    // audience decisions, instead of downloading the staff index here.
+    const source = pupilPage ? '/data/domain-catalogue.json' : '/data/mbm-unified-search.json';
+    searchLoading = fetch(source, { credentials: 'same-origin' })
       .then(res => (res.ok ? res.json() : Promise.reject()))
       .then(data => {
-        const list = Array.isArray(data.entries) ? data.entries : [];
-        searchEntries = list;
-        return searchEntries;
+        if (!pupilPage) return data.entries.filter(item => searchRoute(item?.route));
+        return data.pupils.filter(item => item?.safeForPupils === true && searchRoute(item.route)
+          && (item.route.startsWith('/') || data.externalRoutes?.includes(item.route))).map(item => ({
+          title: item.title, route: item.route, meta: item.subject,
+          kind: archive.test(item.route) ? 'packs' : 'lessons',
+          hay: [item.title, item.subject, item.description, ...(item.keywords || [])].join(' '),
+        }));
       })
-      .catch(() => {
-        const fallback = [];
-        if (window.MBM_HUB?.state?.rows) {
-          window.MBM_HUB.state.rows.forEach(r => {
-            if (r._path) {
-              fallback.push({
-                title: r.displayTitle || r.title || r._path,
-                route: '/Lessons/' + String(r._path).replace(/^\/+/, ''),
-                kind: r.kind === 'pack' ? 'packs' : 'lessons',
-                meta: [r.subject, r.halfTerm, r._tier].filter(Boolean).join(' · '),
-                hay: [r.displayTitle, r.title, r.subject, r.family, r.unit, r.halfTerm, ...(r.keywords || [])].join(' '),
-              });
-            }
-          });
-        }
-        document.querySelectorAll('main a[href]').forEach(a => {
-          const href = a.getAttribute('href') || '';
-          const text = (a.textContent || '').replace(/\s+/g, ' ').trim();
-          if (href.startsWith('/') && text) {
-            fallback.push({ title: text, route: href, kind: 'tools', meta: href, hay: text + ' ' + href });
-          }
-        });
-        searchEntries = fallback;
-        return searchEntries;
+      .catch(fallbackEntries)
+      .then(entries => {
+        searchEntries = entries;
+        return entries;
       });
     return searchLoading;
   }
@@ -295,13 +335,14 @@
       const q = (input.value || '').trim();
       const rows = (searchEntries || []).filter(item => (!cmdKind || item.kind === cmdKind) && tokensMatch(item.hay || (item.title + ' ' + item.meta), q));
       const shown = rows.slice(0, 12);
-      status.textContent = q ? `${rows.length} matches${rows.length > 12 ? ' (showing first 12)' : ''}` : `${rows.length} items indexed`;
+      status.textContent = !searchEntries?.length ? 'Quick find is unavailable. Please use the page search.' : q ? `${rows.length} matches${rows.length > 12 ? ' (showing first 12)' : ''}` : `${rows.length} items indexed`;
       listEl.replaceChildren();
       shown.forEach(item => {
         const li = document.createElement('li');
         li.className = 'edu-cmd-item';
         const a = document.createElement('a');
         a.href = item.route;
+        if (item.route.startsWith('https://')) a.rel = 'noreferrer external';
         const strong = document.createElement('strong');
         strong.textContent = item.title;
         const small = document.createElement('small');

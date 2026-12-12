@@ -49,6 +49,7 @@ async function chromeFocus(control,surface,label,redProof=false) {
     await check();
   }
 }
+const { checkQuickFind } = require('./check_quick_find.cjs');
 (async () => {
   const browser = await chromium.launch({ headless: true });
   try {
@@ -178,6 +179,12 @@ async function chromeFocus(control,surface,label,redProof=false) {
         }
         assert.deepEqual(pageErrors, [], 'No page errors: '+route);
         if (javaScriptEnabled) await page.screenshot({path:'audit-output/home-play-discovery/template-390-'+routes.indexOf(route)+'.png',animations:'disabled'});
+      }
+      // Exercise the search fixtures after the real screenshots. They
+      // navigate away from the page and deliberately change its content.
+      if (javaScriptEnabled) {
+        await checkQuickFind(page, origin);
+        assert.deepEqual(pageErrors, [], 'Quick find fixture page errors');
       }
       // Each run uses actual Tab/Enter. Plant exactly the original base/fragment
       // regression, then remove it and prove the same check green again.

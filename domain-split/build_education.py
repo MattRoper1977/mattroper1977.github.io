@@ -23,6 +23,8 @@ from primary_discovery import refresh as refresh_primary
 from usage_discovery import refresh as refresh_usage
 from shared_navigation import refresh as refresh_navigation
 from education_support import refresh as refresh_support
+from quick_find import ARCHIVE_BASE
+from education_publication_admission import GROW_PROJECTS, check_grow_project
 from education_policy import PLAY, MIGRATIONS, classifier, excluded_asset, filter_catalogue
 
 HERE = Path(__file__).resolve().parent
@@ -57,7 +59,6 @@ REVIEWED_ARCHIVE_DOCUMENTS = {
 # file to the repository download at the pinned commit. A listed file whose bytes are not the
 # recorded ones stops the build, so the download a page links is the file the record names.
 LESSONS_ARCHIVE = 'tools/catalogue/PUBLICATION_ARCHIVE.json'
-ARCHIVE_BASE = re.compile(r'https://github\.com/MattRoper1977/Lessons/raw/[0-9a-f]{40}/')
 
 def lessons_archive(root):
     record = Path(root) / LESSONS_ARCHIVE
@@ -71,7 +72,7 @@ def lessons_archive(root):
         p = Path(root) / relative
         if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != digest:
             raise ValueError('Archived file changed or missing; review before publication: ' + relative)
-    return files
+    return data
 
 
 def normal(value):
@@ -139,7 +140,7 @@ def self_test():
             except ValueError: return True
         control('um-4 (a): no archive record archives nothing', lessons_archive(root) == {})
         record(hashlib.sha256(b'archived').hexdigest())
-        control('um-4 (a): a listed file with its recorded bytes is archived', set(lessons_archive(root)) == {'a.pdf'})
+        control('um-4 (a): a listed file with its recorded bytes is archived', set(lessons_archive(root)['files']) == {'a.pdf'})
         record('0' * 64)
         control('um-4 (a): a listed file whose bytes differ is refused', refused())
         record(hashlib.sha256(b'archived').hexdigest(), 'https://github.com/MattRoper1977/Lessons/raw/main/')
@@ -345,17 +346,19 @@ def build(output, lessons, apps=None, allow_sparse=False):
     roots={'site':(ROOT,''),'lessons':(lessons,'/Lessons/')}
     if apps: roots['apps']=(apps,'/Matt-s-Apps-/')
     report={'status':'STAGED_NOT_LIVE','sources':{},'publications':{},'legacy_aliases':LEGACY,'education_preserved':EDUCATION_OVERRIDES,'missing_source_files':[]}
+    archive = lessons_archive(lessons)
     for name,(root,prefix) in roots.items():
         dest=output/('education-'+name)
         if dest.exists(): shutil.rmtree(dest)
         dest.mkdir(parents=True)
         report['sources'][name]=subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip()
         migrated=[]; copied=[]; changed=[]
-        archived=lessons_archive(root) if name == 'lessons' else {}
+        archived=archive.get('files', {}) if name == 'lessons' else {}
         for relative in tracked(root):
             if name == 'site' and relative in SITE_GENERATOR_INPUTS: continue
             if relative in archived: continue  # um-4 (a): kept in the repository, served from it
-            if not public_file(relative) or excluded_asset((prefix or '/')+relative):continue
+            grow_project = name == 'lessons' and relative in GROW_PROJECTS
+            if not (grow_project or public_file(relative)) or excluded_asset((prefix or '/')+relative):continue
             p=root/relative
             if not p.is_file():
                 report['missing_source_files'].append(name+':'+relative)
@@ -370,6 +373,10 @@ def build(output, lessons, apps=None, allow_sparse=False):
                         stub = decorate(target, stub)
                     write(dest,relative,stub);migrated.append(relative)
                 continue
+            if grow_project:
+                if p.is_symlink():
+                    raise ValueError('Unexpected linked Scratch project: '+relative)
+                check_grow_project(relative, p.read_bytes())
             if relative in REVIEWED_ARCHIVE_DOCUMENTS:
                 assert name == 'lessons' and hashlib.sha256(p.read_bytes()).hexdigest() == REVIEWED_ARCHIVE_DOCUMENTS[relative], 'Historical guidance changed; review before publication: '+relative
             target=dest/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,target);copied.append(relative)
@@ -475,75 +482,8 @@ def build(output, lessons, apps=None, allow_sparse=False):
         from education_chrome_correction import refresh as refresh_chrome_icons
         refresh_chrome_icons(output)
         report['support'] = refresh_support(output, lessons, ROOT)
-        unified = {}
-        try:
-            si = json.loads((output / 'education-site' / 'data' / 'mbm-search-index.json').read_text(encoding='utf8'))
-            for entry in si.get('entries', []):
-                route = str(entry.get('route') or '').strip()
-                if not route or is_game(route) or entry.get('category') == 'external' or entry.get('external'):
-                    continue
-                kind = 'packs' if 'pack' in str(entry.get('contentType', '')).lower() else ('tools' if route.startswith(('/tools/', '/Matt-s-Apps-/', '/uas/', '/asdan/', '/artsaward/', '/evidence-binder/')) else 'lessons')
-                unified[route] = {
-                    'title': str(entry.get('title') or route),
-                    'route': route,
-                    'kind': kind,
-                    'meta': ' · '.join(x for x in (entry.get('contentType'), entry.get('subject'), entry.get('year')) if x),
-                    'hay': ' '.join(str(x) for x in [entry.get('title', ''), entry.get('description', ''), entry.get('subject', ''), entry.get('family', ''), ' '.join(entry.get('keywords') or []), route]).lower(),
-                }
-        except OSError:
-            pass
-        try:
-            res_rows = json.loads((output / 'education-lessons' / 'resources.json').read_text(encoding='utf8'))
-            dt_path = output / 'education-lessons' / 'assets' / 'catalogue' / 'display-titles.json'
-            dt_entries = json.loads(dt_path.read_text(encoding='utf8')).get('entries', {}) if dt_path.is_file() else {}
-            pw_names = {'BUILD': 'BASE', 'GROW': 'TRACK', 'LAUNCH': 'SUMMIT'}
-            for r in res_rows:
-                fpath = str(r.get('file') or r.get('url') or '').strip()
-                if not fpath or is_game(fpath):
-                    continue
-                route = fpath if fpath.startswith('/') else '/Lessons/' + fpath.lstrip('/')
-                if is_game(route) or route in unified:
-                    continue
-                disp = dt_entries.get(fpath, {}).get('displayTitle') or r.get('displayTitle') or r.get('title') or fpath
-                pw_raw = str(r.get('pathway') or '')
-                for k, v in pw_names.items():
-                    if k in fpath.upper() or k in str(r.get('title', '')).upper():
-                        pw_raw = v
-                        break
-                unified[route] = {
-                    'title': str(disp),
-                    'route': route,
-                    'kind': 'packs' if r.get('kind') == 'pack' else 'lessons',
-                    'meta': ' · '.join(x for x in (r.get('subject'), r.get('halfTerm'), pw_raw) if x),
-                    'hay': ' '.join(str(x) for x in [disp, r.get('title', ''), r.get('subject', ''), r.get('family', ''), r.get('halfTerm', ''), r.get('unit', ''), r.get('desc', '') or r.get('description', ''), ' '.join(r.get('keywords') or []), pw_raw, fpath]).lower(),
-                }
-        except OSError:
-            pass
-        try:
-            ap = json.loads((output / 'education-apps' / 'apps.json').read_text(encoding='utf8'))
-            for sp in ap.get('spaces', []):
-                cat = sp.get('cat', '')
-                for item in sp.get('items', []):
-                    key = str(item.get('f') or '').strip()
-                    if not key:
-                        continue
-                    route = key if key.startswith(('http://', 'https://', '/')) else '/Matt-s-Apps-/' + key
-                    if is_game(route) or route in unified:
-                        continue
-                    name = item.get('n') or key
-                    desc = item.get('d') or ''
-                    unified[route] = {
-                        'title': str(name),
-                        'route': route,
-                        'kind': 'tools',
-                        'meta': cat,
-                        'hay': ' '.join([str(name), str(desc), str(cat), route]).lower(),
-                    }
-        except OSError:
-            pass
-        ordered = [unified[k] for k in sorted(unified)]
-        write(output / 'education-site', 'data/mbm-unified-search.json', json.dumps({'schema': 1, 'entries': ordered}, ensure_ascii=False) + '\n')
-        report['unified_search_count'] = len(ordered)
+        from quick_find import refresh as refresh_quick_find
+        report['unified_search_count'] = refresh_quick_find(output, archive, is_game)
     # Enrichment must never reintroduce excluded discovery records. Run after
     # every generator, including overlays, Apps, audiences and usage metadata.
     for name, (_, prefix) in roots.items():
