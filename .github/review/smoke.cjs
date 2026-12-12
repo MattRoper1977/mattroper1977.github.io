@@ -92,7 +92,7 @@ const file=f=>pathToFileURL(path.resolve(f)).href;
     await page.locator('#lcExample').click();
     const dialog=page.locator('#lcStaff'),board=page.locator('#lcBoard');
     const staff=name=>dialog.getByRole('button',{name,exact:true}).first();
-    assert((await dialog.locator('#lcMode').innerText()).includes('fictional'));
+    assert((await dialog.locator('#lcMode').textContent()).includes('fictional class'));
     await staff('One joins').click();
     await staff('18 minutes').click();
     const solo=staff('Working solo');if(await solo.isEnabled()&&await solo.getAttribute('aria-pressed')!=='true')await solo.click();

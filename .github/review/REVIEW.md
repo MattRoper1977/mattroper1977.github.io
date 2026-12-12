@@ -4,6 +4,14 @@ Start with Spring-1-Week-1.html. It is an independent, offline pupil board. Pick
 
 Apps/Open_Studio.html is a self-contained creative task. Choose a poster, a silent cue or a sightline. Keep an editable file for the maker. Use the finished copy for sharing. In Art or Design the help menu links to this brief.
 
+## Studio changes
+
+- In Photo Studio, download a transparent cut-out. In Comic Studio choose a panel, preview the cut-out, adjust its framing, and compare two captions.
+- Save an editable four-pattern file in Music Studio. Audio Studio keeps reversible edits and original samples in its private project. Use a finished WAV for sharing. A private project may contain trimmed or muted material.
+- Transfer a short preview from Animation Studio to Video Studio. Keep the media and voice takes alongside a saved timeline. The timeline contains editing decisions and source filenames. Reconnect the media before rendering.
+- Craft and Web have a one-change challenge. In Maker Lab try the Shadow Rig handover. The next maker changes a single setting. Record a decision only when both participants agree.
+- Stage uses numbered positions for a neutral projection. In Participation, only a confirmed classroom adjustment with carry permission and a review question can be transferred. Case notes stay private.
+
 ## The other files
 
 These folders contain review copies of changed sources for three repositories. A source folder by itself can be missing shared scripts, CSS, icons, catalogues or browser libraries. Use a clean browser profile with invented records to try the classroom tools. Do not import a live class, connect a school drive or reset a working installation to test them.
