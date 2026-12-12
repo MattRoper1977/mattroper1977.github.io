@@ -4,6 +4,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+from io import BytesIO
+from zipfile import BadZipFile, ZipFile
 import re
 from pathlib import Path, PurePosixPath
 
@@ -17,6 +19,59 @@ REVIEWED = {'.html', '.htm', '.js', '.mjs', '.wasm', '.svg', '.json', '.webmanif
 INERT = {'.png', '.jpg', '.jpeg', '.webp', '.gif', '.ico', '.woff', '.woff2', '.ttf',
          '.mp4', '.webm', '.mp3', '.wav', '.ogg', '.pdf', '.zip', '.docx', '.pptx', '.xlsx'}
 SPECIAL = {'.nojekyll', 'CNAME', 'LICENSE'}
+
+
+# Only the Scratch projects linked from the ten GROW Computing pages.
+# Lessons 0e5b5ca7f0c7c44d5c696c7b1a7df7b5821bc7e2. The normal SHA-256
+# publication registry still has to approve each exact path and digest.
+GROW_PROJECTS = {
+    'ICT/Teaching_Packs/GROW_Computing/Week_01/Scratch_Projects/W01_Start.sb3': 'b3dd4d4e510563251c3863ce7c1f1932d207c798',
+    'ICT/Teaching_Packs/GROW_Computing/Week_01/Teacher_Only/W01_Teacher_Model.sb3': 'a59c506e118be38923a33cafbb7dd3fc0faf2c6d',
+    'ICT/Teaching_Packs/GROW_Computing/Week_02/Scratch_Projects/W02_Bug_Hunt.sb3': '623e0af22d7e121775dcce8d2fd4e1fae5c0dffb',
+    'ICT/Teaching_Packs/GROW_Computing/Week_02/Scratch_Projects/W02_Recovery_Horizontal.sb3': '02fd5002ee33d5c388c5d5b6567582b089971b66',
+    'ICT/Teaching_Packs/GROW_Computing/Week_02/Scratch_Projects/W02_Start.sb3': 'fd8fa39df69ec7b82417e24a5822518effc13789',
+    'ICT/Teaching_Packs/GROW_Computing/Week_02/Teacher_Only/W02_Teacher_Model.sb3': '90e676e276406f9e49c7655c15e948f5811fb1a7',
+    'ICT/Teaching_Packs/GROW_Computing/Week_03/Scratch_Projects/W03_Blank.sb3': '81e4475b4e12c4c0bfac069177fcf324d47823ca',
+    'ICT/Teaching_Packs/GROW_Computing/Week_03/Teacher_Only/W03_Teacher_Model.sb3': '6316ff446fba7d231b387516fbd090001e9d2544',
+    'ICT/Teaching_Packs/GROW_Computing/Week_04/Scratch_Projects/W04_Bug_Hunt.sb3': '298713e69b223a44bc3af7f2a314110b31a8fe83',
+    'ICT/Teaching_Packs/GROW_Computing/Week_04/Scratch_Projects/W04_Recovery_No_Controls.sb3': '6316ff446fba7d231b387516fbd090001e9d2544',
+    'ICT/Teaching_Packs/GROW_Computing/Week_04/Teacher_Only/W04_Teacher_Model.sb3': '78490ce3b111df90a1934ca80044be07eebaf173',
+    'ICT/Teaching_Packs/GROW_Computing/Week_05/Scratch_Projects/W05_Bug_Hunt.sb3': '43def87dcf5d6f9c48ab1e2397c1762ae004d6a7',
+    'ICT/Teaching_Packs/GROW_Computing/Week_05/Scratch_Projects/W05_Recovery_Controls.sb3': '78490ce3b111df90a1934ca80044be07eebaf173',
+    'ICT/Teaching_Packs/GROW_Computing/Week_05/Teacher_Only/W05_Teacher_Model.sb3': '9408638090a125fe285836820b16b509bd23ec84',
+    'ICT/Teaching_Packs/GROW_Computing/Week_06/Scratch_Projects/W06_Bug_Hunt.sb3': '0dc7b646fb154a3e21054cb4cc288bdc98a6078e',
+    'ICT/Teaching_Packs/GROW_Computing/Week_06/Scratch_Projects/W06_Recovery_Collision.sb3': '9408638090a125fe285836820b16b509bd23ec84',
+    'ICT/Teaching_Packs/GROW_Computing/Week_06/Teacher_Only/W06_Teacher_Model.sb3': '05aebb9ebd544a57265be2f5d3a60c1c13304254',
+    'ICT/Teaching_Packs/GROW_Computing/Week_07/Scratch_Projects/W07_Bug_Hunt.sb3': 'f4837c40338769a87af705c596741ee7ef062db7',
+    'ICT/Teaching_Packs/GROW_Computing/Week_07/Scratch_Projects/W07_Recovery_Win.sb3': 'c03d0110badb722abb7eeccfef748b3b736b51c0',
+    'ICT/Teaching_Packs/GROW_Computing/Week_07/Teacher_Only/W07_Teacher_Model.sb3': '57568c5ca606701cb86a3d029c2c548140c88893',
+    'ICT/Teaching_Packs/GROW_Computing/Week_08/Scratch_Projects/W08_Bug_Hunt.sb3': '22b7fb0b6c6ffe01b58c387f3b7a5e67aca65f1a',
+    'ICT/Teaching_Packs/GROW_Computing/Week_08/Scratch_Projects/W08_Recovery_Challenge.sb3': '57568c5ca606701cb86a3d029c2c548140c88893',
+    'ICT/Teaching_Packs/GROW_Computing/Week_08/Teacher_Only/W08_Teacher_Model.sb3': '57568c5ca606701cb86a3d029c2c548140c88893',
+}
+
+
+def check_grow_project(relative, content):
+    """Check the tracked Git object before reading the contents of a Scratch archive."""
+    blob = hashlib.sha1(b'blob %d\0' % len(content) + content, usedforsecurity=False)
+    if GROW_PROJECTS.get(relative) != blob.hexdigest():
+        raise ValueError('Unreviewed GROW project or changed bytes: '+relative)
+    try:
+        with ZipFile(BytesIO(content)) as archive:
+            project = json.loads(archive.read('project.json'), object_pairs_hook=pairs)
+            assets = {item['md5ext'] for target in project['targets']
+                      for group in ('costumes', 'sounds') for item in target[group]}
+            names = archive.namelist()
+            if (not assets or project['extensions'] or len(names) != len(set(names))
+                    or set(names) != assets | {'project.json'}):
+                raise ValueError('Unexpected Scratch project members: '+relative)
+            for name in assets:
+                # Scratch uses the MD5 of each costume as its asset ID.
+                if (not re.fullmatch(r'[0-9a-f]{32}\.svg', name)
+                        or hashlib.md5(archive.read(name), usedforsecurity=False).hexdigest()+'.svg' != name):
+                    raise ValueError('Unexpected Scratch asset: '+relative)
+    except (BadZipFile, KeyError, TypeError) as exc:
+        raise ValueError('Invalid Scratch archive: '+relative) from exc
 
 
 def pairs(items):
@@ -46,7 +101,9 @@ def census(tree):
         relative = file.relative_to(tree).as_posix()
         valid_path(relative)
         suffix = file.suffix.lower()
-        if suffix not in REVIEWED | INERT and file.name not in SPECIAL:
+        if suffix == '.sb3' and tree.name == 'education-lessons' and relative in GROW_PROJECTS:
+            check_grow_project(relative, file.read_bytes())
+        elif suffix not in REVIEWED | INERT and file.name not in SPECIAL:
             raise ValueError('Unclassified publication file: '+str(file))
         # A suffix is not a safety boundary: scripts or data can be disguised
         # as media/native files. Every emitted path and byte needs approval.

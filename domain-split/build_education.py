@@ -24,6 +24,7 @@ from usage_discovery import refresh as refresh_usage
 from shared_navigation import refresh as refresh_navigation
 from education_support import refresh as refresh_support
 from quick_find import ARCHIVE_BASE
+from education_publication_admission import GROW_PROJECTS, check_grow_project
 from education_policy import PLAY, MIGRATIONS, classifier, excluded_asset, filter_catalogue
 
 HERE = Path(__file__).resolve().parent
@@ -356,7 +357,8 @@ def build(output, lessons, apps=None, allow_sparse=False):
         for relative in tracked(root):
             if name == 'site' and relative in SITE_GENERATOR_INPUTS: continue
             if relative in archived: continue  # um-4 (a): kept in the repository, served from it
-            if not public_file(relative) or excluded_asset((prefix or '/')+relative):continue
+            grow_project = name == 'lessons' and relative in GROW_PROJECTS
+            if not (grow_project or public_file(relative)) or excluded_asset((prefix or '/')+relative):continue
             p=root/relative
             if not p.is_file():
                 report['missing_source_files'].append(name+':'+relative)
@@ -371,6 +373,10 @@ def build(output, lessons, apps=None, allow_sparse=False):
                         stub = decorate(target, stub)
                     write(dest,relative,stub);migrated.append(relative)
                 continue
+            if grow_project:
+                if p.is_symlink():
+                    raise ValueError('Unexpected linked Scratch project: '+relative)
+                check_grow_project(relative, p.read_bytes())
             if relative in REVIEWED_ARCHIVE_DOCUMENTS:
                 assert name == 'lessons' and hashlib.sha256(p.read_bytes()).hexdigest() == REVIEWED_ARCHIVE_DOCUMENTS[relative], 'Historical guidance changed; review before publication: '+relative
             target=dest/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,target);copied.append(relative)

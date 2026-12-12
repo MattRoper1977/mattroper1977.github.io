@@ -49,47 +49,7 @@ async function chromeFocus(control,surface,label,redProof=false) {
     await check();
   }
 }
-async function checkQuickFind(page, origin) {
-  const file = 'Science/Teaching_Packs/Week One.pptx';
-  const download = 'https://github.com/MattRoper1977/Lessons/raw/' + 'a'.repeat(40) + '/' + file;
-  const plan = 'https://github.com/mattroper1977/Lessons/tree/main/Planning/BUILD';
-  const rows = [
-    { _path: file, title: 'Slides', kind: 'pack', files: [{ path: file, download }] },
-    { _path: plan, title: 'Weekly plans', type: 'teacher' },
-    { _path: 'lesson.html#start', title: 'Lesson' },
-    { _path: 'https://example.com/bad', title: 'Wrong host' },
-    { _path: 'bad.pptx', kind: 'pack', files: [{ path: 'bad.pptx', download }] },
-  ];
-  async function links() {
-    await page.keyboard.press('Control+k');
-    await page.waitForFunction(() => document.querySelector('#edu-cmd-status')?.textContent.includes('items indexed'));
-    return page.locator('#edu-cmd-list a').evaluateAll(as => as.map(a => a.href));
-  }
-  const unified = origin + '/data/mbm-unified-search.json';
-  await page.route(unified, route => route.fulfill({ json: { entries:
-    [download, plan, '/Lessons/lesson.html#start', '//example.com', 'javascript:bad', '/Lessons/https://example.com']
-      .map(route => ({ route, title: route })) } }));
-  await page.goto(origin + '/');
-  const expected = [encodeURI(download), plan, origin + '/Lessons/lesson.html#start'];
-  assert.deepEqual(await links(), expected, 'Quick find accepts only reviewed link forms');
-  await page.unroute(unified);
-  await page.route(unified, route => route.abort());
-  await page.goto(origin + '/');
-  await page.evaluate(rows => {
-    window.MBM_HUB = { state: { rows } };
-    document.querySelector('main').innerHTML = '<a href="//example.com/">Bad link</a>';
-  }, rows);
-  assert.deepEqual(await links(), expected, 'Offline hub uses the matching download and retains Planning');
-  await page.unroute(unified);
-  const domain = origin + '/data/domain-catalogue.json';
-  const lesson = { route: '/Lessons/lesson.html', title: 'Pupil lesson', safeForPupils: true };
-  await page.route(domain, route => route.fulfill({ json: {
-    education: [{ route: plan, title: 'Staff' }], pupils: [lesson, { route: plan, safeForPupils: false }],
-  } }));
-  await page.goto(origin + '/for/pupils/');
-  assert.deepEqual(await links(), [origin + lesson.route], 'Pupil Quick find keeps reviewed pupil routes only');
-  await page.unroute(domain);
-}
+const { checkQuickFind } = require('./check_quick_find.cjs');
 (async () => {
   const browser = await chromium.launch({ headless: true });
   try {
@@ -217,9 +177,14 @@ async function checkQuickFind(page, origin) {
           assert(!await page.locator(panel).isVisible());
           assert(await summary.evaluate(el => el === document.activeElement), 'Escape returns focus');
         }
-        if (javaScriptEnabled) await checkQuickFind(page, origin);
-      assert.deepEqual(pageErrors, [], 'No page errors: '+route);
+        assert.deepEqual(pageErrors, [], 'No page errors: '+route);
         if (javaScriptEnabled) await page.screenshot({path:'audit-output/home-play-discovery/template-390-'+routes.indexOf(route)+'.png',animations:'disabled'});
+      }
+      // Exercise the search fixtures after the real screenshots. They
+      // navigate away from the page and deliberately change its content.
+      if (javaScriptEnabled) {
+        await checkQuickFind(page, origin);
+        assert.deepEqual(pageErrors, [], 'Quick find fixture page errors');
       }
       // Each run uses actual Tab/Enter. Plant exactly the original base/fragment
       // regression, then remove it and prove the same check green again.
