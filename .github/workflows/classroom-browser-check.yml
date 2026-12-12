@@ -1,0 +1,82 @@
+name: Classroom candidate browser rehearsal
+on:
+  push:
+    branches: [review/classroom-browser-check-2027]
+permissions:
+  contents: read
+jobs:
+  classroom:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Site
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: Spring
+          ref: 0aa29689c5de71317285f9a44ed0a847414146b6
+          sparse-checkout: spring-1
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: MattRoper1977/Matt-s-Apps-
+          path: Apps
+          ref: b64c9fa8c78791fa4983b5158113cc32001575a0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: MattRoper1977/Lessons
+          path: Lessons
+          ref: df3d0ab0b1410b78d344822355d8b49e3cdc9d6e
+          sparse-checkout: |
+            kits/class_tools
+            Science/Build/v4_fieldops
+            Revision/Autumn_2_2026-27/Mock_week
+            data
+          persist-credentials: false
+      - name: Match every staged source to its reviewed file
+        run: |
+          python - <<'PY'
+          import json,hashlib,pathlib,shutil
+          from pathlib import Path
+          mf=Path('Site/.github/review/manifest.json')
+          spring=Path('Spring/spring-1/index.html')
+          assert hashlib.sha256(spring.read_bytes()).hexdigest()=='5edce63411014f57529f196d4aef9ed32b18b24256f70b1ac64041452273951e'
+          rows=json.loads(mf.read_text())
+          assert len(rows)==59
+          for x in rows:
+              assert x['area'] in {'Site','Apps','Lessons'}
+              rel=Path(x['path'])
+              assert not rel.is_absolute() and '..' not in rel.parts
+              src=Path(x['area'])/rel
+              assert src.resolve().is_relative_to(Path(x['area']).resolve())
+              assert hashlib.sha256(src.read_bytes()).hexdigest()==x['sha256'],str(rel)
+              dst=Path('Reviewed')/src
+              dst.parent.mkdir(exist_ok=True,parents=True)
+              shutil.copyfile(src,dst)
+          shutil.copyfile(mf,'Reviewed/manifest.json')
+          shutil.copyfile(mf.with_name('REVIEW.md'),'Reviewed/REVIEW.md')
+          shutil.copyfile(spring,'Reviewed/Spring-1-Week-1.html')
+          print(len(rows),'source files and the anonymous Spring board matched')
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser for the isolated profile
+        run: |
+          npm install --no-save --no-package-lock playwright@1.54.2
+          npx playwright install --with-deps chromium
+      - name: Check the pupil boards, editable projects, fresh classroom tools and A4 print
+        run: node Site/.github/review/smoke.cjs
+      - name: Check a playable studio brief on phone and laptop
+        if: ${{ !cancelled() }}
+        run: node Site/.github/review/open-studio.cjs Apps/Open_Studio.html
+      - name: Package reviewed source changes only
+        uses: actions/upload-artifact@v4
+        with:
+          name: Made_by_Matt_Classroom_Review
+          path: Reviewed/
+          retention-days: 30
+          if-no-files-found: error
