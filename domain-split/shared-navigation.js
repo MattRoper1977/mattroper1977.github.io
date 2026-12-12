@@ -139,6 +139,15 @@
 
   window.MBM_EDU_SEARCH = Object.freeze({ SYNONYMS, fuzzyWordMatch, tokensMatch });
 
+  // Only the subject catalogue needs navigation to the Site-owned boards.
+  if (location.pathname === '/Lessons/subject.html' && document.body.classList.contains('mbm-subject')) {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = '/spring-1/subject-boards.css';
+    const script = document.createElement('script');
+    script.src = '/spring-1/subject-boards.js';
+    document.head.append(css, script);
+  }
   const header = document.querySelector('[data-mbm-navigation="education"]');
   const menu = header?.querySelector('.mbm-unified-menu');
   if (!header || !menu) return;
