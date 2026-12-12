@@ -63,7 +63,7 @@ const file=f=>pathToFileURL(path.resolve(f)).href;
     const page=await b.newPage({acceptDownloads:true,viewport:{width:1366,height:768}});page.setDefaultTimeout(6500);
     const errors=[];page.on('pageerror',e=>errors.push(String(e)));await page.route('**/*',r=>/^https?:/.test(r.request().url())?r.abort():r.continue());
     const isArt=app==='Art',url=file('Apps/'+app+'_Studio.html');
-    await page.goto(url);await page.locator('#exportB').click();
+    await page.goto(url);if(!isArt)await page.click('#newGo');await page.locator('#exportB').click();
     const [dl]=await Promise.all([page.waitForEvent('download'),page.click(isArt?'#projectSave':'#saveProject')]);
     const data=fs.readFileSync(await dl.path());JSON.parse(data);assert(data.length>50);
     await page.reload();
