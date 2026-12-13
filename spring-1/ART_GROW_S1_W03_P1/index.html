@@ -1,0 +1,1656 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; frame-src 'self' about:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Plan for a visible setback · TRACK · Spring 1 · Made by Matt</title>
+<style>
+
+:root{
+  --bg:#f4f2ec;--paper:#fffef9;--panel:#f8f6f0;--ink:#16222d;--soft:#485866;--line:#d2d8de;
+  --ac:#633f68;--ac-soft:#f0e8ec;--ac-dark:#412447;
+  --ac2:#243b55;--ac2-soft:#e8eef5;--hdr:#1a2938;
+  --ok:#1b6e49;--ok-soft:#e6f5ed;--warn:#9c5a12;--warn-soft:#fef4e2;--err:#a5352e;--err-soft:#fdeceb;
+  --radius:14px;--shadow:0 3px 14px rgba(18,30,42,.07);
+  --fs-base:16px;--fs-lead:18px;
+}
+body[data-tint="cream"]{--bg:#efe6cf;--paper:#fff9e6;--panel:#f7eed6;}
+body[data-tint="sage"]{--bg:#dfe9e1;--paper:#f2f8f3;--panel:#e5f0e7;}
+body[data-tint="blue"]{--bg:#dee9f2;--paper:#f2f8fc;--panel:#e4eff7;}
+body[data-size="lg"]{--fs-base:19.5px;--fs-lead:22px;}
+body[data-size="lg"] .qtxt,body[data-size="lg"] .opt-btn,body[data-size="lg"] .card-body{font-size:20px;line-height:1.36;}
+body[data-size="lg"] .stage-head h1{font-size:clamp(26px,2.8vw,36px);}
+body[data-motion="off"] *,body[data-motion="off"] *::before,body[data-motion="off"] *::after{animation:none!important;transition:none!important;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;}}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:400 var(--fs-base)/1.45 'Segoe UI',system-ui,-apple-system,Arial,sans-serif;overflow-x:hidden;}
+button{font:inherit;color:inherit;cursor:pointer;}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c97a16;outline-offset:2px;}
+[hidden]{display:none!important;}
+body.noteach .teach-only{display:none!important;}
+body.focus-mode .stage-bar,body.focus-mode .lo-drawer{display:none!important;}
+
+/* TOP STUDIO CHROME */
+header.topbar{position:sticky;top:0;z-index:40;background:var(--hdr);color:#f4f7f9;display:flex;align-items:center;gap:10px;padding:7px 14px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.12);}
+header.topbar a{color:#d8e6ef;text-decoration:none;font-size:13px;font-weight:700;padding:4px 8px;border-radius:7px;border:1px solid rgba(255,255,255,.22);white-space:nowrap;}
+header.topbar a:hover{background:rgba(255,255,255,.12);color:#fff;}
+.brand-sep{width:1px;height:20px;background:rgba(255,255,255,.26);}
+.brand{font-size:13.5px;font-weight:800;letter-spacing:.02em;color:#f4d892;white-space:nowrap;}
+.ttl-wrap{display:flex;flex-direction:column;min-width:160px;flex:1 1 210px;}
+.ttl-wrap .ttl{font-size:15.5px;font-weight:800;line-height:1.15;color:#fff;}
+.ttl-wrap .meta{font-size:12px;color:#c2d4e0;line-height:1.2;}
+.top-tools{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.tbtn,#mbmPkBtn{background:rgba(255,255,255,.11);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:5px 9px;font-size:12.5px;font-weight:700;white-space:nowrap;line-height:1.2;}
+.tbtn:hover,#mbmPkBtn:hover{background:rgba(255,255,255,.22);}
+.tbtn.on{background:#f4d892;color:#14202b;border-color:#f4d892;}
+.tbtn.accent-btn{background:var(--ac);border-color:rgba(255,255,255,.35);color:#fff;}
+.tbtn.accent-btn:hover{filter:brightness(1.12);}
+.tbtn.timer{background:rgba(244,216,146,.18);border-color:#f4d892;color:#fce6ab;font-variant-numeric:tabular-nums;min-width:74px;}
+.timer-bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:#f4d892;transition:width .25s linear;}
+
+/* DISPLAY POPOVER */
+.disp-pop{position:fixed;top:52px;right:14px;z-index:80;width:min(360px,calc(100vw - 24px));background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 14px 36px rgba(15,25,35,.22);padding:14px;display:none;flex-direction:column;gap:11px;}
+.disp-pop.open{display:flex;}
+.disp-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+.disp-row b{width:100%;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);}
+.disp-row button{background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:5px 10px;font-size:13px;font-weight:700;}
+.disp-row button.on{background:var(--ac);color:#fff;border-color:var(--ac);}
+
+/* STAGE NAV BAR */
+.stage-bar{background:#e9e7df;border-bottom:1px solid var(--line);padding:6px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+nav.stages{display:flex;gap:4px;flex:1;flex-wrap:wrap;}
+nav.stages button{flex:1 1 88px;background:var(--paper);border:1.5px solid var(--line);border-radius:9px;padding:5px 7px;text-align:left;display:flex;flex-direction:column;gap:1px;line-height:1.15;transition:transform .12s,border-color .15s;}
+nav.stages button span{font-size:13px;font-weight:800;color:var(--ink);}
+nav.stages button small{font-size:11px;color:var(--soft);font-weight:600;}
+nav.stages button.on{background:var(--ac);border-color:var(--ac-dark);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);}
+nav.stages button.on span,nav.stages button.on small{color:#fff;}
+.lo-toggle{background:var(--paper);border:1.5px solid var(--ac);color:var(--ac-dark);border-radius:9px;padding:6px 11px;font-size:12.5px;font-weight:800;white-space:nowrap;}
+
+/* COLLAPSIBLE OBJECTIVE & I CAN DRAWER */
+.lo-drawer{background:var(--paper);border-bottom:1px solid var(--line);padding:0 16px;max-height:0;overflow:hidden;transition:max-height .22s ease,padding .22s ease;}
+.lo-drawer.open{max-height:240px;padding:9px 16px 11px;}
+.lo-drawer .obj{font-size:14.5px;margin-bottom:6px;}
+.lo-drawer .obj b{display:inline-block;background:var(--ac-soft);color:var(--ac-dark);padding:2px 8px;border-radius:6px;margin-right:8px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;}
+.lo-drawer .sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px;}
+.lo-drawer .sc label{display:flex;align-items:flex-start;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:13.5px;cursor:pointer;}
+.lo-drawer .sc input{margin-top:3px;accent-color:var(--ok);width:16px;height:16px;flex:none;}
+
+/* PERSISTENT RULE RAIL */
+.rule-rail{background:linear-gradient(90deg,var(--ac-dark),var(--hdr));color:#fff;padding:7px 14px;display:none;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:2px solid #f4d892;}
+.rule-rail.show{display:flex;}
+.rule-rail .rr-tag{background:#f4d892;color:#14202b;font-size:11.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:6px;white-space:nowrap;}
+.rule-rail .rr-steps{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:1;}
+.rule-rail .rr-step{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:3px 9px;font-size:13px;font-weight:700;color:#e9f1f5;transition:all .18s;}
+.rule-rail .rr-step.active{background:#f4d892;color:#14202b;border-color:#fff;transform:translateY(-1px);box-shadow:0 2px 8px rgba(0,0,0,.22);}
+.rule-rail .rr-arrow{color:#f4d892;font-weight:900;font-size:13px;}
+
+/* MAIN STAGE CONTAINER */
+main.deck{max-width:1360px;margin:0 auto;padding:12px 14px 28px;}
+section.screen{display:none;}
+section.screen.on{display:block;animation:fadeSlide .18s ease-out;}
+@keyframes fadeSlide{from{opacity:.5;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+.stage-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+.stage-head .sh-left{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+.stage-head h1{margin:0;font-size:clamp(21px,2.2vw,28px);font-weight:850;letter-spacing:-.02em;color:var(--ink);}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--ac-soft);color:var(--ac-dark);border:1px solid rgba(0,0,0,.08);}
+.pill.muted{background:#eaecef;color:var(--soft);}
+.pill.gold{background:var(--warn-soft);color:var(--warn);border-color:#e8c486;}
+.pill.ok{background:var(--ok-soft);color:var(--ok);border-color:#9dd1b5;}
+.sh-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.next-btn,.mini-btn{border-radius:9px;padding:6px 12px;font-size:13.5px;font-weight:800;border:1.5px solid var(--ac);background:var(--ac);color:#fff;}
+.next-btn:hover{filter:brightness(1.08);}
+.mini-btn{background:var(--paper);color:var(--ac-dark);border-color:var(--line);}
+.mini-btn:hover{border-color:var(--ac);background:var(--ac-soft);}
+.mini-btn.on{background:var(--ac);color:#fff;border-color:var(--ac);}
+.mini-btn.gold{background:var(--warn-soft);color:var(--warn);border-color:#deb771;}
+.mini-btn.gold.on{background:var(--warn);color:#fff;border-color:var(--warn);}
+
+.bridge-bar{background:var(--ac-soft);border-left:4px solid var(--ac);border-radius:0 10px 10px 0;padding:7px 12px;font-size:14.5px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.bridge-bar b{color:var(--ac-dark);}
+
+/* 2-COLUMN WORKSPACE GRID */
+.grid2{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1.08fr);gap:13px;align-items:start;}
+@media (max-width:960px){.grid2{grid-template-columns:1fr;}}
+
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:13px 15px;}
+.card + .card{margin-top:10px;}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);}
+.card-head h2,.card-head h3{margin:0;font-size:16px;font-weight:800;color:var(--ink);}
+
+.stage-canvas{background:#faf9f5;border:1.5px solid var(--line);border-radius:11px;overflow:hidden;position:relative;}
+.stage-canvas svg{display:block;width:100%;height:auto;max-height:365px;}
+.canvas-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;font-size:12.5px;color:var(--soft);flex-wrap:wrap;}
+
+/* CHUNKED DO-NOW STEPPER */
+.donow{background:var(--panel);border:1.5px solid var(--line);border-radius:11px;padding:9px 12px;margin-bottom:10px;}
+.donow-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;}
+.donow-top b{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ac-dark);}
+.donow ol{margin:0;padding-left:20px;font-size:14.5px;}
+.donow ol li{margin:2px 0;transition:opacity .15s;}
+.donow ol li.dim{opacity:.38;}
+.donow ol li.cur{font-weight:750;color:var(--ink);}
+.pnext{background:var(--ac-soft);color:var(--ac-dark);border:1.5px solid var(--ac);border-radius:7px;padding:3px 10px;font-size:12.5px;font-weight:800;}
+
+/* ZERO-STIGMA OPEN CATCH-UP CARD */
+.catch-card{background:linear-gradient(180deg,#fffdf5,#f9f5e6);border:1.5px solid #dec183;border-left:5px solid var(--warn);border-radius:11px;padding:10px 12px;margin-top:10px;}
+.catch-card .cc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;flex-wrap:wrap;}
+.catch-card h3{margin:0;font-size:14.5px;font-weight:850;color:var(--warn);}
+.catch-card ul{margin:0;padding-left:18px;font-size:14px;}
+.catch-card li{margin:3px 0;}
+.catch-card.covered ul{filter:blur(7px);user-select:none;opacity:.45;}
+.catch-card .cc-foot{margin-top:6px;font-size:13px;color:var(--soft);font-weight:650;}
+
+/* RECALL & QUESTION ROWS */
+.qrow{background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:8px 11px;margin-bottom:7px;}
+.qrow.lead{background:var(--ac-soft);border-color:var(--ac);}
+.qrow .qtop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+.qrow .qnum{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:6px;background:var(--ac);color:#fff;font-size:12.5px;font-weight:800;flex:none;margin-top:1px;}
+.qrow.lead .qnum{padding:0 7px;background:var(--warn);}
+.qrow .qtxt{flex:1;font-size:15px;font-weight:650;}
+.rbtn{background:var(--paper);border:1.5px solid var(--ac);color:var(--ac-dark);border-radius:7px;padding:3px 9px;font-size:12.5px;font-weight:800;flex:none;}
+.qrow .clue{display:none;margin-top:6px;padding:5px 9px;border-radius:7px;background:#fef8e7;border:1px dashed #d5aa52;font-size:13.5px;color:#6c430c;}
+.show-clues .qrow .clue{display:block;}
+.qrow .ans{display:none;margin-top:6px;padding:6px 9px;border-radius:7px;background:var(--ok-soft);border:1px solid #96cdb0;font-size:14px;font-weight:700;color:#114a30;}
+.qrow.shown .ans{display:block;}
+
+/* BOOK FRAME & TIER SWITCHER */
+.book-frame{background:#fffdf6;border:2px dashed #8da89d;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14.5px;}
+.book-frame b{color:var(--ac-dark);font-size:12px;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:3px;}
+.tier-switch{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;}
+.tier-switch button{border:1.5px solid var(--line);background:var(--panel);border-radius:7px;padding:3px 9px;font-size:12.5px;font-weight:800;}
+.tier-switch button.on{background:var(--ac);color:#fff;border-color:var(--ac);}
+.stretch-box{display:none;margin-top:8px;background:linear-gradient(135deg,#f6f1fc,#edf5fb);border:1.5px solid #9d8cc9;border-left:5px solid #5c4596;border-radius:10px;padding:9px 12px;font-size:14px;}
+.stretch-box.show{display:block;}
+.stretch-box b{color:#493382;}
+
+/* STARTER NON-DESTRUCTIVE OPTIONS + TALLY */
+.opt-list{display:flex;flex-direction:column;gap:7px;margin:8px 0;}
+.opt-btn{width:100%;text-align:left;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;font-size:15px;font-weight:650;display:flex;flex-direction:column;gap:4px;transition:border-color .15s,background .15s;}
+.opt-btn:hover{border-color:var(--ac);}
+.opt-btn.picked-ok{background:var(--ok-soft);border-color:var(--ok);}
+.opt-btn.picked-no{background:var(--err-soft);border-color:var(--err);}
+.opt-btn .opt-why{display:none;font-size:13.5px;font-weight:600;padding-top:4px;border-top:1px dashed rgba(0,0,0,.12);}
+.opt-btn.show-why .opt-why{display:block;}
+.opt-btn.picked-ok .opt-why{color:#124d33;}
+.opt-btn.picked-no .opt-why{color:#7e241f;}
+.tally-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;padding:6px 10px;background:var(--panel);border-radius:9px;border:1px solid var(--line);font-size:13px;}
+.tally-bar button{background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:3px 9px;font-weight:800;font-size:13px;}
+
+/* INTERACTIVE I DO TABS & FADED COLUMNS */
+.tabs-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px;}
+.tab-btn{background:var(--panel);border:1.5px solid var(--line);border-radius:9px;padding:6px 11px;font-size:13.5px;font-weight:800;}
+.tab-btn.on{background:var(--ac);color:#fff;border-color:var(--ac-dark);}
+.ido-panel{display:none;}
+.ido-panel.on{display:block;}
+.wo{background:#fffdf6;border:2px dashed #7b93a8;border-radius:9px;padding:7px 11px;margin:6px 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.wo .wl{font-weight:800;color:var(--ac-dark);font-size:13.5px;}
+.wo .wa{display:none;font-weight:750;color:#114a30;background:var(--ok-soft);padding:3px 9px;border-radius:6px;font-size:14px;}
+.wo .wp{font-size:12.5px;color:var(--soft);font-style:italic;}
+.wo.shown{border-style:solid;border-color:var(--ok);background:#f6fcf8;}
+.wo.shown .wa{display:inline-block;}
+.wo.shown .wp{display:none;}
+.analogy-box{display:none;margin-top:8px;background:#f3f0fa;border:1.5px solid #b5a4dc;border-left:4px solid #5d4596;border-radius:9px;padding:8px 11px;font-size:14px;}
+.analogy-box.show{display:block;}
+
+/* PEN SPACE OVERLAY */
+.pen-pad{display:none;margin-top:8px;min-height:112px;border-radius:10px;border:2px solid var(--ac);background:repeating-linear-gradient(#fffef9,#fffef9 31px,#cfd9df 32px);padding:8px 12px;position:relative;}
+.pen-pad.show{display:block;}
+.pen-pad small{position:absolute;top:5px;right:10px;font-size:11.5px;font-weight:800;color:var(--soft);background:#fffef9;padding:1px 6px;border-radius:4px;}
+
+/* WE DO INTERACTIVE ITEMS & ROUTING */
+.wd-item{background:var(--panel);border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;margin-bottom:8px;transition:border-color .15s;}
+.wd-item.active{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac-soft);}
+.wd-item.solved{border-color:var(--ok);background:#f5fbf7;}
+.wd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;flex-wrap:wrap;}
+.wd-code{background:var(--ac-dark);color:#fff;font-size:12.5px;font-weight:850;padding:2px 8px;border-radius:6px;}
+.wd-trap{background:var(--warn-soft);color:var(--warn);border:1px solid #e0b96e;font-size:11.5px;font-weight:850;padding:2px 8px;border-radius:6px;}
+.wd-text{font-size:15px;font-weight:650;margin:4px 0 7px;}
+.wd-clue{display:none;background:#fef8e7;border:1px dashed #d5aa52;border-radius:7px;padding:5px 9px;font-size:13.5px;color:#6c430c;margin-bottom:7px;}
+.wd-clue.show{display:block;}
+.wd-choices{display:flex;gap:6px;flex-wrap:wrap;}
+.wd-btn{flex:1 1 110px;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13.5px;font-weight:800;text-align:center;}
+.wd-btn:hover{border-color:var(--ac);background:var(--ac-soft);}
+.wd-btn.right{background:var(--ok);color:#fff;border-color:var(--ok);}
+.wd-btn.wrong{background:var(--err-soft);color:var(--err);border-color:var(--err);}
+.wd-fb{display:none;margin-top:7px;padding:7px 10px;border-radius:8px;font-size:13.5px;font-weight:650;}
+.wd-fb.show{display:block;}
+.wd-fb.ok{background:var(--ok-soft);color:#114a30;border:1px solid #92cab0;}
+.wd-fb.no{background:var(--err-soft);color:#7a221d;border:1px solid #e2a29d;}
+
+/* PARALLEL RECHECK PANEL */
+.parallel-box{display:none;margin-top:9px;background:#f4f0fb;border:1.5px solid #9b88c9;border-left:5px solid #594192;border-radius:11px;padding:10px 13px;}
+.parallel-box.show{display:block;}
+.parallel-box h4{margin:0 0 5px;font-size:15px;color:#452f7d;}
+
+/* SELF-CHECK STRIP */
+.self-check{background:linear-gradient(90deg,#edf6f2,#f7f5ea);border:1.5px solid #96b9ab;border-radius:11px;padding:9px 12px;margin-top:9px;}
+.self-check b{color:var(--ac-dark);display:block;margin-bottom:4px;font-size:14px;}
+.sc-routes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:13px;}
+.sc-routes div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 8px;}
+
+/* MY TASK CHUNKED TIERS + INSPECTOR */
+.tier-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;}
+@media (max-width:1050px){.tier-grid{grid-template-columns:1fr;}}
+.tcol{background:var(--paper);border:1.5px solid var(--line);border-radius:11px;padding:10px 11px;display:flex;flex-direction:column;gap:7px;}
+.tcol.sup{border-top:4px solid #2563a6;}
+.tcol.ind{border-top:4px solid var(--ac);}
+.tcol.asp{border-top:4px solid #6b459e;}
+.tcol h3{margin:0;font-size:15px;font-weight:850;display:flex;align-items:center;justify-content:space-between;}
+.tbox{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13.8px;}
+.tbox.hide-box{display:none;}
+.tbox .tb-title{font-weight:850;color:var(--ac-dark);margin-bottom:4px;font-size:14px;}
+.tbox ul{margin:0 0 6px;padding-left:17px;}
+.tbox li{margin:2px 0;}
+.tbox .tb-frame{background:#fffdf6;border:1.5px dashed #8da89d;border-radius:7px;padding:5px 8px;margin:5px 0;font-size:13.2px;}
+.tbox .tb-check{font-size:12.8px;font-weight:750;color:var(--ok);margin-top:4px;}
+.tbox details{margin-top:5px;font-size:12.8px;color:var(--soft);}
+.tbox summary{cursor:pointer;font-weight:750;color:var(--ac-dark);}
+
+.ref-inspector{background:var(--panel);border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;margin-top:10px;}
+.ref-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;}
+.ref-tab{background:var(--paper);border:1.5px solid var(--line);border-radius:7px;padding:4px 9px;font-size:13px;font-weight:800;}
+.ref-tab.on{background:var(--ac);color:#fff;border-color:var(--ac);}
+.ref-pane{display:none;font-size:14px;}
+.ref-pane.on{display:block;}
+.ref-reply{display:none;margin-top:7px;padding:7px 10px;background:var(--ok-soft);border:1px solid #92cab0;border-radius:8px;font-size:13.5px;}
+.ref-reply.show{display:block;}
+
+/* EXIT CRITERIA + NEXT STEP+ LIVE EDIT + VOICE */
+.mark-pts{display:none;margin-top:8px;}
+.mark-pts.show{display:block;}
+.mark-pt{display:flex;gap:8px;align-items:flex-start;background:var(--ok-soft);border:1px solid #96cdb0;border-radius:8px;padding:6px 10px;margin-bottom:5px;font-size:14px;}
+.mark-pt b{background:var(--ok);color:#fff;font-size:12px;padding:1px 7px;border-radius:5px;flex:none;}
+.ns-edit-strip{background:linear-gradient(135deg,#fff9e8,#f5f0fc);border:1.5px solid #c9a65d;border-left:5px solid var(--warn);border-radius:11px;padding:10px 12px;margin-top:10px;font-size:14px;}
+.ns-edit-strip h4{margin:0 0 4px;font-size:14.5px;color:var(--warn);}
+.help-strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding:7px 10px;background:var(--panel);border-radius:9px;border:1px solid var(--line);font-size:13.5px;}
+.help-pill{border:1.5px solid var(--ac);background:var(--paper);color:var(--ac-dark);border-radius:7px;padding:2px 10px;font-weight:850;}
+.voice-box{background:var(--ac-soft);border:1.5px solid var(--ac);border-radius:11px;padding:10px 12px;margin-top:10px;}
+.voice-box h4{margin:0 0 6px;font-size:14.5px;color:var(--ac-dark);}
+.voice-btns{display:flex;gap:7px;flex-wrap:wrap;}
+.voice-btns button{background:var(--paper);border:1.5px solid var(--ac);color:var(--ac-dark);border-radius:8px;padding:6px 11px;font-size:13.5px;font-weight:800;}
+.voice-out{margin-top:7px;font-size:13.5px;font-weight:750;color:var(--ink);}
+
+.teach-note{background:#f4eef9;border:1.5px solid #c6b3dc;border-left:4px solid #5f428c;border-radius:9px;padding:8px 11px;margin-top:9px;font-size:13.5px;color:#2f2247;}
+.teach-note b{color:#4e317a;}
+.late-tip{font-size:13px;color:var(--soft);margin-top:6px;padding:5px 9px;background:var(--panel);border-radius:7px;border:1px dashed var(--line);}
+
+/* MODALS (DESK REF, ENLARGE, TYPE PAD, NEXT STEP+ STUDIO, TEACHER PLAYBOOK) */
+dialog.aaa-dlg{width:min(880px,95vw);max-height:90vh;overflow:auto;border:1.5px solid var(--line);border-radius:15px;background:var(--paper);color:var(--ink);padding:0;box-shadow:0 20px 60px rgba(10,20,30,.32);}
+dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 18px;background:var(--hdr);color:#fff;position:sticky;top:0;z-index:2;}
+.dlg-head h2{margin:0;font-size:20px;font-weight:800;}
+.dlg-close{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.32);border-radius:8px;padding:5px 12px;font-weight:800;font-size:13.5px;}
+.dlg-body{padding:16px 18px;}
+.dict-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;}
+.dict-item{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:14px;}
+.dict-item b{display:block;color:var(--ac-dark);font-size:15px;margin-bottom:2px;}
+
+/* NEXT STEP & NEXT STEP PLUS STUDIO */
+.ns-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:9px;margin:10px 0;}
+.ns-pick{text-align:left;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;display:flex;flex-direction:column;gap:4px;}
+.ns-pick:hover{border-color:var(--ac);background:var(--ac-soft);}
+.ns-pick strong{font-size:15px;color:var(--ac-dark);}
+.ns-pick span{font-size:13.5px;color:var(--soft);}
+.ns-block{background:var(--panel);border-left:5px solid var(--ac);border-radius:0 10px 10px 0;padding:12px 15px;margin:10px 0;font-size:16px;}
+.ns-block.counter{background:var(--warn-soft);border-left-color:var(--warn);}
+.ns-block.ans{background:var(--ok-soft);border-left-color:var(--ok);}
+.ns-block h3{margin:0 0 5px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);}
+.ns-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.type-area{width:100%;min-height:170px;border:1.5px solid var(--line);border-radius:10px;padding:12px;font:500 17px/1.45 inherit;background:#fffef9;color:var(--ink);resize:vertical;}
+
+/* INDIVIDUAL-PUPIL-ADAPTED PRINT STUDIO (#ldPackDialog + #ldPrint) */
+#ldPackDialog{width:min(680px,95vw);max-height:90vh;overflow:auto;border:1.5px solid var(--line);border-radius:15px;background:var(--paper);color:var(--ink);padding:0;box-shadow:0 20px 60px rgba(10,20,30,.32);}
+#ldPackDialog::backdrop{background:rgba(14,24,34,.62);}
+#ldPackDialog .pack-body{padding:16px 18px;}
+#ldPackDialog fieldset{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;}
+#ldPackDialog legend{font-weight:800;color:var(--ac-dark);padding:0 6px;font-size:14px;}
+#ldPackDialog .ld-routes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;}
+#ldPackDialog label{display:block;font-size:14px;margin:4px 0;}
+#ldPackDialog input[type="number"],#ldPackDialog select{width:100%;padding:6px 8px;border:1.5px solid var(--line);border-radius:7px;font:inherit;margin-top:3px;background:#fff;}
+#ldPackDialog .ld-controls{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;}
+#ldPackDialog .ld-controls button{background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:7px 11px;font-size:13.5px;font-weight:800;color:var(--ink);}
+#ldPackDialog .ld-controls button.ld-primary{background:var(--ac);border-color:var(--ac);color:#fff;}
+#ldPackDialog .ld-controls button:hover{border-color:var(--ac);}
+#ldPackDialog .ld-status{font-size:13.5px;color:var(--ac-dark);font-weight:700;min-height:1.3em;margin:6px 0;}
+#ldPrint,#runsheet{display:none;}
+
+/* PRINT STYLES FOR BOTH #ldPrint (PUPIL PACKS / STAFF MATRIX) AND #runsheet */
+@media print{
+  @page{size:A4 portrait;margin:13mm;}
+  body.ld-printing > *:not(#ldPrint){display:none!important;}
+  body.ld-printing #ldPrint{display:block!important;background:#fff;color:#14222c;}
+  body.runsheet-printing > *:not(#runsheet){display:none!important;}
+  body.runsheet-printing #runsheet{display:block!important;background:#fff;color:#14222c;font:10.5pt/1.35 Arial,sans-serif;}
+  .noprint{display:none!important;}
+  #ldPrint .ld-sheet{font:12pt/1.34 Arial,sans-serif;color:#15242e;break-after:page;page-break-after:always;padding:0;margin:0;}
+  #ldPrint .ld-sheet:last-child{break-after:auto;page-break-after:auto;}
+  #ldPrint .ld-sheet.ld-large{font-size:15pt;line-height:1.26;}
+  #ldPrint .ld-sheet.ld-cream{background:#fff7dc;padding:3mm 4mm;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+  #ldPrint .ld-sheet.ld-blue{background:#e8f3fb;padding:3mm 4mm;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+  #ldPrint .ld-sheet.ld-pink{background:#fceef4;padding:3mm 4mm;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+  #ldPrint .ld-sheet.ld-sage{background:#e8f4ea;padding:3mm 4mm;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+  #ldPrint .ld-topline{border-top:3px solid #22324d;padding-top:2mm;font-size:9.5pt;font-weight:700;color:#2c4355;letter-spacing:.02em;}
+  #ldPrint h1{font-size:21pt;margin:2mm 0 1mm;color:#162433;}
+  #ldPrint h2{font-size:14pt;margin:3.5mm 0 1.2mm;color:#174f52;break-after:avoid;}
+  #ldPrint h3{font-size:12pt;margin:0 0 1mm;color:#1e3545;break-after:avoid;}
+  #ldPrint p{margin:1mm 0;}
+  #ldPrint .ld-meta{font-size:10pt;color:#4a5d68;margin-bottom:2.5mm;}
+  #ldPrint .ld-rule{border:1.5px solid #2c5b5e;background:#f2f8f7;padding:2mm 3mm;border-radius:2mm;margin:2mm 0;font-weight:700;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+  #ldPrint .ld-box{border:1px solid #9cb0b0;background:#f9faf8;border-radius:2mm;padding:2mm 3mm;margin:2.2mm 0;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+  #ldPrint .ld-cue{border-left:3.5px solid #a86c1c;background:#fbf4e4;padding:2mm 3mm;margin:2.2mm 0;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+  #ldPrint .ld-lane{border-left:3.5px solid #1b5c58;background:#eff7f5;padding:1.8mm 3mm;margin:2mm 0;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+  #ldPrint .ld-adapt-bar{border:1px dashed #607a85;padding:1.6mm 2.8mm;margin:1.8mm 0;font-size:.92em;break-inside:avoid;}
+  #ldPrint .ld-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm;margin:2mm 0;}
+  #ldPrint .ld-ticket{border:1px solid #96a8aa;border-top:2.5px solid #224f57;border-radius:1.5mm;padding:2.2mm 3mm;break-inside:avoid;}
+  #ldPrint .ld-ticket b{display:block;color:#194e53;margin-bottom:.7mm;}
+  #ldPrint .ld-probe{border:1px solid #aebdc0;border-left:3.5px solid #35586d;padding:2mm 3mm;margin:2mm 0;break-inside:avoid;}
+  #ldPrint .ld-lines{margin:1.5mm 0 2.5mm;break-inside:avoid;}
+  #ldPrint .ld-lines i{display:block;height:7.5mm;border-bottom:.65pt solid #8a9ba0;}
+  #ldPrint .ld-sheet.ld-large .ld-lines i{height:6.5mm;}
+  #ldPrint .ld-ol{margin:1.5mm 0 2.5mm;padding-left:5.5mm;}
+  #ldPrint .ld-ol li{margin:1mm 0;}
+  #ldPrint .ld-svgwrap{margin:2mm auto;text-align:center;break-inside:avoid;}
+  #ldPrint .ld-svgwrap svg{max-width:100%;max-height:56mm;height:auto;border:1px solid #c5cfd3;border-radius:2mm;}
+  #ldPrint .ld-foot{border-top:1px solid #9eb0b3;margin-top:3.5mm;padding-top:1.5mm;font-size:8.8pt;color:#4a5d68;display:flex;justify-content:space-between;}
+  #ldPrint .ld-staff{font-size:10.6pt;line-height:1.25;}
+  #ldPrint .ld-separator{font-size:11pt;color:#607075;margin-top:25mm;text-align:center;}
+}
+
+
+</style>
+<style>.opt-btn .wd-trap{display:none}.opt-btn.picked-ok .wd-trap,.opt-btn.picked-no .wd-trap,.opt-btn.show-why .wd-trap{display:inline}</style><style>
+#tkaPack{border:1px solid #b9c2b6;border-radius:14px;padding:18px 20px;max-width:560px;width:92vw;font-family:inherit;color:#22352d;background:#fffcf4}
+#tkaPack::backdrop{background:rgba(20,30,25,.45)}
+#tkaPack h2{margin:0 0 6px;font-size:21px}
+#tkaPack p{margin:6px 0;font-size:15px;line-height:1.4}
+#tkaPack fieldset{border:1px solid #d9d6c8;border-radius:10px;margin:10px 0;padding:10px 12px}
+#tkaPack legend{font-weight:800;font-size:14px;padding:0 6px}
+#tkaPack label{display:block;font-size:15px;margin:5px 0}
+#tkaPack input[type=number]{width:54px;font:inherit;padding:3px 5px;margin:0 10px 0 4px}
+#tkaPack .tka-pbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+#tkaPack button{font:inherit;font-size:15px;font-weight:700;border-radius:9px;border:1px solid #b9c2b6;background:#fff;color:#22352d;padding:8px 14px;cursor:pointer}
+#tkaPack button.tka-go{background:#1f5a4a;border-color:#1f5a4a;color:#fff}
+#tkaPack .tka-msg{font-size:14px;color:#5a4a12;background:#fff7dc;border:1px solid #e3cf8a;border-radius:8px;padding:6px 10px}
+#tka-paper .tka-pk{font-family:Arial,Helvetica,sans-serif;font-size:11pt;line-height:1.28;color:#000;break-after:page;page-break-after:always;padding:2mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#tka-paper .tka-pk.tka-big{font-size:16pt;line-height:1.4}
+#tka-paper .tka-pg{box-sizing:border-box;height:275mm;overflow:hidden}
+#tka-paper .tka-cont{display:flex;justify-content:space-between;font-size:.8em;border-bottom:0.3mm solid #000;margin-bottom:2mm;padding-bottom:1mm}
+#tka-paper .tka-pk.tka-t-blue{background:#d9e8f6}
+#tka-paper .tka-pk.tka-t-pink{background:#f7dde7}
+#tka-paper .tka-pk.tka-t-cream{background:#fbf1d3}
+#tka-paper .tka-top{display:flex;justify-content:space-between;border-bottom:0.5mm solid #000;padding-bottom:1.5mm;font-size:.85em}
+#tka-paper .tka-no{font-weight:800;border:0.5mm solid #000;border-radius:2mm;padding:0 3mm}
+#tka-paper h1{font-size:1.5em;margin:3mm 0 1mm;line-height:1.15}
+#tka-paper h2{font-size:1.1em;margin:3mm 0 2mm;padding:1.2mm 3mm;background:#000;color:#fff;border-radius:1.5mm;break-after:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#tka-paper h3{font-size:1.15em;margin:0 0 1mm}
+#tka-paper p{margin:1mm 0}
+#tka-paper .tka-how{border:0.4mm solid #000;border-radius:2mm;padding:2mm 3mm;margin:2mm 0;background:#fff}
+#tka-paper .tka-b{border:0.4mm solid #000;border-radius:2mm;padding:2mm 3mm;margin:0 0 2.5mm;break-inside:avoid;page-break-inside:avoid;background:#fff}
+#tka-paper .tka-bh{font-size:.8em;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:1mm}
+#tka-paper .tka-b ul{margin:1.5mm 0;padding:0;list-style:none}
+#tka-paper .tka-b li{border:0.3mm solid #555;border-radius:1.5mm;padding:1.2mm 2.5mm;margin:1.2mm 0}
+#tka-paper .tka-b li b{display:inline-block;min-width:7mm}
+#tka-paper .tka-fig{float:right;width:62mm;margin:0 0 2mm 4mm}
+#tka-paper .tka-b li.tka-fr{padding:3.5mm 2.5mm 2.5mm;line-height:1.9;border-style:dashed}
+#tka-paper .tka-b ul{overflow:hidden}
+#tka-paper .tka-fig svg{display:block;width:100%;height:auto;border:0.3mm solid #000}
+#tka-paper .tka-big .tka-fig{float:none;width:120mm;margin:2mm auto}
+#tka-paper .tka-b::after{content:'';display:block;clear:both}
+#tka-paper .tka-do{font-weight:700}
+#tka-paper .tka-wl{border-bottom:0.3mm solid #000;height:8mm;overflow:hidden}
+#tka-paper .tka-nofr li.tka-fr:not(.tka-keep){font-size:0;line-height:0;border:0;border-bottom:0.3mm solid #000;border-radius:0;height:9mm;padding:0}
+#tka-paper .tka-wds{columns:2;column-gap:4mm}
+#tka-paper .tka-wds li{border:0;padding:0.3mm 0;margin:0;break-inside:avoid}
+#tka-paper .tka-wds li b{min-width:0}
+#tka-paper .tka-kw{columns:3}
+#tka-paper .tka-ct{border-style:dashed}
+#tka-paper .tka-b ol.tka-ch{margin:1mm 0 1mm 5mm;padding:0}
+#tka-paper .tka-b ol.tka-ch li{border:0;padding:0;margin:0.6mm 0}
+#tka-paper .tka-pt{font-weight:400;opacity:.85;margin-right:2mm}
+#tka-paper .tka-ct ol{margin:1mm 0 1mm 5mm;padding:0}
+#tka-paper .tka-cue{border:0.4mm solid #000;border-radius:2mm;padding:1.5mm 3mm;margin:0 0 2.5mm;display:flex;gap:3mm;align-items:center;flex-wrap:wrap}
+#tka-paper .tka-cue span{font-weight:700}
+#tka-paper .tka-big .tka-wds,#tka-paper .tka-big .tka-kw{columns:1}
+#tka-paper .tka-big .tka-wl{height:12mm}
+#tka-paper .tka-tk{margin-top:2mm;font-size:.9em}
+#tka-paper .tka-bx{display:inline-block;width:4mm;height:4mm;border:0.4mm solid #000;vertical-align:-0.6mm;margin:0 1.5mm 0 4mm}
+#tka-paper .tka-bx:first-child{margin-left:0}
+#tka-paper{display:none}
+#tka-paper .tka-pk.tka-t-sage{background:#e3eedd}
+#tka-paper ol.tka-rule{margin:1mm 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:1.5mm}
+#tka-paper .tka-b ol.tka-rule li{border:0.3mm solid #555;border-radius:1.5mm;padding:0.8mm 2.5mm;margin:0;font-weight:700}
+#tka-paper .tka-b ol.tka-st{margin:1mm 0 1mm 6mm;padding:0}
+#tka-paper .tka-b ol.tka-st li{border:0;padding:0;margin:0.8mm 0}
+#tka-paper .tka-sm{font-size:.9em}
+#tka-paper .tka-pk:not(.tka-big) .tka-wl{height:7mm}
+#tka-paper .tka-pk:not(.tka-big){font-size:10.5pt;line-height:1.24}
+#tka-paper .tka-pk:not(.tka-big) .tka-b{margin-bottom:2mm;padding:1.5mm 3mm}
+#tka-paper .tka-pk:not(.tka-big) .tka-b li.tka-fr{padding:2.5mm 2.5mm 2mm;line-height:1.7}
+#tka-paper .tka-two{display:grid;grid-template-columns:1fr 1fr;gap:2mm}
+#tka-paper .tka-two>div{border:0.3mm solid #555;border-radius:1.5mm;padding:1.5mm 2.5mm}
+#tka-paper .tka-big .tka-two{grid-template-columns:1fr}
+#tkaPack input[type=text],#tkaPace input[type=time]{font:inherit;padding:4px 6px;border:1px solid #b9c2b6;border-radius:7px}
+#tkaPace{border:1px solid #b9c2b6;border-radius:14px;padding:18px 20px;max-width:460px;width:92vw;font-family:inherit;color:#22352d;background:#fffcf4}
+#tkaPace::backdrop{background:rgba(20,30,25,.45)}
+#tkaPace h2{margin:0 0 6px;font-size:21px}
+#tkaPace p{margin:6px 0;font-size:15px;line-height:1.4}
+#tkaPace button{font:inherit;font-size:15px;font-weight:700;border-radius:9px;border:1px solid #b9c2b6;background:#fff;color:#22352d;padding:8px 14px;cursor:pointer;margin:8px 6px 0 0}
+#tkaPace button.tka-go{background:#1f5a4a;border-color:#1f5a4a;color:#fff}
+#tkaPaceBtn.tka-late{background:#f6d27a!important;color:#3a2a00!important;border-color:#f6d27a!important}
+#tkaPaceBtn.tka-ok{background:#bfe6cf!important;color:#0f3d28!important;border-color:#bfe6cf!important}
+/* board fit: one part of a stage at a time, so nothing sits below the bottom of the board */
+.tkaf-hide{display:none!important}
+.tkaf-bar{position:sticky;bottom:-13px;background:var(--paper,#fff);padding-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:8px;border-top:1.5px dashed var(--line,#c8d0d6)}
+.tkaf-bar[hidden]{display:none}
+.tkaf-bar button{font:inherit;font-size:15px;font-weight:800;border-radius:9px;border:1.5px solid var(--ac,#1c566b);background:#fff;color:var(--ac-dark,#123d4d);padding:6px 14px;cursor:pointer}
+.tkaf-bar button.tkaf-nx{background:var(--ac,#1c566b);color:#fff}
+.tkaf-bar button:disabled{opacity:.35;cursor:default}
+.tkaf-bar span{font-size:14px;font-weight:800;color:var(--soft,#485866)}
+html.tkaf .donow ol li.dim{display:none}
+html.tkaf .donow{padding:6px 12px;margin-bottom:8px}
+html.tkaf .catch-card.tkaf-shut>:not(.cc-top):not(h3){display:none}
+html.tkaf .catch-card.tkaf-shut .cc-top{margin-bottom:0}
+html.tkaf .catch-card.tkaf-shut #coverCatchBtn{display:none}
+.tkaf-open{font:inherit;font-size:13px;font-weight:800;border-radius:8px;border:1.5px solid #dec183;background:#fff;color:#82490c;padding:3px 10px;cursor:pointer;margin-left:auto}
+html:not(.tkaf) .tkaf-open{display:none}
+html.tkaf .catch-card:not(.tkaf-shut) .tkaf-open::after{content:''}
+@media print{.tkaf-bar,.tkaf-open,#tkaPack,#tkaPace{display:none!important}.tkaf-hide{display:revert!important}}
+</style><style>[hidden]{display:none!important}
+.topbar .top-tools{gap:5px}.topbar .tbtn{padding-inline:10px;font-size:14px;min-height:36px}.topbar .ttl-wrap{min-width:150px}.topbar .ttl{font-size:17px}.meta{font-size:13px!important}.stage-bar{padding-block:6px}
+.donow ol>li:not(.cur){display:none!important}.dn-step{white-space:nowrap}
+#goalline{padding:7px 2vw;font-size:clamp(16px,1.22vw,24px);font-weight:700;line-height:1.28;color:var(--ink);background:var(--panel,#fff);border-bottom:1px solid #bacad2}
+#goalline b,.newunit .eyebrow,.ngrid .eyebrow{font-size:.74em;color:#126557;letter-spacing:.09em;margin-right:10px;text-transform:uppercase}
+.newunit,.ngrid{font-size:clamp(20px,1.58vw,33px);line-height:1.32;color:var(--ink);overflow-wrap:anywhere}
+.newunit{max-width:1650px;margin:0 auto 12px}
+body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2.05vw,38px)}
+.newunit p,.ngrid p{margin:0 0 .6em}.newunit h2,.ngrid h2{font-size:1.35em;line-height:1.15;margin:0 0 .35em}.newunit h3{font-size:1.04em;margin:.45em 0}
+.newunit button,.ngrid button,.newbtn{min-height:44px;border:1.5px solid #a9bcc5;background:#fff;color:#173850;border-radius:10px;padding:9px 16px;font:inherit;font-size:.88em;font-weight:700;cursor:pointer;line-height:1.2;margin:3px 5px 3px 0}
+.newunit button.primary,.ngrid button.primary,.newbtn.primary,.newunit [aria-pressed="true"]{background:#0a5b55;border-color:#0a5b55;color:white}
+.newunit button:hover,.ngrid button:hover,.newbtn:hover{box-shadow:inset 0 0 0 2px #70aba3}.newunit button:disabled{opacity:.5}.newunit button:focus-visible, .ngrid button:focus-visible,.newbtn:focus-visible{outline:3px solid #d27919;outline-offset:2px}
+.newbar{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;margin:5px 0 12px}
+.newgrid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:16px;align-items:start}
+.newtile{border:1px solid #b6cbd2;border-radius:15px;padding:clamp(15px,1.3vw,28px);background:var(--card,#fff);box-shadow:0 3px 12px #20374809}
+.newtile.alt{border-top:6px solid #157366}.newtile.blu{border-top:6px solid #34728d}
+.newtile .eyebrow{display:block;margin-bottom:10px}.newunit .cue,.ngrid .cue{font-size:.83em;color:#445c70}.newtile label,.ngrid label{display:flex;gap:10px;align-items:baseline;margin:9px 0;cursor:pointer}.newtile input[type=checkbox],.ngrid input[type=checkbox]{min-width:21px;width:21px;height:21px;accent-color:#0c665c}
+.newunit .source{white-space:pre-line}.newunit svg{display:block;max-width:100%;width:100%;max-height:42vh}.newunit details{font-size:.89em;margin:10px 0}.newunit summary{font-weight:750;color:#125f63;cursor:pointer}.newunit .pencil{padding:.6em 0;min-height:95px;background:repeating-linear-gradient(transparent 0 38px,#9ab5c0 38px 39px)}
+.newunit .record,.record{font-size:.88em;background:#e7f3ee;color:#1c4d44;border-radius:10px;padding:.6em .9em;margin:12px 0}.newunit .fade{background:transparent;padding:0;border:0}
+#privateTools{max-width:800px;width:94%;max-height:90vh;padding:25px;border:0;border-radius:16px;color:#153041;font-size:19px;line-height:1.36}#privateTools::backdrop{background:#0d2032c4}#privateTools h2{margin-bottom:12px}#privateTools select,#privateTools input{padding:10px;border:1px solid #a5b9c4;font:inherit;border-radius:8px;max-width:100%}#privateTools input[type=checkbox]{height:20px;width:20px;vertical-align:middle}#privateTools label{margin:10px 0;display:block}#privateTools p{margin:10px 0}#privateTools textarea{width:100%;min-height:130px;padding:12px;font:inherit;font-size:16px;line-height:1.34}
+.wd-item:not(.active):not(.solved){display:none!important}.wd-item.solved:not(.active) .wd-choices{display:none}.wd-item .wd-choices[hidden]{display:none!important}.wd-item .wd-btn.wrong{background:#faf1dc!important;border-color:#b47a1c!important;color:#553a18!important}
+#newHinge{margin-top:5px}.ngrid{margin:.6em 0;font-size:clamp(18px,1.34vw,29px)}.newtile .source b{color:#18455c}.newunit .source p{margin-bottom:.45em}
+.previewSurface{width:100%;height:66vh;border:1px solid #a9bfcf;border-radius:10px}
+@media(max-width:920px){.newgrid{grid-template-columns:1fr}.newunit,.ngrid{font-size:19px}.topbar .ttl-wrap{min-width:180px}#goalline{font-size:16px}.newbar{gap:5px}.newtile{padding:14px}.topbar .top-tools{overflow:auto}.stage-bar{overflow:auto}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}}
+
+.topbar .brand{margin-right:12px}.topbar .ttl-wrap{margin-right:8px}.sh-left h1{margin-right:9px}.qnum{margin-right:10px}.qtxt{padding-right:6px}
+.newtile input[type=checkbox],.ngrid input[type=checkbox]{margin-right:8px}
+.newunit .source{max-height:53vh;overflow:auto;padding:0 6px 0 0}
+.newunit .source:focus{outline:2px solid #086550}
+.newunit{--card:rgba(255,255,255,.7)}
+.topbar .top-tools .tbtn{margin:2px}
+.newunit .newbar>.eyebrow{font-size:.78em}
+@media(max-width:920px){.newunit .source{max-height:none}}
+
+.veiled>*{visibility:hidden!important}.veiled{background:#d8e7e3!important}#newHinge~div[hidden]{display:none!important}.teach-only{display:none!important}</style><style>
+/* Keep all the original controls within reach on narrow screens. */
+@media screen and (max-width:760px){
+  header.topbar{position:relative;padding:8px;gap:7px}
+  .topbar .ttl-wrap{flex:1 1 100%;margin:0}
+  .topbar .brand{margin:0}
+  .topbar .top-tools{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .topbar .top-tools .tbtn{padding:6px 3px;margin:0;font-size:clamp(12px,3.35vw,14px);min-height:40px;white-space:normal;overflow-wrap:anywhere}
+  #tkaPaceBtn{grid-column:span 2}
+  .stage-bar{padding:6px 8px;gap:5px}
+  .stage-bar nav.stages{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stage-bar nav.stages button{min-width:0;min-height:43px;padding:4px;white-space:normal}
+  .stage-bar nav.stages button span{font-size:clamp(11px,3.05vw,13px)}
+  .stage-bar nav.stages button small{font-size:11px;white-space:normal}
+  .lo-toggle{width:100%;min-height:38px}
+  .lo-drawer.open{max-height:none}
+  .disp-pop{max-height:calc(100dvh - 70px);overflow:auto}
+  .grid2,.newgrid{grid-template-columns:minmax(0,1fr)}
+  .stage-head .sh-left,.card,.newtile,.newunit{min-width:0;overflow-wrap:anywhere}
+  main.deck{padding:10px 8px 20px}
+}
+</style>
+
+<style id="mbm-public">#nsTopBtn,#packsTopBtn,#playbookBtn{display:none!important}#allLessons,.topbar a.pdfLink{color:inherit;text-decoration:none}.topbar a.pdfLink{display:inline-flex;align-items:center}</style>
+</head>
+<body class="noteach" data-mbm-adult-features="off">
+
+<header class="topbar noprint">
+  <a href="../index.html" id="allLessons">← All lessons</a>
+  <span class="brand">Made by Matt</span>
+  <div class="ttl-wrap">
+    <span class="ttl">Plan for a visible setback</span>
+    <span class="meta">Creative Arts · TRACK · Spring 1 · Week 3</span>
+  </div>
+  <div class="top-tools">
+    <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
+    <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
+    <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
+    <button id="typeBtn" class="tbtn" title="Temporary typing pad visible on this screen">Type pad</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
+    <button id="packsTopBtn" class="tbtn accent-btn" title="Choose a task card, adjust its layout and print">Print cards</button>
+    <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
+
+    <button id="playbookBtn" class="tbtn" title="40-min plan, Prompt Ladder, Adaptive Playbook &amp; Run Sheet">Staff guide</button>
+    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
+    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Staff sheet: who gets which card, question chain, answers">Staff sheet (PDF)</a>
+    <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
+  </div>
+  <div class="timer-bar" id="timerBar"></div>
+</header>
+
+<div class="disp-pop noprint" id="dispPop" role="dialog" aria-label="Adaptive display settings">
+  <div class="disp-row">
+    <b>Background tint (visual stress)</b>
+    <button data-tint="default" class="on">Stone</button>
+    <button data-tint="cream">Cream</button>
+    <button data-tint="sage">Sage</button>
+    <button data-tint="blue">Blue</button>
+  </div>
+  <div class="disp-row">
+    <b>Board text size</b>
+    <button data-size="md" class="on">Standard</button>
+    <button data-size="lg">Large (Back row)</button>
+  </div>
+  <div class="disp-row">
+    <b>Calm motion &amp; focus</b>
+    <button id="motionBtn" class="on">Calm animations: On</button>
+    <button id="focusBtn">Focus mode: Off (F)</button>
+  </div>
+</div>
+
+<div class="stage-bar noprint">
+  <nav class="stages" aria-label="Lesson stages">
+    <button><span>1 · Arrive</span><small>0–5m</small></button>
+    <button><span>2 · Starter</span><small>5–8m</small></button>
+    <button><span>3 · I do</span><small>8–13m</small></button>
+    <button><span>4 · We do</span><small>13–17m</small></button>
+    <button><span>5 · We do 2</span><small>17–20m</small></button>
+    <button><span>6 · My task</span><small>20–33m</small></button>
+    <button><span>7 · Check</span><small>33–36m</small></button>
+    <button><span>8 · Exit</span><small>36–40m</small></button>
+  </nav>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+</div>
+
+<div id="goalline"><b>Goal</b>I can plan a resilience artwork with an obstacle and an observable response.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>I can plan a resilience artwork with an obstacle and an observable response.</span></label><label><input type="checkbox" data-sc="1"><span>I compared two plans with samples inside my book.</span></label><label><input type="checkbox" data-sc="2"><span>I marked the response, how to test it and what I might change.</span></label></div></div>
+<div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board">
+  <span class="rr-tag">Board Rule</span>
+  <div class="rr-steps"><span class="rr-step" data-rstep="0">Generate two thumbnails </span> → <span class="rr-step" data-rstep="1"> Choose a route </span> → <span class="rr-step" data-rstep="2"> Map the making</span></div>
+</div>
+
+<main class="deck">
+
+<section class="screen on" id="scr-arrival">
+  <div class="stage-head">
+    <div class="sh-left">
+      <h1>1 · Arrive · Studio planning table</h1>
+      <span class="pill">0–5 min · silent · on your own</span>
+      <span class="pill muted">Your card</span>
+    </div>
+    <div class="sh-right">
+      <button class="mini-btn" id="arrClueBtn">Recall clues</button>
+      <button class="mini-btn gold" id="arrPlusBtn">★+ Early finisher</button>
+      <button class="mini-btn" id="arrRevAll">Reveal all (4 min)</button>
+      <button class="next-btn" data-next>Next: Starter →</button>
+    </div>
+  </div>
+  <div class="bridge-bar">
+    <span>Open your book. Start with what you remember.</span>
+    <span class="pill ok">Quiet thinking time</span>
+  </div>
+  <div class="grid2">
+    <div>
+      <div class="card">
+        <div class="card-head">
+          <h2>Look closely</h2>
+          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
+        </div>
+        <div class="stage-canvas" id="arrSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 96" role="img" aria-label="Studio planning table"><title>Studio planning table</title><rect x="1" y="1" width="648" height="94" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Studio planning table</text><rect x="10" y="36" width="630" height="51" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Today’s materials</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">thumbnail cards, tracing paper, a pencil and two scraps.</text></svg></div>
+        <div class="canvas-bar"><span>Studio planning table</span></div>
+        <div class="catch-card" id="catchCard">
+          <div class="cc-top">
+            <h3>Joining now?</h3>
+            <button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button>
+          </div>
+          <ul><li>Use your short-sequence card.</li></ul>
+          <div class="cc-foot">Return to the current stage when ready.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="arrQWrap">
+      <div class="donow" data-donow>
+        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
+        <ol><li class="cur">Open your book or use the type pad.</li><li class="dim">Try each recall question.</li><li class="dim">Think about the lead-in.</li></ol>
+      </div>
+      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">What is a thumbnail sketch used for?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Think about a quick way to compare plans.</div><div class="ans">Trying a small layout</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">Which instruction gives a design constraint?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Look for a condition the design has to meet.</div><div class="ans">It must fit this shelf</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">What makes a shape a recurring motif?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Follow the piece from one part to another.</div><div class="ans">It returns in the work</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">What might a viewer need to notice at Studio planning table?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Point to the material or record that led you to that decision.</div><div class="ans">Accept a feature connected to the brief and a reason to look for it.</div></div><div class="book-frame">Answer the three recall questions in your book or usual mode.</div>
+      <div class="stretch-box" id="arrPlusBox">Point to one part of the Studio planning table brief that shaped your first practical choice.</div>
+      <div class="late-tip">Use your short-sequence card.</div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="screen" id="scr-starter">
+  <div class="stage-head">
+    <div class="sh-left">
+      <h1>2 · Starter · strongest evidence</h1>
+      <span class="pill">5–8 min · on your own · write then show</span>
+      <span class="pill gold">First response</span>
+    </div>
+    <div class="sh-right">
+      <button class="mini-btn" id="stCompareBtn">Compare choices</button>
+      <button class="mini-btn" id="stResetBtn">Clear picks</button>
+      <button class="next-btn" data-next>Next: I do →</button>
+    </div>
+  </div>
+  <div class="bridge-bar">
+    <span>Work on your own first. Save the detail that decided it.</span>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-head">
+        <h2>Strongest evidence</h2>
+        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
+      </div>
+      <div class="stage-canvas" id="stSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 268" role="img" aria-label="Study A · source records"><title>Study A · source records</title><rect x="1" y="1" width="648" height="266" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Study A · source records</text><rect x="10" y="36" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Draft I</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">A nicked fin returns beyond the tear but the last panel overhangs</text><text x="24" y="97" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">the shelf.</text><rect x="10" y="112" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="133" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Draft E</text><text x="24" y="154" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">Three panels fit the narrow shelf. A nicked fin returns beyond a</text><text x="24" y="173" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">torn strip; the join stays loose for testing.</text><rect x="10" y="188" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="209" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Draft G</text><text x="24" y="230" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">Three panels fit the shelf. A nicked fin ends at the tear and a</text><text x="24" y="249" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">smooth tail appears beyond it.</text></svg></div>
+      <div class="canvas-bar"><span>Make a first choice.</span></div>
+      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
+        <div class="cc-top"><h3 style="color:var(--ac-dark);">How to inspect the case</h3></div>
+        <ul><li>Follow the nick and check the outer edge of the support.</li><li>Point to one feature before you compare answers.</li></ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="donow" data-donow>
+        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
+        <ol><li class="cur">Read the case.</li><li class="dim">Record your choice and reason.</li><li class="dim">Show it quietly or pass.</li></ol>
+      </div>
+      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Study A request: Keep the returning mark visible within the shelf limit. Which record gives the strongest evidence for that request?</p>
+      <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>A ·</b> Draft G</div><div class="opt-why">Draft G: The final tail is smooth and loses the identifying nick.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>B ·</b> Draft I</div><div class="opt-why">Draft I: The final panel falls beyond the shelf.</div></button><button class="opt-btn" data-ok="1" data-idx="2"><div><b>C ·</b> Draft E</div><div class="opt-why">Three panels fit the narrow shelf. A nicked fin returns beyond a torn strip; the join stays loose for testing. That meets the request to keep the returning mark visible within the shelf limit.</div></button></div>
+      <div class="tally-bar noprint">
+        <b>Silent tally:</b>
+
+
+
+
+      </div>
+      <div class="book-frame">
+        <b>In your book · one response</b>
+        <div class="tier-switch" data-fgroup="stFrame">
+          <button class="on" data-tier="sup">Frame</button>
+          <button data-tier="ind">Starter</button>
+          <button data-tier="asp">Own words</button>
+        </div>
+        <div data-fshow="stFrame" data-ft="sup">At Study A, check two conditions in each draft: whether all panels stay inside the narrow shelf, and whether the nicked fin itself returns beyond the tear.</div>
+        <div data-fshow="stFrame" data-ft="ind" hidden>Follow the nick and check the outer edge of the support. Which draft meets the request at Study A?</div>
+        <div data-fshow="stFrame" data-ft="asp" hidden>Decide which record at Study A can keep the returning mark visible within the shelf limit. Give a detail that rules out the nearest alternative.</div>
+      </div>
+      <div class="late-tip">Start with one choice. Tell an adult quietly if you prefer.</div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="screen" id="scr-ido">
+  <div class="stage-head">
+    <div class="sh-left">
+      <h1>3 · I do · Watch the model</h1>
+      <span class="pill">8–13 min · teacher models → fade to you</span>
+      <span class="pill muted">Watch, then try</span>
+    </div>
+    <div class="sh-right">
+      <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
+      <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
+      <button class="mini-btn" id="idoRevStep">Reveal step boxes</button>
+      <button class="next-btn" data-next>Next: We do →</button>
+    </div>
+  </div>
+  <div class="bridge-bar">
+    <span>Watch the first move. Before the last reveal, try it yourself.</span>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-head">
+        <h2 id="idoVisTitle">Look at the source</h2>
+        <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
+      </div>
+      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 217" role="img" aria-label="Bent arch plan"><title>Bent arch plan</title><rect x="1" y="1" width="648" height="215" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="17" y="24" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Bent arch plan</text><g transform="translate(21,42) scale(1.4)"><path d="M29 63 V39 Q77 -6 133 39 V64 H117 V43 Q77 14 47 43 V63 Z" fill="#bda17c" stroke="#304953" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M76 16 L86 28" fill="none" stroke="#6a4b40" stroke-width="4" stroke-linecap="round"></path></g><text x="16" y="159" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">I fold paper to the width of the shelf because an overhanging design</text><text x="16" y="179" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">would hide its last frame.</text></svg></div>
+      <div class="canvas-bar"><span id="idoVisCap">I fold paper to the width of the shelf because an overhanging design would hide its last frame.</span></div>
+      <div class="analogy-box" id="idoAnalogy">Like measuring a doorway before choosing how wide a folding screen can open: checking the real space early stops the final panel getting tucked out of sight.</div>
+      <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
+    </div>
+    <div class="card">
+      <div class="donow" data-donow>
+        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
+        <ol><li class="cur">Watch the first example.</li><li class="dim">Anticipate the next move.</li><li class="dim">Try the last step before the reveal.</li></ol>
+      </div>
+      <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Look at the source</button><button class="tab-btn" data-idotab="1">2 · Make the first move</button><button class="tab-btn" data-idotab="2">3 · Try the change</button><button class="tab-btn" data-idotab="3">4 · Read and review</button></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Look at the source</b></p><p>I fold paper to the width of the shelf because an overhanging design would hide its last frame.</p><div class="wo"><span class="wl">Why does the maker fold the planning sheet to the shelf width first?</span><span class="wp">Think, then reveal</span><span class="wa">It builds the real size limit into the plan so the final frame will not overhang.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Make the first move</b></p><p>I sketch an arch in two positions and carry the same notch through them so the damaged arch stays recognisable.</p><div class="wo"><span class="wl">What connects the arch across the two sketched positions?</span><span class="wp">Think, then reveal</span><span class="wa">The same notch appears in both thumbnails so the damaged arch stays recognisable.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Try the change</b></p><p>I select the lower arch because both ends fit the shelf when it opens.</p><div class="wo"><span class="wl">Why is the lower arch thumbnail chosen over the taller one?</span><span class="wp">Think, then reveal</span><span class="wa">Both ends of the lower arch fit cleanly inside the shelf limit when opened.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Try the last move · Read and review</b></p><p>I pencil in a sightline test before sticking it down because a hidden notch would break the story.</p><div class="wo"><span class="wl">Why pencil a sightline check onto the plan before gluing?</span><span class="wp">Think, then reveal</span><span class="wa">Testing early makes sure the linking notch is not hidden once the parts are fixed.</span></div></div></div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="screen" id="scr-wedo">
+  <div class="stage-head">
+    <div class="sh-left">
+      <h1>4 · We do · rank and justify</h1>
+      <span class="pill">13–17 min · together · decide privately or pass</span>
+      <span class="pill gold">Think together</span>
+    </div>
+    <div class="sh-right">
+      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
+      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
+      <button class="next-btn" data-next>Next: We do 2 →</button>
+    </div>
+  </div>
+  <div class="bridge-bar">
+    <span>Think, compare with a partner, then volunteer a reason.</span>
+    <span class="pill ok" id="wd1Score">0 / 2 resolved</span>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-head">
+        <h2>Rank and justify</h2>
+        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
+      </div>
+      <div class="stage-canvas" id="wd1Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 248" role="img" aria-label="Study C · source records"><title>Study C · source records</title><rect x="1" y="1" width="648" height="246" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Study C · source records</text><rect x="10" y="36" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Sequence E</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">Hook the loose loop, lift it free, then end with the loop caught</text><text x="24" y="97" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">on the hook.</text><rect x="10" y="112" width="630" height="51" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="133" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Sequence G</text><text x="24" y="154" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">Lift a free loop, turn it, then turn it back in open space.</text><rect x="10" y="168" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="189" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Sequence C</text><text x="24" y="210" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">Hook the loose loop, pull until it catches, then lift one side</text><text x="24" y="229" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">over the hook.</text></svg></div>
+      <div class="canvas-bar"><span id="wd1Cap">Use the evidence before hearing another reason.</span></div>
+      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
+    </div>
+    <div class="card">
+      <div class="donow" data-donow>
+        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
+        <ol><li class="cur">Look for the deciding detail.</li><li class="dim">Compare your reasons.</li></ol>
+      </div>
+      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">Study C</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">Study C request: End on the setback after a moment of freedom. Put the closest match first. Which record earns that place?</div><div class="w3-source"><button type="button" class="btn small" data-w3-record="wd1-0">View Study C drawing</button><dl style="margin:.4rem 0"><dt><b>Sequence E</b></dt><dd style="margin:0 0 .3rem">Hook the loose loop, lift it free, then end with the loop caught on the hook.</dd><dt><b>Sequence G</b></dt><dd style="margin:0 0 .3rem">Lift a free loop, turn it, then turn it back in open space.</dd><dt><b>Sequence C</b></dt><dd style="margin:0 0 .3rem">Hook the loose loop, pull until it catches, then lift one side over the hook.</dd></dl></div><div class="wd-clue" id="clue-wd1-0">Where is it free and where is it caught?</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">Sequence E</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">Sequence G</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">Sequence C</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Mendcurl</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">Mendcurl request: Show replacement rather than recovery. Put the closest match first. Which record earns that place?</div><div class="w3-source"><button type="button" class="btn small" data-w3-record="wd1-1">View Mendcurl drawing</button><dl style="margin:.4rem 0"><dt><b>Study K</b></dt><dd style="margin:0 0 .3rem">A bent stem regains height. The same split end stays visible through all three frames.</dd><dt><b>Study M</b></dt><dd style="margin:0 0 .3rem">A bent stem is covered by a taller intact stem in the final frame.</dd><dt><b>Study O</b></dt><dd style="margin:0 0 .3rem">A tall stem stays straight throughout while a shadow crosses the background.</dd></dl></div><div class="wd-clue" id="clue-wd1-1">Find which stem occupies the last frame.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">Study K</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">Study M</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">Study O</button></div><div class="wd-fb" id="fb-wd1-1"></div></div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="" >Start again</button><button type="button" id="useMore" class="" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>A strip has room for three square frames. A bike trail needs a start, a fallen branch and a way round it. Where could the trail vanish?</h2><p class="">Mark three boxes. Route one tyre track across them with a fingertip. Try the corners.</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="">A track that leaves the edge at the branch can lose the viewer. Use a bend inside the last frame and repeat the tread marks.</p></div><div class="hingeStep" hidden><p class="">A fold hides the first part of the bend. How could we check the plan before fixing the paper?</p></div><div class="hingeStep" hidden><p class="">Fold a scrap to size. Trace the bend with the strip open as intended. Move the bend clear if the same track is hard to find.</p></div></div><button type="button" id="hingeBack" class="" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="" data-next>My task →</button></div></div><div id="extraHinge" hidden>
+  <div class="stage-head">
+    <div class="sh-left">
+      <h1>5 · We do 2 · Test the decision</h1>
+      <span class="pill">17–20 min · hinge and retry</span>
+      <span class="pill gold">Decision and reason</span>
+    </div>
+    <div class="sh-right">
+      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
+      <button class="mini-btn gold" id="parToggleBtn">🔄 Parallel recheck (no menu)</button>
+      <button class="next-btn" data-next>Next: My task →</button>
+    </div>
+  </div>
+  <div class="bridge-bar">
+    <span>Keep your first decision. Check it against a second case.</span>
+    <span class="pill ok" id="wd2Score">0 / 2 resolved</span>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-head">
+        <h2>Test the decision</h2>
+        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
+      </div>
+      <div class="stage-canvas" id="wd2Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 268" role="img" aria-label="Study B · source records"><title>Study B · source records</title><rect x="1" y="1" width="648" height="266" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Study B · source records</text><rect x="10" y="36" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Strip F</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">At the far seat the knot is visible before the fold but the last</text><text x="24" y="97" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">panel is outside the frame.</text><rect x="10" y="112" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="133" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Strip B</text><text x="24" y="154" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">At the far seat, the red knot returns after the black fold. Both</text><text x="24" y="173" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">marks fit the frame.</text><rect x="10" y="188" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="209" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Strip D</text><text x="24" y="230" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">At the far seat the knot sits behind the black fold; it returns</text><text x="24" y="249" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">only from a side view.</text></svg></div>
+      <div class="canvas-bar"><span id="wd2Cap">Use the evidence before hearing another reason.</span></div>
+      <div class="parallel-box" id="parallelBox"><h4>Parallel check</h4><p>A plan notes a fold but does not say from where it will be seen. What missing instruction affects the test?</p><button class="mini-btn" id="parRevBtn">Reveal after your try</button><div class="wd-fb ok" id="parAns">Mark the intended viewing position and check the fold from there before fixing it.</div></div>
+    </div>
+    <div class="card">
+      <div class="donow" data-donow>
+        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
+        <ol><li class="cur">Try each case.</li><li class="dim">Keep your first answer before checking.</li></ol>
+      </div>
+      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Study B</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">Study B request: Keep the response visible at the agreed seat. Put the closest match first. Which record earns that place?</div><div class="w3-source"><button type="button" class="btn small" data-w3-record="wd2-0">View Study B drawing</button><dl style="margin:.4rem 0"><dt><b>Strip F</b></dt><dd style="margin:0 0 .3rem">At the far seat the knot is visible before the fold but the last panel is outside the frame.</dd><dt><b>Strip B</b></dt><dd style="margin:0 0 .3rem">At the far seat, the red knot returns after the black fold. Both marks fit the frame.</dd><dt><b>Strip D</b></dt><dd style="margin:0 0 .3rem">At the far seat the knot sits behind the black fold; it returns only from a side view.</dd></dl></div><div class="wd-clue" id="clue-wd2-0">Check the sightline and the final crop together.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">Strip D</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">Strip F</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">Strip B</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Slipquay</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">Slipquay request: Show an interruption and a return to a seated viewer. Put the closest match first. Which record earns that place?</div><div class="w3-source"><button type="button" class="btn small" data-w3-record="wd2-1">View Slipquay drawing</button><dl style="margin:.4rem 0"><dt><b>Layout K</b></dt><dd style="margin:0 0 .3rem">The same route finishes behind the ridge; the striped tip is visible only from above.</dd><dt><b>Layout M</b></dt><dd style="margin:0 0 .3rem">The ridge is absent and the striped tip remains in sight from start to finish.</dd><dt><b>Layout I</b></dt><dd style="margin:0 0 .3rem">A cloth route slips behind a ridge. Its striped tip returns through a low slit visible from the bench.</dd></dl></div><div class="wd-clue" id="clue-wd2-1">Follow the striped tip from the planned seat.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">Layout I</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">Layout K</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">Layout M</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div>
+      <div class="self-check"><b>Quiet check-in</b> Point to the detail you used. Show an adult if you want to revisit it.</div>
+
+    </div>
+  </div>
+</div></section>
+
+
+<section class="screen" id="scr-solo"><div class="newunit"><div class="newbar"><span class="eyebrow">My task   /   One step at a time</span><div><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary" >Next step →</button></div></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source" tabindex="0"><p><b>Studio brief</b> · Commission: a folded strip must fit inside an open book and be understood without a spoken title. Plan a setback and a response. A recurring feature should connect them. The ending may remain uncertain.</p><p><b>Bench lay-out</b> · The open spread is the size limit. Use two loose layout cards, a thumbnail of each and an unfastened material sample.</p><p><b>Materials</b> · Thumbnail cards, tracing paper, a pencil and two scraps.</p></div></div><div class="newtile alt"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Generate two thumbnails</h2><p class="">Draw two possible ways to show the same setback. Add a tiny material sample to each.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Choose a route</h2><p class="">Lay both thumbnails inside the book. Select a plan against the size limit and how the response reads.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Map the making</h2><p class="">Mark the sequence, materials and one test on your chosen thumbnail. State what you would change if the test failed.</p></div><p class="cue">Use the format marked on your card. Keep your first attempt.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I compared two plans with samples inside my book.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I marked the response, how to test it and what I might change.</span></label><details><summary>Test the same work</summary><p class="">Hide the last part of your plan. Can we predict the response too soon? Decide where the change should first become visible.</p></details></div></div></div></section><section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately • two things to look for</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I compared two plans with samples inside my book.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I marked the response, how to test it and what I might change.</span></label></details></div>
+  <div class="stage-head">
+    <div class="sh-left">
+      <h1>7 · Check · A fresh case</h1>
+      <span class="pill">33–36 min · everyone answers · 1 / 2 / 3 or pass</span>
+      <span class="pill gold">Evidence check</span>
+    </div>
+    <div class="sh-right">
+      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
+      <button class="mini-btn" id="chkCompareBtn">Compare choices</button>
+      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
+      <button class="next-btn" data-next>Next: Exit →</button>
+    </div>
+  </div>
+  <div class="bridge-bar">
+    <span>Use the new evidence to make your own decision.</span>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-head">
+        <h2>Inspect the choices</h2>
+        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
+      </div>
+      <div class="stage-canvas" id="chkSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 268" role="img" aria-label="Study D · source records"><title>Study D · source records</title><rect x="1" y="1" width="648" height="266" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Study D · source records</text><rect x="10" y="36" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Layout L</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">The two-panel strip fits the book. A split corner reappears</text><text x="24" y="97" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">beyond the paper ridge.</text><rect x="10" y="112" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="133" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Layout N</text><text x="24" y="154" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">The two-panel strip fits the book. A smooth new corner takes the</text><text x="24" y="173" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">place of the split one.</text><rect x="10" y="188" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="209" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Layout P</text><text x="24" y="230" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">The split corner returns beyond the ridge on a third panel that</text><text x="24" y="249" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">hangs outside the book.</text></svg></div>
+      <div class="canvas-bar">
+        <span id="chkScanNote">Read the three possibilities.</span>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Inspect 1</button><button class="mini-btn chk-scan-btn" data-scan="1">Inspect 2</button><button class="mini-btn chk-scan-btn" data-scan="2">Inspect 3</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="donow" data-donow>
+        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
+        <ol><li class="cur">Decide on your own.</li><li class="dim">Point to your evidence.</li></ol>
+      </div>
+      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Study D request: Plan a recognisable response inside a two-panel limit. Which record would you select?</p>
+      <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1 ·</b> Layout P</div><div class="opt-why">Layout P: The returning corner falls beyond the two-panel support.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>2 ·</b> Layout L</div><div class="opt-why">The two-panel strip fits the book. A split corner reappears beyond the paper ridge. That meets the request to plan a recognisable response inside a two-panel limit.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3 ·</b> Layout N</div><div class="opt-why">Layout N: The smooth replacement loses the feature that links the response.</div></button></div>
+      <div class="book-frame">My deciding detail was ___.</div>
+      <div class="late-tip">Join this case wherever you got to on your card.</div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="screen" id="scr-signoff"><div class="newunit"><div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit" class="" >Cover the follow-up</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p class="">At Spurpaper a plan has space for only two wide panels. A broken ring must be recognisable after the gap. What should a maker test before fixing the panels?</p><button type="button" id="showB" class="primary" >Show part B →</button></div><div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p class="">What outcome would make you change the layout?</p><button type="button" id="respond" class="primary" >After feedback →</button></div></div><div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Make your change in the same colour, on the same page, or in your usual way. Show an adult what you changed and why.</div><p class="cue">Optional private check • Tell an adult which step still feels hard. You can say red, amber or green, point to your card, or pass. Agree what will help and check it together.</p></div></div></section></main>
+
+<dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
+  <div class="dlg-head">
+    <h2 id="aaaModalTitle">Reference</h2>
+    <button class="dlg-close" id="aaaModalClose">Close ×</button>
+  </div>
+  <div class="dlg-body" id="aaaModalBody"></div>
+</dialog>
+
+<dialog id="privateTools"><button id="closePriv" class="newbtn" style="float:right">Close</button><div id="privContent"></div></dialog><dialog id="tkaPace" aria-labelledby="tkaPaceT"><h2 id="tkaPaceT">Pace by the clock</h2>
+<p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
+<label>Lesson finishes at <input type="time" id="tkaEnd"></label>
+<div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
+</dialog><script id="aaa-cfg" type="application/json">{"code":"ART_GROW_S1_W03_P1","title":"Plan for a visible setback","world":"Studio planning table","subject":"Creative Arts","pathway":"TRACK","slot":"Date: ____ · Next","lo":"I can plan a resilience artwork with an obstacle and an observable response.","sc":["I can plan a resilience artwork with an obstacle and an observable response.","I compared two plans with samples inside my book.","I marked the response, how to test it and what I might change."],"rule":"Generate two thumbnails → Choose a route → Map the making","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[1,2],"7":[2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"Look at the source","caption":"I fold paper to the width of the shelf because an overhanging design would hide its last frame.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 217\" role=\"img\" aria-label=\"Bent arch plan\"><title>Bent arch plan<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"215\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"17\" y=\"24\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Bent arch plan<\/text><g transform=\"translate(21,42) scale(1.4)\"><path d=\"M29 63 V39 Q77 -6 133 39 V64 H117 V43 Q77 14 47 43 V63 Z\" fill=\"#bda17c\" stroke=\"#304953\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M76 16 L86 28\" fill=\"none\" stroke=\"#6a4b40\" stroke-width=\"4\" stroke-linecap=\"round\"/><\/g><text x=\"16\" y=\"159\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">I fold paper to the width of the shelf because an overhanging design<\/text><text x=\"16\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">would hide its last frame.<\/text><\/svg>","rsteps":[0]},{"title":"Make the first move","caption":"I sketch an arch in two positions and carry the same notch through them so the damaged arch stays recognisable.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 217\" role=\"img\" aria-label=\"Bent arch plan\"><title>Bent arch plan<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"215\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"17\" y=\"24\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Bent arch plan<\/text><g transform=\"translate(21,42) scale(1.4)\"><path d=\"M29 63 V39 Q77 -6 133 39 V64 H117 V43 Q77 14 47 43 V63 Z\" fill=\"#bda17c\" stroke=\"#304953\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M76 16 L86 28\" fill=\"none\" stroke=\"#6a4b40\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M6 71 L185 71\" fill=\"none\" stroke=\"#8d785a\" stroke-width=\"4\" stroke-linecap=\"round\"/><\/g><text x=\"16\" y=\"159\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">I sketch an arch in two positions and carry the same notch through<\/text><text x=\"16\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">them so the damaged arch stays recognisable.<\/text><\/svg>","rsteps":[1]},{"title":"Try the change","caption":"I select the lower arch because both ends fit the shelf when it opens.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 217\" role=\"img\" aria-label=\"Bent arch plan\"><title>Bent arch plan<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"215\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"17\" y=\"24\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Bent arch plan<\/text><g transform=\"translate(21,42) scale(1.4)\"><path d=\"M29 63 V39 Q77 -6 133 39 V64 H117 V43 Q77 14 47 43 V63 Z\" fill=\"#bda17c\" stroke=\"#304953\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M76 16 L86 28\" fill=\"none\" stroke=\"#6a4b40\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M6 71 L185 71\" fill=\"none\" stroke=\"#8d785a\" stroke-width=\"4\" stroke-linecap=\"round\"/><\/g><text x=\"16\" y=\"159\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">I select the lower arch because both ends fit the shelf when it<\/text><text x=\"16\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">opens.<\/text><\/svg>","rsteps":[2]},{"title":"Read and review","caption":"I pencil in a sightline test before sticking it down because a hidden notch would break the story.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 217\" role=\"img\" aria-label=\"Bent arch plan\"><title>Bent arch plan<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"215\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"17\" y=\"24\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Bent arch plan<\/text><g transform=\"translate(21,42) scale(1.4)\"><path d=\"M29 63 V39 Q77 -6 133 39 V64 H117 V43 Q77 14 47 43 V63 Z\" fill=\"#bda17c\" stroke=\"#304953\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M76 16 L86 28\" fill=\"none\" stroke=\"#6a4b40\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M6 71 L185 71\" fill=\"none\" stroke=\"#8d785a\" stroke-width=\"4\" stroke-linecap=\"round\"/><\/g><text x=\"16\" y=\"159\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">I pencil in a sightline test before sticking it down because a<\/text><text x=\"16\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">hidden notch would break the story.<\/text><\/svg>","rsteps":[2]}],"wd1":[{"name":"Study C","goal":"end on the setback after a moment of freedom","clue":"Where is it free and where is it caught?","text":"Study C request: End on the setback after a moment of freedom. Put the closest match first. Which record earns that place?","choices":["Sequence E","Sequence G","Sequence C"],"ok_idx":0,"why_ok":"Hook the loose loop, lift it free, then end with the loop caught on the hook. That meets the request to end on the setback after a moment of freedom.","why_no":"Sequence C: The lifting move frees the loop at the end. Sequence G: A turn in open space does not leave the loop caught.","optionNotes":["Hook the loose loop, lift it free, then end with the loop caught on the hook. That meets the request to end on the setback after a moment of freedom.","Sequence G: A turn in open space does not leave the loop caught.","Sequence C: The lifting move frees the loop at the end."],"source":[["Sequence E","Hook the loose loop, lift it free, then end with the loop caught on the hook.","t"],["Sequence G","Lift a free loop, turn it, then turn it back in open space.","t"],["Sequence C","Hook the loose loop, pull until it catches, then lift one side over the hook.","t"]],"answer":"Sequence E","code":"Study C","sourceRows":[["Sequence E","Hook the loose loop, lift it free, then end with the loop caught on the hook.","t"],["Sequence G","Lift a free loop, turn it, then turn it back in open space.","t"],["Sequence C","Hook the loose loop, pull until it catches, then lift one side over the hook.","t"]],"picture":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 248\" role=\"img\" aria-label=\"Study C · source records\"><title>Study C · source records<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"246\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Study C · source records<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Sequence E<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">Hook the loose loop, lift it free, then end with the loop caught<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">on the hook.<\/text><rect x=\"10\" y=\"112\" width=\"630\" height=\"51\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"133\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Sequence G<\/text><text x=\"24\" y=\"154\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">Lift a free loop, turn it, then turn it back in open space.<\/text><rect x=\"10\" y=\"168\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"189\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Sequence C<\/text><text x=\"24\" y=\"210\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">Hook the loose loop, pull until it catches, then lift one side<\/text><text x=\"24\" y=\"229\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">over the hook.<\/text><\/svg>"},{"name":"Mendcurl","goal":"show replacement rather than recovery","clue":"Find which stem occupies the last frame.","text":"Mendcurl request: Show replacement rather than recovery. Put the closest match first. Which record earns that place?","choices":["Study K","Study M","Study O"],"ok_idx":1,"why_ok":"A bent stem is covered by a taller intact stem in the final frame. That meets the request to show replacement rather than recovery.","why_no":"Study K: The same split end survives the change. Study O: The original stem stays in place throughout.","optionNotes":["Study K: The same split end survives the change.","A bent stem is covered by a taller intact stem in the final frame. That meets the request to show replacement rather than recovery.","Study O: The original stem stays in place throughout."],"source":[["Study K","A bent stem regains height. The same split end stays visible through all three frames.","t"],["Study M","A bent stem is covered by a taller intact stem in the final frame.","t"],["Study O","A tall stem stays straight throughout while a shadow crosses the background.","t"]],"answer":"Study M","code":"Mendcurl","sourceRows":[["Study K","A bent stem regains height. The same split end stays visible through all three frames.","t"],["Study M","A bent stem is covered by a taller intact stem in the final frame.","t"],["Study O","A tall stem stays straight throughout while a shadow crosses the background.","t"]],"picture":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 268\" role=\"img\" aria-label=\"Mendcurl · source records\"><title>Mendcurl · source records<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"266\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Mendcurl · source records<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Study K<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">A bent stem regains height. The same split end stays visible<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">through all three frames.<\/text><rect x=\"10\" y=\"112\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"133\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Study M<\/text><text x=\"24\" y=\"154\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">A bent stem is covered by a taller intact stem in the final<\/text><text x=\"24\" y=\"173\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">frame.<\/text><rect x=\"10\" y=\"188\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"209\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Study O<\/text><text x=\"24\" y=\"230\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">A tall stem stays straight throughout while a shadow crosses the<\/text><text x=\"24\" y=\"249\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">background.<\/text><\/svg>"}],"wd2":[{"name":"Study B","goal":"keep the response visible at the agreed seat","clue":"Check the sightline and the final crop together.","text":"Study B request: Keep the response visible at the agreed seat. Put the closest match first. Which record earns that place?","choices":["Strip D","Strip F","Strip B"],"ok_idx":2,"why_ok":"At the far seat, the red knot returns after the black fold. Both marks fit the frame. That meets the request to keep the response visible at the agreed seat.","why_no":"Strip D: The knot returns only to a viewer at the side. Strip F: The final panel lies outside the agreed crop.","optionNotes":["Strip D: The knot returns only to a viewer at the side.","Strip F: The final panel lies outside the agreed crop.","At the far seat, the red knot returns after the black fold. Both marks fit the frame. That meets the request to keep the response visible at the agreed seat."],"source":[["Strip F","At the far seat the knot is visible before the fold but the last panel is outside the frame.","t"],["Strip B","At the far seat, the red knot returns after the black fold. Both marks fit the frame.","t"],["Strip D","At the far seat the knot sits behind the black fold; it returns only from a side view.","t"]],"answer":"Strip B","code":"Study B","sourceRows":[["Strip F","At the far seat the knot is visible before the fold but the last panel is outside the frame.","t"],["Strip B","At the far seat, the red knot returns after the black fold. Both marks fit the frame.","t"],["Strip D","At the far seat the knot sits behind the black fold; it returns only from a side view.","t"]],"fixed_line":"At the far seat, the red knot returns after the black fold. Both marks fit the frame. That meets the request to keep the response visible at the agreed seat.","picture":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 268\" role=\"img\" aria-label=\"Study B · source records\"><title>Study B · source records<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"266\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Study B · source records<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Strip F<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">At the far seat the knot is visible before the fold but the last<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">panel is outside the frame.<\/text><rect x=\"10\" y=\"112\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"133\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Strip B<\/text><text x=\"24\" y=\"154\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">At the far seat, the red knot returns after the black fold. Both<\/text><text x=\"24\" y=\"173\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">marks fit the frame.<\/text><rect x=\"10\" y=\"188\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"209\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Strip D<\/text><text x=\"24\" y=\"230\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">At the far seat the knot sits behind the black fold; it returns<\/text><text x=\"24\" y=\"249\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">only from a side view.<\/text><\/svg>"},{"name":"Slipquay","goal":"show an interruption and a return to a seated viewer","clue":"Follow the striped tip from the planned seat.","text":"Slipquay request: Show an interruption and a return to a seated viewer. Put the closest match first. Which record earns that place?","choices":["Layout I","Layout K","Layout M"],"ok_idx":0,"why_ok":"A cloth route slips behind a ridge. Its striped tip returns through a low slit visible from the bench. That meets the request to show an interruption and a return to a seated viewer.","why_no":"Layout K: The ridge hides the tip at the seated viewing point. Layout M: The uninterrupted route has no setback.","optionNotes":["A cloth route slips behind a ridge. Its striped tip returns through a low slit visible from the bench. That meets the request to show an interruption and a return to a seated viewer.","Layout K: The ridge hides the tip at the seated viewing point.","Layout M: The uninterrupted route has no setback."],"source":[["Layout K","The same route finishes behind the ridge; the striped tip is visible only from above.","t"],["Layout M","The ridge is absent and the striped tip remains in sight from start to finish.","t"],["Layout I","A cloth route slips behind a ridge. Its striped tip returns through a low slit visible from the bench.","t"]],"answer":"Layout I","code":"Slipquay","sourceRows":[["Layout K","The same route finishes behind the ridge; the striped tip is visible only from above.","t"],["Layout M","The ridge is absent and the striped tip remains in sight from start to finish.","t"],["Layout I","A cloth route slips behind a ridge. Its striped tip returns through a low slit visible from the bench.","t"]],"fixed_line":"A cloth route slips behind a ridge. Its striped tip returns through a low slit visible from the bench. That meets the request to show an interruption and a return to a seated viewer.","picture":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 268\" role=\"img\" aria-label=\"Slipquay · source records\"><title>Slipquay · source records<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"266\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Slipquay · source records<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Layout K<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The same route finishes behind the ridge; the striped tip is<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">visible only from above.<\/text><rect x=\"10\" y=\"112\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"133\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Layout M<\/text><text x=\"24\" y=\"154\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The ridge is absent and the striped tip remains in sight from<\/text><text x=\"24\" y=\"173\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">start to finish.<\/text><rect x=\"10\" y=\"188\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"209\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Layout I<\/text><text x=\"24\" y=\"230\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">A cloth route slips behind a ridge. Its striped tip returns<\/text><text x=\"24\" y=\"249\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">through a low slit visible from the bench.<\/text><\/svg>"}],"chkScans":[{"label":"Layout L","note":"The two-panel strip fits the book. A split corner reappears beyond the paper ridge.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 116\" role=\"img\" aria-label=\"Study D\"><title>Study D<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"114\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Study D<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Layout L<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The two-panel strip fits the book. A split corner reappears<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">beyond the paper ridge.<\/text><\/svg>"},{"label":"Layout N","note":"The two-panel strip fits the book. A smooth new corner takes the place of the split one.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 116\" role=\"img\" aria-label=\"Study D\"><title>Study D<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"114\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Study D<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Layout N<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The two-panel strip fits the book. A smooth new corner takes the<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">place of the split one.<\/text><\/svg>"},{"label":"Layout P","note":"The split corner returns beyond the ridge on a third panel that hangs outside the book.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 116\" role=\"img\" aria-label=\"Study D\"><title>Study D<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"114\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Study D<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Layout P<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The split corner returns beyond the ridge on a third panel that<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">hangs outside the book.<\/text><\/svg>"}],"deskRef":{"words":[["thumbnail","a small, quick sketch used to plan"],["constraint","a limit or requirement for a piece"],["motif","a recognisable feature used more than once"]],"sources":["Studio brief · Commission: a folded strip must fit inside an open book and be understood without a spoken title. Plan a setback and a response. A recurring feature should connect them. The ending may remain uncertain.","Bench lay-out · The open spread is the size limit. Use two loose layout cards, a thumbnail of each and an unfastened material sample.","Materials · Thumbnail cards, tracing paper, a pencil and two scraps."],"analogy":"Like measuring a doorway before choosing how wide a folding screen can open: checking the real space early stops the final panel getting tucked out of sight.","prompt_ladder":["What would someone notice first in each layout?","Point to the named material.","Say the instruction in your words.","Plan A shows ___. Plan B shows ___.","Like measuring a doorway before choosing how wide a folding screen can open: checking the real space early stops the final panel getting tucked out of sight."],"kit":["thumbnail cards, tracing paper, a pencil and two scraps","Book, communication aid or exact-word scribe."],"safety":"Use dry, washable materials and a steady surface. Offer pre-cut scraps. Pointing, signing, directing an adult or a quiet desk trial all count.","timing":"Arrival 0–5 · Starter 5–8 · I do 8–13 · We do 13–17 · Hinge 17–20 · My task 20–33 · Check 33–36 · Exit 36–40."},"nextStep":{"feedback":[{"label":"Two distinct routes","look":"Check that Thumbnail A and Thumbnail B try genuinely different layouts for the setback rather than the same drawing twice.","next":"How does Plan B stage the setback or fold differently from Plan A?","edit":"Vary the fold direction, panel count or obstacle height in your second thumbnail and clip a material scrap to it.","fresh":"Two thumbnails show the exact same three-panel strip with only a darker pencil border. Why add a real alternative?","expected":"Comparing two different layouts gives you a real fallback if one overhangs or hides the returning mark."},{"label":"Check the book limit","look":"Check both layout cards physically against the open book spread so no panel hangs past the edge.","next":"Which thumbnail keeps both the setback and the response inside the open spread?","edit":"Trim or refold the planned strip footprint so every panel sits inside the book boundary.","fresh":"A dramatic four-panel fold looks lively on the desk, but panel four hangs past the open book. What must happen?","expected":"Reject or refold that layout so the returning feature stays inside the open-book size constraint."},{"label":"Silent readability","look":"Check whether a viewer could connect the setback and response through one recurring feature without a spoken title.","next":"Which mark, notch or texture links the two halves of your chosen plan?","edit":"Carry one unmistakable feature from before the barrier onto the returning part beyond it.","fresh":"A plan relies on a spoken caption to explain that two plain shapes are the same traveller. How can the visual plan carry it?","expected":"Give the traveller a distinctive cut, pattern or material scrap that reappears after the setback."},{"label":"Name an early test","look":"Check that your chosen thumbnail marks one practical check to run before any glue or tape fixes the piece.","next":"What outcome in that test would make you alter the fold or position?","edit":"Mark 'test loose fold from front view' and write the backup change if the motif disappears.","fresh":"A plan lists paper, glue and final mounting steps in one go with no rehearsal stop. Where should a test sit?","expected":"Insert a loose dry-run check right after cutting and folding, before fastening any join."}],"plus":{"before":"Plan note: 'Three panels with a torn ridge; glue everything into the book and see if the pattern shows.'","after":"Plan note: 'Two folded panels sized to the open spread; serrated edge returns past a loose ridge; test sightline dry before fixing; lower ridge if serrated tip hides.'","question":"What makes the second plan resilient against making faults before construction begins?","expected":"It checks the open-book constraint, names the recurring serrated motif, schedules a dry test before fixing, and states the backup edit."}}}</script><script id="newData" type="application/json">{"e":{"wonder":"A strip has room for three square frames. A bike trail needs a start, a fallen branch and a way round it. Where could the trail vanish?","move":"Mark three boxes. Route one tyre track across them with a fingertip. Try the corners.","reveal":"A track that leaves the edge at the branch can lose the viewer. Use a bend inside the last frame and repeat the tread marks.","twist":"A fold hides the first part of the bend. How could we check the plan before fixing the paper?","key":"Fold a scrap to size. Trace the bend with the strip open as intended. Move the bend clear if the same track is hard to find.","cue":"If both plans end at the obstacle, hold the first image in place. Leave a loose scrap for a response and wait for the pupil to position it.","proof":"Keep both sampled plans. Check the chosen one fits the book, shows the obstacle and response, and names a test and a possible repair.","tick1":"I compared two plans with samples inside my book.","tick2":"I marked the response, how to test it and what I might change.","deepen":"Hide the last part of your plan. Can we predict the response too soon? Decide where the change should first become visible."},"pages":["<div class=\"pg r0 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>Plan for a visible setback<\/h1><p class=\"lead\"><b>Goal<\/b>  I can plan a resilience artwork with an obstacle and an observable response.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1. What is a thumbnail sketch used for? A · Fixing the final mount B · Shading a full-size study C · Trying a small layout<\/p><p class=\"\">2. Which instruction gives a design constraint? A · It might suggest light rain B · It must fit this shelf C · It could use this ink<\/p><p class=\"\">3. What makes a shape a recurring motif? A · It returns in the work B · It fills the background C · It uses the darkest tone<\/p><p class=\"cue\">What might a viewer need to notice at Studio planning table?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">Study A request: Keep the returning mark visible within the shelf limit. Which record gives the strongest evidence for that request? Draft I: A nicked fin returns beyond the tear but the last panel overhangs the shelf. Draft E: Three panels fit the narrow shelf. A nicked fin returns beyond a torn strip; the join stays loose for testing. Draft G: Three panels fit the shelf. A nicked fin ends at the tear and a smooth tail appears beyond it.<\/p><p class=\"options\">A · Draft G   /   B · Draft I   /   C · Draft E<\/p><p class=\"cue\">At Study A, check two conditions in each draft: whether all panels stay inside the narrow shelf, and whether the nicked fin itself returns beyond the tear.<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">Study C request: End on the setback after a moment of freedom. Put the closest match first. Which record earns that place?<\/p><p class=\"options\">Sequence E    /    Sequence G    /    Sequence C<\/p><p class=\"\">Mendcurl request: Show replacement rather than recovery. Put the closest match first. Which record earns that place?<\/p><p class=\"options\">Study K    /    Study M    /    Study O<\/p><\/div><div class=\"slab\"><h2>Source<\/h2><p><b>Studio brief<\/b> · Commission: a folded strip must fit inside an open book and be understood without a spoken title. Plan a setback and a response. A recurring feature should connect them. The ending may remain uncertain.<\/p><p><b>Bench lay-out<\/b> · The open spread is the size limit. Use two loose layout cards, a thumbnail of each and an unfastened material sample.<\/p><p><b>Materials<\/b> · Thumbnail cards, tracing paper, a pencil and two scraps.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r0 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>Plan for a visible setback<\/h1><p class=\"lead\"><b>Goal<\/b>  I can plan a resilience artwork with an obstacle and an observable response.<\/p><div class=\"slab\"><h2>1   Generate two thumbnails<\/h2><p class=\"\">Draw two possible ways to show the same setback. Add a tiny material sample to each.<\/p><p class=\"cue\">Plan A shows ___. Plan B shows ___.  •  Example from practice — Box-lid sample: I draw two small plans for a frayed twine path meeting a card wall, clipping a frayed twine scrap beside each sketch.<\/p><\/div><div class=\"stripe\"><h2>2   Choose a route<\/h2><p class=\"\">Lay both thumbnails inside the book. Select a plan against the size limit and how the response reads.<\/p><p class=\"cue\">I selected ___ because ___.<\/p><\/div><div class=\"stripe\"><h2>3   Map the making<\/h2><p class=\"\">Mark the sequence, materials and one test on your chosen thumbnail. State what you would change if the test failed.<\/p><p class=\"cue\">Before fixing I will test ___.<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>Put the work and its reason on one panel.<\/p><p><i class=\"flag\"><\/i>Write a few sentences linked to the sample.<\/p><p><i class=\"flag\"><\/i>Demonstrate it and add one short caption.<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I compared two plans with samples inside my book.<\/p><p><i class=\"flag\"><\/i>I marked the response, how to test it and what I might change.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   At Spurpaper a plan has space for only two wide panels. A broken ring must be recognisable after the gap. What should a maker test before fixing the panels?<\/p><p class=\"\">B   What outcome would make you change the layout?<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r1 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>Plan for a visible setback<\/h1><p class=\"lead\"><b>Goal<\/b>  I can plan a resilience artwork with an obstacle and an observable response.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1.  What is a thumbnail sketch used for?<\/p><p class=\"\">2.  Which instruction gives a design constraint?<\/p><p class=\"\">3.  What makes a shape a recurring motif?<\/p><p class=\"cue\">What might a viewer need to notice at Studio planning table?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">Study A request: Keep the returning mark visible within the shelf limit. Which record gives the strongest evidence for that request? Draft I: A nicked fin returns beyond the tear but the last panel overhangs the shelf. Draft E: Three panels fit the narrow shelf. A nicked fin returns beyond a torn strip; the join stays loose for testing. Draft G: Three panels fit the shelf. A nicked fin ends at the tear and a smooth tail appears beyond it.<\/p><p class=\"options\">A · Draft G   /   B · Draft I   /   C · Draft E<\/p><p class=\"cue\">Follow the nick and check the outer edge of the support. Which draft meets the request at Study A?<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">Study C request: End on the setback after a moment of freedom. Put the closest match first. Which record earns that place?<\/p><p class=\"options\">Sequence E    /    Sequence G    /    Sequence C<\/p><p class=\"\">Mendcurl request: Show replacement rather than recovery. Put the closest match first. Which record earns that place?<\/p><p class=\"options\">Study K    /    Study M    /    Study O<\/p><\/div><div class=\"slab\"><h2>Source<\/h2><p><b>Studio brief<\/b> · Commission: a folded strip must fit inside an open book and be understood without a spoken title. Plan a setback and a response. A recurring feature should connect them. The ending may remain uncertain.<\/p><p><b>Bench lay-out<\/b> · The open spread is the size limit. Use two loose layout cards, a thumbnail of each and an unfastened material sample.<\/p><p><b>Materials<\/b> · Thumbnail cards, tracing paper, a pencil and two scraps.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r1 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>Plan for a visible setback<\/h1><p class=\"lead\"><b>Goal<\/b>  I can plan a resilience artwork with an obstacle and an observable response.<\/p><div class=\"slab\"><h2>1   Generate two thumbnails<\/h2><p class=\"\">Draw two possible ways to show the same setback. Add a tiny material sample to each.<\/p><p class=\"cue\">What would someone notice first in each layout?<\/p><\/div><div class=\"stripe\"><h2>2   Choose a route<\/h2><p class=\"\">Lay both thumbnails inside the book. Select a plan against the size limit and how the response reads.<\/p><p class=\"cue\">What evidence settled your choice between them?<\/p><\/div><div class=\"stripe\"><h2>3   Map the making<\/h2><p class=\"\">Mark the sequence, materials and one test on your chosen thumbnail. State what you would change if the test failed.<\/p><p class=\"cue\">Where is the first point at which the plan could be tested?<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>Put the work and its reason on one panel.<\/p><p><i class=\"flag\"><\/i>Write a few sentences linked to the sample.<\/p><p><i class=\"flag\"><\/i>Demonstrate it and add one short caption.<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I compared two plans with samples inside my book.<\/p><p><i class=\"flag\"><\/i>I marked the response, how to test it and what I might change.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   At Spurpaper a plan has space for only two wide panels. A broken ring must be recognisable after the gap. What should a maker test before fixing the panels?<\/p><p class=\"\">B   What outcome would make you change the layout?<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r2 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>Plan for a visible setback<\/h1><p class=\"lead\"><b>Goal<\/b>  I can plan a resilience artwork with an obstacle and an observable response.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1.  What is a thumbnail sketch used for?<\/p><p class=\"\">2.  Which instruction gives a design constraint?<\/p><p class=\"\">3.  What makes a shape a recurring motif?<\/p><p class=\"cue\">What might a viewer need to notice at Studio planning table?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">Study A request: Keep the returning mark visible within the shelf limit. Which record gives the strongest evidence for that request? Draft I: A nicked fin returns beyond the tear but the last panel overhangs the shelf. Draft E: Three panels fit the narrow shelf. A nicked fin returns beyond a torn strip; the join stays loose for testing. Draft G: Three panels fit the shelf. A nicked fin ends at the tear and a smooth tail appears beyond it.<\/p><p class=\"options\">A · Draft G   /   B · Draft I   /   C · Draft E<\/p><p class=\"cue\">Decide which record at Study A can keep the returning mark visible within the shelf limit. Give a detail that rules out the nearest alternative.<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">Study C request: End on the setback after a moment of freedom. Put the closest match first. Which record earns that place?<\/p><p class=\"options\">Sequence E    /    Sequence G    /    Sequence C<\/p><p class=\"\">Mendcurl request: Show replacement rather than recovery. Put the closest match first. Which record earns that place?<\/p><p class=\"options\">Study K    /    Study M    /    Study O<\/p><\/div><div class=\"slab\"><h2>Source<\/h2><p><b>Studio brief<\/b> · Commission: a folded strip must fit inside an open book and be understood without a spoken title. Plan a setback and a response. A recurring feature should connect them. The ending may remain uncertain.<\/p><p><b>Bench lay-out<\/b> · The open spread is the size limit. Use two loose layout cards, a thumbnail of each and an unfastened material sample.<\/p><p><b>Materials<\/b> · Thumbnail cards, tracing paper, a pencil and two scraps.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r2 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>Plan for a visible setback<\/h1><p class=\"lead\"><b>Goal<\/b>  I can plan a resilience artwork with an obstacle and an observable response.<\/p><div class=\"slab\"><h2>1   Generate two thumbnails<\/h2><p class=\"\">Draw two possible ways to show the same setback. Add a tiny material sample to each.<\/p><\/div><div class=\"stripe\"><h2>2   Choose a route<\/h2><p class=\"\">Lay both thumbnails inside the book. Select a plan against the size limit and how the response reads.<\/p><\/div><div class=\"stripe\"><h2>3   Map the making<\/h2><p class=\"\">Mark the sequence, materials and one test on your chosen thumbnail. State what you would change if the test failed.<\/p><\/div><div class=\"box\"><h2>Take it further<\/h2><p class=\"\">Hide the last part of your plan. Can we predict the response too soon? Decide where the change should first become visible.<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>Put the work and its reason on one panel.<\/p><p><i class=\"flag\"><\/i>Write a few sentences linked to the sample.<\/p><p><i class=\"flag\"><\/i>Demonstrate it and add one short caption.<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I compared two plans with samples inside my book.<\/p><p><i class=\"flag\"><\/i>I marked the response, how to test it and what I might change.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   At Spurpaper a plan has space for only two wide panels. A broken ring must be recognisable after the gap. What should a maker test before fixing the panels?<\/p><p class=\"\">B   What outcome would make you change the layout?<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r3 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>One step at a time<span class=\"side\">Date  __________________<\/span><\/div><h1>Plan for a visible setback<\/h1><p class=\"lead\"><b>Goal<\/b>  I can plan a resilience artwork with an obstacle and an observable response.<\/p><div class=\"slab\"><h2>1   Watch<\/h2><p class=\"\">I trace a notch across a plan. If it vanishes behind the shelf I need another layout.<\/p><\/div><div class=\"stripe\"><h2>2   Together<\/h2><p class=\"\">Draw a shelf line and two arches. Check whether both tops fit.<\/p><\/div><div class=\"stripe\"><h2>3   Your turn<\/h2><p class=\"\">Sketch two shapes for a narrow space. Mark the feature viewers must still see.<\/p><\/div><div class=\"box\"><h2>Build on your first try<\/h2><p class=\"\">1.  Compare both plans against the same gap.<\/p><p class=\"\">2.  Explain what you would change if the feature was hidden.<\/p><p class=\"\">3.  Draw both thumbnails. Add material trials and a test to the chosen plan.<\/p><\/div><div class=\"slab\"><h2>Back to your task<\/h2><p class=\"\">Draw two possible ways to show the same setback. Add a tiny material sample to each.<\/p><p class=\"cue\">Keep your first try. Show the next step on the card your teacher gave you.<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I compared two plans with samples inside my book.<\/p><p><i class=\"flag\"><\/i>I marked the response, how to test it and what I might change.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Use alongside your main card   •   Single side<\/strong><\/div><\/div>"],"sensitive":"","subjectCodes":["creative arts","art"],"plan":"Student adaptations • ART_GROW_S1_W03_P1\nCheck the current target and last evidence privately. Barrier observed: ______\nIf both plans end at the obstacle, hold the first image in place. Leave a loose scrap for a response and wait for the pupil to position it.\nEvidence: Keep both sampled plans. Check the chosen one fits the book, shows the obstacle and response, and names a test and a possible repair.\nRecord book/folder or evidence reference, independent action, exact support and one next step. After the pupil responds, log action taken and check again.","css":"@page {size:A4 portrait;margin:0}\n*{box-sizing:border-box}\nbody{margin:0;background:#e0e7ec;font-family:Arial,\"Liberation Sans\",sans-serif;color:#172f43;print-color-adjust:exact;-webkit-print-color-adjust:exact}\n.pg{width:210mm;height:296.5mm;background:var(--paper,#fff);padding:10mm 12mm 10mm;position:relative;break-after:page;margin:0 auto 10px;font-size:18px;line-height:1.26;overflow-wrap:anywhere;--accent:#10639a}\n.pg:last-child{break-after:auto}.pg.r1{--accent:#a44c09}.pg.r2{--accent:#714591}.pg.r3{--accent:#106a58}\n.band{display:flex;gap:14px;align-items:center;border-bottom:3px solid var(--accent);padding-bottom:10px;font-size:14px;font-weight:700;letter-spacing:.09em;color:var(--accent);text-transform:uppercase}\n.band .side{margin-left:auto;color:#456075;font-size:13px}\n.mark{display:inline-block;width:21px;height:21px;background:var(--accent);flex-shrink:0}.r0 .mark{border-radius:50%}.r2 .mark{clip-path:polygon(33% 0%,67% 0%,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}.r3 .mark{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0% 50%)}\nh1,h2,p{margin:0}h1{font-size:1.46em;line-height:1.12;letter-spacing:-.026em;margin:.42em 0 .22em}h2{font-size:1.07em;color:var(--accent);margin-bottom:.26em}\np+p{margin-top:.28em}.lead{font-size:1.02em;color:#214b62}.lead b,.cap{color:var(--accent)}\n.cap{font-size:.8em;font-weight:bold;letter-spacing:.07em;text-transform:uppercase}.stripe,.slab,.box{margin-top:.7em;padding:.62em .75em;border-radius:7px;break-inside:avoid}\n.slab{border-left:4px solid var(--accent);background:rgba(15,94,119,.055);border-radius:0 8px 8px 0}\n.stripe{border:1px solid #c2d1da}.box{padding-left:0;padding-right:0;border-top:1px solid #b6c8d2;border-radius:0}\n.source{font-size:.96em;white-space:pre-line}.cue{color:#36546c;font-size:.95em}.options{font-size:.93em;line-height:1.22;color:#334e63}\n.split{display:grid;grid-template-columns:1fr 1fr;gap:.9em}.flag{display:inline-block;border:1.4px solid #465e70;width:.88em;height:.88em;vertical-align:baseline;margin-right:.45em;background:#fff}\n.ft{position:absolute;bottom:8mm;left:12mm;right:12mm;display:flex;justify-content:space-between;border-top:1px solid #a8bfc9;padding-top:7px;color:#48657a;font-size:13px}\n.ref{text-align:center;margin-top:.55em;break-inside:avoid}.ref svg{max-width:100%;width:100%;max-height:278px;height:auto;display:block;margin:0 auto}\n.alt .ref svg{max-height:235px}.compact .slab,.compact .stripe,.compact .box{padding-top:.34em;padding-bottom:.34em;margin-top:.38em}.compact h1{font-size:1.23em}.compact .ref svg{max-height:190px}\n.flow .pg{height:auto;min-height:0;margin:0;break-before:page;padding:12mm;font-size:22px!important}.flow .ft{position:static;margin-top:1em}.flow .ref svg{max-height:none}\n.big .pg{font-size:25px!important}.mono .pg *{color:#142936!important}.mono .slab{background:none}.mono .mark {background:#142936}.flow h1,.flow h2{break-after:avoid}.flow .box,.flow .slab,.flow .stripe{break-inside:auto}.flow .pg p{break-inside:avoid}\n@media print{body{background:white}.pg{margin:0}}\n"}</script><script>
+
+(function(){
+'use strict';
+const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
+const $ = id => document.getElementById(id);
+const screens = Array.from(document.querySelectorAll('section.screen'));
+const stageBtns = Array.from(document.querySelectorAll('nav.stages button'));
+let cur = 0;
+
+// ---- RULE RAIL ----
+let ruleManual = false;
+function syncRuleRail(stageIdx, customSteps){
+  const rail = $('ruleRail');
+  const shouldShow = ruleManual !== null ? ruleManual : (stageIdx >= 2 && stageIdx <= 6);
+  rail.classList.toggle('show', shouldShow);
+  $('ruleBtn').classList.toggle('on', shouldShow);
+  const active = customSteps || (CFG.ruleActive[String(stageIdx)] || []);
+  rail.querySelectorAll('.rr-step').forEach(el => {
+    const i = Number(el.dataset.rstep);
+    el.classList.toggle('active', active.includes(i));
+  });
+}
+$('ruleBtn').addEventListener('click', () => {
+  const isNow = !$('ruleRail').classList.contains('show');
+  ruleManual = isNow;
+  syncRuleRail(cur);
+});
+
+// ---- TIMER WITH COUNTDOWN STRIP ----
+let tTotal = 300, tLeft = 300, tInt = null;
+function fmtTime(sec){
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return m + ':' + String(s).padStart(2, '0');
+}
+function renderTimer(){
+  $('timer').textContent = (tInt ? '⏸ ' : '▶ ') + fmtTime(tLeft);
+  const pct = tTotal > 0 ? Math.max(0, Math.min(100, ((tTotal - tLeft) / tTotal) * 100)) : 0;
+  $('timerBar').style.width = pct + '%';
+}
+function setTimer(sec, autostart){
+  clearInterval(tInt); tInt = null;
+  tTotal = sec; tLeft = sec;
+  renderTimer();
+  if (autostart) startStopTimer();
+}
+function startStopTimer(){
+  if (tInt){ clearInterval(tInt); tInt = null; renderTimer(); return; }
+  if (tLeft <= 0) tLeft = tTotal;
+  tInt = setInterval(() => {
+    tLeft = Math.max(0, tLeft - 1);
+    renderTimer();
+    if (tLeft === 0){ clearInterval(tInt); tInt = null; renderTimer(); }
+  }, 1000);
+  renderTimer();
+}
+$('timer').addEventListener('click', startStopTimer);
+$('timer').addEventListener('dblclick', () => setTimer((CFG.stageTimes[cur] || 5) * 60, false));
+document.querySelectorAll('[data-think]').forEach(btn => {
+  btn.addEventListener('click', () => setTimer(Number(btn.dataset.think) || 10, true));
+});
+if ($('boxTimerBtn')) $('boxTimerBtn').addEventListener('click', () => setTimer(240, true));
+
+// ---- NAVIGATION ----
+function go(idx){
+  cur = Math.max(0, Math.min(screens.length - 1, idx));
+  screens.forEach((s, i) => s.classList.toggle('on', i === cur));
+  stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
+  const autoOpenLo = false;
+  $('loDrawer').classList.toggle('open', autoOpenLo);
+  $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
+  syncRuleRail(cur);
+  setTimer((CFG.stageTimes[cur] || 5) * 60, false);
+  window.scrollTo(0, 0);
+}
+stageBtns.forEach((b, i) => b.addEventListener('click', () => go(i)));
+document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => go(cur + 1)));
+
+// ---- LO DRAWER & SYNCED I CAN CHECKBOXES ----
+$('loToggle').addEventListener('click', () => {
+  const open = $('loDrawer').classList.toggle('open');
+  $('loToggle').setAttribute('aria-expanded', String(open));
+});
+function syncSc(idx, checked){
+  document.querySelectorAll('input[data-sc="' + idx + '"]').forEach(cb => { cb.checked = checked; });
+  let count = 0;
+  for (let i = 0; i < 3; i++){
+    const el = document.querySelector('#loDrawer input[data-sc="' + i + '"]');
+    if (el && el.checked) count++;
+  }
+  $('scCount').textContent = String(count);
+}
+document.querySelectorAll('input[data-sc]').forEach(cb => {
+  cb.addEventListener('change', () => syncSc(cb.dataset.sc, cb.checked));
+});
+
+// ---- DISPLAY POPOVER (TINT, TEXT SIZE, MOTION, FOCUS MODE) ----
+$('dispBtn').addEventListener('click', e => {
+  e.stopPropagation();
+  const open = $('dispPop').classList.toggle('open');
+  $('dispBtn').classList.toggle('on', open);
+});
+document.addEventListener('click', e => {
+  if ($('dispPop').classList.contains('open') && !e.target.closest('#dispPop,#dispBtn')){
+    $('dispPop').classList.remove('open'); $('dispBtn').classList.remove('on');
+  }
+});
+document.querySelectorAll('#dispPop [data-tint]').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#dispPop [data-tint]').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    if (b.dataset.tint === 'default') delete document.body.dataset.tint;
+    else document.body.dataset.tint = b.dataset.tint;
+  });
+});
+document.querySelectorAll('#dispPop [data-size]').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#dispPop [data-size]').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    if (b.dataset.size === 'md') delete document.body.dataset.size;
+    else document.body.dataset.size = b.dataset.size;
+  });
+});
+$('motionBtn').addEventListener('click', () => {
+  const off = document.body.dataset.motion === 'off';
+  if (off){ delete document.body.dataset.motion; $('motionBtn').textContent = 'Calm animations: On'; $('motionBtn').classList.add('on'); }
+  else { document.body.dataset.motion = 'off'; $('motionBtn').textContent = 'Calm animations: Off'; $('motionBtn').classList.remove('on'); }
+});
+$('focusBtn').addEventListener('click', () => {
+  const on = document.body.classList.toggle('focus-mode');
+  $('focusBtn').textContent = on ? 'Focus mode: On (F)' : 'Focus mode: Off (F)';
+  $('focusBtn').classList.toggle('on', on);
+});
+
+// ---- DO NOW STEPPERS ----
+document.querySelectorAll('[data-donow]').forEach(box => {
+  const items = Array.from(box.querySelectorAll('ol li'));
+  const lbl = box.querySelector('.dn-step');
+  const btn = box.querySelector('.pnext');
+  let step = 0;
+  function upd(){
+    items.forEach((li, i) => {
+      li.classList.toggle('cur', i === step);
+      li.classList.toggle('dim', i > step);
+    });
+    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
+    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
+  }
+  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
+  box._reset = () => { step = 0; upd(); };
+});
+
+// ---- ARRIVAL INTERACTIONS ----
+$('coverCatchBtn').addEventListener('click', () => {
+  const cov = $('catchCard').classList.toggle('covered');
+  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
+});
+$('arrClueBtn').addEventListener('click', () => {
+  const on = $('arrQWrap').classList.toggle('show-clues');
+  $('arrClueBtn').classList.toggle('on', on);
+});
+$('arrPlusBtn').addEventListener('click', () => {
+  const on = $('arrPlusBox').classList.toggle('show');
+  $('arrPlusBtn').classList.toggle('on', on);
+});
+$('arrRevAll').addEventListener('click', () => {
+  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
+  const allShown = rows.every(r => r.classList.contains('shown'));
+  rows.forEach(r => {
+    r.classList.toggle('shown', !allShown);
+    const b = r.querySelector('.rbtn');
+    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
+  });
+  $('arrRevAll').textContent = allShown ? 'Reveal all (4 min)' : 'Hide all';
+});
+
+// ---- REVEAL BUTTONS & WRITE-ON BOXES ----
+document.addEventListener('click', e => {
+  const r = e.target.closest('.rbtn');
+  if (r){
+    const row = r.closest('.qrow');
+    if (row){
+      const s = row.classList.toggle('shown');
+      r.textContent = s ? 'Hide' : (r.dataset.lab || 'Reveal');
+    }
+    return;
+  }
+  const w = e.target.closest('.wo');
+  if (w){ w.classList.toggle('shown'); return; }
+  const tb = e.target.closest('[data-tally]');
+  if (tb){
+    const sp = $(tb.dataset.tally);
+    if (sp) sp.textContent = String((parseInt(sp.textContent, 10) || 0) + 1);
+    return;
+  }
+  const fs = e.target.closest('.tier-switch button');
+  if (fs){
+    const grp = fs.closest('.tier-switch').dataset.fgroup;
+    const t = fs.dataset.tier;
+    fs.closest('.tier-switch').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === fs));
+    document.querySelectorAll('[data-fshow="' + grp + '"]').forEach(d => { d.hidden = d.dataset.ft !== t; });
+    return;
+  }
+});
+
+// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
+function wireOptGroup(containerId, compareBtnId, resetBtnId){
+  const wrap = $(containerId);
+  if (!wrap) return;
+  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
+  opts.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const ok = btn.dataset.ok === '1';
+      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
+      btn.classList.toggle('show-why');
+    });
+  });
+  if (compareBtnId && $(compareBtnId)){
+    $(compareBtnId).addEventListener('click', () => {
+      opts.forEach(btn => {
+        const ok = btn.dataset.ok === '1';
+        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
+      });
+    });
+  }
+  if (resetBtnId && $(resetBtnId)){
+    $(resetBtnId).addEventListener('click', () => {
+      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
+    });
+  }
+}
+wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
+wireOptGroup('chkOpts', 'chkCompareBtn', null);
+
+// ---- I DO INTERACTIVE STEP SWITCHER ----
+let curIdo = 0;
+function selectIdo(idx){
+  curIdo = idx;
+  document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
+  document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
+  const step = CFG.idoSteps[idx];
+  if (step){
+    $('idoSvg').innerHTML = step.svg;
+    $('idoVisTitle').textContent = step.title;
+    $('idoVisCap').textContent = step.caption;
+    if (step.rsteps && step.rsteps.length) syncRuleRail(2, step.rsteps); $('idoSvg').classList.remove('veiled');
+  }
+}
+document.querySelectorAll('#idoTabs .tab-btn').forEach(b => {
+  b.addEventListener('click', () => selectIdo(Number(b.dataset.idotab)));
+});
+$('idoAnalogyBtn').addEventListener('click', () => {
+  const on = $('idoAnalogy').classList.toggle('show');
+  $('idoAnalogyBtn').classList.toggle('on', on);
+});
+$('idoPenBtn').addEventListener('click', () => {
+  const on = $('idoPen').classList.toggle('show');
+  $('idoPenBtn').classList.toggle('on', on);
+});
+$('idoRevStep').addEventListener('click', () => {
+  const panel = document.querySelector('#idoPanels .ido-panel.on');
+  if (!panel) return;
+  const wos = Array.from(panel.querySelectorAll('.wo'));
+  const all = wos.every(w => w.classList.contains('shown'));
+  wos.forEach(w => w.classList.toggle('shown', !all));
+});
+
+// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
+const wdSolved = { wd1: new Set(), wd2: new Set() };
+document.addEventListener('click', e => {
+  const cb = e.target.closest('.wd-clue-btn');
+  if (cb){
+    const t = $(cb.dataset.target);
+    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
+    return;
+  }
+  const fx = e.target.closest('.wd-fix-btn');
+  if (fx){
+    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
+    const it = CFG[g][i];
+    const out = $('fix-' + g + '-' + i);
+    if (out && it.fixed_line){
+      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
+      out.classList.toggle('show');
+      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
+    }
+    return;
+  }
+  const wb = e.target.closest('.wd-btn');
+  if (wb){
+    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
+    const it = CFG[g][i];
+    const card = $('wdi-' + g + '-' + i);
+    const fb = $('fb-' + g + '-' + i);
+    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
+    const ok = (o === it.ok_idx);
+    wb.classList.add(ok ? 'right' : 'wrong');
+    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
+    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
+    if (ok){
+      card.classList.add('solved');
+      card.classList.remove('active');
+      const nxt = $('wdi-' + g + '-' + (i + 1));
+      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
+      wdSolved[g].add(i);
+      const sc = $(g + 'Score');
+      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
+      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
+    }
+  }
+});
+if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
+  const on = $('wd1Pen').classList.toggle('show');
+  $('wd1PenBtn').classList.toggle('on', on);
+});
+$('parToggleBtn').addEventListener('click', () => {
+  const on = $('parallelBox').classList.toggle('show');
+  $('parToggleBtn').classList.toggle('on', on);
+});
+$('parRevBtn').addEventListener('click', () => {
+  const on = $('parAns').classList.toggle('show');
+  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
+});
+
+// ---- CHECK SCANS ----
+document.querySelectorAll('.chk-scan-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    const idx = Number(b.dataset.scan);
+    const sc = CFG.chkScans[idx];
+    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
+    if (sc){
+      $('chkScanNote').textContent = sc.note;
+      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
+    }
+  });
+});
+
+// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD, TEACHER PLAYBOOK) ----
+const modal = $('aaaModal'), mTitle = $('aaaModalTitle'), mBody = $('aaaModalBody');
+$('aaaModalClose').addEventListener('click', () => modal.close());
+function openModal(title, htmlStr){
+  mTitle.textContent = title;
+  mBody.innerHTML = htmlStr;
+  if (!modal.open) modal.showModal();
+  modal.scrollTop = 0;
+}
+function hEsc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
+
+// Enlarge any SVG stage
+document.addEventListener('click', e => {
+  const eb = e.target.closest('.enlarge-btn');
+  if (!eb) return;
+  const wrap = $(eb.dataset.enlarge);
+  if (!wrap) return;
+  openModal('Enlarged view · ' + CFG.title, '<div style="background:#faf9f5;border:1.5px solid var(--line);border-radius:12px;padding:10px;">' + wrap.innerHTML + '</div>');
+});
+
+// Desk Reference Drawer (Words, Sources, Analogy, Goal)
+function openDeskRef(tab){
+  const dr = CFG.deskRef;
+  let body = '<div class="tabs-row" id="drTabs">'
+    + '<button class="tab-btn' + (tab==='words'?' on':'') + '" data-dr="words">Word help</button>'
+    + '<button class="tab-btn' + (tab==='sources'?' on':'') + '" data-dr="sources">Source &amp; case notes</button>'
+    + '<button class="tab-btn' + (tab==='analogy'?' on':'') + '" data-dr="analogy">Everyday analogy</button>'
+    + '<button class="tab-btn' + (tab==='goal'?' on':'') + '" data-dr="goal">Learning goal &amp; I can</button>'
+    + '</div><div id="drContent"></div>';
+  openModal('Desk Reference · ' + CFG.title, body);
+  function renderTab(k){
+    mBody.querySelectorAll('#drTabs button').forEach(b => b.classList.toggle('on', b.dataset.dr === k));
+    const c = $('drContent');
+    if (k === 'words'){
+      c.innerHTML = '<div class="dict-grid">' + dr.words.map(w => '<div class="dict-item"><b>' + hEsc(w[0]) + '</b>' + hEsc(w[1]) + '</div>').join('') + '</div>';
+    } else if (k === 'sources'){
+      c.innerHTML = dr.sources.map(s => '<div class="ns-block"><p style="margin:0;">' + hEsc(s) + '</p></div>').join('');
+    } else if (k === 'analogy'){
+      c.innerHTML = '<div class="ns-block counter"><h3>Everyday bridge</h3><p style="margin:0;">' + hEsc(dr.analogy) + '</p></div>';
+    } else {
+      c.innerHTML = '<div class="ns-block"><h3>Learning objective</h3><p style="margin:0;">' + hEsc(CFG.lo) + '</p></div>'
+        + '<h3>Success criteria</h3><ul>' + CFG.sc.map(x => '<li>' + hEsc(x) + '</li>').join('') + '</ul>'
+        + '<div class="ns-block ans"><h3>Rule on the board</h3><p style="margin:0;">' + hEsc(CFG.rule) + '</p></div>';
+    }
+  }
+  renderTab(tab || 'words');
+  mBody.querySelectorAll('#drTabs button').forEach(b => b.addEventListener('click', () => renderTab(b.dataset.dr)));
+}
+$('kwBtn').addEventListener('click', () => openDeskRef('words'));
+
+// Type Instead Private Pad
+let typedDraft = '';
+$('typeBtn').addEventListener('click', () => {
+  openModal('Type instead',
+    '<p style="margin:0 0 8px;color:var(--soft);">Anything typed here appears on this screen. Do not type private details.</p>'
+    + '<textarea class="type-area" id="padInput" autocomplete="off" spellcheck="false" placeholder="Write or dictate your decision and deciding clue here..."></textarea>'
+    + '<div class="ns-actions"><button class="next-btn" id="padCopy">Copy text</button><button class="mini-btn" id="padClear">Clear</button><span id="padMsg" style="font-size:13.5px;color:var(--ok);font-weight:700;align-self:center;"></span></div>'
+  );
+  const ta = $('padInput');
+  ta.value = typedDraft;
+  ta.addEventListener('input', () => { typedDraft = ta.value; });
+  $('padCopy').addEventListener('click', () => {
+    ta.select();if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(()=>{$('padMsg').textContent='Copied.';}).catch(()=>{});
+    $('padMsg').textContent = 'If copying is blocked, select the text and copy it manually.';
+  });
+  $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
+});
+
+// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
+let nsSel = 0;
+function openNextStepStudio(mode){
+  const ns = CFG.nextStep;
+  function showMenu(){
+    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
+    ns.feedback.forEach((f, i) => {
+      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
+    });
+    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
+      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
+    openModal('Next Step Studio · Choose One Move', h);
+    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
+    $('nsGoPlus').addEventListener('click', () => showPlus(false));
+  }
+  function showMove(){
+    const f = ns.feedback[nsSel];
+    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
+      + '<p>Keep your first answer visible. Make ONE edit on the same page in your usual way.</p>'
+      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
+      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
+    openModal('Improve Your First Decision · ' + f.label, h);
+    $('nsTryFresh').addEventListener('click', showFresh);
+    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
+    $('nsBackMenu').addEventListener('click', showMenu);
+  }
+  function showFresh(){
+    const f = ns.feedback[nsSel];
+    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
+      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
+      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
+      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
+    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
+    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
+    $('nsBackMove').addEventListener('click', showMove);
+    $('nsToPlus').addEventListener('click', () => showPlus(false));
+  }
+  function showPlus(changed){
+    const pl = ns.plus;
+    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
+    if (!changed){
+      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
+        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
+      openModal('★+ Next Step Plus · One-Variable Test', h);
+      $('plFlip').addEventListener('click', () => showPlus(true));
+      $('plMenu').addEventListener('click', showMenu);
+    } else {
+      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
+        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
+        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
+        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
+        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
+      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
+      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
+      $('plCover').addEventListener('click', () => showPlus(false));
+      $('plMenu').addEventListener('click', showMenu);
+    }
+  }
+  if (mode === 'plus') showPlus(false); else showMenu();
+}
+document.querySelectorAll('[data-open-ns]').forEach(b => {
+  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+});
+$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
+
+// ---- FULL RESET (#clearAll) ----
+$('clearAll').addEventListener('click', () => {
+  ruleManual = false;
+  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
+  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
+  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
+  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
+  typedDraft=""; if ($("padInput")) $("padInput").value="";
+  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
+  ['wd1','wd2'].forEach(g => {
+    wdSolved[g].clear();
+    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
+    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+  });
+  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
+  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
+  $('arrQWrap').classList.remove('show-clues');
+  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
+  $('arrRevAll').textContent = 'Reveal all (4 min)';
+  for (let i = 0; i < 3; i++) syncSc(i, false);
+  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
+  selectIdo(0);
+  if (window.__aaaOnReset) window.__aaaOnReset();
+  go(0);
+});
+
+// ---- KEYBOARD SHORTCUTS ----
+document.addEventListener('keydown', e => {
+  if (document.querySelector('dialog[open]') || e.target.closest('input,textarea,select')) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); go(cur + 1); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); go(cur - 1); }
+  else if (e.key.toLowerCase() === 'r'){ $('ruleBtn').click(); }
+  else if (e.key.toLowerCase() === 'k'){ openDeskRef('words'); }
+  else if (e.key.toLowerCase() === 't'){ void 0; }
+  else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
+});
+
+// Init
+selectIdo(0);go(0);
+})();
+
+</script><script>
+(function(){
+ const d=JSON.parse(document.getElementById('aaa-cfg').textContent);
+ function show(g,i){const box=document.getElementById(g+'Svg');if(box&&d[g][i])box.innerHTML=d[g][i].picture;}
+ window.__aaaOnWeDoSolve=function(g,i){show(g,Number(i));};
+ window.__aaaOnFix=function(g,i){show(g,Number(i));};
+ window.__aaaOnReset=function(){show('wd1',0);show('wd2',0);};
+ document.addEventListener('click',function(event){
+ const record=event.target.closest('[data-w3-record]');
+ if(record){const v=record.dataset.w3Record.split('-');show(v[0],Number(v[1]));}
+ const b=event.target.closest('button[data-wdg][data-wdi][data-wdo]');
+ if(!b)return;
+ const g=b.dataset.wdg,i=Number(b.dataset.wdi),j=Number(b.dataset.wdo),p=d[g][i],f=document.getElementById('fb-'+g+'-'+i);
+ show(g,i);if(j!==p.ok_idx&&f)f.textContent=p.optionNotes[j];
+ });
+ window.addEventListener('beforeprint',function(){document.querySelectorAll('.ld-sheet').forEach(function(s){let top=s.querySelector('.ld-topline');if(top)top.textContent=d.title;let hdr=s.querySelector('h1');if(hdr&&s.classList.contains('ld-taskpage'))hdr.textContent='My task';});});
+})();
+</script><script>function fitSheets(root) {
+ const stats=[];
+ root.querySelectorAll(".pg").forEach(p=>{
+  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
+  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
+  if(measure(15)>0)p.classList.add("compact");
+  let lo=10,hi=20;
+  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
+  lo=Math.floor(lo*10)/10;
+  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
+ });
+ return stats;
+}
+
+
+(function(){
+'use strict';
+var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
+function $(id){return document.getElementById(id)}
+function topBtn(id, text, title, after){
+  var b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'tbtn'; b.textContent = text; b.title = title;
+  var a = $(after); if (a && a.parentNode) a.parentNode.insertBefore(b, a.nextSibling); else document.body.insertBefore(b, document.body.firstChild);
+  return b;
+}
+/* ---------- 2. board fit: one part at a time ---------- */
+var FIT = true, pageOf = {};
+function sec(){ return document.querySelector('section.screen.on'); }
+function cardIn(el){ return !el ? null : (el.classList.contains('card') ? el : el.querySelector('.card')); }
+function fitBar(rc){
+  var bar = rc.querySelector(':scope > .tkaf-bar');
+  if (bar) return bar;
+  bar = document.createElement('div'); bar.className = 'tkaf-bar noprint'; bar.hidden = true;
+  bar.innerHTML = '<button type="button" class="tkaf-bk">← Part before</button><span></span><button type="button" class="tkaf-nx">Next part →</button>';
+  rc.appendChild(bar);
+  bar.querySelector('.tkaf-bk').addEventListener('click', function(ev){ ev.stopPropagation(); turn(-1); });
+  bar.querySelector('.tkaf-nx').addEventListener('click', function(ev){ ev.stopPropagation(); turn(1); });
+  return bar;
+}
+function turn(d){ var s = sec(); if (!s) return; pageOf[s.id] = (pageOf[s.id] || 0) + d; layout(); }
+function layout(follow){
+  var s = sec(); if (!s) return;
+  document.documentElement.classList.toggle('tkaf', FIT);
+  if (!FIT){
+    Array.prototype.forEach.call(document.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
+    Array.prototype.forEach.call(document.querySelectorAll('.tkaf-bar'), function(e){ e.hidden = true; });
+    Array.prototype.forEach.call(document.querySelectorAll('section.screen .card, section.screen .stage-canvas svg'), function(e){ e.style.maxHeight = ''; e.style.overflowY = ''; });
+    return;
+  }
+  Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
+  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+  var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
+  var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
+  if (svg) svg.style.maxHeight = '';
+  [lc, rc].forEach(function(c){ if (c){ c.style.maxHeight = ''; c.style.overflowY = ''; } });
+  if (!FIT || window.innerWidth < 1051){ bar.hidden = true; return; }
+  var H = window.innerHeight, sy = window.scrollY || 0;
+  function cap(){
+    var doc = document.documentElement, low = 0;
+    [lc, rc].forEach(function(c){ if (c) low = Math.max(low, c.getBoundingClientRect().bottom + sy); });
+    var tail = Math.max(8, Math.min(60, doc.scrollHeight - low)), lim = H - tail - 1;
+    [lc, rc].forEach(function(c){ if (!c) return; var r = c.getBoundingClientRect(); if (r.bottom + sy > lim){ c.style.maxHeight = Math.max(220, Math.round(lim - (r.top + sy))) + 'px'; c.style.overflowY = 'auto'; } });
+  }
+  /* left: let the picture give way first */
+  if (lc && svg){
+    var over = lc.getBoundingClientRect().bottom + sy - (H - 20), sh = svg.getBoundingClientRect().height;
+    if (over > 0 && sh > 0) svg.style.maxHeight = Math.max(170, Math.round(sh - over)) + 'px';
+  }
+  /* right: whole blocks, one page at a time */
+  var kids = Array.prototype.filter.call(rc.children, function(k){ return k !== bar; });
+  var units = [], lockRest = false;
+  kids.forEach(function(k){
+    var fixed = k.classList.contains('donow');
+    if (fixed) return;
+    if (!units.length && (k.tagName === 'P' || k.tagName === 'H3')) return; /* the question stays in view on every part */
+    var isTabs = k.classList.contains('tabs-row') || /Tabs$/.test(k.id || '');
+    if (lockRest || (k.offsetHeight === 0 && units.length)){ units[units.length - 1].push(k); return; }
+    units.push([k]); if (isTabs) lockRest = true;
+  });
+  units = units.filter(function(u){ return u.some(function(e){ return e.offsetHeight > 0; }); });
+  if (units.length < 2){ bar.hidden = true; cap(); return; }
+  bar.hidden = false;
+  var tops = units.map(function(u){ var e = u.filter(function(x){ return x.offsetHeight > 0; })[0]; return e.getBoundingClientRect().top + sy; });
+  var lastEl = units[units.length - 1].filter(function(x){ return x.offsetHeight > 0; }).pop();
+  var end = lastEl.getBoundingClientRect().bottom + sy;
+  var hs = units.map(function(u, i){ return (i + 1 < units.length ? tops[i + 1] : end) - tops[i]; });
+  var pad = parseFloat(getComputedStyle(rc).paddingBottom) || 0;
+  var budget = H - 20 - pad - (bar.offsetHeight + 12) - tops[0];
+  var pages = [[]], y = 0;
+  hs.forEach(function(hh, i){ if (pages[pages.length - 1].length && y + hh > budget){ pages.push([]); y = 0; } pages[pages.length - 1].push(i); y += hh; });
+  if (pages.length < 2){ bar.hidden = true; cap(); return; }
+  var p = pageOf[s.id] || 0;
+  if (follow){ pages.forEach(function(pg, pi){ pg.forEach(function(i){ if (units[i].indexOf(follow) >= 0) p = pi; }); }); }
+  p = Math.max(0, Math.min(pages.length - 1, p)); pageOf[s.id] = p;
+  pages.forEach(function(pg, pi){ if (pi !== p) pg.forEach(function(i){ units[i].forEach(function(e){ e.classList.add('tkaf-hide'); }); }); });
+  bar.querySelector('span').textContent = 'Part ' + (p + 1) + ' of ' + pages.length;
+  bar.querySelector('.tkaf-bk').disabled = p === 0;
+  bar.querySelector('.tkaf-nx').disabled = p === pages.length - 1;
+  cap();
+}
+/* the reset box holds last lesson's facts: shut until someone needs it */
+Array.prototype.forEach.call(document.querySelectorAll('.catch-card'), function(c){
+  var top = c.querySelector('.cc-top') || c.firstElementChild; if (!top) return;
+  c.classList.add('tkaf-shut');
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'tkaf-open noprint'; b.textContent = 'Open';
+  b.addEventListener('click', function(ev){ ev.stopPropagation(); var shut = c.classList.toggle('tkaf-shut'); b.textContent = shut ? 'Open' : 'Close'; layout(); });
+  top.appendChild(b);
+});
+var fitBtn = topBtn('tkaFitBtn', 'Fit board: On', 'Shows one part of each stage at a time so nothing sits below the bottom of the board. Turn off to see everything on one long page.', 'clearAll');
+fitBtn.classList.add('on');
+fitBtn.addEventListener('click', function(){ FIT = !FIT; fitBtn.textContent = 'Fit board: ' + (FIT ? 'On' : 'Off'); fitBtn.classList.toggle('on', FIT); layout(); });
+var soloSet = false, queued = 0;
+function later(follow){ clearTimeout(queued); queued = setTimeout(function(){ layout(follow); }, 60); }
+function stageChanged(){
+  var s = sec(); if (!s) return;
+  if (FIT && s.id === 'scr-solo' && !soloSet){ soloSet = true; var b1 = document.querySelector('#soloViewTabs [data-soloview="1"]'); if (b1) b1.click(); }
+  layout(); pace(); setTimeout(function(){ layout(); }, 330);
+}
+new MutationObserver(function(muts){
+  var stage = false, act = null;
+  muts.forEach(function(m){ var t = m.target; if (!t.classList) return; if (t.classList.contains('screen')) stage = true; else if (t.classList.contains('wd-item') && t.classList.contains('active') && t.classList.contains('tkaf-hide') && !/\bactive\b/.test(m.oldValue || '')) act = t; });
+  if (stage) stageChanged(); else if (act) layout(act);
+}).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+document.addEventListener('click', function(ev){ if (ev.target.closest && ev.target.closest('.tkaf-bar')) return; later(); });
+window.addEventListener('resize', function(){ later(); });
+
+/* ---------- 3. pace by the clock ---------- */
+var times = (CFG.stageTimes || []).map(Number), endAt = null, tabs = Array.prototype.slice.call(document.querySelectorAll('nav.stages button'));
+var smalls = tabs.map(function(b){ var sm = b.querySelector('small'); return sm ? sm.textContent : ''; });
+var paceBtn = topBtn('tkaPaceBtn', '⏱ Pace', 'Type the time the lesson finishes to get real clock times and a what-to-trim prompt', 'tkaFitBtn');
+function hm(d){ return d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); }
+function curIdx(){ var i = -1; tabs.forEach(function(b, k){ if (b.classList.contains('on')) i = k; }); return i < 0 ? 0 : i; }
+function sum(a, from){ var t = 0; for (var i = from; i < a.length; i++) t += a[i] || 0; return t; }
+var TRIMS = [{at:5,save:1,say:"drop an optional extension, keep all three steps"},{at:4,save:1,say:"leave out the extra practice after the retry"}];
+function pace(){
+  if (!endAt){ paceBtn.textContent = '⏱ Pace'; paceBtn.className = 'tbtn'; paceBtn.title = 'Type the time the lesson finishes to get real clock times and a what-to-trim prompt'; tabs.forEach(function(b, k){ var sm = b.querySelector('small'); if (sm) sm.textContent = smalls[k]; }); return; }
+  var total = sum(times, 0), start = new Date(endAt.getTime() - total * 60000), acc = 0;
+  tabs.forEach(function(b, k){ var sm = b.querySelector('small'); if (!sm) return; var a = new Date(start.getTime() + acc * 60000); acc += times[k] || 0; sm.textContent = hm(a) + '–' + hm(new Date(start.getTime() + acc * 60000)); });
+  var c = curIdx(), need = sum(times, c + 1), left = (endAt.getTime() - Date.now()) / 60000, slack = left - need;
+  if (left <= 0){ paceBtn.textContent = '⏱ Lesson time is up'; paceBtn.className = 'tbtn tka-late'; return; }
+  if (slack >= 0){ var mv = new Date(endAt.getTime() - need * 60000); paceBtn.textContent = c === tabs.length - 1 ? '⏱ On time · finish ' + hm(endAt) : '⏱ On time · move on by ' + hm(mv); paceBtn.className = 'tbtn tka-ok'; paceBtn.title = 'On time. Click to change the finish time.'; return; }
+  var behind = Math.ceil(-slack), saved = 0, say = [];
+  TRIMS.forEach(function(t){ if (saved >= behind || t.at < c) return; saved += t.save; say.push(t.say); });
+  var tip = say.length ? 'To keep Check and Exit: ' + say.join(', then ') + '.' : 'Keep all required steps, Check and both Exit parts. Record any unfinished evidence as pending.';
+  paceBtn.textContent = '⏱ ' + behind + ' min behind · move on now'; paceBtn.className = 'tbtn tka-late'; paceBtn.title = tip;
+  paceBtn.setAttribute('data-tip', tip);
+}
+paceBtn.addEventListener('click', function(){
+  var d = endAt || new Date(Math.ceil((Date.now() + sum(times, curIdx()) * 60000) / 300000) * 300000);
+  $('tkaEnd').value = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  var tip = paceBtn.getAttribute('data-tip'), p = $('tkaPaceTip');
+  if (p) p.textContent = endAt && paceBtn.classList.contains('tka-late') && tip ? tip : '';
+  $('tkaPace').showModal();
+});
+(function(){ var p = document.createElement('p'); p.id = 'tkaPaceTip'; p.style.fontWeight = '800'; $('tkaPace').insertBefore(p, $('tkaPace').children[1]); })();
+$('tkaPaceGo').addEventListener('click', function(){
+  var v = String($('tkaEnd').value || '').split(':'); if (v.length < 2) return;
+  var d = new Date(); d.setHours(Number(v[0]), Number(v[1]), 0, 0); if (d.getTime() < Date.now() - 60000) d = new Date(d.getTime() + 86400000);
+  endAt = d; $('tkaPace').close(); pace();
+});
+$('tkaPaceOff').addEventListener('click', function(){ endAt = null; paceBtn.removeAttribute('data-tip'); $('tkaPace').close(); pace(); });
+$('tkaPaceClose').addEventListener('click', function(){ $('tkaPace').close(); });
+setInterval(pace, 15000);
+
+stageChanged();
+window.addEventListener('load', function(){ later(); });
+})();
+
+
+(function(){
+'use strict';
+const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
+const D=JSON.parse(Q('newData').textContent),e=D.e, cfg=JSON.parse(Q('aaa-cfg').textContent);
+function go(n){document.querySelectorAll('nav.stages button')[n].click()}
+function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
+function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
+function attempt(){
+ all('.wd-item').forEach(el=>{
+ const group=el.querySelector('.wd-choices');if(!group)return;
+ group.hidden=true;
+ let b=el.querySelector('.letTry');
+ if(!b){
+  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
+  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
+ }
+ b.hidden=false;
+ });
+}
+attempt();
+const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
+ Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
+};
+Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
+Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
+Q('againHinge').onclick=()=>turn(0);
+Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
+function step(i){
+ triple('mainStep',i);
+ all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
+ Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
+}
+all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
+Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
+function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
+Q('showB').onclick=showB;
+Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
+Q('restartExit').onclick=restart;
+function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
+all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
+const priv=Q('privateTools'),area=Q('privContent');
+function esc(s){let d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function openTools(mode){
+ if(!priv.open)priv.showModal();
+ area.innerHTML='<h2>Staff preparation</h2><p>Pause the projection or use a private display before opening this panel.</p><button class="newbtn primary" id="continuePrivate">Continue privately</button>';
+ Q('continuePrivate').onclick=()=>mode==='print'?printConfig():guide();
+}
+function guide(){
+ area.innerHTML='<h2>'+esc(cfg.title)+'</h2><p>Use the current plan and a private first response. Allocate one card and tick one valid response format. Keep the outcome the same.</p><p>● Core · model and frame &nbsp; ■ Extend · a cue &nbsp; ✚ Challenge · independent first try. The green hexagon links a short model and practice back to the task.</p><p><strong>On a missed check</strong> '+esc(e.cue)+'</p><p><strong>Look for</strong> '+esc(e.proof)+'</p><p>'+esc(e.warning||'')+'</p><p>'+esc(D.sensitive)+'</p><h3>Weekly plan · adapt before using</h3><textarea id="planCopy" readonly></textarea><p>Use the two-page staff sheet for the answers, recording space and next check. Do not project the record.</p><button type="button" id="markPlan" class="newbtn primary">Select plan text</button>';
+ Q('planCopy').value=D.plan;
+ Q('markPlan').onclick=()=>{Q('planCopy').select();Q('planCopy').focus()};
+}
+function printConfig(){
+ area.innerHTML='<h2>Print one assigned card</h2><label>Card <select id="copyRoute"><option value="">Select a marker</option><option value="0">● Blue circle · Core / Supported</option><option value="1">■ Orange square · Extend / Guided</option><option value="2">✚ Purple plus · Challenge / Independent</option><option value="3">⬡ Green hexagon · Short sequence</option></select></label><label>Paper <select id="paperTone"><option value="#fff">White</option><option value="#e8f4fe">Blue</option><option value="#ffeef3">Pink</option><option value="#fff6d9">Cream</option><option value="#edf6eb">Sage</option></select></label><label><input type="checkbox" id="lgPrint"> Larger print · may use extra pages</label><label><input type="checkbox" id="simplePrint"> High contrast</label><label><input type="checkbox" id="showSteps"> Add a visual reminder strip</label><label><input type="checkbox" id="litePrint"> Extra time or fewer questions · one recall and the lead-in</label><p>All three steps and both Exit prompts stay. Cover the Exit until needed. For a standard pair print double-sided, long edge. Enable background graphics for tints.</p><p role="status" id="pMsg"></p><button id="printView" class="newbtn primary">Preview</button>';
+ const choose=Q('copyRoute'), msg=Q('pMsg');
+ Q('printView').onclick=()=>{
+ if(choose.value===''){msg.textContent='Assign a marker first.';return}
+ const route=+choose.value, big=Q('lgPrint').checked, simple=Q('simplePrint').checked, few=Q('litePrint').checked, steps=Q('showSteps').checked, paper=Q('paperTone').value;
+ let tpl=document.createElement('template');
+ tpl.innerHTML=route===3?D.pages[6]:D.pages.slice(route*2,route*2+2).join('');
+ if(few&&route<3){let rows=tpl.content.querySelectorAll('.slab p');const first=tpl.content.querySelector('.slab');if(first)all('p',first).slice(1,-1).forEach(p=>p.remove())}
+ if(steps)all('.core',tpl.content).forEach(el=>el.querySelector('.lead').insertAdjacentHTML('afterend','<p class="cue">① Look　 →　 ② Try　 →　 ③ Check</p>'));
+ area.innerHTML='<div><button class="newbtn" id="backPrint">Settings</button><button class="newbtn primary" id="paperGo">Print this card</button></div><iframe title="Pupil card preview" class="previewSurface" id="cardView"></iframe>';
+ Q('backPrint').onclick=printConfig;
+ const frame=Q('cardView');Q('paperGo').disabled=true;
+ frame.onload=()=>{if(!frame.isConnected||!frame.contentDocument||!frame.contentDocument.querySelector('.pg'))return;if(!big)fitSheets(frame.contentDocument);Q('paperGo').disabled=false;};
+ frame.srcdoc='<!doctype html><html lang="en-GB"><meta charset="utf-8"><title>My card</title><style>'+D.css+'</style><body style="--paper:'+paper+'" class="'+(big?'big flow ':'')+(simple?'mono':'')+'">'+tpl.innerHTML+'</body></html>';
+ Q('paperGo').onclick=()=>frame.contentWindow.print();
+ };
+}
+Q('packsTopBtn').onclick=()=>openTools('print');
+Q('playbookBtn').onclick=()=>openTools('guide');
+Q('closePriv').onclick=()=>priv.close();priv.addEventListener('close',()=>{if(!priv.open)area.textContent=''});
+function reset(){
+ restart();step(0);turn(0);attempt();
+ all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
+ Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
+ if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
+}
+Q('clearAll').addEventListener('click',reset);reset();
+})();
+</script></body></html>
