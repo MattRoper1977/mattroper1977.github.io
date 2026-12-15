@@ -11,13 +11,16 @@ root=Path(sys.argv[1])
 paths=json.loads(Path(__file__).with_name('watch.json').read_text())
 require(len(paths)==len(set(paths))==24,'Incomplete witness list')
 def check(p):
-    path=p+'index.html' if not p or p.endswith('/') else p
-    url=LIVE+PREFIX+quote(p,safe='/')
+    name,sep,query=p.partition('?')
+    path=name+'index.html' if not name or name.endswith('/') else name
+    url=LIVE+PREFIX+quote(name,safe='/')+sep+query
     req=Request(url,headers={'Accept-Encoding':'identity','Cache-Control':'no-cache','User-Agent':'MBM-storage-readback/1'})
     with urlopen(req,timeout=45) as r:
-        h=hashlib.sha256(r.read(40*1024*1024)).hexdigest()
+        h=hashlib.sha256(r.read((root/path).stat().st_size+1)).hexdigest()
         require(r.status==200 and r.geturl()==url and h==digest(root/path),'Readback mismatch '+p)
     print('Verified',PREFIX+p)
     return 1
 with ThreadPoolExecutor(max_workers=3) as pool:
     print('LIVE READBACK PASS',sum(pool.map(check,paths)),'paths')
+    extra=['subject.html?subject=science','kits/class_tools/My_tools.html','resources.json']
+    print('CLASSROOM READBACK PASS',sum(pool.map(check,extra)),'paths')

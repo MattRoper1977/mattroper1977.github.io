@@ -11,7 +11,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: lesson-storage-check-${{ github.ref }}
+  group: lesson-storage-check-${{ github.sha }}
   cancel-in-progress: true
 jobs:
   rehearsal:
@@ -27,18 +27,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: MattRoper1977/Lessons
+          # Pinned for the 2026-12-15 rehearsal of the Lessons release source.
           ref: 745f3d13115a25713cb0d5692d748458156504d3
           path: Lessons
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: MattRoper1977/Matt-s-Apps-
+          # Pinned for the 2026-12-15 rehearsal of the Apps revision from the matching publication workflow.
           ref: b7f1a86d7d93a0b660e2535412a85d6d25194746
           path: Apps
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: MattRoper1977/Lessons
+          # Pinned for the 2026-12-15 rehearsal of the independent Lessons delivery commit.
           ref: 74664dfeba8bc6017240bec394bf9afdd5fafaa8
           path: Store
           persist-credentials: false

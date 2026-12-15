@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import http.client
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -18,6 +19,7 @@ import threading
 import time
 from urllib.parse import quote, urlsplit
 
+# Pinned 2026-12-15 from the reviewed Lessons delivery commit and its downloads subtree.
 COMMIT='74664dfeba8bc6017240bec394bf9afdd5fafaa8'
 TREE='87e6de2a582906be18dcef2738555de2ac24809d'
 COUNT=5086
@@ -117,6 +119,15 @@ def prepare(root,selected,output):
     summary['spare_bytes']=LIMIT-summary['pages']['bytes']
     summary['verified_recombined_sha256']=sha256(json.dumps(sorted(full.items())).encode()).hexdigest()
     print('CAPACITY',json.dumps(summary,sort_keys=True),flush=True)
+    if os.getenv('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as log:
+            print('## Lessons package before the network check\n',file=log)
+            print('| Location | Files | Bytes |\n| --- | ---: | ---: |',file=log)
+            for key,label in [('approved','Complete build'),('pages','Pages candidate'),('store','Download store')]:
+                info=summary[key]
+                print(f"| {label} | {info['files']:,} | {info['bytes']:,} |",file=log)
+            print(f"\n{summary['spare_bytes']:,} bytes remain below the 1 GB Pages ceiling in this build. "
+                  "The HTTP and deployment results are separate checks.",file=log)
     return summary
 
 
@@ -124,7 +135,7 @@ def check_http(origin,selected,root):
     require(origin in (LOCAL,LIVE) or re.fullmatch(r'https://mbm-lesson-downloads\.[a-z0-9-]+\.workers\.dev',origin),'Unrecognised test host')
     u=urlsplit(origin)
     tls=threading.local()
-    def send(method,path,headers):
+    def send(method,path,headers,limit):
         for attempt in range(3):
             try:
                 if not getattr(tls,'conn',None):
@@ -137,8 +148,8 @@ def check_http(origin,selected,root):
                     raise OSError('Temporary response '+str(status))
                 require(status in (200,206,304,416),f'Unexpected status {status} for {path}')
                 require(req.getheader('X-MBM-Store')==TREE,'Not served from the verified store: '+path)
-                buf=req.read(40*1024*1024+1)
-                require(len(buf)<=40*1024*1024,'Oversize response')
+                buf=req.read(limit+1)
+                require(len(buf)<=limit,'Oversize response for '+path)
                 return status,req,buf
             except (http.client.HTTPException,OSError):
                 if getattr(tls,'conn',None):
@@ -150,7 +161,7 @@ def check_http(origin,selected,root):
     def one(item):
         name,(n,h)=item
         path=PREFIX+quote(name,safe='/')
-        status,response,body=send('GET',path,{})
+        status,response,body=send('GET',path,{},n)
         require(status==200 and n==len(body) and sha256(body).hexdigest()==h,'Incorrect download '+name)
         require(response.getheader('Content-Type','').split(';')[0]==TYPES[Path(name).suffix],'Incorrect media type '+name)
         return n
@@ -165,16 +176,16 @@ def check_http(origin,selected,root):
     for p in sorted(set(probes.values())):
         n,h=selected[p]
         path=PREFIX+quote(p,safe='/')+'?mbm_check='+TREE[:12]
-        status,head,b=send('HEAD',path,{})
+        status,head,b=send('HEAD',path,{},0)
         require(status==200 and not b and int(head.getheader('Content-Length','0'))==n,'HEAD failed '+p)
         start=8*1024*1024-8 if n>8*1024*1024 else 0
         end=min(n-1,start+31)
-        status,r,b=send('GET',path,{'Range':f'bytes={start}-{end}'})
+        status,r,b=send('GET',path,{'Range':f'bytes={start}-{end}'},end-start+1)
         with (root/p).open('rb') as inp:
             inp.seek(start)
             expected=inp.read(end-start+1)
         require(status==206 and r.getheader('Content-Range')==f'bytes {start}-{end}/{n}' and b==expected,'Incorrect range '+p)
-        status,_,_=send('GET',path,{'If-None-Match':'"'+h+'"'})
+        status,_,_=send('GET',path,{'If-None-Match':'"'+h+'"'},0)
         require(status==304,'ETag failed '+p)
     count=total=0
     with ThreadPoolExecutor(max_workers=5 if origin==LOCAL else 4) as pool:

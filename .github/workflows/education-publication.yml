@@ -24,7 +24,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: ${{ inputs.download_revision && 60 || 30 }}
     outputs:
       ready: ${{ steps.pages.outputs.ready }}
     steps:
@@ -381,13 +381,15 @@ jobs:
           KIND: ${{ steps.target.outputs.kind }}
         run: |
           test "$KIND" = lessons
+          # Pin the immutable Lessons store reviewed 2026-12-15 before checkout.
           test "$STORE" = 74664dfeba8bc6017240bec394bf9afdd5fafaa8
       - name: Read the reviewed download store
         if: inputs.download_revision != ''
         uses: actions/checkout@v4
         with:
-          repository: MattRoper1977/Lessons
-          ref: 74664dfeba8bc6017240bec394bf9afdd5fafaa8
+          # The caller has already been checked as Lessons. This is a second
+          # checkout of its delivery revision, separate from the source pin.
+          ref: ${{ inputs.download_revision }}
           path: .sources/Store
           persist-credentials: false
       - name: Require exact public download bytes before switching to the smaller package
