@@ -1,0 +1,83 @@
+name: Rehearse Lessons storage and prove current addresses
+on:
+  push:
+    branches: [infra-downloads-745f3d13]
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: Optional staged Worker origin for a separate full HTTPS readback
+        type: string
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: lesson-storage-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  rehearsal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Site
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: MattRoper1977/Lessons
+          ref: 745f3d13115a25713cb0d5692d748458156504d3
+          path: Lessons
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: MattRoper1977/Matt-s-Apps-
+          ref: b7f1a86d7d93a0b660e2535412a85d6d25194746
+          path: Apps
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: MattRoper1977/Lessons
+          ref: 74664dfeba8bc6017240bec394bf9afdd5fafaa8
+          path: Store
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: python -m pip install lxml==6.0.1
+      - name: Build the current approved publications and check every file
+        run: |
+          python Site/domain-split/build_publications.py --lessons Lessons
+          python Site/domain-split/build_education.py --lessons Lessons --apps Apps
+          python Site/domain-split/check_publications.py
+          python Site/domain-split/check_education_publication_admission.py --output Site/domain-split/output --lessons Lessons --apps Apps --build-control
+      - name: Prepare immutable storage and verify every byte
+        working-directory: Store
+        run: |
+          node build.mjs
+          node check.mjs
+      - name: Rehearse the split over HTTP with the actual Worker and prove recombination
+        run: |
+          set -euo pipefail
+          log="$RUNNER_TEMP/wrangler.log"
+          (cd Store && exec npx --yes wrangler@4.57.0 dev --local --ip 127.0.0.1 --port 8794) >"$log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; tail -18 "$log"' EXIT
+          for i in {1..90}; do
+            if curl -s --max-time 3 -o /dev/null http://127.0.0.1:8794/; then break; fi
+            kill -0 "$pid"
+            sleep 1
+          done
+          python Site/tools/lesson-storage/store.py --store Store --full Site/domain-split/output/education-lessons --out "$RUNNER_TEMP/pages" --origin http://127.0.0.1:8794
+          python Site/tools/lesson-storage/test.py
+      - name: Check the 24 monitored production paths against the full release
+        if: always()
+        run: |
+          python Site/tools/lesson-storage/readback.py Site/domain-split/output/education-lessons
+      - name: Verify optional staged HTTPS origin
+        if: inputs.preview != ''
+        env:
+          PREVIEW: ${{ inputs.preview }}
+        run: python Site/tools/lesson-storage/store.py --store Store --origin "$PREVIEW"
