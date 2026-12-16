@@ -7,6 +7,10 @@ import sys
 import http.client
 
 from store import LIVE, PREFIX, TREE, TYPES
+# Pinned 2026-12-16 from the reviewed Lessons download tree (TREE in store.py).
+# SHA-256 covers the four complete files and 32 bytes across the 8 MiB boundary
+# of the presentation. These expected bytes stay independent of the live server
+# so this check can also run when the local build is unavailable.
 FILES=[
     ('primary/year4/science/autumn/group-classify-living-things/Y4_GroupClassify_SoW_and_Plans.docx', 14607, 0, 14607, 'd1875c33dcc725d652d41e6e5fd4319f1eef41566f9c9c38700db247af3c17d0'),
     ('LundyLoop/2_leadership/Head_Office_Summary.pdf', 21311, 0, 21311, 'bd9fc7d82878968b2603ad8cc5dcc9c203dc8b5a804bdc94aee092ccfee4beb4'),
