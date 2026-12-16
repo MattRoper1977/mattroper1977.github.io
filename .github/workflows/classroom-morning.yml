@@ -1,0 +1,97 @@
+name: Check the classroom, site configuration and original download addresses
+on:
+  push:
+    branches: [monitoring-classroom-20261216]
+permissions: {}
+jobs:
+  classroom:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check 10 public endpoints and PDF resume support
+        run: |
+          python3 - <<'PYTHON'
+          """Check this week's published URLs with no logins and no changes to the site."""
+          import hashlib
+          import json
+          import time
+          import urllib.request
+          from urllib.parse import quote
+
+          ROOT = 'https://madebymatt.uk'
+          RELEASE = '87e6de2a582906be18dcef2738555de2ac24809d'
+          PAGES = {'/': '0bd740a80c7827e4e2ce0d624bb03f0c75bbb485b255c18beb8df8a72f5145b2',
+           '/Lessons/': 'fa2735a9a45bf0464a9c1801be7629ab89dcec683a27b024479ea93ad7dd51a3',
+           '/Lessons/kits/class_tools/My_tools.html': '8629f09b7cb4a806455eecae36d62e95e269e4f9d54257da820490126c7e677b',
+           '/Lessons/subject.html?subject=science': 'd6ad63b050f7dd8ec3dc6049d538f130e5b9a009d898af6d8fffcb98c7186b55'}
+          SAMPLES = {'docx': (38612,
+                    '0ef2c628022377137b4c4a84f5f00d7c939223c0',
+                    'Science/Build/Autumn_2_2026-27/SCI_BUILD_A2_W03/SCI_BUILD_A2_W03_L2_Teacher_and_Cover_Plan.docx'),
+           'pdf': (45714,
+                   '44c9e20d4f9b3df9cddd7058c93f9bbbec1b50d9',
+                   'Science/Launch/resources/W7L3_standard.pdf'),
+           'pptx': (105052,
+                    '725b01934eb0ed63e96032445c1b5b270afa96aa',
+                    'Science/Teaching_Packs/LAUNCH/lessons/W12L2/LAUNCH_Science_Autumn2_W12L2_DNA_Structure_Pair_Twist_Critique.pptx'),
+           'zip': (934810,
+                   '76b24cbb367a994eaea50a61f11037172fb1825d',
+                   'Science/Teaching_Packs/GROW/downloads/GROW_Science_Autumn1_W3-W7_DOCX_Collection.zip')}
+          MIME = {'pdf':'application/pdf', 'zip':'application/zip',
+                  'docx':'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                  'pptx':'application/vnd.openxmlformats-officedocument.presentationml.presentation'}
+
+          def read(url, *, dest=None, start=False):
+              headers = {'User-Agent':'MadeByMatt-Classroom-Monitor/1.0',
+                         'Accept-Encoding':'identity','Cache-Control':'no-cache'}
+              if start:
+                  headers['Range'] = 'bytes=0-255'
+              with urllib.request.urlopen(urllib.request.Request(url, headers=headers),timeout=18) as r:
+                  assert r.geturl() == (dest or url), 'Unexpected destination'
+                  assert r.status == (206 if start else 200), 'Unexpected status'
+                  data = r.read(6_000_001)
+                  assert 0 < len(data) <= 6_000_000, 'Body size outside bounds'
+                  return data, r.headers
+
+          def page(key):
+              data, h = read(ROOT+key) if key != 'www' else read('https://www.madebymatt.uk/',dest=ROOT+'/')
+              assert h.get_content_type() == 'text/html', 'Unexpected page type'
+              assert hashlib.sha256(data).hexdigest() == PAGES['/' if key == 'www' else key], 'Published page changed'
+
+          def sample(ext):
+              n, git_id, path = SAMPLES[ext]
+              url = ROOT + '/Lessons/' + quote(path,safe='/')
+              data, h = read(url)
+              assert h.get('X-MBM-Store') == RELEASE, 'Download store not confirmed'
+              assert len(data) == n and h.get_content_type() == MIME[ext], 'Type or length changed'
+              assert hashlib.sha1(f'blob {n}\0'.encode()+data).hexdigest() == git_id, 'Original content changed'
+              assert h.get('ETag') == '"'+hashlib.sha256(data).hexdigest()+'"', 'Unexpected SHA-256 tag'
+              if ext == 'pdf':
+                  part, meta = read(url,start=True)
+                  assert part == data[:256] and meta['Content-Range'] == f'bytes 0-255/{n}', 'PDF range incomplete'
+
+          def config():
+              data, h = read(ROOT+'/site.json')
+              assert h.get_content_type() == 'application/json' and isinstance(json.loads(data)['features'],dict)
+
+          checks = {k:lambda k=k:page(k) for k in (*PAGES, 'www')}
+          checks.update({'/site.json':config})
+          checks.update({k:lambda k=k:sample(k) for k in SAMPLES})
+          assert len(checks) == 10 and set(SAMPLES) == set(MIME)
+          failed = []
+          for name, check in checks.items():
+              for attempt in (1,2):
+                  try:
+                      check()
+                  except Exception as ex:
+                      print(f'{name} attempt {attempt} failed: {type(ex).__name__} - {str(ex)[:110]}',flush=True)
+                      if attempt == 1:
+                          time.sleep(3)
+                      else:
+                          failed.append(name)
+                  else:
+                      print(f'PASS {name} (attempt {attempt})',flush=True)
+                      break
+          print(f'Classroom checks passed {len(checks)-len(failed)}/{len(checks)}')
+          if failed:
+              raise SystemExit('Check these addresses or files: '+', '.join(failed))
+          PYTHON
