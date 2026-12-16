@@ -325,7 +325,7 @@ def self_test():
         return {'kind': kind, 'verdict': 'WITNESSED'}
 
     with patch.object(pa, 'head', return_value=sha), patch.object(pa, 'GitHub', side_effect=lambda d: object()), \
-            patch.object(pa, 'prepare_one', prepare), patch.dict(globals(), witness=observed):
+            patch.object(pa, 'prepare_one', prepare), patch.object(sys.modules[__name__], 'witness', observed):
         results = {r['kind']: r for r in check_all(dict.fromkeys(SUBJECTS), Path('.'), 120)}
     assert len(set(clients.values())) == len(SUBJECTS)
     assert {k: r['verdict'] for k, r in results.items()} == {

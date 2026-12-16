@@ -30,6 +30,7 @@ import zlib
 API = 'https://api.github.com'
 CHUNK_BYTES = 1024 * 1024
 API_LIMIT = 32 * CHUNK_BYTES
+ZIP_READ_LIMIT = 32 * CHUNK_BYTES
 # The Lessons review passed 1 GB. Bind the transfer to the exact size in
 # GitHub's signed-in artifact record, within the existing extraction ceiling.
 ARCHIVE_LIMIT = 2_000_000_000
@@ -194,11 +195,25 @@ def select_artifact(artifacts, run, jobs, kind):
                       'upload_completed_at': step['completed_at']}
 
 
+class _ZipReader:
+    """Bound even the central-directory read, before ZipFile creates member objects."""
+    def __init__(self, source, deadline):
+        self.source, self.deadline = source, deadline
+        self.seek, self.tell, self.seekable = source.seek, source.tell, source.seekable
+
+    def read(self, size=-1):
+        require(time.monotonic() < self.deadline, 'Publication extraction deadline reached')
+        require(size <= ZIP_READ_LIMIT, 'Oversized publication ZIP index or block')
+        data = self.source.read(size if size >= 0 else ZIP_READ_LIMIT + 1)
+        require(len(data) <= ZIP_READ_LIMIT, 'Oversized publication ZIP read')
+        return data
+
+
 def extract_archive(data, destination, members=None, deadline=float('inf')):
     """Validate the whole ZIP, optionally unpacking just the measured paths."""
     require(not destination.exists(), f'Refusing to overwrite publication directory {destination}')
     source = io.BytesIO(data) if isinstance(data, (bytes, bytearray)) else data
-    with zipfile.ZipFile(source) as archive:
+    with zipfile.ZipFile(_ZipReader(source, deadline)) as archive:
         names = set()
         total = 0
         selected = []
