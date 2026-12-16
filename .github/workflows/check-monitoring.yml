@@ -1,0 +1,151 @@
+name: Verify the monitoring repairs against the running site without publishing
+on:
+  push:
+    branches: [check-monitoring-ca79123c]
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  compare:
+    name: Test the monitors and read the four live publications
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install lxml==6.0.1
+      - name: Check the mailing configuration on the public origin
+        working-directory: candidate
+        run: |
+          python tools/check_mailing_functions_live.py --self-test
+          python tools/check_mailing_functions_live.py --part served
+      - name: Run publication controls
+        if: ${{ !cancelled() }}
+        working-directory: candidate
+        run: |
+          python tools/hc5/serve_witness.py --self-test
+          python tools/test_published_site.py
+      # The deployed source, never the test branch, supplies each reference SHA.
+      # Only git rev-parse HEAD is needed from these four checkouts.
+      - uses: actions/checkout@v4
+        if: ${{ !cancelled() }}
+        with:
+          repository: MattRoper1977/mattroper1977.github.io
+          ref: main
+          persist-credentials: false
+          path: Site
+          sparse-checkout: |
+            /README.md
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        if: ${{ !cancelled() }}
+        with:
+          repository: MattRoper1977/Lessons
+          ref: main
+          persist-credentials: false
+          path: Lessons
+          sparse-checkout: |
+            /README.md
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        if: ${{ !cancelled() }}
+        with:
+          repository: MattRoper1977/Matt-s-Apps-
+          ref: main
+          persist-credentials: false
+          path: Apps
+          sparse-checkout: |
+            /README.md
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        if: ${{ !cancelled() }}
+        with:
+          repository: MattRoper1977/Games
+          ref: main
+          persist-credentials: false
+          path: Games
+          sparse-checkout: |
+            /README.md
+          sparse-checkout-cone-mode: false
+      - name: Verify all monitored subjects against their matching deployments
+        if: ${{ !cancelled() }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python -u candidate/tools/hc5/serve_witness.py --site Site --lessons Lessons --apps Apps --shelf Games --output proof --wait-seconds 120
+          python - <<'PY'
+          import json
+          report = json.load(open("proof/serve-witness.json"))
+          assert report["witnessed"] == 4 and report["subjects_total"] == 31
+          assert {k:v["matched"] for k,v in report["repositories"].items()} == dict(site=4,lessons=24,apps=1,games=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-proof-${{ github.run_attempt }}
+          path: proof/serve-witness.json
+          if-no-files-found: warn
+          retention-days: 7
+
+  build-only:
+    name: Compare the proposed Site build to its currently deployed files
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: .sources/Site
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: MattRoper1977/Lessons
+          ref: e6fdd516d940db060bfadd7ce611fa3f3b201e8e
+          path: .sources/Lessons
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: MattRoper1977/Matt-s-Apps-
+          ref: b7f1a86d7d93a0b660e2535412a85d6d25194746
+          path: .sources/Apps
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: python -m pip install lxml==6.0.1
+      - name: Build and verify separated publication trees
+        run: |
+          python .sources/Site/domain-split/build_publications.py --lessons .sources/Lessons
+          python .sources/Site/domain-split/build_education.py --lessons .sources/Lessons --apps .sources/Apps
+          python .sources/Site/domain-split/check_publications.py
+          python .sources/Site/domain-split/check_education_separation.py --self-test
+          python .sources/Site/domain-split/check_education_separation.py
+          python .sources/Site/domain-split/verify_education_tree_has_no_games.py --output .sources/Site/domain-split/output
+          python .sources/Site/domain-split/check_education_support.py
+          node .sources/Site/domain-split/check_game_saves.cjs
+      - name: Prove all-file admission before packaging any education tree
+        run: |
+          python .sources/Site/domain-split/check_education_publication_admission.py --output .sources/Site/domain-split/output --lessons .sources/Lessons --apps .sources/Apps --build-control
+      - name: Verify no new, missing or changed website files
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          PYTHONPATH=.sources/Site/tools python - <<'PY'
+          import hashlib, time
+          from pathlib import Path
+          from lib import publication_artifacts as pa
+          def manifest(root):
+              return {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).digest()
+                      for p in root.rglob('*') if p.is_file()}
+          previous = pa.prepare_one('site', 'ca79123c61d94c4e60532d63777119f1bb6c998d', Path('published'), pa.GitHub(time.monotonic()+240))
+          live = manifest(Path(previous['root']))
+          rebuilt = manifest(Path('.sources/Site/domain-split/output/education-site'))
+          changed = sorted(p for p in live.keys() | rebuilt.keys() if live.get(p)!=rebuilt.get(p))
+          print(f"Live files {len(live)}, rebuilt {len(rebuilt)}, differences {len(changed)}", changed[:8])
+          assert live and rebuilt and not changed
+          PY
