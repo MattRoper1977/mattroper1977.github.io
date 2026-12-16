@@ -5,7 +5,9 @@ from pathlib import Path
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 import zipfile
+from lib import publication_artifacts as pa
 from lib.publication_artifacts import (Inconclusive, validate_artifact, publication_run_matches,
                                          extract_archive, prepare_one, digest, select_artifact)
 
@@ -98,25 +100,103 @@ class ProvenanceControls(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp, self.assertRaises(Inconclusive):
             prepare_one('lessons', 'a'*40, Path(temp), GitHub())
 
-    def test_verified_archive_accepts_and_download_mutation_fails(self):
+    def client(self, body, **metadata):
         outer = self
-        archive = self.archive()
-        class GitHub:
-            deadline = time.monotonic()+30
-            mutate = False
-            def read(self, route, raw=False):
+        class Client(pa.GitHub):
+            def __init__(self):
+                self.deadline = time.monotonic() + 30
+                self.opened = False
+            def read(self, route):
                 if '/workflows/' in route: return {'workflow_runs': [outer.run]}
                 if '/jobs?' in route: return {'jobs': outer.jobs}
-                if '/artifacts?' in route: return {'artifacts': [{**outer.artifact, 'digest': digest(archive)}]}
-                if route.endswith('/zip'): return archive + (b'x' if self.mutate else b'')
+                if '/artifacts?' in route:
+                    return {'artifacts': [{**outer.artifact, 'size_in_bytes': len(body),
+                                           'digest': digest(body), **metadata}]}
                 raise AssertionError(route)
+            def _open(self, route, deadline):
+                outer.assertTrue(route.endswith('/artifacts/456/zip'))
+                self.opened = True
+                self.transfer_deadline = deadline
+                return io.BytesIO(body)
+        return Client()
+
+    def test_verified_archive_accepts_and_download_mutation_fails(self):
+        archive = self.archive()
         with tempfile.TemporaryDirectory() as temp:
-            evidence = prepare_one('lessons', 'a'*40, Path(temp), GitHub())
+            evidence = prepare_one('lessons', 'a'*40, Path(temp), self.client(archive))
             self.assertEqual(evidence['deployment'], 'success')
             self.assertEqual(Path(evidence['root'], 'index.html').read_bytes(), b'approved')
+        for body, why in [(archive[:-1]+b'!', 'digest differs'),
+                          (archive+b'x', 'exceeds'), (archive[:-1], 'Incomplete')]:
+            with self.subTest(why=why), tempfile.TemporaryDirectory() as temp:
+                bad = self.client(body, size_in_bytes=len(archive), digest=digest(archive))
+                with self.assertRaisesRegex(Inconclusive, why):
+                    prepare_one('lessons', 'a'*40, Path(temp), bad)
+                self.assertEqual(list(Path(temp).iterdir()), [])
+
+    def test_size_from_artifact_is_checked_before_transfer(self):
+        for size in (False, None, 0, -1, '100', pa.ARCHIVE_LIMIT + 1):
+            with self.subTest(size=size), tempfile.TemporaryDirectory() as temp:
+                client = self.client(self.archive(), size_in_bytes=size)
+                with self.assertRaisesRegex(Inconclusive, 'invalid archive size'):
+                    prepare_one('lessons', 'a'*40, Path(temp), client)
+                self.assertFalse(client.opened)
+        # Today's 1.32 GB Lessons review must reach the transport. A truncated
+        # fixture must still be rejected, never treated as a successful ZIP.
         with tempfile.TemporaryDirectory() as temp:
-            bad = GitHub(); bad.mutate = True
-            with self.assertRaises(Inconclusive): prepare_one('lessons', 'a'*40, Path(temp), bad)
+            client = self.client(self.archive(), size_in_bytes=1_318_505_573)
+            with self.assertRaisesRegex(Inconclusive, 'Incomplete'):
+                prepare_one('lessons', 'a'*40, Path(temp), client)
+            self.assertTrue(client.opened)
+
+    def test_streamed_selected_members_and_independent_transfer_deadline(self):
+        data = io.BytesIO()
+        with zipfile.ZipFile(data, 'w') as z:
+            z.writestr('index.html', b'approved')
+            z.writestr('unrelated.bin', b'x' * (2 * pa.CHUNK_BYTES))
+        client = self.client(data.getvalue())
+        deadline = client.deadline
+        with tempfile.TemporaryDirectory() as temp, patch.object(pa, 'API_LIMIT', 20):
+            prepare_one('lessons', 'a'*40, Path(temp), client, members={'index.html'}, transfer_seconds=420)
+            self.assertEqual(deadline, client.deadline)
+            self.assertGreater(client.transfer_deadline, deadline)
+            self.assertEqual([p.name for p in (Path(temp)/'lessons').iterdir()], ['index.html'])
+
+    def test_bad_unselected_entries_block_the_whole_publication(self):
+        link = zipfile.ZipInfo('sym')
+        link.external_attr = 0o120777 << 16
+        for name in ('../out', 'folder//file', './index.html', link):
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as temp:
+                data = io.BytesIO()
+                with zipfile.ZipFile(data, 'w') as z:
+                    z.writestr('index.html', b'approved')
+                    z.writestr(name, b'other')
+                with self.assertRaises(Inconclusive):
+                    prepare_one('lessons', 'a'*40, Path(temp), self.client(data.getvalue()), members={'index.html'})
+                self.assertEqual(list(Path(temp).iterdir()), [])
+
+    def test_large_index_and_expansion_bounds_apply_before_any_extraction(self):
+        data = io.BytesIO()
+        with zipfile.ZipFile(data, 'w', compression=zipfile.ZIP_DEFLATED) as z:
+            z.writestr('index.html', b'approved')
+            z.writestr('other.bin', b'x' * 8192)
+        with tempfile.TemporaryDirectory() as temp:
+            for bound, size in [('ZIP_READ_LIMIT', 64), ('ARCHIVE_LIMIT', 4096)]:
+                with self.subTest(bound=bound), patch.object(pa, bound, size), self.assertRaises(Inconclusive):
+                    extract_archive(data.getvalue(), Path(temp)/'out', members={'index.html'})
+                self.assertEqual(list(Path(temp).iterdir()), [])
+
+    def test_deadline_applies_during_transfer_and_extraction(self):
+        client = self.client(b'abcdef')
+        with patch.object(pa, 'CHUNK_BYTES', 2), patch.object(pa.time, 'monotonic', side_effect=[1, 2, 10]):
+            sink = io.BytesIO()
+            with self.assertRaisesRegex(Inconclusive, 'download deadline'):
+                client.download('/artifacts/456/zip', sink, 6, deadline=5)
+            self.assertEqual(sink.getvalue(), b'abcd')
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaisesRegex(Inconclusive, 'extraction deadline'):
+                extract_archive(self.archive(), Path(temp)/'staged', deadline=0)
+            self.assertEqual(list(Path(temp).iterdir()), [])
 
 
 class PublishedWitnessControls(unittest.TestCase):

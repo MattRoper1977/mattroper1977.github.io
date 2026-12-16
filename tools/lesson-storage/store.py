@@ -25,6 +25,7 @@ TREE='87e6de2a582906be18dcef2738555de2ac24809d'
 COUNT=5086
 TOTAL=1035505987
 LIMIT=1_000_000_000
+CHUNK=8*1024*1024
 LIVE='https://madebymatt.uk'
 LOCAL='http://127.0.0.1:8794'
 PREFIX='/Lessons/'
@@ -76,6 +77,7 @@ def store_files(store):
     require(git(store,'rev-parse','HEAD:downloads')==TREE,'Incorrect download tree')
     doc=json.loads((store/'dist/manifest.json').read_text(),object_pairs_hook=unique)
     require(doc['tree']==TREE and doc['count']==COUNT and doc['bytes']==TOTAL,'Manifest drift')
+    require(doc.get('chunk')==CHUNK,'Unexpected store chunk size')
     selected={}
     for key,(n,h) in doc['routes'].items():
         require(key.startswith(PREFIX),'Invalid prefix')
@@ -91,10 +93,14 @@ def store_files(store):
 def checked_core(full,selected,protected):
     for name,record in selected.items():
         require(full.get(name)==record,'Missing or changed download '+name)
-    core={name:record for name,record in full.items() if name not in selected}
+    # Keep a second copy of the downloads spanning more than one Worker asset.
+    # These five original paths then survive a complete bypass of the Worker.
+    retained={name for name,(size,_) in selected.items() if size>CHUNK}
+    core={name:record for name,record in full.items() if name not in selected or name in retained}
+    require(core.keys() & selected.keys()==retained,'Incorrect overlap')
     require(all(p in core for p in protected),'Missing monitored path')
     require(all(p in core for p in ('subject.html','kits/class_tools/My_tools.html','resources.json','index.html')),'Critical page missing')
-    require(len(core)+len(selected)==len(full) and {**core,**selected}==full,'Recombined output differs')
+    require(len(core)+len(selected)-len(retained)==len(full) and {**core,**selected}==full,'Recombined output differs')
     require(sum(n for n,h in core.values())<LIMIT,'Reduced Pages tree still exceeds 1 GB')
     return core
 
@@ -113,8 +119,10 @@ def prepare(root,selected,output):
         shutil.copyfile(root/name,p)
     copied=inventory(output)
     require(copied==core and {**copied,**selected}==full,'Copy or recombination failed')
+    overlap={k:v for k,v in selected.items() if k in copied}
+    store_only={k:v for k,v in selected.items() if k not in copied}
     summary={k:{'files':len(d),'bytes':sum(n for n,h in d.values())} for k,d in
-             [('approved',full),('pages',copied),('store',selected)]}
+             [('approved',full),('pages',copied),('store',selected),('retained',overlap),('store_only',store_only)]}
     summary['monitored_paths_retained']=len(watched)
     summary['spare_bytes']=LIMIT-summary['pages']['bytes']
     summary['verified_recombined_sha256']=sha256(json.dumps(sorted(full.items())).encode()).hexdigest()
@@ -123,11 +131,13 @@ def prepare(root,selected,output):
         with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as log:
             print('## Lessons package before the network check\n',file=log)
             print('| Location | Files | Bytes |\n| --- | ---: | ---: |',file=log)
-            for key,label in [('approved','Complete build'),('pages','Pages candidate'),('store','Download store')]:
+            for key,label in [('approved','Complete build'),('pages','Pages candidate'),('store','Download store'),
+                              ('retained','Included in both'),('store_only','Require separate delivery')]:
                 info=summary[key]
                 print(f"| {label} | {info['files']:,} | {info['bytes']:,} |",file=log)
             print(f"\n{summary['spare_bytes']:,} bytes remain below the 1 GB Pages ceiling in this build. "
-                  "The HTTP and deployment results are separate checks.",file=log)
+                  f"If delivery bypasses the Worker, {len(store_only):,} files need another origin. "
+                  "A successful rehearsal does not establish live failover.",file=log)
     return summary
 
 
@@ -168,7 +178,7 @@ def check_http(origin,selected,root):
     probes={}
     for p,(n,h) in selected.items():
         probes.setdefault(Path(p).suffix,p)
-        if n>8*1024*1024:
+        if n>CHUNK:
             probes[p]=p
         if quote(p,safe='/')!=p:
             probes.setdefault('encoded',p)
@@ -178,7 +188,7 @@ def check_http(origin,selected,root):
         path=PREFIX+quote(p,safe='/')+'?mbm_check='+TREE[:12]
         status,head,b=send('HEAD',path,{},0)
         require(status==200 and not b and int(head.getheader('Content-Length','0'))==n,'HEAD failed '+p)
-        start=8*1024*1024-8 if n>8*1024*1024 else 0
+        start=CHUNK-8 if n>CHUNK else 0
         end=min(n-1,start+31)
         status,r,b=send('GET',path,{'Range':f'bytes={start}-{end}'},end-start+1)
         with (root/p).open('rb') as inp:
