@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 import argparse
 import hashlib
+from http.client import HTTPException
 import io
 import json
 import os
@@ -18,13 +19,20 @@ import re
 import stat
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
+import zlib
 
 API = 'https://api.github.com'
+CHUNK_BYTES = 1024 * 1024
+API_LIMIT = 32 * CHUNK_BYTES
+# The Lessons review passed 1 GB. Bind the transfer to the exact size in
+# GitHub's signed-in artifact record, within the existing extraction ceiling.
+ARCHIVE_LIMIT = 2_000_000_000
 REPOS = {'site': 'MattRoper1977/mattroper1977.github.io',
          'lessons': 'MattRoper1977/Lessons', 'apps': 'MattRoper1977/Matt-s-Apps-',
          'games': 'MattRoper1977/Games'}
@@ -63,8 +71,8 @@ class GitHub:
         self.token = os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN')
         require(self.token, 'Artifact provenance needs GITHUB_TOKEN with actions:read')
 
-    def read(self, route, raw=False):
-        require(time.monotonic() < self.deadline, 'Publication retrieval deadline reached')
+    def _open(self, route, deadline):
+        require(time.monotonic() < deadline, 'Publication retrieval deadline reached')
         url = API + route
         headers = {'Accept': 'application/vnd.github+json', 'User-Agent': 'mbm-served-publication',
                    'Authorization': 'Bearer ' + self.token, 'X-GitHub-Api-Version': '2022-11-28'}
@@ -79,23 +87,37 @@ class GitHub:
                     result.remove_header('Authorization')
                 return result
         opener = urllib.request.build_opener(ArtifactRedirect())
-        timeout = max(1, min(35, self.deadline - time.monotonic()))
+        timeout = max(1, min(35, deadline - time.monotonic()))
+        return opener.open(urllib.request.Request(url, headers=headers), timeout=timeout)
+
+    def _chunks(self, route, limit, deadline):
+        received = 0
         try:
-            with opener.open(urllib.request.Request(url, headers=headers), timeout=timeout) as response:
-                chunks = []
-                size = 0
+            with self._open(route, deadline) as response:
                 while True:
-                    require(time.monotonic() < self.deadline, 'Publication download deadline reached')
-                    chunk = response.read(1024 * 1024)
+                    require(time.monotonic() < deadline, 'Publication download deadline reached')
+                    # read1 makes at most one socket read so a slow trickle cannot
+                    # hold a 1 MiB read open past the deadline indefinitely.
+                    chunk = response.read1(min(CHUNK_BYTES, limit - received + 1))
                     if not chunk:
-                        break
-                    size += len(chunk)
-                    require(size <= 1_000_000_000, 'Publication download is unexpectedly large')
-                    chunks.append(chunk)
-                data = b''.join(chunks)
-        except (urllib.error.URLError, TimeoutError) as exc:
+                        return
+                    received += len(chunk)
+                    require(received <= limit, f'GitHub response exceeds {limit} bytes')
+                    yield chunk
+        except (OSError, HTTPException) as exc:
             raise Inconclusive(f'GitHub {route}: {exc}') from exc
+
+    def read(self, route, raw=False):
+        data = b''.join(self._chunks(route, API_LIMIT, self.deadline))
         return data if raw else json.loads(data)
+
+    def download(self, route, sink, size, deadline):
+        hasher = hashlib.sha256()
+        for chunk in self._chunks(route, size, deadline):
+            sink.write(chunk)
+            hasher.update(chunk)
+        require(sink.tell() == size, f'Incomplete publication: {sink.tell()} of {size} bytes')
+        return 'sha256:' + hasher.hexdigest()
 
 
 def publication_run_matches(kind, run, wanted, github):
@@ -172,26 +194,43 @@ def select_artifact(artifacts, run, jobs, kind):
                       'upload_completed_at': step['completed_at']}
 
 
-def extract_archive(data, destination):
+def extract_archive(data, destination, members=None, deadline=float('inf')):
+    """Validate the whole ZIP, optionally unpacking just the measured paths."""
     require(not destination.exists(), f'Refusing to overwrite publication directory {destination}')
-    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+    source = io.BytesIO(data) if isinstance(data, (bytes, bytearray)) else data
+    with zipfile.ZipFile(source) as archive:
         names = set()
         total = 0
+        selected = []
+        require(len(archive.infolist()) <= 100_000, 'Too many publication archive entries')
         for item in archive.infolist():
             name = item.filename
             p = Path(name)
-            require(not p.is_absolute() and '..' not in p.parts and '\\' not in name,
+            require(p.parts and not p.is_absolute() and '..' not in p.parts and '\\' not in name
+                    and item.orig_filename == name and p.as_posix() == name.removesuffix('/'),
                     f'Unsafe publication archive member: {name}')
-            require(name not in names, f'Duplicate archive member: {name}')
+            require(p not in names, f'Duplicate archive member: {name}')
             require(not stat.S_ISLNK(item.external_attr >> 16), f'Archive symlink: {name}')
-            names.add(name)
+            require(not (item.flag_bits & 1), f'Encrypted archive member: {name}')
+            names.add(p)
             total += item.file_size
-        require(names and total <= 2_000_000_000, 'Empty or oversized publication archive')
-        destination.mkdir(parents=True)
-        archive.extractall(destination)
+            if members is None or name in members:
+                selected.append(item)
+        require(names and total <= ARCHIVE_LIMIT, 'Empty or oversized publication archive')
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        # Only publish a complete tree. A CRC error or timeout must not leave a
+        # partial directory behind, including on the full-tree callers.
+        with tempfile.TemporaryDirectory(dir=destination.parent) as staging:
+            tree = Path(staging) / 'tree'
+            tree.mkdir()
+            for item in selected:
+                require(time.monotonic() < deadline, 'Publication extraction deadline reached')
+                archive.extract(item, tree)
+            require(time.monotonic() < deadline, 'Publication extraction deadline reached')
+            tree.rename(destination)
 
 
-def prepare_one(kind, wanted, output, github):
+def prepare_one(kind, wanted, output, github, *, members=None, transfer_seconds=None):
     repo = REPOS[kind]
     workflow = urllib.parse.quote(WORKFLOWS[kind], safe='')
     masked = []
@@ -226,11 +265,23 @@ def prepare_one(kind, wanted, output, github):
             continue
         artifacts = github.read(f'/repos/{repo}/actions/runs/{selected["id"]}/artifacts?per_page=100')['artifacts']
         artifact, attempt_evidence = select_artifact(artifacts, selected, jobs, kind)
-        print(f'FETCH {kind}: source {selected["head_sha"]}, deployment {selected["id"]}, artifact {artifact["id"]}', flush=True)
-        data = github.read(f'/repos/{repo}/actions/artifacts/{artifact["id"]}/zip', raw=True)
-        require(digest(data) == artifact['digest'], f'{kind}: downloaded artifact digest differs')
+        size = artifact.get('size_in_bytes')
+        require(type(size) is int and 0 < size <= ARCHIVE_LIMIT, f'{kind}: invalid archive size {size!r}')
+        print(f'FETCH {kind}: source {selected["head_sha"]}, deployment {selected["id"]}, '
+              f'artifact {artifact["id"]}, {size} bytes', flush=True)
+        # Never extend a shared client's clock. The witness supplies a separate
+        # transfer budget once the exact deployment has been selected.
+        deadline = github.deadline if transfer_seconds is None else time.monotonic() + transfer_seconds
         root = output / kind
-        extract_archive(data, root)
+        route = f'/repos/{repo}/actions/artifacts/{artifact["id"]}/zip'
+        try:
+            with tempfile.TemporaryFile() as archive:
+                downloaded = github.download(route, archive, size, deadline)
+                require(downloaded == artifact['digest'], f'{kind}: downloaded artifact digest differs')
+                archive.seek(0)
+                extract_archive(archive, root, members, deadline)
+        except (OSError, zipfile.BadZipFile, zlib.error, NotImplementedError) as exc:
+            raise Inconclusive(f'{kind}: cannot read publication archive: {exc}') from exc
         return {'root': str(root.resolve()), 'source_sha': wanted, 'publication_sha': selected['head_sha'],
                 'run_id': selected['id'], 'run_url': selected['html_url'], 'artifact_id': artifact['id'],
                 'artifact_sha256': artifact['digest'], 'deployment': 'success', **attempt_evidence}

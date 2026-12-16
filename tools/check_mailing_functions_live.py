@@ -90,6 +90,10 @@ def mailing_valid(features):
 
 def served_config_findings(served, source):
     """Served features.mailing must equal the source's, and must stay valid while the source is."""
+    if not isinstance(served, dict) or not isinstance(served.get('features'), dict):
+        return ['served site.json must contain a features object']
+    if any(not isinstance(served['features'].get(key, {}), dict) for key in ('accounts', 'mailing')):
+        return ['served features.accounts and features.mailing must be objects']
     out = []
     sf, rf = (served or {}).get('features') or {}, (source or {}).get('features') or {}
     if sf.get('mailing') != rf.get('mailing'):
@@ -164,20 +168,32 @@ def attempt(fn, retry=lambda row: True, tries=None, delay=None):
 
 
 def served_config(site_base, source):
+    # Identify the monitor to the site operator. Keep the same public URL and cache policy.
+    headers = {'User-Agent': 'MadeByMatt-Mailing-Check/1.0', 'Accept': 'application/json',
+               'Cache-Control': 'no-cache'}
+
     def once():
-        status, _, body, lost = request(site_base.rstrip('/') + '/site.json', 'GET', {'Cache-Control': 'no-cache'})
+        status, h, body, lost = request(site_base.rstrip('/') + '/site.json', 'GET', headers)
         served, errs = None, []
         if lost:
             errs.append(f'GET {site_base}/site.json: {lost}')
         elif status != 200:
-            errs.append(f'GET {site_base}/site.json: HTTP {status}')
+            # A denial can be correlated with edge events. Never copy error pages or
+            # unrestricted header values into the public job log or report.
+            detail = ''
+            ray = h.get('cf-ray', '')
+            if re.fullmatch(r'[0-9a-fA-F]{16,32}(?:-[A-Z]{3})?', ray):
+                detail += f' CF-Ray={ray}'
+            if h.get('cf-mitigated') == 'challenge':
+                detail += ' CF-Mitigated=challenge'
+            errs.append(f'GET {site_base}/site.json: HTTP {status}{detail}')
         else:
             try:
                 served = json.loads(body.decode('utf-8'))
             except ValueError as e:
                 errs.append(f'GET {site_base}/site.json: not JSON ({e})')
-        if served is not None:
-            errs += served_config_findings(served, source)
+            else:
+                errs += served_config_findings(served, source)
         return {'status': status, 'transport': lost, 'served': served}, errs
     return attempt(once)
 
@@ -316,6 +332,36 @@ def self_test():
             def __enter__(self): return self
             def __exit__(self, *a): return False
 
+        def config_reply(status, headers, body):
+            def urlopen(req, timeout=None):
+                calls.append((req.get_method(), req.full_url, dict(req.header_items())))
+                if status != 200:
+                    raise urllib.error.HTTPError(req.full_url, status, 'Forbidden', headers, io.BytesIO(body))
+                return Reply(status, headers, body)
+            return urlopen
+
+        calls.clear()
+        urllib.request.urlopen = config_reply(200, {}, json.dumps(source).encode())
+        row, errs = served_config('https://planted.invalid/', source)
+        check(not errs and row['attempts'] == 1 and calls == [('GET', 'https://planted.invalid/site.json',
+              {'User-agent': 'MadeByMatt-Mailing-Check/1.0', 'Accept': 'application/json', 'Cache-control': 'no-cache'})],
+              'the named monitor requests the public JSON once without credentials')
+        for headers, detail in [
+            ({'CF-Ray': 'a00000000000000f-LHR', 'CF-Mitigated': 'challenge'},
+             ' CF-Ray=a00000000000000f-LHR CF-Mitigated=challenge'),
+            ({'CF-Ray': 'untrusted', 'CF-Mitigated': 'untrusted', 'Set-Cookie': 'untrusted'}, ''),
+        ]:
+            calls.clear()
+            urllib.request.urlopen = config_reply(403, headers, b'untrusted error page')
+            res, errs = run_checks(origin, source, rows, 'https://planted.invalid', part='served')
+            check(errs == ['GET https://planted.invalid/site.json: HTTP 403' + detail]
+                  and 'untrusted' not in json.dumps(res) and len(calls) == TRIES
+                  and all(req == calls[0] for req in calls), 'a denied GET stays red with bounded diagnostics' + detail)
+        for body in [b'null', b'[]', b'{"features":{"accounts":42}}', b'<html>Denied</html>']:
+            urllib.request.urlopen = config_reply(200, {}, body)
+            row, errs = served_config('https://planted.invalid', source)
+            check(len(errs) == 1 and row['attempts'] == TRIES, f'HTTP 200 with invalid config stays red: {body!r}')
+
         def serving(served_url):
             """A planted origin whose /site.json names served_url; every function answers the way the page needs."""
             def urlopen(req, timeout=None):
@@ -418,7 +464,7 @@ def main():
     if 'post' in results:
         print(f"POST {results['post']['function']} {MALFORMED!r}: {results['post']['status']} {results['post']['message']!r}")
     if findings:
-        print('\nRED - a browser visitor would hit these:')
+        print('\nRED - the live monitor found these issues:')
         for f in findings:
             print('  ' + f)
         raise SystemExit(1)

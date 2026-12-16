@@ -14,7 +14,9 @@ HC5 §1.6 closes on the same instrument.
     serve_witness.py --site S --lessons L --apps A --shelf G --output DIR
     serve_witness.py --self-test          # planted mismatch red, restored green
 """
-import argparse, hashlib, json, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, hashlib, io, json, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from http.client import HTTPException
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'lib'))
 import publication_artifacts as pa
@@ -56,6 +58,10 @@ SUBJECTS = {
     'games': {PLAY + '/': 'index.html', PLAY + '/Games/games.json': 'Games/games.json'},
 }
 SUBJECT_COUNT = sum(len(v) for v in SUBJECTS.values())
+# Independent per publication. With the workflow's 120 s selection wait these
+# leave six minutes of its 20-minute job for checkout, setup, stalls and upload.
+TRANSFER_SECONDS = 420
+PROBE_SECONDS = 300
 
 
 class _RecordHops(urllib.request.HTTPRedirectHandler):
@@ -75,12 +81,41 @@ class _RecordHops(urllib.request.HTTPRedirectHandler):
 
 
 def fetch(url, timeout=60):
+    """Return an open body for compare_body to consume and close."""
     recorder = _RecordHops()
     opener = urllib.request.build_opener(recorder)
     req = urllib.request.Request(url, headers={'User-Agent': 'mbm-serve-witness', 'Cache-Control': 'no-cache'})
-    with opener.open(req, timeout=timeout) as response:
-        final = response.geturl()
-        return response.status, final, response.read(), list(recorder.hops)
+    response = opener.open(req, timeout=timeout)
+    return response.status, response.geturl(), response, list(recorder.hops)
+
+
+def compare_body(expected_path, body, deadline, row):
+    """Compare actual bytes, retaining only the current chunk and the two hashes."""
+    served_hash, expected_hash = hashlib.sha256(), hashlib.sha256()
+    served_size = 0
+    same = True
+    with (io.BytesIO(body) if isinstance(body, bytes) else body) as stream, expected_path.open('rb') as expected:
+        while True:
+            if time.monotonic() >= deadline:
+                raise TimeoutError('subject read deadline reached')
+            chunk = stream.read1(pa.CHUNK_BYTES)
+            if not chunk:
+                break
+            served_size += len(chunk)
+            if served_size > pa.ARCHIVE_LIMIT:
+                raise OSError('subject response exceeded publication limit')
+            reviewed = expected.read(len(chunk))
+            served_hash.update(chunk)
+            expected_hash.update(reviewed)
+            if chunk != reviewed:
+                same = False
+        # A short origin response is still compared to the full reviewed file.
+        while tail := expected.read(pa.CHUNK_BYTES):
+            same = False
+            expected_hash.update(tail)
+        row.update(served_bytes=served_size, expected_bytes=expected.tell(),
+                   served_sha256=served_hash.hexdigest(), expected_sha256=expected_hash.hexdigest())
+    return same
 
 
 def www_label_only(url, final):
@@ -100,24 +135,27 @@ def witness(kind, publication, fetcher=fetch):
     """Compare served bytes to the review artifact for every subject of one kind."""
     root = Path(publication['root'])
     rows = []
+    deadline = time.monotonic() + PROBE_SECONDS
     for url, relative in SUBJECTS[kind].items():
         expected_path = root / relative
         row = {'url': url, 'artifact_file': relative}
-        if not expected_path.exists():
+        if not expected_path.is_file():
             # A subject the publication does not carry yet (e.g. the Humanities
             # packs before their admission) is INCONCLUSIVE, not a mismatch.
             row.update(verdict='INCONCLUSIVE', reason='artifact lacks the subject file'); rows.append(row); continue
-        expected = expected_path.read_bytes()
         try:
+            started = time.monotonic()
+            if started >= deadline:
+                raise TimeoutError('publication probe deadline reached')
             fetched = fetcher(url)
             status, final, served = fetched[0], fetched[1], fetched[2]
+            identical = compare_body(expected_path, served, min(deadline, started + 60), row)
             # A fetcher that cannot report the redirect shape reports none, and no hops
             # means the www allowance below cannot be satisfied. Unknown is not allowed.
             hops = list(fetched[3]) if len(fetched) > 3 else []
-        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError) as error:
+        except (HTTPException, OSError) as error:
             row.update(verdict='INCONCLUSIVE', reason='fetch failed: ' + str(error)[:120]); rows.append(row); continue
-        row.update(http=status, final_url=final, served_bytes=len(served), expected_bytes=len(expected),
-                   served_sha256=hashlib.sha256(served).hexdigest(), expected_sha256=hashlib.sha256(expected).hexdigest())
+        row.update(http=status, final_url=final)
         if status != 200:
             row['verdict'] = 'INCONCLUSIVE'; row['reason'] = 'HTTP ' + str(status)
         elif urllib.parse.urlsplit(final).netloc != urllib.parse.urlsplit(url).netloc:
@@ -132,7 +170,7 @@ def witness(kind, publication, fetcher=fetch):
             # failed rather than hiding them behind one sentence.
             legs = {'wwwLabelOnly': www_label_only(url, final),
                     'singlePermanentHop': len(hops) == 1 and hops[0][0] in PERMANENT_REDIRECTS,
-                    'bytesIdentical': served == expected}
+                    'bytesIdentical': identical}
             row['wwwAllowance'] = legs
             if all(legs.values()):
                 row['verdict'] = 'MATCH'
@@ -141,7 +179,7 @@ def witness(kind, publication, fetcher=fetch):
                 row['verdict'] = 'RED'
                 row['reason'] = ('served from another origin ('
                                  + ', '.join(sorted(k for k, v in legs.items() if not v)) + ' not satisfied)')
-        elif served != expected:
+        elif not identical:
             row['verdict'] = 'RED'; row['reason'] = 'served bytes differ from the publication artifact'
         else:
             row['verdict'] = 'MATCH'
@@ -175,6 +213,8 @@ def summary_line(row):
 def self_test():
     """The instrument must go red on one planted byte and green again when it is removed."""
     import tempfile
+    from threading import Barrier
+    from unittest.mock import patch
     with tempfile.TemporaryDirectory() as temp:
         root = Path(temp) / 'apps'; root.mkdir(); (root / 'index.html').write_bytes(b'<html>real</html>')
         pub = {'root': str(root), 'source_sha': 'a' * 40, 'run_id': 1, 'artifact_id': 1, 'artifact_sha256': 'sha256:x'}
@@ -183,6 +223,12 @@ def self_test():
         assert real['verdict'] == 'WITNESSED', real
         planted = witness('apps', pub, lambda u: (200, u, b'<html>real</html>\n'))
         assert planted['verdict'] == 'RED', planted
+        short = witness('apps', pub, lambda u: (200, u, b'<html>'))
+        assert short['verdict'] == 'RED' and short['rows'][0]['expected_sha256'] == real['rows'][0]['expected_sha256']
+        with patch.object(pa, 'CHUNK_BYTES', 3):
+            stream = io.BytesIO(b'<html>real</html>')
+            assert witness('apps', pub, lambda u: (200, u, stream)) == real
+            assert stream.closed
         moved = witness('apps', pub, lambda u: (200, 'https://elsewhere.invalid/x', b'<html>real</html>'))
         assert moved['verdict'] == 'RED', moved
         missing = witness('apps', pub, lambda u: (404, u, b''))
@@ -261,6 +307,30 @@ def self_test():
         pass
     assert picked == [1], f'a newer cancelled run masked the older success: picked {picked}'
 
+    # All four selections must start independently. A failed Lessons transfer
+    # must leave the other three checks, and their verdicts, intact.
+    ready = Barrier(len(SUBJECTS), timeout=5)
+    clients = {}
+
+    def prepare(kind, wanted, output, github, *, members, transfer_seconds):
+        assert members == set(SUBJECTS[kind].values())
+        assert transfer_seconds == TRANSFER_SECONDS
+        clients[kind] = github
+        ready.wait()
+        if kind == 'lessons':
+            raise pa.Inconclusive('fixture transfer timeout')
+        return {'source_sha': wanted}
+
+    def observed(kind, publication):
+        return {'kind': kind, 'verdict': 'WITNESSED'}
+
+    with patch.object(pa, 'head', return_value=sha), patch.object(pa, 'GitHub', side_effect=lambda d: object()), \
+            patch.object(pa, 'prepare_one', prepare), patch.dict(globals(), witness=observed):
+        results = {r['kind']: r for r in check_all(dict.fromkeys(SUBJECTS), Path('.'), 120)}
+    assert len(set(clients.values())) == len(SUBJECTS)
+    assert {k: r['verdict'] for k, r in results.items()} == {
+        k: 'INCONCLUSIVE' if k == 'lessons' else 'WITNESSED' for k in SUBJECTS}
+
     print('self-test PASS: real WITNESSED -> planted byte RED -> foreign origin RED -> 404 INCONCLUSIVE -> unreachable INCONCLUSIVE -> restored WITNESSED -> absent subject INCONCLUSIVE -> a redirect is named in the summary, a non-redirect is not -> INCONCLUSIVE exits 2, RED exits 1, RED outranks -> a newer cancelled run does not mask an older success -> the www allowance grants only on all three legs, and reds on a foreign domain, a multi-hop chain, a temporary redirect and differing bytes')
 
 
@@ -281,34 +351,54 @@ def exit_code(report):
     return 0
 
 
+def check_publication(kind, root, output, wait_seconds):
+    wanted = 'unknown'
+    try:
+        wanted = pa.head(root)
+        github = pa.GitHub(time.monotonic() + wait_seconds)
+        publication = pa.prepare_one(kind, wanted, output, github,
+                                     members=set(SUBJECTS[kind].values()), transfer_seconds=TRANSFER_SECONDS)
+        return witness(kind, publication)
+    except (pa.Inconclusive, OSError, subprocess.CalledProcessError, ValueError) as error:
+        return {'kind': kind, 'verdict': 'INCONCLUSIVE', 'source_sha': wanted, 'reason': str(error),
+                'subjects': len(SUBJECTS[kind]), 'matched': 0, 'rows': []}
+
+
+def check_all(roots, output, wait_seconds):
+    # Each publication owns its lookup, transfer and origin deadlines. A large
+    # Lessons ZIP or a missing deployment cannot consume another group's time.
+    with ThreadPoolExecutor(max_workers=len(roots)) as pool:
+        futures = [pool.submit(check_publication, kind, root, output, wait_seconds)
+                   for kind, root in roots.items()]
+        for future in as_completed(futures):
+            yield future.result()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--self-test', action='store_true')
     for key in ['site', 'lessons', 'apps', 'shelf', 'output']:
         parser.add_argument('--' + key, type=Path)
-    parser.add_argument('--wait-seconds', type=int, default=120)
+    parser.add_argument('--wait-seconds', type=int, default=120, help='Publication selection wait per repository')
     args = parser.parse_args()
     if args.self_test:
         self_test(); return 0
     roots = {'site': args.site, 'lessons': args.lessons, 'apps': args.apps, 'games': args.shelf}
     if any(v is None for v in roots.values()) or args.output is None:
         parser.error('--site --lessons --apps --shelf --output are required (or --self-test)')
-    github = pa.GitHub(time.monotonic() + args.wait_seconds)
+    if not 1 <= args.wait_seconds <= 300:
+        parser.error('--wait-seconds must be between 1 and 300')
     args.output.mkdir(parents=True, exist_ok=True)
     report = {'version': 1, 'subjects_total': SUBJECT_COUNT, 'repositories': {}, 'witnessed': 0}
-    for kind, root in roots.items():
-        wanted = pa.head(root)
-        try:
-            publication = pa.prepare_one(kind, wanted, args.output / 'publications', github)
-            result = witness(kind, publication)
-        except pa.Inconclusive as error:
-            result = {'kind': kind, 'verdict': 'INCONCLUSIVE', 'source_sha': wanted, 'reason': str(error), 'subjects': len(SUBJECTS[kind]), 'matched': 0, 'rows': []}
+    for result in check_all(roots, args.output / 'publications', args.wait_seconds):
+        kind, wanted = result['kind'], result['source_sha']
         report['repositories'][kind] = result
         report['witnessed'] += int(result['verdict'] == 'WITNESSED')
         print(f"{kind:8s} {result['verdict']:12s} {result['matched']}/{result['subjects']} subjects  main {wanted[:8]}  {result.get('reason', '')}", flush=True)
         for row in result.get('rows', []):
             if row['verdict'] != 'MATCH':   # every non-match names itself in the log, not only in the artifact
                 print(summary_line(row), flush=True)
+    report['repositories'] = {kind: report['repositories'][kind] for kind in roots}
     (args.output / 'serve-witness.json').write_text(json.dumps(report, indent=2) + '\n')
     print(f"SERVE WITNESS: byte-witnessed {report['witnessed']}/4 publications; {SUBJECT_COUNT} subjects; report {args.output / 'serve-witness.json'}")
     return exit_code(report)
