@@ -231,8 +231,25 @@ exports.verify = async ({page, origin, rules, record}) => {
       await page.locator('#pupils-q').fill(data.pupils[0].title);await page.getByRole('button',{name:'Find it',exact:true}).click();
       assert(await page.locator('#pupils-results .result:visible').count());
       assert.deepEqual(await measure(),{overflow:[],small:[],broken:[],owl:0},'Pupil search results keep 44px and fit');
-      await page.locator('#pupils-q').fill('sw2-no-such-activity-zzqx');await page.getByRole('button',{name:'Find it',exact:true}).click();assert.equal(await page.locator('#pupils-results .result').count(),0);assert.match(await page.locator('#pupils-status').innerText(),/No matches/);
-      assert.deepEqual(await measure(),{overflow:[],small:[],broken:[],owl:0},'Pupil empty state fits');
+      // A long search scrolls inside its single-line field. The field must
+      // remain in its row and inside the viewport, with the full query intact.
+      const field = page.locator('#pupils-q');
+      const query = 'sw2-no-such-activity-zzqx'.repeat(4);
+      await field.fill(query);
+      await page.getByRole('button',{name:'Find it',exact:true}).click();
+      assert.equal(await page.locator('#pupils-results .result').count(),0);
+      assert.match(await page.locator('#pupils-status').innerText(),/No matches/);
+      assert.equal(await field.inputValue(),query);
+      const box = await field.evaluate(input => {
+        const r = input.getBoundingClientRect();
+        const row = input.closest('.fd-search-row').getBoundingClientRect();
+        return {inside: r.left >= Math.max(0,row.left)-1 && r.right <= Math.min(innerWidth,row.right)+1,
+          nativeScroll: input.type==='search' && input.scrollWidth > input.clientWidth+1};
+      });
+      assert(box.inside,'Pupil search control fits its row and the viewport at '+width);
+      const empty = await measure();
+      assert.deepEqual(empty,{overflow:box.nativeScroll?['pupils-q']:[],small:[],broken:[],owl:0},
+        'Only the typed text may scroll inside the pupil search field at '+width);
     }
     if(route==='/for/teachers/'){
       const text=await page.locator('#teacher-note').innerText();assert(text.includes(record.audiences.teachers.noteTitle));assert(text.includes(record.audiences.teachers.note));
