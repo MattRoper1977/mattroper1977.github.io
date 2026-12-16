@@ -12,6 +12,7 @@
  *                                                 approved emblem, 0 What's new
  * The teacher and pupil branches are unchanged. */
 'use strict';
+const publicPathwayText = require('./expected_public_pathway.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 // J93: the records the homepage is bound from, read from the repo (never retyped here).
@@ -83,6 +84,7 @@ exports.verify = async ({page, origin, rules, record}) => {
   assert.equal(weekLabel, hub.ofRecord[due][0][0].label, 'The homepage flagship week label is the hub label of the week of record');
   assert.deepEqual(flagship.map(f => f.file), hub.ofRecord[due].map(p => p[0].file), 'The three flagship lessons are the registry lessons of the week of record');
   for (const f of flagship) { const r = rows.find(r => (r.file || r.url) === f.file); assert(r, 'Flagship lesson is a registry row'); f.row = r; f.href = '/Lessons/' + encodeURI(f.file); f.served = (await page.request.get(origin + f.href)).ok(); }
+  const checkedBadgeCounts=new Map();
   for(const width of [320,390,900,1280]) for(const route of ['/','/for/teachers/','/for/pupils/']) {
     if(width===320&&route!=='/')continue; // New narrow-screen coverage is for the changed homepage.
     await page.setViewportSize({width,height:900}); await page.goto(origin+route); await page.waitForLoadState('networkidle');
@@ -157,20 +159,30 @@ exports.verify = async ({page, origin, rules, record}) => {
       for(let i=0;i<3;i++){const c=cards[i],f=flagship[i],r=f.row;
         assert.equal(rules.tierOf(r),c.key,'Flagship lesson is on its pathway (hub tierOf): '+c.key);
         assert.equal(rules.cardOf(r),flagshipSlug,'Flagship lesson is on the flagship subject hub (hub cardOf): '+c.key);
-        assert.equal(c.title,squash(f.title),'Flagship title is the hub display title: '+c.key);assert.equal(c.title,squash(displayTitle(r)),'Flagship title follows the display-titles rule: '+c.key);
-        assert.equal(c.outcome,squash(r.desc),'Flagship outcome is the registry row description: '+c.key);
+        assert.equal(c.title,squash(f.title),'Flagship title is the hub display title: '+c.key);assert.equal(c.title,squash(publicPathwayText(displayTitle(r))),'Flagship title follows the display-titles rule: '+c.key);
+        assert.equal(c.outcome,squash(publicPathwayText(r.desc)),'Flagship outcome is the registry row description: '+c.key);
         assert.equal(c.week,weekLabel,'Each flagship card shows the one flagship week');
         assert.equal(c.link,hubRoute,'The card link is the flagship subject hub');assert.equal(c.linkName,tileName.trim());
         // vb-3 (a): a lesson missing from the tree links the subject hub instead.
         const lessonHref=f.served?f.href:hubRoute;
         assert.equal(c.start,lessonHref,'r6 (vj-1): the Start lesson button opens the flagship lesson: '+c.key);
-        assert([9,13].includes(c.badges.length),'Each flagship card has 9 or 13 badges (the lesson + 8 or 12 pack members): '+c.key+' ('+c.badges.length+')');
+        assert(c.badges.length >= 9, 'A flagship must include its lesson and at least eight pack members: '+c.key);
         const [lesson,...members]=c.badges;
         assert.deepEqual([lesson.fixed,lesson.href,lesson.ext,lesson.label],['true',lessonHref,'HTML','Interactive Lesson'],'The first badge is the fixed lesson badge and links the lesson: '+c.key);
         assert(lesson.cls.split(' ').includes('home-format-html'));
         const code=f.file.split('/').pop().replace(/\.[^.]+$/,''),folder=f.file.split('/').slice(0,-1).join('/');
         const names=members.map(m=>code+'_'+String(m.label).replace(/ /g,'_')+'.'+String(m.ext).toLowerCase());
-        assert.deepEqual(names,[...names].sort(),'Pack badges are in file-name order: '+c.key);
+        // Check the exact files for this lesson in the built tree. Extra tier packs
+        // can add badges, and a second lesson can share the same directory.
+        const root=path.resolve(__dirname,'output/education-lessons');
+        const dir=path.resolve(root,folder);
+        assert(dir.startsWith(root+path.sep),'The pack folder belongs to Lessons');
+        const expected=fs.readdirSync(dir,{withFileTypes:true})
+          .filter(entry=>entry.isFile() && entry.name.startsWith(code+'_')
+            && !/\.(jpe?g|png|gif|svg|webp)$/i.test(entry.name))
+          .map(entry=>entry.name).sort();
+        checkedBadgeCounts.set(c.key,1+expected.length);
+        assert.deepEqual(names,expected,'Every pack file has one badge, in file-name order: '+c.key);
         for(let k=0;k<members.length;k++){const m=members[k];
           // r6 (vj-1): a pack badge links its own file (it was a label in r5), titled with the file's size (vj-3 (b)).
           assert(m.fixed===null,'A pack badge is not the fixed lesson badge');
@@ -200,7 +212,7 @@ exports.verify = async ({page, origin, rules, record}) => {
       assert.deepEqual(subjects.map(s=>s.href.split('subject=')[1]),['science','humanities-re','art-studio','lifeskills'].filter(slug=>rows.some(r=>rules.cardOf(r)===slug)),'Homepage features the four actual subject groups');
       for(const s of subjects){const slug=s.href.split('subject=')[1];assert.equal(s.icons,1,'Each featured subject has a vector icon');assert(s.width<=page.viewportSize().width,'Subject tile fits the viewport');
         assert.equal(s.count,String(hub.counts[slug]),'Tile count is the hub distinctLessons: '+slug);assert.deepEqual(s.terms,hub.terms,'Tile half-terms are the hub HALF_TERMS: '+slug);
-        assert.equal(s.split,hub.splits[slug].filter(([,n])=>n>0).map(([t,n])=>t+' '+n).join(' · '),'vj-3 (c): the tile pathway split is the hub distinct lessons per tier: '+slug);
+        assert.equal(s.split,hub.splits[slug].filter(([,n])=>n>0).map(([t,n])=>publicPathwayText(t)+' '+n).join(' · '),'vj-3 (c): the tile pathway split is the hub distinct lessons per tier: '+slug);
         assert.deepEqual(s.current,[[weekLabel.split(' · ')[0],'true','step']],'vj-3 (d): the one current half-term is the flagship week\'s, marked data-current-term and aria-current=step: '+slug);}
       // J93 (previews / "no unproven pictures"): the one picture is the approved emblem at its provenance bytes.
       const imgs=await page.locator('main img').evaluateAll(es=>es.map(e=>({src:e.getAttribute('src'),alt:e.getAttribute('alt'),complete:e.complete,w:e.naturalWidth})));
@@ -247,7 +259,8 @@ exports.verify = async ({page, origin, rules, record}) => {
     const staticPage=await staticContext.newPage();await staticPage.goto(origin+'/');
     assert.deepEqual(await staticPage.locator('main article.home-pathway-card[data-pathway-card]:visible').evaluateAll(es=>es.map(e=>e.getAttribute('data-pathway-card'))),PATHWAYS,'The three flagship cards render without JavaScript');
     const cardBadgeCounts=await staticPage.locator('main article.home-pathway-card').evaluateAll(es=>es.map(e=>e.querySelectorAll('ul.home-pack-badges > li').length));
-    assert(cardBadgeCounts.length===3&&cardBadgeCounts.every(n=>n===9||n===13),'Without JavaScript every card keeps its 9 or 13 badges: '+JSON.stringify(cardBadgeCounts));
+    assert.deepEqual(cardBadgeCounts,PATHWAYS.map(key=>checkedBadgeCounts.get(key)),
+      'Without JavaScript each card keeps its lesson and every verified pack member');
     assert.equal(await staticPage.locator('main [data-pathway-switch]:visible').count(),0,'No pathway switch without the script');
     assert.equal(await staticPage.locator('main a.home-subject-tile').count(),4,'Static subject browsing remains available');
     assert.deepEqual(await staticPage.locator('main a.home-door-card').evaluateAll(es=>es.map(e=>e.getAttribute('href'))),DOOR_KEYS.map(k=>record.audiences[k].route),'Static door cards remain available');
