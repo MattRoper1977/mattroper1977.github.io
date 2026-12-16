@@ -175,6 +175,17 @@ class ProvenanceControls(unittest.TestCase):
                     prepare_one('lessons', 'a'*40, Path(temp), self.client(data.getvalue()), members={'index.html'})
                 self.assertEqual(list(Path(temp).iterdir()), [])
 
+    def test_large_index_and_expansion_bounds_apply_before_any_extraction(self):
+        data = io.BytesIO()
+        with zipfile.ZipFile(data, 'w', compression=zipfile.ZIP_DEFLATED) as z:
+            z.writestr('index.html', b'approved')
+            z.writestr('other.bin', b'x' * 8192)
+        with tempfile.TemporaryDirectory() as temp:
+            for bound, size in [('ZIP_READ_LIMIT', 64), ('ARCHIVE_LIMIT', 4096)]:
+                with self.subTest(bound=bound), patch.object(pa, bound, size), self.assertRaises(Inconclusive):
+                    extract_archive(data.getvalue(), Path(temp)/'out', members={'index.html'})
+                self.assertEqual(list(Path(temp).iterdir()), [])
+
     def test_deadline_applies_during_transfer_and_extraction(self):
         client = self.client(b'abcdef')
         with patch.object(pa, 'CHUNK_BYTES', 2), patch.object(pa.time, 'monotonic', side_effect=[1, 2, 10]):
