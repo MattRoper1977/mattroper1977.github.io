@@ -207,7 +207,18 @@ def is_served(rel: str) -> bool:
 
 
 def changed_served_files(base: str, expected: str) -> list[str]:
-    code, out = git("diff", "--name-only", base, expected)
+    # Positive witnesses only: a served path deleted between the two commits has
+    # no bytes at the expected commit to compare, so it is checked separately by
+    # removed_served_files() as a negative witness (the origin must stop serving it).
+    code, out = git("diff", "--name-only", "--diff-filter=d", base, expected)
+    if code != 0:
+        return []
+    return sorted(rel for rel in out.splitlines() if rel and is_served(rel))
+
+
+def removed_served_files(base: str, expected: str) -> list[str]:
+    """Served paths deleted between the two commits: each must now answer HTTP 404."""
+    code, out = git("diff", "--name-only", "--diff-filter=D", base, expected)
     if code != 0:
         return []
     return sorted(rel for rel in out.splitlines() if rel and is_served(rel))
@@ -364,6 +375,7 @@ def check_once(transport: Transport, expected: str, base_url: str, repo: str) ->
         return findings
 
     source_witnesses = changed_served_files(reference, expected)
+    removed_witnesses = removed_served_files(reference, expected)
     if PUBLISHED_ROOT is not None:
         try:
             if expected != PUBLISHED_SHA:
@@ -398,6 +410,7 @@ def check_once(transport: Transport, expected: str, base_url: str, repo: str) ->
                              "publisher-excluded input is absent at origin (HTTP 404)" if status == 404
                              else f"excluded input must answer HTTP 404, origin answered HTTP {status}"))
         source_witnesses = [rel for rel in source_witnesses if rel not in excluded]
+        removed_witnesses = [rel for rel in removed_witnesses if rel not in source_only and rel not in excluded]
         # Builder-only commits have no changed raw public-source path. Always
         # inspect the real outputs named by the education publication contract,
         # then include every public source path that changed. A passing deploy
@@ -405,7 +418,19 @@ def check_once(transport: Transport, expected: str, base_url: str, repo: str) ->
         witnesses = list(dict.fromkeys(EDUCATION_OUTPUT_WITNESSES + tuple(source_witnesses)))
     else:
         witnesses = source_witnesses[:3]
-    if not witnesses:
+        removed_witnesses = removed_witnesses[:3]
+    # Negative witnesses: a served file this deployment deletes must be gone at
+    # the origin. Absence is the evidence, so only 404 or 410 passes.
+    for rel in removed_witnesses:
+        status, _ = transport.get_bytes(base_url.rstrip("/") + served_url(rel))
+        if status in (404, 410):
+            findings.append((f"3 removed path {rel}", PASS, f"deleted at the expected commit and absent at origin (HTTP {status})"))
+        elif status == 0:
+            findings.append((f"3 removed path {rel}", FAIL, "the origin could not be reached from here at all"))
+        else:
+            findings.append((f"3 removed path {rel}", FAIL,
+                             f"deleted at the expected commit but the origin still answered HTTP {status}"))
+    if not witnesses and not removed_witnesses:
         findings.append(("3 origin witness", INCONCLUSIVE,
                          f"no served file differs between {short(reference)} and {short(expected)}, so the "
                          f"origin cannot tell them apart. Layer 2 carries the proof for this deployment"))
@@ -544,6 +569,24 @@ def witness_history_controls() -> None:
                 (ROOT / "docs/note.md").write_text("Tooling-only history " + str(index) + "\n")
                 commit("Documentation history " + str(index))
             assert witness_pair() == (before, after), "Older served-file witness was hidden by tooling history"
+            # A deleted served file is a negative witness, never a positive one.
+            (ROOT / "gone.html").write_text("<!doctype html><title>Going</title>\n")
+            kept = commit("Served page that will be removed")
+            (ROOT / "gone.html").unlink()
+            (ROOT / "index.html").write_text("<!doctype html><title>After removal</title>\n")
+            removed = commit("Remove a served page and change another")
+            assert changed_served_files(kept, removed) == ["index.html"], "A deleted file was offered as a positive witness"
+            assert removed_served_files(kept, removed) == ["gone.html"], "A deleted served file was not listed for the 404 check"
+            new_home = (200, b"<!doctype html><title>After removal</title>\n")
+            gone_404 = check_once(FakeTransport(deployed=removed, files={"/": new_home}), removed,
+                                  "https://example.invalid/", "o/r")
+            assert verdict(gone_404) == PASS and any(l == "3 removed path gone.html" and st == PASS for l, st, _ in gone_404), \
+                ("A removed file answering 404 must pass", gone_404)
+            still = check_once(FakeTransport(deployed=removed, files={"/": new_home,
+                                                                       "/gone.html": (200, b"old")}), removed,
+                               "https://example.invalid/", "o/r")
+            assert verdict(still) == FAIL and any("still answered HTTP 200" in d for _, _, d in still), \
+                ("A removed file still served must go red", still)
     finally:
         ROOT = original_root
 
