@@ -24,6 +24,27 @@ main{margin:auto;width:min(94%,1420px);padding:1.2rem 0 2rem}.hero{display:flex;
 @media(min-width:1650px){:root{font-size:21px}main{width:min(95%,1710px)}}
 @media(max-width:850px){:root{font-size:16px}.hero{padding:1.25rem 1.3rem 0}.hero svg{display:none}#topics{flex-wrap:nowrap;overflow:auto;padding:6px 0 12px}#topics button{white-space:nowrap;flex-shrink:0}#actions{gap:5px}header button{font-size:.85rem;padding:.4em .6em}}
 @media(max-width:570px){#actions{width:100%;justify-content:flex-start}header{gap:7px;padding:9px 3%}.brand{font-size:1.15rem}.brand svg{width:36px;height:30px}#paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#paths button{padding:.3em .1em;font-size:clamp(.72rem,3.6vw,.9rem)}main{padding-top:.75rem}.hero h1{font-size:2rem}.hero p:last-child{font-size:1rem}.tile{min-height:auto}#actions button{font-size:.8rem}}
+
+header{min-height:65px}
+.hero{padding:1.1em 1.7em;gap:.75em}
+.hero>div{padding:0;max-width:none}
+.hero h1{font-size:clamp(2rem,3vw,3rem)}
+.hero svg{width:210px;max-height:110px;margin-bottom:-1.1em}
+.hero p:last-child{max-width:none;font-size:1rem;}
+#locator{display:flex;align-items:center;gap:.9em;margin:.92em 0 .66em;flex-wrap:wrap}
+#finder{flex:1 1 24em;display:flex;align-items:center;gap:.6em;background:#fff;border:1px solid #acbeba;border-radius:13px;padding:0 .85em;font-size:.98rem}
+#finder:focus-within{outline:3px solid #cf721c;outline-offset:3px}
+#finder input{min-width:0;width:100%;outline:0;border:none;min-height:50px;background:transparent;color:var(--fg);font:inherit}
+#finder input::placeholder{color:#486261}
+#launch{display:flex;align-items:center;gap:.36em}
+#launch span{font-size:.94em;font-weight:700;padding-right:.4em}
+#launch button[aria-pressed=true]{background:#0d574f;color:#fff;border-color:#0d574f}
+#launch button[aria-pressed=false]{background:white;color:var(--fg)}
+#weeks{margin:.7em 0 0}
+#nomatch{margin:0 0 12px;padding:1em 1.4em;background:white;border-radius:14px;}
+.tile b{margin-top:auto;}
+#shelf button:focus-visible{outline:3px solid #bf6107;outline-offset:2px}
+@media(max-width:760px){#locator{gap:.65em}#launch{width:100%}#launch span{font-size:.87rem}#launch button{flex:1;font-size:.9rem;padding:.42em .33em;min-height:43px;}#weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#weeks button{font-size:.88rem;min-height:42px;padding:.25em .1em}#weeks button:first-child{grid-column:span 2}.hero{padding:.8em 1em}.hero .eyebrow{display:none}.hero h1{font-size:1.65rem}.hero p:last-child{font-size:.95rem}#actions button{min-height:40px}#finder input{font-size:16px;min-height:46px}#finder{padding:0 .55em;gap:.36em}#paths{gap:5px}#topics{padding-bottom:9px}#topics button{min-height:42px}.results{margin:4px 0 10px}header{padding-top:8px;padding-bottom:8px}}
 </style>
 </head>
 <body data-mbm-adult-features="off">
@@ -34,16 +55,18 @@ main{margin:auto;width:min(94%,1420px);padding:1.2rem 0 2rem}.hero{display:flex;
 <main>
 <section id="shelf">
 <div class="hero">
-<div><p class="eyebrow">LESSON BOARDS &nbsp; / &nbsp; 40 MINUTES</p><h1 tabindex="-1" id="intro">Pick a lesson</h1><p>Choose a subject or pathway. Open a board for the full lesson, desk reference and printable cards.</p></div>
+<div><p class="eyebrow">LESSON BOARDS &nbsp; / &nbsp; 40 MINUTES</p><h1 tabindex="-1" id="intro">Pick a lesson</h1><p>Start with a short task inside Arrival, or open the full board straight away.</p></div>
 <svg viewBox="0 0 350 164" aria-hidden="true">
 <circle cx="196" cy="82" r="74" fill="#ffd16a"/>
 <path d="M100 154Q151 57 254 100T350 76V164H100" fill="#479981"/><path d="M32 164Q140 43 258 147L279 164Z" fill="#113f4d"/><path d="M160 164Q250 76 350 113V164Z" fill="#136757"/><g fill="none" stroke="#146155" stroke-width="4" stroke-linecap="round"><path d="M135 60Q123 49 108 55M135 60Q139 46 154 45M91 38Q82 28 67 30M91 38Q96 26 109 25"/></g><path d="M290 106Q240 145 295 164H232Q219 141 290 106" fill="#fbf1c7"/></svg>
 </div>
+<div id="locator"><label id="finder"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input type="search" id="query" placeholder="Find a lesson or a topic" aria-label="Find a lesson or a topic" autocomplete="off"></label>
+<div id="launch" role="group" aria-label="How to start"><span>Open with</span><button type="button" id="introMode">First minute</button><button type="button" id="boardMode">Full board</button></div></div>
 <div id="weeks" role="group" aria-label="Filter by week"></div>
 <div id="paths" role="group" aria-label="Filter by pathway"></div>
 <div id="topics" role="group" aria-label="Filter by subject"></div>
 <div class="results"><h2 id="total" aria-live="polite">174 lessons</h2><button id="reset" hidden>Show all</button></div>
-<div id="grid">
+<p id="nomatch" hidden>Try a shorter word, or choose Show all to clear the filters.</p><div id="grid">
 <a class="tile base" href="./ART_BUILD_S1_W01_P1/index.html" data-code="ART_BUILD_S1_W01_P1" data-lane="BASE" data-subject="Art" data-week="1"><small>Art · BASE · Week 1</small><strong>The colour of waiting</strong><span>I can use a colour change to suggest a feeling.</span><b>Open lesson →</b></a>
 <a class="tile base" href="./ART_BUILD_S1_W01_P2/index.html" data-code="ART_BUILD_S1_W01_P2" data-lane="BASE" data-subject="Art" data-week="1"><small>Art · BASE · Week 1</small><strong>A score for a folded door</strong><span>I can join a sound and a colour cue to suggest a feeling.</span><b>Open lesson →</b></a>
 <a class="tile track" href="./ART_GROW_S1_W01_P1/index.html" data-code="ART_GROW_S1_W01_P1" data-lane="TRACK" data-subject="Art" data-week="1"><small>Art · TRACK · Week 1</small><strong>What keeps moving?</strong><span>I can test how a repeated form can suggest resilience through change.</span><b>Open lesson →</b></a>
@@ -258,7 +281,28 @@ main{margin:auto;width:min(94%,1420px);padding:1.2rem 0 2rem}.hero{display:flex;
     k => k === 'ALL' ? 'All' : k, k => { lane = k; topic = ''; });
   const topics = buttons('topics', ['', ...Array.from(new Set(cards.map(a => a.dataset.subject))).sort()],
     k => k || 'All subjects', k => { topic = k; });
+  const search = el('query');
+  const plain = s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const keys = cards.map(a=>plain(a.dataset.code+' '+a.textContent+' '+a.dataset.subject+' '+a.dataset.lane+' week '+a.dataset.week));
+  function switchView(first){
+    pressed(el('introMode'),first);pressed(el('boardMode'),!first);
+    for(const a of cards){
+      a.hash=first?'first-minute':'';
+      a.querySelector('b').textContent=first?'First minute →':'Open board →';
+    }
+  }
+  el('introMode').onclick=()=>switchView(true);
+  el('boardMode').onclick=()=>switchView(false);
+  switchView(true);
+  search.oninput=()=>update();
+  search.addEventListener('keydown',e=>{
+   if(e.key!=='Enter')return;
+   const shown=cards.filter(a=>!a.hidden);
+   if(shown.length===1)shown[0].click();
+   else if(shown.length>1)shown[0].focus();
+  });
   function update() {
+    const parts=plain(search.value).split(' ').filter(Boolean);
     const fits = a => (!week || a.dataset.week === week) && (lane === 'ALL' || a.dataset.lane === 'ALL' || a.dataset.lane === lane);
     for (const b of weeks) pressed(b, b.dataset.value === week);
     for (const b of paths) pressed(b, b.dataset.value === lane);
@@ -268,12 +312,13 @@ main{margin:auto;width:min(94%,1420px);padding:1.2rem 0 2rem}.hero{display:flex;
     }
     let count = 0;
     for (const a of cards) {
-      a.hidden = !fits(a) || !!topic && a.dataset.subject !== topic;
+      a.hidden = !parts.every(part=>keys[cards.indexOf(a)].includes(part)) || !fits(a) || !!topic && a.dataset.subject !== topic;
       if (!a.hidden) count++;
     }
+    el('nomatch').hidden = count>0;
     el('total').textContent = count + (count === 1 ? ' lesson' : ' lessons');
   }
-  el('reset').onclick = () => { week = ''; lane = 'ALL'; topic = ''; update(); };
+  el('reset').onclick = () => { search.value=''; week = ''; lane = 'ALL'; topic = ''; update(); };
   update();
 })();
 </script>

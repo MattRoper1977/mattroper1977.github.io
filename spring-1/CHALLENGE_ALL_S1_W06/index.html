@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self' about:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
@@ -386,7 +386,79 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
 
 <style id="mbm-public">#nsTopBtn,#packsTopBtn,#playbookBtn{display:none!important}#allLessons,.topbar a.pdfLink{color:inherit;text-decoration:none}.topbar a.pdfLink{display:inline-flex;align-items:center}</style>
 <style id="mbm-public-w3">#tkaPackBtn,#teachBtn,#gdBtn{display:none!important}</style>
-</head>
+<style>/* The first minute is part of Arrival. */
+.mstart,.mtools{background:#ffe09a;color:#162936;border:1px solid #ffe09a;border-radius:9px;min-height:36px;padding:6px 13px;font:700 15px/1.25 system-ui;cursor:pointer;white-space:nowrap}
+.mtools{display:none;background:#294652;border-color:#74909d;color:white}
+body:has(#minute[open]){overflow:hidden!important}
+#minute{--qm:#075d54;--qd:#102f3d;--ql:#dff0e7;--qs:#b2c8c4;box-sizing:border-box;position:fixed;inset:0;width:min(1120px,96vw);height:fit-content;max-height:94vh;max-height:94dvh;margin:auto;border:none;border-radius:24px;padding:0;background:var(--paper,#fffefa);color:var(--qd);font:500 clamp(17px,1.34vw,24px)/1.4 system-ui,sans-serif;text-align:left;box-shadow:0 22px 68px #00141f55;overflow:auto;overscroll-behavior:contain}
+#minute::backdrop{background:rgb(9 32 43 / .86)}
+#minute *{box-sizing:border-box}
+#minute [hidden]{display:none!important}
+#minute p,#minute h2{margin:0;text-transform:none;max-width:none;color:inherit}
+#minute button,.mstart,.mtools{touch-action:manipulation}
+#minute button{cursor:pointer;font:inherit;font-weight:700;line-height:1.27;text-transform:none;letter-spacing:normal;white-space:normal;border:1.5px solid var(--qs);padding:.7em 1em;border-radius:13px;color:var(--qd);background:var(--paper,#fffefa);box-shadow:none;min-height:46px;text-align:left}
+#minute button:hover{border-color:var(--qm);box-shadow:inset 0 0 0 1px var(--qm)}
+#minute button:focus-visible,header.topbar .mstart:focus-visible,header.topbar .mtools:focus-visible{outline:4px solid #de7b24;outline-offset:3px}
+#minute .mqback{position:sticky;top:0;z-index:3;padding:.72em 1.45em;display:flex;align-items:center;gap:1em;background:#112f3c;color:white;justify-content:space-between}
+#minute .mqback strong{font-size:.9em;display:flex;align-items:center;gap:.65em;min-width:0}
+#minute .mqback small{color:#ffdf98;white-space:nowrap;font-size:.92em;letter-spacing:.08em;text-transform:uppercase}
+#minute .mqback span{font-size:1em;font-weight:550;border-left:1px solid #98b2af;padding-left:.78em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#minute .mqback button{min-width:max-content;background:#214954;color:white;border-color:#769196;font-size:.91em;min-height:42px}
+#minute .mqbody{display:grid;grid-template-columns:30% 1fr}
+#minute .mqleft{display:flex;flex-direction:column;align-items:start;justify-content:center;background:var(--ql);padding:1.3em 1.5em;gap:.68em}
+#minute .mqleft>svg{width:100%;height:auto;max-height:230px;align-self:center}
+#minute .mqleft strong{font-size:1.1em;font-weight:800;line-height:1.18}
+#minute .mqleft p{font-size:.96em;line-height:1.42}
+#minute .mqleft small{font-size:.74em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--qm)}
+#minute .mqwork{padding:clamp(17px,2.5vw,37px);display:flex;min-width:0;flex-direction:column;align-items:stretch;gap:1.05em;justify-content:center}
+#minute .mqkind{font-size:.78em;letter-spacing:.12em;font-weight:800;text-transform:uppercase;color:var(--qm)}
+#minute h2{font-size:clamp(25px,2.35vw,39px);line-height:1.2;letter-spacing:-.028em;font-weight:760}
+#minute .mqoptions{display:flex;gap:.55em;flex-direction:column}
+#minute .mqoption{display:flex;align-items:center;gap:.76em;flex:1 1 auto;min-width:0;font-size:1.1em;padding:.56em .78em}
+#minute .mqletter{flex:0 0 1.88em;display:inline-grid;place-items:center;margin:0;height:1.88em;background:#e6efef;border-radius:9px;color:#143e49;font-weight:800;font-size:.9em}
+#minute .mqoption[aria-pressed=true]{background:#e6f3ec;color:#123d39;border-color:#107566;box-shadow:inset 0 0 0 1px #107566}
+#minute .mqoption[aria-pressed=true] .mqletter{background:#0c6057;color:white}
+#minute .mqhint,#minute .mqfeed{border-left:4px solid #128070;border-radius:4px 12px 12px 4px;padding:.65em .9em;background:#e4f3ef;line-height:1.4}
+#minute .mqhint,#minute .mqfeed[data-ask=yes]{border-color:#c07712;background:#fff3d8}
+#minute .mqstep{display:flex;align-items:baseline;gap:.7em;font-size:1.12em;padding:.7em .88em;border:1px solid #bacdc8;border-radius:14px;font-weight:600}
+#minute .mqcontrols{display:flex;align-items:center;gap:.45em;flex-wrap:wrap}
+#minute .mqcontrols button{font-size:.9em;padding:.68em .9em}
+#minute button.mqnext{background:var(--qm);color:#fff;border-color:var(--qm);margin-left:auto}
+#minute .mqcontrols button[aria-expanded=true]{color:#654315;background:#fff3d8;border-color:#c07712}
+#minute .mqcontrols button:disabled{opacity:.55;cursor:default}
+#minute .mqback button:hover{background:#345c66}
+#minute .mqcontrols .mqnext:hover{background:#16483f}
+#minute .mqcolour{width:2.3em;height:1.4em;flex-shrink:0;border-radius:6px;border:1px solid #132e3873;margin-left:auto}
+@media(min-width:1650px){#minute{width:min(1450px,93vw)}}
+@media(max-width:850px){
+#minute{width:96vw;max-height:96dvh;border-radius:17px;font-size:16px}
+#minute .mqback{padding:.7em .9em;gap:.6em}
+#minute .mqback strong{font-size:.8em}
+#minute .mqback span{display:none}
+#minute .mqback button{min-height:42px;font-size:.92em}
+#minute .mqbody{grid-template-columns:1fr}
+#minute .mqleft{display:grid;grid-template-columns:80px minmax(0,1fr);align-content:center;justify-content:start;padding:.6em 1em;column-gap:.95em;row-gap:.1em}
+#minute .mqleft>svg{grid-row:1/4;width:80px;max-height:80px}
+#minute .mqleft p{font-size:.88em}
+#minute .mqleft strong{font-size:1em}
+#minute .mqleft small{font-size:.68em}
+#minute .mqwork{gap:.78em}
+#minute .mqoption,#minute .mqstep{font-size:1.025em}
+#minute .mqcontrols button{font-size:.9em}
+}
+@media(max-width:760px){
+header.topbar .mtools{display:inline-flex;align-items:center;min-height:40px}
+header.topbar .top-tools.mcollapsed{display:none!important}
+header.topbar .mstart{margin-left:auto;min-height:40px}
+header.topbar .brand{display:none}
+header.topbar{gap:6px}
+header.topbar .ttl-wrap{order:3}
+header.topbar .top-tools{order:4}
+header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:14px;padding:6px 8px}
+}
+@media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
+@media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
+@media print{#minute,.mtools,.mstart{display:none!important}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -397,16 +469,15 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
     <span class="ttl">Food, planet and table + my progress</span>
     <span class="meta">Challenge award · All pathways · Spring 1 · Week 6</span>
   </div>
-  <div class="top-tools">
+  <button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
+  <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Temporary typing pad visible on this screen">Type pad</button>
     <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
-    <button id="packsTopBtn" class="tbtn accent-btn" title="Choose a task card, adjust its layout and print">Pupil Packs</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
-    <button id="teachBtn" class="tbtn" title="Show or hide inline teacher cues (T)">Teacher</button>
-    <button id="playbookBtn" class="tbtn" title="40-min plan, Prompt Ladder, Adaptive Playbook &amp; Run Sheet">Playbook</button>
     <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
@@ -505,7 +576,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
       <div class="book-frame"><b>✎ In your book (frame only)</b>Today an adult signs what was ___, and the class tracker counts confirmed challenges towards ___ of 14.</div>
       <div class="stretch-box" id="arrPlusBox"><b>★+ Next Step+ early-finisher challenge:</b> If a pupil attaches three photos of the same three-course table setting to Silver 6, how many challenges out of 14 does that add to the class tracker?</div>
       <div class="late-tip">↪ <b>Arrived late?</b> Ask an adult for your short-sequence card.</div>
-      <div class="teach-note teach-only"><b>Teacher:</b> Preview W06&#x27;s practical challenges (food miles + private qualities; 3-course table + carbon/kindness; food waste + 5-lunch budget) and final 10-min progress review + recap W05 payslip. Frame A on the board = blue circle card, B = orange square, C = purple cross. Hand out one card by shape (late = green hexagon). Reveal at 4 min.</div>
     </div>
   </div>
 </section>
@@ -565,7 +635,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
         <div data-fshow="stFrame" data-ft="asp" hidden>Select A, B or C for Case S1, show the reverse-addition check, and explain why both runs must cover 5 equal lunch days.</div>
       </div>
       <div class="late-tip">↪ <b>Just arrived?</b> Write the title, pick A, B or C on your own, and circle the deciding word.</div>
-      <div class="teach-note teach-only"><b>Teacher:</b> Run Case S1 (our one counting check: 39 to 21 unused rolls -&gt; estimate 20, exact 18). Vote A, B or C (or pass), then move straight to I do.</div>
     </div>
   </div>
 </section>
@@ -605,7 +674,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
       </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Food Miles &amp; Self</button><button class="tab-btn" data-idotab="1">2 · Table, Carbon &amp; Kind</button><button class="tab-btn" data-idotab="2">3 · Budget &amp; 10-of-14</button><button class="tab-btn" data-idotab="3">4 · Model Fades</button></div>
       <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 1 · Model Bronze 13 (Food miles) &amp; Bronze 12 (Self-awareness note)</p><p style="margin:0 0 8px;">How do we read food packets accurately to measure food miles and pick a closer swap, and how does the Bronze 12 &#x27;What makes me me?&#x27; card work?</p><div class="wo"><span class="wl">Reveal worked move</span><span class="wp">Tap or write with pen…</span><span class="wa">Bronze 13 (Food miles): inspect 5 food labels for the true country of origin (&#x27;grown in&#x27; or &#x27;produce of&#x27;, not a UK packing warehouse). Estimate rough distance (e.g. UK carrots ~45 miles, Spanish peppers ~1,100 miles, Kenyan green beans ~4,200 miles), order nearest to furthest, and choose one realistic closer-to-home swap (noting transport distance is one part of overall impact).<br>Bronze 12 note (Self awareness — &#x27;What makes me me?&#x27;): choose three personal qualities from the list (such as kind, calm, patient, loyal, honest, creative, hard-working) and write one real time you showed each.<br>Privacy rule: you choose what to share — your qualities card stays private if you want, shown discreetly to one trusted adult for signature.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Why check &#x27;Produce of&#x27; instead of the packer&#x27;s postcode? A UK factory can pack fruit grown 5,000 miles away.</div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 2 · Model Silver 6 (3-course table setting), Silver 13 (Carbon) &amp; Silver 12 (Kindness note)</p><p style="margin:0 0 8px;">How do you lay a three-course meal setting (starter, main, dessert) accurately, and how are Silver carbon-footprint and kindness plans recorded?</p><div class="wo"><span class="wl">Reveal worked move</span><span class="wp">Tap or write with pen…</span><span class="wa">Silver 6 (Set the table for a 3-course meal): place the plate in the middle. Forks sit on the left; knives sit on the right with blades facing IN towards the plate. Work from the OUTSIDE IN (starter cutlery on the outside, main cutlery inside). Place dessert spoon and fork horizontally above the plate, water glass above the knives, and napkin on the plate or side plate. Take a setting-only photo (no faces).<br>Silver 13 (Carbon footprint — greenhouse gas from travel, home energy, food, and purchases): pick 3 realistic changes (walk short trips, switch off idle chargers, cut food waste) for a 1-week daily tick chart.<br>Silver 12 note (Three selfless acts of kindness — helping without wanting anything back): plan 3 acts across school, home, and community; carry out one in school this week (e.g. helping set up or tidy) and ask a witnessing adult to sign.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Recite the cutlery check: forks left, knives right (blades facing in), outside-in, dessert above plate, glass above knives.</div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 3 · Model Gold 13 (Food waste), Gold 2 (Worked 5-lunch budget sum) &amp; 10-of-14 review</p><p style="margin:0 0 8px;">How do we price and check a 5-day Gold packed-lunch plan with one worked cost sum, and what happens in our final 10-minute progress review?</p><div class="wo"><span class="wl">Reveal worked move</span><span class="wp">Tap or write with pen…</span><span class="wa">Gold 13 (Cut food waste at home): log 1 week of wasted food and reasons (too much bought, out of date, unused leftovers), then plan 3 fixes (shopping list, use-by fridge order, leftover meals or freezing).<br>Gold 2 (Worked 5-lunch budget sum against a £10.00 practice cap): Wholemeal rolls £1.50 + Cheddar/humous fillings £3.20 + Carrot/cucumber sticks £1.40 + 5 Apples £1.80 + 5-portion Yoghurt tub £1.60 + Tap water refill £0.00 = £9.50 total (£10.00 - £9.50 = £0.50 under budget; reverse check £9.50 + £0.50 = £10.00). If a basket goes over £10.00, swap one item for a lower-cost healthy option.<br>Final 10-minute progress review: update your private row on the class tracker, count distinct adult-signed ticks towards 10 of 14 (10 Bronze ticks move you to Silver), choose TWO next challenges, and mark home challenges on today&#x27;s send-home list.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Check the worked sum aloud: £1.50 + £3.20 + £1.40 + £1.80 + £1.60 = £9.50 (50p under the £10.00 cap).</div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 4 · Model fades (quick check before We do)</p><p style="margin:0 0 7px;">Cover Steps 1 to 3 and test each step before moving to We do.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>State the Bronze food-miles rule, Silver 3-course cutlery order, Gold £9.50 worked budget method, and 10-of-14 review steps.</li><li>Then rank and justify three practical cases at Sallowplinth Bench in We do.</li></ul><div class="wo"><span class="wl">Bronze 13 food miles &amp; Bronze 12 note?</span><span class="wp">Tap or write with pen…</span><span class="wa">Read country of origin (not packer), order 5 foods nearest to furthest + 1 closer swap; 3 personal qualities + examples (kept private if chosen).</span></div><div class="wo"><span class="wl">Silver 6 table + Silver 13 &amp; 12?</span><span class="wp">Tap or write with pen…</span><span class="wa">Plate centre, forks left, knives right blades in, outside-in, dessert above plate, glass above knives, napkin; 3 carbon changes (1-wk chart) + 3 selfless kindness acts.</span></div><div class="wo"><span class="wl">Gold 13 &amp; 2 sum + 10-of-14 review?</span><span class="wp">Tap or write with pen…</span><span class="wa">3 food-waste fixes; 5-lunch priced list &lt;= budget cap (e.g. £9.50 &lt;= £10.00, swap if over); count ticks towards 10 of 14, pick 2 next + mark send-home list.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Ready to test the separate We do case together.</div></div></div>
-      <div class="teach-note teach-only"><b>Teacher (misconception &amp; fade):</b> Keep I do brisk (5 min): model Bronze 13 packet origin miles + Bronze 12 private qualities note, Silver 6 3-course outside-in setting + carbon/kindness, Gold 13 waste + worked £9.50 lunch budget sum, and 10-of-14 tracker rule.</div>
     </div>
   </div>
 </section>
@@ -643,7 +711,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
         <ol><li class="cur">Read the practice case carefully before deciding.</li><li class="dim">Show 1, 2 or 3 fingers (or Pass) together on 3-2-1.</li></ol>
       </div>
       <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">Case 1</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">◆ Deciding clue</button></div><div class="wd-text">At Sallowplinth Bench, three fruit labels show Kent apples (UK, ~60 miles), Italian pears (~950 miles), and Chilean grapes (~7,200 miles, packed in Kent). Which nearest-to-furthest order and swap is accurate?</div><div class="wd-clue" id="clue-wd1-0"><b>Spot the clue:</b> Deciding clue: use where each fruit was grown (not where Chilean grapes were packed) and order smallest miles to largest.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">1 · Kent apples (60 mi), Italian pears (950 mi), Chilean grapes (7,200 mi); swapping imported grapes for UK apples cuts transport miles sharply</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">2 · Chilean grapes (0 mi because packed in Kent), Kent apples (60 mi), Italian pears (950 mi); keep air-freighted fruit all year</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">3 · Chilean grapes (7,200 mi), Italian pears (950 mi), Kent apples (60 mi); swap local Kent apples for fruit flown furthest</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Case 2</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">◆ Deciding clue</button></div><div class="wd-text">A learner sets a three-course place for soup, main roast, and fruit salad. Which layout matches the Silver 6 Domestic Challenge standard?</div><div class="wd-clue" id="clue-wd1-1"><b>Spot the clue:</b> Deciding clue: check left/right sides, knife blade direction, outside-in starter order, dessert cutlery, and glass position.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">1 · Forks on the right, knife on the left with blade facing outward, soup spoon inside the knife, and glass behind the forks</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">2 · All spoons, knives, and forks stacked in one bundle on top of the napkin with the water glass under the chair</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">3 · Plate in middle, forks on left, knife on right with blade facing in, soup spoon outside knife, dessert spoon/fork above plate, glass above knives, and napkin on/side plate</button></div><div class="wd-fb" id="fb-wd1-1"></div></div><div class="wd-item" id="wdi-wd1-2"><div class="wd-head"><span class="wd-code">Case 3</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-2">◆ Deciding clue</button></div><div class="wd-text">A 5-day Gold lunch list totals £10.60 against a £10.00 cap (Wraps £1.60 + Filling £3.40 + Tomatoes £1.50 + Bananas £1.30 + Branded bars £2.80 = £10.60). Swapping £2.80 bars for a £1.70 oat flapjack pack gives what new total?</div><div class="wd-clue" id="clue-wd1-2"><b>Spot the clue:</b> Deciding clue: subtract £2.80 from £10.60 and add £1.70 (a saving of £1.10), then compare against the £10.00 cap.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="0">1 · £12.30 total, which goes £2.30 over the agreed £10.00 weekly packed-lunch budget</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="1">2 · £9.50 total (£10.60 minus £1.10 saving), bringing the 5-lunch shopping list 50p under the £10.00 cap</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="2">3 · £7.80 total, because swapping snacks removes the snack line completely leaving zero snacks for five days</button></div><div class="wd-fb" id="fb-wd1-2"></div></div>
-      <div class="teach-note teach-only"><b>Teacher:</b> Rank and justify Sallowplinth Cases 1-3 together (60-&gt;950-&gt;7,200 mi swap; 3-course setting; £10.60 -&gt; £9.50 budget swap). Vote 1, 2 or 3 (or pass).</div>
     </div>
   </div>
 </section>
@@ -695,7 +762,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
           <div><b>3 · Check in</b><span>Quiet pause, Pass, or alternative task is always respected</span></div>
         </div>
       </div>
-      <div class="teach-note teach-only"><b>Teacher:</b> Run Yarrowcairn Repairs 1-2 (knife blade in + outside-in; sign plan today, keep 1-week home tick open) and the 8-of-14 tracker hinge, plus £9.30 Parallel Check if needed.</div>
     </div>
   </div>
 </section>
@@ -764,7 +830,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
           </div>
         </div>
       </div>
-      <div class="teach-note teach-only"><b>Teacher (28–33 min adaptive loop):</b> Practical time + Progress Review: pupils complete Challenge sheet work (14-30m), then in the final 10 minutes privately update their class tracker row towards 10 of 14, choose 2 next challenges, and mark home tasks on the send-home list going home today.</div>
     </div>
   </div>
 </section>
@@ -807,7 +872,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
       <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1</b> 8 confirmed challenges (leaving 2 for 10), counting the unfinished 2-week home meter reading early.</div><div class="opt-why">✗ Bronze 8 still needs its second week of home meter readings before earning a full completion tick.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>2</b> 7 confirmed challenges (5 + 2 = 7, leaving 3 more to reach 10 of 14), with Bronze 8 recorded as part-done pending home readings.</div><div class="opt-why">✓ Exact fit. Two newly completed challenges raise 5 to 7 (3 left for 10), while Bronze 8 stays open until home readings return.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3</b> 5 confirmed challenges, because private Bronze 12 qualities cards never count towards the 14 challenges.</div><div class="opt-why">✗ Bronze 12 counts in full once discreetly witnessed and signed by an adult, while remaining private.</div></button></div>
       <div class="book-frame"><b>Depth check:</b> Highlight why Option 2 protects fairness: every tick on the tracker stands for real, witnessed completion, and 10 confirmed Bronze ticks unlock Silver.</div>
       <div class="late-tip">↪ Everyone joins this hinge check, whichever box you reached in My task.</div>
-      <div class="teach-note teach-only"><b>Teacher:</b> Read Tansylintel&#x27;s tracker check (5 earlier + 2 complete today + 1 pending home meter check = 7 confirmed). Vote 1, 2 or 3 (or pass); confirm Option 2.</div>
     </div>
   </div>
 </section>
@@ -889,7 +953,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
         <label style="display:flex;gap:7px;align-items:flex-start;margin:4px 0;font-size:13.8px;cursor:pointer;"><input type="checkbox" data-sc="0" style="margin-top:3px;accent-color:var(--ok);width:16px;height:16px;"><span>Order five foods from nearest to furthest using packet country of origin and rough distance, and note my private personal qualities card (Bronze)</span></label><label style="display:flex;gap:7px;align-items:flex-start;margin:4px 0;font-size:13.8px;cursor:pointer;"><input type="checkbox" data-sc="1" style="margin-top:3px;accent-color:var(--ok);width:16px;height:16px;"><span>Lay a three-course table setting (forks left, knife blades in, outside-in, glass above knives) and plan 1-week carbon changes or 3 selfless acts of kindness (Silver)</span></label><label style="display:flex;gap:7px;align-items:flex-start;margin:4px 0;font-size:13.8px;cursor:pointer;"><input type="checkbox" data-sc="2" style="margin-top:3px;accent-color:var(--ok);width:16px;height:16px;"><span>Build a home food-waste plan and worked 5-day packed-lunch budget (Gold), then count confirmed ticks towards 10 of 14, pick two next challenges, and mark my send-home list</span></label>
       </div>
       <div class="late-tip">↪ Arrived late? State where forks, knives (blade direction), and glass sit in Silver 6, and how many challenges out of 14 earn your award.</div>
-      <div class="teach-note teach-only"><b>Teacher:</b> Pupils complete the unseen supper-setting, Peru-origin &amp; 8-to-10 tracker Exit check, record their 2 next picks + home challenge, and take their send-home list.</div>
     </div>
   </div>
 </section>
@@ -904,74 +967,7 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
   <div class="dlg-body" id="aaaModalBody"></div>
 </dialog>
 
-<dialog id="ldPackDialog" class="noprint" aria-labelledby="ldPackTitle">
-  <div class="dlg-head">
-    <h2 id="ldPackTitle">Individual Pupil Packs &amp; Staff Print Studio</h2>
-    <button class="dlg-close" id="ldClosePack">Close ×</button>
-  </div>
-  <div class="pack-body">
-    <p style="margin:0 0 8px;">Each pupil pack prints the Quiet Start, their tailored Route Card, Individual Check &amp; Exit, and Fresh Check cards — adapted automatically for visual-stress tints, enlarged print, word banks, sentence starters, Now &amp; Next steps, and extra time.</p>
-    <fieldset>
-      <legend>Class copies (or load individual pupil profiles below)</legend>
-      <div class="ld-routes">
-        <label>◆ Card 1<input type="number" min="0" max="20" value="1" id="ldPackS"></label>
-        <label>▲ Card 2<input type="number" min="0" max="20" value="1" id="ldPackI"></label>
-        <label>★ Card 3<input type="number" min="0" max="20" value="1" id="ldPackA"></label>
-      </div>
-      <label><input id="ldPackLarge" type="checkbox"> Large print (all sheets)</label>
-      <label><input id="ldPackCatch" type="checkbox" checked> Include Quiet Desk Reference card</label>
-      <label><input id="ldPackPlus" type="checkbox"> Include ★+ Next Step Plus sheet in every pack</label>
-      <label><input id="ldDuplex" type="checkbox"> Double-sided duplex · start each pupil on a fresh sheet</label>
-    </fieldset>
-    <details>
-      <summary style="cursor:pointer;font-weight:800;color:var(--ac-dark);">Use saved individual pupil settings (mbm_pupil_profile_v1)</summary>
-      <p style="margin:6px 0;font-size:13.5px;">Loads individual adaptations (tints, Large print, Word bank, Sentence starters, Visual steps, One task at a time, Extra time, Catch-up) from this device or a local JSON file.</p>
-      <div class="ld-controls">
-        <button type="button" id="ldReadProfile">Read device settings</button>
-        <button type="button" id="ldPlainCards">Use class copies</button>
-      </div>
-      <label style="margin-top:6px;">Or upload profile file (.json)<input type="file" id="ldProfileFile" accept=".json,application/json"></label>
-      <div id="ldProfileNote" class="ld-status" role="status"></div>
-    </details>
-    <label for="ldProbeSelect" style="font-weight:750;margin-top:8px;">Fresh check card selection</label>
-    <select id="ldProbeSelect"><option value="all">All 4 fresh check cards on one sheet</option></select>
-    <p class="ld-status" id="ldPackSummary" aria-live="polite"></p>
-    <div class="ld-controls">
-      <button type="button" id="ldPrintCards" class="ld-primary">Print Pupil Packs</button>
-      <button type="button" id="ldPrintStart">Print Arrival &amp; Starter</button>
-      <button type="button" id="ldPrintPrompt">Print Quiet Reference</button>
-      <button type="button" id="ldPrintProof">Print Shared Bench</button>
-      <button type="button" id="ldPrintProbe">Print Fresh Checks</button>
-      <button type="button" id="ldPrintPlus">Print ★+ Next Step Plus</button>
-      <button type="button" id="ldPrintDesk">Print Individual Check</button>
-      <button type="button" id="ldPrintKey">Print 3-Page Staff Guide &amp; Matrix</button>
-    </div>
-  </div>
-</dialog>
-
-<div id="ldPrint" aria-hidden="true"></div>
-
-<div id="runsheet" aria-hidden="true">
-  <h1 style="margin:0 0 4px;">Food, planet and table + my progress · CHALLENGE_ALL_S1_W06</h1>
-  <p style="margin:0 0 8px;"><b>Challenge Workshop · Spoonwickle Supper Room</b> · Challenge award · Date: ____ · Next</p>
-  <p style="margin:0 0 6px;"><b>Learning objective:</b> To check food-miles origins, lay a three-course place setting, plan carbon-footprint or food-waste reductions and a 5-day packed-lunch budget, and review my tracker progress towards 10 of 14 challenges.</p>
-  <p style="margin:0 0 8px;"><b>Rule on the board:</b> 1 · Check real data &amp; unit → 2 · Origin / outside-in / budget → 3 · Choose realistic swaps → 4 · Sign what was seen → 5 · Count ticks to 10 of 14 → 6 · Pick 2 next + home list</p>
-  <p style="margin:0 0 8px;"><b>Timing:</b> 0-5m Arrive · 5-8m Starter · 8-13m I do · 13-17m We do 1 · 17-20m We do 2 · 20-33m My task · 33-36m Check · 36-40m Exit</p>
-  <h2 style="margin:10px 0 4px;font-size:13pt;">Stage Teacher Cues</h2>
-  <p><b>1 · Arrive (0–5m):</b> Preview W06&#x27;s practical challenges (food miles + private qualities; 3-course table + carbon/kindness; food waste + 5-lunch budget) and final 10-min progress review + recap W05 payslip. Frame A on the board = blue circle card, B = orange square, C = purple cross. Hand out one card by shape (late = green hexagon). Reveal at 4 min.</p>
-  <p><b>2 · Starter (5–8m):</b> Run Case S1 (our one counting check: 39 to 21 unused rolls -&gt; estimate 20, exact 18). Vote A, B or C (or pass), then move straight to I do.</p>
-  <p><b>3 · I do (8–13m):</b> Keep I do brisk (5 min): model Bronze 13 packet origin miles + Bronze 12 private qualities note, Silver 6 3-course outside-in setting + carbon/kindness, Gold 13 waste + worked £9.50 lunch budget sum, and 10-of-14 tracker rule.</p>
-  <p><b>4 · We do (13–17m):</b> Rank and justify Sallowplinth Cases 1-3 together (60-&gt;950-&gt;7,200 mi swap; 3-course setting; £10.60 -&gt; £9.50 budget swap). Vote 1, 2 or 3 (or pass).</p>
-  <p><b>5 · We do 2 (17–20m):</b> Run Yarrowcairn Repairs 1-2 (knife blade in + outside-in; sign plan today, keep 1-week home tick open) and the 8-of-14 tracker hinge, plus £9.30 Parallel Check if needed.</p>
-  <p><b>6 · My task (20–33m):</b> Practical time + Progress Review: pupils complete Challenge sheet work (14-30m), then in the final 10 minutes privately update their class tracker row towards 10 of 14, choose 2 next challenges, and mark home tasks on the send-home list going home today.</p>
-  <p><b>7 · Check (33–36m):</b> Read Tansylintel&#x27;s tracker check (5 earlier + 2 complete today + 1 pending home meter check = 7 confirmed). Vote 1, 2 or 3 (or pass); confirm Option 2.</p>
-  <p><b>8 · Exit (36–40m):</b> Pupils complete the unseen supper-setting, Peru-origin &amp; 8-to-10 tracker Exit check, record their 2 next picks + home challenge, and take their send-home list.</p>
-  <h2 style="margin:10px 0 4px;font-size:13pt;">Safety / Respect Protocol</h2>
-  <p>Use clean empty food packets only (no eating or tasting; check allergies if handling packaging) and blunt table cutlery; an adult handles or places any glass if needed. Table photos show the place setting ONLY (no faces). Personal qualities cards, home budgets, and individual tracker rows stay strictly private. Pass is always open.</p>
-  <p style="margin-top:8px;font-size:10pt;color:#485866;">Made by Matt</p>
-</div>
-
-<script id="aaa-cfg" type="application/json">{"code": "CHALLENGE_ALL_S1_W06", "title": "Food, planet and table + my progress", "world": "Challenge Workshop · Spoonwickle Supper Room", "subject": "Challenge award", "pathway": "ALL", "slot": "Date: ____ · Next", "lo": "To check food-miles origins, lay a three-course place setting, plan carbon-footprint or food-waste reductions and a 5-day packed-lunch budget, and review my tracker progress towards 10 of 14 challenges.", "sc": ["Order five foods from nearest to furthest using packet country of origin and rough distance, and note my private personal qualities card (Bronze)", "Lay a three-course table setting (forks left, knife blades in, outside-in, glass above knives) and plan 1-week carbon changes or 3 selfless acts of kindness (Silver)", "Build a home food-waste plan and worked 5-day packed-lunch budget (Gold), then count confirmed ticks towards 10 of 14, pick two next challenges, and mark my send-home list"], "rule": "1 · Check real data & unit → 2 · Origin / outside-in / budget → 3 · Choose realistic swaps → 4 · Sign what was seen → 5 · Count ticks to 10 of 14 → 6 · Pick 2 next + home list", "ruleActive": {"0": [0], "1": [0, 2], "2": [0, 1, 2, 3, 4], "3": [1, 2], "4": [1, 2, 4], "5": [0, 1, 2, 3, 4], "6": [4], "7": [2, 4]}, "stageTimes": [5, 3, 5, 4, 3, 13, 3, 4], "idoSteps": [{"svg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Step 1 Bronze 13 food miles origin and distance ordering plus Bronze 12 private qualities card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 1 · BRONZE 13 FOOD MILES &amp; BRONZE 12 NOTE</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Read packet country of origin, order nearest to furthest, and pick one swap</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b5d3f\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">ORIGIN &amp; DISTANCE</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Read &#x27;Grown in/Origin&#x27;</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(NOT packing postcode!):</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• UK carrots: ~45 mi</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• Spain peppers: ~1,100</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• Kenya beans: ~4,200</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">ORDER &amp; CLOSER SWAP</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Nearest -&gt; furthest:</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">45 -&gt; 1,100 -&gt; 4,200 mi.</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Swap: pick UK seasonal</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">greens/peas closer to</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">home (check 5 at home).</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#6b3b5b\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">BRONZE 12 · QUALITIES</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;What makes me me?&#x27;</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Pick 3 qualities (kind,</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">calm, patient, loyal...)</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">+ 1 real example each.</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Keep card PRIVATE!</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Bronze 13 orders 5 foods nearest to furthest + 1 swap; Bronze 12 stays private.</text></g></svg>", "title": "1 · Food Miles & Self", "caption": "Model Step 1: Bronze 13 food miles and Bronze 12 private qualities card.", "rsteps": [0, 1, 2]}, {"svg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Step 2 Silver 6 three-course table setting plus Silver 13 carbon footprint and Silver 12 kindness notes\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 2 · SILVER 6 TABLE + CARBON &amp; KINDNESS</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Three-course meal setting (starter, main, dessert) + carbon &amp; kindness notes</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b5d3f\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">SILVER 6 · CUTLERY</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Plate in middle.</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Forks on LEFT.</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Knives on RIGHT with</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">blades facing IN.</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Work OUTSIDE-IN!</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">DESSERT, GLASS, NAPKIN</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Starter kit on outside.</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Dessert spoon &amp; fork</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">above the plate.</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Glass above knives.</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Napkin on/side plate.</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CARBON &amp; KINDNESS</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Silver 13: 3 realistic</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">carbon cuts (1-wk tick).</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Silver 12 note: 3</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">selfless acts (school,</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">home, community; 1 now).</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Silver 6 photo shows place setting ONLY (no faces); adult signs kindness act.</text></g></svg>", "title": "2 · Table, Carbon & Kind", "caption": "Model Step 2: Silver 6 three-course setting, Silver 13 carbon, and Silver 12 kindness.", "rsteps": [1, 2]}, {"svg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Step 3 Gold food waste plan, worked 5-lunch £9.50 budget sum, and 10-of-14 tracker review\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 3 · GOLD WASTE, WORKED BUDGET &amp; PROGRESS</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Worked 5-lunch cost sum (£10.00 cap) + final 10-min review to 10 of 14</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b5d3f\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">GOLD 13 · FOOD WASTE</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Note home waste &amp; why</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(too much, out of date,</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">leftovers unused).</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">3 fixes: shopping list,</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">use-by order, freezing.</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1f4e78\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1f4e78\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">GOLD 2 · WORKED SUM</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">5 lunches (£10.00 cap):</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Rolls £1.50 + Fill £3.20</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">+ Veg £1.40 + Fruit £1.80</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">+ Yoghurt £1.60 = £9.50</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(£0.50 under £10 cap!).</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">10 OF 14 REVIEW</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Update class tracker:</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1 tick per finished job</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">towards 10 of 14.</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Pick 2 next challenges</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&amp; mark send-home list!</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Worked sum: £1.50 + £3.20 + £1.40 + £1.80 + £1.60 = £9.50 (50p under £10 cap).</text></g></svg>", "title": "3 · Budget & 10-of-14", "caption": "Model Step 3: Gold 13 waste, Gold 2 worked lunch sum, and 10-of-14 tracker review.", "rsteps": [3, 4, 5]}, {"svg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Step 4 fade checks covering food miles, 3-course setting, worked lunch budget, and 10-of-14 review\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 4 · MODEL FADES (TEST EVERY RULE)</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Cover Steps 1 to 3 and state each check before revealing</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b5d3f\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CHECK 1 · FOOD MILES</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Read country of ___</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(not packing address).</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Order ___ to ___.</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Bronze 12 card may</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">stay ___.</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CHECK 2 · 3-COURSE</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Forks ___, knives ___</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">with blades facing ___.</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Order: ___-in.</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Glass above ___.</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Dessert above ___.</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CHECK 3 · BUDGET/10</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">£9.50 vs £10 cap =</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">£___ under (swap if &gt;).</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Count ticks to ___/14.</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Pick ___ next + mark</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">___-home list.</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Cover Steps 1 to 3 and test all checks before Sallowplinth Bench.</text></g></svg>", "title": "4 · Model Fades", "caption": "Cover Steps 1 to 3 and test each challenge rule before We do.", "rsteps": [0, 1, 2, 4, 5]}], "wd1": [{"code": "Case 1", "tag": "Bronze 13 food miles", "text": "At Sallowplinth Bench, three fruit labels show Kent apples (UK, ~60 miles), Italian pears (~950 miles), and Chilean grapes (~7,200 miles, packed in Kent). Which nearest-to-furthest order and swap is accurate?", "clue": "Deciding clue: use where each fruit was grown (not where Chilean grapes were packed) and order smallest miles to largest.", "choices": ["1 · Kent apples (60 mi), Italian pears (950 mi), Chilean grapes (7,200 mi); swapping imported grapes for UK apples cuts transport miles sharply", "2 · Chilean grapes (0 mi because packed in Kent), Kent apples (60 mi), Italian pears (950 mi); keep air-freighted fruit all year", "3 · Chilean grapes (7,200 mi), Italian pears (950 mi), Kent apples (60 mi); swap local Kent apples for fruit flown furthest"], "ok_idx": 0, "why_ok": "Country of origin sets travel distance (60 -> 950 -> 7,200 miles), and choosing in-season Kent apples is a realistic closer-to-home swap.", "why_no": "A UK packing address does not erase 7,200 miles from Chile, and nearest-to-furthest starts at 60 miles."}, {"code": "Case 2", "tag": "Silver 6 table setting", "text": "A learner sets a three-course place for soup, main roast, and fruit salad. Which layout matches the Silver 6 Domestic Challenge standard?", "clue": "Deciding clue: check left/right sides, knife blade direction, outside-in starter order, dessert cutlery, and glass position.", "choices": ["1 · Forks on the right, knife on the left with blade facing outward, soup spoon inside the knife, and glass behind the forks", "2 · All spoons, knives, and forks stacked in one bundle on top of the napkin with the water glass under the chair", "3 · Plate in middle, forks on left, knife on right with blade facing in, soup spoon outside knife, dessert spoon/fork above plate, glass above knives, and napkin on/side plate"], "ok_idx": 2, "why_ok": "Silver 6 places plate centrally, forks left, knives right with blades facing in, starter cutlery on the outside, dessert spoon/fork above plate, glass above knives, and napkin neatly placed.", "why_no": "Reversing forks/knives, pointing blades outward, or bundling cutlery breaks the three-course outside-in standard."}, {"code": "Case 3", "tag": "Gold 2 lunch budget sum", "text": "A 5-day Gold lunch list totals £10.60 against a £10.00 cap (Wraps £1.60 + Filling £3.40 + Tomatoes £1.50 + Bananas £1.30 + Branded bars £2.80 = £10.60). Swapping £2.80 bars for a £1.70 oat flapjack pack gives what new total?", "clue": "Deciding clue: subtract £2.80 from £10.60 and add £1.70 (a saving of £1.10), then compare against the £10.00 cap.", "choices": ["1 · £12.30 total, which goes £2.30 over the agreed £10.00 weekly packed-lunch budget", "2 · £9.50 total (£10.60 minus £1.10 saving), bringing the 5-lunch shopping list 50p under the £10.00 cap", "3 · £7.80 total, because swapping snacks removes the snack line completely leaving zero snacks for five days"], "ok_idx": 1, "why_ok": "£1.60 + £3.40 + £1.50 + £1.30 + £1.70 = £9.50 (£10.60 - £2.80 + £1.70 = £9.50), keeping five varied lunches + snacks 50p under the £10.00 cap.", "why_no": "Swapping replaces £2.80 with £1.70 rather than adding £1.70 on top or leaving lunches without snacks."}], "wd2": [{"code": "Repair 1", "tag": "Cutlery fix", "text": "At Yarrowcairn Table, a Silver 6 setting has the knife blade facing outward towards the soup spoon and places the starter fork on the inside next to the plate. Which repair fixes both?", "clue": "Deciding clue: check which way every knife blade points and where first-course cutlery sits.", "choices": ["1 · Leave the knife blade pointing outward and move the water glass onto the middle of the soup bowl", "2 · Turn the knife blade inward towards the plate and move the starter fork to the outside left so cutlery works outside-in", "3 · Remove all forks and spoons so only a single plate and napkin remain for three courses"], "ok_idx": 1, "why_ok": "Knife blades always face inward towards the plate for safety and etiquette, and starter cutlery sits on the outside.", "why_no": "Outward blades and inside starter forks break the 3-course table rule, and removing cutlery leaves guests unable to eat three courses.", "fixed_line": "Turn knife blade inward; put starter fork on outside left."}, {"code": "Repair 2", "tag": "Plan vs home trial", "text": "A pupil finishes writing a strong 3-change Silver carbon-footprint plan (or Gold food-waste / lunch budget plan) today and asks for the whole home-week challenge to be ticked complete right now. What is the honest sign-off?", "clue": "Deciding clue: separate what the adult has actually seen in class today from the 1-week home check or shopping/making step.", "choices": ["1 · Sign today's 3-change plan as seen, and keep the full tick open until the 1-week home check returns", "2 · Tick the entire home week complete today without running the seven daily checks or making any lunches", "3 · Refuse to sign the planning box on the Challenge sheet until the whole school year has ended"], "ok_idx": 0, "why_ok": "Adults sign the planning section seen today and mark the home trial pending so the tracker stays 100% honest and motivating.", "why_no": "Ticking an unrun home week falsifies evidence, while refusing to sign completed class planning ignores real progress.", "fixed_line": "Sign class plan seen today; keep home-week check open."}, {"code": "Hinge", "tag": "10 of 14 count", "text": "On the class tracker, a pupil already has 7 confirmed Bronze challenges. Today an adult signs their completed Bronze 13 Food miles sheet (which has two packet photos stapled to it). What is their confirmed count towards 10 of 14?", "clue": "Deciding clue: does attaching two photos to one challenge earn one tick or two ticks?", "choices": ["1 · 9 confirmed challenges, because each stapled photo adds a separate tick on the class tracker", "2 · 7 confirmed challenges, because Food miles does not count towards the 14 Bronze challenges", "3 · 8 confirmed challenges (each distinct finished challenge counts once), leaving 2 more challenges to reach 10 of 14"], "ok_idx": 2, "why_ok": "Each distinct completed challenge counts once (7 + 1 = 8), leaving 2 more confirmed challenges to reach 10 of 14 and move up to Silver.", "why_no": "Multiple photos of the same challenge still represent one single challenge out of the 14."}], "chkScans": [{"label": "Scan Option 1", "svg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check auditing 5 earlier Bronze ticks plus 2 newly signed sheets and 1 pending home meter check\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · TANSYLINTEL TRACKER ROW</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Separate confirmed finished challenges from open home trials before voting</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b5d3f\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">EARLIER TICKS</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Pupil started today</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">with 5 confirmed</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Bronze challenges</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">already signed on</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">the class tracker.</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TODAY&#x27;S EVIDENCE</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• Bronze 13 Food miles:</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">  COMPLETE &amp; signed.</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• Bronze 12 Qualities:</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">  COMPLETE &amp; signed.</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• Bronze 8 Meter: plan</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TRACKER COUNT</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(Bronze 8 week-2 meter</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">reading still at home).</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">How many confirmed</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">ticks towards 10 now?</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Vote 1, 2 or 3 (or Pass)</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Count only fully confirmed distinct challenges towards 10 of 14 before voting 1, 2 or 3.</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#fff8e6\" stroke=\"#c58b18\" stroke-width=\"1.6\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#6b4806\">Inspecting Option 1: check every detail against the source before voting 1, 2 or 3.</text></g></svg>", "note": "Inspecting Option 1: check every detail against the source before voting 1, 2 or 3."}, {"label": "Scan Option 2", "svg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check auditing 5 earlier Bronze ticks plus 2 newly signed sheets and 1 pending home meter check\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · TANSYLINTEL TRACKER ROW</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Separate confirmed finished challenges from open home trials before voting</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b5d3f\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">EARLIER TICKS</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Pupil started today</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">with 5 confirmed</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Bronze challenges</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">already signed on</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">the class tracker.</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TODAY&#x27;S EVIDENCE</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• Bronze 13 Food miles:</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">  COMPLETE &amp; signed.</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• Bronze 12 Qualities:</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">  COMPLETE &amp; signed.</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• Bronze 8 Meter: plan</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TRACKER COUNT</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(Bronze 8 week-2 meter</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">reading still at home).</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">How many confirmed</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">ticks towards 10 now?</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Vote 1, 2 or 3 (or Pass)</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Count only fully confirmed distinct challenges towards 10 of 14 before voting 1, 2 or 3.</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#fff8e6\" stroke=\"#c58b18\" stroke-width=\"1.6\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#6b4806\">Inspecting Option 2: check every detail against the source before voting 1, 2 or 3.</text></g></svg>", "note": "Inspecting Option 2: check every detail against the source before voting 1, 2 or 3."}, {"label": "Scan Option 3", "svg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check auditing 5 earlier Bronze ticks plus 2 newly signed sheets and 1 pending home meter check\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · TANSYLINTEL TRACKER ROW</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Separate confirmed finished challenges from open home trials before voting</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b5d3f\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">EARLIER TICKS</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Pupil started today</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">with 5 confirmed</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Bronze challenges</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">already signed on</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">the class tracker.</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TODAY&#x27;S EVIDENCE</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• Bronze 13 Food miles:</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">  COMPLETE &amp; signed.</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• Bronze 12 Qualities:</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">  COMPLETE &amp; signed.</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• Bronze 8 Meter: plan</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TRACKER COUNT</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(Bronze 8 week-2 meter</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">reading still at home).</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">How many confirmed</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">ticks towards 10 now?</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Vote 1, 2 or 3 (or Pass)</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Count only fully confirmed distinct challenges towards 10 of 14 before voting 1, 2 or 3.</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#fff8e6\" stroke=\"#c58b18\" stroke-width=\"1.6\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#6b4806\">Inspecting Option 3: check every detail against the source before voting 1, 2 or 3.</text></g></svg>", "note": "Inspecting Option 3: check every detail against the source before voting 1, 2 or 3."}], "deskRef": {"words": [["Food miles & origin", "Rough distance food travels from its country of origin ('grown in' / 'produce of') to home."], ["Outside-in setting", "Silver 6 rule: forks left, knives right (blades facing in), starter cutlery outside, dessert above plate, glass above knives."], ["Carbon footprint", "Total greenhouse gas from our travel, home energy, food, and shopping choices."], ["Selfless kindness", "Silver 12: helping someone without wanting anything back (3 acts across school, home, community)."], ["Packed-lunch budget", "Gold 2: pricing 5 varied healthy lunches + snacks from a price list within an agreed weekly cap."], ["10 of 14 tracker", "Class record counting distinct adult-signed challenges towards 10 of 14 (10 Bronze ticks -> Silver)."]], "sources": ["Clean Food Packet Labels & World Origin Distance Table", "Silver 6 Three-Course Table Kit & Spoonwickle £10 Five-Lunch Price List", "Bronze, Silver & Gold Challenge Sheets, Class Tracker & Send-Home Menu"], "analogy": "Auditing your Challenge tracker is like checking stamps in a passport — multiple photos of the same trip still mark one destination, and ten distinct stamps open the next stage.", "prompt_ladder": ["1 · Check true country of origin (Bronze), outside-in cutlery & inward blades (Silver), or 5-lunch prices <= £10 cap (Gold).", "2 · Complete your companion card/plan (private 3 qualities, 1-week carbon / witnessed kindness, or 3 food-waste fixes).", "3 · Get your Challenge sheet signed, count distinct ticks towards 10 of 14, pick 2 next challenges, and mark your send-home list."], "adaptive_playbook": [["Pupil copies UK packer postcode for food miles", "Point to 'Origin / Produce of / Grown in': separate where the crop grew from where the box was packed."], ["Pupil sets knife blade outward or swaps fork/knife sides", "Use the plate-edge rule: forks Left (4 letters), knives Right (5 letters) with sharp edge facing IN towards the plate."], ["Gold 5-lunch list goes over £10.00 practice cap", "Keep 5 portions per category and swap one higher-priced pack (e.g. £3.40 -> £2.20 filling) then re-sum cleanly."]], "kit": ["Clean empty food packets, origin distance map, and private Bronze 12 qualities cards", "Place mat, plate, soup bowl, blunt table forks/knives/spoons, napkin, water glass (adult-handled if needed)", "Spoonwickle 5-lunch price cards, Challenge sheets, private class tracker, and Bronze/Silver/Gold send-home lists"], "safety": "Use clean empty food packets only (no eating or tasting; check allergies if handling packaging) and blunt table cutlery; an adult handles or places any glass if needed. Table photos show the place setting ONLY (no faces). Personal qualities cards, home budgets, and individual tracker rows stay strictly private. Pass is always open.", "timing": "0-5m Arrive · 5-8m Starter · 8-13m I do · 13-17m We do 1 · 17-20m We do 2 · 20-33m My task (+ 30m Review) · 33-36m Check · 36-40m Exit"}, "nextStep": {"feedback": [{"label": "Row 1 · Packer address used instead of origin", "look": "Copied UK supermarket office postcode instead of 'Produce of / Grown in' country.", "next": "Locate 'Country of origin' on each packet and match to the distance sheet.", "edit": "Re-order all 5 foods from nearest miles to furthest miles and name 1 realistic closer swap.", "fresh": "Berries packed in Kent say 'Produce of Morocco (~1,500 miles)'. Which distance counts for food miles?", "expected": "About 1,500 miles from Morocco (where the berries grew), not Kent where they were boxed."}, {"label": "Row 2 · Cutlery side or blade-direction slip", "look": "Knife blade pointing outward, forks/knives swapped, or starter spoon placed inside.", "next": "Check Step 2 diagram: forks left, knives right blades IN, outside-in, dessert above, glass above knives.", "edit": "Adjust the physical place setting, have an adult check, and take a setting-only photo.", "fresh": "On a 3-course setting, why does starter cutlery sit on the outside?", "expected": "Because diners work from the outside in — starter first, then main course cutlery next to the plate."}, {"label": "Row 3 · Lunch budget addition error or over cap", "look": "5-lunch shopping list mis-added pence or exceeded the £10.00 practice cap.", "next": "Line up decimal points, sum pounds and pence, and swap one pack if over £10.00.", "edit": "Show revised 5-lunch total <= £10.00 and verify by adding remaining change back to £10.00.", "fresh": "Add: Pittas £1.20 + Egg/chickpea filling £2.20 + Veg sticks £1.40 + Bananas £1.30 + Yoghurt £1.60.", "expected": "£7.70 total (£2.30 under the £10.00 weekly practice cap)."}, {"label": "Row 4 · Tracker review or send-home list incomplete", "look": "Finished task but has not counted ticks towards 10 of 14 or marked send-home list.", "next": "Bring your signed Challenge sheet privately to the adult at the tracker.", "edit": "Count confirmed ticks towards 10 of 14, record 2 next challenges, and circle home tasks on your send-home list.", "fresh": "A pupil has 6 confirmed challenges and 2 signed today. How many more reach 10 of 14?", "expected": "8 confirmed challenges now, leaving 2 more confirmed challenges to reach 10 of 14."}], "plus": {"before": "Draft A: 'Grapes packed in UK = 0 miles. Knife on left blade out. 5 lunches = £11.20 (close enough to £10). Count 2 photos as 2 ticks.'", "after": "Draft B: 'Origin Chile (~7,200 miles) -> swap to UK apples (~60 miles). Forks left, knives right blades in, outside-in, dessert above plate, glass above knives. Swap snack pack so 5 lunches cost £9.50 (50p under £10.00 cap). Count each finished challenge once towards 10 of 14, pick 2 next, and mark send-home list.'", "question": "Change one detail: what happens on the class tracker once a pupil reaches 10 confirmed Bronze ticks out of 14?", "expected": "Completing 10 of the 14 Bronze challenges earns the Bronze award and unlocks moving up to the Silver Challenge sheets."}}, "voiceOpts": ["Food miles & 5-lunch budget sums", "3-course setting & 10-of-14 tracker"], "printPack": {"subjectCodes": ["Challenge award", "Food, planet and table + my progress"], "recalls": ["On last lesson's payslip, which two deductions come off gross pay to leave net (take-home) pay?", "On a food packet for Bronze food miles, which detail tells you where the food grew rather than where it was boxed?", "In today's progress review towards 10 of 14 challenges, what three steps complete your tracker check?"], "lead": "Why does an adult sign a 1-week carbon-footprint or food-waste plan as 'plan seen' today while leaving the full tick open until the week runs?", "catchFacts": ["Bronze 13 orders 5 foods nearest to furthest from true country of origin plus one closer swap; Bronze 12's 3-quality card stays private if chosen.", "Silver 6 three-course table: plate middle, forks left, knives right with blades facing in, outside-in order, dessert spoon/fork above plate, water glass above knives.", "Gold 2 prices 5 healthy lunches within the weekly cap; in the final 10 minutes count distinct signed ticks towards 10 of 14, pick 2 next challenges, and mark your send-home list."], "starterPrompt": "Case S1: Across two equal 5-day lunch weeks at Spoonwickle Supper Room, unused bread rolls fell from 39 rolls to 21 rolls. Which estimate AND exact check are right?", "starterOpts": ["A · About 10 fewer rolls (exact drop: 12 fewer rolls, because 39 minus 21 leaves 12).", "B · About 20 fewer rolls (rounding 40 minus 20), and an exact drop of 18 fewer rolls checked by 21 + 18 = 39.", "C · About 60 fewer rolls (adding 40 plus 20), proving zero food waste remained anywhere in school."], "starterWays": {"Supported": "Circle A, B or C for Case S1. Write: Rounding gives ___ - ___ = about ___ fewer rolls; exact drop is 39 - 21 = ___ fewer rolls.", "Independent": "Choose A, B or C for Case S1, show both the rounded estimate and exact subtraction, and check by adding back.", "Aspire": "Select A, B or C for Case S1, show the reverse-addition check, and explain why both runs must cover 5 equal lunch days."}, "routes": {"Supported": [{"title": "Investigate food miles, 3-course setting or 5-day lunch budget data", "steps": ["Read the Mallowspindle Inspector card for your challenge.", "Order the 3 sample foods nearest to furthest, OR check the 3-course cutlery sides, OR add a 5-lunch total."], "frame": "Food miles order: 1 ___ (85 mi) -> 2 ___ (1,500 mi) -> 3 ___ (6,300 mi), closer swap: ___. OR Table check: forks on ___, knives on ___ (blades ___), glass above ___.", "check": "Sample food miles ordered nearest to furthest, or 3-course cutlery positions / lunch sum checked accurately.", "example": "Sallowplinth ordered Kent apples (60 mi), Italian pears (950 mi), Chilean grapes (7,200 mi).", "hint": "Always read 'Country of origin / Produce of', not the UK packing address."}, {"title": "Plan your real change or quality check (plus kindness or qualities note)", "steps": ["Set out your 5 food labels + private 3-quality note (Bronze), OR 3-course kit + 3 carbon/kindness steps (Silver), OR 3 waste fixes + 5-lunch priced list (Gold).", "Check one swap, cutlery placement, or budget total against the cap."], "frame": "My plan / check: ___. My realistic swap or 3 changes: ___. Note (3 qualities OR 3 kindness acts): ___.", "check": "Practical steps and realistic swap/changes ready (qualities and budgets kept private).", "example": "Model 5-lunch list totalled £9.50, leaving £0.50 under the £10.00 cap.", "hint": "Keep your Bronze 12 qualities card private if you choose — show only one trusted adult."}, {"title": "Do your challenge: complete your Challenge sheet", "steps": ["Complete your Bronze, Silver or Gold Challenge sheet practically and ask an adult to sign what was seen.", "Count your confirmed ticks on the class tracker towards 10 of 14, pick 2 next challenges, and mark home jobs on your send-home list."], "frame": "Signed today: ___. Confirmed ticks on tracker: ___ / 14 (need ___ more for 10). My 2 next challenges: ___ and ___. Home challenge marked: ___.", "check": "Challenge sheet signed, tracker ticks counted towards 10 of 14, two next picks and send-home list marked.", "example": "8 confirmed ticks means 2 more needed to reach 10 of 14.", "hint": "Each finished challenge counts once; home trials stay pending until completed."}], "Independent": [{"title": "Investigate food miles, 3-course setting or 5-day lunch budget data", "steps": ["Analyse Mallowspindle's food-miles packets (85, 1,500, 6,300 miles), 3-course place-setting rules, or £10.00 5-lunch price list.", "Show why origin differs from packing address, why outside-in works, or how to verify a budget total."], "frame": "Mallowspindle check: Data & unit -> ___. Nearest-to-furthest / outside-in / budget check -> ___.", "check": "Accurate ordering, place-setting check, or hand-checked pounds-and-pence total.", "example": "Swapping £2.80 snack bars for £1.70 oat flapjacks cut £10.60 down to £9.50 (50p under £10.00).", "hint": "Include units (miles, pounds and pence) on every figure."}, {"title": "Plan your real change or quality check (plus kindness or qualities note)", "steps": ["Prepare your full practical evidence: 5 food packets ordered + swap & private 3-quality card (Bronze), 3-course table + 3 carbon changes & 3 kindness acts (Silver), or 3 waste fixes + 5-lunch priced shopping list (Gold)."], "frame": "Practical setup & swap/plan: ___. Companion note (private qualities / 3 selfless acts / 1-week check): ___.", "check": "Practical task and companion plan/note complete and ready for adult inspection.", "example": "Silver lays starter soup spoon outside the table knife (blade in) and logs one witnessed in-school kindness act.", "hint": "Photograph the 3-course table setting ONLY — zero faces in shot."}, {"title": "Do your challenge: complete your Challenge sheet", "steps": ["Finish your Bronze, Silver or Gold Challenge sheet and get an adult signature for what was seen today.", "In the final 10 minutes, audit your class tracker row towards 10 of 14, choose two next challenges, and mark home tasks on the send-home list."], "frame": "Challenge sheet signed: ___. Tracker audit: ___ confirmed / 14 (___ to reach 10; pending: ___). Next 2 picks + home list: ___.", "check": "Challenge sheet signed, distinct confirmed challenges counted accurately to 10 of 14, 2 next + home list chosen.", "example": "10 confirmed Bronze ticks unlock Silver; plans awaiting a 1-week home tally stay marked pending.", "hint": "Take your marked send-home list home today and agree any home task with parents/carers."}], "Aspire": [{"title": "Investigate food miles, 3-course setting or 5-day lunch budget data", "steps": ["Evaluate Mallowspindle's food-miles origins (noting why miles are one part of environmental impact), verify 3-course outside-in cutlery geometry, and check a 5-day lunch budget with one cost-saving swap."], "frame": "Data audit: Food miles & limit of claim -> ___. 3-course setting rule -> ___. 5-lunch budget & swap sum -> ___.", "check": "Rigorous data check across origin miles, 3-course etiquette, and hand-verified budget arithmetic.", "example": "Heated glasshouse crops vs seasonal outdoor crops show why miles are an honest indicator, not the sole carbon factor.", "hint": "Check every sum twice by reverse addition."}, {"title": "Plan your real change or quality check (plus kindness or qualities note)", "steps": ["Design your complete practical submission (5 food labels + swap & private qualities; 3-course setting + 1-week carbon chart & 3 selfless kindness acts; OR 3-way waste audit + 5 varied healthy lunches priced under £10.00)."], "frame": "Full submission plan -> ___. Measurable 1-week check or budget total (£___ vs £10.00 cap) -> ___.", "check": "Complete, realistic, measurable plan and practical setup ready for witness sign-off.", "example": "Gold specifies 5 varied lunches using whole-pack prices totalling £9.30 (70p under £10.00 cap) plus 3 fridge/list waste fixes.", "hint": "Keep household budgets private — use the £10.00 practice cap on class cards."}, {"title": "Do your challenge: complete your Challenge sheet", "steps": ["Complete and evidence your Bronze, Silver or Gold Challenge sheet with adult signature, then reconcile your class tracker row towards 10 of 14 (separating confirmed ticks from pending home steps), select two strategic next challenges, and mark your send-home list."], "frame": "Signed today: ___. Confirmed ticks: ___ / 14 (gap to 10: ___; pending proof: ___). Next 2 choices & send-home plan: ___.", "check": "Challenge sheet signed, tracker reconciled cleanly towards 10 of 14, two next choices and send-home list finalised.", "example": "Separating a signed Gold lunch plan from the pending home shop-and-make step keeps tracker records exact.", "hint": "Check whether completing 10 Bronze ticks today qualifies you to start Silver next!"}]}, "refBlocks": [["Bronze 13 & 12", "5 food labels: country of origin + rough distance (nearest to furthest) + 1 closer swap. Self awareness: 3 qualities + 1 example each (kept private if chosen)."], ["Silver 6, 13 & 12", "3-course table: plate middle, forks left, knives right blades in, outside-in, dessert above plate, glass above knives, napkin (setting-only photo). 3 carbon cuts (1 wk) + 3 selfless kindnesses."], ["Gold 13 & 2", "Home food waste: reasons + 3 fixes (list, use-by fridge order, leftovers/freezing). Packed-lunch budget: 5 healthy lunches priced <= cap (worked sum + swap if over)."], ["10-of-14 Review", "Count distinct confirmed ticks towards 10 of 14 (10 Bronze -> Silver), pick 2 next challenges, and mark home options on today's send-home list."]], "benchTitle": "Spoonwickle Food, Table, Budget & Tracker Bench", "benchSub": "Complete your practical challenge, then count ticks towards 10 of 14 and mark your send-home list.", "benchItems": [["Packets & Table Kit", "5 clean food packets + distance guide; plate, bowl, blunt cutlery, glass & napkin."], ["Prices & Private Cards", "Spoonwickle £10 practice lunch price list + private 'What makes me me?' cards."], ["Tracker & Home List", "Class tracker (private rows) + Bronze, Silver & Gold send-home challenge lists."]], "benchDecisions": [["Check 1 · Accuracy", "Did you read true country of origin, turn knife blades in (outside-in), or check your 5-lunch sum twice?"], ["Check 2 · Honesty", "Are today's witnessed plans signed while 1-week home tallies or home shopping stay marked pending?"], ["Check 3 · 10 of 14", "Have you counted distinct confirmed ticks towards 10, picked 2 next challenges, and marked home tasks?"]], "benchNote": "Clean empty packets & blunt table cutlery only (no tasting); personal qualities, budgets & tracker rows stay private.", "checkPrompt": "A pupil started today with 5 confirmed Bronze challenges. Today an adult signs Bronze 13 (Food miles) and Bronze 12 (Self awareness) as complete, and marks Bronze 8 (2-week meter reading) as 'plan seen, week-2 home reading due'. How many confirmed challenges count towards 10 of 14 now?", "checkOpts": ["1 · 8 confirmed challenges (leaving 2 for 10), counting the unfinished 2-week home meter reading early.", "2 · 7 confirmed challenges (5 + 2 = 7, leaving 3 more to reach 10 of 14), with Bronze 8 recorded as part-done pending home readings.", "3 · 5 confirmed challenges, because private Bronze 12 qualities cards never count towards the 14 challenges."], "exitPrompt": "Part A: An unseen Tansylintel supper slip puts the table knife on the left with its blade facing outward, and records '0 miles (packed in Kent)' on berries stamped 'Origin: Peru (~6,300 miles)'. Write the exact fix for BOTH errors.", "exitPartB": "Part B: A tracker row shows 8 confirmed challenges and 1 home cookery bake still pending. State how many more confirmed challenges reach 10 of 14, name TWO next challenges you choose, and name ONE home challenge from the send-home list.", "exitMarks": ["Fixes Silver 6 table setting: moves knife to the right of the plate with the blade facing inward towards the plate (starter spoon/cutlery on the outside).", "Fixes Bronze 13 food miles: records the true country of origin ('Origin: Peru, ~6,300 miles') rather than the UK packing address.", "States 8 confirmed challenges leave 2 more needed to reach 10 of 14 (pending home bake stays open until evidenced), and names two next challenges plus one send-home challenge."], "exitModel": "Part A: Move the table knife to the right of the plate with its blade facing inward towards the plate (forks on the left, starter cutlery on the outside). For food miles, record the true country of origin — Peru, about 6,300 miles — rather than the Kent packing warehouse. Part B: With 8 confirmed challenges (and 1 home bake still pending), 2 more confirmed challenges are needed to reach 10 of 14. Example next picks: Bronze 6 Sport leaflet and Bronze 5 Hand-wash jumper (send-home list).", "startSvg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Three check-in cards covering W05 payslip recap, W06 practical challenges, and 10-of-14 progress review\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FOOD, PLANET, TABLE &amp; PROGRESS · CHECK-IN</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Preview today&#x27;s practical challenges and our 10-of-14 progress review</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1f4e78\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1f4e78\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CARD 1 · W05 RECAP</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Payslip formula:</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Net (take-home) pay =</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Gross pay minus</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Income Tax and</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">National Insurance.</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b5d3f\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CARD 2 · TODAY&#x27;S WORK</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Bronze: food miles +</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">private qualities card.</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Silver: 3-course table,</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">carbon &amp; 3 kindnesses.</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Gold: waste &amp; 5 lunches.</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CARD 3 · 10/14 REVIEW</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Last 10 minutes:</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Count adult-signed</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">ticks towards 10 of 14.</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Pick 2 next challenges</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&amp; mark send-home list!</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Practical food miles, 3-course table, 5-lunch budget sum, and 10-of-14 review.</text></g></svg>", "refSvg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Printed supper-room reference card covering food miles, 3-course table layout, lunch budget, and 10-of-14 tracker review\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">SUPPER BENCH · FOOD MILES, 3-COURSE TABLE &amp; BUDGET</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Use these reference rules for Boxes 1-2, then complete your Challenge sheet</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b5d3f\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">FOOD MILES &amp; SELF</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">5 labels: &#x27;Origin&#x27; +</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">rough miles (nearest</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">to furthest) + 1 swap.</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Qualities card: 3</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">traits (kept private).</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">3-COURSE SETTING</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Plate mid · Forks L ·</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Knives R (blades IN) ·</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Outside-in order ·</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Dessert above plate ·</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Glass above knives.</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">BUDGET &amp; 10-OF-14</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">3 food-waste fixes.</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">5 lunches priced &lt;= cap.</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Tracker: count to 10,</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">pick 2 next challenges,</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">mark send-home list.</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">No tasting/eating kit · private qualities &amp; budgets · send-home list today.</text></g></svg>", "arrivalAnswers": ["B · Income Tax and National Insurance (which help fund schools, hospitals, and pensions).", "A · The country of origin ('grown in' or 'produce of'), kept separate from any UK packing or office address.", "C · Count distinct adult-signed challenges towards 10 of 14, choose two next challenges, and mark home challenges on the send-home list.", "Lead-in · Signing 'plan seen' credits today's planning honestly while keeping the full challenge tick accurate until the 7-day home check or shopping/making step is completed."], "starterAnswer": "B · About 20 fewer rolls (rounding 40 minus 20), and an exact drop of 18 fewer rolls checked by 21 + 18 = 39.", "parallelPrompt": "Check this 5-day Gold packed-lunch shopping list against a £10.00 weekly cap: Wholemeal pittas £1.20, Tuna & sweetcorn pack £2.90, Cucumber & peppers £1.60, Bag of satsumas £1.70, Cheese sticks £1.90, Tap water £0.00. State the total cost and how much is left under £10.00.", "parallelAnswer": "Total cost: £1.20 + £2.90 + £1.60 + £1.70 + £1.90 = £9.30. Remaining under the £10.00 cap: £10.00 - £9.30 = £0.70 (70p under budget; check £9.30 + £0.70 = £10.00).", "checkAnswer": "2 · 7 confirmed challenges (5 + 2 = 7, leaving 3 more to reach 10 of 14), with Bronze 8 recorded as part-done pending home readings.", "voiceOpts": ["Food miles & 5-lunch budget sums", "3-course setting & 10-of-14 tracker"]}}</script>
+<script id="aaa-cfg" type="application/json">{"code":"CHALLENGE_ALL_S1_W06","title":"Food, planet and table + my progress","world":"Challenge Workshop · Spoonwickle Supper Room","subject":"Challenge award","pathway":"ALL","slot":"Date: ____ · Next","lo":"To check food-miles origins, lay a three-course place setting, plan carbon-footprint or food-waste reductions and a 5-day packed-lunch budget, and review my tracker progress towards 10 of 14 challenges.","sc":["Order five foods from nearest to furthest using packet country of origin and rough distance, and note my private personal qualities card (Bronze)","Lay a three-course table setting (forks left, knife blades in, outside-in, glass above knives) and plan 1-week carbon changes or 3 selfless acts of kindness (Silver)","Build a home food-waste plan and worked 5-day packed-lunch budget (Gold), then count confirmed ticks towards 10 of 14, pick two next challenges, and mark my send-home list"],"rule":"1 · Check real data & unit → 2 · Origin / outside-in / budget → 3 · Choose realistic swaps → 4 · Sign what was seen → 5 · Count ticks to 10 of 14 → 6 · Pick 2 next + home list","ruleActive":{"0":[0],"1":[0,2],"2":[0,1,2,3,4],"3":[1,2],"4":[1,2,4],"5":[0,1,2,3,4],"6":[4],"7":[2,4]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Step 1 Bronze 13 food miles origin and distance ordering plus Bronze 12 private qualities card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 1 · BRONZE 13 FOOD MILES &amp; BRONZE 12 NOTE<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Read packet country of origin, order nearest to furthest, and pick one swap<\/text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b5d3f\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">ORIGIN &amp; DISTANCE<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Read &#x27;Grown in/Origin&#x27;<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(NOT packing postcode!):<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• UK carrots: ~45 mi<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• Spain peppers: ~1,100<\/text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• Kenya beans: ~4,200<\/text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">ORDER &amp; CLOSER SWAP<\/text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Nearest -&gt; furthest:<\/text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">45 -&gt; 1,100 -&gt; 4,200 mi.<\/text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Swap: pick UK seasonal<\/text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">greens/peas closer to<\/text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">home (check 5 at home).<\/text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#6b3b5b\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">BRONZE 12 · QUALITIES<\/text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;What makes me me?&#x27;<\/text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Pick 3 qualities (kind,<\/text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">calm, patient, loyal...)<\/text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">+ 1 real example each.<\/text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Keep card PRIVATE!<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Bronze 13 orders 5 foods nearest to furthest + 1 swap; Bronze 12 stays private.<\/text><\/g><\/svg>","title":"1 · Food Miles & Self","caption":"Model Step 1: Bronze 13 food miles and Bronze 12 private qualities card.","rsteps":[0,1,2]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Step 2 Silver 6 three-course table setting plus Silver 13 carbon footprint and Silver 12 kindness notes\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 2 · SILVER 6 TABLE + CARBON &amp; KINDNESS<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Three-course meal setting (starter, main, dessert) + carbon &amp; kindness notes<\/text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b5d3f\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">SILVER 6 · CUTLERY<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Plate in middle.<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Forks on LEFT.<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Knives on RIGHT with<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">blades facing IN.<\/text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Work OUTSIDE-IN!<\/text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">DESSERT, GLASS, NAPKIN<\/text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Starter kit on outside.<\/text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Dessert spoon &amp; fork<\/text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">above the plate.<\/text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Glass above knives.<\/text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Napkin on/side plate.<\/text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CARBON &amp; KINDNESS<\/text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Silver 13: 3 realistic<\/text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">carbon cuts (1-wk tick).<\/text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Silver 12 note: 3<\/text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">selfless acts (school,<\/text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">home, community; 1 now).<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Silver 6 photo shows place setting ONLY (no faces); adult signs kindness act.<\/text><\/g><\/svg>","title":"2 · Table, Carbon & Kind","caption":"Model Step 2: Silver 6 three-course setting, Silver 13 carbon, and Silver 12 kindness.","rsteps":[1,2]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Step 3 Gold food waste plan, worked 5-lunch £9.50 budget sum, and 10-of-14 tracker review\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 3 · GOLD WASTE, WORKED BUDGET &amp; PROGRESS<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Worked 5-lunch cost sum (£10.00 cap) + final 10-min review to 10 of 14<\/text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b5d3f\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">GOLD 13 · FOOD WASTE<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Note home waste &amp; why<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(too much, out of date,<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">leftovers unused).<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">3 fixes: shopping list,<\/text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">use-by order, freezing.<\/text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1f4e78\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1f4e78\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">GOLD 2 · WORKED SUM<\/text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">5 lunches (£10.00 cap):<\/text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Rolls £1.50 + Fill £3.20<\/text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">+ Veg £1.40 + Fruit £1.80<\/text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">+ Yoghurt £1.60 = £9.50<\/text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(£0.50 under £10 cap!).<\/text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">10 OF 14 REVIEW<\/text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Update class tracker:<\/text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1 tick per finished job<\/text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">towards 10 of 14.<\/text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Pick 2 next challenges<\/text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&amp; mark send-home list!<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Worked sum: £1.50 + £3.20 + £1.40 + £1.80 + £1.60 = £9.50 (50p under £10 cap).<\/text><\/g><\/svg>","title":"3 · Budget & 10-of-14","caption":"Model Step 3: Gold 13 waste, Gold 2 worked lunch sum, and 10-of-14 tracker review.","rsteps":[3,4,5]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Step 4 fade checks covering food miles, 3-course setting, worked lunch budget, and 10-of-14 review\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 4 · MODEL FADES (TEST EVERY RULE)<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Cover Steps 1 to 3 and state each check before revealing<\/text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b5d3f\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CHECK 1 · FOOD MILES<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Read country of ___<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(not packing address).<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Order ___ to ___.<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Bronze 12 card may<\/text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">stay ___.<\/text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CHECK 2 · 3-COURSE<\/text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Forks ___, knives ___<\/text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">with blades facing ___.<\/text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Order: ___-in.<\/text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Glass above ___.<\/text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Dessert above ___.<\/text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CHECK 3 · BUDGET/10<\/text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">£9.50 vs £10 cap =<\/text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">£___ under (swap if &gt;).<\/text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Count ticks to ___/14.<\/text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Pick ___ next + mark<\/text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">___-home list.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Cover Steps 1 to 3 and test all checks before Sallowplinth Bench.<\/text><\/g><\/svg>","title":"4 · Model Fades","caption":"Cover Steps 1 to 3 and test each challenge rule before We do.","rsteps":[0,1,2,4,5]}],"wd1":[{"code":"Case 1","tag":"Bronze 13 food miles","text":"At Sallowplinth Bench, three fruit labels show Kent apples (UK, ~60 miles), Italian pears (~950 miles), and Chilean grapes (~7,200 miles, packed in Kent). Which nearest-to-furthest order and swap is accurate?","clue":"Deciding clue: use where each fruit was grown (not where Chilean grapes were packed) and order smallest miles to largest.","choices":["1 · Kent apples (60 mi), Italian pears (950 mi), Chilean grapes (7,200 mi); swapping imported grapes for UK apples cuts transport miles sharply","2 · Chilean grapes (0 mi because packed in Kent), Kent apples (60 mi), Italian pears (950 mi); keep air-freighted fruit all year","3 · Chilean grapes (7,200 mi), Italian pears (950 mi), Kent apples (60 mi); swap local Kent apples for fruit flown furthest"],"ok_idx":0,"why_ok":"Country of origin sets travel distance (60 -> 950 -> 7,200 miles), and choosing in-season Kent apples is a realistic closer-to-home swap.","why_no":"A UK packing address does not erase 7,200 miles from Chile, and nearest-to-furthest starts at 60 miles."},{"code":"Case 2","tag":"Silver 6 table setting","text":"A learner sets a three-course place for soup, main roast, and fruit salad. Which layout matches the Silver 6 Domestic Challenge standard?","clue":"Deciding clue: check left/right sides, knife blade direction, outside-in starter order, dessert cutlery, and glass position.","choices":["1 · Forks on the right, knife on the left with blade facing outward, soup spoon inside the knife, and glass behind the forks","2 · All spoons, knives, and forks stacked in one bundle on top of the napkin with the water glass under the chair","3 · Plate in middle, forks on left, knife on right with blade facing in, soup spoon outside knife, dessert spoon/fork above plate, glass above knives, and napkin on/side plate"],"ok_idx":2,"why_ok":"Silver 6 places plate centrally, forks left, knives right with blades facing in, starter cutlery on the outside, dessert spoon/fork above plate, glass above knives, and napkin neatly placed.","why_no":"Reversing forks/knives, pointing blades outward, or bundling cutlery breaks the three-course outside-in standard."},{"code":"Case 3","tag":"Gold 2 lunch budget sum","text":"A 5-day Gold lunch list totals £10.60 against a £10.00 cap (Wraps £1.60 + Filling £3.40 + Tomatoes £1.50 + Bananas £1.30 + Branded bars £2.80 = £10.60). Swapping £2.80 bars for a £1.70 oat flapjack pack gives what new total?","clue":"Deciding clue: subtract £2.80 from £10.60 and add £1.70 (a saving of £1.10), then compare against the £10.00 cap.","choices":["1 · £12.30 total, which goes £2.30 over the agreed £10.00 weekly packed-lunch budget","2 · £9.50 total (£10.60 minus £1.10 saving), bringing the 5-lunch shopping list 50p under the £10.00 cap","3 · £7.80 total, because swapping snacks removes the snack line completely leaving zero snacks for five days"],"ok_idx":1,"why_ok":"£1.60 + £3.40 + £1.50 + £1.30 + £1.70 = £9.50 (£10.60 - £2.80 + £1.70 = £9.50), keeping five varied lunches + snacks 50p under the £10.00 cap.","why_no":"Swapping replaces £2.80 with £1.70 rather than adding £1.70 on top or leaving lunches without snacks."}],"wd2":[{"code":"Repair 1","tag":"Cutlery fix","text":"At Yarrowcairn Table, a Silver 6 setting has the knife blade facing outward towards the soup spoon and places the starter fork on the inside next to the plate. Which repair fixes both?","clue":"Deciding clue: check which way every knife blade points and where first-course cutlery sits.","choices":["1 · Leave the knife blade pointing outward and move the water glass onto the middle of the soup bowl","2 · Turn the knife blade inward towards the plate and move the starter fork to the outside left so cutlery works outside-in","3 · Remove all forks and spoons so only a single plate and napkin remain for three courses"],"ok_idx":1,"why_ok":"Knife blades always face inward towards the plate for safety and etiquette, and starter cutlery sits on the outside.","why_no":"Outward blades and inside starter forks break the 3-course table rule, and removing cutlery leaves guests unable to eat three courses.","fixed_line":"Turn knife blade inward; put starter fork on outside left."},{"code":"Repair 2","tag":"Plan vs home trial","text":"A pupil finishes writing a strong 3-change Silver carbon-footprint plan (or Gold food-waste / lunch budget plan) today and asks for the whole home-week challenge to be ticked complete right now. What is the honest sign-off?","clue":"Deciding clue: separate what the adult has actually seen in class today from the 1-week home check or shopping/making step.","choices":["1 · Sign today's 3-change plan as seen, and keep the full tick open until the 1-week home check returns","2 · Tick the entire home week complete today without running the seven daily checks or making any lunches","3 · Refuse to sign the planning box on the Challenge sheet until the whole school year has ended"],"ok_idx":0,"why_ok":"Adults sign the planning section seen today and mark the home trial pending so the tracker stays 100% honest and motivating.","why_no":"Ticking an unrun home week falsifies evidence, while refusing to sign completed class planning ignores real progress.","fixed_line":"Sign class plan seen today; keep home-week check open."},{"code":"Hinge","tag":"10 of 14 count","text":"On the class tracker, a pupil already has 7 confirmed Bronze challenges. Today an adult signs their completed Bronze 13 Food miles sheet (which has two packet photos stapled to it). What is their confirmed count towards 10 of 14?","clue":"Deciding clue: does attaching two photos to one challenge earn one tick or two ticks?","choices":["1 · 9 confirmed challenges, because each stapled photo adds a separate tick on the class tracker","2 · 7 confirmed challenges, because Food miles does not count towards the 14 Bronze challenges","3 · 8 confirmed challenges (each distinct finished challenge counts once), leaving 2 more challenges to reach 10 of 14"],"ok_idx":2,"why_ok":"Each distinct completed challenge counts once (7 + 1 = 8), leaving 2 more confirmed challenges to reach 10 of 14 and move up to Silver.","why_no":"Multiple photos of the same challenge still represent one single challenge out of the 14."}],"chkScans":[{"label":"Scan Option 1","svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check auditing 5 earlier Bronze ticks plus 2 newly signed sheets and 1 pending home meter check\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · TANSYLINTEL TRACKER ROW<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Separate confirmed finished challenges from open home trials before voting<\/text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b5d3f\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">EARLIER TICKS<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Pupil started today<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">with 5 confirmed<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Bronze challenges<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">already signed on<\/text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">the class tracker.<\/text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TODAY&#x27;S EVIDENCE<\/text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• Bronze 13 Food miles:<\/text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">  COMPLETE &amp; signed.<\/text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• Bronze 12 Qualities:<\/text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">  COMPLETE &amp; signed.<\/text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• Bronze 8 Meter: plan<\/text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TRACKER COUNT<\/text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(Bronze 8 week-2 meter<\/text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">reading still at home).<\/text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">How many confirmed<\/text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">ticks towards 10 now?<\/text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Vote 1, 2 or 3 (or Pass)<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Count only fully confirmed distinct challenges towards 10 of 14 before voting 1, 2 or 3.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#fff8e6\" stroke=\"#c58b18\" stroke-width=\"1.6\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#6b4806\">Inspecting Option 1: check every detail against the source before voting 1, 2 or 3.<\/text><\/g><\/svg>","note":"Inspecting Option 1: check every detail against the source before voting 1, 2 or 3."},{"label":"Scan Option 2","svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check auditing 5 earlier Bronze ticks plus 2 newly signed sheets and 1 pending home meter check\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · TANSYLINTEL TRACKER ROW<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Separate confirmed finished challenges from open home trials before voting<\/text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b5d3f\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">EARLIER TICKS<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Pupil started today<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">with 5 confirmed<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Bronze challenges<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">already signed on<\/text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">the class tracker.<\/text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TODAY&#x27;S EVIDENCE<\/text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• Bronze 13 Food miles:<\/text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">  COMPLETE &amp; signed.<\/text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• Bronze 12 Qualities:<\/text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">  COMPLETE &amp; signed.<\/text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• Bronze 8 Meter: plan<\/text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TRACKER COUNT<\/text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(Bronze 8 week-2 meter<\/text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">reading still at home).<\/text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">How many confirmed<\/text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">ticks towards 10 now?<\/text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Vote 1, 2 or 3 (or Pass)<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Count only fully confirmed distinct challenges towards 10 of 14 before voting 1, 2 or 3.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#fff8e6\" stroke=\"#c58b18\" stroke-width=\"1.6\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#6b4806\">Inspecting Option 2: check every detail against the source before voting 1, 2 or 3.<\/text><\/g><\/svg>","note":"Inspecting Option 2: check every detail against the source before voting 1, 2 or 3."},{"label":"Scan Option 3","svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check auditing 5 earlier Bronze ticks plus 2 newly signed sheets and 1 pending home meter check\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · TANSYLINTEL TRACKER ROW<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Separate confirmed finished challenges from open home trials before voting<\/text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b5d3f\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#2b5d3f\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">EARLIER TICKS<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Pupil started today<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">with 5 confirmed<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Bronze challenges<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">already signed on<\/text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">the class tracker.<\/text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TODAY&#x27;S EVIDENCE<\/text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• Bronze 13 Food miles:<\/text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">  COMPLETE &amp; signed.<\/text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• Bronze 12 Qualities:<\/text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">  COMPLETE &amp; signed.<\/text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• Bronze 8 Meter: plan<\/text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TRACKER COUNT<\/text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(Bronze 8 week-2 meter<\/text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">reading still at home).<\/text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">How many confirmed<\/text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">ticks towards 10 now?<\/text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Vote 1, 2 or 3 (or Pass)<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Count only fully confirmed distinct challenges towards 10 of 14 before voting 1, 2 or 3.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#fff8e6\" stroke=\"#c58b18\" stroke-width=\"1.6\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#6b4806\">Inspecting Option 3: check every detail against the source before voting 1, 2 or 3.<\/text><\/g><\/svg>","note":"Inspecting Option 3: check every detail against the source before voting 1, 2 or 3."}],"deskRef":{"words":[["Food miles & origin","Rough distance food travels from its country of origin ('grown in' / 'produce of') to home."],["Outside-in setting","Silver 6 rule: forks left, knives right (blades facing in), starter cutlery outside, dessert above plate, glass above knives."],["Carbon footprint","Total greenhouse gas from our travel, home energy, food, and shopping choices."],["Selfless kindness","Silver 12: helping someone without wanting anything back (3 acts across school, home, community)."],["Packed-lunch budget","Gold 2: pricing 5 varied healthy lunches + snacks from a price list within an agreed weekly cap."],["10 of 14 tracker","Class record counting distinct adult-signed challenges towards 10 of 14 (10 Bronze ticks -> Silver)."]],"sources":["Clean Food Packet Labels & World Origin Distance Table","Silver 6 Three-Course Table Kit & Spoonwickle £10 Five-Lunch Price List","Bronze, Silver & Gold Challenge Sheets, Class Tracker & Send-Home Menu"],"analogy":"Auditing your Challenge tracker is like checking stamps in a passport — multiple photos of the same trip still mark one destination, and ten distinct stamps open the next stage."},"nextStep":{"feedback":[{"label":"Row 1 · Packer address used instead of origin","look":"Copied UK supermarket office postcode instead of 'Produce of / Grown in' country.","next":"Locate 'Country of origin' on each packet and match to the distance sheet.","edit":"Re-order all 5 foods from nearest miles to furthest miles and name 1 realistic closer swap.","fresh":"Berries packed in Kent say 'Produce of Morocco (~1,500 miles)'. Which distance counts for food miles?","expected":"About 1,500 miles from Morocco (where the berries grew), not Kent where they were boxed."},{"label":"Row 2 · Cutlery side or blade-direction slip","look":"Knife blade pointing outward, forks/knives swapped, or starter spoon placed inside.","next":"Check Step 2 diagram: forks left, knives right blades IN, outside-in, dessert above, glass above knives.","edit":"Adjust the physical place setting, have an adult check, and take a setting-only photo.","fresh":"On a 3-course setting, why does starter cutlery sit on the outside?","expected":"Because diners work from the outside in — starter first, then main course cutlery next to the plate."},{"label":"Row 3 · Lunch budget addition error or over cap","look":"5-lunch shopping list mis-added pence or exceeded the £10.00 practice cap.","next":"Line up decimal points, sum pounds and pence, and swap one pack if over £10.00.","edit":"Show revised 5-lunch total <= £10.00 and verify by adding remaining change back to £10.00.","fresh":"Add: Pittas £1.20 + Egg/chickpea filling £2.20 + Veg sticks £1.40 + Bananas £1.30 + Yoghurt £1.60.","expected":"£7.70 total (£2.30 under the £10.00 weekly practice cap)."},{"label":"Row 4 · Tracker review or send-home list incomplete","look":"Finished task but has not counted ticks towards 10 of 14 or marked send-home list.","next":"Bring your signed Challenge sheet privately to the adult at the tracker.","edit":"Count confirmed ticks towards 10 of 14, record 2 next challenges, and circle home tasks on your send-home list.","fresh":"A pupil has 6 confirmed challenges and 2 signed today. How many more reach 10 of 14?","expected":"8 confirmed challenges now, leaving 2 more confirmed challenges to reach 10 of 14."}],"plus":{"before":"Draft A: 'Grapes packed in UK = 0 miles. Knife on left blade out. 5 lunches = £11.20 (close enough to £10). Count 2 photos as 2 ticks.'","after":"Draft B: 'Origin Chile (~7,200 miles) -> swap to UK apples (~60 miles). Forks left, knives right blades in, outside-in, dessert above plate, glass above knives. Swap snack pack so 5 lunches cost £9.50 (50p under £10.00 cap). Count each finished challenge once towards 10 of 14, pick 2 next, and mark send-home list.'","question":"Change one detail: what happens on the class tracker once a pupil reaches 10 confirmed Bronze ticks out of 14?","expected":"Completing 10 of the 14 Bronze challenges earns the Bronze award and unlocks moving up to the Silver Challenge sheets."}},"voiceOpts":["Food miles & 5-lunch budget sums","3-course setting & 10-of-14 tracker"]}</script>
 <script>
 
 (function(){
@@ -1040,7 +1036,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = (cur === 0 || cur === 7);
+  const autoOpenLo = (cur === 0 && innerWidth > 760 || cur === 7);
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1363,7 +1359,7 @@ document.querySelectorAll('[data-vopt]').forEach(b => {
   });
 });
 
-// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD, TEACHER PLAYBOOK) ----
+// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
 const modal = $('aaaModal'), mTitle = $('aaaModalTitle'), mBody = $('aaaModalBody');
 $('aaaModalClose').addEventListener('click', () => modal.close());
 function openModal(title, htmlStr){
@@ -1431,33 +1427,6 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// Teacher Toggle + Adaptive Playbook Modal
-$('teachBtn').addEventListener('click', () => {
-  const hide = document.body.classList.toggle('noteach');
-  $('teachBtn').classList.toggle('on', !hide);
-});
-$('playbookBtn').addEventListener('click', () => {
-  const dr = CFG.deskRef;
-  const html =
-    '<div class="ns-block"><h3>40-Minute Pacing</h3><p style="margin:0;">' + hEsc(dr.timing) + '</p></div>'
-    + '<h3>5-Step Prompt Ladder (fade from 5 back to 1)</h3><ol>' + dr.prompt_ladder.map(x => '<li>' + hEsc(x) + '</li>').join('') + '</ol>'
-    + '<h3>Adaptive Playbook: What To Do With Live Responses</h3>'
-    + dr.adaptive_playbook.map(row => '<div class="ns-block" style="margin:7px 0;padding:8px 12px;font-size:14.5px;"><h3>' + hEsc(row[0]) + '</h3><p style="margin:0;">' + hEsc(row[1]) + '</p></div>').join('')
-    + '<h3>Kit &amp; Setup</h3><ul>' + dr.kit.map(x => '<li>' + hEsc(x) + '</li>').join('') + '</ul>'
-    + '<div class="ns-block counter"><h3>Safeguarding &amp; Respect Protocol</h3><p style="margin:0;">' + hEsc(dr.safety) + '</p></div>'
-    + '<div class="ns-actions"><button class="next-btn" id="printRunBtn">Print 1-Page Run Sheet</button><button class="mini-btn" id="openNsFromPlaybook">Open Next Step Studio</button></div>';
-  openModal('Teacher Adaptive Playbook · ' + CFG.code, html);
-  $('printRunBtn').addEventListener('click', () => {
-    modal.close();
-    document.body.classList.add('runsheet-printing');
-    window.print();
-  });
-  $('openNsFromPlaybook').addEventListener('click', () => { modal.close(); openNextStepStudio('feedback'); });
-});
-window.addEventListener('afterprint', () => {
-  document.body.classList.remove('runsheet-printing', 'ld-printing');
-});
-
 // ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
 let nsSel = 0;
 function openNextStepStudio(mode){
@@ -1523,279 +1492,9 @@ document.querySelectorAll('[data-open-ns]').forEach(b => {
 });
 $('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
 
-// ---- INDIVIDUAL-PUPIL-ADAPTED PRINT STUDIO (#ldPackDialog + mbm_pupil_profile_v1) ----
-const packDlg = $('ldPackDialog'), printOut = $('ldPrint');
-const routesOrder = ['Supported', 'Independent', 'Aspire'];
-const countInputs = ['ldPackS', 'ldPackI', 'ldPackA'].map($);
-let loadedProfiles = null;
-
-CFG.nextStep.feedback.forEach((f, i) => {
-  const opt = document.createElement('option');
-  opt.value = String(i);
-  opt.textContent = 'Fresh check ' + (i + 1) + ' · ' + f.label;
-  $('ldProbeSelect').appendChild(opt);
-});
-
-function parseProfiles(obj){
-  if (!obj || !obj.pupils || Array.isArray(obj.pupils) || typeof obj.pupils !== 'object') return [];
-  const wantGroup = CFG.pathway.toUpperCase();
-  const subjMatch = CFG.printPack.subjectCodes;
-  const list = [];
-  for (const [key, rec] of Object.entries(obj.pupils)){
-    const m = String(key).trim().match(/^(?:Pupil\s*|P)?0*([1-9][0-9]?)$/i);
-    if (!m || !rec || typeof rec !== 'object') continue;
-    const grp = String(rec.group || '').trim().toUpperCase();
-    if (grp && grp !== wantGroup) continue;
-    const num = Number(m[1]);
-    if (num > 30 || list.some(p => p.number === num)) continue;
-    const subEntry = Object.entries(rec.subjects || {}).find(([s]) => subjMatch.includes(s.trim().toLowerCase()));
-    const adapted = [rec.adapt, rec.tags, subEntry && subEntry[1] && subEntry[1].add]
-      .flatMap(a => Array.isArray(a) ? a : [])
-      .filter(s => typeof s === 'string');
-    list.push({
-      number: num,
-      tier: routesOrder.includes(rec.tier) ? rec.tier : 'Independent',
-      adapted: adapted
-    });
-  }
-  return list.sort((a, b) => a.number - b.number);
-}
-function activePupils(){
-  if (loadedProfiles) return loadedProfiles;
-  return countInputs.flatMap((inp, i) => {
-    const n = Math.min(20, Math.max(0, parseInt(inp.value, 10) || 0));
-    return Array.from({ length: n }, () => ({ tier: routesOrder[i], number: 0, adapted: [] }));
-  });
-}
-function refreshPackSummary(){
-  countInputs.forEach(inp => { inp.disabled = Boolean(loadedProfiles); });
-  const n = activePupils().length;
-  $('ldPackSummary').textContent = n + ' ' + (loadedProfiles ? 'individually adapted numbered' : 'class') + ' ' + (n === 1 ? 'pack' : 'packs') + ' ready to print.';
-  $('ldPrintCards').disabled = n === 0;
-}
-function applyProfileObj(raw){
-  const list = parseProfiles(raw);
-  loadedProfiles = list.length ? list : null;
-  $('ldProfileNote').textContent = list.length
-    ? CFG.pathway + ' individual profiles loaded for ' + list.length + ' pupils (tier + tints + access adaptations applied).'
-    : 'No ' + CFG.pathway + ' pupil profiles found. Using class copies.';
-  refreshPackSummary();
-}
-$('ldReadProfile').addEventListener('click', () => {
-  try { applyProfileObj(JSON.parse(localStorage.getItem('mbm_pupil_profile_v1') || 'null')); }
-  catch { applyProfileObj(null); }
-});
-$('ldProfileFile').addEventListener('change', async e => {
-  const f = e.target.files[0]; if (!f) return;
-  try { if (f.size > 2 * 1024 * 1024) throw Error(); applyProfileObj(JSON.parse(await f.text())); }
-  catch { loadedProfiles = null; $('ldProfileNote').textContent = 'Could not read JSON file. Using class copies.'; refreshPackSummary(); }
-  e.target.value = '';
-});
-$('ldPlainCards').addEventListener('click', () => {
-  loadedProfiles = null; $('ldProfileNote').textContent = 'Switched back to class copies.'; refreshPackSummary();
-});
-countInputs.forEach(inp => inp.addEventListener('input', refreshPackSummary));
-
-// Print Builders (blank writing lines on pupil prints, model answers ONLY on staff pages!)
-function pLines(n){ return '<div class="ld-lines" aria-hidden="true">' + '<i></i>'.repeat(n) + '</div>'; }
-function pSheetClass(person, base){
-  const ad = new Set((person && person.adapted) || []);
-  const cls = ['ld-sheet', base];
-  if ($('ldPackLarge').checked || ad.has('Enlarged print') || ad.has('Large print')) cls.push('ld-large');
-  if (ad.has('Cream background') || ad.has('Yellow background')) cls.push('ld-cream');
-  else if (ad.has('Blue background')) cls.push('ld-blue');
-  else if (ad.has('Pink background')) cls.push('ld-pink');
-  else if (ad.has('Sage background')) cls.push('ld-sage');
-  return cls.join(' ');
-}
-function pHeader(title, meta){
-  return '<div class="ld-topline">' + hEsc(CFG.subject + ' · ' + CFG.slot) + '</div>'
-    + '<h1>' + hEsc(title) + '</h1><p class="ld-meta">' + hEsc(meta) + '</p>';
-}
-function pFoot(person){
-  const right = person && person.number ? ('Pupil ' + person.number + ' ' + ({Supported:'◆',Independent:'▲',Aspire:'★'}[person.tier]||'')) : CFG.code;
-  return '<div class="ld-foot"><span>Made by Matt</span><span>' + hEsc(right) + '</span></div>';
-}
-function pMeta(person, txt){ return (person && person.number ? 'Pupil ' + person.number + ' · ' : '') + txt; }
-
-function buildStartSheet(person){
-  const pp = CFG.printPack;
-  const tier = person ? person.tier : 'Independent';
-  const way = pp.starterWays[tier] || pp.starterWays.Independent;
-  const ad = new Set((person && person.adapted) || []);
-  const adaptNote = ad.has('Extra time') ? '<div class="ld-adapt-bar"><b>Access pace:</b> Start with Recall 1 and the Lead-in if you prefer; extra time built in.</div>' : '';
-  return '<article class="' + pSheetClass(person, 'ld-start') + '">'
-    + pHeader('Quiet start · Arrival & Starter', pMeta(person, '0–8 min · Work quietly on your own · Fictional cases only'))
-    + '<div class="ld-rule">Rule: ' + hEsc(CFG.rule) + '</div>'
-    + adaptNote
-    + (pp.startSvg ? '<div class="ld-svgwrap">' + pp.startSvg + '</div>' : '')
-    + '<h2>1 · Three recall questions &amp; Lead-in</h2><ol class="ld-ol">'
-    + pp.recalls.map(q => '<li>' + hEsc(q) + '</li>').join('') + '</ol>'
-    + '<div class="ld-cue"><b>Lead-in:</b> ' + hEsc(pp.lead) + '</div>'
-    + '<div class="ld-box"><h3>Missed last lesson? 30-second reset (read, cover, then retry)</h3>'
-    + pp.catchFacts.map(x => '<p>• ' + hEsc(x) + '</p>').join('') + '</div>'
-    + '<h2>2 · Starter</h2><p><b>' + hEsc(pp.starterPrompt) + '</b></p>'
-    + pp.starterOpts.map(o => '<p style="margin:1mm 0;">' + hEsc(o) + '</p>').join('')
-    + '<div class="ld-lane"><b>Your focus:</b> ' + hEsc(way) + '</div>'
-    + pLines(2) + pFoot(person) + '</article>';
-}
-function buildRouteSheet(person){
-  const pp = CFG.printPack;
-  const tier = person ? person.tier : 'Independent';
-  const boxes = pp.routes[tier] || pp.routes.Independent;
-  const ad = new Set((person && person.adapted) || []);
-  const adaptExtras = [];
-  if (ad.has('Visual steps') || ad.has('Now and next card') || ad.has('One task at a time')){
-    adaptExtras.push('<b>Now → Next → Then:</b> 1) Do Box 1 and tick ✓ Check. 2) Pause and check with the inspector. 3) Move to Box 2, then Box 3.');
-  }
-  if (ad.has('Word bank') || tier === 'Supported'){
-    adaptExtras.push('<b>Word bank:</b> ' + CFG.deskRef.words.map(w => w[0]).join(' · '));
-  }
-  if (ad.has('Sentence starters')){
-    adaptExtras.push('<b>Sentence starters active:</b> Use the ✎ lines inside each box below (or dictate / point).');
-  }
-  if (ad.has('Extra time')){
-    adaptExtras.push('<b>Focus priority:</b> Boxes 1 and 2 first; attempt Box 3 if time allows.');
-  }
-  const boxesHtml = boxes.map((b, i) =>
-    '<div class="ld-box"><h3>Box ' + (i+1) + ' · ' + hEsc(b.title) + '</h3>'
-    + (b.need ? '<p><i>You need: ' + hEsc(b.need) + '</i></p>' : '')
-    + '<ol class="ld-ol">' + b.steps.map(s => '<li>' + hEsc(s) + '</li>').join('') + '</ol>'
-    + ((tier === 'Supported' || ad.has('Sentence starters') || tier === 'Independent') ? '<div class="ld-lane"><b>✎ Frame:</b> ' + hEsc(b.frame) + '</div>' : '')
-    + '<p style="font-size:.9em;"><b>✓ Self-check:</b> ' + hEsc(b.check) + '</p>'
-    + pLines(2) + '</div>'
-  ).join('');
-  return '<article class="' + pSheetClass(person, 'ld-taskpage') + '">'
-    + pHeader('My task ' + ({Supported:'◆',Independent:'▲',Aspire:'★'}[tier]||''), pMeta(person, '20–33 min · Chunked boxes · Write, sketch, type, point or dictate'))
-    + '<div class="ld-rule">Rule: ' + hEsc(CFG.rule) + '</div>'
-    + (adaptExtras.length ? '<div class="ld-adapt-bar">' + adaptExtras.join('<br>') + '</div>' : '')
-    + boxesHtml
-    + '<div class="ld-cue"><b>One next step &amp; live edit (28–33 min):</b> Keep your first answer visible. Make ONE edit on this same page in your usual way, show an adult what changed, then try your Fresh Check card.</div>'
-    + pFoot(person) + '</article>';
-}
-function buildRefSheet(person){
-  const pp = CFG.printPack;
-  return '<article class="' + pSheetClass(person, 'ld-refpage') + '">'
-    + pHeader('Quiet desk reference & reset', pMeta(person, 'Optional desk strip · Use one clue, cover it, then retry'))
-    + '<div class="ld-rule">Rule: ' + hEsc(CFG.rule) + '</div>'
-    + (pp.refSvg ? '<div class="ld-svgwrap">' + pp.refSvg + '</div>' : '')
-    + '<div class="ld-grid">' + pp.refBlocks.map(b => '<div class="ld-ticket"><b>' + hEsc(b[0]) + '</b><span>' + hEsc(b[1]) + '</span></div>').join('') + '</div>'
-    + '<h2>Key words</h2><div class="ld-grid">' + CFG.deskRef.words.map(w => '<div class="ld-ticket"><b>' + hEsc(w[0]) + '</b><span>' + hEsc(w[1]) + '</span></div>').join('') + '</div>'
-    + '<div class="ld-cue"><b>Everyday analogy:</b> ' + hEsc(CFG.deskRef.analogy) + '</div>'
-    + pFoot(person) + '</article>';
-}
-function buildBenchSheet(){
-  const pp = CFG.printPack;
-  return '<article class="ld-sheet">'
-    + pHeader(pp.benchTitle, 'Shared table bench · ' + pp.benchSub)
-    + '<div class="ld-grid">' + pp.benchItems.map(x => '<div class="ld-ticket"><b>' + hEsc(x[0]) + '</b><span>' + hEsc(x[1]) + '</span></div>').join('') + '</div>'
-    + '<h2>Decision / sorting cards</h2><div class="ld-grid">'
-    + pp.benchDecisions.map(x => '<div class="ld-ticket"><b>' + hEsc(x[0]) + '</b><span>' + hEsc(x[1]) + '</span></div>').join('') + '</div>'
-    + '<div class="ld-cue">' + hEsc(pp.benchNote) + '</div>'
-    + pFoot(null) + '</article>';
-}
-function buildCheckSheet(person){
-  const pp = CFG.printPack;
-  return '<article class="' + pSheetClass(person, 'ld-check') + '">'
-    + pHeader('Individual Check & Unseen Exit', pMeta(person, '33–40 min · Work on your own first before any model is shown'))
-    + '<h2>7 · Hinge check</h2><p><b>' + hEsc(pp.checkPrompt) + '</b></p>'
-    + pp.checkOpts.map(o => '<p style="margin:.8mm 0;">' + hEsc(o) + '</p>').join('') + pLines(1)
-    + '<h2>8 · Unseen Exit case</h2><p><b>' + hEsc(pp.exitPrompt) + '</b></p><p>' + hEsc(pp.exitPartB) + '</p>' + pLines(3)
-    + '<div class="ld-cue"><b>★+ Next Step+ Live Edit:</b> Keep your first answer visible. Upgrade ONE word, clue or limit below (or on the same page in your usual way) and show an adult what changed.</div>' + pLines(2)
-    + '<div class="ld-box"><b>Help I used:</b>  [  ] I (on my own)    [  ] Hint    [  ] WS (with support)<br>'
-    + '<b>I can ticks:</b><br>' + CFG.sc.map(s => '[  ] ' + hEsc(s)).join('<br>') + '<br>'
-    + '<b>Feedback line (adult):</b> You did _______________________ independently. Next, _______________________.</div>'
-    + '<div class="ld-lane"><b>Pupil Voice Loop (circle or point — private):</b>  1) ' + hEsc(pp.voiceOpts[0]) + '   /   2) ' + hEsc(pp.voiceOpts[1]) + '   /   Pass</div>'
-    + pFoot(person) + '</article>';
-}
-function buildProbeSheet(person){
-  const val = $('ldProbeSelect').value, one = val !== 'all';
-  const list = CFG.nextStep.feedback.map((f, i) => ({ num: i + 1, fresh: f.fresh })).filter(x => !one || x.num === Number(val) + 1);
-  return '<article class="' + pSheetClass(person, 'ld-freshpage') + '">'
-    + pHeader(one ? ('Fresh Check Card ' + list[0].num) : 'Fresh Check Cards (1–4)', pMeta(person, 'Give ONLY the card matched to the pupil’s next step. Cover earlier prompts.'))
-    + list.map(x => '<div class="ld-probe"><h3>Card ' + x.num + '</h3><p>' + hEsc(x.fresh) + '</p>' + (one ? pLines(3) : pLines(1)) + '</div>').join('')
-    + '<div class="ld-cue">Answer without the earlier frame if you can. Tell an adult the exact clue that decided it (write, point, sketch or dictate).</div>'
-    + pFoot(person) + '</article>';
-}
-function buildPlusSheet(person){
-  const pl = CFG.nextStep.plus;
-  return '<article class="' + pSheetClass(person, 'ld-pluspage') + '">'
-    + pHeader('★+ Next Step Plus · One-Variable Boundary Test', pMeta(person, 'For pupils whose first decision & reason are secure — compare Version 1 vs Version 2'))
-    + '<div class="ld-grid"><div class="ld-ticket"><b>Version 1 · Starting facts</b><span>' + hEsc(pl.before) + '</span></div>'
-    + '<div class="ld-ticket"><b>Version 2 · Exactly ONE detail changes</b><span>' + hEsc(pl.after) + '</span></div></div>'
-    + '<h2>Compare both verdicts</h2><p><b>' + hEsc(pl.question) + '</b></p>'
-    + '<p><b>Verdict 1 &amp; deciding clue:</b></p>' + pLines(2)
-    + '<p><b>Verdict 2 &amp; what changed vs what stayed fixed:</b></p>' + pLines(3)
-    + '<div class="ld-cue"><b>Defend the boundary:</b> Give the strongest objection someone might raise — and answer it using only facts from the case.</div>' + pLines(2)
-    + pFoot(person) + '</article>';
-}
-function buildStaffPages(){
-  const pp = CFG.printPack, dr = CFG.deskRef, ns = CFG.nextStep;
-  const p1 = '<article class="ld-sheet ld-staff">'
-    + pHeader('Staff Guide · 40-Minute Adaptive Run Sheet', 'Staff copy only · Do not place model answers on pupil desks')
-    + '<p><b>Learning objective:</b> ' + hEsc(CFG.lo) + '</p>'
-    + '<p><b>Timing:</b> ' + hEsc(dr.timing) + '</p>'
-    + '<h2>5-Step Prompt Ladder (fade across lesson)</h2><ol class="ld-ol">' + dr.prompt_ladder.map(x => '<li>' + hEsc(x) + '</li>').join('') + '</ol>'
-    + '<h2>Adaptive Response Playbook</h2>' + dr.adaptive_playbook.map(r => '<div class="ld-probe"><h3>' + hEsc(r[0]) + '</h3><p>' + hEsc(r[1]) + '</p></div>').join('')
-    + '<div class="ld-cue"><b>Safeguarding &amp; respect:</b> ' + hEsc(dr.safety) + '</div>'
-    + pFoot(null) + '</article>';
-  const p2 = '<article class="ld-sheet ld-staff">'
-    + pHeader('Staff Copy · Feedback Matrix', 'Match the pupil’s first answer to ONE row → give the Next Step → witness 1 same-page edit → hand over matched Fresh Check card')
-    + ns.feedback.map((f, i) => '<div class="ld-probe"><h3>' + (i+1) + ' · ' + hEsc(f.label) + '</h3>'
-      + '<p><b>Notice:</b> ' + hEsc(f.look) + '</p>'
-      + '<p><b>Say:</b> ' + hEsc(f.next) + '</p>'
-      + '<p><b>Same-page edit:</b> ' + hEsc(f.edit) + '</p></div>').join('')
-    + '<div class="ld-cue"><b>Parallel Recheck (no menu):</b> ' + hEsc(pp.parallelPrompt) + '<br><b>Expected:</b> ' + hEsc(pp.parallelAnswer) + '</div>'
-    + pFoot(null) + '</article>';
-  const p3 = '<article class="ld-sheet ld-staff">'
-    + pHeader('Staff Copy · Expected Evidence &amp; Model Key', 'Keep covered while pupils decide · Credit spoken, pointed, sketched, typed or written reasoning equally')
-    + '<h2>Arrival &amp; Starter Key</h2><p><b>Arrival:</b> ' + hEsc(pp.arrivalAnswers.join(' | ')) + '</p>'
-    + '<p><b>Starter:</b> ' + hEsc(pp.starterAnswer) + '</p><p><b>Hinge Check:</b> ' + hEsc(pp.checkAnswer) + '</p>'
-    + '<h2>Fresh Check Cards (1–4) Expected</h2>'
-    + ns.feedback.map((f, i) => '<p><b>Card ' + (i+1) + ':</b> ' + hEsc(f.expected) + '</p>').join('')
-    + '<h2>★+ Next Step Plus Expected</h2><p>' + hEsc(ns.plus.expected) + '</p>'
-    + '<h2>Unseen Exit Criteria &amp; Model</h2><ol class="ld-ol">' + pp.exitMarks.map(m => '<li>' + hEsc(m) + '</li>').join('') + '</ol>'
-    + '<p><b>Model:</b> ' + hEsc(pp.exitModel) + '</p>'
-    + '<div class="ld-box"><b>Private Evidence Note:</b> Case / First reason ___________________ | Next step &amp; edit heard ___________________ | Fresh card: [ ] Ind [ ] Cue [ ] N/O | Pupil Voice choice: ___________________</div>'
-    + pFoot(null) + '</article>';
-  return p1 + p2 + p3;
-}
-function triggerPackPrint(html){
-  if (!html) return;
-  packDlg.close();
-  printOut.innerHTML = html;
-  document.body.classList.add('ld-printing');
-  window.print();
-}
-$('packsTopBtn').addEventListener('click', () => { refreshPackSummary(); if (!packDlg.open) packDlg.showModal(); });
-$('ldClosePack').addEventListener('click', () => packDlg.close());
-$('ldPrintCards').addEventListener('click', () => {
-  const people = activePupils();
-  const includeRef = $('ldPackCatch').checked;
-  const includePlus = $('ldPackPlus').checked;
-  const duplex = $('ldDuplex').checked;
-  const html = people.map((person, idx) => {
-    const ad = new Set(person.adapted || []);
-    const sheets = [buildStartSheet(person), buildRouteSheet(person), buildCheckSheet(person), buildProbeSheet(person)];
-    if (includeRef || ad.has('Catch-up every lesson') || ad.has('Recall start')) sheets.push(buildRefSheet(person));
-    if (includePlus || person.tier === 'Aspire') sheets.push(buildPlusSheet(person));
-    if (duplex && idx < people.length - 1 && sheets.length % 2 === 1){
-      sheets.push('<article class="ld-sheet"><p class="ld-separator">Blank reverse — turn over for next pupil pack.</p></article>');
-    }
-    return sheets.join('');
-  }).join('');
-  triggerPackPrint(html);
-});
-$('ldPrintStart').addEventListener('click', () => triggerPackPrint(buildStartSheet(null)));
-$('ldPrintPrompt').addEventListener('click', () => triggerPackPrint(buildRefSheet(null)));
-$('ldPrintProof').addEventListener('click', () => triggerPackPrint(buildBenchSheet()));
-$('ldPrintProbe').addEventListener('click', () => triggerPackPrint(buildProbeSheet(null)));
-$('ldPrintPlus').addEventListener('click', () => triggerPackPrint(buildPlusSheet(null)));
-$('ldPrintDesk').addEventListener('click', () => triggerPackPrint(buildCheckSheet(null)));
-$('ldPrintKey').addEventListener('click', () => triggerPackPrint(buildStaffPages()));
-
 // ---- FULL RESET (#clearAll) ----
 $('clearAll').addEventListener('click', () => {
+  typedDraft = ''; if ($('padInput')) $('padInput').value = '';
   ruleManual = null;
   document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
   document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
@@ -1829,7 +1528,7 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); go(cur - 1); }
   else if (e.key.toLowerCase() === 'r'){ $('ruleBtn').click(); }
   else if (e.key.toLowerCase() === 'k'){ openDeskRef('words'); }
-  else if (e.key.toLowerCase() === 't'){ $('teachBtn').click(); }
+
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
@@ -1988,20 +1687,6 @@ html:not(.tkaf) .tkaf-open{display:none}
 html.tkaf .catch-card:not(.tkaf-shut) .tkaf-open::after{content:''}
 @media print{.tkaf-bar,.tkaf-open,#tkaPack,#tkaPace{display:none!important}.tkaf-hide{display:revert!important}}
 </style>
-<dialog id="tkaPack" aria-labelledby="tkaPackT"><h2 id="tkaPackT">Take-along packs</h2>
-<p>The whole lesson on one or two sheets per pupil: today’s rule, key words, Arrive, Starter, the method, My task one box at a time, Check and Exit, with space to write. For anyone who leaves the room, finds the board hard to read, is catching up or is racing ahead. Answers are not printed; an adult checks.</p>
-<fieldset><legend>Who for</legend>
-<label><input type="radio" name="tkaWho" value="class" checked> Class copies: ◆ <input type="number" id="tkaNS" min="0" max="20" value="2">▲ <input type="number" id="tkaNI" min="0" max="20" value="3">★ <input type="number" id="tkaNA" min="0" max="20" value="2"></label>
-<label><input type="radio" name="tkaWho" value="mine" id="tkaMine"> My pupils, by number, with their saved print settings</label>
-<label>Settings file (.json), if nothing is saved on this device: <input type="file" id="tkaFile" accept=".json,application/json"></label>
-<p class="tka-msg" id="tkaMsg" role="status"></p>
-</fieldset>
-<label>Missed last lesson? Type those pupil numbers (for example 3, 7) and only their packs get the reset box: <input type="text" id="tkaMissed" inputmode="numeric" autocomplete="off" size="12"></label>
-<label><input type="checkbox" id="tkaCatchAll"> Put the reset box on every pack</label>
-<label><input type="checkbox" id="tkaBigAll"> Enlarged print for every pack</label>
-<label><input type="checkbox" id="tkaDuplex" checked> I am printing double-sided (each pupil starts on a new sheet)</label>
-<div class="tka-pbtns"><button type="button" id="tkaPackClose">Close</button><button type="button" class="tka-go" id="tkaPackGo">Print packs</button></div>
-</dialog>
 <dialog id="tkaPace" aria-labelledby="tkaPaceT"><h2 id="tkaPaceT">Pace by the clock</h2>
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
@@ -2011,209 +1696,12 @@ html.tkaf .catch-card:not(.tkaf-shut) .tkaf-open::after{content:''}
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
-var PP = CFG.printPack || {}, DR = CFG.deskRef || {}, NS = CFG.nextStep || {};
 function $(id){ return document.getElementById(id); }
-function esc(s){ return String(s == null ? '' : s).replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
-var SYM = { Supported: '◆', Independent: '▲', Aspire: '★' };
-function nt(s){ return esc(String(s == null ? '' : s).replace(/\b(Supported|Independent|Aspire)\b\s*·?/g, function(_, w){ return SYM[w]; })); }
-var TINT = { 'Blue background': 'blue', 'Pink background': 'pink', 'Cream background': 'cream', 'Yellow background': 'cream', 'Sage background': 'sage' };
-var store = { saved: null, file: null };
-
-/* ---------- 1. take-along packs ---------- */
-function profiles(){ var o = store.file || store.saved; return o && o.pupils && typeof o.pupils === 'object' && !Array.isArray(o.pupils) ? o.pupils : null; }
-function mine(){
-  var P = profiles(), out = [], want = String(CFG.pathway || '').toUpperCase(), codes = PP.subjectCodes || [];
-  if (!P) return out;
-  Object.keys(P).forEach(function(key){
-    var rec = P[key], m = String(key).trim().match(/^(?:Pupil\s*|P)?0*([1-9][0-9]?)$/i);
-    if (!m || !rec || typeof rec !== 'object') return;
-    var grp = String(rec.group || '').trim().toUpperCase();
-    if (grp && grp !== want) return;
-    var n = Number(m[1]); if (n > 30 || out.some(function(p){ return Number(p.n) === n; })) return;
-    var add = [];
-    Object.keys(rec.subjects || {}).forEach(function(s){ if (codes.indexOf(s.trim().toLowerCase()) >= 0 && rec.subjects[s] && Array.isArray(rec.subjects[s].add)) add = add.concat(rec.subjects[s].add); });
-    var ad = [].concat(Array.isArray(rec.adapt) ? rec.adapt : [], Array.isArray(rec.tags) ? rec.tags : [], add).filter(function(x){ return typeof x === 'string'; });
-    out.push({ n: String(n), prof: { tier: SYM[rec.tier] ? rec.tier : 'Independent', adapt: ad } });
-  });
-  return out.sort(function(a, b){ return Number(a.n) - Number(b.n); });
-}
-function people(){
-  if ($('tkaMine').checked && profiles()) return mine();
-  var out = [];
-  [['Supported', 'tkaNS'], ['Independent', 'tkaNI'], ['Aspire', 'tkaNA']].forEach(function(t){
-    var c = Math.max(0, Math.min(20, parseInt($(t[1]).value, 10) || 0));
-    for (var i = 0; i < c; i++) out.push({ n: '', prof: { tier: t[0], adapt: [] } });
-  });
-  return out;
-}
-function flags(person){
-  var ad = person.prof.adapt || [], t = person.prof.tier || 'Independent';
-  function has(){ for (var i = 0; i < arguments.length; i++) if (ad.indexOf(arguments[i]) >= 0) return true; return false; }
-  var missed = String($('tkaMissed').value || '').split(/[^0-9]+/).filter(Boolean).map(Number);
-  return { tier: t,
-    st: t !== 'Aspire' || has('Sentence starters', 'Starters for long answers'),
-    ex: t === 'Supported' || has('Sentence starters', 'Starters for long answers', 'Visual steps'),
-    wb: t === 'Supported' || has('Word bank'),
-    vis: has('Visual steps', 'Now and next card', 'One task at a time'),
-    few: has('Fewer questions', 'Extra time'),
-    big: $('tkaBigAll').checked || has('Enlarged print', 'Large print'),
-    miss: $('tkaCatchAll').checked || has('Catch-up every lesson', 'Recall start') || (person.n && missed.indexOf(Number(person.n)) >= 0) };
-}
-function uniq(svg, tag){ return String(svg).replace(/\bid="([^"]+)"/g, 'id="' + tag + '$1"').replace(/url\(#([^)]+)\)/g, 'url(#' + tag + '$1)').replace(/href="#([^"]+)"/g, 'href="#' + tag + '$1"'); }
-function lines(n){ var h = ''; for (var i = 0; i < n; i++) h += '<div class="tka-wl"></div>'; return h; }
-var BX = '<span class="tka-bx"></span>', DONE = '<div class="tka-tk">' + BX + 'Done</div>';
-var packNo = 0;
-function packFor(person){
-  var f = flags(person), prof = person.prof, t = f.tier, tint = '', h = '', k = ++packNo;
-  (prof.adapt || []).forEach(function(a){ if (TINT[a]) tint = ' tka-t-' + TINT[a]; });
-  h += '<div class="tka-pk' + (f.big ? ' tka-big' : '') + tint + '">';
-  h += '<div class="tka-top"><span><b>Made by Matt</b> · Take-along pack · ' + esc(CFG.subject || '') + '</span><span class="tka-no">' + (person.n ? 'No. ' + esc(person.n) + ' ' : '') + SYM[t] + '</span></div>';
-  h += '<h1>' + esc(CFG.title) + '</h1><p><b>Learning objective:</b> ' + esc(CFG.lo) + '</p>';
-  h += '<div class="tka-how"><b>This pack is the whole lesson on paper.</b> It is in short parts. Do one box, tick it, then move to the next. This side is your quiet start. Turn over for the key words, the method and your task.</div>';
-  if (CFG.rule) h += '<section class="tka-b"><div class="tka-bh">Today’s rule · keep it in view</div><ol class="tka-rule">' + String(CFG.rule).split(/\s*→\s*/).map(function(x, i){ return '<li>' + (i + 1) + '. ' + esc(x.replace(/^\d+\s*·\s*/, '')) + '</li>'; }).join('') + '</ol></section>';
-  if (f.vis) h += '<div class="tka-cue"><b>◉ Look</b> at the picture<span>›</span><b>◇ Choose</b> or think<span>›</span><b>✎ Write</b> your answer<span>›</span><b>☑ Tick</b> done</div>';
-  /* Arrive */
-  var rec = PP.recalls || [];
-  h += '<h2>Arrive · on your own</h2><section class="tka-b"><div class="tka-bh">' + (f.vis ? '✎ Write · ' : '') + 'Remember last lesson</div>';
-  (f.few ? rec.slice(0, 2) : rec).forEach(function(q, i){ h += '<p><b>' + (i + 1) + '.</b> ' + esc(q) + '</p>' + lines(1); });
-  if (PP.lead) h += '<p><b>Lead-in:</b> ' + esc(PP.lead) + '</p>' + lines(1);
-  h += DONE + '</section>';
-  if (f.miss && (PP.catchFacts || []).length){
-    h += '<section class="tka-b tka-ct"><div class="tka-bh">Missed last lesson? Read, cover with your hand, then try the questions above</div><ol>';
-    PP.catchFacts.forEach(function(x){ h += '<li>' + esc(x) + '</li>'; });
-    h += '</ol></section>';
-  }
-  /* Starter */
-  h += '<h2>Starter · on your own</h2><section class="tka-b"><div class="tka-bh">' + (f.vis ? '◇ Choose · ' : '') + 'Decide</div>';
-  if (PP.startSvg) h += '<div class="tka-fig">' + uniq(PP.startSvg, 'tks' + k + '-') + '</div>';
-  h += '<h3>' + esc(PP.starterPrompt) + '</h3><ul>';
-  (PP.starterOpts || []).forEach(function(c){ var m = /^([A-D])\s*·\s*([\s\S]+)$/.exec(c); h += '<li>' + (m ? '<b>' + m[1] + '</b> ' + esc(m[2]) : esc(c)) + '</li>'; });
-  h += '</ul><p class="tka-do">' + nt((PP.starterWays || {})[t] || '') + '</p>' + lines(t === 'Supported' ? 1 : 2) + DONE + '</section>';
-  var words = DR.words || [];
-  if (words.length){
-    h += '<section class="tka-b tka-wd tka-brk"><div class="tka-bh">' + (f.wb ? 'Word bank' : 'Key words') + ' · tick each one when you use it</div><ul class="tka-wds' + (f.wb ? '' : ' tka-kw') + '">';
-    words.forEach(function(w){ h += '<li>' + BX + '<b>' + esc(w[0]) + '</b>' + (f.wb ? ': ' + esc(w[1]) : '') + '</li>'; });
-    h += '</ul></section>';
-  }
-  /* method */
-  if ((PP.refBlocks || []).length){
-    h += '<h2>Watch and join in · I do, We do</h2><section class="tka-b"><div class="tka-bh">' + (f.vis ? '◉ Look · ' : '') + 'The method · tick each step when you have seen it</div>';
-    if (PP.refSvg) h += '<div class="tka-fig">' + uniq(PP.refSvg, 'tkr' + k + '-') + '</div>';
-    h += '<ul>';
-    PP.refBlocks.forEach(function(b){ h += '<li>' + BX + '<b>' + esc(b[0]) + '</b> ' + esc(b[1]) + '</li>'; });
-    h += '</ul></section>';
-  }
-  /* my task */
-  var boxes = (PP.routes || {})[t] || (PP.routes || {}).Independent || [];
-  h += '<h2>My task · one box at a time</h2>';
-  if (f.vis) h += '<div class="tka-cue"><b>Now</b> Box 1 ' + BX + '<span>›</span><b>Next</b> Box 2 ' + BX + '<span>›</span><b>Then</b> Box 3 ' + BX + '</div>';
-  boxes.forEach(function(b, i){
-    var last = i === boxes.length - 1 && boxes.length > 1;
-    h += '<section class="tka-b"><div class="tka-bh">' + (f.vis ? '✎ Write · ' : '') + 'Box ' + (i + 1) + ' · ' + esc(b.title) + (f.few && last ? ' · if you have time' : '') + '</div>';
-    if (b.need) h += '<p class="tka-sm"><b>You need:</b> ' + esc(b.need) + '</p>';
-    h += '<ol class="tka-st">' + (b.steps || []).map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
-    if (f.ex && b.example) h += '<p class="tka-sm"><b>Example from a different topic:</b> ' + esc(b.example) + '</p>';
-    if (f.st && b.frame) h += '<ul><li class="tka-fr"><b>Start like this:</b> ' + esc(b.frame) + '</li></ul>' + lines(1);
-    else h += lines(t === 'Aspire' ? 3 : 2);
-    if (b.hint) h += '<p class="tka-sm"><b>Stuck?</b> ' + esc(b.hint) + '</p>';
-    h += '<p class="tka-tk">' + BX + '<b>Check yourself:</b> ' + esc(b.check || 'Done') + '</p></section>';
-  });
-  h += '<section class="tka-b"><div class="tka-bh">Next step · when your boxes are done</div><p>Keep your first answer. Make <b>one</b> edit on this page and show an adult what changed. Then try the fresh check card an adult gives you.</p>' + lines(2) + '</section>';
-  var pl = NS.plus;
-  if (t === 'Aspire' && pl && pl.question){
-    h += '<section class="tka-b"><div class="tka-bh">★ Stretch · one detail changes</div><div class="tka-two"><div><b>Version 1.</b> ' + esc(pl.before) + '</div><div><b>Version 2.</b> ' + esc(pl.after) + '</div></div><p class="tka-do">' + esc(pl.question) + '</p>' + lines(3) + DONE + '</section>';
-  }
-  /* check + exit */
-  h += '<h2>Check · on your own</h2><section class="tka-b"><div class="tka-bh">' + (f.vis ? '◇ Choose · ' : '') + 'A fresh question</div><h3>' + esc(PP.checkPrompt) + '</h3><ul>';
-  (PP.checkOpts || []).forEach(function(c){ var m = /^([A-D1-4])\s*·\s*([\s\S]+)$/.exec(c); h += '<li>' + (m ? '<b>' + m[1] + '</b> ' + esc(m[2]) : esc(c)) + '</li>'; });
-  h += '</ul><p>My choice: ____ because</p>' + lines(1) + DONE + '</section>';
-  h += '<h2>Exit · on your own</h2><section class="tka-b"><div class="tka-bh">' + (f.vis ? '✎ Write · ' : '') + 'A new case</div><h3>' + esc(PP.exitPrompt) + '</h3>' + lines(2);
-  if (PP.exitPartB && !(f.few && t === 'Supported')) h += '<p><b>' + esc(PP.exitPartB) + '</b></p>' + lines(2);
-  h += DONE + '</section>';
-  h += '<section class="tka-b"><div class="tka-bh">How did I do?</div>';
-  (CFG.sc || []).forEach(function(s){ h += '<p>' + BX + esc(s) + '</p>'; });
-  var vo = PP.voiceOpts || CFG.voiceOpts || [];
-  if (vo.length) h += '<p style="margin-top:2mm"><b>Next lesson I would like to start with:</b> ' + vo.map(function(v){ return BX + esc(v); }).join(' ') + ' ' + BX + 'Pass</p>';
-  h += '<p style="margin-top:3mm"><b>Adult:</b> You did ______________________ independently. Next, ______________________.</p>';
-  h += '<p class="tka-tk">Help level:' + BX + 'I (on my own)' + BX + 'Hint' + BX + 'WS (with support) &nbsp; Date: __________</p></section></div>';
-  var np = (h.match(/<h2>/g) || []).length, pi = 0;
-  return h.replace(/<h2>/g, function(){ pi++; return '<h2><span class="tka-pt">Part ' + pi + ' of ' + np + '</span> '; });
-}
-function buildPacks(){ return people().map(packFor).join(''); }
-function paginate(paper, duplex){
-  var LIM = 269 * 96 / 25.4, stats = [];
-  Array.prototype.slice.call(paper.querySelectorAll('.tka-pk')).forEach(function(pk){
-    var kids = Array.prototype.slice.call(pk.children), units = [], k = 0;
-    while (k < kids.length){ var u = [kids[k]]; if (kids[k].tagName === 'H2' && kids[k + 1]) u.push(kids[++k]); units.push(u); k++; }
-    var sized = units.map(function(u, ix){
-      var a = u[0].getBoundingClientRect(), b = u[u.length - 1].getBoundingClientRect(), nx = units[ix + 1];
-      var mb = parseFloat(getComputedStyle(u[u.length - 1]).marginBottom) || 0;
-      return { u: u, h: nx ? Math.max(nx[0].getBoundingClientRect().top - a.top, b.bottom - a.top) + 1 : b.bottom - a.top + mb };
-    });
-    var no = pk.querySelector('.tka-no'), ttl = pk.querySelector('h1'), label = no ? no.textContent : '', title = ttl ? ttl.textContent : '';
-    var pages = [], cur = null, y = 0, tall = 0;
-    function open(){ cur = document.createElement('div'); cur.className = pk.className + ' tka-pg'; pages.push(cur); y = 0;
-      if (pages.length > 1){ var c = document.createElement('div'); c.className = 'tka-cont'; c.innerHTML = '<span>' + esc(title) + '</span><span><b>' + esc(label) + '</b> · page ' + pages.length + '</span>'; cur.appendChild(c); y = 30; } }
-    open();
-    sized.forEach(function(s){
-      if (s.h > LIM) tall++;
-      if (y > 0 && (y + s.h > LIM || s.u[0].classList.contains('tka-brk')) && cur.children.length > (pages.length > 1 ? 1 : 0)) open();
-      s.u.forEach(function(el){ cur.appendChild(el); }); y += s.h;
-    });
-    if (duplex && pages.length % 2){ var bl = document.createElement('div'); bl.className = pk.className + ' tka-pg tka-blank'; pages.push(bl); }
-    pages.forEach(function(pgEl){ pk.parentNode.insertBefore(pgEl, pk); });
-    pk.parentNode.removeChild(pk);
-    stats.push({ pages: pages.length, tall: tall });
-  });
-  paginate.stats = stats; return stats;
-}
-function printPacks(html){
-  var old = $('tka-frame'); if (old) old.parentNode.removeChild(old);
-  var css = ''; Array.prototype.forEach.call(document.querySelectorAll('style'), function(s){ if (s.textContent.indexOf('#tka-paper .tka-pk') >= 0) css = s.textContent; });
-  var fr = document.createElement('iframe'); fr.id = 'tka-frame'; fr.setAttribute('aria-hidden', 'true'); fr.setAttribute('tabindex', '-1');
-  fr.setAttribute('style', 'position:fixed;left:-10000px;top:0;width:190mm;height:400px;border:0');
-  document.body.appendChild(fr);
-  var d = fr.contentDocument; d.open();
-  d.write('<!doctype html><html><head><meta charset="utf-8"><title>Take-along packs</title><style>@page{size:A4 portrait;margin:10mm}html,body{margin:0;padding:0;background:#fff}' + css + '#tka-paper{display:block!important}</style></head><body><div id="tka-paper">' + html + '</div></body></html>');
-  d.close();
-  paginate(d.getElementById('tka-paper'), $('tkaDuplex').checked);
-  if (window.__mbmAaaNoPrint) return;
-  var w = fr.contentWindow; w.focus();
-  w.addEventListener('afterprint', function(){ setTimeout(function(){ if (fr.parentNode) fr.parentNode.removeChild(fr); }, 500); });
-  w.print();
-}
-function packMsg(){
-  var m = $('tkaMsg'), n = profiles() ? mine().length : 0;
-  if (!n){ m.textContent = (profiles() ? 'No ' + CFG.pathway + ' pupils found in the saved settings.' : 'No saved pupil settings found on this device.') + ' Class copies will print, or choose your settings file.'; $('tkaMine').disabled = true; document.querySelector('input[name="tkaWho"][value="class"]').checked = true; }
-  else { $('tkaMine').disabled = false; m.textContent = 'Settings found for ' + n + ' ' + CFG.pathway + ' pupils. "My pupils" prints one pack per pupil number with their starters, word bank, visual steps, enlarged print and tint where set. Nothing leaves this device.'; }
-}
-var pack = $('tkaPack');
-function openPack(){
-  store.saved = null;
-  try { store.saved = JSON.parse(localStorage.getItem('mbm_pupil_profile_v1') || 'null'); } catch (err) { store.saved = null; }
-  packMsg(); if (!$('tkaMine').disabled) $('tkaMine').checked = true;
-  pack.showModal();
-}
-$('tkaFile').addEventListener('change', function(e){
-  var fl = e.target.files && e.target.files[0]; if (!fl) return;
-  var r = new FileReader();
-  r.onload = function(){ try { store.file = JSON.parse(r.result); } catch (err) { store.file = null; $('tkaMsg').textContent = 'That file could not be read as pupil settings.'; return; } packMsg(); if (!$('tkaMine').disabled) $('tkaMine').checked = true; };
-  r.readAsText(fl);
-});
-$('tkaPackClose').addEventListener('click', function(){ pack.close(); });
-$('tkaPackGo').addEventListener('click', function(){
-  var html = buildPacks();
-  if (!html){ $('tkaMsg').textContent = 'Nothing to print: set at least one class copy.'; return; }
-  pack.close(); printPacks(html);
-});
 function topBtn(id, text, title, after){
   var b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'tbtn'; b.textContent = text; b.title = title;
   var a = $(after); if (a && a.parentNode) a.parentNode.insertBefore(b, a.nextSibling); else document.body.insertBefore(b, document.body.firstChild);
   return b;
 }
-topBtn('tkaPackBtn', 'Take-along packs', 'The whole lesson on one or two sheets per pupil, fitted to their settings', 'packsTopBtn').className = 'tbtn accent-btn';
-$('tkaPackBtn').addEventListener('click', openPack);
-
 /* ---------- 2. board fit: one part at a time ---------- */
 var FIT = true, pageOf = {};
 function sec(){ return document.querySelector('section.screen.on'); }
@@ -2353,7 +1841,7 @@ $('tkaPaceOff').addEventListener('click', function(){ endAt = null; paceBtn.remo
 $('tkaPaceClose').addEventListener('click', function(){ $('tkaPace').close(); });
 setInterval(pace, 15000);
 
-window.__mbmThu = { paperDoc: function(){ var f = $('tka-frame'); return f ? f.contentDocument : null; }, pageStats: function(){ return paginate.stats; }, people: people, store: store, packMsg: packMsg, layout: layout, setEnd: function(d){ endAt = d; pace(); }, fit: function(v){ FIT = v; layout(); } };
+window.__mbmThu = { layout: layout, setEnd: function(d){ endAt = d; pace(); }, fit: function(v){ FIT = v; layout(); } };
 stageChanged();
 window.addEventListener('load', function(){ later(); });
 })();
@@ -2384,8 +1872,8 @@ window.addEventListener('load', function(){ later(); });
 #gdDlg .gd-x{float:right}
 @media print{#gdDlg{display:none!important}}
 </style>
-<script type="application/json" id="mbm-guide-data">{"shared": [{"t": "Investigate food miles, 3-course setting or 5-day lunch budget data", "do": "Check packet country-of-origin distances, 3-course outside-in cutlery positions, or 5-day packed-lunch costs against the £10.00 cap.", "ck": "Origins ordered nearest to furthest, cutlery checked outside-in with blades in, or lunch sum verified."}, {"t": "Plan your real change or quality check (plus kindness or qualities note)", "do": "Set out 5 food labels + private qualities card (Bronze), 3-course table + carbon/kindness plan (Silver), or food-waste + 5-lunch budget plan (Gold).", "ck": "Practical work, realistic swap or 3 changes, and companion note ready."}, {"t": "Do your challenge: complete your Challenge sheet", "do": "Get your Challenge sheet signed for work seen today, count confirmed ticks towards 10 of 14 on the tracker, pick two next challenges, and mark your send-home list.", "ck": "Challenge sheet signed, tracker updated towards 10 of 14, two next picks and send-home list marked."}], "hard": [["Food miles & 5-lunch budget sums", "Separate origin from packer and price 5 lunches under a £10.00 cap."], ["3-course setting & 10-of-14 tracker", "Place 3-course cutlery outside-in and count confirmed ticks towards 10."], ["Carbon, waste & send-home plans", "Name 3 realistic waste/carbon cuts and pick 1 send-home challenge."]], "chain": ["Why must food-miles lists use the country of origin rather than the packing warehouse address?", "How does the outside-in rule and inward knife-blade rule guide a guest through a three-course meal?", "How do you adjust a 5-day packed-lunch shopping list cleanly if your first total exceeds the weekly budget cap?", "Why do we count each distinct confirmed challenge once towards 10 of 14 while keeping 1-week home trials marked pending?"], "one": ["Ask: 'Where do forks, knives, starter cutlery, dessert spoon, and glass go?' Good answer: forks left, knives right blades in, starter outside, dessert above plate, glass above knives.", "Ask: 'If you have 7 confirmed ticks and finish 1 new challenge today, how many more reach 10?' Good answer: 8 confirmed, so 2 more needed."], "flex": ["Blue circle: use if stuck on packet origins or cutlery sides. Move to orange square once nearest-to-furthest or outside-in is secure.", "Orange square: standard. Ensure private qualities cards (Bronze 12) and tracker rows are checked discreetly.", "Purple cross: fluent. Push exact 5-lunch cost swaps and full 10-of-14 tracker reconciliation."], "gen": ["Kit out: clean empty food packets + distance sheet, 3-course table kit (blunt cutlery; adult checks glass), £10 price cards, private qualities cards, Challenge sheets, send-home lists.", "SAFETY & PRIVACY: clean empty packs only (no eating/tasting); table photos show setting ONLY (no faces); qualities, home budgets & tracker rows stay private.", "Frame A on the board = blue circle card, B = orange square, C = purple cross. Hand out one card by shape (late = green hexagon).", "Sign Challenge sheets for work seen today; in final 10 min update private tracker rows towards 10 of 14, agree 2 next picks, and issue marked send-home lists."], "spec": ["Blue circle card: order 5 food packets nearest to furthest + 1 swap, complete private 3-quality card, review tracker.", "Orange square card: lay 3-course table (setting-only photo) + 3 carbon cuts / witnessed kindness act, review tracker.", "Purple cross card: write 3 food-waste fixes + priced 5-lunch shopping list within the £10.00 cap, reconcile tracker + send-home list.", "Green hexagon card (late): read Watch aloud, complete practical sheet check, then count ticks towards 10 + send-home list."], "ws1": ["frame", "word bank", "distance/price card", "adult glass check"], "ws2": ["starters", "setting diagram", "private check-in", "send-home menu"], "teacher": "Evidence this lesson leaves: Challenge sheet signed + food-miles/private card (Bronze), 3-course table photo/carbon/kindness plan (Silver), or waste/5-lunch budget plan (Gold) + tracker updated (2 next picks + send-home list).", "show": ["comparison chart", "table", "short paragraph"]}</script>
-<dialog id="gdDlg" aria-label="Adaptive guide for staff"></dialog>
+<script type="application/json" id="mbm-guide-data">{"shared":[{"t":"Investigate food miles, 3-course setting or 5-day lunch budget data","do":"Check packet country-of-origin distances, 3-course outside-in cutlery positions, or 5-day packed-lunch costs against the £10.00 cap.","ck":"Origins ordered nearest to furthest, cutlery checked outside-in with blades in, or lunch sum verified."},{"t":"Plan your real change or quality check (plus kindness or qualities note)","do":"Set out 5 food labels + private qualities card (Bronze), 3-course table + carbon/kindness plan (Silver), or food-waste + 5-lunch budget plan (Gold).","ck":"Practical work, realistic swap or 3 changes, and companion note ready."},{"t":"Do your challenge: complete your Challenge sheet","do":"Get your Challenge sheet signed for work seen today, count confirmed ticks towards 10 of 14 on the tracker, pick two next challenges, and mark your send-home list.","ck":"Challenge sheet signed, tracker updated towards 10 of 14, two next picks and send-home list marked."}],"hard":[["Food miles & 5-lunch budget sums","Separate origin from packer and price 5 lunches under a £10.00 cap."],["3-course setting & 10-of-14 tracker","Place 3-course cutlery outside-in and count confirmed ticks towards 10."],["Carbon, waste & send-home plans","Name 3 realistic waste/carbon cuts and pick 1 send-home challenge."]]}</script>
+
 <script>
 (function(){
   'use strict';
@@ -2449,36 +1937,116 @@ window.addEventListener('load', function(){ later(); });
 
   /* 3 · (Arrival loop removed: pupil voice runs at the end of the lesson, with the check for understanding.) */
 
-  /* 4 · Guide button for staff: allocation, question chain, one-to-one checks, records. */
-  var tools = document.querySelector('.top-tools'), dlg = $('gdDlg');
-  if (tools && dlg && dlg.showModal){
-    var btn = document.createElement('button'); btn.id = 'gdBtn'; btn.className = 'tbtn'; btn.textContent = 'Guide'; btn.title = 'Staff: who gets which card, question chain, records';
-    tools.insertBefore(btn, $('clearAll'));
-    var N3 = ['Supported', 'Guided', 'Independent'], nm = function(s){ return s.replace(/\b([Cc])ard ([123])\b/g, function(m, c, n){ return (c === 'C' ? 'The ' : 'the ') + N3[n - 1] + ' card'; }); };
-    var adapt = 'Student Adaptations\nGeneral: ' + G.gen.join(' ') + '\n' + G.spec.map(function(x, i){ return 'Student ' + 'ABCD'.charAt(i) + ': ' + x; }).join('\n') + '\nHow each pupil shows the skill (teacher choice): ' + (G.show || []).join(' / ') + '\nAction taken on confidence check (RAG): ';
-    var d = '<button class="gd-x" data-gdclose>Close</button><h2>Adaptive guide · staff only (freeze or blank the board first)</h2>'
-      + '<h3>Cards: one each, their own task, same outcome</h3><p style="margin:0"><b>Supported</b> = blue circle · <b>Guided</b> = orange square · <b>Independent</b> = purple plus · green hexagon = short sequence. The board shows the one shared task; the card sets how each pupil gets there.</p><p style="margin:6px 0 0">' + nm(esc(G.teacher)) + '</p>'
-      + '<h3>Flex during the lesson</h3><ul>' + G.flex.map(function(x){ return '<li>' + nm(esc(x)) + '</li>'; }).join('') + '</ul>'
-      + '<h3>Question chain (one skill, building)</h3><ol>' + G.chain.slice(0, 3).map(function(x, i){ return '<li class="gd-q' + (i ? '' : ' show') + '">' + esc(x) + '</li>'; }).join('') + '</ol>'
-      + '<div class="gd-land">Secure sounds like: ' + esc(G.chain[3]) + '</div><button data-gdnext>Next question</button>'
-      + '<h3>One-to-one checks (note who, in the weekly plan)</h3><ul>' + G.one.map(function(x){ return '<li>' + esc(x.charAt(0).toUpperCase() + x.slice(1)) + '</li>'; }).join('') + '</ul>'
-      + '<h3>In books</h3><p style="margin:0">Write WS plus what the support was. Supported card: ' + esc(G.ws1.join(', ')) + '. Guided card: ' + esc(G.ws2.join(', ')) + '. Independent card, no support used: write I. Spoken answers go in your records, marked independent or with support.</p>'
-      + '<h3>How pupils show the skill (your choice, as an adaptation)</h3><p style="margin:0">Tick one on each card before you give it out: ' + esc((G.show || []).join(' · ')) + '</p>'
-      + '<h3>Weekly plan block (copy)</h3><textarea readonly>' + esc(adapt) + '</textarea>';
-    dlg.innerHTML = d;
-    btn.addEventListener('click', function(){ dlg.querySelectorAll('.gd-q').forEach(function(q, i){ q.classList.toggle('show', i === 0); }); dlg.querySelector('.gd-land').classList.remove('show'); dlg.showModal(); });
-    dlg.addEventListener('click', function(e){
-      if (e.target.closest('[data-gdclose]')) dlg.close();
-      if (e.target.closest('[data-gdnext]')){
-        var hid = dlg.querySelector('.gd-q:not(.show)');
-        if (hid) hid.classList.add('show'); else dlg.querySelector('.gd-land').classList.add('show');
-      }
-    });
-  }
-})();
+  })();
 </script>
 <!-- mbm-guide END -->
 
-<script defer src="/Lessons/assets/catalogue/lesson-navigation.js"></script>
+<script>if (location.protocol==='https:' && ['madebymatt.uk','www.madebymatt.uk'].includes(location.hostname)){const catalog=document.createElement('script');catalog.src='/Lessons/assets/catalogue/lesson-navigation.js';document.head.append(catalog);}</script>
+<dialog class="noprint" id="minute" aria-labelledby="mqask" data-mode="b" data-detail="Point to the next piece of evidence that could move a started task forward.">
+<div class="mqback"><strong><small>First minute</small><span>Food, planet and table + my progress</span></strong><button type="button" id="mqclose">Open board →</button></div>
+<div class="mqbody">
+<div class="mqleft"><svg viewBox="0 0 230 164" aria-hidden="true" stroke="#153c4b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="114" cy="146" rx="94" ry="9" fill="#bddccd" stroke="none"/><rect x="55" y="28" width="118" height="123" rx="12" fill="#fffdf3"/><rect x="85" y="16" width="58" height="24" rx="6" fill="#ffcb69"/><path d="M74 65l7 8 13-16m10 9h44M74 94l7 8 13-16m10 9h44M74 123l7 8 13-16m10 9h25" fill="none"/><circle cx="167" cy="116" r="31" fill="#4cae97"/><path d="M167 97l6 13 14 2-10 10 2 13-12-6-13 6 3-13-10-10 14-2z" fill="#ffcb69"/></svg><small>Challenge · Week 6</small><strong>Start small</strong><p>Point, tap or sketch. You can work quietly.</p></div>
+<div class="mqwork"><div class="mqkind">Choose one</div><h2 tabindex="-1" autofocus id="mqask">A record has eight completed challenges and two started. How many are complete?</h2>
+<div class="mqoptions"><button type="button" class="mqoption" data-slot="a" aria-pressed="false"><span class="mqletter" aria-hidden="true">A</span><span>Ten</span></button><button type="button" class="mqoption" data-slot="b" aria-pressed="false"><span class="mqletter" aria-hidden="true">B</span><span>Eight</span></button></div>
+<p hidden class="mqhint" id="mqhint">Count signed-off work separately from work in progress.</p><p role="status" aria-live="polite" class="mqfeed" id="mqfeed" hidden></p>
+<div class="mqcontrols"><button type="button" id="mqclue" aria-expanded="false" aria-controls="mqhint">Clue</button><button type="button" id="mqundo" hidden>Undo</button><button type="button" id="mqagain" hidden>Start again</button><button type="button" class="mqnext" id="mqnext">Open board →</button></div>
+</div></div></dialog>
+<script>(function () {
+'use strict';
+const el = id => document.getElementById(id);
+const dialog = el('minute');
+if (!dialog || typeof dialog.showModal !== 'function') {
+  el('mstart').hidden=true;
+  el('mtools').hidden=true;
+  el('mqbar').classList.remove('mcollapsed');
+  return;
+}
+const mode = dialog.dataset.mode;
+const buttons = Array.from(dialog.querySelectorAll('.mqoption'));
+const feed = el('mqfeed'), hint = el('mqhint'), clue=el('mqclue'), undo=el('mqundo'), next=el('mqnext');
+const again=el('mqagain');
+const selected=[];
+const label = b => b.querySelector('.mqletter');
+const done = dialog.dataset.detail;
+const mark = (b,on) => b.setAttribute('aria-pressed',String(on));
+function reveal(node) {
+ if (node.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom-10) node.scrollIntoView({block:'nearest'});
+}
+function say(text, retry){
+ feed.hidden=!text;
+ feed.dataset.ask=retry?'yes':'no';
+ feed.textContent=text;
+ if(text)reveal(feed);
+}
+function sequence(){
+ buttons.forEach((b)=>{
+   const i=selected.indexOf(b);
+   label(b).textContent= i===-1?'·':String(i+1);
+   mark(b,i!==-1);
+   b.setAttribute('aria-label',(i===-1?'Choose ':('Step '+(i+1)+'. '))+b.lastElementChild.textContent);
+ });
+ undo.disabled=selected.length===0;
+ if(selected.length===buttons.length){
+   const correct=selected.every((b,i)=>Number(b.dataset.slot)===i);
+   if(correct){
+    const focused=document.activeElement;
+    selected.forEach(b=>b.parentElement.append(b));
+    if(buttons.includes(focused))focused.focus({preventScroll:true});
+    say(done);
+   }
+   else {
+    const same = selected.findIndex((b,i)=>Number(b.dataset.slot)!==i);
+    say((same>0?'Keep the first step. Check what comes next. ':'Look again at which step comes first. ')+hint.textContent+' Undo a step or start again.',true);
+   }
+ } else { say(''); }
+}
+function toggleClue(on) {
+ hint.hidden=!on; clue.setAttribute('aria-expanded',String(on));
+ clue.textContent=on?'Hide clue':'Clue';
+ if(on)reveal(hint);
+}
+function clear() {
+ selected.length=0;
+ toggleClue(false);
+ if(mode==='order'){buttons.forEach(b=>b.parentElement.append(b));sequence();}
+ else { buttons.forEach(b=>mark(b,false)); say(''); }
+ if(mode==='do')next.textContent='Check my idea';
+}
+function open(){
+ if(dialog.open)return;
+ clear();dialog.showModal();dialog.scrollTop=0;
+}
+el('mstart').onclick=open;
+el('mqclose').onclick=()=>dialog.close();
+dialog.addEventListener('close',()=>{clear();});
+dialog.addEventListener('keydown',e=>e.stopPropagation());
+clue.onclick=()=>toggleClue(hint.hidden);
+buttons.forEach(b=>{
+ b.onclick=function(){
+   if(mode==='order'){
+    if(selected.includes(b))selected.splice(selected.indexOf(b));
+    else selected.push(b);
+    sequence();
+   } else {
+    buttons.forEach(x=>mark(x,x===b));
+    if(mode==='both' || b.dataset.slot===mode)say(done);
+    else {toggleClue(false);say(hint.textContent+' Take another look.',true);}
+   }
+ };
+});
+undo.onclick=()=>{selected.pop();sequence();};
+again.onclick=()=>{clear();buttons[0]?.focus({preventScroll:true});dialog.scrollTop=0;};
+next.onclick=()=>{
+ if(mode==='do' && feed.hidden) {say(done);next.textContent='Open board →';reveal(next);return;}
+ dialog.close();
+};
+el('mtools').onclick=()=>{
+ const off=el('mqbar').classList.toggle('mcollapsed');
+ el('mtools').setAttribute('aria-expanded',String(!off));
+ el('mtools').textContent=off?'Tools':'Hide tools';
+};
+el('clearAll')?.addEventListener('click',clear);
+if(location.hash==='#first-minute')open();
+})();</script>
 </body>
 </html>

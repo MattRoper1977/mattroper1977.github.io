@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self' about:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
@@ -386,7 +386,79 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
 
 <style id="mbm-public">#nsTopBtn,#packsTopBtn,#playbookBtn{display:none!important}#allLessons,.topbar a.pdfLink{color:inherit;text-decoration:none}.topbar a.pdfLink{display:inline-flex;align-items:center}</style>
 <style id="mbm-public-w3">#tkaPackBtn,#teachBtn,#gdBtn{display:none!important}</style>
-</head>
+<style>/* The first minute is part of Arrival. */
+.mstart,.mtools{background:#ffe09a;color:#162936;border:1px solid #ffe09a;border-radius:9px;min-height:36px;padding:6px 13px;font:700 15px/1.25 system-ui;cursor:pointer;white-space:nowrap}
+.mtools{display:none;background:#294652;border-color:#74909d;color:white}
+body:has(#minute[open]){overflow:hidden!important}
+#minute{--qm:#075d54;--qd:#102f3d;--ql:#dff0e7;--qs:#b2c8c4;box-sizing:border-box;position:fixed;inset:0;width:min(1120px,96vw);height:fit-content;max-height:94vh;max-height:94dvh;margin:auto;border:none;border-radius:24px;padding:0;background:var(--paper,#fffefa);color:var(--qd);font:500 clamp(17px,1.34vw,24px)/1.4 system-ui,sans-serif;text-align:left;box-shadow:0 22px 68px #00141f55;overflow:auto;overscroll-behavior:contain}
+#minute::backdrop{background:rgb(9 32 43 / .86)}
+#minute *{box-sizing:border-box}
+#minute [hidden]{display:none!important}
+#minute p,#minute h2{margin:0;text-transform:none;max-width:none;color:inherit}
+#minute button,.mstart,.mtools{touch-action:manipulation}
+#minute button{cursor:pointer;font:inherit;font-weight:700;line-height:1.27;text-transform:none;letter-spacing:normal;white-space:normal;border:1.5px solid var(--qs);padding:.7em 1em;border-radius:13px;color:var(--qd);background:var(--paper,#fffefa);box-shadow:none;min-height:46px;text-align:left}
+#minute button:hover{border-color:var(--qm);box-shadow:inset 0 0 0 1px var(--qm)}
+#minute button:focus-visible,header.topbar .mstart:focus-visible,header.topbar .mtools:focus-visible{outline:4px solid #de7b24;outline-offset:3px}
+#minute .mqback{position:sticky;top:0;z-index:3;padding:.72em 1.45em;display:flex;align-items:center;gap:1em;background:#112f3c;color:white;justify-content:space-between}
+#minute .mqback strong{font-size:.9em;display:flex;align-items:center;gap:.65em;min-width:0}
+#minute .mqback small{color:#ffdf98;white-space:nowrap;font-size:.92em;letter-spacing:.08em;text-transform:uppercase}
+#minute .mqback span{font-size:1em;font-weight:550;border-left:1px solid #98b2af;padding-left:.78em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#minute .mqback button{min-width:max-content;background:#214954;color:white;border-color:#769196;font-size:.91em;min-height:42px}
+#minute .mqbody{display:grid;grid-template-columns:30% 1fr}
+#minute .mqleft{display:flex;flex-direction:column;align-items:start;justify-content:center;background:var(--ql);padding:1.3em 1.5em;gap:.68em}
+#minute .mqleft>svg{width:100%;height:auto;max-height:230px;align-self:center}
+#minute .mqleft strong{font-size:1.1em;font-weight:800;line-height:1.18}
+#minute .mqleft p{font-size:.96em;line-height:1.42}
+#minute .mqleft small{font-size:.74em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--qm)}
+#minute .mqwork{padding:clamp(17px,2.5vw,37px);display:flex;min-width:0;flex-direction:column;align-items:stretch;gap:1.05em;justify-content:center}
+#minute .mqkind{font-size:.78em;letter-spacing:.12em;font-weight:800;text-transform:uppercase;color:var(--qm)}
+#minute h2{font-size:clamp(25px,2.35vw,39px);line-height:1.2;letter-spacing:-.028em;font-weight:760}
+#minute .mqoptions{display:flex;gap:.55em;flex-direction:column}
+#minute .mqoption{display:flex;align-items:center;gap:.76em;flex:1 1 auto;min-width:0;font-size:1.1em;padding:.56em .78em}
+#minute .mqletter{flex:0 0 1.88em;display:inline-grid;place-items:center;margin:0;height:1.88em;background:#e6efef;border-radius:9px;color:#143e49;font-weight:800;font-size:.9em}
+#minute .mqoption[aria-pressed=true]{background:#e6f3ec;color:#123d39;border-color:#107566;box-shadow:inset 0 0 0 1px #107566}
+#minute .mqoption[aria-pressed=true] .mqletter{background:#0c6057;color:white}
+#minute .mqhint,#minute .mqfeed{border-left:4px solid #128070;border-radius:4px 12px 12px 4px;padding:.65em .9em;background:#e4f3ef;line-height:1.4}
+#minute .mqhint,#minute .mqfeed[data-ask=yes]{border-color:#c07712;background:#fff3d8}
+#minute .mqstep{display:flex;align-items:baseline;gap:.7em;font-size:1.12em;padding:.7em .88em;border:1px solid #bacdc8;border-radius:14px;font-weight:600}
+#minute .mqcontrols{display:flex;align-items:center;gap:.45em;flex-wrap:wrap}
+#minute .mqcontrols button{font-size:.9em;padding:.68em .9em}
+#minute button.mqnext{background:var(--qm);color:#fff;border-color:var(--qm);margin-left:auto}
+#minute .mqcontrols button[aria-expanded=true]{color:#654315;background:#fff3d8;border-color:#c07712}
+#minute .mqcontrols button:disabled{opacity:.55;cursor:default}
+#minute .mqback button:hover{background:#345c66}
+#minute .mqcontrols .mqnext:hover{background:#16483f}
+#minute .mqcolour{width:2.3em;height:1.4em;flex-shrink:0;border-radius:6px;border:1px solid #132e3873;margin-left:auto}
+@media(min-width:1650px){#minute{width:min(1450px,93vw)}}
+@media(max-width:850px){
+#minute{width:96vw;max-height:96dvh;border-radius:17px;font-size:16px}
+#minute .mqback{padding:.7em .9em;gap:.6em}
+#minute .mqback strong{font-size:.8em}
+#minute .mqback span{display:none}
+#minute .mqback button{min-height:42px;font-size:.92em}
+#minute .mqbody{grid-template-columns:1fr}
+#minute .mqleft{display:grid;grid-template-columns:80px minmax(0,1fr);align-content:center;justify-content:start;padding:.6em 1em;column-gap:.95em;row-gap:.1em}
+#minute .mqleft>svg{grid-row:1/4;width:80px;max-height:80px}
+#minute .mqleft p{font-size:.88em}
+#minute .mqleft strong{font-size:1em}
+#minute .mqleft small{font-size:.68em}
+#minute .mqwork{gap:.78em}
+#minute .mqoption,#minute .mqstep{font-size:1.025em}
+#minute .mqcontrols button{font-size:.9em}
+}
+@media(max-width:760px){
+header.topbar .mtools{display:inline-flex;align-items:center;min-height:40px}
+header.topbar .top-tools.mcollapsed{display:none!important}
+header.topbar .mstart{margin-left:auto;min-height:40px}
+header.topbar .brand{display:none}
+header.topbar{gap:6px}
+header.topbar .ttl-wrap{order:3}
+header.topbar .top-tools{order:4}
+header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:14px;padding:6px 8px}
+}
+@media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
+@media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
+@media print{#minute,.mtools,.mstart{display:none!important}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -397,16 +469,15 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
     <span class="ttl">Speak, sign and perform</span>
     <span class="meta">Challenge award · All pathways · Spring 1 · Week 4</span>
   </div>
-  <div class="top-tools">
+  <button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
+  <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Temporary typing pad visible on this screen">Type pad</button>
     <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
-    <button id="packsTopBtn" class="tbtn accent-btn" title="Choose a task card, adjust its layout and print">Pupil Packs</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
-    <button id="teachBtn" class="tbtn" title="Show or hide inline teacher cues (T)">Teacher</button>
-    <button id="playbookBtn" class="tbtn" title="40-min plan, Prompt Ladder, Adaptive Playbook &amp; Run Sheet">Playbook</button>
     <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
@@ -505,7 +576,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
       <div class="book-frame"><b>✎ In your book (frame only)</b>A clear pause helps the audience ___, and expression or signing space shows ___.</div>
       <div class="stretch-box" id="arrPlusBox"><b>★+ Next Step+ early-finisher challenge:</b> Why must Bronze 10 British Sign Language fingerspelling and phrases be witnessed live by an adult rather than saved as an audio file?</div>
       <div class="late-tip">↪ <b>Arrived late?</b> Ask an adult for your short-sequence card.</div>
-      <div class="teach-note teach-only"><b>Teacher:</b> Preview W04&#x27;s three challenges (Bronze BSL, Silver dramatic read-aloud, Gold book-free retell) + recap W03 needle/scissors safety. Frame A on the board = blue circle card, B = orange square, C = purple cross. Hand out one card by shape (late = green hexagon). Reveal at 4 min.</div>
     </div>
   </div>
 </section>
@@ -565,7 +635,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
         <div data-fshow="stFrame" data-ft="asp" hidden>Select A, B or C for Case S1 and explain why an audio recording works for Task 2 (Silver) yet cannot evidence Task 1 (Bronze BSL).</div>
       </div>
       <div class="late-tip">↪ <b>Just arrived?</b> Write the title, pick A, B or C on your own, and circle the deciding word.</div>
-      <div class="teach-note teach-only"><b>Teacher:</b> Read Case S1 (signed greeting + &#x27;The runaway mitten&#x27; line) aloud. Pupils vote A, B or C (or pass) silently, then compare all three.</div>
     </div>
   </div>
 </section>
@@ -605,7 +674,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
       </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Bronze BSL</button><button class="tab-btn" data-idotab="1">2 · Silver Read-Aloud</button><button class="tab-btn" data-idotab="2">3 · Gold Retell &amp; Rules</button><button class="tab-btn" data-idotab="3">4 · Model Fades</button></div>
       <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 1 · Model Bronze 10: BSL fingerspelling, greeting &amp; 5 everyday phrases</p><p style="margin:0 0 8px;">Using our staff-checked British Sign Language clip at Brackenlintel Story Room, how do we deliver a clear signed greeting, name, and short story?</p><div class="wo"><span class="wl">Reveal worked move</span><span class="wp">Tap or write with pen…</span><span class="wa">1. Alphabet &amp; five phrases: practise the BSL fingerspelling alphabet to spell your first name (or agreed initial in practice), then sign at least five everyday phrases: hello, my name is, please, thank you, and how are you.<br>2. Pace, pause &amp; signing space: face your viewer in good light, hold clear signing space in front of your chest, pause briefly between phrases so signs do not blur, and use facial expression (your face is part of the language).<br>3. Short signed song or story: learn the signs line by line from the checked clip, practise with a partner, and perform for a live adult witness (an audio file cannot show signs, and we never film pupils).</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Name all five everyday phrases: hello, my name is, please, thank you, how are you.</div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 2 · Model Silver 8: Dramatic story reading with voices &amp; pause marks</p><p style="margin:0 0 8px;">On our model dialogue (&#x27;Which path leads home?&#x27; asked Owl. &#x27;Follow the reeds by the pond!&#x27; squeaked Mouse), how do pause and voice changes make characters clear for a younger class?</p><div class="wo"><span class="wl">Reveal worked move</span><span class="wp">Tap or write with pen…</span><span class="wa">1. Choose distinct voices: list the characters first (steady deep Owl vs light brisk Mouse) so a younger listener immediately hears who is speaking.<br>2. Mark the script: draw a slash &#x27;/&#x27; where to pause between events or speakers, underline where to slow down at the exciting part, and note louder or softer moments.<br>3. Rehearse &amp; check: rehearse twice at steady comfortable volume right to the last word of each line, read live or record permitted school audio, and ask one listener what came through.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Why pause between speakers? A brief pause gives younger listeners time to picture the first event before the next voice starts.</div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 3 · Model Gold 8: Retelling without the book + strict audio-only rule</p><p style="margin:0 0 8px;">How do Gold storytellers remember a children&#x27;s story without the book, and what recording and privacy rules protect everyone in the room?</p><div class="wo"><span class="wl">Reveal worked move</span><span class="wp">Tap or write with pen…</span><span class="wa">1. Build a 5-part story map: read the story twice, then jot 5 map cues — beginning, problem, three big moments, and ending. Practise telling it from the map, then put both book and map away.<br>2. Add voices &amp; timed sound effects: retell in your own words, placing any short tune or sound effects (paper rustle for wind, two taps for a bird) BETWEEN spoken phrases so words are never drowned out.<br>3. Room safety &amp; access rule: recordings are AUDIO ONLY with permission, stay inside school, and are NEVER published. Anyone who prefers not to perform to the room may perform privately to one adult or record private school audio.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Confirm aloud: recordings are audio only, stay in school, and are never published.</div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 4 · Model fades (quick check before We do)</p><p style="margin:0 0 7px;">Cover Steps 1 to 3 and test each step before moving to We do.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Recite the 5 Bronze BSL phrases, Silver script-marking cues, and Gold&#x27;s 5-part story map.</li><li>Then compare pairs of rehearsal tries at Hazelcairn Story Desk in We do.</li></ul><div class="wo"><span class="wl">Bronze 10 BSL phrases &amp; space?</span><span class="wp">Tap or write with pen…</span><span class="wa">Fingerspell name + hello, my name is, please, thank you, how are you + short signed song/story; chest-high signing space + facial expression + live adult witness.</span></div><div class="wo"><span class="wl">Silver 8 read-aloud cues?</span><span class="wp">Tap or write with pen…</span><span class="wa">Distinct character voices, marked pauses and louder/softer cues, slow down at exciting part, rehearse twice, check with one listener.</span></div><div class="wo"><span class="wl">Gold 8 story map &amp; audio rule?</span><span class="wp">Tap or write with pen…</span><span class="wa">5-part map (beginning, problem, three big moments, ending) told without the book; audio only, stays in school, NEVER published.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Ready to test the separate We do case together.</div></div></div>
-      <div class="teach-note teach-only"><b>Teacher (misconception &amp; fade):</b> Keep I do brisk (5 min): model BSL chest signing space + facial expression + 5 phrases from checked clip, Silver pause marks &amp; voices, Gold 5-part story map without the book, and state clearly: AUDIO ONLY, STAYS IN SCHOOL, NEVER PUBLISHED.</div>
     </div>
   </div>
 </section>
@@ -643,7 +711,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
         <ol><li class="cur">Read the practice case carefully before deciding.</li><li class="dim">Show 1, 2 or 3 fingers (or Pass) together on 3-2-1.</li></ol>
       </div>
       <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">Pair 1</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">◆ Deciding clue</button></div><div class="wd-text">At Hazelcairn Desk, Try A signs &#x27;hello, my name is, please, thank you, how are you&#x27; facing sideways with hands by their waist and zero pauses. Try B faces the viewer, holds chest-high signing space, pauses cleanly between phrases, and uses facial expression. Which comparison is accurate?</div><div class="wd-clue" id="clue-wd1-0"><b>Spot the clue:</b> Deciding clue: check what a live BSL viewer needs to see clearly on both hands and face.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">1 · Try A is stronger because keeping hands low by the waist hides finger slips from the audience</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">2 · Try B is stronger because facing the viewer with chest signing space, steady pauses, and facial expression makes every sign readable</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">3 · Both tries are equal because an adult can check BSL later from an audio-only voice recording</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Pair 2</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">◆ Deciding clue</button></div><div class="wd-text">On the drama line &#x27;The wooden gate creaked open. &quot;Who is out there?&quot; whispered the fox,&#x27; Try A reads straight through in one fast monotone; Try B pauses after &#x27;open.&#x27;, slows down, and drops into a hushed fox voice. Why does Try B work better for a younger class?</div><div class="wd-clue" id="clue-wd1-1"><b>Spot the clue:</b> Deciding clue: listen for how the listener tells the gate opening apart from the fox speaking.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">1 · Try A works better because finishing the story as fast as possible leaves more time to pack away</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">2 · Both tries give the same result because younger listeners ignore pauses and character voices</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">3 · Try B works better because the pause separates the gate action and the hushed character voice signals the fox speaking</button></div><div class="wd-fb" id="fb-wd1-1"></div></div><div class="wd-item" id="wdi-wd1-2"><div class="wd-head"><span class="wd-code">Pair 3</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-2">◆ Deciding clue</button></div><div class="wd-text">For a Gold story retelling, Try A keeps the printed book propped open and shakes a loud tin continuously over the final sentence; Try B rehearses from a 5-part story map, closes the book, and taps twice cleanly in the gap between lines. Which choice meets Gold 8?</div><div class="wd-clue" id="clue-wd1-2"><b>Spot the clue:</b> Deciding clue: check Gold&#x27;s book-free rule and when sound effects help versus mask speech.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="0">1 · Try B meets Gold 8 because the story is retold in own words without the book and timed taps between lines keep every word audible</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="1">2 · Try A meets Gold 8 because louder continuous sound effects prove more effort even when words disappear</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="2">3 · Try A meets Gold 8 because reading word for word from an open book counts as retelling from memory</button></div><div class="wd-fb" id="fb-wd1-2"></div></div>
-      <div class="teach-note teach-only"><b>Teacher:</b> Compare Hazelcairn Pairs 1-3 together (BSL chest space, fox voice + pause, Gold book-free retell with gap-timed cues). Vote 1, 2 or 3 (or pass).</div>
     </div>
   </div>
 </section>
@@ -695,7 +762,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
           <div><b>3 · Check in</b><span>Quiet pause, Pass, or alternative task is always respected</span></div>
         </div>
       </div>
-      <div class="teach-note teach-only"><b>Teacher:</b> Run Clovercairn Repairs 1-2 (audio-only/live-witness rule; 5-part story map) and the 1-to-1 private performance hinge, then use the lantern Parallel Check if needed.</div>
     </div>
   </div>
 </section>
@@ -764,7 +830,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
           </div>
         </div>
       </div>
-      <div class="teach-note teach-only"><b>Teacher (28–33 min adaptive loop):</b> Practical time (My task): pupils finish Boxes 1-2 briskly, then perform Box 3 (&#x27;Do your challenge: complete your Challenge sheet&#x27;). Offer 1-to-1 adult witness or private school-only audio freely; never film or publish; sign Challenge sheets and tick tracker.</div>
     </div>
   </div>
 </section>
@@ -807,7 +872,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
       <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1</b> Shake the paper twice as hard right as the word &#x27;tin&#x27; starts so the rain sounds heavier.</div><div class="opt-why">✗ Louder rustling directly over &#x27;tin&#x27; hides the key word even more.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>2</b> Speak &#x27;Rain drummed softly on the tin roof&#x27; clearly first, pause, then bring in a short rain rustle after &#x27;roof&#x27;.</div><div class="opt-why">✓ Exact fit. Separating the spoken words from the sound effect keeps &#x27;tin&#x27; audible while preserving atmosphere.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3</b> Film a video of a tin roof on a personal mobile phone and post the link instead of recording audio.</div><div class="opt-why">✗ Filming and publishing break our strict audio-only, stays-in-school rule.</div></button></div>
       <div class="book-frame"><b>Depth check:</b> Contrast Option 1 and Option 2: sound effects belong in deliberate pauses between lines so spoken story details never get masked.</div>
       <div class="late-tip">↪ Everyone joins this hinge check, whichever box you reached in My task.</div>
-      <div class="teach-note teach-only"><b>Teacher:</b> Read Rowanplinth&#x27;s tin-roof rain-effect check aloud. Vote 1, 2 or 3 (or pass) together; confirm Option 2 (effect in pause after spoken line).</div>
     </div>
   </div>
 </section>
@@ -889,7 +953,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
         <label style="display:flex;gap:7px;align-items:flex-start;margin:4px 0;font-size:13.8px;cursor:pointer;"><input type="checkbox" data-sc="0" style="margin-top:3px;accent-color:var(--ok);width:16px;height:16px;"><span>Sign a British Sign Language greeting, fingerspelled first name, and five everyday phrases with clear chest signing space and facial expression</span></label><label style="display:flex;gap:7px;align-items:flex-start;margin:4px 0;font-size:13.8px;cursor:pointer;"><input type="checkbox" data-sc="1" style="margin-top:3px;accent-color:var(--ok);width:16px;height:16px;"><span>Read a once-upon-a-time story aloud with distinct character voices and pause marks, or retell a story without the book from a 5-part story map</span></label><label style="display:flex;gap:7px;align-items:flex-start;margin:4px 0;font-size:13.8px;cursor:pointer;"><input type="checkbox" data-sc="2" style="margin-top:3px;accent-color:var(--ok);width:16px;height:16px;"><span>Keep every school recording audio only and never published, and get my Bronze, Silver or Gold Challenge sheet signed by an adult witness</span></label>
       </div>
       <div class="late-tip">↪ Arrived late? List the 5 everyday BSL phrases and state our audio-only recording privacy rule.</div>
-      <div class="teach-note teach-only"><b>Teacher:</b> Pupils complete the unseen Brackenlintel sightline &amp; audio-privacy Exit check on their own, make one visible upgrade, and confirm Challenge sheets are signed.</div>
     </div>
   </div>
 </section>
@@ -904,74 +967,7 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
   <div class="dlg-body" id="aaaModalBody"></div>
 </dialog>
 
-<dialog id="ldPackDialog" class="noprint" aria-labelledby="ldPackTitle">
-  <div class="dlg-head">
-    <h2 id="ldPackTitle">Individual Pupil Packs &amp; Staff Print Studio</h2>
-    <button class="dlg-close" id="ldClosePack">Close ×</button>
-  </div>
-  <div class="pack-body">
-    <p style="margin:0 0 8px;">Each pupil pack prints the Quiet Start, their tailored Route Card, Individual Check &amp; Exit, and Fresh Check cards — adapted automatically for visual-stress tints, enlarged print, word banks, sentence starters, Now &amp; Next steps, and extra time.</p>
-    <fieldset>
-      <legend>Class copies (or load individual pupil profiles below)</legend>
-      <div class="ld-routes">
-        <label>◆ Card 1<input type="number" min="0" max="20" value="1" id="ldPackS"></label>
-        <label>▲ Card 2<input type="number" min="0" max="20" value="1" id="ldPackI"></label>
-        <label>★ Card 3<input type="number" min="0" max="20" value="1" id="ldPackA"></label>
-      </div>
-      <label><input id="ldPackLarge" type="checkbox"> Large print (all sheets)</label>
-      <label><input id="ldPackCatch" type="checkbox" checked> Include Quiet Desk Reference card</label>
-      <label><input id="ldPackPlus" type="checkbox"> Include ★+ Next Step Plus sheet in every pack</label>
-      <label><input id="ldDuplex" type="checkbox"> Double-sided duplex · start each pupil on a fresh sheet</label>
-    </fieldset>
-    <details>
-      <summary style="cursor:pointer;font-weight:800;color:var(--ac-dark);">Use saved individual pupil settings (mbm_pupil_profile_v1)</summary>
-      <p style="margin:6px 0;font-size:13.5px;">Loads individual adaptations (tints, Large print, Word bank, Sentence starters, Visual steps, One task at a time, Extra time, Catch-up) from this device or a local JSON file.</p>
-      <div class="ld-controls">
-        <button type="button" id="ldReadProfile">Read device settings</button>
-        <button type="button" id="ldPlainCards">Use class copies</button>
-      </div>
-      <label style="margin-top:6px;">Or upload profile file (.json)<input type="file" id="ldProfileFile" accept=".json,application/json"></label>
-      <div id="ldProfileNote" class="ld-status" role="status"></div>
-    </details>
-    <label for="ldProbeSelect" style="font-weight:750;margin-top:8px;">Fresh check card selection</label>
-    <select id="ldProbeSelect"><option value="all">All 4 fresh check cards on one sheet</option></select>
-    <p class="ld-status" id="ldPackSummary" aria-live="polite"></p>
-    <div class="ld-controls">
-      <button type="button" id="ldPrintCards" class="ld-primary">Print Pupil Packs</button>
-      <button type="button" id="ldPrintStart">Print Arrival &amp; Starter</button>
-      <button type="button" id="ldPrintPrompt">Print Quiet Reference</button>
-      <button type="button" id="ldPrintProof">Print Shared Bench</button>
-      <button type="button" id="ldPrintProbe">Print Fresh Checks</button>
-      <button type="button" id="ldPrintPlus">Print ★+ Next Step Plus</button>
-      <button type="button" id="ldPrintDesk">Print Individual Check</button>
-      <button type="button" id="ldPrintKey">Print 3-Page Staff Guide &amp; Matrix</button>
-    </div>
-  </div>
-</dialog>
-
-<div id="ldPrint" aria-hidden="true"></div>
-
-<div id="runsheet" aria-hidden="true">
-  <h1 style="margin:0 0 4px;">Speak, sign and perform · CHALLENGE_ALL_S1_W04</h1>
-  <p style="margin:0 0 8px;"><b>Challenge Workshop · Brackenlintel Story Room</b> · Challenge award · Date: ____ · Next</p>
-  <p style="margin:0 0 6px;"><b>Learning objective:</b> To perform clearly using steady pace, deliberate pauses, expression, or chest-high signing space, follow strict audio-only privacy rules, and complete a Bronze, Silver or Gold performance Challenge sheet.</p>
-  <p style="margin:0 0 8px;"><b>Rule on the board:</b> 1 · Face audience &amp; clear space → 2 · Pace + deliberate pause → 3 · Voices or facial expression → 4 · Test one cue with listener → 5 · Audio only (never published) → 6 · Sign Challenge sheet</p>
-  <p style="margin:0 0 8px;"><b>Timing:</b> 0-5m Arrive · 5-8m Starter · 8-13m I do · 13-17m We do 1 · 17-20m We do 2 · 20-33m My task · 33-36m Check · 36-40m Exit</p>
-  <h2 style="margin:10px 0 4px;font-size:13pt;">Stage Teacher Cues</h2>
-  <p><b>1 · Arrive (0–5m):</b> Preview W04&#x27;s three challenges (Bronze BSL, Silver dramatic read-aloud, Gold book-free retell) + recap W03 needle/scissors safety. Frame A on the board = blue circle card, B = orange square, C = purple cross. Hand out one card by shape (late = green hexagon). Reveal at 4 min.</p>
-  <p><b>2 · Starter (5–8m):</b> Read Case S1 (signed greeting + &#x27;The runaway mitten&#x27; line) aloud. Pupils vote A, B or C (or pass) silently, then compare all three.</p>
-  <p><b>3 · I do (8–13m):</b> Keep I do brisk (5 min): model BSL chest signing space + facial expression + 5 phrases from checked clip, Silver pause marks &amp; voices, Gold 5-part story map without the book, and state clearly: AUDIO ONLY, STAYS IN SCHOOL, NEVER PUBLISHED.</p>
-  <p><b>4 · We do (13–17m):</b> Compare Hazelcairn Pairs 1-3 together (BSL chest space, fox voice + pause, Gold book-free retell with gap-timed cues). Vote 1, 2 or 3 (or pass).</p>
-  <p><b>5 · We do 2 (17–20m):</b> Run Clovercairn Repairs 1-2 (audio-only/live-witness rule; 5-part story map) and the 1-to-1 private performance hinge, then use the lantern Parallel Check if needed.</p>
-  <p><b>6 · My task (20–33m):</b> Practical time (My task): pupils finish Boxes 1-2 briskly, then perform Box 3 (&#x27;Do your challenge: complete your Challenge sheet&#x27;). Offer 1-to-1 adult witness or private school-only audio freely; never film or publish; sign Challenge sheets and tick tracker.</p>
-  <p><b>7 · Check (33–36m):</b> Read Rowanplinth&#x27;s tin-roof rain-effect check aloud. Vote 1, 2 or 3 (or pass) together; confirm Option 2 (effect in pause after spoken line).</p>
-  <p><b>8 · Exit (36–40m):</b> Pupils complete the unseen Brackenlintel sightline &amp; audio-privacy Exit check on their own, make one visible upgrade, and confirm Challenge sheets are signed.</p>
-  <h2 style="margin:10px 0 4px;font-size:13pt;">Safety / Respect Protocol</h2>
-  <p>MANDATORY: Recordings are AUDIO ONLY with permission, stay in the restricted school area, and are NEVER published (no filming, photos, personal phones, or real full names). Bronze BSL signing requires a live adult witness. Any pupil may perform privately to one adult; Pass is always open.</p>
-  <p style="margin-top:8px;font-size:10pt;color:#485866;">Made by Matt</p>
-</div>
-
-<script id="aaa-cfg" type="application/json">{"code": "CHALLENGE_ALL_S1_W04", "title": "Speak, sign and perform", "world": "Challenge Workshop · Brackenlintel Story Room", "subject": "Challenge award", "pathway": "ALL", "slot": "Date: ____ · Next", "lo": "To perform clearly using steady pace, deliberate pauses, expression, or chest-high signing space, follow strict audio-only privacy rules, and complete a Bronze, Silver or Gold performance Challenge sheet.", "sc": ["Sign a British Sign Language greeting, fingerspelled first name, and five everyday phrases with clear chest signing space and facial expression", "Read a once-upon-a-time story aloud with distinct character voices and pause marks, or retell a story without the book from a 5-part story map", "Keep every school recording audio only and never published, and get my Bronze, Silver or Gold Challenge sheet signed by an adult witness"], "rule": "1 · Face audience & clear space → 2 · Pace + deliberate pause → 3 · Voices or facial expression → 4 · Test one cue with listener → 5 · Audio only (never published) → 6 · Sign Challenge sheet", "ruleActive": {"0": [0], "1": [0, 2], "2": [0, 1, 2, 3, 4], "3": [1, 2], "4": [1, 2, 4], "5": [0, 1, 2, 3, 4], "6": [4], "7": [2, 4]}, "stageTimes": [5, 3, 5, 4, 3, 13, 3, 4], "idoSteps": [{"svg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Step 1 Bronze 10 British Sign Language fingerspelling, five phrases, and live witness standards\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 1 · BRONZE 10: SIGN PHRASES &amp; STORY</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Learn from the staff-checked BSL clip · witnessed live by an adult</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#6b3b5b\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">ALPHABET &amp; NAME</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1. Learn BSL fingerspell</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">   alphabet (A to Z).</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">2. Spell your first name</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">   steadily, pausing</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">   briefly after each.</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">FIVE PHRASES + STORY</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Sign at least 5 phrases:</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• hello • my name is</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• please • thank you</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• how are you</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">+ short song or story.</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">SIGNING DELIVERY</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Face your audience.</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Keep signs clear in</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">front of your chest.</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Use facial expression.</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Adult witnesses LIVE.</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Bronze 10: fingerspell name + 5 phrases + signed song/story, witnessed live.</text></g></svg>", "title": "1 · Bronze BSL", "caption": "Model Step 1: BSL fingerspelling, greeting, five phrases, and signed story.", "rsteps": [0, 1]}, {"svg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Step 2 Silver 8 dramatic story reading with marked pauses and distinct character voices\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 2 · SILVER 8: READ A STORY WITH VOICES</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Model excerpt: Fernspindle Pond Path (Owl &amp; Mouse dialogue)</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#6b3b5b\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CHARACTER VOICES</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">List each character:</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Owl = low, steady voice.</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Mouse = light, brisk.</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Narrator = calm, clear.</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Keep words audible.</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">MARK THE SCRIPT</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Mark &#x27;/&#x27; for a pause:</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;Which path?&#x27; / asked</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Owl. [pause] &#x27;By the</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">pond!&#x27; squeaked Mouse.</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Slow at exciting parts.</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">REHEARSE &amp; CHECK</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Rehearse twice aloud.</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Read to audience or</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">record school audio.</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Ask 1 listener what</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">they liked &amp; understood.</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Silver 8: mark pauses and volume cues, vary character voices, and check 1 listener.</text></g></svg>", "title": "2 · Silver Read-Aloud", "caption": "Model Step 2: marking pauses and distinct character voices on a script.", "rsteps": [1, 2]}, {"svg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Step 3 Gold 8 five-part story map retelling without the book and audio-only privacy rules\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 3 · GOLD 8: RETELL WITHOUT THE BOOK</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Build a 5-part story map, put the book away, and follow audio-only safety</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#6b3b5b\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">5-PART STORY MAP</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1. Beginning</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">2. Problem</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">3. Three big moments</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">4. Practise with map</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">5. Ending (book away!)</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">VOICES &amp; SOUND CUES</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Tell in own words!</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Add voices, actions, or</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">short sound effects</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(paper wind / two taps)</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">BETWEEN spoken lines.</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8a2c2c\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#8a2c2c\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">AUDIO &amp; ACCESS RULE</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">AUDIO ONLY in school.</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">NEVER published online.</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">No video or real names.</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1-to-1 adult or private</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">audio always welcome.</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Gold 8: retell without the book live or on school-only audio (never published).</text></g></svg>", "title": "3 · Gold Retell & Rules", "caption": "Model Step 3: 5-part story map without the book and audio-only privacy rule.", "rsteps": [3, 4]}, {"svg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Step 4 model fade checks across Bronze BSL, Silver read-aloud, and Gold story retell\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 4 · MODEL FADES (TEST THE METHOD)</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Cover Steps 1 to 3 and state each standard before revealing</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#6b3b5b\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CHECK 1 · BRONZE BSL</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Fingerspell ___.</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">5 phrases: hello, my</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">name is, ___, ___, ___.</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Hands in front of ___.</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Witnessed ___ by adult.</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CHECK 2 · SILVER</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Mark script for ___</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">and louder / softer.</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Distinct ___ for each</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">character; slow down</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">at the ___ part.</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8a2c2c\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#8a2c2c\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CHECK 3 · GOLD &amp; RULE</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">5-part map: beginning,</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">problem, 3 ___, ending.</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Tell without the ___.</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Recordings: ___ only,</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">NEVER ___.</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Cover Steps 1 to 3 and test each check aloud before comparing Hazelcairn cases.</text></g></svg>", "title": "4 · Model Fades", "caption": "Cover Steps 1 to 3 and test each challenge standard before We do.", "rsteps": [0, 1, 2, 4]}], "wd1": [{"code": "Pair 1", "tag": "Bronze BSL greeting", "text": "At Hazelcairn Desk, Try A signs 'hello, my name is, please, thank you, how are you' facing sideways with hands by their waist and zero pauses. Try B faces the viewer, holds chest-high signing space, pauses cleanly between phrases, and uses facial expression. Which comparison is accurate?", "clue": "Deciding clue: check what a live BSL viewer needs to see clearly on both hands and face.", "choices": ["1 · Try A is stronger because keeping hands low by the waist hides finger slips from the audience", "2 · Try B is stronger because facing the viewer with chest signing space, steady pauses, and facial expression makes every sign readable", "3 · Both tries are equal because an adult can check BSL later from an audio-only voice recording"], "ok_idx": 1, "why_ok": "Facing the viewer with chest-high signing space, clear pauses, and facial expression lets the live witness read every sign accurately.", "why_no": "Low sideways hands hide the signs, and an audio recording cannot capture silent visual sign language."}, {"code": "Pair 2", "tag": "Silver read-aloud line", "text": "On the drama line 'The wooden gate creaked open. \"Who is out there?\" whispered the fox,' Try A reads straight through in one fast monotone; Try B pauses after 'open.', slows down, and drops into a hushed fox voice. Why does Try B work better for a younger class?", "clue": "Deciding clue: listen for how the listener tells the gate opening apart from the fox speaking.", "choices": ["1 · Try A works better because finishing the story as fast as possible leaves more time to pack away", "2 · Both tries give the same result because younger listeners ignore pauses and character voices", "3 · Try B works better because the pause separates the gate action and the hushed character voice signals the fox speaking"], "ok_idx": 2, "why_ok": "Marking a pause after the narrator sentence and shifting into a distinct hushed character voice lets younger listeners follow both event and speaker.", "why_no": "Rushing in one monotone blurs the narrator action directly into the character's dialogue."}, {"code": "Pair 3", "tag": "Gold retell & effects", "text": "For a Gold story retelling, Try A keeps the printed book propped open and shakes a loud tin continuously over the final sentence; Try B rehearses from a 5-part story map, closes the book, and taps twice cleanly in the gap between lines. Which choice meets Gold 8?", "clue": "Deciding clue: check Gold's book-free rule and when sound effects help versus mask speech.", "choices": ["1 · Try B meets Gold 8 because the story is retold in own words without the book and timed taps between lines keep every word audible", "2 · Try A meets Gold 8 because louder continuous sound effects prove more effort even when words disappear", "3 · Try A meets Gold 8 because reading word for word from an open book counts as retelling from memory"], "ok_idx": 0, "why_ok": "Gold 8 requires retelling without the book (supported in rehearsal by a 5-part story map) while keeping speech clear around any sound cues.", "why_no": "Reading off the open book misses the Gold retelling requirement, and noise over spoken words hides the ending."}], "wd2": [{"code": "Repair 1", "tag": "Audio-only privacy", "text": "A Clovercairn draft plan says: 'Film a video of each Bronze signer on a personal phone and upload Silver readings to a public website.' Which repair enforces our mandatory room rule?", "clue": "Deciding clue: check what kind of recording is allowed, where it stays, and how Bronze signing is witnessed.", "choices": ["1 · Film video on a school tablet instead and post only the first thirty seconds on the school blog", "2 · Record audio on personal phones so pupils can share their voice clips across class group chats", "3 · Never film or publish: witness Bronze BSL live and keep Silver/Gold as school-only audio"], "ok_idx": 2, "why_ok": "Bronze signing is witnessed live by an adult (zero filming), and Silver/Gold recordings are audio only on school equipment, kept in school, and never published.", "why_no": "Personal phones, video filming of pupils, and public uploading all break safeguarding and privacy rules.", "fixed_line": "Audio only in school, never published; live witness for BSL."}, {"code": "Repair 2", "tag": "5-part story map", "text": "A Gold storyteller shuts the storybook cold with zero preparation, forgets the middle events halfway through, and stops. Which repair builds a reliable book-free retelling?", "clue": "Deciding clue: recall the five parts on the Gold Challenge sheet story map before closing the book.", "choices": ["1 · Read twice, sketch a 5-part story map (beginning, problem, three big moments, ending), practise with the map, then put it away", "2 · Copy the entire printed story word for word onto a large poster and read off the poster", "3 · Skip the middle events completely and tell only the title and last sentence from memory"], "ok_idx": 0, "why_ok": "Mapping beginning, problem, three big moments, and ending builds memory step by step before putting all text away.", "why_no": "Reading word for word off a poster is still reading a script, and dropping the middle loses the story."}, {"code": "Hinge", "tag": "Access & listener check", "text": "A pupil rehearsing Silver dramatic voices feels anxious about reading in front of the whole room, and wants to prove their character voice switch worked. What is the right route?", "clue": "Deciding clue: check both our agreed private performance option and how a listener proves understanding.", "choices": ["1 · Leave the Silver Challenge sheet blank because every performance must happen in front of thirty people", "2 · Read privately to one adult (or record private school audio with permission) and ask the listener which character spoke at the key line", "3 · Hand in a silent drawing of the characters without reading or speaking a single line aloud"], "ok_idx": 1, "why_ok": "Performing privately to one adult or recording private school audio counts in full when agreed with your teacher, and a specific listener question verifies clarity.", "why_no": "Nobody is forced in front of the whole room, yet a silent drawing alone cannot evidence a dramatic reading challenge."}], "chkScans": [{"label": "Scan Option 1", "svg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check comparing sound effect timing on the line Rain drummed softly on the tin roof\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · ROWANPLINTH TIN-ROOF LINE</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect timing of speech and sound cues before voting 1, 2 or 3</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#6b3b5b\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">STORY LINE</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;Rain drummed softly</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">on the tin roof.&#x27;</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Younger listener needs</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">to hear what the roof</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">is made of (&#x27;tin&#x27;).</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8a2c2c\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#8a2c2c\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">THE FAULT</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">First take: paper</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">rain effect rustles</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">loudly right over</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;tin&#x27;, so listener</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">misses the material.</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TIMING FIX</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">How do we keep the</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">rain cue AND make</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;tin roof&#x27; crystal</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">clear on school audio?</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Vote 1, 2 or 3 (or Pass)</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Test all three timing choices against our clear-delivery rule before voting 1, 2 or 3.</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#fff8e6\" stroke=\"#c58b18\" stroke-width=\"1.6\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#6b4806\">Inspecting Option 1: check every detail against the source before voting 1, 2 or 3.</text></g></svg>", "note": "Inspecting Option 1: check every detail against the source before voting 1, 2 or 3."}, {"label": "Scan Option 2", "svg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check comparing sound effect timing on the line Rain drummed softly on the tin roof\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · ROWANPLINTH TIN-ROOF LINE</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect timing of speech and sound cues before voting 1, 2 or 3</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#6b3b5b\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">STORY LINE</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;Rain drummed softly</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">on the tin roof.&#x27;</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Younger listener needs</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">to hear what the roof</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">is made of (&#x27;tin&#x27;).</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8a2c2c\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#8a2c2c\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">THE FAULT</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">First take: paper</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">rain effect rustles</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">loudly right over</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;tin&#x27;, so listener</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">misses the material.</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TIMING FIX</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">How do we keep the</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">rain cue AND make</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;tin roof&#x27; crystal</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">clear on school audio?</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Vote 1, 2 or 3 (or Pass)</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Test all three timing choices against our clear-delivery rule before voting 1, 2 or 3.</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#fff8e6\" stroke=\"#c58b18\" stroke-width=\"1.6\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#6b4806\">Inspecting Option 2: check every detail against the source before voting 1, 2 or 3.</text></g></svg>", "note": "Inspecting Option 2: check every detail against the source before voting 1, 2 or 3."}, {"label": "Scan Option 3", "svg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check comparing sound effect timing on the line Rain drummed softly on the tin roof\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · ROWANPLINTH TIN-ROOF LINE</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect timing of speech and sound cues before voting 1, 2 or 3</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#6b3b5b\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">STORY LINE</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;Rain drummed softly</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">on the tin roof.&#x27;</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Younger listener needs</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">to hear what the roof</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">is made of (&#x27;tin&#x27;).</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8a2c2c\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#8a2c2c\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">THE FAULT</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">First take: paper</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">rain effect rustles</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">loudly right over</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;tin&#x27;, so listener</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">misses the material.</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TIMING FIX</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">How do we keep the</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">rain cue AND make</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;tin roof&#x27; crystal</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">clear on school audio?</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Vote 1, 2 or 3 (or Pass)</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Test all three timing choices against our clear-delivery rule before voting 1, 2 or 3.</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#fff8e6\" stroke=\"#c58b18\" stroke-width=\"1.6\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#6b4806\">Inspecting Option 3: check every detail against the source before voting 1, 2 or 3.</text></g></svg>", "note": "Inspecting Option 3: check every detail against the source before voting 1, 2 or 3."}], "deskRef": {"words": [["Signing space", "Clear chest-high space in front of your body where a live viewer sees both hands and facial expression."], ["Fingerspelling", "Spelling letters (such as your first name) using the British Sign Language alphabet."], ["Pause & pace", "Holding a short gap between events/speakers and slowing down at key moments so listeners follow."], ["Character voice", "Shifting pitch, speed, or tone (e.g. deep steady Owl vs brisk light Mouse) to distinguish speakers."], ["Story map", "Five prompts (beginning, problem, three big moments, ending) used to retell a story without the book."], ["Audio-only rule", "School recordings are audio only with permission, stay in school, and are NEVER published."]], "sources": ["Staff-Checked British Sign Language Alphabet & Everyday Phrases Clip", "Brackenlintel Reading Copy: 'The Runaway Mitten' (4 scenes)", "Bronze 10, Silver 8 & Gold 8 Challenge Sheets + Class Tracker"], "analogy": "A short pause between two story events works like a white space between two words on a sign — without the gap, separate ideas crash into one blur.", "prompt_ladder": ["1 · Set clear sightlines (chest signing space + face) or mark '/' pauses and character voices on your script.", "2 · Rehearse once, test one deliberate change (pace, pause, voice, or effect gap), and check with one listener.", "3 · Perform live or via permitted school-only audio (never published), get your Challenge sheet signed, and tick the tracker."], "adaptive_playbook": [["Pupil anxious about whole-class performance", "Offer 1-to-1 private performance to one adult or private school-only audio immediately — counts in full when agreed with teacher."], ["Bronze signer drops hands or looks at floor", "Cue gently: lift hands into chest signing space and use facial expression alongside signs."], ["Gold sound effects drown out spoken story", "Move paper-wind rustles or bird taps into the silent pause between sentences so every word stays clear."]], "kit": ["Staff-checked free British Sign Language alphabet & phrases clip (no named platform on pupil text)", "Printed copies of 'The runaway mitten', blank 5-part story map cards, paper/tap sound props", "School audio recorder (permission checked; audio only, stays in school) + Bronze/Silver/Gold Challenge sheets"], "safety": "MANDATORY: Recordings are AUDIO ONLY with permission, stay in the restricted school area, and are NEVER published (no filming, photos, personal phones, or real full names). Bronze BSL signing requires a live adult witness. Any pupil may perform privately to one adult; Pass is always open.", "timing": "0-5m Arrive · 5-8m Starter · 8-13m I do · 13-17m We do 1 · 17-20m We do 2 · 20-33m My task · 33-36m Check · 36-40m Exit"}, "nextStep": {"feedback": [{"label": "Row 1 · Rushed signing or hidden hands", "look": "Fingerspelled or signed phrases too fast with hands low or turned away.", "next": "Face viewer, lift hands to chest signing space, and pause briefly between each phrase.", "edit": "Re-show the 5 phrases (hello, my name is, please, thank you, how are you) with facial expression.", "fresh": "Why must an adult witness Bronze BSL signing live rather than using an audio file?", "expected": "Because BSL is a visual language of hand shapes, space, and facial expression that audio cannot capture (and we never film pupils)."}, {"label": "Row 2 · Flat voice or missing pauses", "look": "Read narrator and dialogue in one fast monotone without pausing at speaker turns.", "next": "Mark '/' before each character line and pick contrasting voices (e.g. child vs bird).", "edit": "Re-read 'Search' and 'Call' in 'The runaway mitten' with a clear pause and voice shift.", "fresh": "Where should a reader pause in: 'The gate swung shut. \"Wait for me!\" called the child'?", "expected": "Pause right after 'shut.' before shifting into the child's urgent voice for 'Wait for me!'."}, {"label": "Row 3 · Reading book on Gold or overlapping sound cue", "look": "Kept storybook open on Gold 8 OR rustled sound effects right over spoken words.", "next": "Jot the 5-part story map, close the book, and place sound effects between lines.", "edit": "Retell from your 5-part map, then without the map, placing rustles/taps in pauses only.", "fresh": "Name the five parts of a Gold 8 story map in order.", "expected": "Beginning, problem, three big moments, and ending."}, {"label": "Row 4 · Challenge sheet unsigned", "look": "Practised lines or signs but has not shown an adult witness or logged tracker progress.", "next": "Bring your Bronze, Silver or Gold Challenge sheet to an adult (1-to-1 option open).", "edit": "Show your witnessed signing, reading, or retelling, get signed off, and tick the class tracker.", "fresh": "What three rules apply to every recording made in this lesson?", "expected": "Permission checked first, audio only (never video), kept in school and never published."}], "plus": {"before": "Draft A: 'Sign fast looking down. Read the mitten story in one quick voice while shaking paper over all the words, then post a video.'", "after": "Draft B: 'For Bronze 10, face the live adult witness with chest-high signing space, facial expression, fingerspelled name, and all 5 phrases. For Silver 8 / Gold 8, mark pauses, use distinct child and bird voices (or a 5-part story map with book away), place sound cues between lines, and record school-only audio that is never published.'", "question": "Change one detail: how can a pupil who feels uncomfortable performing to the whole class still complete Silver 8 or Gold 8 in full?", "expected": "By performing privately to one adult or recording private audio on school equipment (with permission, kept in school and never published), as agreed with the teacher."}}, "voiceOpts": ["BSL phrases & signing space", "Character voices & pause marks"], "printPack": {"subjectCodes": ["Challenge award", "Speak, sign and perform"], "recalls": ["What two craft-table safety checks kept every sewing needle and pair of scissors safe last lesson?", "Where should a signer keep their hands and face so a live viewer can follow a signed greeting clearly?", "What strict privacy rule protects every Silver or Gold story recording made in our room?"], "lead": "How do a deliberate pause and a change of voice or facial expression help a younger audience follow two characters?", "catchFacts": ["Bronze 10 BSL: fingerspell your first name, sign 5 everyday phrases (hello, my name is, please, thank you, how are you), and perform a short signed song or story for a live adult witness.", "Silver 8 & Gold 8: mark pauses and character voices on 'The runaway mitten', or build a 5-part story map (beginning, problem, three big moments, ending) to retell without the book.", "Mandatory privacy: every school recording is audio only (never video) and never published; performing 1-to-1 to one adult is always open."], "starterPrompt": "Case S1: Task 1 signs 'Hello, my name is...' with fingerspelling in BSL; Task 2 reads aloud 'Whoosh! The wind snatched one mitten away. \"Where has my mitten gone?\"' Which pair matches BOTH tasks accurately?", "starterOpts": ["A · Task 1: turn sideways with hands down by your pockets; Task 2: read both sentences in one fast flat voice with zero gap.", "B · Task 1: face the viewer with chest-high signing space, steady pace, and facial expression; Task 2: pause after 'away.' and shift into the child's worried voice.", "C · Task 1: submit an audio-only sound clip of the silent hand signs; Task 2: rattle loud paper continuously right over the spoken question."], "starterWays": {"Supported": "Circle A, B or C for Case S1. Write: Task 1 needs ___ signing space and Task 2 needs a pause after ___ plus a ___ voice.", "Independent": "Choose A, B or C for Case S1 and explain how pace, a clear pause, and signing space or voice help the audience.", "Aspire": "Select A, B or C for Case S1 and explain why an audio recording works for Task 2 (Silver) yet cannot evidence Task 1 (Bronze BSL)."}, "routes": {"Supported": [{"title": "Advise a performer on clear signing space, voices and pause marks", "steps": ["Read Performer P (BSL) and Performer Q (story) in the Inspector.", "Give one clear improvement for Performer P and one for Performer Q."], "frame": "Advice for Performer P (BSL): face the ___, lift hands to ___ space, use facial ___, and add phrases ___ and ___. Advice for Performer Q: pause before ___ and use different ___ for child and bird.", "check": "Gave clear practical advice on chest signing space/5 phrases and story pauses/character voices.", "example": "Hazelcairn Pair 1 improved signing by facing the viewer with chest-high hands, pauses, and facial expression.", "hint": "Check Step 1 for the 5 everyday BSL phrases and Step 2 for script pause marks."}, {"title": "Rehearse your opening and test one delivery cue", "steps": ["Pick your Bronze (BSL), Silver (read-aloud), or Gold (5-part story map retell) piece.", "Practise once, test one pause/voice/signing-space improvement, and confirm our audio-only rule."], "frame": "My challenge (Bronze / Silver / Gold): ___. Cue I tested (pause / voice / signing space): ___. Privacy rule: ___ only, never ___.", "check": "Opening rehearsed, one delivery cue tested, and audio-only / live-witness rule confirmed.", "example": "Pausing after 'snatched one away.' before shifting into the child's worried voice makes the turn clear.", "hint": "You may perform to a small group, one adult privately, or permitted school-only audio."}, {"title": "Do your challenge: complete your Challenge sheet", "steps": ["Open your Bronze, Silver or Gold Challenge sheet and deliver your performance.", "Ask an adult witness to sign what they saw or heard and tick your row on the class tracker."], "frame": "My Challenge sheet (Bronze / Silver / Gold): ___. Witnessed / school audio checked: ___. Adult signature & tracker: ___.", "check": "Challenge sheet signed by an adult for work seen or heard, and class tracker updated.", "example": "Bronze shows fingerspelling + 5 phrases + short signed story live to an adult; Silver reads with distinct child and bird voices.", "hint": "Keep Gold book and map covered once you start your final retelling."}], "Independent": [{"title": "Advise a performer on clear signing space, voices and pause marks", "steps": ["Write practical coaching advice for Performer P (Bronze BSL) and Performer Q (Silver/Gold story).", "Explain how pauses, voices/facial expression, and sound-cue timing help a younger audience."], "frame": "Performer P coaching (BSL space, face & 5 phrases): ___. Performer Q coaching (pauses, voices & sound timing): ___.", "check": "Covers chest signing space, facial expression, all 5 BSL phrases, pause marks, distinct voices, and gap-timed effects.", "example": "Moving paper-wind rustles into the pause between lines keeps every spoken word crisp.", "hint": "Name the exact moment in 'The runaway mitten' where a pause or voice shift matters most."}, {"title": "Rehearse your opening and test one delivery cue", "steps": ["Prepare your Bronze (BSL phrases + story), Silver (marked script), or Gold (5-part story map) piece.", "Run two short tries holding words/listener steady while changing one cue, and confirm the privacy rule."], "frame": "Rehearsal plan: Challenge -> ___. One cue changed -> ___. Listener/viewer check -> ___. Recording rule -> ___.", "check": "Deliberate cue tested cleanly with a listener/viewer check and audio-only privacy rule stated.", "example": "Gold maps beginning, problem, three big moments, and ending before closing the book.", "hint": "Ask your listener a specific detail question (e.g. 'Who called from the gate?') rather than 'Was it good?'."}, {"title": "Do your challenge: complete your Challenge sheet", "steps": ["Perform your Bronze 10, Silver 8, or Gold 8 challenge for your agreed audience (group, 1-to-1 adult, or permitted school audio).", "Have an adult sign your Challenge sheet for what was seen or heard and update the class tracker."], "frame": "Challenge sheet (Bronze / Silver / Gold): ___. Listener feedback & adult signature: ___. Class tracker ticked: ___.", "check": "Real performance witnessed or school-audio checked, Challenge sheet signed, class tracker updated.", "example": "Silver marks pauses and voices on 'The runaway mitten' and records clear school-only audio with permission.", "hint": "Bronze signing must be witnessed live by an adult — never filmed."}], "Aspire": [{"title": "Advise a performer on clear signing space, voices and pause marks", "steps": ["Coach Performer P (BSL) and Performer Q (story), and add one Gold note explaining how a 5-part story map supports book-free retelling without hiding words behind sound effects."], "frame": "Coaching note: Performer P (BSL) -> ___. Performer Q (voices/pauses) -> ___. Gold 5-part map & effect rule -> ___.", "check": "Complete, accurate coaching across BSL, dramatic reading, and book-free retelling.", "example": "Separating spoken lines from rustle/tap effects keeps younger listeners focused on plot twists.", "hint": "Include why facial expression is essential grammar and emotion in British Sign Language."}, {"title": "Rehearse your opening and test one delivery cue", "steps": ["Design a fair 2-try rehearsal check (holding distance, text, and listener fixed while testing one voice, pause, or signing-space change) and verify all room privacy rules."], "frame": "Fair rehearsal test: Held fixed -> ___. Single change -> ___. Audience detail check -> ___. Privacy rule -> ___.", "check": "Controlled rehearsal test completed with concrete audience check and audio-only privacy verified.", "example": "Keeping listener distance fixed proves whether a slower pace alone improved clarity.", "hint": "If doing Gold 8, test telling from your 5-part map once, then cover the map completely."}, {"title": "Do your challenge: complete your Challenge sheet", "steps": ["Deliver your full Bronze 10, Silver 8, or Gold 8 performance to standard, capture one listener response, get an adult signature on your Challenge sheet, and update the class tracker."], "frame": "My Challenge sheet (Bronze / Silver / Gold): ___. Performance & listener response: ___. Adult signature & tracker: ___.", "check": "Full performance evidenced cleanly under school privacy rules, Challenge sheet signed, tracker ticked.", "example": "Gold retells the whole story fluently without book or map, placing a 3-note hum and paper-wind cues cleanly between scenes.", "hint": "Record honestly any section witnessed today and any part still open."}]}, "refBlocks": [["Bronze 10 · BSL Signing", "BSL fingerspelling alphabet (first name) + 5 phrases (hello, my name is, please, thank you, how are you) + short signed song/story; chest signing space + facial expression + live adult witness."], ["Silver 8 · Read with Voices", "Read a once-upon-a-time story aloud dramatically for a younger class with distinct character voices and marked pauses/volume cues; rehearse twice; ask 1 listener."], ["Gold 8 · Retell Without Book", "Build a 5-part story map (beginning, problem, three big moments, ending), put book and map away, and retell live or on school-only audio with voices/sound effects."], ["Audio & Access Rule", "Recordings are AUDIO ONLY with permission, stay in school, and are NEVER published. No filming. Private 1-to-1 adult performance is always open."]], "benchTitle": "Story & Signing Performance Bench", "benchSub": "Coach Performers P & Q, test one cue, then complete your Challenge sheet.", "benchItems": [["Performer P (BSL)", "Looks at floor, hands low, rushes fingerspelling, misses 'please' and 'how are you'."], ["Performer Q (Story)", "Reads 'The runaway mitten' in 1 flat fast voice and rustles paper over bird's words."], ["Performance Kit", "Checked BSL clip, 'The runaway mitten' text, 5-part map cards, school audio recorder, Challenge sheets."]], "benchDecisions": [["Check 1 · Clarity", "Can a viewer see both hands and face, or can a listener tell each character voice apart?"], ["Check 2 · Timing", "Are pauses placed cleanly between events so sound effects never drown out words?"], ["Check 3 · Privacy", "Is recording strictly audio only inside school (never published), with live witness for BSL?"]], "benchNote": "Recordings are audio only, stay in school, and are NEVER published; BSL signing needs a live adult witness.", "checkPrompt": "On a school-only audio story take of 'Rain drummed softly on the tin roof,' paper rustling right over 'tin' hides what the roof is made of. Which change keeps the rain effect AND makes 'tin' clear?", "checkOpts": ["1 · Shake the paper twice as hard right as the word 'tin' starts so the rain sounds heavier.", "2 · Speak 'Rain drummed softly on the tin roof' clearly first, pause, then bring in a short rain rustle after 'roof'.", "3 · Film a video of a tin roof on a personal mobile phone and post the link instead of recording audio."], "exitPrompt": "Part A: During a Bronze 10 signed greeting, a tall music stand hides the signer's hands from the viewer, and only an audio clip is offered afterwards as proof. State how to fix the sightline and why signing needs a live adult witness.", "exitPartB": "Part B: List EITHER the five everyday BSL phrases from Bronze 10 OR the five parts of a Gold 8 story map, and state our room's strict recording rule in full.", "exitMarks": ["Clears the music stand so both hands (in chest-high signing space) and facial expression are clearly visible to the viewer.", "Explains that audio recordings capture sound only (never visual signs) and filming is barred, so an adult witnesses BSL live and signs the Challenge sheet.", "Lists the 5 BSL phrases (hello, my name is, please, thank you, how are you) OR 5-part story map (beginning, problem, three big moments, ending) + 'audio only, stays in school, never published'."], "exitModel": "Part A: Move the tall music stand aside and face the viewer so both hands in chest-high signing space and facial expression are clear. Sound files cannot capture visual signs and we never film pupils, so a live adult witness watches and signs the Challenge sheet. Part B: Five BSL phrases — hello, my name is, please, thank you, how are you (5-part Gold map — beginning, problem, three big moments, ending). Rule: recordings are audio only with permission, stay inside school, and are never published.", "startSvg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Three check-in cards covering W03 craft safety recap, BSL chest signing space, and audio-only recording rule\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">SPEAK, SIGN &amp; PERFORM · CHECK-IN CARDS</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Preview today&#x27;s Bronze signing, Silver reading, and Gold story retell rules</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5c3d2e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#5c3d2e\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CARD 1 · W03 RECAP</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Craft safety routine:</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Count needles OUT &amp; IN.</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Carry scissors closed,</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">blades pointing down,</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">passed handle first.</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#6b3b5b\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CARD 2 · SIGNING SPACE</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Bronze 10 (BSL):</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Face your viewer.</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Keep clear signing space</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">in front of your chest.</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Use facial expression.</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CARD 3 · AUDIO PRIVACY</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Silver &amp; Gold stories:</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">School recordings are</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">AUDIO ONLY — never</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">filmed or published.</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1-to-1 adult option open.</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Today&#x27;s challenges: Bronze BSL signing · Silver dramatic read-aloud · Gold story retell.</text></g></svg>", "refSvg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Printed reference card showing Performer P and Q drafts and the four Runaway Mitten story frames\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STORY BENCH · ROWANPLINTH DRAFTS &amp; MITTEN FRAMES</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Use these inputs for Boxes 1-2, then complete your Challenge sheet</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#6b3b5b\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">PERFORMER P · BSL</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Bronze 10 rehearsal:</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Fingerspells name fast</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">looking at floor; hands</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">low; skips &#x27;please&#x27; &amp;</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;how are you&#x27; -&gt; ___</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">PERFORMER Q · STORY</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;The runaway mitten&#x27;:</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Reads Wind -&gt; Call in</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1 rushed flat voice;</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">rattles paper right</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">over bird&#x27;s call -&gt; ___</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">THE RUNAWAY MITTEN</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1. Wind snatches mitten</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">2. Search bench &amp; bin</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">3. Bird calls by gate</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">4. Return &amp; wave bye</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Audio only · in school</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Recordings: audio only, kept in school, NEVER published; BSL witnessed live by an adult.</text></g></svg>", "arrivalAnswers": ["B · Count every needle OUT at the start and IN at the end, and carry scissors closed handle first.", "A · Face the viewer in good light, keep hands in clear signing space in front of the chest, and use facial expression.", "C · Recordings are audio only with permission, stay inside school, and are never published (1-to-1 adult option open).", "Lead-in · A short pause separates events cleanly, while distinct character voices or facial expressions show who is speaking or how they feel."], "starterAnswer": "B · Task 1: face the viewer with chest-high signing space, steady pace, and facial expression; Task 2: pause after 'away.' and shift into the child's worried voice.", "parallelPrompt": "Read this 2-line dialogue: 'Stop by the wooden bridge!' called the guard. 'I dropped the lantern key!' cried the baker. Name where to mark a pause and how your two voices should differ.", "parallelAnswer": "Pause cleanly after 'called the guard.' before starting the baker's line; use a firm, low steady voice for the guard and a quicker, higher worried voice for the baker.", "checkAnswer": "2 · Speak 'Rain drummed softly on the tin roof' clearly first, pause, then bring in a short rain rustle after 'roof'.", "voiceOpts": ["BSL phrases & signing space", "Character voices & pause marks"]}}</script>
+<script id="aaa-cfg" type="application/json">{"code":"CHALLENGE_ALL_S1_W04","title":"Speak, sign and perform","world":"Challenge Workshop · Brackenlintel Story Room","subject":"Challenge award","pathway":"ALL","slot":"Date: ____ · Next","lo":"To perform clearly using steady pace, deliberate pauses, expression, or chest-high signing space, follow strict audio-only privacy rules, and complete a Bronze, Silver or Gold performance Challenge sheet.","sc":["Sign a British Sign Language greeting, fingerspelled first name, and five everyday phrases with clear chest signing space and facial expression","Read a once-upon-a-time story aloud with distinct character voices and pause marks, or retell a story without the book from a 5-part story map","Keep every school recording audio only and never published, and get my Bronze, Silver or Gold Challenge sheet signed by an adult witness"],"rule":"1 · Face audience & clear space → 2 · Pace + deliberate pause → 3 · Voices or facial expression → 4 · Test one cue with listener → 5 · Audio only (never published) → 6 · Sign Challenge sheet","ruleActive":{"0":[0],"1":[0,2],"2":[0,1,2,3,4],"3":[1,2],"4":[1,2,4],"5":[0,1,2,3,4],"6":[4],"7":[2,4]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Step 1 Bronze 10 British Sign Language fingerspelling, five phrases, and live witness standards\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 1 · BRONZE 10: SIGN PHRASES &amp; STORY<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Learn from the staff-checked BSL clip · witnessed live by an adult<\/text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#6b3b5b\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">ALPHABET &amp; NAME<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1. Learn BSL fingerspell<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">   alphabet (A to Z).<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">2. Spell your first name<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">   steadily, pausing<\/text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">   briefly after each.<\/text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">FIVE PHRASES + STORY<\/text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Sign at least 5 phrases:<\/text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• hello • my name is<\/text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• please • thank you<\/text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">• how are you<\/text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">+ short song or story.<\/text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">SIGNING DELIVERY<\/text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Face your audience.<\/text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Keep signs clear in<\/text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">front of your chest.<\/text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Use facial expression.<\/text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Adult witnesses LIVE.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Bronze 10: fingerspell name + 5 phrases + signed song/story, witnessed live.<\/text><\/g><\/svg>","title":"1 · Bronze BSL","caption":"Model Step 1: BSL fingerspelling, greeting, five phrases, and signed story.","rsteps":[0,1]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Step 2 Silver 8 dramatic story reading with marked pauses and distinct character voices\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 2 · SILVER 8: READ A STORY WITH VOICES<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Model excerpt: Fernspindle Pond Path (Owl &amp; Mouse dialogue)<\/text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#6b3b5b\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CHARACTER VOICES<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">List each character:<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Owl = low, steady voice.<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Mouse = light, brisk.<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Narrator = calm, clear.<\/text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Keep words audible.<\/text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">MARK THE SCRIPT<\/text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Mark &#x27;/&#x27; for a pause:<\/text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;Which path?&#x27; / asked<\/text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Owl. [pause] &#x27;By the<\/text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">pond!&#x27; squeaked Mouse.<\/text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Slow at exciting parts.<\/text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">REHEARSE &amp; CHECK<\/text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Rehearse twice aloud.<\/text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Read to audience or<\/text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">record school audio.<\/text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Ask 1 listener what<\/text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">they liked &amp; understood.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Silver 8: mark pauses and volume cues, vary character voices, and check 1 listener.<\/text><\/g><\/svg>","title":"2 · Silver Read-Aloud","caption":"Model Step 2: marking pauses and distinct character voices on a script.","rsteps":[1,2]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Step 3 Gold 8 five-part story map retelling without the book and audio-only privacy rules\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 3 · GOLD 8: RETELL WITHOUT THE BOOK<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Build a 5-part story map, put the book away, and follow audio-only safety<\/text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#6b3b5b\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">5-PART STORY MAP<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1. Beginning<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">2. Problem<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">3. Three big moments<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">4. Practise with map<\/text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">5. Ending (book away!)<\/text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">VOICES &amp; SOUND CUES<\/text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Tell in own words!<\/text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Add voices, actions, or<\/text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">short sound effects<\/text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(paper wind / two taps)<\/text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">BETWEEN spoken lines.<\/text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8a2c2c\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#8a2c2c\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">AUDIO &amp; ACCESS RULE<\/text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">AUDIO ONLY in school.<\/text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">NEVER published online.<\/text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">No video or real names.<\/text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1-to-1 adult or private<\/text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">audio always welcome.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Gold 8: retell without the book live or on school-only audio (never published).<\/text><\/g><\/svg>","title":"3 · Gold Retell & Rules","caption":"Model Step 3: 5-part story map without the book and audio-only privacy rule.","rsteps":[3,4]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Step 4 model fade checks across Bronze BSL, Silver read-aloud, and Gold story retell\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 4 · MODEL FADES (TEST THE METHOD)<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Cover Steps 1 to 3 and state each standard before revealing<\/text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#6b3b5b\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CHECK 1 · BRONZE BSL<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Fingerspell ___.<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">5 phrases: hello, my<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">name is, ___, ___, ___.<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Hands in front of ___.<\/text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Witnessed ___ by adult.<\/text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CHECK 2 · SILVER<\/text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Mark script for ___<\/text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">and louder / softer.<\/text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Distinct ___ for each<\/text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">character; slow down<\/text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">at the ___ part.<\/text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8a2c2c\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#8a2c2c\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CHECK 3 · GOLD &amp; RULE<\/text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">5-part map: beginning,<\/text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">problem, 3 ___, ending.<\/text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Tell without the ___.<\/text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Recordings: ___ only,<\/text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">NEVER ___.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Cover Steps 1 to 3 and test each check aloud before comparing Hazelcairn cases.<\/text><\/g><\/svg>","title":"4 · Model Fades","caption":"Cover Steps 1 to 3 and test each challenge standard before We do.","rsteps":[0,1,2,4]}],"wd1":[{"code":"Pair 1","tag":"Bronze BSL greeting","text":"At Hazelcairn Desk, Try A signs 'hello, my name is, please, thank you, how are you' facing sideways with hands by their waist and zero pauses. Try B faces the viewer, holds chest-high signing space, pauses cleanly between phrases, and uses facial expression. Which comparison is accurate?","clue":"Deciding clue: check what a live BSL viewer needs to see clearly on both hands and face.","choices":["1 · Try A is stronger because keeping hands low by the waist hides finger slips from the audience","2 · Try B is stronger because facing the viewer with chest signing space, steady pauses, and facial expression makes every sign readable","3 · Both tries are equal because an adult can check BSL later from an audio-only voice recording"],"ok_idx":1,"why_ok":"Facing the viewer with chest-high signing space, clear pauses, and facial expression lets the live witness read every sign accurately.","why_no":"Low sideways hands hide the signs, and an audio recording cannot capture silent visual sign language."},{"code":"Pair 2","tag":"Silver read-aloud line","text":"On the drama line 'The wooden gate creaked open. \"Who is out there?\" whispered the fox,' Try A reads straight through in one fast monotone; Try B pauses after 'open.', slows down, and drops into a hushed fox voice. Why does Try B work better for a younger class?","clue":"Deciding clue: listen for how the listener tells the gate opening apart from the fox speaking.","choices":["1 · Try A works better because finishing the story as fast as possible leaves more time to pack away","2 · Both tries give the same result because younger listeners ignore pauses and character voices","3 · Try B works better because the pause separates the gate action and the hushed character voice signals the fox speaking"],"ok_idx":2,"why_ok":"Marking a pause after the narrator sentence and shifting into a distinct hushed character voice lets younger listeners follow both event and speaker.","why_no":"Rushing in one monotone blurs the narrator action directly into the character's dialogue."},{"code":"Pair 3","tag":"Gold retell & effects","text":"For a Gold story retelling, Try A keeps the printed book propped open and shakes a loud tin continuously over the final sentence; Try B rehearses from a 5-part story map, closes the book, and taps twice cleanly in the gap between lines. Which choice meets Gold 8?","clue":"Deciding clue: check Gold's book-free rule and when sound effects help versus mask speech.","choices":["1 · Try B meets Gold 8 because the story is retold in own words without the book and timed taps between lines keep every word audible","2 · Try A meets Gold 8 because louder continuous sound effects prove more effort even when words disappear","3 · Try A meets Gold 8 because reading word for word from an open book counts as retelling from memory"],"ok_idx":0,"why_ok":"Gold 8 requires retelling without the book (supported in rehearsal by a 5-part story map) while keeping speech clear around any sound cues.","why_no":"Reading off the open book misses the Gold retelling requirement, and noise over spoken words hides the ending."}],"wd2":[{"code":"Repair 1","tag":"Audio-only privacy","text":"A Clovercairn draft plan says: 'Film a video of each Bronze signer on a personal phone and upload Silver readings to a public website.' Which repair enforces our mandatory room rule?","clue":"Deciding clue: check what kind of recording is allowed, where it stays, and how Bronze signing is witnessed.","choices":["1 · Film video on a school tablet instead and post only the first thirty seconds on the school blog","2 · Record audio on personal phones so pupils can share their voice clips across class group chats","3 · Never film or publish: witness Bronze BSL live and keep Silver/Gold as school-only audio"],"ok_idx":2,"why_ok":"Bronze signing is witnessed live by an adult (zero filming), and Silver/Gold recordings are audio only on school equipment, kept in school, and never published.","why_no":"Personal phones, video filming of pupils, and public uploading all break safeguarding and privacy rules.","fixed_line":"Audio only in school, never published; live witness for BSL."},{"code":"Repair 2","tag":"5-part story map","text":"A Gold storyteller shuts the storybook cold with zero preparation, forgets the middle events halfway through, and stops. Which repair builds a reliable book-free retelling?","clue":"Deciding clue: recall the five parts on the Gold Challenge sheet story map before closing the book.","choices":["1 · Read twice, sketch a 5-part story map (beginning, problem, three big moments, ending), practise with the map, then put it away","2 · Copy the entire printed story word for word onto a large poster and read off the poster","3 · Skip the middle events completely and tell only the title and last sentence from memory"],"ok_idx":0,"why_ok":"Mapping beginning, problem, three big moments, and ending builds memory step by step before putting all text away.","why_no":"Reading word for word off a poster is still reading a script, and dropping the middle loses the story."},{"code":"Hinge","tag":"Access & listener check","text":"A pupil rehearsing Silver dramatic voices feels anxious about reading in front of the whole room, and wants to prove their character voice switch worked. What is the right route?","clue":"Deciding clue: check both our agreed private performance option and how a listener proves understanding.","choices":["1 · Leave the Silver Challenge sheet blank because every performance must happen in front of thirty people","2 · Read privately to one adult (or record private school audio with permission) and ask the listener which character spoke at the key line","3 · Hand in a silent drawing of the characters without reading or speaking a single line aloud"],"ok_idx":1,"why_ok":"Performing privately to one adult or recording private school audio counts in full when agreed with your teacher, and a specific listener question verifies clarity.","why_no":"Nobody is forced in front of the whole room, yet a silent drawing alone cannot evidence a dramatic reading challenge."}],"chkScans":[{"label":"Scan Option 1","svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check comparing sound effect timing on the line Rain drummed softly on the tin roof\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · ROWANPLINTH TIN-ROOF LINE<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect timing of speech and sound cues before voting 1, 2 or 3<\/text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#6b3b5b\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">STORY LINE<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;Rain drummed softly<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">on the tin roof.&#x27;<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Younger listener needs<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">to hear what the roof<\/text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">is made of (&#x27;tin&#x27;).<\/text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8a2c2c\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#8a2c2c\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">THE FAULT<\/text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">First take: paper<\/text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">rain effect rustles<\/text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">loudly right over<\/text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;tin&#x27;, so listener<\/text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">misses the material.<\/text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TIMING FIX<\/text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">How do we keep the<\/text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">rain cue AND make<\/text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;tin roof&#x27; crystal<\/text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">clear on school audio?<\/text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Vote 1, 2 or 3 (or Pass)<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Test all three timing choices against our clear-delivery rule before voting 1, 2 or 3.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#fff8e6\" stroke=\"#c58b18\" stroke-width=\"1.6\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#6b4806\">Inspecting Option 1: check every detail against the source before voting 1, 2 or 3.<\/text><\/g><\/svg>","note":"Inspecting Option 1: check every detail against the source before voting 1, 2 or 3."},{"label":"Scan Option 2","svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check comparing sound effect timing on the line Rain drummed softly on the tin roof\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · ROWANPLINTH TIN-ROOF LINE<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect timing of speech and sound cues before voting 1, 2 or 3<\/text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#6b3b5b\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">STORY LINE<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;Rain drummed softly<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">on the tin roof.&#x27;<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Younger listener needs<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">to hear what the roof<\/text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">is made of (&#x27;tin&#x27;).<\/text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8a2c2c\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#8a2c2c\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">THE FAULT<\/text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">First take: paper<\/text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">rain effect rustles<\/text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">loudly right over<\/text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;tin&#x27;, so listener<\/text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">misses the material.<\/text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TIMING FIX<\/text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">How do we keep the<\/text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">rain cue AND make<\/text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;tin roof&#x27; crystal<\/text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">clear on school audio?<\/text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Vote 1, 2 or 3 (or Pass)<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Test all three timing choices against our clear-delivery rule before voting 1, 2 or 3.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#fff8e6\" stroke=\"#c58b18\" stroke-width=\"1.6\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#6b4806\">Inspecting Option 2: check every detail against the source before voting 1, 2 or 3.<\/text><\/g><\/svg>","note":"Inspecting Option 2: check every detail against the source before voting 1, 2 or 3."},{"label":"Scan Option 3","svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check comparing sound effect timing on the line Rain drummed softly on the tin roof\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · ROWANPLINTH TIN-ROOF LINE<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect timing of speech and sound cues before voting 1, 2 or 3<\/text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#6b3b5b\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#6b3b5b\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">STORY LINE<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;Rain drummed softly<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">on the tin roof.&#x27;<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Younger listener needs<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">to hear what the roof<\/text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">is made of (&#x27;tin&#x27;).<\/text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8a2c2c\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#8a2c2c\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">THE FAULT<\/text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">First take: paper<\/text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">rain effect rustles<\/text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">loudly right over<\/text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;tin&#x27;, so listener<\/text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">misses the material.<\/text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TIMING FIX<\/text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">How do we keep the<\/text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">rain cue AND make<\/text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;tin roof&#x27; crystal<\/text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">clear on school audio?<\/text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Vote 1, 2 or 3 (or Pass)<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Test all three timing choices against our clear-delivery rule before voting 1, 2 or 3.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#fff8e6\" stroke=\"#c58b18\" stroke-width=\"1.6\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#6b4806\">Inspecting Option 3: check every detail against the source before voting 1, 2 or 3.<\/text><\/g><\/svg>","note":"Inspecting Option 3: check every detail against the source before voting 1, 2 or 3."}],"deskRef":{"words":[["Signing space","Clear chest-high space in front of your body where a live viewer sees both hands and facial expression."],["Fingerspelling","Spelling letters (such as your first name) using the British Sign Language alphabet."],["Pause & pace","Holding a short gap between events/speakers and slowing down at key moments so listeners follow."],["Character voice","Shifting pitch, speed, or tone (e.g. deep steady Owl vs brisk light Mouse) to distinguish speakers."],["Story map","Five prompts (beginning, problem, three big moments, ending) used to retell a story without the book."],["Audio-only rule","School recordings are audio only with permission, stay in school, and are NEVER published."]],"sources":["Staff-Checked British Sign Language Alphabet & Everyday Phrases Clip","Brackenlintel Reading Copy: 'The Runaway Mitten' (4 scenes)","Bronze 10, Silver 8 & Gold 8 Challenge Sheets + Class Tracker"],"analogy":"A short pause between two story events works like a white space between two words on a sign — without the gap, separate ideas crash into one blur."},"nextStep":{"feedback":[{"label":"Row 1 · Rushed signing or hidden hands","look":"Fingerspelled or signed phrases too fast with hands low or turned away.","next":"Face viewer, lift hands to chest signing space, and pause briefly between each phrase.","edit":"Re-show the 5 phrases (hello, my name is, please, thank you, how are you) with facial expression.","fresh":"Why must an adult witness Bronze BSL signing live rather than using an audio file?","expected":"Because BSL is a visual language of hand shapes, space, and facial expression that audio cannot capture (and we never film pupils)."},{"label":"Row 2 · Flat voice or missing pauses","look":"Read narrator and dialogue in one fast monotone without pausing at speaker turns.","next":"Mark '/' before each character line and pick contrasting voices (e.g. child vs bird).","edit":"Re-read 'Search' and 'Call' in 'The runaway mitten' with a clear pause and voice shift.","fresh":"Where should a reader pause in: 'The gate swung shut. \"Wait for me!\" called the child'?","expected":"Pause right after 'shut.' before shifting into the child's urgent voice for 'Wait for me!'."},{"label":"Row 3 · Reading book on Gold or overlapping sound cue","look":"Kept storybook open on Gold 8 OR rustled sound effects right over spoken words.","next":"Jot the 5-part story map, close the book, and place sound effects between lines.","edit":"Retell from your 5-part map, then without the map, placing rustles/taps in pauses only.","fresh":"Name the five parts of a Gold 8 story map in order.","expected":"Beginning, problem, three big moments, and ending."},{"label":"Row 4 · Challenge sheet unsigned","look":"Practised lines or signs but has not shown an adult witness or logged tracker progress.","next":"Bring your Bronze, Silver or Gold Challenge sheet to an adult (1-to-1 option open).","edit":"Show your witnessed signing, reading, or retelling, get signed off, and tick the class tracker.","fresh":"What three rules apply to every recording made in this lesson?","expected":"Permission checked first, audio only (never video), kept in school and never published."}],"plus":{"before":"Draft A: 'Sign fast looking down. Read the mitten story in one quick voice while shaking paper over all the words, then post a video.'","after":"Draft B: 'For Bronze 10, face the live adult witness with chest-high signing space, facial expression, fingerspelled name, and all 5 phrases. For Silver 8 / Gold 8, mark pauses, use distinct child and bird voices (or a 5-part story map with book away), place sound cues between lines, and record school-only audio that is never published.'","question":"Change one detail: how can a pupil who feels uncomfortable performing to the whole class still complete Silver 8 or Gold 8 in full?","expected":"By performing privately to one adult or recording private audio on school equipment (with permission, kept in school and never published), as agreed with the teacher."}},"voiceOpts":["BSL phrases & signing space","Character voices & pause marks"]}</script>
 <script>
 
 (function(){
@@ -1040,7 +1036,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = (cur === 0 || cur === 7);
+  const autoOpenLo = (cur === 0 && innerWidth > 760 || cur === 7);
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1363,7 +1359,7 @@ document.querySelectorAll('[data-vopt]').forEach(b => {
   });
 });
 
-// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD, TEACHER PLAYBOOK) ----
+// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
 const modal = $('aaaModal'), mTitle = $('aaaModalTitle'), mBody = $('aaaModalBody');
 $('aaaModalClose').addEventListener('click', () => modal.close());
 function openModal(title, htmlStr){
@@ -1431,33 +1427,6 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// Teacher Toggle + Adaptive Playbook Modal
-$('teachBtn').addEventListener('click', () => {
-  const hide = document.body.classList.toggle('noteach');
-  $('teachBtn').classList.toggle('on', !hide);
-});
-$('playbookBtn').addEventListener('click', () => {
-  const dr = CFG.deskRef;
-  const html =
-    '<div class="ns-block"><h3>40-Minute Pacing</h3><p style="margin:0;">' + hEsc(dr.timing) + '</p></div>'
-    + '<h3>5-Step Prompt Ladder (fade from 5 back to 1)</h3><ol>' + dr.prompt_ladder.map(x => '<li>' + hEsc(x) + '</li>').join('') + '</ol>'
-    + '<h3>Adaptive Playbook: What To Do With Live Responses</h3>'
-    + dr.adaptive_playbook.map(row => '<div class="ns-block" style="margin:7px 0;padding:8px 12px;font-size:14.5px;"><h3>' + hEsc(row[0]) + '</h3><p style="margin:0;">' + hEsc(row[1]) + '</p></div>').join('')
-    + '<h3>Kit &amp; Setup</h3><ul>' + dr.kit.map(x => '<li>' + hEsc(x) + '</li>').join('') + '</ul>'
-    + '<div class="ns-block counter"><h3>Safeguarding &amp; Respect Protocol</h3><p style="margin:0;">' + hEsc(dr.safety) + '</p></div>'
-    + '<div class="ns-actions"><button class="next-btn" id="printRunBtn">Print 1-Page Run Sheet</button><button class="mini-btn" id="openNsFromPlaybook">Open Next Step Studio</button></div>';
-  openModal('Teacher Adaptive Playbook · ' + CFG.code, html);
-  $('printRunBtn').addEventListener('click', () => {
-    modal.close();
-    document.body.classList.add('runsheet-printing');
-    window.print();
-  });
-  $('openNsFromPlaybook').addEventListener('click', () => { modal.close(); openNextStepStudio('feedback'); });
-});
-window.addEventListener('afterprint', () => {
-  document.body.classList.remove('runsheet-printing', 'ld-printing');
-});
-
 // ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
 let nsSel = 0;
 function openNextStepStudio(mode){
@@ -1523,279 +1492,9 @@ document.querySelectorAll('[data-open-ns]').forEach(b => {
 });
 $('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
 
-// ---- INDIVIDUAL-PUPIL-ADAPTED PRINT STUDIO (#ldPackDialog + mbm_pupil_profile_v1) ----
-const packDlg = $('ldPackDialog'), printOut = $('ldPrint');
-const routesOrder = ['Supported', 'Independent', 'Aspire'];
-const countInputs = ['ldPackS', 'ldPackI', 'ldPackA'].map($);
-let loadedProfiles = null;
-
-CFG.nextStep.feedback.forEach((f, i) => {
-  const opt = document.createElement('option');
-  opt.value = String(i);
-  opt.textContent = 'Fresh check ' + (i + 1) + ' · ' + f.label;
-  $('ldProbeSelect').appendChild(opt);
-});
-
-function parseProfiles(obj){
-  if (!obj || !obj.pupils || Array.isArray(obj.pupils) || typeof obj.pupils !== 'object') return [];
-  const wantGroup = CFG.pathway.toUpperCase();
-  const subjMatch = CFG.printPack.subjectCodes;
-  const list = [];
-  for (const [key, rec] of Object.entries(obj.pupils)){
-    const m = String(key).trim().match(/^(?:Pupil\s*|P)?0*([1-9][0-9]?)$/i);
-    if (!m || !rec || typeof rec !== 'object') continue;
-    const grp = String(rec.group || '').trim().toUpperCase();
-    if (grp && grp !== wantGroup) continue;
-    const num = Number(m[1]);
-    if (num > 30 || list.some(p => p.number === num)) continue;
-    const subEntry = Object.entries(rec.subjects || {}).find(([s]) => subjMatch.includes(s.trim().toLowerCase()));
-    const adapted = [rec.adapt, rec.tags, subEntry && subEntry[1] && subEntry[1].add]
-      .flatMap(a => Array.isArray(a) ? a : [])
-      .filter(s => typeof s === 'string');
-    list.push({
-      number: num,
-      tier: routesOrder.includes(rec.tier) ? rec.tier : 'Independent',
-      adapted: adapted
-    });
-  }
-  return list.sort((a, b) => a.number - b.number);
-}
-function activePupils(){
-  if (loadedProfiles) return loadedProfiles;
-  return countInputs.flatMap((inp, i) => {
-    const n = Math.min(20, Math.max(0, parseInt(inp.value, 10) || 0));
-    return Array.from({ length: n }, () => ({ tier: routesOrder[i], number: 0, adapted: [] }));
-  });
-}
-function refreshPackSummary(){
-  countInputs.forEach(inp => { inp.disabled = Boolean(loadedProfiles); });
-  const n = activePupils().length;
-  $('ldPackSummary').textContent = n + ' ' + (loadedProfiles ? 'individually adapted numbered' : 'class') + ' ' + (n === 1 ? 'pack' : 'packs') + ' ready to print.';
-  $('ldPrintCards').disabled = n === 0;
-}
-function applyProfileObj(raw){
-  const list = parseProfiles(raw);
-  loadedProfiles = list.length ? list : null;
-  $('ldProfileNote').textContent = list.length
-    ? CFG.pathway + ' individual profiles loaded for ' + list.length + ' pupils (tier + tints + access adaptations applied).'
-    : 'No ' + CFG.pathway + ' pupil profiles found. Using class copies.';
-  refreshPackSummary();
-}
-$('ldReadProfile').addEventListener('click', () => {
-  try { applyProfileObj(JSON.parse(localStorage.getItem('mbm_pupil_profile_v1') || 'null')); }
-  catch { applyProfileObj(null); }
-});
-$('ldProfileFile').addEventListener('change', async e => {
-  const f = e.target.files[0]; if (!f) return;
-  try { if (f.size > 2 * 1024 * 1024) throw Error(); applyProfileObj(JSON.parse(await f.text())); }
-  catch { loadedProfiles = null; $('ldProfileNote').textContent = 'Could not read JSON file. Using class copies.'; refreshPackSummary(); }
-  e.target.value = '';
-});
-$('ldPlainCards').addEventListener('click', () => {
-  loadedProfiles = null; $('ldProfileNote').textContent = 'Switched back to class copies.'; refreshPackSummary();
-});
-countInputs.forEach(inp => inp.addEventListener('input', refreshPackSummary));
-
-// Print Builders (blank writing lines on pupil prints, model answers ONLY on staff pages!)
-function pLines(n){ return '<div class="ld-lines" aria-hidden="true">' + '<i></i>'.repeat(n) + '</div>'; }
-function pSheetClass(person, base){
-  const ad = new Set((person && person.adapted) || []);
-  const cls = ['ld-sheet', base];
-  if ($('ldPackLarge').checked || ad.has('Enlarged print') || ad.has('Large print')) cls.push('ld-large');
-  if (ad.has('Cream background') || ad.has('Yellow background')) cls.push('ld-cream');
-  else if (ad.has('Blue background')) cls.push('ld-blue');
-  else if (ad.has('Pink background')) cls.push('ld-pink');
-  else if (ad.has('Sage background')) cls.push('ld-sage');
-  return cls.join(' ');
-}
-function pHeader(title, meta){
-  return '<div class="ld-topline">' + hEsc(CFG.subject + ' · ' + CFG.slot) + '</div>'
-    + '<h1>' + hEsc(title) + '</h1><p class="ld-meta">' + hEsc(meta) + '</p>';
-}
-function pFoot(person){
-  const right = person && person.number ? ('Pupil ' + person.number + ' ' + ({Supported:'◆',Independent:'▲',Aspire:'★'}[person.tier]||'')) : CFG.code;
-  return '<div class="ld-foot"><span>Made by Matt</span><span>' + hEsc(right) + '</span></div>';
-}
-function pMeta(person, txt){ return (person && person.number ? 'Pupil ' + person.number + ' · ' : '') + txt; }
-
-function buildStartSheet(person){
-  const pp = CFG.printPack;
-  const tier = person ? person.tier : 'Independent';
-  const way = pp.starterWays[tier] || pp.starterWays.Independent;
-  const ad = new Set((person && person.adapted) || []);
-  const adaptNote = ad.has('Extra time') ? '<div class="ld-adapt-bar"><b>Access pace:</b> Start with Recall 1 and the Lead-in if you prefer; extra time built in.</div>' : '';
-  return '<article class="' + pSheetClass(person, 'ld-start') + '">'
-    + pHeader('Quiet start · Arrival & Starter', pMeta(person, '0–8 min · Work quietly on your own · Fictional cases only'))
-    + '<div class="ld-rule">Rule: ' + hEsc(CFG.rule) + '</div>'
-    + adaptNote
-    + (pp.startSvg ? '<div class="ld-svgwrap">' + pp.startSvg + '</div>' : '')
-    + '<h2>1 · Three recall questions &amp; Lead-in</h2><ol class="ld-ol">'
-    + pp.recalls.map(q => '<li>' + hEsc(q) + '</li>').join('') + '</ol>'
-    + '<div class="ld-cue"><b>Lead-in:</b> ' + hEsc(pp.lead) + '</div>'
-    + '<div class="ld-box"><h3>Missed last lesson? 30-second reset (read, cover, then retry)</h3>'
-    + pp.catchFacts.map(x => '<p>• ' + hEsc(x) + '</p>').join('') + '</div>'
-    + '<h2>2 · Starter</h2><p><b>' + hEsc(pp.starterPrompt) + '</b></p>'
-    + pp.starterOpts.map(o => '<p style="margin:1mm 0;">' + hEsc(o) + '</p>').join('')
-    + '<div class="ld-lane"><b>Your focus:</b> ' + hEsc(way) + '</div>'
-    + pLines(2) + pFoot(person) + '</article>';
-}
-function buildRouteSheet(person){
-  const pp = CFG.printPack;
-  const tier = person ? person.tier : 'Independent';
-  const boxes = pp.routes[tier] || pp.routes.Independent;
-  const ad = new Set((person && person.adapted) || []);
-  const adaptExtras = [];
-  if (ad.has('Visual steps') || ad.has('Now and next card') || ad.has('One task at a time')){
-    adaptExtras.push('<b>Now → Next → Then:</b> 1) Do Box 1 and tick ✓ Check. 2) Pause and check with the inspector. 3) Move to Box 2, then Box 3.');
-  }
-  if (ad.has('Word bank') || tier === 'Supported'){
-    adaptExtras.push('<b>Word bank:</b> ' + CFG.deskRef.words.map(w => w[0]).join(' · '));
-  }
-  if (ad.has('Sentence starters')){
-    adaptExtras.push('<b>Sentence starters active:</b> Use the ✎ lines inside each box below (or dictate / point).');
-  }
-  if (ad.has('Extra time')){
-    adaptExtras.push('<b>Focus priority:</b> Boxes 1 and 2 first; attempt Box 3 if time allows.');
-  }
-  const boxesHtml = boxes.map((b, i) =>
-    '<div class="ld-box"><h3>Box ' + (i+1) + ' · ' + hEsc(b.title) + '</h3>'
-    + (b.need ? '<p><i>You need: ' + hEsc(b.need) + '</i></p>' : '')
-    + '<ol class="ld-ol">' + b.steps.map(s => '<li>' + hEsc(s) + '</li>').join('') + '</ol>'
-    + ((tier === 'Supported' || ad.has('Sentence starters') || tier === 'Independent') ? '<div class="ld-lane"><b>✎ Frame:</b> ' + hEsc(b.frame) + '</div>' : '')
-    + '<p style="font-size:.9em;"><b>✓ Self-check:</b> ' + hEsc(b.check) + '</p>'
-    + pLines(2) + '</div>'
-  ).join('');
-  return '<article class="' + pSheetClass(person, 'ld-taskpage') + '">'
-    + pHeader('My task ' + ({Supported:'◆',Independent:'▲',Aspire:'★'}[tier]||''), pMeta(person, '20–33 min · Chunked boxes · Write, sketch, type, point or dictate'))
-    + '<div class="ld-rule">Rule: ' + hEsc(CFG.rule) + '</div>'
-    + (adaptExtras.length ? '<div class="ld-adapt-bar">' + adaptExtras.join('<br>') + '</div>' : '')
-    + boxesHtml
-    + '<div class="ld-cue"><b>One next step &amp; live edit (28–33 min):</b> Keep your first answer visible. Make ONE edit on this same page in your usual way, show an adult what changed, then try your Fresh Check card.</div>'
-    + pFoot(person) + '</article>';
-}
-function buildRefSheet(person){
-  const pp = CFG.printPack;
-  return '<article class="' + pSheetClass(person, 'ld-refpage') + '">'
-    + pHeader('Quiet desk reference & reset', pMeta(person, 'Optional desk strip · Use one clue, cover it, then retry'))
-    + '<div class="ld-rule">Rule: ' + hEsc(CFG.rule) + '</div>'
-    + (pp.refSvg ? '<div class="ld-svgwrap">' + pp.refSvg + '</div>' : '')
-    + '<div class="ld-grid">' + pp.refBlocks.map(b => '<div class="ld-ticket"><b>' + hEsc(b[0]) + '</b><span>' + hEsc(b[1]) + '</span></div>').join('') + '</div>'
-    + '<h2>Key words</h2><div class="ld-grid">' + CFG.deskRef.words.map(w => '<div class="ld-ticket"><b>' + hEsc(w[0]) + '</b><span>' + hEsc(w[1]) + '</span></div>').join('') + '</div>'
-    + '<div class="ld-cue"><b>Everyday analogy:</b> ' + hEsc(CFG.deskRef.analogy) + '</div>'
-    + pFoot(person) + '</article>';
-}
-function buildBenchSheet(){
-  const pp = CFG.printPack;
-  return '<article class="ld-sheet">'
-    + pHeader(pp.benchTitle, 'Shared table bench · ' + pp.benchSub)
-    + '<div class="ld-grid">' + pp.benchItems.map(x => '<div class="ld-ticket"><b>' + hEsc(x[0]) + '</b><span>' + hEsc(x[1]) + '</span></div>').join('') + '</div>'
-    + '<h2>Decision / sorting cards</h2><div class="ld-grid">'
-    + pp.benchDecisions.map(x => '<div class="ld-ticket"><b>' + hEsc(x[0]) + '</b><span>' + hEsc(x[1]) + '</span></div>').join('') + '</div>'
-    + '<div class="ld-cue">' + hEsc(pp.benchNote) + '</div>'
-    + pFoot(null) + '</article>';
-}
-function buildCheckSheet(person){
-  const pp = CFG.printPack;
-  return '<article class="' + pSheetClass(person, 'ld-check') + '">'
-    + pHeader('Individual Check & Unseen Exit', pMeta(person, '33–40 min · Work on your own first before any model is shown'))
-    + '<h2>7 · Hinge check</h2><p><b>' + hEsc(pp.checkPrompt) + '</b></p>'
-    + pp.checkOpts.map(o => '<p style="margin:.8mm 0;">' + hEsc(o) + '</p>').join('') + pLines(1)
-    + '<h2>8 · Unseen Exit case</h2><p><b>' + hEsc(pp.exitPrompt) + '</b></p><p>' + hEsc(pp.exitPartB) + '</p>' + pLines(3)
-    + '<div class="ld-cue"><b>★+ Next Step+ Live Edit:</b> Keep your first answer visible. Upgrade ONE word, clue or limit below (or on the same page in your usual way) and show an adult what changed.</div>' + pLines(2)
-    + '<div class="ld-box"><b>Help I used:</b>  [  ] I (on my own)    [  ] Hint    [  ] WS (with support)<br>'
-    + '<b>I can ticks:</b><br>' + CFG.sc.map(s => '[  ] ' + hEsc(s)).join('<br>') + '<br>'
-    + '<b>Feedback line (adult):</b> You did _______________________ independently. Next, _______________________.</div>'
-    + '<div class="ld-lane"><b>Pupil Voice Loop (circle or point — private):</b>  1) ' + hEsc(pp.voiceOpts[0]) + '   /   2) ' + hEsc(pp.voiceOpts[1]) + '   /   Pass</div>'
-    + pFoot(person) + '</article>';
-}
-function buildProbeSheet(person){
-  const val = $('ldProbeSelect').value, one = val !== 'all';
-  const list = CFG.nextStep.feedback.map((f, i) => ({ num: i + 1, fresh: f.fresh })).filter(x => !one || x.num === Number(val) + 1);
-  return '<article class="' + pSheetClass(person, 'ld-freshpage') + '">'
-    + pHeader(one ? ('Fresh Check Card ' + list[0].num) : 'Fresh Check Cards (1–4)', pMeta(person, 'Give ONLY the card matched to the pupil’s next step. Cover earlier prompts.'))
-    + list.map(x => '<div class="ld-probe"><h3>Card ' + x.num + '</h3><p>' + hEsc(x.fresh) + '</p>' + (one ? pLines(3) : pLines(1)) + '</div>').join('')
-    + '<div class="ld-cue">Answer without the earlier frame if you can. Tell an adult the exact clue that decided it (write, point, sketch or dictate).</div>'
-    + pFoot(person) + '</article>';
-}
-function buildPlusSheet(person){
-  const pl = CFG.nextStep.plus;
-  return '<article class="' + pSheetClass(person, 'ld-pluspage') + '">'
-    + pHeader('★+ Next Step Plus · One-Variable Boundary Test', pMeta(person, 'For pupils whose first decision & reason are secure — compare Version 1 vs Version 2'))
-    + '<div class="ld-grid"><div class="ld-ticket"><b>Version 1 · Starting facts</b><span>' + hEsc(pl.before) + '</span></div>'
-    + '<div class="ld-ticket"><b>Version 2 · Exactly ONE detail changes</b><span>' + hEsc(pl.after) + '</span></div></div>'
-    + '<h2>Compare both verdicts</h2><p><b>' + hEsc(pl.question) + '</b></p>'
-    + '<p><b>Verdict 1 &amp; deciding clue:</b></p>' + pLines(2)
-    + '<p><b>Verdict 2 &amp; what changed vs what stayed fixed:</b></p>' + pLines(3)
-    + '<div class="ld-cue"><b>Defend the boundary:</b> Give the strongest objection someone might raise — and answer it using only facts from the case.</div>' + pLines(2)
-    + pFoot(person) + '</article>';
-}
-function buildStaffPages(){
-  const pp = CFG.printPack, dr = CFG.deskRef, ns = CFG.nextStep;
-  const p1 = '<article class="ld-sheet ld-staff">'
-    + pHeader('Staff Guide · 40-Minute Adaptive Run Sheet', 'Staff copy only · Do not place model answers on pupil desks')
-    + '<p><b>Learning objective:</b> ' + hEsc(CFG.lo) + '</p>'
-    + '<p><b>Timing:</b> ' + hEsc(dr.timing) + '</p>'
-    + '<h2>5-Step Prompt Ladder (fade across lesson)</h2><ol class="ld-ol">' + dr.prompt_ladder.map(x => '<li>' + hEsc(x) + '</li>').join('') + '</ol>'
-    + '<h2>Adaptive Response Playbook</h2>' + dr.adaptive_playbook.map(r => '<div class="ld-probe"><h3>' + hEsc(r[0]) + '</h3><p>' + hEsc(r[1]) + '</p></div>').join('')
-    + '<div class="ld-cue"><b>Safeguarding &amp; respect:</b> ' + hEsc(dr.safety) + '</div>'
-    + pFoot(null) + '</article>';
-  const p2 = '<article class="ld-sheet ld-staff">'
-    + pHeader('Staff Copy · Feedback Matrix', 'Match the pupil’s first answer to ONE row → give the Next Step → witness 1 same-page edit → hand over matched Fresh Check card')
-    + ns.feedback.map((f, i) => '<div class="ld-probe"><h3>' + (i+1) + ' · ' + hEsc(f.label) + '</h3>'
-      + '<p><b>Notice:</b> ' + hEsc(f.look) + '</p>'
-      + '<p><b>Say:</b> ' + hEsc(f.next) + '</p>'
-      + '<p><b>Same-page edit:</b> ' + hEsc(f.edit) + '</p></div>').join('')
-    + '<div class="ld-cue"><b>Parallel Recheck (no menu):</b> ' + hEsc(pp.parallelPrompt) + '<br><b>Expected:</b> ' + hEsc(pp.parallelAnswer) + '</div>'
-    + pFoot(null) + '</article>';
-  const p3 = '<article class="ld-sheet ld-staff">'
-    + pHeader('Staff Copy · Expected Evidence &amp; Model Key', 'Keep covered while pupils decide · Credit spoken, pointed, sketched, typed or written reasoning equally')
-    + '<h2>Arrival &amp; Starter Key</h2><p><b>Arrival:</b> ' + hEsc(pp.arrivalAnswers.join(' | ')) + '</p>'
-    + '<p><b>Starter:</b> ' + hEsc(pp.starterAnswer) + '</p><p><b>Hinge Check:</b> ' + hEsc(pp.checkAnswer) + '</p>'
-    + '<h2>Fresh Check Cards (1–4) Expected</h2>'
-    + ns.feedback.map((f, i) => '<p><b>Card ' + (i+1) + ':</b> ' + hEsc(f.expected) + '</p>').join('')
-    + '<h2>★+ Next Step Plus Expected</h2><p>' + hEsc(ns.plus.expected) + '</p>'
-    + '<h2>Unseen Exit Criteria &amp; Model</h2><ol class="ld-ol">' + pp.exitMarks.map(m => '<li>' + hEsc(m) + '</li>').join('') + '</ol>'
-    + '<p><b>Model:</b> ' + hEsc(pp.exitModel) + '</p>'
-    + '<div class="ld-box"><b>Private Evidence Note:</b> Case / First reason ___________________ | Next step &amp; edit heard ___________________ | Fresh card: [ ] Ind [ ] Cue [ ] N/O | Pupil Voice choice: ___________________</div>'
-    + pFoot(null) + '</article>';
-  return p1 + p2 + p3;
-}
-function triggerPackPrint(html){
-  if (!html) return;
-  packDlg.close();
-  printOut.innerHTML = html;
-  document.body.classList.add('ld-printing');
-  window.print();
-}
-$('packsTopBtn').addEventListener('click', () => { refreshPackSummary(); if (!packDlg.open) packDlg.showModal(); });
-$('ldClosePack').addEventListener('click', () => packDlg.close());
-$('ldPrintCards').addEventListener('click', () => {
-  const people = activePupils();
-  const includeRef = $('ldPackCatch').checked;
-  const includePlus = $('ldPackPlus').checked;
-  const duplex = $('ldDuplex').checked;
-  const html = people.map((person, idx) => {
-    const ad = new Set(person.adapted || []);
-    const sheets = [buildStartSheet(person), buildRouteSheet(person), buildCheckSheet(person), buildProbeSheet(person)];
-    if (includeRef || ad.has('Catch-up every lesson') || ad.has('Recall start')) sheets.push(buildRefSheet(person));
-    if (includePlus || person.tier === 'Aspire') sheets.push(buildPlusSheet(person));
-    if (duplex && idx < people.length - 1 && sheets.length % 2 === 1){
-      sheets.push('<article class="ld-sheet"><p class="ld-separator">Blank reverse — turn over for next pupil pack.</p></article>');
-    }
-    return sheets.join('');
-  }).join('');
-  triggerPackPrint(html);
-});
-$('ldPrintStart').addEventListener('click', () => triggerPackPrint(buildStartSheet(null)));
-$('ldPrintPrompt').addEventListener('click', () => triggerPackPrint(buildRefSheet(null)));
-$('ldPrintProof').addEventListener('click', () => triggerPackPrint(buildBenchSheet()));
-$('ldPrintProbe').addEventListener('click', () => triggerPackPrint(buildProbeSheet(null)));
-$('ldPrintPlus').addEventListener('click', () => triggerPackPrint(buildPlusSheet(null)));
-$('ldPrintDesk').addEventListener('click', () => triggerPackPrint(buildCheckSheet(null)));
-$('ldPrintKey').addEventListener('click', () => triggerPackPrint(buildStaffPages()));
-
 // ---- FULL RESET (#clearAll) ----
 $('clearAll').addEventListener('click', () => {
+  typedDraft = ''; if ($('padInput')) $('padInput').value = '';
   ruleManual = null;
   document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
   document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
@@ -1829,7 +1528,7 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); go(cur - 1); }
   else if (e.key.toLowerCase() === 'r'){ $('ruleBtn').click(); }
   else if (e.key.toLowerCase() === 'k'){ openDeskRef('words'); }
-  else if (e.key.toLowerCase() === 't'){ $('teachBtn').click(); }
+
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
@@ -1988,20 +1687,6 @@ html:not(.tkaf) .tkaf-open{display:none}
 html.tkaf .catch-card:not(.tkaf-shut) .tkaf-open::after{content:''}
 @media print{.tkaf-bar,.tkaf-open,#tkaPack,#tkaPace{display:none!important}.tkaf-hide{display:revert!important}}
 </style>
-<dialog id="tkaPack" aria-labelledby="tkaPackT"><h2 id="tkaPackT">Take-along packs</h2>
-<p>The whole lesson on one or two sheets per pupil: today’s rule, key words, Arrive, Starter, the method, My task one box at a time, Check and Exit, with space to write. For anyone who leaves the room, finds the board hard to read, is catching up or is racing ahead. Answers are not printed; an adult checks.</p>
-<fieldset><legend>Who for</legend>
-<label><input type="radio" name="tkaWho" value="class" checked> Class copies: ◆ <input type="number" id="tkaNS" min="0" max="20" value="2">▲ <input type="number" id="tkaNI" min="0" max="20" value="3">★ <input type="number" id="tkaNA" min="0" max="20" value="2"></label>
-<label><input type="radio" name="tkaWho" value="mine" id="tkaMine"> My pupils, by number, with their saved print settings</label>
-<label>Settings file (.json), if nothing is saved on this device: <input type="file" id="tkaFile" accept=".json,application/json"></label>
-<p class="tka-msg" id="tkaMsg" role="status"></p>
-</fieldset>
-<label>Missed last lesson? Type those pupil numbers (for example 3, 7) and only their packs get the reset box: <input type="text" id="tkaMissed" inputmode="numeric" autocomplete="off" size="12"></label>
-<label><input type="checkbox" id="tkaCatchAll"> Put the reset box on every pack</label>
-<label><input type="checkbox" id="tkaBigAll"> Enlarged print for every pack</label>
-<label><input type="checkbox" id="tkaDuplex" checked> I am printing double-sided (each pupil starts on a new sheet)</label>
-<div class="tka-pbtns"><button type="button" id="tkaPackClose">Close</button><button type="button" class="tka-go" id="tkaPackGo">Print packs</button></div>
-</dialog>
 <dialog id="tkaPace" aria-labelledby="tkaPaceT"><h2 id="tkaPaceT">Pace by the clock</h2>
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
@@ -2011,209 +1696,12 @@ html.tkaf .catch-card:not(.tkaf-shut) .tkaf-open::after{content:''}
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
-var PP = CFG.printPack || {}, DR = CFG.deskRef || {}, NS = CFG.nextStep || {};
 function $(id){ return document.getElementById(id); }
-function esc(s){ return String(s == null ? '' : s).replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
-var SYM = { Supported: '◆', Independent: '▲', Aspire: '★' };
-function nt(s){ return esc(String(s == null ? '' : s).replace(/\b(Supported|Independent|Aspire)\b\s*·?/g, function(_, w){ return SYM[w]; })); }
-var TINT = { 'Blue background': 'blue', 'Pink background': 'pink', 'Cream background': 'cream', 'Yellow background': 'cream', 'Sage background': 'sage' };
-var store = { saved: null, file: null };
-
-/* ---------- 1. take-along packs ---------- */
-function profiles(){ var o = store.file || store.saved; return o && o.pupils && typeof o.pupils === 'object' && !Array.isArray(o.pupils) ? o.pupils : null; }
-function mine(){
-  var P = profiles(), out = [], want = String(CFG.pathway || '').toUpperCase(), codes = PP.subjectCodes || [];
-  if (!P) return out;
-  Object.keys(P).forEach(function(key){
-    var rec = P[key], m = String(key).trim().match(/^(?:Pupil\s*|P)?0*([1-9][0-9]?)$/i);
-    if (!m || !rec || typeof rec !== 'object') return;
-    var grp = String(rec.group || '').trim().toUpperCase();
-    if (grp && grp !== want) return;
-    var n = Number(m[1]); if (n > 30 || out.some(function(p){ return Number(p.n) === n; })) return;
-    var add = [];
-    Object.keys(rec.subjects || {}).forEach(function(s){ if (codes.indexOf(s.trim().toLowerCase()) >= 0 && rec.subjects[s] && Array.isArray(rec.subjects[s].add)) add = add.concat(rec.subjects[s].add); });
-    var ad = [].concat(Array.isArray(rec.adapt) ? rec.adapt : [], Array.isArray(rec.tags) ? rec.tags : [], add).filter(function(x){ return typeof x === 'string'; });
-    out.push({ n: String(n), prof: { tier: SYM[rec.tier] ? rec.tier : 'Independent', adapt: ad } });
-  });
-  return out.sort(function(a, b){ return Number(a.n) - Number(b.n); });
-}
-function people(){
-  if ($('tkaMine').checked && profiles()) return mine();
-  var out = [];
-  [['Supported', 'tkaNS'], ['Independent', 'tkaNI'], ['Aspire', 'tkaNA']].forEach(function(t){
-    var c = Math.max(0, Math.min(20, parseInt($(t[1]).value, 10) || 0));
-    for (var i = 0; i < c; i++) out.push({ n: '', prof: { tier: t[0], adapt: [] } });
-  });
-  return out;
-}
-function flags(person){
-  var ad = person.prof.adapt || [], t = person.prof.tier || 'Independent';
-  function has(){ for (var i = 0; i < arguments.length; i++) if (ad.indexOf(arguments[i]) >= 0) return true; return false; }
-  var missed = String($('tkaMissed').value || '').split(/[^0-9]+/).filter(Boolean).map(Number);
-  return { tier: t,
-    st: t !== 'Aspire' || has('Sentence starters', 'Starters for long answers'),
-    ex: t === 'Supported' || has('Sentence starters', 'Starters for long answers', 'Visual steps'),
-    wb: t === 'Supported' || has('Word bank'),
-    vis: has('Visual steps', 'Now and next card', 'One task at a time'),
-    few: has('Fewer questions', 'Extra time'),
-    big: $('tkaBigAll').checked || has('Enlarged print', 'Large print'),
-    miss: $('tkaCatchAll').checked || has('Catch-up every lesson', 'Recall start') || (person.n && missed.indexOf(Number(person.n)) >= 0) };
-}
-function uniq(svg, tag){ return String(svg).replace(/\bid="([^"]+)"/g, 'id="' + tag + '$1"').replace(/url\(#([^)]+)\)/g, 'url(#' + tag + '$1)').replace(/href="#([^"]+)"/g, 'href="#' + tag + '$1"'); }
-function lines(n){ var h = ''; for (var i = 0; i < n; i++) h += '<div class="tka-wl"></div>'; return h; }
-var BX = '<span class="tka-bx"></span>', DONE = '<div class="tka-tk">' + BX + 'Done</div>';
-var packNo = 0;
-function packFor(person){
-  var f = flags(person), prof = person.prof, t = f.tier, tint = '', h = '', k = ++packNo;
-  (prof.adapt || []).forEach(function(a){ if (TINT[a]) tint = ' tka-t-' + TINT[a]; });
-  h += '<div class="tka-pk' + (f.big ? ' tka-big' : '') + tint + '">';
-  h += '<div class="tka-top"><span><b>Made by Matt</b> · Take-along pack · ' + esc(CFG.subject || '') + '</span><span class="tka-no">' + (person.n ? 'No. ' + esc(person.n) + ' ' : '') + SYM[t] + '</span></div>';
-  h += '<h1>' + esc(CFG.title) + '</h1><p><b>Learning objective:</b> ' + esc(CFG.lo) + '</p>';
-  h += '<div class="tka-how"><b>This pack is the whole lesson on paper.</b> It is in short parts. Do one box, tick it, then move to the next. This side is your quiet start. Turn over for the key words, the method and your task.</div>';
-  if (CFG.rule) h += '<section class="tka-b"><div class="tka-bh">Today’s rule · keep it in view</div><ol class="tka-rule">' + String(CFG.rule).split(/\s*→\s*/).map(function(x, i){ return '<li>' + (i + 1) + '. ' + esc(x.replace(/^\d+\s*·\s*/, '')) + '</li>'; }).join('') + '</ol></section>';
-  if (f.vis) h += '<div class="tka-cue"><b>◉ Look</b> at the picture<span>›</span><b>◇ Choose</b> or think<span>›</span><b>✎ Write</b> your answer<span>›</span><b>☑ Tick</b> done</div>';
-  /* Arrive */
-  var rec = PP.recalls || [];
-  h += '<h2>Arrive · on your own</h2><section class="tka-b"><div class="tka-bh">' + (f.vis ? '✎ Write · ' : '') + 'Remember last lesson</div>';
-  (f.few ? rec.slice(0, 2) : rec).forEach(function(q, i){ h += '<p><b>' + (i + 1) + '.</b> ' + esc(q) + '</p>' + lines(1); });
-  if (PP.lead) h += '<p><b>Lead-in:</b> ' + esc(PP.lead) + '</p>' + lines(1);
-  h += DONE + '</section>';
-  if (f.miss && (PP.catchFacts || []).length){
-    h += '<section class="tka-b tka-ct"><div class="tka-bh">Missed last lesson? Read, cover with your hand, then try the questions above</div><ol>';
-    PP.catchFacts.forEach(function(x){ h += '<li>' + esc(x) + '</li>'; });
-    h += '</ol></section>';
-  }
-  /* Starter */
-  h += '<h2>Starter · on your own</h2><section class="tka-b"><div class="tka-bh">' + (f.vis ? '◇ Choose · ' : '') + 'Decide</div>';
-  if (PP.startSvg) h += '<div class="tka-fig">' + uniq(PP.startSvg, 'tks' + k + '-') + '</div>';
-  h += '<h3>' + esc(PP.starterPrompt) + '</h3><ul>';
-  (PP.starterOpts || []).forEach(function(c){ var m = /^([A-D])\s*·\s*([\s\S]+)$/.exec(c); h += '<li>' + (m ? '<b>' + m[1] + '</b> ' + esc(m[2]) : esc(c)) + '</li>'; });
-  h += '</ul><p class="tka-do">' + nt((PP.starterWays || {})[t] || '') + '</p>' + lines(t === 'Supported' ? 1 : 2) + DONE + '</section>';
-  var words = DR.words || [];
-  if (words.length){
-    h += '<section class="tka-b tka-wd tka-brk"><div class="tka-bh">' + (f.wb ? 'Word bank' : 'Key words') + ' · tick each one when you use it</div><ul class="tka-wds' + (f.wb ? '' : ' tka-kw') + '">';
-    words.forEach(function(w){ h += '<li>' + BX + '<b>' + esc(w[0]) + '</b>' + (f.wb ? ': ' + esc(w[1]) : '') + '</li>'; });
-    h += '</ul></section>';
-  }
-  /* method */
-  if ((PP.refBlocks || []).length){
-    h += '<h2>Watch and join in · I do, We do</h2><section class="tka-b"><div class="tka-bh">' + (f.vis ? '◉ Look · ' : '') + 'The method · tick each step when you have seen it</div>';
-    if (PP.refSvg) h += '<div class="tka-fig">' + uniq(PP.refSvg, 'tkr' + k + '-') + '</div>';
-    h += '<ul>';
-    PP.refBlocks.forEach(function(b){ h += '<li>' + BX + '<b>' + esc(b[0]) + '</b> ' + esc(b[1]) + '</li>'; });
-    h += '</ul></section>';
-  }
-  /* my task */
-  var boxes = (PP.routes || {})[t] || (PP.routes || {}).Independent || [];
-  h += '<h2>My task · one box at a time</h2>';
-  if (f.vis) h += '<div class="tka-cue"><b>Now</b> Box 1 ' + BX + '<span>›</span><b>Next</b> Box 2 ' + BX + '<span>›</span><b>Then</b> Box 3 ' + BX + '</div>';
-  boxes.forEach(function(b, i){
-    var last = i === boxes.length - 1 && boxes.length > 1;
-    h += '<section class="tka-b"><div class="tka-bh">' + (f.vis ? '✎ Write · ' : '') + 'Box ' + (i + 1) + ' · ' + esc(b.title) + (f.few && last ? ' · if you have time' : '') + '</div>';
-    if (b.need) h += '<p class="tka-sm"><b>You need:</b> ' + esc(b.need) + '</p>';
-    h += '<ol class="tka-st">' + (b.steps || []).map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
-    if (f.ex && b.example) h += '<p class="tka-sm"><b>Example from a different topic:</b> ' + esc(b.example) + '</p>';
-    if (f.st && b.frame) h += '<ul><li class="tka-fr"><b>Start like this:</b> ' + esc(b.frame) + '</li></ul>' + lines(1);
-    else h += lines(t === 'Aspire' ? 3 : 2);
-    if (b.hint) h += '<p class="tka-sm"><b>Stuck?</b> ' + esc(b.hint) + '</p>';
-    h += '<p class="tka-tk">' + BX + '<b>Check yourself:</b> ' + esc(b.check || 'Done') + '</p></section>';
-  });
-  h += '<section class="tka-b"><div class="tka-bh">Next step · when your boxes are done</div><p>Keep your first answer. Make <b>one</b> edit on this page and show an adult what changed. Then try the fresh check card an adult gives you.</p>' + lines(2) + '</section>';
-  var pl = NS.plus;
-  if (t === 'Aspire' && pl && pl.question){
-    h += '<section class="tka-b"><div class="tka-bh">★ Stretch · one detail changes</div><div class="tka-two"><div><b>Version 1.</b> ' + esc(pl.before) + '</div><div><b>Version 2.</b> ' + esc(pl.after) + '</div></div><p class="tka-do">' + esc(pl.question) + '</p>' + lines(3) + DONE + '</section>';
-  }
-  /* check + exit */
-  h += '<h2>Check · on your own</h2><section class="tka-b"><div class="tka-bh">' + (f.vis ? '◇ Choose · ' : '') + 'A fresh question</div><h3>' + esc(PP.checkPrompt) + '</h3><ul>';
-  (PP.checkOpts || []).forEach(function(c){ var m = /^([A-D1-4])\s*·\s*([\s\S]+)$/.exec(c); h += '<li>' + (m ? '<b>' + m[1] + '</b> ' + esc(m[2]) : esc(c)) + '</li>'; });
-  h += '</ul><p>My choice: ____ because</p>' + lines(1) + DONE + '</section>';
-  h += '<h2>Exit · on your own</h2><section class="tka-b"><div class="tka-bh">' + (f.vis ? '✎ Write · ' : '') + 'A new case</div><h3>' + esc(PP.exitPrompt) + '</h3>' + lines(2);
-  if (PP.exitPartB && !(f.few && t === 'Supported')) h += '<p><b>' + esc(PP.exitPartB) + '</b></p>' + lines(2);
-  h += DONE + '</section>';
-  h += '<section class="tka-b"><div class="tka-bh">How did I do?</div>';
-  (CFG.sc || []).forEach(function(s){ h += '<p>' + BX + esc(s) + '</p>'; });
-  var vo = PP.voiceOpts || CFG.voiceOpts || [];
-  if (vo.length) h += '<p style="margin-top:2mm"><b>Next lesson I would like to start with:</b> ' + vo.map(function(v){ return BX + esc(v); }).join(' ') + ' ' + BX + 'Pass</p>';
-  h += '<p style="margin-top:3mm"><b>Adult:</b> You did ______________________ independently. Next, ______________________.</p>';
-  h += '<p class="tka-tk">Help level:' + BX + 'I (on my own)' + BX + 'Hint' + BX + 'WS (with support) &nbsp; Date: __________</p></section></div>';
-  var np = (h.match(/<h2>/g) || []).length, pi = 0;
-  return h.replace(/<h2>/g, function(){ pi++; return '<h2><span class="tka-pt">Part ' + pi + ' of ' + np + '</span> '; });
-}
-function buildPacks(){ return people().map(packFor).join(''); }
-function paginate(paper, duplex){
-  var LIM = 269 * 96 / 25.4, stats = [];
-  Array.prototype.slice.call(paper.querySelectorAll('.tka-pk')).forEach(function(pk){
-    var kids = Array.prototype.slice.call(pk.children), units = [], k = 0;
-    while (k < kids.length){ var u = [kids[k]]; if (kids[k].tagName === 'H2' && kids[k + 1]) u.push(kids[++k]); units.push(u); k++; }
-    var sized = units.map(function(u, ix){
-      var a = u[0].getBoundingClientRect(), b = u[u.length - 1].getBoundingClientRect(), nx = units[ix + 1];
-      var mb = parseFloat(getComputedStyle(u[u.length - 1]).marginBottom) || 0;
-      return { u: u, h: nx ? Math.max(nx[0].getBoundingClientRect().top - a.top, b.bottom - a.top) + 1 : b.bottom - a.top + mb };
-    });
-    var no = pk.querySelector('.tka-no'), ttl = pk.querySelector('h1'), label = no ? no.textContent : '', title = ttl ? ttl.textContent : '';
-    var pages = [], cur = null, y = 0, tall = 0;
-    function open(){ cur = document.createElement('div'); cur.className = pk.className + ' tka-pg'; pages.push(cur); y = 0;
-      if (pages.length > 1){ var c = document.createElement('div'); c.className = 'tka-cont'; c.innerHTML = '<span>' + esc(title) + '</span><span><b>' + esc(label) + '</b> · page ' + pages.length + '</span>'; cur.appendChild(c); y = 30; } }
-    open();
-    sized.forEach(function(s){
-      if (s.h > LIM) tall++;
-      if (y > 0 && (y + s.h > LIM || s.u[0].classList.contains('tka-brk')) && cur.children.length > (pages.length > 1 ? 1 : 0)) open();
-      s.u.forEach(function(el){ cur.appendChild(el); }); y += s.h;
-    });
-    if (duplex && pages.length % 2){ var bl = document.createElement('div'); bl.className = pk.className + ' tka-pg tka-blank'; pages.push(bl); }
-    pages.forEach(function(pgEl){ pk.parentNode.insertBefore(pgEl, pk); });
-    pk.parentNode.removeChild(pk);
-    stats.push({ pages: pages.length, tall: tall });
-  });
-  paginate.stats = stats; return stats;
-}
-function printPacks(html){
-  var old = $('tka-frame'); if (old) old.parentNode.removeChild(old);
-  var css = ''; Array.prototype.forEach.call(document.querySelectorAll('style'), function(s){ if (s.textContent.indexOf('#tka-paper .tka-pk') >= 0) css = s.textContent; });
-  var fr = document.createElement('iframe'); fr.id = 'tka-frame'; fr.setAttribute('aria-hidden', 'true'); fr.setAttribute('tabindex', '-1');
-  fr.setAttribute('style', 'position:fixed;left:-10000px;top:0;width:190mm;height:400px;border:0');
-  document.body.appendChild(fr);
-  var d = fr.contentDocument; d.open();
-  d.write('<!doctype html><html><head><meta charset="utf-8"><title>Take-along packs</title><style>@page{size:A4 portrait;margin:10mm}html,body{margin:0;padding:0;background:#fff}' + css + '#tka-paper{display:block!important}</style></head><body><div id="tka-paper">' + html + '</div></body></html>');
-  d.close();
-  paginate(d.getElementById('tka-paper'), $('tkaDuplex').checked);
-  if (window.__mbmAaaNoPrint) return;
-  var w = fr.contentWindow; w.focus();
-  w.addEventListener('afterprint', function(){ setTimeout(function(){ if (fr.parentNode) fr.parentNode.removeChild(fr); }, 500); });
-  w.print();
-}
-function packMsg(){
-  var m = $('tkaMsg'), n = profiles() ? mine().length : 0;
-  if (!n){ m.textContent = (profiles() ? 'No ' + CFG.pathway + ' pupils found in the saved settings.' : 'No saved pupil settings found on this device.') + ' Class copies will print, or choose your settings file.'; $('tkaMine').disabled = true; document.querySelector('input[name="tkaWho"][value="class"]').checked = true; }
-  else { $('tkaMine').disabled = false; m.textContent = 'Settings found for ' + n + ' ' + CFG.pathway + ' pupils. "My pupils" prints one pack per pupil number with their starters, word bank, visual steps, enlarged print and tint where set. Nothing leaves this device.'; }
-}
-var pack = $('tkaPack');
-function openPack(){
-  store.saved = null;
-  try { store.saved = JSON.parse(localStorage.getItem('mbm_pupil_profile_v1') || 'null'); } catch (err) { store.saved = null; }
-  packMsg(); if (!$('tkaMine').disabled) $('tkaMine').checked = true;
-  pack.showModal();
-}
-$('tkaFile').addEventListener('change', function(e){
-  var fl = e.target.files && e.target.files[0]; if (!fl) return;
-  var r = new FileReader();
-  r.onload = function(){ try { store.file = JSON.parse(r.result); } catch (err) { store.file = null; $('tkaMsg').textContent = 'That file could not be read as pupil settings.'; return; } packMsg(); if (!$('tkaMine').disabled) $('tkaMine').checked = true; };
-  r.readAsText(fl);
-});
-$('tkaPackClose').addEventListener('click', function(){ pack.close(); });
-$('tkaPackGo').addEventListener('click', function(){
-  var html = buildPacks();
-  if (!html){ $('tkaMsg').textContent = 'Nothing to print: set at least one class copy.'; return; }
-  pack.close(); printPacks(html);
-});
 function topBtn(id, text, title, after){
   var b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'tbtn'; b.textContent = text; b.title = title;
   var a = $(after); if (a && a.parentNode) a.parentNode.insertBefore(b, a.nextSibling); else document.body.insertBefore(b, document.body.firstChild);
   return b;
 }
-topBtn('tkaPackBtn', 'Take-along packs', 'The whole lesson on one or two sheets per pupil, fitted to their settings', 'packsTopBtn').className = 'tbtn accent-btn';
-$('tkaPackBtn').addEventListener('click', openPack);
-
 /* ---------- 2. board fit: one part at a time ---------- */
 var FIT = true, pageOf = {};
 function sec(){ return document.querySelector('section.screen.on'); }
@@ -2353,7 +1841,7 @@ $('tkaPaceOff').addEventListener('click', function(){ endAt = null; paceBtn.remo
 $('tkaPaceClose').addEventListener('click', function(){ $('tkaPace').close(); });
 setInterval(pace, 15000);
 
-window.__mbmThu = { paperDoc: function(){ var f = $('tka-frame'); return f ? f.contentDocument : null; }, pageStats: function(){ return paginate.stats; }, people: people, store: store, packMsg: packMsg, layout: layout, setEnd: function(d){ endAt = d; pace(); }, fit: function(v){ FIT = v; layout(); } };
+window.__mbmThu = { layout: layout, setEnd: function(d){ endAt = d; pace(); }, fit: function(v){ FIT = v; layout(); } };
 stageChanged();
 window.addEventListener('load', function(){ later(); });
 })();
@@ -2384,8 +1872,8 @@ window.addEventListener('load', function(){ later(); });
 #gdDlg .gd-x{float:right}
 @media print{#gdDlg{display:none!important}}
 </style>
-<script type="application/json" id="mbm-guide-data">{"shared": [{"t": "Advise a performer on clear signing space, voices and pause marks", "do": "Advise Rowanplinth Performers P (BSL signing) and Q (story reading/retelling) on signing space, 5 phrases, pauses, voices, and sound cues.", "ck": "Gives accurate advice on chest signing space/5 phrases and story pauses/character voices."}, {"t": "Rehearse your opening and test one delivery cue", "do": "Rehearse your Bronze, Silver or Gold opening, test one pause, voice, or signing-space cue, and confirm our audio-only privacy rule.", "ck": "Opening rehearsed, one cue tested with a listener/viewer, and audio-only rule stated."}, {"t": "Do your challenge: complete your Challenge sheet", "do": "Deliver your Bronze (BSL), Silver (dramatic reading), or Gold (book-free retelling) performance, get an adult signature, and tick the tracker.", "ck": "Challenge sheet signed by an adult witness for work seen or heard, and tracker updated."}], "hard": [["BSL phrases & signing space", "Show chest signing space and name the five everyday BSL phrases."], ["Character voices & pause marks", "Where do you pause and shift voice when a new character speaks?"], ["5-part story map & audio rule", "Name the 5 Gold map parts and state our audio-only privacy rule."]], "chain": ["Where must a signer position hands and face so a live viewer reads every sign cleanly?", "How do a marked pause and a voice shift help a younger child follow dialogue?", "How does a 5-part story map let a Gold teller perform fluently after putting the book away?", "Why are school recordings audio only and never published, while BSL requires a live adult witness?"], "one": ["Ask: 'Name the five everyday BSL phrases on Bronze 10.' Good answer: hello, my name is, please, thank you, how are you.", "Ask: 'What is our strict recording rule?' Good answer: audio only with permission, stays in school, never published (BSL = live witness)."], "flex": ["Blue circle: use if hesitant on phrases or pauses. Move to orange square once 5 BSL phrases or voice shift stick.", "Orange square: standard. Offer 1-to-1 adult performance freely if whole-room speaking feels hard.", "Purple cross: fluent. Push Gold 5-part map book-free retelling with timed between-line sound cues."], "gen": ["Kit out: staff-checked free BSL alphabet/phrases clip, 'The runaway mitten' copies, 5-part map cards, school audio recorder, Challenge sheets.", "SAFETY & PRIVACY: check permission first; audio ONLY on school kit, kept in school, NEVER published (no filming/photos/personal phones); BSL = live adult witness.", "Frame A on the board = blue circle card, B = orange square, C = purple cross. Hand out one card by shape (late = green hexagon); 1-to-1 adult option open.", "Sign each Challenge sheet for what was witnessed or heard (BSL alphabet/5 phrases/story, Silver reading, or Gold book-free retell) and tick class tracker."], "spec": ["Blue circle card: coach Performers P & Q with frame, then show BSL phrases or read aloud 1-to-1 with adult.", "Orange square card: mark pauses/voices on 'The runaway mitten' or rehearse BSL story, then perform for sign-off.", "Purple cross card: build 5-part Gold story map, close book and map, and retell with gap-timed sound cues.", "Green hexagon card (late): read Watch aloud, test one pause/voice cue, then complete Challenge sheet."], "ws1": ["frame", "word bank", "checked BSL clip", "1-to-1 adult audience"], "ws2": ["starters", "pause-marked script", "quiet corner", "adult witness"], "teacher": "Evidence this lesson leaves: Challenge sheet signed + live adult witness for BSL (Bronze) or live/school-only audio reading/retell (Silver/Gold, never published) + tracker ticked.", "show": ["four-frame storyboard", "spoken explanation", "model or demo with a caption"]}</script>
-<dialog id="gdDlg" aria-label="Adaptive guide for staff"></dialog>
+<script type="application/json" id="mbm-guide-data">{"shared":[{"t":"Advise a performer on clear signing space, voices and pause marks","do":"Advise Rowanplinth Performers P (BSL signing) and Q (story reading/retelling) on signing space, 5 phrases, pauses, voices, and sound cues.","ck":"Gives accurate advice on chest signing space/5 phrases and story pauses/character voices."},{"t":"Rehearse your opening and test one delivery cue","do":"Rehearse your Bronze, Silver or Gold opening, test one pause, voice, or signing-space cue, and confirm our audio-only privacy rule.","ck":"Opening rehearsed, one cue tested with a listener/viewer, and audio-only rule stated."},{"t":"Do your challenge: complete your Challenge sheet","do":"Deliver your Bronze (BSL), Silver (dramatic reading), or Gold (book-free retelling) performance, get an adult signature, and tick the tracker.","ck":"Challenge sheet signed by an adult witness for work seen or heard, and tracker updated."}],"hard":[["BSL phrases & signing space","Show chest signing space and name the five everyday BSL phrases."],["Character voices & pause marks","Where do you pause and shift voice when a new character speaks?"],["5-part story map & audio rule","Name the 5 Gold map parts and state our audio-only privacy rule."]]}</script>
+
 <script>
 (function(){
   'use strict';
@@ -2449,36 +1937,116 @@ window.addEventListener('load', function(){ later(); });
 
   /* 3 · (Arrival loop removed: pupil voice runs at the end of the lesson, with the check for understanding.) */
 
-  /* 4 · Guide button for staff: allocation, question chain, one-to-one checks, records. */
-  var tools = document.querySelector('.top-tools'), dlg = $('gdDlg');
-  if (tools && dlg && dlg.showModal){
-    var btn = document.createElement('button'); btn.id = 'gdBtn'; btn.className = 'tbtn'; btn.textContent = 'Guide'; btn.title = 'Staff: who gets which card, question chain, records';
-    tools.insertBefore(btn, $('clearAll'));
-    var N3 = ['Supported', 'Guided', 'Independent'], nm = function(s){ return s.replace(/\b([Cc])ard ([123])\b/g, function(m, c, n){ return (c === 'C' ? 'The ' : 'the ') + N3[n - 1] + ' card'; }); };
-    var adapt = 'Student Adaptations\nGeneral: ' + G.gen.join(' ') + '\n' + G.spec.map(function(x, i){ return 'Student ' + 'ABCD'.charAt(i) + ': ' + x; }).join('\n') + '\nHow each pupil shows the skill (teacher choice): ' + (G.show || []).join(' / ') + '\nAction taken on confidence check (RAG): ';
-    var d = '<button class="gd-x" data-gdclose>Close</button><h2>Adaptive guide · staff only (freeze or blank the board first)</h2>'
-      + '<h3>Cards: one each, their own task, same outcome</h3><p style="margin:0"><b>Supported</b> = blue circle · <b>Guided</b> = orange square · <b>Independent</b> = purple plus · green hexagon = short sequence. The board shows the one shared task; the card sets how each pupil gets there.</p><p style="margin:6px 0 0">' + nm(esc(G.teacher)) + '</p>'
-      + '<h3>Flex during the lesson</h3><ul>' + G.flex.map(function(x){ return '<li>' + nm(esc(x)) + '</li>'; }).join('') + '</ul>'
-      + '<h3>Question chain (one skill, building)</h3><ol>' + G.chain.slice(0, 3).map(function(x, i){ return '<li class="gd-q' + (i ? '' : ' show') + '">' + esc(x) + '</li>'; }).join('') + '</ol>'
-      + '<div class="gd-land">Secure sounds like: ' + esc(G.chain[3]) + '</div><button data-gdnext>Next question</button>'
-      + '<h3>One-to-one checks (note who, in the weekly plan)</h3><ul>' + G.one.map(function(x){ return '<li>' + esc(x.charAt(0).toUpperCase() + x.slice(1)) + '</li>'; }).join('') + '</ul>'
-      + '<h3>In books</h3><p style="margin:0">Write WS plus what the support was. Supported card: ' + esc(G.ws1.join(', ')) + '. Guided card: ' + esc(G.ws2.join(', ')) + '. Independent card, no support used: write I. Spoken answers go in your records, marked independent or with support.</p>'
-      + '<h3>How pupils show the skill (your choice, as an adaptation)</h3><p style="margin:0">Tick one on each card before you give it out: ' + esc((G.show || []).join(' · ')) + '</p>'
-      + '<h3>Weekly plan block (copy)</h3><textarea readonly>' + esc(adapt) + '</textarea>';
-    dlg.innerHTML = d;
-    btn.addEventListener('click', function(){ dlg.querySelectorAll('.gd-q').forEach(function(q, i){ q.classList.toggle('show', i === 0); }); dlg.querySelector('.gd-land').classList.remove('show'); dlg.showModal(); });
-    dlg.addEventListener('click', function(e){
-      if (e.target.closest('[data-gdclose]')) dlg.close();
-      if (e.target.closest('[data-gdnext]')){
-        var hid = dlg.querySelector('.gd-q:not(.show)');
-        if (hid) hid.classList.add('show'); else dlg.querySelector('.gd-land').classList.add('show');
-      }
-    });
-  }
-})();
+  })();
 </script>
 <!-- mbm-guide END -->
 
-<script defer src="/Lessons/assets/catalogue/lesson-navigation.js"></script>
+<script>if (location.protocol==='https:' && ['madebymatt.uk','www.madebymatt.uk'].includes(location.hostname)){const catalog=document.createElement('script');catalog.src='/Lessons/assets/catalogue/lesson-navigation.js';document.head.append(catalog);}</script>
+<dialog class="noprint" id="minute" aria-labelledby="mqask" data-mode="do" data-detail="Could a viewer tell the difference between the ready position and the start?">
+<div class="mqback"><strong><small>First minute</small><span>Speak, sign and perform</span></strong><button type="button" id="mqclose">Open board →</button></div>
+<div class="mqbody">
+<div class="mqleft"><svg viewBox="0 0 230 164" aria-hidden="true" stroke="#153c4b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="114" cy="146" rx="94" ry="9" fill="#bddccd" stroke="none"/><rect x="55" y="28" width="118" height="123" rx="12" fill="#fffdf3"/><rect x="85" y="16" width="58" height="24" rx="6" fill="#ffcb69"/><path d="M74 65l7 8 13-16m10 9h44M74 94l7 8 13-16m10 9h44M74 123l7 8 13-16m10 9h25" fill="none"/><circle cx="167" cy="116" r="31" fill="#4cae97"/><path d="M167 97l6 13 14 2-10 10 2 13-12-6-13 6 3-13-10-10 14-2z" fill="#ffcb69"/></svg><small>Challenge · Week 4</small><strong>A quiet start</strong><p>A few marks are enough. Keep your first try.</p></div>
+<div class="mqwork"><div class="mqkind">Try it in your book</div><h2 tabindex="-1" autofocus id="mqask">Give a silent signal that a performance is starting.</h2>
+<div class="mqoptions"><div class="mqstep"><span class="mqletter">1</span><span>Sketch or show a simple opening gesture.</span></div><div class="mqstep"><span class="mqletter">2</span><span>Choose a clear point at which the gesture ends.</span></div></div>
+<p hidden class="mqhint" id="mqhint">You can draw a cue instead of performing it.</p><p role="status" aria-live="polite" class="mqfeed" id="mqfeed" hidden></p>
+<div class="mqcontrols"><button type="button" id="mqclue" aria-expanded="false" aria-controls="mqhint">Clue</button><button type="button" id="mqundo" hidden>Undo</button><button type="button" id="mqagain" hidden>Start again</button><button type="button" class="mqnext" id="mqnext">Check my idea</button></div>
+</div></div></dialog>
+<script>(function () {
+'use strict';
+const el = id => document.getElementById(id);
+const dialog = el('minute');
+if (!dialog || typeof dialog.showModal !== 'function') {
+  el('mstart').hidden=true;
+  el('mtools').hidden=true;
+  el('mqbar').classList.remove('mcollapsed');
+  return;
+}
+const mode = dialog.dataset.mode;
+const buttons = Array.from(dialog.querySelectorAll('.mqoption'));
+const feed = el('mqfeed'), hint = el('mqhint'), clue=el('mqclue'), undo=el('mqundo'), next=el('mqnext');
+const again=el('mqagain');
+const selected=[];
+const label = b => b.querySelector('.mqletter');
+const done = dialog.dataset.detail;
+const mark = (b,on) => b.setAttribute('aria-pressed',String(on));
+function reveal(node) {
+ if (node.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom-10) node.scrollIntoView({block:'nearest'});
+}
+function say(text, retry){
+ feed.hidden=!text;
+ feed.dataset.ask=retry?'yes':'no';
+ feed.textContent=text;
+ if(text)reveal(feed);
+}
+function sequence(){
+ buttons.forEach((b)=>{
+   const i=selected.indexOf(b);
+   label(b).textContent= i===-1?'·':String(i+1);
+   mark(b,i!==-1);
+   b.setAttribute('aria-label',(i===-1?'Choose ':('Step '+(i+1)+'. '))+b.lastElementChild.textContent);
+ });
+ undo.disabled=selected.length===0;
+ if(selected.length===buttons.length){
+   const correct=selected.every((b,i)=>Number(b.dataset.slot)===i);
+   if(correct){
+    const focused=document.activeElement;
+    selected.forEach(b=>b.parentElement.append(b));
+    if(buttons.includes(focused))focused.focus({preventScroll:true});
+    say(done);
+   }
+   else {
+    const same = selected.findIndex((b,i)=>Number(b.dataset.slot)!==i);
+    say((same>0?'Keep the first step. Check what comes next. ':'Look again at which step comes first. ')+hint.textContent+' Undo a step or start again.',true);
+   }
+ } else { say(''); }
+}
+function toggleClue(on) {
+ hint.hidden=!on; clue.setAttribute('aria-expanded',String(on));
+ clue.textContent=on?'Hide clue':'Clue';
+ if(on)reveal(hint);
+}
+function clear() {
+ selected.length=0;
+ toggleClue(false);
+ if(mode==='order'){buttons.forEach(b=>b.parentElement.append(b));sequence();}
+ else { buttons.forEach(b=>mark(b,false)); say(''); }
+ if(mode==='do')next.textContent='Check my idea';
+}
+function open(){
+ if(dialog.open)return;
+ clear();dialog.showModal();dialog.scrollTop=0;
+}
+el('mstart').onclick=open;
+el('mqclose').onclick=()=>dialog.close();
+dialog.addEventListener('close',()=>{clear();});
+dialog.addEventListener('keydown',e=>e.stopPropagation());
+clue.onclick=()=>toggleClue(hint.hidden);
+buttons.forEach(b=>{
+ b.onclick=function(){
+   if(mode==='order'){
+    if(selected.includes(b))selected.splice(selected.indexOf(b));
+    else selected.push(b);
+    sequence();
+   } else {
+    buttons.forEach(x=>mark(x,x===b));
+    if(mode==='both' || b.dataset.slot===mode)say(done);
+    else {toggleClue(false);say(hint.textContent+' Take another look.',true);}
+   }
+ };
+});
+undo.onclick=()=>{selected.pop();sequence();};
+again.onclick=()=>{clear();buttons[0]?.focus({preventScroll:true});dialog.scrollTop=0;};
+next.onclick=()=>{
+ if(mode==='do' && feed.hidden) {say(done);next.textContent='Open board →';reveal(next);return;}
+ dialog.close();
+};
+el('mtools').onclick=()=>{
+ const off=el('mqbar').classList.toggle('mcollapsed');
+ el('mtools').setAttribute('aria-expanded',String(!off));
+ el('mtools').textContent=off?'Tools':'Hide tools';
+};
+el('clearAll')?.addEventListener('click',clear);
+if(location.hash==='#first-minute')open();
+})();</script>
 </body>
 </html>

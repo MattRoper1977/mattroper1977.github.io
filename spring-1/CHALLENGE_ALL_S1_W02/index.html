@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self' about:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
@@ -386,7 +386,79 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
 
 <style id="mbm-public">#nsTopBtn,#packsTopBtn,#playbookBtn{display:none!important}#allLessons,.topbar a.pdfLink{color:inherit;text-decoration:none}.topbar a.pdfLink{display:inline-flex;align-items:center}</style>
 <style id="mbm-public-w3">#tkaPackBtn,#teachBtn,#gdBtn{display:none!important}</style>
-</head>
+<style>/* The first minute is part of Arrival. */
+.mstart,.mtools{background:#ffe09a;color:#162936;border:1px solid #ffe09a;border-radius:9px;min-height:36px;padding:6px 13px;font:700 15px/1.25 system-ui;cursor:pointer;white-space:nowrap}
+.mtools{display:none;background:#294652;border-color:#74909d;color:white}
+body:has(#minute[open]){overflow:hidden!important}
+#minute{--qm:#075d54;--qd:#102f3d;--ql:#dff0e7;--qs:#b2c8c4;box-sizing:border-box;position:fixed;inset:0;width:min(1120px,96vw);height:fit-content;max-height:94vh;max-height:94dvh;margin:auto;border:none;border-radius:24px;padding:0;background:var(--paper,#fffefa);color:var(--qd);font:500 clamp(17px,1.34vw,24px)/1.4 system-ui,sans-serif;text-align:left;box-shadow:0 22px 68px #00141f55;overflow:auto;overscroll-behavior:contain}
+#minute::backdrop{background:rgb(9 32 43 / .86)}
+#minute *{box-sizing:border-box}
+#minute [hidden]{display:none!important}
+#minute p,#minute h2{margin:0;text-transform:none;max-width:none;color:inherit}
+#minute button,.mstart,.mtools{touch-action:manipulation}
+#minute button{cursor:pointer;font:inherit;font-weight:700;line-height:1.27;text-transform:none;letter-spacing:normal;white-space:normal;border:1.5px solid var(--qs);padding:.7em 1em;border-radius:13px;color:var(--qd);background:var(--paper,#fffefa);box-shadow:none;min-height:46px;text-align:left}
+#minute button:hover{border-color:var(--qm);box-shadow:inset 0 0 0 1px var(--qm)}
+#minute button:focus-visible,header.topbar .mstart:focus-visible,header.topbar .mtools:focus-visible{outline:4px solid #de7b24;outline-offset:3px}
+#minute .mqback{position:sticky;top:0;z-index:3;padding:.72em 1.45em;display:flex;align-items:center;gap:1em;background:#112f3c;color:white;justify-content:space-between}
+#minute .mqback strong{font-size:.9em;display:flex;align-items:center;gap:.65em;min-width:0}
+#minute .mqback small{color:#ffdf98;white-space:nowrap;font-size:.92em;letter-spacing:.08em;text-transform:uppercase}
+#minute .mqback span{font-size:1em;font-weight:550;border-left:1px solid #98b2af;padding-left:.78em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#minute .mqback button{min-width:max-content;background:#214954;color:white;border-color:#769196;font-size:.91em;min-height:42px}
+#minute .mqbody{display:grid;grid-template-columns:30% 1fr}
+#minute .mqleft{display:flex;flex-direction:column;align-items:start;justify-content:center;background:var(--ql);padding:1.3em 1.5em;gap:.68em}
+#minute .mqleft>svg{width:100%;height:auto;max-height:230px;align-self:center}
+#minute .mqleft strong{font-size:1.1em;font-weight:800;line-height:1.18}
+#minute .mqleft p{font-size:.96em;line-height:1.42}
+#minute .mqleft small{font-size:.74em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--qm)}
+#minute .mqwork{padding:clamp(17px,2.5vw,37px);display:flex;min-width:0;flex-direction:column;align-items:stretch;gap:1.05em;justify-content:center}
+#minute .mqkind{font-size:.78em;letter-spacing:.12em;font-weight:800;text-transform:uppercase;color:var(--qm)}
+#minute h2{font-size:clamp(25px,2.35vw,39px);line-height:1.2;letter-spacing:-.028em;font-weight:760}
+#minute .mqoptions{display:flex;gap:.55em;flex-direction:column}
+#minute .mqoption{display:flex;align-items:center;gap:.76em;flex:1 1 auto;min-width:0;font-size:1.1em;padding:.56em .78em}
+#minute .mqletter{flex:0 0 1.88em;display:inline-grid;place-items:center;margin:0;height:1.88em;background:#e6efef;border-radius:9px;color:#143e49;font-weight:800;font-size:.9em}
+#minute .mqoption[aria-pressed=true]{background:#e6f3ec;color:#123d39;border-color:#107566;box-shadow:inset 0 0 0 1px #107566}
+#minute .mqoption[aria-pressed=true] .mqletter{background:#0c6057;color:white}
+#minute .mqhint,#minute .mqfeed{border-left:4px solid #128070;border-radius:4px 12px 12px 4px;padding:.65em .9em;background:#e4f3ef;line-height:1.4}
+#minute .mqhint,#minute .mqfeed[data-ask=yes]{border-color:#c07712;background:#fff3d8}
+#minute .mqstep{display:flex;align-items:baseline;gap:.7em;font-size:1.12em;padding:.7em .88em;border:1px solid #bacdc8;border-radius:14px;font-weight:600}
+#minute .mqcontrols{display:flex;align-items:center;gap:.45em;flex-wrap:wrap}
+#minute .mqcontrols button{font-size:.9em;padding:.68em .9em}
+#minute button.mqnext{background:var(--qm);color:#fff;border-color:var(--qm);margin-left:auto}
+#minute .mqcontrols button[aria-expanded=true]{color:#654315;background:#fff3d8;border-color:#c07712}
+#minute .mqcontrols button:disabled{opacity:.55;cursor:default}
+#minute .mqback button:hover{background:#345c66}
+#minute .mqcontrols .mqnext:hover{background:#16483f}
+#minute .mqcolour{width:2.3em;height:1.4em;flex-shrink:0;border-radius:6px;border:1px solid #132e3873;margin-left:auto}
+@media(min-width:1650px){#minute{width:min(1450px,93vw)}}
+@media(max-width:850px){
+#minute{width:96vw;max-height:96dvh;border-radius:17px;font-size:16px}
+#minute .mqback{padding:.7em .9em;gap:.6em}
+#minute .mqback strong{font-size:.8em}
+#minute .mqback span{display:none}
+#minute .mqback button{min-height:42px;font-size:.92em}
+#minute .mqbody{grid-template-columns:1fr}
+#minute .mqleft{display:grid;grid-template-columns:80px minmax(0,1fr);align-content:center;justify-content:start;padding:.6em 1em;column-gap:.95em;row-gap:.1em}
+#minute .mqleft>svg{grid-row:1/4;width:80px;max-height:80px}
+#minute .mqleft p{font-size:.88em}
+#minute .mqleft strong{font-size:1em}
+#minute .mqleft small{font-size:.68em}
+#minute .mqwork{gap:.78em}
+#minute .mqoption,#minute .mqstep{font-size:1.025em}
+#minute .mqcontrols button{font-size:.9em}
+}
+@media(max-width:760px){
+header.topbar .mtools{display:inline-flex;align-items:center;min-height:40px}
+header.topbar .top-tools.mcollapsed{display:none!important}
+header.topbar .mstart{margin-left:auto;min-height:40px}
+header.topbar .brand{display:none}
+header.topbar{gap:6px}
+header.topbar .ttl-wrap{order:3}
+header.topbar .top-tools{order:4}
+header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:14px;padding:6px 8px}
+}
+@media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
+@media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
+@media print{#minute,.mtools,.mstart{display:none!important}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -397,16 +469,15 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
     <span class="ttl">Our world and my country</span>
     <span class="meta">Challenge award · All pathways · Spring 1 · Week 2</span>
   </div>
-  <div class="top-tools">
+  <button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
+  <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Temporary typing pad visible on this screen">Type pad</button>
     <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
-    <button id="packsTopBtn" class="tbtn accent-btn" title="Choose a task card, adjust its layout and print">Pupil Packs</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
-    <button id="teachBtn" class="tbtn" title="Show or hide inline teacher cues (T)">Teacher</button>
-    <button id="playbookBtn" class="tbtn" title="40-min plan, Prompt Ladder, Adaptive Playbook &amp; Run Sheet">Playbook</button>
     <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
@@ -505,7 +576,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
       <div class="book-frame"><b>✎ In your book (frame only)</b>A clear direction gives ___, ___, ___, and ___.</div>
       <div class="stretch-box" id="arrPlusBox"><b>★+ Next Step+ early-finisher challenge:</b> Why is a named landmark like &#x27;Post Box Corner&#x27; more reliable than saying &#x27;near a parked blue car&#x27;?</div>
       <div class="late-tip">↪ <b>Arrived late?</b> Ask an adult for your short-sequence card.</div>
-      <div class="teach-note teach-only"><b>Teacher:</b> Recap W01&#x27;s 4-point emergency call plus compass North and resilience Step 1. Hand out one card by printed shape (blue circle, orange square, purple cross; green hexagon for late arrivals). Reveal at 4 min.</div>
     </div>
   </div>
 </section>
@@ -566,7 +636,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
         <div data-fshow="stFrame" data-ft="asp" hidden>Select A, B or C for Case S1 and rewrite the vague draft into one crisp example step containing turn, landmark, distance, and time.</div>
       </div>
       <div class="late-tip">↪ <b>Just arrived?</b> Write the title, pick A, B or C on your own, and circle the deciding word.</div>
-      <div class="teach-note teach-only"><b>Teacher:</b> Read Alderlintel Leisure Centre&#x27;s vague draft aloud. Pupils vote A, B or C (or pass) silently, then compare all three. Lock in the four route facts: turn, landmark, distance, time.</div>
     </div>
   </div>
 </section>
@@ -607,7 +676,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
       </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Clear Directions</button><button class="tab-btn" data-idotab="1">2 · Grid &amp; Flags</button><button class="tab-btn" data-idotab="2">3 · Resilience &amp; Sheets</button><button class="tab-btn" data-idotab="3">4 · Model Fades</button></div>
       <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 1 · Model clear step directions (Sorrelplinth Library)</p><p style="margin:0 0 8px;">Model route (separate from My task): from the school gate to Sorrelplinth Library is 0.8 km (10 minutes walking), turning left past the clock tower for 300 m, then right onto Library Road for 500 m. How do we write clear directions?</p><div class="wo"><span class="wl">Reveal worked move</span><span class="wp">Tap or write with pen…</span><span class="wa">Include all four details on every step: direction/turn (left or right), a clear landmark (clock tower / crossing), distance (300 m, then 500 m = 0.8 km), and walking time (4 min + 6 min = 10 min).<br>For Bronze 11 on a school device, open the map app, enter a generic destination (leisure centre, library, or park), write the step list, and save one screenshot.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Check every step has a turn, a landmark, a distance, and a time.</div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 2 · Model latitude, longitude &amp; flag proportions</p><p style="margin:0 0 8px;">How do we tell latitude from longitude when finding countries linked to the UK, and how do we check a flag design before colouring?</p><div class="wo"><span class="wl">Reveal worked move</span><span class="wp">Tap or write with pen…</span><span class="wa">Latitude lines run flat east-west and measure North/South of the Equator. The UK sits around 50°N to 61°N (sharing latitude with Canada, the Netherlands, Germany, Poland, Denmark, and Kazakhstan).<br>Longitude lines run long north-south from pole to pole. The 0° Prime Meridian runs through the UK and southward through France, Spain, Algeria, Mali, Burkina Faso, Togo, and Ghana.<br>Flags (Bronze 14): measure equal sections with a ruler first (for example France has three equal vertical thirds: blue, white, red; Japan has a centred red disc on white).</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Memory hook: LATitude = fLAT across; LONGitude = LONG up and down.</div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 3 · Model the 4-step resilience routine on a tricky bit</p><p style="margin:0 0 8px;">A learner tries to draw Sweden&#x27;s off-centre Nordic cross flag freehand and the lines wobble, making them want to quit. How does the resilience routine fix it?</p><div class="wo"><span class="wl">Reveal worked move</span><span class="wp">Tap or write with pen…</span><span class="wa">1. Stop and breathe rather than scribbling over the sheet. 2. Name the exact sticking point (&#x27;the cross lines are crooked because I guessed the width&#x27;).<br>3. Try one change (measure the cross bars lightly in pencil with a ruler). 4. Ask for one hint from an adult if still unsure.<br>On Gold 11 (top ten tourist must-sees), replace vague praise (&#x27;it is nice&#x27;) with one concrete reason (history, scenery, wildlife, or visitor activity).</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Name all four resilience steps: Stop, name the sticking point, try one change, ask for one hint.</div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 4 · Model fades (quick check before We do)</p><p style="margin:0 0 7px;">Cover Steps 1 to 3 and test each step before moving to We do.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>State all four route facts, tell latitude from longitude, and recite the 4-step resilience routine.</li><li>Then read the Kestrelcairn data together in We do.</li></ul><div class="wo"><span class="wl">4 facts in clear map directions?</span><span class="wp">Tap or write with pen…</span><span class="wa">Left/right turn, fixed named landmark, distance (m/km), and walking time (min).</span></div><div class="wo"><span class="wl">UK latitude (~51.5°N) vs longitude (0°)?</span><span class="wp">Tap or write with pen…</span><span class="wa">Latitude = flat E-W (Canada, Germany, Poland); Longitude = long N-S (France, Spain, Algeria, Ghana).</span></div><div class="wo"><span class="wl">4-step resilience routine?</span><span class="wp">Tap or write with pen…</span><span class="wa">1. Stop -&gt; 2. Name the sticking point -&gt; 3. Try one change -&gt; 4. Ask for one hint.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Ready to test the separate We do case together.</div></div></div>
-      <div class="teach-note teach-only"><b>Teacher (misconception &amp; fade):</b> Keep I do brisk (5 min): model Sorrelplinth Library steps, show LATitude = fLAT vs LONGitude = LONG on the world map, show a ruler check on France&#x27;s flag, and introduce the 4-step resilience routine.</div>
     </div>
   </div>
 </section>
@@ -646,7 +714,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
         <ol><li class="cur">Read the practice case carefully before deciding.</li><li class="dim">Show 1, 2 or 3 fingers (or Pass) together on 3-2-1.</li></ol>
       </div>
       <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">Data 1</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">◆ Deciding clue</button></div><div class="wd-text">The Kestrelcairn Bus Hub map data shows: walk 400 m north to Heathlintel Footbridge, turn left at the traffic lights, continue 250 m (8 min total). Which written direction reads the data accurately?</div><div class="wd-clue" id="clue-wd1-0"><b>Spot the clue:</b> Deciding clue: check that the written step keeps the exact turn, named landmark, distance, and time.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">1 · Walk down the main street past some shops until you spot a grey bridge on the far side</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">2 · Turn right at the roundabout after 900 m and walk south for twenty minutes toward the park</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">3 · Walk 400 m north to Heathlintel Footbridge, turn left at the lights, and continue 250 m in 8 min</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Data 2</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">◆ Deciding clue</button></div><div class="wd-text">The world atlas table lists countries crossed by the 0° Prime Meridian line running south from Greenwich in the UK. Which line type and country pair reads the atlas accurately?</div><div class="wd-clue" id="clue-wd1-1"><b>Spot the clue:</b> Deciding clue: remember LONGitude runs long north-south (0° runs south from the UK through Western Europe and West Africa).</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">1 · Longitude, the vertical north-south line: shares 0° with France, Spain, Algeria, and Ghana</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">2 · Latitude, the horizontal east-west line: shares 0° with Canada, Japan, and New Zealand</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">3 · Longitude, the horizontal east-west line: shares 0° with Australia, Brazil, and India</button></div><div class="wd-fb" id="fb-wd1-1"></div></div><div class="wd-item" id="wdi-wd1-2"><div class="wd-head"><span class="wd-code">Data 3</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-2">◆ Deciding clue</button></div><div class="wd-text">A learner recreating five flags checks France (blue, white, red) on a 15 cm wide card. Which measurement passes the colour and proportion check?</div><div class="wd-clue" id="clue-wd1-2"><b>Spot the clue:</b> Deciding clue: divide 15 cm into three equal vertical bands and check the exact colour order from the flagpole side.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="0">1 · Three horizontal stripes — blue top, white middle, red bottom — drawn freehand without a ruler</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="1">2 · Three equal vertical bands of 5 cm each: blue on the left, white in the middle, red on the right</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="2">3 · Two narrow 3 cm edge stripes in red and blue with a wide 9 cm white band down the middle</button></div><div class="wd-fb" id="fb-wd1-2"></div></div>
-      <div class="teach-note teach-only"><b>Teacher:</b> Keep We do crisp: read Kestrelcairn route data, 0° Prime Meridian longitude table, and 15 cm France flag thirds. Vote 1, 2 or 3 (or pass).</div>
     </div>
   </div>
 </section>
@@ -699,7 +766,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
           <div><b>3 · Check in</b><br>Quiet pause, Pass, or alternative task is always respected</div>
         </div>
       </div>
-      <div class="teach-note teach-only"><b>Teacher:</b> Run Repairs 1-2 (51.5°N latitude fix; resilience routine fix) and the Gold concrete-reason hinge quickly, then use the Wrenlintel Parallel Check.</div>
     </div>
   </div>
 </section>
@@ -770,7 +836,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
           </div>
         </div>
       </div>
-      <div class="teach-note teach-only"><b>Teacher (28–33 min adaptive loop):</b> Practical time (My task): pupils finish Boxes 1-2 briskly, then work on Box 3 (&#x27;Do your challenge: complete your Challenge sheet&#x27;) with real school devices (map app to public venues only, no real home addresses), atlases, rulers, and flag paper. Sign Challenge sheets and update class tracker.</div>
     </div>
   </div>
 </section>
@@ -814,7 +879,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
       <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="1" data-idx="0"><div><b>1</b> Latitude — horizontal east-west lines measuring degrees north or south of the Equator.</div><div class="opt-why">✓ Exact fit. Latitude runs flat east-west; ~51.5°N links the UK with southern Canada, the Netherlands, Germany, and Poland.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>2</b> Longitude — vertical north-south lines linking the North Pole through Greenwich to Ghana.</div><div class="opt-why">✗ Longitude runs north-south (0° links the UK with France, Spain, Algeria, and Ghana — not Canada or Poland).</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3</b> Compass scale — the bar at the bottom corner showing how many centimetres equal one kilometre.</div><div class="opt-why">✗ A scale bar converts map centimetres to real ground distance, rather than tracing global grid lines.</div></button></div>
       <div class="book-frame"><b>Depth check:</b> Link the memory cue aloud: LATitude = fLAT across (~51.5°N to Canada/Poland); LONGitude = LONG north-south (0° to France/Spain/Ghana).</div>
       <div class="late-tip">↪ Everyone joins this hinge check, whichever box you reached in My task.</div>
-      <div class="teach-note teach-only"><b>Teacher:</b> Read the Heathlintel/London ~51.5°N fresh check aloud. Vote 1, 2 or 3 (or pass) together; confirm Option 1 (Latitude).</div>
     </div>
   </div>
 </section>
@@ -897,7 +961,6 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
         <label style="display:flex;gap:7px;align-items:flex-start;margin:4px 0;font-size:13.8px;cursor:pointer;"><input type="checkbox" data-sc="0" style="margin-top:3px;accent-color:var(--ok);width:16px;height:16px;"><span>Write clear step directions containing a left/right turn, named landmark, distance, and walking time</span></label><label style="display:flex;gap:7px;align-items:flex-start;margin:4px 0;font-size:13.8px;cursor:pointer;"><input type="checkbox" data-sc="1" style="margin-top:3px;accent-color:var(--ok);width:16px;height:16px;"><span>Distinguish horizontal latitude (~50°N-61°N) from vertical longitude (0°) or check exact flag colours and proportions</span></label><label style="display:flex;gap:7px;align-items:flex-start;margin:4px 0;font-size:13.8px;cursor:pointer;"><input type="checkbox" data-sc="2" style="margin-top:3px;accent-color:var(--ok);width:16px;height:16px;"><span>Use Stop -&gt; Name sticking point -&gt; Try one change -&gt; Ask one hint and complete my Bronze, Silver or Gold Challenge sheet</span></label>
       </div>
       <div class="late-tip">↪ Arrived late? Write the 4 facts every clear direction needs and state all 4 steps of the resilience routine.</div>
-      <div class="teach-note teach-only"><b>Teacher:</b> Pupils complete the unseen Alderlintel-to-Wrenlintel rewrite + 0° longitude + 4-step resilience Exit check on their own, make one visible upgrade, and check Challenge sheets are signed.</div>
     </div>
   </div>
 </section>
@@ -912,75 +975,7 @@ dialog.aaa-dlg::backdrop{background:rgba(14,24,34,.62);}
   <div class="dlg-body" id="aaaModalBody"></div>
 </dialog>
 
-<dialog id="ldPackDialog" class="noprint" aria-labelledby="ldPackTitle">
-  <div class="dlg-head">
-    <h2 id="ldPackTitle">Individual Pupil Packs &amp; Staff Print Studio</h2>
-    <button class="dlg-close" id="ldClosePack">Close ×</button>
-  </div>
-  <div class="pack-body">
-    <p style="margin:0 0 8px;">Each pupil pack prints the Quiet Start, their tailored Route Card, Individual Check &amp; Exit, and Fresh Check cards — adapted automatically for visual-stress tints, enlarged print, word banks, sentence starters, Now &amp; Next steps, and extra time.</p>
-    <fieldset>
-      <legend>Class copies (or load individual pupil profiles below)</legend>
-      <div class="ld-routes">
-        <label>◆ Card 1<input type="number" min="0" max="20" value="1" id="ldPackS"></label>
-        <label>▲ Card 2<input type="number" min="0" max="20" value="1" id="ldPackI"></label>
-        <label>★ Card 3<input type="number" min="0" max="20" value="1" id="ldPackA"></label>
-      </div>
-      <label><input id="ldPackLarge" type="checkbox"> Large print (all sheets)</label>
-      <label><input id="ldPackCatch" type="checkbox" checked> Include Quiet Desk Reference card</label>
-      <label><input id="ldPackPlus" type="checkbox"> Include ★+ Next Step Plus sheet in every pack</label>
-      <label><input id="ldDuplex" type="checkbox"> Double-sided duplex · start each pupil on a fresh sheet</label>
-    </fieldset>
-    <details>
-      <summary style="cursor:pointer;font-weight:800;color:var(--ac-dark);">Use saved individual pupil settings (mbm_pupil_profile_v1)</summary>
-      <p style="margin:6px 0;font-size:13.5px;">Loads individual adaptations (tints, Large print, Word bank, Sentence starters, Visual steps, One task at a time, Extra time, Catch-up) from this device or a local JSON file.</p>
-      <div class="ld-controls">
-        <button type="button" id="ldReadProfile">Read device settings</button>
-        <button type="button" id="ldPlainCards">Use class copies</button>
-      </div>
-      <label style="margin-top:6px;">Or upload profile file (.json)<input type="file" id="ldProfileFile" accept=".json,application/json"></label>
-      <div id="ldProfileNote" class="ld-status" role="status"></div>
-    </details>
-    <label for="ldProbeSelect" style="font-weight:750;margin-top:8px;">Fresh check card selection</label>
-    <select id="ldProbeSelect"><option value="all">All 4 fresh check cards on one sheet</option></select>
-    <p class="ld-status" id="ldPackSummary" aria-live="polite"></p>
-    <div class="ld-controls">
-      <button type="button" id="ldPrintCards" class="ld-primary">Print Pupil Packs</button>
-      <button type="button" id="ldPrintStart">Print Arrival &amp; Starter</button>
-      <button type="button" id="ldPrintPrompt">Print Quiet Reference</button>
-      <button type="button" id="ldPrintProof">Print Shared Bench</button>
-      <button type="button" id="ldPrintProbe">Print Fresh Checks</button>
-      <button type="button" id="ldPrintPlus">Print ★+ Next Step Plus</button>
-      <button type="button" id="ldPrintDesk">Print Individual Check</button>
-      <button type="button" id="ldPrintKey">Print 3-Page Staff Guide &amp; Matrix</button>
-    </div>
-  </div>
-</dialog>
-
-<div id="ldPrint" aria-hidden="true"></div>
-
-<div id="runsheet" aria-hidden="true">
-  <h1 style="margin:0 0 4px;">Our world and my country · CHALLENGE_ALL_S1_W02</h1>
-  <p style="margin:0 0 8px;"><b>Challenge Workshop · Map &amp; World Atlas Bench</b> · Challenge award · Date: ____ · Next</p>
-  <p style="margin:0 0 6px;"><b>Learning objective:</b> To read maps accurately, give clear step directions, find countries sharing UK latitude and longitude or check flag proportions, use the 4-step resilience routine, and complete a real Challenge sheet.</p>
-  <p style="margin:0 0 8px;"><b>Rule on the board:</b> 1 · Check North → 2 · Turn + Landmark + Distance + Time → 3 · Lat = flat / Long = long → 4 · Check proportions with ruler → 5 · Stuck? Stop, name, 1 change, 1 hint → 6 · Sign Challenge sheet</p>
-  <p style="margin:0 0 8px;"><b>Timing:</b> 0-5m Arrive · 5-8m Starter · 8-13m I do · 13-17m We do 1 · 17-20m We do 2 · 20-33m My task · 33-36m Check · 36-40m Exit</p>
-  <h2 style="margin:10px 0 4px;font-size:13pt;">Stage Teacher Cues</h2>
-  <p><b>1 · Arrive (0–5m):</b> Recap W01&#x27;s 4-point emergency call plus compass North and resilience Step 1. Hand out one card by printed shape (blue circle, orange square, purple cross; green hexagon for late arrivals). Reveal at 4 min.</p>
-  <p><b>2 · Starter (5–8m):</b> Read Alderlintel Leisure Centre&#x27;s vague draft aloud. Pupils vote A, B or C (or pass) silently, then compare all three. Lock in the four route facts: turn, landmark, distance, time.</p>
-  <p><b>3 · I do (8–13m):</b> Keep I do brisk (5 min): model Sorrelplinth Library steps, show LATitude = fLAT vs LONGitude = LONG on the world map, show a ruler check on France&#x27;s flag, and introduce the 4-step resilience routine.</p>
-  <p><b>4 · We do (13–17m):</b> Keep We do crisp: read Kestrelcairn route data, 0° Prime Meridian longitude table, and 15 cm France flag thirds. Vote 1, 2 or 3 (or pass).</p>
-  <p><b>5 · We do 2 (17–20m):</b> Run Repairs 1-2 (51.5°N latitude fix; resilience routine fix) and the Gold concrete-reason hinge quickly, then use the Wrenlintel Parallel Check.</p>
-  <p><b>6 · My task (20–33m):</b> Practical time (My task): pupils finish Boxes 1-2 briskly, then work on Box 3 (&#x27;Do your challenge: complete your Challenge sheet&#x27;) with real school devices (map app to public venues only, no real home addresses), atlases, rulers, and flag paper. Sign Challenge sheets and update class tracker.</p>
-  <p><b>7 · Check (33–36m):</b> Read the Heathlintel/London ~51.5°N fresh check aloud. Vote 1, 2 or 3 (or pass) together; confirm Option 1 (Latitude).</p>
-  <p><b>8 · Exit (36–40m):</b> Pupils complete the unseen Alderlintel-to-Wrenlintel rewrite + 0° longitude + 4-step resilience Exit check on their own, make one visible upgrade, and check Challenge sheets are signed.</p>
-  <h2 style="margin:10px 0 4px;font-size:13pt;">Safety / Respect Protocol</h2>
-  <p>Keep all school-device map searches to generic public destinations (leisure centre, library, park — never real home addresses). Save screenshots to the school area. Pass is always respected.</p>
-  <p style="margin-top:10px;font-size:9pt;color:#555;">Made by Matt</p>
-</div>
-
-
-<script id="aaa-cfg" type="application/json">{"code": "CHALLENGE_ALL_S1_W02", "title": "Our world and my country", "world": "Challenge Workshop · Map & World Atlas Bench", "subject": "Challenge award", "pathway": "ALL", "slot": "Date: ____ · Next", "lo": "To read maps accurately, give clear step directions, find countries sharing UK latitude and longitude or check flag proportions, use the 4-step resilience routine, and complete a real Challenge sheet.", "sc": ["Write clear step directions containing a left/right turn, named landmark, distance, and walking time", "Distinguish horizontal latitude (~50°N-61°N) from vertical longitude (0°) or check exact flag colours and proportions", "Use Stop -> Name sticking point -> Try one change -> Ask one hint and complete my Bronze, Silver or Gold Challenge sheet"], "rule": "1 · Check North → 2 · Turn + Landmark + Distance + Time → 3 · Lat = flat / Long = long → 4 · Check proportions with ruler → 5 · Stuck? Stop, name, 1 change, 1 hint → 6 · Sign Challenge sheet", "ruleActive": {"0": [0], "1": [0, 2], "2": [0, 1, 2, 3, 4], "3": [1, 2], "4": [1, 2, 4], "5": [0, 1, 2, 3, 4], "6": [4], "7": [2, 4]}, "stageTimes": [5, 3, 5, 4, 3, 13, 3, 4], "idoSteps": [{"svg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Model map direction steps from school gate to Sorrelplinth Library\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#24476e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 1 · CLEAR MAP DIRECTIONS</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Model route: School Gate to Sorrelplinth Library (0.8 km, 10 min)</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#24476e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#24476e\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">FOUR ROUTE FACTS</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1. Turn (left / right)</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">2. Named landmark</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">3. Distance (m or km)</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">4. Time (walking min)</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Check North arrow first</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">MODEL STEP LIST</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Step 1: Exit gate, turn</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">left past clock tower</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(300 m, 4 min).</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Step 2: Turn right at</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Sorrelplinth Library.</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">AVOID VAGUE NOTES</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Bad: &#x27;Go down the road</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">past a shop a bit.&#x27;</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Good: exact turn, named</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">landmark, distance and</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">walking time.</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Clear directions always pair a turn with a named landmark, distance, and walking time.</text></g></svg>", "title": "1 · Clear Directions", "caption": "Model Step 1: clear step-by-step directions to Sorrelplinth Library.", "rsteps": [0, 1]}, {"svg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"World map grid comparing UK latitude and longitude plus flag proportion checks\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#24476e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 2 · WORLD MAP GRID &amp; FLAGS</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Read UK latitude/longitude lines and check exact flag proportions</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#24476e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#24476e\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">LATITUDE (FLAT)</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Horizontal E-W lines.</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Measure North or South</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">of the Equator.</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">UK (~50°N to 61°N):</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Canada, Poland, Germany.</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2c5364\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#2c5364\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">LONGITUDE (LONG)</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Vertical N-S lines.</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Prime Meridian = 0°</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">through Greenwich, UK:</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">France, Spain, Algeria,</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Mali, Ghana.</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">FLAG PROPORTIONS</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Check 3 things:</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1. Exact colours</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">2. Stripe direction</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">3. Equal ruler widths</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(e.g. France = 3 thirds).</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Latitude = flat east-west lines; Longitude = long north-south lines; flags need ruler checks.</text></g></svg>", "title": "2 · Grid & Flags", "caption": "Model Step 2: UK latitude/longitude countries and exact flag proportions.", "rsteps": [2]}, {"svg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step resilience routine and Bronze, Silver, and Gold challenge sheet overview\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#24476e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 3 · RESILIENCE &amp; CHALLENGE SHEETS</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Use the 4-step resilience routine whenever a map or flag feels tricky</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8a2c2c\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#8a2c2c\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">4-STEP RESILIENCE</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1. STOP (pause calmly)</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">2. NAME the sticking</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">   point clearly</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">3. TRY ONE CHANGE</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">4. ASK FOR ONE HINT</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#24476e\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#24476e\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">BRONZE &amp; SILVER</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Bronze 11: map app list</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">+ screenshot to a venue.</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Bronze 14: 5 flags.</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Silver 14: UK latitude</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&amp; longitude countries.</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">GOLD MUST-SEES</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Gold 11: Top ten tourist</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">must-sees in my country.</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Give a concrete reason</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">for each (history, view,</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">or activity).</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Stuck on a grid or flag? Stop, name the sticking point, try one change, ask one hint.</text></g></svg>", "title": "3 · Resilience & Sheets", "caption": "Model Step 3: using the 4-step resilience routine on tricky map or flag tasks.", "rsteps": [3]}, {"svg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Model fades recap card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#24476e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 4 · MODEL FADES (TEST THE METHOD)</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Cover Steps 1 to 3 and state each check before revealing</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#24476e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#24476e\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CHECK 1 · ROUTE</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1. Turn (left/right)</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">2. Fixed landmark</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">3. Distance (m/km)</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"800\" fill=\"#8c5812\">4. ___</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"800\" fill=\"#8c5812\">Top of map = ___</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CHECK 2 · GRID</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"800\" fill=\"#8c5812\">Flat E-W = ___</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(UK ~51.5°N)</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"800\" fill=\"#8c5812\">Long N-S = ___</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(UK 0° Prime Meridian)</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"800\" fill=\"#8c5812\">Flags: measure with ___</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CHECK 3 · STUCK?</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1. Stop calmly</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"800\" fill=\"#8c5812\">2. Name ___</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"800\" fill=\"#8c5812\">3. Try ___</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"800\" fill=\"#8c5812\">4. Ask for ___</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Then carry on!</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Cover Steps 1 to 3 and test each check before reading the Kestrelcairn data.</text></g></svg>", "title": "4 · Model Fades", "caption": "Cover Steps 1 to 3 and test each check before We do.", "rsteps": [0, 1, 2, 3]}], "wd1": [{"code": "Data 1", "tag": "Route step", "text": "The Kestrelcairn Bus Hub map data shows: walk 400 m north to Heathlintel Footbridge, turn left at the traffic lights, continue 250 m (8 min total). Which written direction reads the data accurately?", "clue": "Deciding clue: check that the written step keeps the exact turn, named landmark, distance, and time.", "choices": ["1 · Walk down the main street past some shops until you spot a grey bridge on the far side", "2 · Turn right at the roundabout after 900 m and walk south for twenty minutes toward the park", "3 · Walk 400 m north to Heathlintel Footbridge, turn left at the lights, and continue 250 m in 8 min"], "ok_idx": 2, "why_ok": "It keeps every exact data point: 400 m north, Heathlintel Footbridge, left at the lights, 250 m, and 8 minutes.", "why_no": "Option 1 drops all measurements and turns; Option 2 changes the turn, direction, distance, and time."}, {"code": "Data 2", "tag": "UK longitude 0°", "text": "The world atlas table lists countries crossed by the 0° Prime Meridian line running south from Greenwich in the UK. Which line type and country pair reads the atlas accurately?", "clue": "Deciding clue: remember LONGitude runs long north-south (0° runs south from the UK through Western Europe and West Africa).", "choices": ["1 · Longitude, the vertical north-south line: shares 0° with France, Spain, Algeria, and Ghana", "2 · Latitude, the horizontal east-west line: shares 0° with Canada, Japan, and New Zealand", "3 · Longitude, the horizontal east-west line: shares 0° with Australia, Brazil, and India"], "ok_idx": 0, "why_ok": "The Prime Meridian is 0° longitude running north-south from the UK through France, Spain, Algeria, Mali, Burkina Faso, Togo, and Ghana.", "why_no": "0° latitude is the Equator (which does not cross the UK), and longitude lines run vertically north-south, not east-west."}, {"code": "Data 3", "tag": "Flag check", "text": "A learner recreating five flags checks France (blue, white, red) on a 15 cm wide card. Which measurement passes the colour and proportion check?", "clue": "Deciding clue: divide 15 cm into three equal vertical bands and check the exact colour order from the flagpole side.", "choices": ["1 · Three horizontal stripes — blue top, white middle, red bottom — drawn freehand without a ruler", "2 · Three equal vertical bands of 5 cm each: blue on the left, white in the middle, red on the right", "3 · Two narrow 3 cm edge stripes in red and blue with a wide 9 cm white band down the middle"], "ok_idx": 1, "why_ok": "France's tricolour has three equal vertical bands (15 cm / 3 = 5 cm each): blue, white, red from left to right.", "why_no": "Horizontal stripes (red/white/blue) make a different flag (Netherlands), and uneven 3-9-3 widths fail the proportion check."}], "wd2": [{"code": "Repair 1", "tag": "Lat vs Long", "text": "A Wrenlintel atlas slip claims: 'The UK lies on 51.5°N longitude, so Canada and Poland share our vertical line.' Which repair fixes the grid error?", "clue": "Deciding clue: check whether 51.5°N (North of the Equator) is a horizontal latitude line or a vertical longitude line.", "choices": ["1 · Keep longitude because every line marked North or South must run vertically from pole to pole", "2 · Change longitude to latitude: 51.5°N is a horizontal east-west line linking UK, Canada, and Poland", "3 · Remove Canada and Poland because no other country sits north of 50°N anywhere on Earth"], "ok_idx": 1, "why_ok": "Degrees North/South of the Equator are horizontal latitude lines; ~51.5°N crosses the UK, southern Canada, Netherlands, Germany, and Poland.", "why_no": "North/South readings are always latitude (horizontal), and several countries share 50°N–61°N with the UK.", "fixed_line": "51.5°N = horizontal latitude (UK, Canada, Germany, Poland)."}, {"code": "Repair 2", "tag": "Resilience fix", "text": "Halfway through sketching five flags at Wrenlintel Desk, a stripe turns out crooked and a draft tip says: 'Scrumple the sheet and stop trying flags today.' Which repair applies our resilience routine?", "clue": "Deciding clue: recall all four moves — Stop, name the sticking point, try one change, ask for one hint.", "choices": ["1 · Stop, name the sticking point of guessed width, try one change with a ruler, and ask one hint", "2 · Press harder with a dark marker over the crooked stripe so nobody notices the pencil line underneath", "3 · Leave the remaining four flags blank and copy someone else's completed flag sheet onto your desk"], "ok_idx": 0, "why_ok": "Naming the exact sticking point and trying one targeted change (measuring with a ruler) builds real independence and quality.", "why_no": "Hiding an error with heavier ink or copying another sheet skips learning the skill.", "fixed_line": "Stop -> name sticking point -> try one change -> ask one hint."}, {"code": "Hinge", "tag": "Gold reason", "text": "For a Gold Top Ten Tourist Must-Sees guide, a draft entry says: 'Place 1: Stonehenge — it is nice and cool.' Which edit turns this into a strong visitor guide entry?", "clue": "Deciding clue: a visitor wants one concrete reason (history, scenery, activity, or access) rather than vague words.", "choices": ["1 · Change 'nice and cool' to 'very famous and really great' without adding any concrete visitor fact", "2 · Delete the reason completely and list only ten bare place names with zero explanation attached", "3 · Give a concrete reason: 'Prehistoric stone circle over 4,500 years old with visitor trail and museum'"], "ok_idx": 2, "why_ok": "Concrete facts (age, type of site, visitor trail) give a real traveller a clear reason to visit.", "why_no": "Swapping 'nice' for 'really great' or deleting reasons leaves the guide vague and unhelpful."}], "chkScans": [{"label": "Scan Option 1", "svg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check cards testing whether ~51.5 degrees North linking the UK, Canada, and Poland is latitude or longitude\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#24476e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · UK ~51.5°N GRID LINE</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect every detail against the source before voting 1, 2 or 3</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#24476e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#24476e\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">UK MAP GRID</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">London sits near 51.5°N.</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Trace the flat east-west</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">line across the atlas:</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">hits southern Canada,</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Netherlands &amp; Poland.</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TWO GRID TERMS</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">LATitude = fLAT across</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(North/South of Equator).</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">LONGitude = LONG N-S</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(East/West of 0°</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Prime Meridian).</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">DECISION CHECK</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Which line type links</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">the UK (~51.5°N) with</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">southern Canada and</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"800\" fill=\"#16222d\">Poland?</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Vote 1, 2 or 3 (or Pass)</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Test all three options against the map grid rule before voting 1, 2 or 3.</text><rect x=\"18\" y=\"256\" width=\"604\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#24478f\" stroke-width=\"1.8\"/><text x=\"320\" y=\"281\" font-size=\"10.4\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1b365d\">Inspecting Option 1: check every detail against the source before voting 1, 2 or 3.</text></g></svg>", "note": "Inspecting Option 1: check every detail against the source before voting 1, 2 or 3."}, {"label": "Scan Option 2", "svg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check cards testing whether ~51.5 degrees North linking the UK, Canada, and Poland is latitude or longitude\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#24476e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · UK ~51.5°N GRID LINE</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect every detail against the source before voting 1, 2 or 3</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#24476e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#24476e\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">UK MAP GRID</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">London sits near 51.5°N.</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Trace the flat east-west</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">line across the atlas:</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">hits southern Canada,</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Netherlands &amp; Poland.</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TWO GRID TERMS</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">LATitude = fLAT across</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(North/South of Equator).</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">LONGitude = LONG N-S</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(East/West of 0°</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Prime Meridian).</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">DECISION CHECK</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Which line type links</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">the UK (~51.5°N) with</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">southern Canada and</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"800\" fill=\"#16222d\">Poland?</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Vote 1, 2 or 3 (or Pass)</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Test all three options against the map grid rule before voting 1, 2 or 3.</text><rect x=\"18\" y=\"256\" width=\"604\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#24478f\" stroke-width=\"1.8\"/><text x=\"320\" y=\"281\" font-size=\"10.4\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1b365d\">Inspecting Option 2: check every detail against the source before voting 1, 2 or 3.</text></g></svg>", "note": "Inspecting Option 2: check every detail against the source before voting 1, 2 or 3."}, {"label": "Scan Option 3", "svg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check cards testing whether ~51.5 degrees North linking the UK, Canada, and Poland is latitude or longitude\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#24476e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · UK ~51.5°N GRID LINE</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect every detail against the source before voting 1, 2 or 3</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#24476e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#24476e\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">UK MAP GRID</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">London sits near 51.5°N.</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Trace the flat east-west</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">line across the atlas:</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">hits southern Canada,</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Netherlands &amp; Poland.</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TWO GRID TERMS</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">LATitude = fLAT across</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(North/South of Equator).</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">LONGitude = LONG N-S</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(East/West of 0°</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Prime Meridian).</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">DECISION CHECK</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Which line type links</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">the UK (~51.5°N) with</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">southern Canada and</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"800\" fill=\"#16222d\">Poland?</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Vote 1, 2 or 3 (or Pass)</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Test all three options against the map grid rule before voting 1, 2 or 3.</text><rect x=\"18\" y=\"256\" width=\"604\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#24478f\" stroke-width=\"1.8\"/><text x=\"320\" y=\"281\" font-size=\"10.4\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1b365d\">Inspecting Option 3: check every detail against the source before voting 1, 2 or 3.</text></g></svg>", "note": "Inspecting Option 3: check every detail against the source before voting 1, 2 or 3."}], "deskRef": {"words": [["Landmark", "A fixed, easy-to-spot feature on a map or street such as a bridge, clock tower, or pedestrian crossing."], ["Latitude", "Horizontal east-west lines measuring North or South of the Equator (UK ~50°N to 61°N)."], ["Longitude", "Vertical north-south lines measuring East or West of the 0° Prime Meridian through Greenwich, UK."], ["Proportion", "Comparing the exact width or height of parts (such as equal thirds on a flag) using a ruler."], ["Resilience routine", "Stop, name the sticking point, try one change, ask for one hint."], ["Challenge sheet", "Your Bronze, Silver or Gold sheet signed by an adult when practical steps are checked."]], "sources": ["World Atlas / Global Grid (UK ~50°N–61°N latitude; 0° Prime Meridian longitude)", "Gorseplinth Park & Alderlintel–Wrenlintel Coined Map Practice Data", "Bronze 11 & 14, Silver 14, and Gold 11 Challenge Sheets + Class Tracker"], "analogy": "Latitude lines are like the flat rungs of a ladder climbing north from the Equator; longitude lines are like the long segments of a peeled orange running from pole to pole.", "prompt_ladder": ["1 · Check North, then write every route step with turn, landmark, distance, and walking time.", "2 · Separate flat latitude (~51.5°N) from long longitude (0°), or measure flag widths with a ruler.", "3 · Hit a snag? Run Stop -> Name sticking point -> Try one change -> Ask one hint, then get your Challenge sheet signed."], "adaptive_playbook": [["Pupil swaps latitude and longitude", "Use the visual cue: LATitude = fLAT across (Canada/Poland); LONGitude = LONG north-south (France/Spain/Ghana)."], ["Pupil draws crooked freehand flag bands", "Run the resilience routine calmly: pause, measure equal bands lightly in pencil with a ruler, then colour."], ["Pupil types home address into school map app", "Redirect straight away to a generic public destination (leisure centre, library, or park)."]], "kit": ["School devices with map app (public destinations only — never home addresses)", "World atlases/maps, 30 cm rulers, coloured pencils, blank flag strips", "Bronze 11/14, Silver 14 & Gold 11 Challenge sheets + class tracker"], "safety": "Keep all school-device map searches to generic public destinations (leisure centre, library, park — never real home addresses). Save screenshots to the school area. Pass is always respected.", "timing": "0-5m Arrive · 5-8m Starter · 8-13m I do · 13-17m We do 1 · 17-20m We do 2 · 20-33m My task · 33-36m Check · 36-40m Exit"}, "nextStep": {"feedback": [{"label": "Row 1 · Missing route detail", "look": "Direction skips left/right turn, fixed landmark, distance, or walking time.", "next": "Check every leg against the 4-fact list on the board.", "edit": "Add the missing turn, landmark, metre total, or minute count to Gorseplinth Park.", "fresh": "Turn 'walk along the path to the gate' into a complete step using 200 m, right turn, bench, and 3 min.", "expected": "Turn right past the park bench and walk 200 m (3 minutes) to the main gate."}, {"label": "Row 2 · Latitude/longitude swapped", "look": "Put Canada on 0° longitude or Ghana on ~51.5°N latitude.", "next": "Trace flat E-W (latitude) vs long N-S (longitude) in the atlas.", "edit": "Move each country into the right UK grid column.", "fresh": "Does Spain share the UK's 0° longitude line or ~51.5°N latitude line?", "expected": "0° longitude (vertical Prime Meridian running south from Greenwich through France, Spain, Algeria, and Ghana)."}, {"label": "Row 3 · Unchecked flag proportions or vague Gold reason", "look": "Flag stripes guessed unevenly or Gold entry says 'it is nice'.", "next": "Measure equal widths with a ruler OR add one concrete visitor fact.", "edit": "Mark light pencil ruler widths on the flag OR replace 'nice' with history/scenery/activity.", "fresh": "On a 12 cm wide card, how wide is each vertical band of the Italian flag?", "expected": "4 cm each (12 cm divided by 3 equal vertical bands: green, white, red)."}, {"label": "Row 4 · Challenge sheet unsigned", "look": "Completed Boxes 1-2 but has not shown Box 3 evidence to an adult.", "next": "Bring your map screenshot/steps, 5 flags, atlas table, or Gold guide to an adult.", "edit": "Get your Challenge sheet signed and tick your row on the class tracker.", "fresh": "What are the four steps of our resilience routine when stuck?", "expected": "Stop, name the sticking point, try one change, ask for one hint."}], "plus": {"before": "Draft A: 'Go down the path near the corner to Gorseplinth Park. UK 0° longitude goes through Canada. Stonehenge is nice.'", "after": "Draft B: 'Exit school gate, turn right onto Parkside Path for 350 m (4 min) to Post Box Corner, then turn left at the crossing for 450 m (6 min) to Gorseplinth Park (800 m, 10 min). UK 0° longitude runs south through France, Spain, Algeria, and Ghana (Canada shares ~51.5°N latitude). Stonehenge: prehistoric stone circle over 4,500 years old with visitor museum and trail.'", "question": "Change one detail: what happens to the left and right turns when walking BACK from Gorseplinth Park to the school gate?", "expected": "Every turn reverses: exiting Gorseplinth Park, turn right at the pedestrian crossing (450 m, 6 min) past Post Box Corner, then turn left into the school gate (350 m, 4 min)."}}, "voiceOpts": ["Clear map directions (4 facts)", "Latitude vs longitude (UK)"], "printPack": {"subjectCodes": ["Challenge award", "Our world and my country"], "recalls": ["In a UK emergency call, what four facts must you give the call handler?", "On a standard map, which compass direction points straight toward the top edge?", "When a step in a challenge feels tricky, what is the first move in our resilience routine?"], "lead": "What four details turn a vague walking tip into a clear map direction for a first-time visitor?", "catchFacts": ["Clear map directions include a left/right turn, a fixed named landmark, distance (m or km), and walking time.", "Latitude lines run flat east-west (~50°N-61°N links the UK with Canada, Germany, Poland); longitude lines run long north-south (0° links the UK with France, Spain, Algeria, Ghana).", "Resilience routine: Stop, name the sticking point, try one change, ask for one hint."], "starterPrompt": "Case S1: A draft route to Alderlintel Leisure Centre reads: 'Walk down the road for a bit, turn near the shop, and keep going until you see it.' What is the main fault?", "starterOpts": ["A · The draft misses exact left/right turns, named landmarks, distance, and walking time, so a visitor could get lost.", "B · The draft is faulty only because it forgets to list the opening times and ticket prices of Alderlintel Leisure Centre.", "C · The draft is fine as written because every visitor already knows which shop is nearest Alderlintel Leisure Centre."], "starterWays": {"Supported": "Circle A, B or C for Case S1. Write: The draft to Alderlintel Leisure Centre is faulty because it misses ___ and ___.", "Independent": "Choose A, B or C for Case S1 and list all four details needed to turn a vague direction into a clear step list.", "Aspire": "Select A, B or C for Case S1 and rewrite the vague draft into one crisp example step containing turn, landmark, distance, and time."}, "routes": {"Supported": [{"title": "Build clear map directions (turn, landmark, distance, time)", "steps": ["Read the Gorseplinth Park raw route data in the Inspector.", "Write Step 1 and Step 2 including turn, landmark, distance, and time, plus the total."], "frame": "Step 1: Exit school gate, turn ___ onto ___, walk ___ m (___ min) to ___. Step 2: Turn ___ at ___, walk ___ m (___ min) to ___. Total: ___ m, ___ min.", "check": "Both steps name turn, landmark, distance, and walking time accurately.", "example": "Sorrelplinth Library model gave left past clock tower (300 m, 4 min), then right (500 m, 6 min) = 0.8 km, 10 min.", "hint": "Add 350 m + 450 m for total distance and 4 min + 6 min for total time."}, {"title": "Check a world-map grid or flag standard and apply one resilience step", "steps": ["Fill one world-grid check (UK latitude or 0° longitude) OR check one flag's colours and ruler bands.", "Record one resilience move (Stop, sticking point, one change, one hint)."], "frame": "World check: UK shares ___ (latitude / longitude) with ___ and ___. OR Flag check: ___ uses colours ___ in ___ bands. Resilience: Sticking point: ___. Change tried: ___.", "check": "Accurate grid/flag check plus one named sticking point and one change tried.", "example": "0° longitude links UK with France, Spain, Algeria, and Ghana; France's flag uses three equal vertical thirds.", "hint": "Remember: LATitude = fLAT across; LONGitude = LONG up and down."}, {"title": "Do your challenge: complete your Challenge sheet", "steps": ["Open your Bronze, Silver or Gold Challenge sheet.", "Complete your real challenge (map app + 5 flags, UK lat/long countries, or Top Ten must-sees) and get an adult signature."], "frame": "My Challenge sheet (Bronze / Silver / Gold): ___. Evidence produced (list/screenshot/flags/atlas/guide): ___. Adult signature & tracker: ___.", "check": "Challenge sheet signed by an adult with practical evidence attached and class tracker updated.", "example": "Bronze saves a school-device map screenshot + written steps and checks 5 flags with a ruler.", "hint": "If a step feels tricky, use the 4-step resilience routine before asking for one hint."}], "Independent": [{"title": "Build clear map directions (turn, landmark, distance, time)", "steps": ["Convert the raw Gorseplinth Park data into a clean 2-step visitor guide with totals and compass check.", "Check that a first-time visitor could follow it without guessing."], "frame": "Gorseplinth Park Visitor Directions: Step 1 -> ___. Step 2 -> ___. Total distance & time: ___.", "check": "Every step contains turn, landmark, distance, and walking time; totals add cleanly (800 m, 10 min).", "example": "Kestrelcairn Hub step named 400 m north, Heathlintel Footbridge, left at lights, 250 m, 8 min.", "hint": "Check both sums (350 + 450 m; 4 + 6 min) before moving on."}, {"title": "Check a world-map grid or flag standard and apply one resilience step", "steps": ["List two countries sharing UK latitude (~50°N–61°N) and two sharing UK 0° longitude, OR audit two flags for colour order and ruler proportions.", "Log one real sticking point and the change you tried using the 4-step resilience routine."], "frame": "Grid / Flag check: Latitude (~51.5°N): ___. Longitude (0°): ___. Resilience log (sticking point -> 1 change): ___.", "check": "Latitude and longitude distinguished accurately (or flag bands measured) plus clear resilience step.", "example": "Measuring 5 cm thirds on a 15 cm card fixes uneven stripes on the French or Italian flags.", "hint": "Double-check you have not swapped horizontal latitude with vertical longitude."}, {"title": "Do your challenge: complete your Challenge sheet", "steps": ["Complete your Bronze (11 & 14), Silver (14), or Gold (11) Challenge sheet using the school device map app, atlas, ruler, or research kit.", "Have an adult check and sign your Challenge sheet and update the class tracker."], "frame": "Challenge sheet (Bronze / Silver / Gold): ___. Practical evidence checked: ___. Adult signature & tracker ticked: ___.", "check": "Challenge sheet signed by an adult, real evidence complete, class tracker updated.", "example": "Silver traces both ~51.5°N latitude and 0° longitude cleanly in the atlas; Gold lists concrete visitor reasons.", "hint": "Keep device screenshots saved to the school area with no real home address entered."}], "Aspire": [{"title": "Build clear map directions (turn, landmark, distance, time)", "steps": ["Write a polished visitor direction panel for Gorseplinth Park including turns, landmarks, distances, times, and a short reverse-route check back to the school gate."], "frame": "Gorseplinth Park Guide (Outward + Reverse check): Outward -> ___. Return turn check -> ___.", "check": "Outward and return turns flip accurately (left/right reversed) with exact distances (800 m) and time (10 min).", "example": "Turning left on the way out becomes turning right on the way back at the same landmark.", "hint": "Verify every landmark and distance matches the raw Inspector data."}, {"title": "Check a world-map grid or flag standard and apply one resilience step", "steps": ["Compare three countries on UK latitude (~50°N–61°N) with three on UK 0° longitude, noting one climate or time-zone contrast.", "Document how the 4-step resilience routine solves a specific atlas or flag-proportion snag."], "frame": "UK Grid Comparison: Latitude (~51.5°N) -> ___. Longitude (0°) -> ___. Contrast -> ___. Resilience move -> ___.", "check": "Six accurate countries sorted cleanly by latitude vs longitude plus clear contrast and resilience step.", "example": "Countries on 0° longitude share a similar clock time (GMT/UTC), whereas countries on ~51.5°N span different time zones.", "hint": "Check an atlas index if unsure about a country's exact grid crossing."}, {"title": "Do your challenge: complete your Challenge sheet", "steps": ["Complete your Bronze, Silver or Gold Challenge sheet (on Gold 11, give concrete reasons covering history, scenery, or activity for each must-see).", "Present your evidence to an adult for signature and update the class tracker."], "frame": "My Challenge sheet (Bronze / Silver / Gold): ___. Quality check passed: ___. Adult signature & tracker: ___.", "check": "Challenge sheet completed to full standard, signed by an adult, and class tracker updated.", "example": "Every Gold must-see names a real UK site plus one concrete reason a visitor should choose it.", "hint": "Keep all map app work aimed at public generic venues only."}]}, "refBlocks": [["4 Route Facts", "Every clear map step includes: left/right turn, fixed named landmark, distance (m/km), and walking time (min). Check North first."], ["UK World Grid", "Latitude (flat E-W): UK ~50°N to 61°N (Canada, Netherlands, Germany, Poland, Denmark, Kazakhstan). Longitude (long N-S): 0° Greenwich (France, Spain, Algeria, Mali, Burkina Faso, Togo, Ghana)."], ["Flag & Gold Checks", "Flags: exact colours, stripe direction, ruler-measured proportions. Gold must-sees: concrete visitor reason (history, scenery, or activity — never 'it is nice')."], ["Resilience Routine", "1. Stop calmly · 2. Name the sticking point · 3. Try one change · 4. Ask for one hint · Then complete and sign your Challenge sheet."]], "benchTitle": "Map & World Desk · Gorseplinth Data & Grid Standards", "benchSub": "Use these raw inputs with Boxes 1-2, then complete your Challenge sheet.", "benchItems": [["Gorseplinth Data", "Exit gate, right 350 m (4 min) past Post Box Corner; left at crossing 450 m (6 min) to Gorseplinth Park."], ["World Atlas Bench", "Trace UK ~50°N-61°N latitude and 0° Prime Meridian longitude cleanly."], ["Practical Kit", "School device map app (public venues only), rulers, flag strips, Challenge sheets."]], "benchDecisions": [["Check 1 · Directions", "Does every step give turn, fixed landmark, distance, and walking time?"], ["Check 2 · Grid/Flags", "Are latitude and longitude kept separate, and are flag bands ruler-checked?"], ["Check 3 · Resilience", "Did you name one sticking point and try one targeted change?"]], "benchNote": "Use public venues only on school map devices; real home addresses stay private.", "checkPrompt": "Which global grid line runs east-west around Earth and links the UK (~51.5°N) with southern Canada and Poland?", "checkOpts": ["1 · Latitude — horizontal east-west lines measuring degrees north or south of the Equator.", "2 · Longitude — vertical north-south lines linking the North Pole through Greenwich to Ghana.", "3 · Compass scale — the bar at the bottom corner showing how many centimetres equal one kilometre."], "exitPrompt": "Part A: Rewrite this vague note ('Go up past the bridge to the square') into clear visitor step directions using these exact facts: Start at Alderlintel Gate, walk 300 m (4 min) north to Heathlintel Footbridge, turn left across the footbridge, then turn right for 250 m (3 min) to Wrenlintel Market Square.", "exitPartB": "Part B: Name TWO countries that share the UK's 0° longitude line (Prime Meridian) and list all FOUR steps of our resilience routine in order.", "exitMarks": ["Step directions include turns (left across Heathlintel Footbridge, then right), fixed landmarks, distances (300 m + 250 m = 550 m), and walking time (4 min + 3 min = 7 min).", "Names two accurate 0° longitude countries (any two of France, Spain, Algeria, Mali, Burkina Faso, Togo, Ghana).", "Lists all four resilience steps in order: Stop, name the sticking point, try one change, ask for one hint."], "exitModel": "Part A: Exit Alderlintel Gate and walk 300 m north (4 min) to Heathlintel Footbridge. Turn left across the footbridge, then turn right and continue 250 m (3 min) to Wrenlintel Market Square (total: 550 m, 7 minutes). Part B: Two countries sharing the UK's 0° longitude line are France and Ghana (also Spain, Algeria, Mali, Burkina Faso, Togo). Resilience routine: 1. Stop, 2. Name the sticking point, 3. Try one change, 4. Ask for one hint.", "startSvg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Three check-in cards recapping 999 call facts, compass North, and the 4-step resilience routine\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#24476e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">OUR WORLD &amp; MY COUNTRY · CHECK-IN CARDS</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Read the verified cards calmly before answering</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CARD 1 · W01 RECAP</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">999 / 112 call needs</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">4 exact facts:</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Where, what happened,</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">how many hurt, and</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">whether breathing.</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#24476e\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#24476e\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CARD 2 · COMPASS ROSE</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Standard maps place</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">NORTH straight at the</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">top edge, South below,</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">West on the left,</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">East on the right.</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CARD 3 · RESILIENCE</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">When a step gets hard:</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1. Stop calmly</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">2. Name sticking point</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">3. Try one change</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">4. Ask for one hint</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Practical challenge lesson · real devices, atlases &amp; rulers · get your Challenge sheet signed.</text></g></svg>", "refSvg": "<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Desk reference cards\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#24476e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">MAP &amp; WORLD DESK · GORSEPLINTH DATA &amp; GRID STANDARDS</text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Use these raw inputs with Boxes 1-2, then complete your Challenge sheet.</text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#24476e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#24476e\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">GORSEPLINTH ROUTE DATA</text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Start: School Gate</text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1. Turn right -&gt; 350 m</text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">   past Post Box Corner</text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">2. Turn left -&gt; 450 m</text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">   to Gorseplinth Park</text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">WORLD GRID &amp; 5 FLAGS</text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">UK lat: ~50°N to 61°N</text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">UK lon: 0° (Greenwich)</text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Flags to check: ruler</text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">widths + exact colours</text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(France, Japan, Italy...)</text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">RESILIENCE &amp; SHEET</text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1. Stop  2. Name point</text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">3. Try 1 change</text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">4. Ask 1 hint</text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Box 3: complete your</text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Challenge sheet (signed)</text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Use public venues only on school map devices; real home addresses stay private.</text></g></svg>", "arrivalAnswers": ["A · Where (address/postcode/landmark), what happened, how many hurt, and whether the person is breathing.", "C · North points straight to the top edge of a standard map.", "B · Stop calmly and name the exact sticking point before trying one change or asking for one hint.", "Lead-in · A clear direction gives a turn (left/right), a named landmark, a distance, and a walking time."], "starterAnswer": "A · The draft misses exact left/right turns, named landmarks, distance, and walking time, so a visitor could get lost.", "parallelPrompt": "A route runs 400 m north along Wrenlintel High Street, then turns right at the pedestrian crossing for 250 m (8 min total). Write or say one clear step direction containing turn, landmark, distance, and time.", "parallelAnswer": "Walk 400 m north along Wrenlintel High Street, turn right at the pedestrian crossing, and continue 250 m to the destination (650 m, 8 minutes total).", "checkAnswer": "1 · Latitude — horizontal east-west lines measuring degrees north or south of the Equator.", "voiceOpts": ["Clear map directions (4 facts)", "Latitude vs longitude (UK)"]}}</script>
+<script id="aaa-cfg" type="application/json">{"code":"CHALLENGE_ALL_S1_W02","title":"Our world and my country","world":"Challenge Workshop · Map & World Atlas Bench","subject":"Challenge award","pathway":"ALL","slot":"Date: ____ · Next","lo":"To read maps accurately, give clear step directions, find countries sharing UK latitude and longitude or check flag proportions, use the 4-step resilience routine, and complete a real Challenge sheet.","sc":["Write clear step directions containing a left/right turn, named landmark, distance, and walking time","Distinguish horizontal latitude (~50°N-61°N) from vertical longitude (0°) or check exact flag colours and proportions","Use Stop -> Name sticking point -> Try one change -> Ask one hint and complete my Bronze, Silver or Gold Challenge sheet"],"rule":"1 · Check North → 2 · Turn + Landmark + Distance + Time → 3 · Lat = flat / Long = long → 4 · Check proportions with ruler → 5 · Stuck? Stop, name, 1 change, 1 hint → 6 · Sign Challenge sheet","ruleActive":{"0":[0],"1":[0,2],"2":[0,1,2,3,4],"3":[1,2],"4":[1,2,4],"5":[0,1,2,3,4],"6":[4],"7":[2,4]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Model map direction steps from school gate to Sorrelplinth Library\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#24476e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 1 · CLEAR MAP DIRECTIONS<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Model route: School Gate to Sorrelplinth Library (0.8 km, 10 min)<\/text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#24476e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#24476e\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">FOUR ROUTE FACTS<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1. Turn (left / right)<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">2. Named landmark<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">3. Distance (m or km)<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">4. Time (walking min)<\/text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Check North arrow first<\/text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">MODEL STEP LIST<\/text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Step 1: Exit gate, turn<\/text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">left past clock tower<\/text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(300 m, 4 min).<\/text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Step 2: Turn right at<\/text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Sorrelplinth Library.<\/text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">AVOID VAGUE NOTES<\/text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Bad: &#x27;Go down the road<\/text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">past a shop a bit.&#x27;<\/text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Good: exact turn, named<\/text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">landmark, distance and<\/text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">walking time.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Clear directions always pair a turn with a named landmark, distance, and walking time.<\/text><\/g><\/svg>","title":"1 · Clear Directions","caption":"Model Step 1: clear step-by-step directions to Sorrelplinth Library.","rsteps":[0,1]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"World map grid comparing UK latitude and longitude plus flag proportion checks\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#24476e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 2 · WORLD MAP GRID &amp; FLAGS<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Read UK latitude/longitude lines and check exact flag proportions<\/text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#24476e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#24476e\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">LATITUDE (FLAT)<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Horizontal E-W lines.<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Measure North or South<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">of the Equator.<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">UK (~50°N to 61°N):<\/text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Canada, Poland, Germany.<\/text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2c5364\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#2c5364\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">LONGITUDE (LONG)<\/text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Vertical N-S lines.<\/text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Prime Meridian = 0°<\/text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">through Greenwich, UK:<\/text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">France, Spain, Algeria,<\/text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Mali, Ghana.<\/text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">FLAG PROPORTIONS<\/text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Check 3 things:<\/text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1. Exact colours<\/text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">2. Stripe direction<\/text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">3. Equal ruler widths<\/text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(e.g. France = 3 thirds).<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Latitude = flat east-west lines; Longitude = long north-south lines; flags need ruler checks.<\/text><\/g><\/svg>","title":"2 · Grid & Flags","caption":"Model Step 2: UK latitude/longitude countries and exact flag proportions.","rsteps":[2]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step resilience routine and Bronze, Silver, and Gold challenge sheet overview\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#24476e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 3 · RESILIENCE &amp; CHALLENGE SHEETS<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Use the 4-step resilience routine whenever a map or flag feels tricky<\/text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8a2c2c\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#8a2c2c\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">4-STEP RESILIENCE<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1. STOP (pause calmly)<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">2. NAME the sticking<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">   point clearly<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">3. TRY ONE CHANGE<\/text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">4. ASK FOR ONE HINT<\/text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#24476e\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#24476e\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">BRONZE &amp; SILVER<\/text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Bronze 11: map app list<\/text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">+ screenshot to a venue.<\/text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Bronze 14: 5 flags.<\/text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Silver 14: UK latitude<\/text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&amp; longitude countries.<\/text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">GOLD MUST-SEES<\/text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Gold 11: Top ten tourist<\/text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">must-sees in my country.<\/text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Give a concrete reason<\/text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">for each (history, view,<\/text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">or activity).<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Stuck on a grid or flag? Stop, name the sticking point, try one change, ask one hint.<\/text><\/g><\/svg>","title":"3 · Resilience & Sheets","caption":"Model Step 3: using the 4-step resilience routine on tricky map or flag tasks.","rsteps":[3]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Model fades recap card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#24476e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 4 · MODEL FADES (TEST THE METHOD)<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Cover Steps 1 to 3 and state each check before revealing<\/text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#24476e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#24476e\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CHECK 1 · ROUTE<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1. Turn (left/right)<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">2. Fixed landmark<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">3. Distance (m/km)<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"800\" fill=\"#8c5812\">4. ___<\/text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"800\" fill=\"#8c5812\">Top of map = ___<\/text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CHECK 2 · GRID<\/text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"800\" fill=\"#8c5812\">Flat E-W = ___<\/text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(UK ~51.5°N)<\/text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"800\" fill=\"#8c5812\">Long N-S = ___<\/text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(UK 0° Prime Meridian)<\/text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"800\" fill=\"#8c5812\">Flags: measure with ___<\/text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CHECK 3 · STUCK?<\/text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1. Stop calmly<\/text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"800\" fill=\"#8c5812\">2. Name ___<\/text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"800\" fill=\"#8c5812\">3. Try ___<\/text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"800\" fill=\"#8c5812\">4. Ask for ___<\/text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Then carry on!<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Cover Steps 1 to 3 and test each check before reading the Kestrelcairn data.<\/text><\/g><\/svg>","title":"4 · Model Fades","caption":"Cover Steps 1 to 3 and test each check before We do.","rsteps":[0,1,2,3]}],"wd1":[{"code":"Data 1","tag":"Route step","text":"The Kestrelcairn Bus Hub map data shows: walk 400 m north to Heathlintel Footbridge, turn left at the traffic lights, continue 250 m (8 min total). Which written direction reads the data accurately?","clue":"Deciding clue: check that the written step keeps the exact turn, named landmark, distance, and time.","choices":["1 · Walk down the main street past some shops until you spot a grey bridge on the far side","2 · Turn right at the roundabout after 900 m and walk south for twenty minutes toward the park","3 · Walk 400 m north to Heathlintel Footbridge, turn left at the lights, and continue 250 m in 8 min"],"ok_idx":2,"why_ok":"It keeps every exact data point: 400 m north, Heathlintel Footbridge, left at the lights, 250 m, and 8 minutes.","why_no":"Option 1 drops all measurements and turns; Option 2 changes the turn, direction, distance, and time."},{"code":"Data 2","tag":"UK longitude 0°","text":"The world atlas table lists countries crossed by the 0° Prime Meridian line running south from Greenwich in the UK. Which line type and country pair reads the atlas accurately?","clue":"Deciding clue: remember LONGitude runs long north-south (0° runs south from the UK through Western Europe and West Africa).","choices":["1 · Longitude, the vertical north-south line: shares 0° with France, Spain, Algeria, and Ghana","2 · Latitude, the horizontal east-west line: shares 0° with Canada, Japan, and New Zealand","3 · Longitude, the horizontal east-west line: shares 0° with Australia, Brazil, and India"],"ok_idx":0,"why_ok":"The Prime Meridian is 0° longitude running north-south from the UK through France, Spain, Algeria, Mali, Burkina Faso, Togo, and Ghana.","why_no":"0° latitude is the Equator (which does not cross the UK), and longitude lines run vertically north-south, not east-west."},{"code":"Data 3","tag":"Flag check","text":"A learner recreating five flags checks France (blue, white, red) on a 15 cm wide card. Which measurement passes the colour and proportion check?","clue":"Deciding clue: divide 15 cm into three equal vertical bands and check the exact colour order from the flagpole side.","choices":["1 · Three horizontal stripes — blue top, white middle, red bottom — drawn freehand without a ruler","2 · Three equal vertical bands of 5 cm each: blue on the left, white in the middle, red on the right","3 · Two narrow 3 cm edge stripes in red and blue with a wide 9 cm white band down the middle"],"ok_idx":1,"why_ok":"France's tricolour has three equal vertical bands (15 cm / 3 = 5 cm each): blue, white, red from left to right.","why_no":"Horizontal stripes (red/white/blue) make a different flag (Netherlands), and uneven 3-9-3 widths fail the proportion check."}],"wd2":[{"code":"Repair 1","tag":"Lat vs Long","text":"A Wrenlintel atlas slip claims: 'The UK lies on 51.5°N longitude, so Canada and Poland share our vertical line.' Which repair fixes the grid error?","clue":"Deciding clue: check whether 51.5°N (North of the Equator) is a horizontal latitude line or a vertical longitude line.","choices":["1 · Keep longitude because every line marked North or South must run vertically from pole to pole","2 · Change longitude to latitude: 51.5°N is a horizontal east-west line linking UK, Canada, and Poland","3 · Remove Canada and Poland because no other country sits north of 50°N anywhere on Earth"],"ok_idx":1,"why_ok":"Degrees North/South of the Equator are horizontal latitude lines; ~51.5°N crosses the UK, southern Canada, Netherlands, Germany, and Poland.","why_no":"North/South readings are always latitude (horizontal), and several countries share 50°N–61°N with the UK.","fixed_line":"51.5°N = horizontal latitude (UK, Canada, Germany, Poland)."},{"code":"Repair 2","tag":"Resilience fix","text":"Halfway through sketching five flags at Wrenlintel Desk, a stripe turns out crooked and a draft tip says: 'Scrumple the sheet and stop trying flags today.' Which repair applies our resilience routine?","clue":"Deciding clue: recall all four moves — Stop, name the sticking point, try one change, ask for one hint.","choices":["1 · Stop, name the sticking point of guessed width, try one change with a ruler, and ask one hint","2 · Press harder with a dark marker over the crooked stripe so nobody notices the pencil line underneath","3 · Leave the remaining four flags blank and copy someone else's completed flag sheet onto your desk"],"ok_idx":0,"why_ok":"Naming the exact sticking point and trying one targeted change (measuring with a ruler) builds real independence and quality.","why_no":"Hiding an error with heavier ink or copying another sheet skips learning the skill.","fixed_line":"Stop -> name sticking point -> try one change -> ask one hint."},{"code":"Hinge","tag":"Gold reason","text":"For a Gold Top Ten Tourist Must-Sees guide, a draft entry says: 'Place 1: Stonehenge — it is nice and cool.' Which edit turns this into a strong visitor guide entry?","clue":"Deciding clue: a visitor wants one concrete reason (history, scenery, activity, or access) rather than vague words.","choices":["1 · Change 'nice and cool' to 'very famous and really great' without adding any concrete visitor fact","2 · Delete the reason completely and list only ten bare place names with zero explanation attached","3 · Give a concrete reason: 'Prehistoric stone circle over 4,500 years old with visitor trail and museum'"],"ok_idx":2,"why_ok":"Concrete facts (age, type of site, visitor trail) give a real traveller a clear reason to visit.","why_no":"Swapping 'nice' for 'really great' or deleting reasons leaves the guide vague and unhelpful."}],"chkScans":[{"label":"Scan Option 1","svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check cards testing whether ~51.5 degrees North linking the UK, Canada, and Poland is latitude or longitude\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#24476e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · UK ~51.5°N GRID LINE<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect every detail against the source before voting 1, 2 or 3<\/text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#24476e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#24476e\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">UK MAP GRID<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">London sits near 51.5°N.<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Trace the flat east-west<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">line across the atlas:<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">hits southern Canada,<\/text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Netherlands &amp; Poland.<\/text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TWO GRID TERMS<\/text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">LATitude = fLAT across<\/text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(North/South of Equator).<\/text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">LONGitude = LONG N-S<\/text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(East/West of 0°<\/text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Prime Meridian).<\/text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">DECISION CHECK<\/text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Which line type links<\/text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">the UK (~51.5°N) with<\/text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">southern Canada and<\/text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"800\" fill=\"#16222d\">Poland?<\/text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Vote 1, 2 or 3 (or Pass)<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Test all three options against the map grid rule before voting 1, 2 or 3.<\/text><rect x=\"18\" y=\"256\" width=\"604\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#24478f\" stroke-width=\"1.8\"/><text x=\"320\" y=\"281\" font-size=\"10.4\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1b365d\">Inspecting Option 1: check every detail against the source before voting 1, 2 or 3.<\/text><\/g><\/svg>","note":"Inspecting Option 1: check every detail against the source before voting 1, 2 or 3."},{"label":"Scan Option 2","svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check cards testing whether ~51.5 degrees North linking the UK, Canada, and Poland is latitude or longitude\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#24476e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · UK ~51.5°N GRID LINE<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect every detail against the source before voting 1, 2 or 3<\/text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#24476e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#24476e\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">UK MAP GRID<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">London sits near 51.5°N.<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Trace the flat east-west<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">line across the atlas:<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">hits southern Canada,<\/text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Netherlands &amp; Poland.<\/text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TWO GRID TERMS<\/text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">LATitude = fLAT across<\/text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(North/South of Equator).<\/text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">LONGitude = LONG N-S<\/text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(East/West of 0°<\/text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Prime Meridian).<\/text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">DECISION CHECK<\/text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Which line type links<\/text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">the UK (~51.5°N) with<\/text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">southern Canada and<\/text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"800\" fill=\"#16222d\">Poland?<\/text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Vote 1, 2 or 3 (or Pass)<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Test all three options against the map grid rule before voting 1, 2 or 3.<\/text><rect x=\"18\" y=\"256\" width=\"604\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#24478f\" stroke-width=\"1.8\"/><text x=\"320\" y=\"281\" font-size=\"10.4\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1b365d\">Inspecting Option 2: check every detail against the source before voting 1, 2 or 3.<\/text><\/g><\/svg>","note":"Inspecting Option 2: check every detail against the source before voting 1, 2 or 3."},{"label":"Scan Option 3","svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check cards testing whether ~51.5 degrees North linking the UK, Canada, and Poland is latitude or longitude\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#24476e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · UK ~51.5°N GRID LINE<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect every detail against the source before voting 1, 2 or 3<\/text><rect x=\"20\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#24476e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#24476e\"/><text x=\"116\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">UK MAP GRID<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">London sits near 51.5°N.<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Trace the flat east-west<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">line across the atlas:<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">hits southern Canada,<\/text><text x=\"30\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Netherlands &amp; Poland.<\/text><rect x=\"224\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1c5a57\" stroke-width=\"2\"/><rect x=\"224\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#1c5a57\"/><text x=\"320\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TWO GRID TERMS<\/text><text x=\"234\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">LATitude = fLAT across<\/text><text x=\"234\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(North/South of Equator).<\/text><text x=\"234\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">LONGitude = LONG N-S<\/text><text x=\"234\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(East/West of 0°<\/text><text x=\"234\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Prime Meridian).<\/text><rect x=\"428\" y=\"62\" width=\"192\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a4d12\" stroke-width=\"2\"/><rect x=\"428\" y=\"62\" width=\"192\" height=\"26\" rx=\"10\" fill=\"#7a4d12\"/><text x=\"524\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">DECISION CHECK<\/text><text x=\"438\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Which line type links<\/text><text x=\"438\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">the UK (~51.5°N) with<\/text><text x=\"438\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">southern Canada and<\/text><text x=\"438\" y=\"171\" font-size=\"9.5\" font-weight=\"800\" fill=\"#16222d\">Poland?<\/text><text x=\"438\" y=\"192\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Vote 1, 2 or 3 (or Pass)<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Test all three options against the map grid rule before voting 1, 2 or 3.<\/text><rect x=\"18\" y=\"256\" width=\"604\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#24478f\" stroke-width=\"1.8\"/><text x=\"320\" y=\"281\" font-size=\"10.4\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1b365d\">Inspecting Option 3: check every detail against the source before voting 1, 2 or 3.<\/text><\/g><\/svg>","note":"Inspecting Option 3: check every detail against the source before voting 1, 2 or 3."}],"deskRef":{"words":[["Landmark","A fixed, easy-to-spot feature on a map or street such as a bridge, clock tower, or pedestrian crossing."],["Latitude","Horizontal east-west lines measuring North or South of the Equator (UK ~50°N to 61°N)."],["Longitude","Vertical north-south lines measuring East or West of the 0° Prime Meridian through Greenwich, UK."],["Proportion","Comparing the exact width or height of parts (such as equal thirds on a flag) using a ruler."],["Resilience routine","Stop, name the sticking point, try one change, ask for one hint."],["Challenge sheet","Your Bronze, Silver or Gold sheet signed by an adult when practical steps are checked."]],"sources":["World Atlas / Global Grid (UK ~50°N–61°N latitude; 0° Prime Meridian longitude)","Gorseplinth Park & Alderlintel–Wrenlintel Coined Map Practice Data","Bronze 11 & 14, Silver 14, and Gold 11 Challenge Sheets + Class Tracker"],"analogy":"Latitude lines are like the flat rungs of a ladder climbing north from the Equator; longitude lines are like the long segments of a peeled orange running from pole to pole."},"nextStep":{"feedback":[{"label":"Row 1 · Missing route detail","look":"Direction skips left/right turn, fixed landmark, distance, or walking time.","next":"Check every leg against the 4-fact list on the board.","edit":"Add the missing turn, landmark, metre total, or minute count to Gorseplinth Park.","fresh":"Turn 'walk along the path to the gate' into a complete step using 200 m, right turn, bench, and 3 min.","expected":"Turn right past the park bench and walk 200 m (3 minutes) to the main gate."},{"label":"Row 2 · Latitude/longitude swapped","look":"Put Canada on 0° longitude or Ghana on ~51.5°N latitude.","next":"Trace flat E-W (latitude) vs long N-S (longitude) in the atlas.","edit":"Move each country into the right UK grid column.","fresh":"Does Spain share the UK's 0° longitude line or ~51.5°N latitude line?","expected":"0° longitude (vertical Prime Meridian running south from Greenwich through France, Spain, Algeria, and Ghana)."},{"label":"Row 3 · Unchecked flag proportions or vague Gold reason","look":"Flag stripes guessed unevenly or Gold entry says 'it is nice'.","next":"Measure equal widths with a ruler OR add one concrete visitor fact.","edit":"Mark light pencil ruler widths on the flag OR replace 'nice' with history/scenery/activity.","fresh":"On a 12 cm wide card, how wide is each vertical band of the Italian flag?","expected":"4 cm each (12 cm divided by 3 equal vertical bands: green, white, red)."},{"label":"Row 4 · Challenge sheet unsigned","look":"Completed Boxes 1-2 but has not shown Box 3 evidence to an adult.","next":"Bring your map screenshot/steps, 5 flags, atlas table, or Gold guide to an adult.","edit":"Get your Challenge sheet signed and tick your row on the class tracker.","fresh":"What are the four steps of our resilience routine when stuck?","expected":"Stop, name the sticking point, try one change, ask for one hint."}],"plus":{"before":"Draft A: 'Go down the path near the corner to Gorseplinth Park. UK 0° longitude goes through Canada. Stonehenge is nice.'","after":"Draft B: 'Exit school gate, turn right onto Parkside Path for 350 m (4 min) to Post Box Corner, then turn left at the crossing for 450 m (6 min) to Gorseplinth Park (800 m, 10 min). UK 0° longitude runs south through France, Spain, Algeria, and Ghana (Canada shares ~51.5°N latitude). Stonehenge: prehistoric stone circle over 4,500 years old with visitor museum and trail.'","question":"Change one detail: what happens to the left and right turns when walking BACK from Gorseplinth Park to the school gate?","expected":"Every turn reverses: exiting Gorseplinth Park, turn right at the pedestrian crossing (450 m, 6 min) past Post Box Corner, then turn left into the school gate (350 m, 4 min)."}},"voiceOpts":["Clear map directions (4 facts)","Latitude vs longitude (UK)"]}</script>
 <script>
 
 (function(){
@@ -1049,7 +1044,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = (cur === 0 || cur === 7);
+  const autoOpenLo = (cur === 0 && innerWidth > 760 || cur === 7);
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1372,7 +1367,7 @@ document.querySelectorAll('[data-vopt]').forEach(b => {
   });
 });
 
-// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD, TEACHER PLAYBOOK) ----
+// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
 const modal = $('aaaModal'), mTitle = $('aaaModalTitle'), mBody = $('aaaModalBody');
 $('aaaModalClose').addEventListener('click', () => modal.close());
 function openModal(title, htmlStr){
@@ -1440,33 +1435,6 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// Teacher Toggle + Adaptive Playbook Modal
-$('teachBtn').addEventListener('click', () => {
-  const hide = document.body.classList.toggle('noteach');
-  $('teachBtn').classList.toggle('on', !hide);
-});
-$('playbookBtn').addEventListener('click', () => {
-  const dr = CFG.deskRef;
-  const html =
-    '<div class="ns-block"><h3>40-Minute Pacing</h3><p style="margin:0;">' + hEsc(dr.timing) + '</p></div>'
-    + '<h3>5-Step Prompt Ladder (fade from 5 back to 1)</h3><ol>' + dr.prompt_ladder.map(x => '<li>' + hEsc(x) + '</li>').join('') + '</ol>'
-    + '<h3>Adaptive Playbook: What To Do With Live Responses</h3>'
-    + dr.adaptive_playbook.map(row => '<div class="ns-block" style="margin:7px 0;padding:8px 12px;font-size:14.5px;"><h3>' + hEsc(row[0]) + '</h3><p style="margin:0;">' + hEsc(row[1]) + '</p></div>').join('')
-    + '<h3>Kit &amp; Setup</h3><ul>' + dr.kit.map(x => '<li>' + hEsc(x) + '</li>').join('') + '</ul>'
-    + '<div class="ns-block counter"><h3>Safeguarding &amp; Respect Protocol</h3><p style="margin:0;">' + hEsc(dr.safety) + '</p></div>'
-    + '<div class="ns-actions"><button class="next-btn" id="printRunBtn">Print 1-Page Run Sheet</button><button class="mini-btn" id="openNsFromPlaybook">Open Next Step Studio</button></div>';
-  openModal('Teacher Adaptive Playbook · ' + CFG.code, html);
-  $('printRunBtn').addEventListener('click', () => {
-    modal.close();
-    document.body.classList.add('runsheet-printing');
-    window.print();
-  });
-  $('openNsFromPlaybook').addEventListener('click', () => { modal.close(); openNextStepStudio('feedback'); });
-});
-window.addEventListener('afterprint', () => {
-  document.body.classList.remove('runsheet-printing', 'ld-printing');
-});
-
 // ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
 let nsSel = 0;
 function openNextStepStudio(mode){
@@ -1532,279 +1500,9 @@ document.querySelectorAll('[data-open-ns]').forEach(b => {
 });
 $('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
 
-// ---- INDIVIDUAL-PUPIL-ADAPTED PRINT STUDIO (#ldPackDialog + mbm_pupil_profile_v1) ----
-const packDlg = $('ldPackDialog'), printOut = $('ldPrint');
-const routesOrder = ['Supported', 'Independent', 'Aspire'];
-const countInputs = ['ldPackS', 'ldPackI', 'ldPackA'].map($);
-let loadedProfiles = null;
-
-CFG.nextStep.feedback.forEach((f, i) => {
-  const opt = document.createElement('option');
-  opt.value = String(i);
-  opt.textContent = 'Fresh check ' + (i + 1) + ' · ' + f.label;
-  $('ldProbeSelect').appendChild(opt);
-});
-
-function parseProfiles(obj){
-  if (!obj || !obj.pupils || Array.isArray(obj.pupils) || typeof obj.pupils !== 'object') return [];
-  const wantGroup = CFG.pathway.toUpperCase();
-  const subjMatch = CFG.printPack.subjectCodes;
-  const list = [];
-  for (const [key, rec] of Object.entries(obj.pupils)){
-    const m = String(key).trim().match(/^(?:Pupil\s*|P)?0*([1-9][0-9]?)$/i);
-    if (!m || !rec || typeof rec !== 'object') continue;
-    const grp = String(rec.group || '').trim().toUpperCase();
-    if (grp && grp !== wantGroup) continue;
-    const num = Number(m[1]);
-    if (num > 30 || list.some(p => p.number === num)) continue;
-    const subEntry = Object.entries(rec.subjects || {}).find(([s]) => subjMatch.includes(s.trim().toLowerCase()));
-    const adapted = [rec.adapt, rec.tags, subEntry && subEntry[1] && subEntry[1].add]
-      .flatMap(a => Array.isArray(a) ? a : [])
-      .filter(s => typeof s === 'string');
-    list.push({
-      number: num,
-      tier: routesOrder.includes(rec.tier) ? rec.tier : 'Independent',
-      adapted: adapted
-    });
-  }
-  return list.sort((a, b) => a.number - b.number);
-}
-function activePupils(){
-  if (loadedProfiles) return loadedProfiles;
-  return countInputs.flatMap((inp, i) => {
-    const n = Math.min(20, Math.max(0, parseInt(inp.value, 10) || 0));
-    return Array.from({ length: n }, () => ({ tier: routesOrder[i], number: 0, adapted: [] }));
-  });
-}
-function refreshPackSummary(){
-  countInputs.forEach(inp => { inp.disabled = Boolean(loadedProfiles); });
-  const n = activePupils().length;
-  $('ldPackSummary').textContent = n + ' ' + (loadedProfiles ? 'individually adapted numbered' : 'class') + ' ' + (n === 1 ? 'pack' : 'packs') + ' ready to print.';
-  $('ldPrintCards').disabled = n === 0;
-}
-function applyProfileObj(raw){
-  const list = parseProfiles(raw);
-  loadedProfiles = list.length ? list : null;
-  $('ldProfileNote').textContent = list.length
-    ? CFG.pathway + ' individual profiles loaded for ' + list.length + ' pupils (tier + tints + access adaptations applied).'
-    : 'No ' + CFG.pathway + ' pupil profiles found. Using class copies.';
-  refreshPackSummary();
-}
-$('ldReadProfile').addEventListener('click', () => {
-  try { applyProfileObj(JSON.parse(localStorage.getItem('mbm_pupil_profile_v1') || 'null')); }
-  catch { applyProfileObj(null); }
-});
-$('ldProfileFile').addEventListener('change', async e => {
-  const f = e.target.files[0]; if (!f) return;
-  try { if (f.size > 2 * 1024 * 1024) throw Error(); applyProfileObj(JSON.parse(await f.text())); }
-  catch { loadedProfiles = null; $('ldProfileNote').textContent = 'Could not read JSON file. Using class copies.'; refreshPackSummary(); }
-  e.target.value = '';
-});
-$('ldPlainCards').addEventListener('click', () => {
-  loadedProfiles = null; $('ldProfileNote').textContent = 'Switched back to class copies.'; refreshPackSummary();
-});
-countInputs.forEach(inp => inp.addEventListener('input', refreshPackSummary));
-
-// Print Builders (blank writing lines on pupil prints, model answers ONLY on staff pages!)
-function pLines(n){ return '<div class="ld-lines" aria-hidden="true">' + '<i></i>'.repeat(n) + '</div>'; }
-function pSheetClass(person, base){
-  const ad = new Set((person && person.adapted) || []);
-  const cls = ['ld-sheet', base];
-  if ($('ldPackLarge').checked || ad.has('Enlarged print') || ad.has('Large print')) cls.push('ld-large');
-  if (ad.has('Cream background') || ad.has('Yellow background')) cls.push('ld-cream');
-  else if (ad.has('Blue background')) cls.push('ld-blue');
-  else if (ad.has('Pink background')) cls.push('ld-pink');
-  else if (ad.has('Sage background')) cls.push('ld-sage');
-  return cls.join(' ');
-}
-function pHeader(title, meta){
-  return '<div class="ld-topline">' + hEsc(CFG.subject + ' · ' + CFG.slot) + '</div>'
-    + '<h1>' + hEsc(title) + '</h1><p class="ld-meta">' + hEsc(meta) + '</p>';
-}
-function pFoot(person){
-  const right = person && person.number ? ('Pupil ' + person.number + ' ' + ({Supported:'◆',Independent:'▲',Aspire:'★'}[person.tier]||'')) : CFG.code;
-  return '<div class="ld-foot"><span>Made by Matt</span><span>' + hEsc(right) + '</span></div>';
-}
-function pMeta(person, txt){ return (person && person.number ? 'Pupil ' + person.number + ' · ' : '') + txt; }
-
-function buildStartSheet(person){
-  const pp = CFG.printPack;
-  const tier = person ? person.tier : 'Independent';
-  const way = pp.starterWays[tier] || pp.starterWays.Independent;
-  const ad = new Set((person && person.adapted) || []);
-  const adaptNote = ad.has('Extra time') ? '<div class="ld-adapt-bar"><b>Access pace:</b> Start with Recall 1 and the Lead-in if you prefer; extra time built in.</div>' : '';
-  return '<article class="' + pSheetClass(person, 'ld-start') + '">'
-    + pHeader('Quiet start · Arrival & Starter', pMeta(person, '0–8 min · Work quietly on your own · Fictional cases only'))
-    + '<div class="ld-rule">Rule: ' + hEsc(CFG.rule) + '</div>'
-    + adaptNote
-    + (pp.startSvg ? '<div class="ld-svgwrap">' + pp.startSvg + '</div>' : '')
-    + '<h2>1 · Three recall questions &amp; Lead-in</h2><ol class="ld-ol">'
-    + pp.recalls.map(q => '<li>' + hEsc(q) + '</li>').join('') + '</ol>'
-    + '<div class="ld-cue"><b>Lead-in:</b> ' + hEsc(pp.lead) + '</div>'
-    + '<div class="ld-box"><h3>Missed last lesson? 30-second reset (read, cover, then retry)</h3>'
-    + pp.catchFacts.map(x => '<p>• ' + hEsc(x) + '</p>').join('') + '</div>'
-    + '<h2>2 · Starter</h2><p><b>' + hEsc(pp.starterPrompt) + '</b></p>'
-    + pp.starterOpts.map(o => '<p style="margin:1mm 0;">' + hEsc(o) + '</p>').join('')
-    + '<div class="ld-lane"><b>Your focus:</b> ' + hEsc(way) + '</div>'
-    + pLines(2) + pFoot(person) + '</article>';
-}
-function buildRouteSheet(person){
-  const pp = CFG.printPack;
-  const tier = person ? person.tier : 'Independent';
-  const boxes = pp.routes[tier] || pp.routes.Independent;
-  const ad = new Set((person && person.adapted) || []);
-  const adaptExtras = [];
-  if (ad.has('Visual steps') || ad.has('Now and next card') || ad.has('One task at a time')){
-    adaptExtras.push('<b>Now → Next → Then:</b> 1) Do Box 1 and tick ✓ Check. 2) Pause and check with the inspector. 3) Move to Box 2, then Box 3.');
-  }
-  if (ad.has('Word bank') || tier === 'Supported'){
-    adaptExtras.push('<b>Word bank:</b> ' + CFG.deskRef.words.map(w => w[0]).join(' · '));
-  }
-  if (ad.has('Sentence starters')){
-    adaptExtras.push('<b>Sentence starters active:</b> Use the ✎ lines inside each box below (or dictate / point).');
-  }
-  if (ad.has('Extra time')){
-    adaptExtras.push('<b>Focus priority:</b> Boxes 1 and 2 first; attempt Box 3 if time allows.');
-  }
-  const boxesHtml = boxes.map((b, i) =>
-    '<div class="ld-box"><h3>Box ' + (i+1) + ' · ' + hEsc(b.title) + '</h3>'
-    + (b.need ? '<p><i>You need: ' + hEsc(b.need) + '</i></p>' : '')
-    + '<ol class="ld-ol">' + b.steps.map(s => '<li>' + hEsc(s) + '</li>').join('') + '</ol>'
-    + ((tier === 'Supported' || ad.has('Sentence starters') || tier === 'Independent') ? '<div class="ld-lane"><b>✎ Frame:</b> ' + hEsc(b.frame) + '</div>' : '')
-    + '<p style="font-size:.9em;"><b>✓ Self-check:</b> ' + hEsc(b.check) + '</p>'
-    + pLines(2) + '</div>'
-  ).join('');
-  return '<article class="' + pSheetClass(person, 'ld-taskpage') + '">'
-    + pHeader('My task ' + ({Supported:'◆',Independent:'▲',Aspire:'★'}[tier]||''), pMeta(person, '20–33 min · Chunked boxes · Write, sketch, type, point or dictate'))
-    + '<div class="ld-rule">Rule: ' + hEsc(CFG.rule) + '</div>'
-    + (adaptExtras.length ? '<div class="ld-adapt-bar">' + adaptExtras.join('<br>') + '</div>' : '')
-    + boxesHtml
-    + '<div class="ld-cue"><b>One next step &amp; live edit (28–33 min):</b> Keep your first answer visible. Make ONE edit on this same page in your usual way, show an adult what changed, then try your Fresh Check card.</div>'
-    + pFoot(person) + '</article>';
-}
-function buildRefSheet(person){
-  const pp = CFG.printPack;
-  return '<article class="' + pSheetClass(person, 'ld-refpage') + '">'
-    + pHeader('Quiet desk reference & reset', pMeta(person, 'Optional desk strip · Use one clue, cover it, then retry'))
-    + '<div class="ld-rule">Rule: ' + hEsc(CFG.rule) + '</div>'
-    + (pp.refSvg ? '<div class="ld-svgwrap">' + pp.refSvg + '</div>' : '')
-    + '<div class="ld-grid">' + pp.refBlocks.map(b => '<div class="ld-ticket"><b>' + hEsc(b[0]) + '</b><span>' + hEsc(b[1]) + '</span></div>').join('') + '</div>'
-    + '<h2>Key words</h2><div class="ld-grid">' + CFG.deskRef.words.map(w => '<div class="ld-ticket"><b>' + hEsc(w[0]) + '</b><span>' + hEsc(w[1]) + '</span></div>').join('') + '</div>'
-    + '<div class="ld-cue"><b>Everyday analogy:</b> ' + hEsc(CFG.deskRef.analogy) + '</div>'
-    + pFoot(person) + '</article>';
-}
-function buildBenchSheet(){
-  const pp = CFG.printPack;
-  return '<article class="ld-sheet">'
-    + pHeader(pp.benchTitle, 'Shared table bench · ' + pp.benchSub)
-    + '<div class="ld-grid">' + pp.benchItems.map(x => '<div class="ld-ticket"><b>' + hEsc(x[0]) + '</b><span>' + hEsc(x[1]) + '</span></div>').join('') + '</div>'
-    + '<h2>Decision / sorting cards</h2><div class="ld-grid">'
-    + pp.benchDecisions.map(x => '<div class="ld-ticket"><b>' + hEsc(x[0]) + '</b><span>' + hEsc(x[1]) + '</span></div>').join('') + '</div>'
-    + '<div class="ld-cue">' + hEsc(pp.benchNote) + '</div>'
-    + pFoot(null) + '</article>';
-}
-function buildCheckSheet(person){
-  const pp = CFG.printPack;
-  return '<article class="' + pSheetClass(person, 'ld-check') + '">'
-    + pHeader('Individual Check & Unseen Exit', pMeta(person, '33–40 min · Work on your own first before any model is shown'))
-    + '<h2>7 · Hinge check</h2><p><b>' + hEsc(pp.checkPrompt) + '</b></p>'
-    + pp.checkOpts.map(o => '<p style="margin:.8mm 0;">' + hEsc(o) + '</p>').join('') + pLines(1)
-    + '<h2>8 · Unseen Exit case</h2><p><b>' + hEsc(pp.exitPrompt) + '</b></p><p>' + hEsc(pp.exitPartB) + '</p>' + pLines(3)
-    + '<div class="ld-cue"><b>★+ Next Step+ Live Edit:</b> Keep your first answer visible. Upgrade ONE word, clue or limit below (or on the same page in your usual way) and show an adult what changed.</div>' + pLines(2)
-    + '<div class="ld-box"><b>Help I used:</b>  [  ] I (on my own)    [  ] Hint    [  ] WS (with support)<br>'
-    + '<b>I can ticks:</b><br>' + CFG.sc.map(s => '[  ] ' + hEsc(s)).join('<br>') + '<br>'
-    + '<b>Feedback line (adult):</b> You did _______________________ independently. Next, _______________________.</div>'
-    + '<div class="ld-lane"><b>Pupil Voice Loop (circle or point — private):</b>  1) ' + hEsc(pp.voiceOpts[0]) + '   /   2) ' + hEsc(pp.voiceOpts[1]) + '   /   Pass</div>'
-    + pFoot(person) + '</article>';
-}
-function buildProbeSheet(person){
-  const val = $('ldProbeSelect').value, one = val !== 'all';
-  const list = CFG.nextStep.feedback.map((f, i) => ({ num: i + 1, fresh: f.fresh })).filter(x => !one || x.num === Number(val) + 1);
-  return '<article class="' + pSheetClass(person, 'ld-freshpage') + '">'
-    + pHeader(one ? ('Fresh Check Card ' + list[0].num) : 'Fresh Check Cards (1–4)', pMeta(person, 'Give ONLY the card matched to the pupil’s next step. Cover earlier prompts.'))
-    + list.map(x => '<div class="ld-probe"><h3>Card ' + x.num + '</h3><p>' + hEsc(x.fresh) + '</p>' + (one ? pLines(3) : pLines(1)) + '</div>').join('')
-    + '<div class="ld-cue">Answer without the earlier frame if you can. Tell an adult the exact clue that decided it (write, point, sketch or dictate).</div>'
-    + pFoot(person) + '</article>';
-}
-function buildPlusSheet(person){
-  const pl = CFG.nextStep.plus;
-  return '<article class="' + pSheetClass(person, 'ld-pluspage') + '">'
-    + pHeader('★+ Next Step Plus · One-Variable Boundary Test', pMeta(person, 'For pupils whose first decision & reason are secure — compare Version 1 vs Version 2'))
-    + '<div class="ld-grid"><div class="ld-ticket"><b>Version 1 · Starting facts</b><span>' + hEsc(pl.before) + '</span></div>'
-    + '<div class="ld-ticket"><b>Version 2 · Exactly ONE detail changes</b><span>' + hEsc(pl.after) + '</span></div></div>'
-    + '<h2>Compare both verdicts</h2><p><b>' + hEsc(pl.question) + '</b></p>'
-    + '<p><b>Verdict 1 &amp; deciding clue:</b></p>' + pLines(2)
-    + '<p><b>Verdict 2 &amp; what changed vs what stayed fixed:</b></p>' + pLines(3)
-    + '<div class="ld-cue"><b>Defend the boundary:</b> Give the strongest objection someone might raise — and answer it using only facts from the case.</div>' + pLines(2)
-    + pFoot(person) + '</article>';
-}
-function buildStaffPages(){
-  const pp = CFG.printPack, dr = CFG.deskRef, ns = CFG.nextStep;
-  const p1 = '<article class="ld-sheet ld-staff">'
-    + pHeader('Staff Guide · 40-Minute Adaptive Run Sheet', 'Staff copy only · Do not place model answers on pupil desks')
-    + '<p><b>Learning objective:</b> ' + hEsc(CFG.lo) + '</p>'
-    + '<p><b>Timing:</b> ' + hEsc(dr.timing) + '</p>'
-    + '<h2>5-Step Prompt Ladder (fade across lesson)</h2><ol class="ld-ol">' + dr.prompt_ladder.map(x => '<li>' + hEsc(x) + '</li>').join('') + '</ol>'
-    + '<h2>Adaptive Response Playbook</h2>' + dr.adaptive_playbook.map(r => '<div class="ld-probe"><h3>' + hEsc(r[0]) + '</h3><p>' + hEsc(r[1]) + '</p></div>').join('')
-    + '<div class="ld-cue"><b>Safeguarding &amp; respect:</b> ' + hEsc(dr.safety) + '</div>'
-    + pFoot(null) + '</article>';
-  const p2 = '<article class="ld-sheet ld-staff">'
-    + pHeader('Staff Copy · Feedback Matrix', 'Match the pupil’s first answer to ONE row → give the Next Step → witness 1 same-page edit → hand over matched Fresh Check card')
-    + ns.feedback.map((f, i) => '<div class="ld-probe"><h3>' + (i+1) + ' · ' + hEsc(f.label) + '</h3>'
-      + '<p><b>Notice:</b> ' + hEsc(f.look) + '</p>'
-      + '<p><b>Say:</b> ' + hEsc(f.next) + '</p>'
-      + '<p><b>Same-page edit:</b> ' + hEsc(f.edit) + '</p></div>').join('')
-    + '<div class="ld-cue"><b>Parallel Recheck (no menu):</b> ' + hEsc(pp.parallelPrompt) + '<br><b>Expected:</b> ' + hEsc(pp.parallelAnswer) + '</div>'
-    + pFoot(null) + '</article>';
-  const p3 = '<article class="ld-sheet ld-staff">'
-    + pHeader('Staff Copy · Expected Evidence &amp; Model Key', 'Keep covered while pupils decide · Credit spoken, pointed, sketched, typed or written reasoning equally')
-    + '<h2>Arrival &amp; Starter Key</h2><p><b>Arrival:</b> ' + hEsc(pp.arrivalAnswers.join(' | ')) + '</p>'
-    + '<p><b>Starter:</b> ' + hEsc(pp.starterAnswer) + '</p><p><b>Hinge Check:</b> ' + hEsc(pp.checkAnswer) + '</p>'
-    + '<h2>Fresh Check Cards (1–4) Expected</h2>'
-    + ns.feedback.map((f, i) => '<p><b>Card ' + (i+1) + ':</b> ' + hEsc(f.expected) + '</p>').join('')
-    + '<h2>★+ Next Step Plus Expected</h2><p>' + hEsc(ns.plus.expected) + '</p>'
-    + '<h2>Unseen Exit Criteria &amp; Model</h2><ol class="ld-ol">' + pp.exitMarks.map(m => '<li>' + hEsc(m) + '</li>').join('') + '</ol>'
-    + '<p><b>Model:</b> ' + hEsc(pp.exitModel) + '</p>'
-    + '<div class="ld-box"><b>Private Evidence Note:</b> Case / First reason ___________________ | Next step &amp; edit heard ___________________ | Fresh card: [ ] Ind [ ] Cue [ ] N/O | Pupil Voice choice: ___________________</div>'
-    + pFoot(null) + '</article>';
-  return p1 + p2 + p3;
-}
-function triggerPackPrint(html){
-  if (!html) return;
-  packDlg.close();
-  printOut.innerHTML = html;
-  document.body.classList.add('ld-printing');
-  window.print();
-}
-$('packsTopBtn').addEventListener('click', () => { refreshPackSummary(); if (!packDlg.open) packDlg.showModal(); });
-$('ldClosePack').addEventListener('click', () => packDlg.close());
-$('ldPrintCards').addEventListener('click', () => {
-  const people = activePupils();
-  const includeRef = $('ldPackCatch').checked;
-  const includePlus = $('ldPackPlus').checked;
-  const duplex = $('ldDuplex').checked;
-  const html = people.map((person, idx) => {
-    const ad = new Set(person.adapted || []);
-    const sheets = [buildStartSheet(person), buildRouteSheet(person), buildCheckSheet(person), buildProbeSheet(person)];
-    if (includeRef || ad.has('Catch-up every lesson') || ad.has('Recall start')) sheets.push(buildRefSheet(person));
-    if (includePlus || person.tier === 'Aspire') sheets.push(buildPlusSheet(person));
-    if (duplex && idx < people.length - 1 && sheets.length % 2 === 1){
-      sheets.push('<article class="ld-sheet"><p class="ld-separator">Blank reverse — turn over for next pupil pack.</p></article>');
-    }
-    return sheets.join('');
-  }).join('');
-  triggerPackPrint(html);
-});
-$('ldPrintStart').addEventListener('click', () => triggerPackPrint(buildStartSheet(null)));
-$('ldPrintPrompt').addEventListener('click', () => triggerPackPrint(buildRefSheet(null)));
-$('ldPrintProof').addEventListener('click', () => triggerPackPrint(buildBenchSheet()));
-$('ldPrintProbe').addEventListener('click', () => triggerPackPrint(buildProbeSheet(null)));
-$('ldPrintPlus').addEventListener('click', () => triggerPackPrint(buildPlusSheet(null)));
-$('ldPrintDesk').addEventListener('click', () => triggerPackPrint(buildCheckSheet(null)));
-$('ldPrintKey').addEventListener('click', () => triggerPackPrint(buildStaffPages()));
-
 // ---- FULL RESET (#clearAll) ----
 $('clearAll').addEventListener('click', () => {
+  typedDraft = ''; if ($('padInput')) $('padInput').value = '';
   ruleManual = null;
   document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
   document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
@@ -1838,7 +1536,7 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); go(cur - 1); }
   else if (e.key.toLowerCase() === 'r'){ $('ruleBtn').click(); }
   else if (e.key.toLowerCase() === 'k'){ openDeskRef('words'); }
-  else if (e.key.toLowerCase() === 't'){ $('teachBtn').click(); }
+
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
@@ -1993,20 +1691,6 @@ html:not(.tkaf) .tkaf-open{display:none}
 html.tkaf .catch-card:not(.tkaf-shut) .tkaf-open::after{content:''}
 @media print{.tkaf-bar,.tkaf-open,#tkaPack,#tkaPace{display:none!important}.tkaf-hide{display:revert!important}}
 </style>
-<dialog id="tkaPack" aria-labelledby="tkaPackT"><h2 id="tkaPackT">Take-along packs</h2>
-<p>The whole lesson on one or two sheets per pupil: today’s rule, key words, Arrive, Starter, the method, My task one box at a time, Check and Exit, with space to write. For anyone who leaves the room, finds the board hard to read, is catching up or is racing ahead. Answers are not printed; an adult checks.</p>
-<fieldset><legend>Who for</legend>
-<label><input type="radio" name="tkaWho" value="class" checked> Class copies: ◆ <input type="number" id="tkaNS" min="0" max="20" value="2">▲ <input type="number" id="tkaNI" min="0" max="20" value="3">★ <input type="number" id="tkaNA" min="0" max="20" value="2"></label>
-<label><input type="radio" name="tkaWho" value="mine" id="tkaMine"> My pupils, by number, with their saved print settings</label>
-<label>Settings file (.json), if nothing is saved on this device: <input type="file" id="tkaFile" accept=".json,application/json"></label>
-<p class="tka-msg" id="tkaMsg" role="status"></p>
-</fieldset>
-<label>Missed last lesson? Type those pupil numbers (for example 3, 7) and only their packs get the reset box: <input type="text" id="tkaMissed" inputmode="numeric" autocomplete="off" size="12"></label>
-<label><input type="checkbox" id="tkaCatchAll"> Put the reset box on every pack</label>
-<label><input type="checkbox" id="tkaBigAll"> Enlarged print for every pack</label>
-<label><input type="checkbox" id="tkaDuplex" checked> I am printing double-sided (each pupil starts on a new sheet)</label>
-<div class="tka-pbtns"><button type="button" id="tkaPackClose">Close</button><button type="button" class="tka-go" id="tkaPackGo">Print packs</button></div>
-</dialog>
 <dialog id="tkaPace" aria-labelledby="tkaPaceT"><h2 id="tkaPaceT">Pace by the clock</h2>
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
@@ -2016,209 +1700,12 @@ html.tkaf .catch-card:not(.tkaf-shut) .tkaf-open::after{content:''}
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
-var PP = CFG.printPack || {}, DR = CFG.deskRef || {}, NS = CFG.nextStep || {};
 function $(id){ return document.getElementById(id); }
-function esc(s){ return String(s == null ? '' : s).replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
-var SYM = { Supported: '◆', Independent: '▲', Aspire: '★' };
-function nt(s){ return esc(String(s == null ? '' : s).replace(/\b(Supported|Independent|Aspire)\b\s*·?/g, function(_, w){ return SYM[w]; })); }
-var TINT = { 'Blue background': 'blue', 'Pink background': 'pink', 'Cream background': 'cream', 'Yellow background': 'cream', 'Sage background': 'sage' };
-var store = { saved: null, file: null };
-
-/* ---------- 1. take-along packs ---------- */
-function profiles(){ var o = store.file || store.saved; return o && o.pupils && typeof o.pupils === 'object' && !Array.isArray(o.pupils) ? o.pupils : null; }
-function mine(){
-  var P = profiles(), out = [], want = String(CFG.pathway || '').toUpperCase(), codes = PP.subjectCodes || [];
-  if (!P) return out;
-  Object.keys(P).forEach(function(key){
-    var rec = P[key], m = String(key).trim().match(/^(?:Pupil\s*|P)?0*([1-9][0-9]?)$/i);
-    if (!m || !rec || typeof rec !== 'object') return;
-    var grp = String(rec.group || '').trim().toUpperCase();
-    if (grp && grp !== want) return;
-    var n = Number(m[1]); if (n > 30 || out.some(function(p){ return Number(p.n) === n; })) return;
-    var add = [];
-    Object.keys(rec.subjects || {}).forEach(function(s){ if (codes.indexOf(s.trim().toLowerCase()) >= 0 && rec.subjects[s] && Array.isArray(rec.subjects[s].add)) add = add.concat(rec.subjects[s].add); });
-    var ad = [].concat(Array.isArray(rec.adapt) ? rec.adapt : [], Array.isArray(rec.tags) ? rec.tags : [], add).filter(function(x){ return typeof x === 'string'; });
-    out.push({ n: String(n), prof: { tier: SYM[rec.tier] ? rec.tier : 'Independent', adapt: ad } });
-  });
-  return out.sort(function(a, b){ return Number(a.n) - Number(b.n); });
-}
-function people(){
-  if ($('tkaMine').checked && profiles()) return mine();
-  var out = [];
-  [['Supported', 'tkaNS'], ['Independent', 'tkaNI'], ['Aspire', 'tkaNA']].forEach(function(t){
-    var c = Math.max(0, Math.min(20, parseInt($(t[1]).value, 10) || 0));
-    for (var i = 0; i < c; i++) out.push({ n: '', prof: { tier: t[0], adapt: [] } });
-  });
-  return out;
-}
-function flags(person){
-  var ad = person.prof.adapt || [], t = person.prof.tier || 'Independent';
-  function has(){ for (var i = 0; i < arguments.length; i++) if (ad.indexOf(arguments[i]) >= 0) return true; return false; }
-  var missed = String($('tkaMissed').value || '').split(/[^0-9]+/).filter(Boolean).map(Number);
-  return { tier: t,
-    st: t !== 'Aspire' || has('Sentence starters', 'Starters for long answers'),
-    ex: t === 'Supported' || has('Sentence starters', 'Starters for long answers', 'Visual steps'),
-    wb: t === 'Supported' || has('Word bank'),
-    vis: has('Visual steps', 'Now and next card', 'One task at a time'),
-    few: has('Fewer questions', 'Extra time'),
-    big: $('tkaBigAll').checked || has('Enlarged print', 'Large print'),
-    miss: $('tkaCatchAll').checked || has('Catch-up every lesson', 'Recall start') || (person.n && missed.indexOf(Number(person.n)) >= 0) };
-}
-function uniq(svg, tag){ return String(svg).replace(/\bid="([^"]+)"/g, 'id="' + tag + '$1"').replace(/url\(#([^)]+)\)/g, 'url(#' + tag + '$1)').replace(/href="#([^"]+)"/g, 'href="#' + tag + '$1"'); }
-function lines(n){ var h = ''; for (var i = 0; i < n; i++) h += '<div class="tka-wl"></div>'; return h; }
-var BX = '<span class="tka-bx"></span>', DONE = '<div class="tka-tk">' + BX + 'Done</div>';
-var packNo = 0;
-function packFor(person){
-  var f = flags(person), prof = person.prof, t = f.tier, tint = '', h = '', k = ++packNo;
-  (prof.adapt || []).forEach(function(a){ if (TINT[a]) tint = ' tka-t-' + TINT[a]; });
-  h += '<div class="tka-pk' + (f.big ? ' tka-big' : '') + tint + '">';
-  h += '<div class="tka-top"><span><b>Made by Matt</b> · Take-along pack · ' + esc(CFG.subject || '') + '</span><span class="tka-no">' + (person.n ? 'No. ' + esc(person.n) + ' ' : '') + SYM[t] + '</span></div>';
-  h += '<h1>' + esc(CFG.title) + '</h1><p><b>Learning objective:</b> ' + esc(CFG.lo) + '</p>';
-  h += '<div class="tka-how"><b>This pack is the whole lesson on paper.</b> It is in short parts. Do one box, tick it, then move to the next. This side is your quiet start. Turn over for the key words, the method and your task.</div>';
-  if (CFG.rule) h += '<section class="tka-b"><div class="tka-bh">Today’s rule · keep it in view</div><ol class="tka-rule">' + String(CFG.rule).split(/\s*→\s*/).map(function(x, i){ return '<li>' + (i + 1) + '. ' + esc(x.replace(/^\d+\s*·\s*/, '')) + '</li>'; }).join('') + '</ol></section>';
-  if (f.vis) h += '<div class="tka-cue"><b>◉ Look</b> at the picture<span>›</span><b>◇ Choose</b> or think<span>›</span><b>✎ Write</b> your answer<span>›</span><b>☑ Tick</b> done</div>';
-  /* Arrive */
-  var rec = PP.recalls || [];
-  h += '<h2>Arrive · on your own</h2><section class="tka-b"><div class="tka-bh">' + (f.vis ? '✎ Write · ' : '') + 'Remember last lesson</div>';
-  (f.few ? rec.slice(0, 2) : rec).forEach(function(q, i){ h += '<p><b>' + (i + 1) + '.</b> ' + esc(q) + '</p>' + lines(1); });
-  if (PP.lead) h += '<p><b>Lead-in:</b> ' + esc(PP.lead) + '</p>' + lines(1);
-  h += DONE + '</section>';
-  if (f.miss && (PP.catchFacts || []).length){
-    h += '<section class="tka-b tka-ct"><div class="tka-bh">Missed last lesson? Read, cover with your hand, then try the questions above</div><ol>';
-    PP.catchFacts.forEach(function(x){ h += '<li>' + esc(x) + '</li>'; });
-    h += '</ol></section>';
-  }
-  /* Starter */
-  h += '<h2>Starter · on your own</h2><section class="tka-b"><div class="tka-bh">' + (f.vis ? '◇ Choose · ' : '') + 'Decide</div>';
-  if (PP.startSvg) h += '<div class="tka-fig">' + uniq(PP.startSvg, 'tks' + k + '-') + '</div>';
-  h += '<h3>' + esc(PP.starterPrompt) + '</h3><ul>';
-  (PP.starterOpts || []).forEach(function(c){ var m = /^([A-D])\s*·\s*([\s\S]+)$/.exec(c); h += '<li>' + (m ? '<b>' + m[1] + '</b> ' + esc(m[2]) : esc(c)) + '</li>'; });
-  h += '</ul><p class="tka-do">' + nt((PP.starterWays || {})[t] || '') + '</p>' + lines(t === 'Supported' ? 1 : 2) + DONE + '</section>';
-  var words = DR.words || [];
-  if (words.length){
-    h += '<section class="tka-b tka-wd tka-brk"><div class="tka-bh">' + (f.wb ? 'Word bank' : 'Key words') + ' · tick each one when you use it</div><ul class="tka-wds' + (f.wb ? '' : ' tka-kw') + '">';
-    words.forEach(function(w){ h += '<li>' + BX + '<b>' + esc(w[0]) + '</b>' + (f.wb ? ': ' + esc(w[1]) : '') + '</li>'; });
-    h += '</ul></section>';
-  }
-  /* method */
-  if ((PP.refBlocks || []).length){
-    h += '<h2>Watch and join in · I do, We do</h2><section class="tka-b"><div class="tka-bh">' + (f.vis ? '◉ Look · ' : '') + 'The method · tick each step when you have seen it</div>';
-    if (PP.refSvg) h += '<div class="tka-fig">' + uniq(PP.refSvg, 'tkr' + k + '-') + '</div>';
-    h += '<ul>';
-    PP.refBlocks.forEach(function(b){ h += '<li>' + BX + '<b>' + esc(b[0]) + '</b> ' + esc(b[1]) + '</li>'; });
-    h += '</ul></section>';
-  }
-  /* my task */
-  var boxes = (PP.routes || {})[t] || (PP.routes || {}).Independent || [];
-  h += '<h2>My task · one box at a time</h2>';
-  if (f.vis) h += '<div class="tka-cue"><b>Now</b> Box 1 ' + BX + '<span>›</span><b>Next</b> Box 2 ' + BX + '<span>›</span><b>Then</b> Box 3 ' + BX + '</div>';
-  boxes.forEach(function(b, i){
-    var last = i === boxes.length - 1 && boxes.length > 1;
-    h += '<section class="tka-b"><div class="tka-bh">' + (f.vis ? '✎ Write · ' : '') + 'Box ' + (i + 1) + ' · ' + esc(b.title) + (f.few && last ? ' · if you have time' : '') + '</div>';
-    if (b.need) h += '<p class="tka-sm"><b>You need:</b> ' + esc(b.need) + '</p>';
-    h += '<ol class="tka-st">' + (b.steps || []).map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
-    if (f.ex && b.example) h += '<p class="tka-sm"><b>Example from a different topic:</b> ' + esc(b.example) + '</p>';
-    if (f.st && b.frame) h += '<ul><li class="tka-fr"><b>Start like this:</b> ' + esc(b.frame) + '</li></ul>' + lines(1);
-    else h += lines(t === 'Aspire' ? 3 : 2);
-    if (b.hint) h += '<p class="tka-sm"><b>Stuck?</b> ' + esc(b.hint) + '</p>';
-    h += '<p class="tka-tk">' + BX + '<b>Check yourself:</b> ' + esc(b.check || 'Done') + '</p></section>';
-  });
-  h += '<section class="tka-b"><div class="tka-bh">Next step · when your boxes are done</div><p>Keep your first answer. Make <b>one</b> edit on this page and show an adult what changed. Then try the fresh check card an adult gives you.</p>' + lines(2) + '</section>';
-  var pl = NS.plus;
-  if (t === 'Aspire' && pl && pl.question){
-    h += '<section class="tka-b"><div class="tka-bh">★ Stretch · one detail changes</div><div class="tka-two"><div><b>Version 1.</b> ' + esc(pl.before) + '</div><div><b>Version 2.</b> ' + esc(pl.after) + '</div></div><p class="tka-do">' + esc(pl.question) + '</p>' + lines(3) + DONE + '</section>';
-  }
-  /* check + exit */
-  h += '<h2>Check · on your own</h2><section class="tka-b"><div class="tka-bh">' + (f.vis ? '◇ Choose · ' : '') + 'A fresh question</div><h3>' + esc(PP.checkPrompt) + '</h3><ul>';
-  (PP.checkOpts || []).forEach(function(c){ var m = /^([A-D1-4])\s*·\s*([\s\S]+)$/.exec(c); h += '<li>' + (m ? '<b>' + m[1] + '</b> ' + esc(m[2]) : esc(c)) + '</li>'; });
-  h += '</ul><p>My choice: ____ because</p>' + lines(1) + DONE + '</section>';
-  h += '<h2>Exit · on your own</h2><section class="tka-b"><div class="tka-bh">' + (f.vis ? '✎ Write · ' : '') + 'A new case</div><h3>' + esc(PP.exitPrompt) + '</h3>' + lines(2);
-  if (PP.exitPartB && !(f.few && t === 'Supported')) h += '<p><b>' + esc(PP.exitPartB) + '</b></p>' + lines(2);
-  h += DONE + '</section>';
-  h += '<section class="tka-b"><div class="tka-bh">How did I do?</div>';
-  (CFG.sc || []).forEach(function(s){ h += '<p>' + BX + esc(s) + '</p>'; });
-  var vo = PP.voiceOpts || CFG.voiceOpts || [];
-  if (vo.length) h += '<p style="margin-top:2mm"><b>Next lesson I would like to start with:</b> ' + vo.map(function(v){ return BX + esc(v); }).join(' ') + ' ' + BX + 'Pass</p>';
-  h += '<p style="margin-top:3mm"><b>Adult:</b> You did ______________________ independently. Next, ______________________.</p>';
-  h += '<p class="tka-tk">Help level:' + BX + 'I (on my own)' + BX + 'Hint' + BX + 'WS (with support) &nbsp; Date: __________</p></section></div>';
-  var np = (h.match(/<h2>/g) || []).length, pi = 0;
-  return h.replace(/<h2>/g, function(){ pi++; return '<h2><span class="tka-pt">Part ' + pi + ' of ' + np + '</span> '; });
-}
-function buildPacks(){ return people().map(packFor).join(''); }
-function paginate(paper, duplex){
-  var LIM = 269 * 96 / 25.4, stats = [];
-  Array.prototype.slice.call(paper.querySelectorAll('.tka-pk')).forEach(function(pk){
-    var kids = Array.prototype.slice.call(pk.children), units = [], k = 0;
-    while (k < kids.length){ var u = [kids[k]]; if (kids[k].tagName === 'H2' && kids[k + 1]) u.push(kids[++k]); units.push(u); k++; }
-    var sized = units.map(function(u, ix){
-      var a = u[0].getBoundingClientRect(), b = u[u.length - 1].getBoundingClientRect(), nx = units[ix + 1];
-      var mb = parseFloat(getComputedStyle(u[u.length - 1]).marginBottom) || 0;
-      return { u: u, h: nx ? Math.max(nx[0].getBoundingClientRect().top - a.top, b.bottom - a.top) + 1 : b.bottom - a.top + mb };
-    });
-    var no = pk.querySelector('.tka-no'), ttl = pk.querySelector('h1'), label = no ? no.textContent : '', title = ttl ? ttl.textContent : '';
-    var pages = [], cur = null, y = 0, tall = 0;
-    function open(){ cur = document.createElement('div'); cur.className = pk.className + ' tka-pg'; pages.push(cur); y = 0;
-      if (pages.length > 1){ var c = document.createElement('div'); c.className = 'tka-cont'; c.innerHTML = '<span>' + esc(title) + '</span><span><b>' + esc(label) + '</b> · page ' + pages.length + '</span>'; cur.appendChild(c); y = 30; } }
-    open();
-    sized.forEach(function(s){
-      if (s.h > LIM) tall++;
-      if (y > 0 && (y + s.h > LIM || s.u[0].classList.contains('tka-brk')) && cur.children.length > (pages.length > 1 ? 1 : 0)) open();
-      s.u.forEach(function(el){ cur.appendChild(el); }); y += s.h;
-    });
-    if (duplex && pages.length % 2){ var bl = document.createElement('div'); bl.className = pk.className + ' tka-pg tka-blank'; pages.push(bl); }
-    pages.forEach(function(pgEl){ pk.parentNode.insertBefore(pgEl, pk); });
-    pk.parentNode.removeChild(pk);
-    stats.push({ pages: pages.length, tall: tall });
-  });
-  paginate.stats = stats; return stats;
-}
-function printPacks(html){
-  var old = $('tka-frame'); if (old) old.parentNode.removeChild(old);
-  var css = ''; Array.prototype.forEach.call(document.querySelectorAll('style'), function(s){ if (s.textContent.indexOf('#tka-paper .tka-pk') >= 0) css = s.textContent; });
-  var fr = document.createElement('iframe'); fr.id = 'tka-frame'; fr.setAttribute('aria-hidden', 'true'); fr.setAttribute('tabindex', '-1');
-  fr.setAttribute('style', 'position:fixed;left:-10000px;top:0;width:190mm;height:400px;border:0');
-  document.body.appendChild(fr);
-  var d = fr.contentDocument; d.open();
-  d.write('<!doctype html><html><head><meta charset="utf-8"><title>Take-along packs</title><style>@page{size:A4 portrait;margin:10mm}html,body{margin:0;padding:0;background:#fff}' + css + '#tka-paper{display:block!important}</style></head><body><div id="tka-paper">' + html + '</div></body></html>');
-  d.close();
-  paginate(d.getElementById('tka-paper'), $('tkaDuplex').checked);
-  if (window.__mbmAaaNoPrint) return;
-  var w = fr.contentWindow; w.focus();
-  w.addEventListener('afterprint', function(){ setTimeout(function(){ if (fr.parentNode) fr.parentNode.removeChild(fr); }, 500); });
-  w.print();
-}
-function packMsg(){
-  var m = $('tkaMsg'), n = profiles() ? mine().length : 0;
-  if (!n){ m.textContent = (profiles() ? 'No ' + CFG.pathway + ' pupils found in the saved settings.' : 'No saved pupil settings found on this device.') + ' Class copies will print, or choose your settings file.'; $('tkaMine').disabled = true; document.querySelector('input[name="tkaWho"][value="class"]').checked = true; }
-  else { $('tkaMine').disabled = false; m.textContent = 'Settings found for ' + n + ' ' + CFG.pathway + ' pupils. "My pupils" prints one pack per pupil number with their starters, word bank, visual steps, enlarged print and tint where set. Nothing leaves this device.'; }
-}
-var pack = $('tkaPack');
-function openPack(){
-  store.saved = null;
-  try { store.saved = JSON.parse(localStorage.getItem('mbm_pupil_profile_v1') || 'null'); } catch (err) { store.saved = null; }
-  packMsg(); if (!$('tkaMine').disabled) $('tkaMine').checked = true;
-  pack.showModal();
-}
-$('tkaFile').addEventListener('change', function(e){
-  var fl = e.target.files && e.target.files[0]; if (!fl) return;
-  var r = new FileReader();
-  r.onload = function(){ try { store.file = JSON.parse(r.result); } catch (err) { store.file = null; $('tkaMsg').textContent = 'That file could not be read as pupil settings.'; return; } packMsg(); if (!$('tkaMine').disabled) $('tkaMine').checked = true; };
-  r.readAsText(fl);
-});
-$('tkaPackClose').addEventListener('click', function(){ pack.close(); });
-$('tkaPackGo').addEventListener('click', function(){
-  var html = buildPacks();
-  if (!html){ $('tkaMsg').textContent = 'Nothing to print: set at least one class copy.'; return; }
-  pack.close(); printPacks(html);
-});
 function topBtn(id, text, title, after){
   var b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'tbtn'; b.textContent = text; b.title = title;
   var a = $(after); if (a && a.parentNode) a.parentNode.insertBefore(b, a.nextSibling); else document.body.insertBefore(b, document.body.firstChild);
   return b;
 }
-topBtn('tkaPackBtn', 'Take-along packs', 'The whole lesson on one or two sheets per pupil, fitted to their settings', 'packsTopBtn').className = 'tbtn accent-btn';
-$('tkaPackBtn').addEventListener('click', openPack);
-
 /* ---------- 2. board fit: one part at a time ---------- */
 var FIT = true, pageOf = {};
 function sec(){ return document.querySelector('section.screen.on'); }
@@ -2358,7 +1845,7 @@ $('tkaPaceOff').addEventListener('click', function(){ endAt = null; paceBtn.remo
 $('tkaPaceClose').addEventListener('click', function(){ $('tkaPace').close(); });
 setInterval(pace, 15000);
 
-window.__mbmThu = { paperDoc: function(){ var f = $('tka-frame'); return f ? f.contentDocument : null; }, pageStats: function(){ return paginate.stats; }, people: people, store: store, packMsg: packMsg, layout: layout, setEnd: function(d){ endAt = d; pace(); }, fit: function(v){ FIT = v; layout(); } };
+window.__mbmThu = { layout: layout, setEnd: function(d){ endAt = d; pace(); }, fit: function(v){ FIT = v; layout(); } };
 stageChanged();
 window.addEventListener('load', function(){ later(); });
 })();
@@ -2389,8 +1876,8 @@ window.addEventListener('load', function(){ later(); });
 #gdDlg .gd-x{float:right}
 @media print{#gdDlg{display:none!important}}
 </style>
-<script type="application/json" id="mbm-guide-data">{"shared": [{"t": "Build clear map directions (turn, landmark, distance, time)", "do": "Turn the Gorseplinth Park raw map data into clear step directions with turn, landmark, distance, and walking time.", "ck": "Every step includes turn, landmark, distance, and time; totals add to 800 m and 10 min."}, {"t": "Check a world-map grid or flag standard and apply one resilience step", "do": "Check UK latitude/longitude countries or flag ruler proportions, and apply one step of the 4-step resilience routine.", "ck": "Accurate grid or flag check plus one sticking point and one change tried."}, {"t": "Do your challenge: complete your Challenge sheet", "do": "Complete your Bronze (map app + 5 flags), Silver (UK lat/long), or Gold (Top Ten must-sees) Challenge sheet and get an adult signature.", "ck": "Challenge sheet signed by an adult with practical evidence and class tracker updated."}], "hard": [["Clear map directions (4 facts)", "Rewrite 'go past the bridge' using turn, landmark, 300 m, and 4 min."], ["Latitude vs longitude (UK)", "Name two countries on UK ~51.5°N latitude and two on 0° longitude."], ["Resilience routine (4 steps)", "A flag stripe wobbles. Name all four resilience steps in order."]], "chain": ["Which four facts turn a vague route note into clear step directions?", "How do horizontal latitude (~51.5°N) and vertical longitude (0°) link the UK to different countries?", "What ruler check stops flag stripes turning out uneven on Bronze 14?", "What are the four steps of our resilience routine when a challenge gets tricky?"], "one": ["Ask: 'What four facts make a map step clear?' Good answer: turn, named landmark, distance, and walking time.", "Ask: 'Which line links UK with France, Spain, and Ghana?' Good answer: 0° longitude (vertical Prime Meridian)."], "flex": ["Blue circle: use if stuck on route facts. Move to orange square once turn/landmark/distance/time stick.", "Orange square: standard. Blue circle if lat/long flips; purple cross if early onto Challenge sheet.", "Purple cross: fluent. Push return-route check and concrete Gold must-see reasons."], "gen": ["Kit out: school devices (map app to public leisure centre/library/park only; never home addresses), atlases, rulers, flag paper, Challenge sheets.", "Model resilience routine aloud on the tricky bit: Stop, name the sticking point, try one change, ask for one hint.", "Frame A on the board = blue circle card, B = orange square, C = purple cross. Hand out one card by shape (late = green hexagon).", "Sign each Challenge sheet as evidence is shown (screenshot/steps, 5 flags, UK lat/long list, or Top Ten guide) and tick class tracker."], "spec": ["Blue circle card: complete Gorseplinth Park frame, then measure 5 cm flag thirds with a ruler.", "Orange square card: trace UK 51.5°N latitude and 0° longitude in the atlas, then start Challenge sheet.", "Purple cross card: write concrete visitor reasons for Gold Top Ten must-sees with zero vague words.", "Green hexagon card (late): read Watch aloud, total Gorseplinth route, then start Challenge sheet."], "ws1": ["frame", "word bank", "ruler guide", "atlas trace"], "ws2": ["starters", "guiding questions", "quiet reference", "adult hint"], "teacher": "Evidence this lesson leaves: Challenge sheet signed + map screenshot/5 flags (Bronze), UK grid list (Silver), or Top Ten guide (Gold) + tracker ticked.", "show": ["marked sketch", "table", "poster panel"]}</script>
-<dialog id="gdDlg" aria-label="Adaptive guide for staff"></dialog>
+<script type="application/json" id="mbm-guide-data">{"shared":[{"t":"Build clear map directions (turn, landmark, distance, time)","do":"Turn the Gorseplinth Park raw map data into clear step directions with turn, landmark, distance, and walking time.","ck":"Every step includes turn, landmark, distance, and time; totals add to 800 m and 10 min."},{"t":"Check a world-map grid or flag standard and apply one resilience step","do":"Check UK latitude/longitude countries or flag ruler proportions, and apply one step of the 4-step resilience routine.","ck":"Accurate grid or flag check plus one sticking point and one change tried."},{"t":"Do your challenge: complete your Challenge sheet","do":"Complete your Bronze (map app + 5 flags), Silver (UK lat/long), or Gold (Top Ten must-sees) Challenge sheet and get an adult signature.","ck":"Challenge sheet signed by an adult with practical evidence and class tracker updated."}],"hard":[["Clear map directions (4 facts)","Rewrite 'go past the bridge' using turn, landmark, 300 m, and 4 min."],["Latitude vs longitude (UK)","Name two countries on UK ~51.5°N latitude and two on 0° longitude."],["Resilience routine (4 steps)","A flag stripe wobbles. Name all four resilience steps in order."]]}</script>
+
 <script>
 (function(){
   'use strict';
@@ -2454,34 +1941,114 @@ window.addEventListener('load', function(){ later(); });
 
   /* 3 · (Arrival loop removed: pupil voice runs at the end of the lesson, with the check for understanding.) */
 
-  /* 4 · Guide button for staff: allocation, question chain, one-to-one checks, records. */
-  var tools = document.querySelector('.top-tools'), dlg = $('gdDlg');
-  if (tools && dlg && dlg.showModal){
-    var btn = document.createElement('button'); btn.id = 'gdBtn'; btn.className = 'tbtn'; btn.textContent = 'Guide'; btn.title = 'Staff: who gets which card, question chain, records';
-    tools.insertBefore(btn, $('clearAll'));
-    var N3 = ['Supported', 'Guided', 'Independent'], nm = function(s){ return s.replace(/\b([Cc])ard ([123])\b/g, function(m, c, n){ return (c === 'C' ? 'The ' : 'the ') + N3[n - 1] + ' card'; }); };
-    var adapt = 'Student Adaptations\nGeneral: ' + G.gen.join(' ') + '\n' + G.spec.map(function(x, i){ return 'Student ' + 'ABCD'.charAt(i) + ': ' + x; }).join('\n') + '\nHow each pupil shows the skill (teacher choice): ' + (G.show || []).join(' / ') + '\nAction taken on confidence check (RAG): ';
-    var d = '<button class="gd-x" data-gdclose>Close</button><h2>Adaptive guide · staff only (freeze or blank the board first)</h2>'
-      + '<h3>Cards: one each, their own task, same outcome</h3><p style="margin:0"><b>Supported</b> = blue circle · <b>Guided</b> = orange square · <b>Independent</b> = purple plus · green hexagon = short sequence. The board shows the one shared task; the card sets how each pupil gets there.</p><p style="margin:6px 0 0">' + nm(esc(G.teacher)) + '</p>'
-      + '<h3>Flex during the lesson</h3><ul>' + G.flex.map(function(x){ return '<li>' + nm(esc(x)) + '</li>'; }).join('') + '</ul>'
-      + '<h3>Question chain (one skill, building)</h3><ol>' + G.chain.slice(0, 3).map(function(x, i){ return '<li class="gd-q' + (i ? '' : ' show') + '">' + esc(x) + '</li>'; }).join('') + '</ol>'
-      + '<div class="gd-land">Secure sounds like: ' + esc(G.chain[3]) + '</div><button data-gdnext>Next question</button>'
-      + '<h3>One-to-one checks (note who, in the weekly plan)</h3><ul>' + G.one.map(function(x){ return '<li>' + esc(x.charAt(0).toUpperCase() + x.slice(1)) + '</li>'; }).join('') + '</ul>'
-      + '<h3>In books</h3><p style="margin:0">Write WS plus what the support was. Supported card: ' + esc(G.ws1.join(', ')) + '. Guided card: ' + esc(G.ws2.join(', ')) + '. Independent card, no support used: write I. Spoken answers go in your records, marked independent or with support.</p>'
-      + '<h3>How pupils show the skill (your choice, as an adaptation)</h3><p style="margin:0">Tick one on each card before you give it out: ' + esc((G.show || []).join(' · ')) + '</p>'
-      + '<h3>Weekly plan block (copy)</h3><textarea readonly>' + esc(adapt) + '</textarea>';
-    dlg.innerHTML = d;
-    btn.addEventListener('click', function(){ dlg.querySelectorAll('.gd-q').forEach(function(q, i){ q.classList.toggle('show', i === 0); }); dlg.querySelector('.gd-land').classList.remove('show'); dlg.showModal(); });
-    dlg.addEventListener('click', function(e){
-      if (e.target.closest('[data-gdclose]')) dlg.close();
-      if (e.target.closest('[data-gdnext]')){
-        var hid = dlg.querySelector('.gd-q:not(.show)');
-        if (hid) hid.classList.add('show'); else dlg.querySelector('.gd-land').classList.add('show');
-      }
-    });
-  }
-})();
+  })();
 </script>
 <!-- mbm-guide END -->
 
-<script defer src="/Lessons/assets/catalogue/lesson-navigation.js"></script></body></html>
+<script>if (location.protocol==='https:' && ['madebymatt.uk','www.madebymatt.uk'].includes(location.hostname)){const catalog=document.createElement('script');catalog.src='/Lessons/assets/catalogue/lesson-navigation.js';document.head.append(catalog);}</script><dialog class="noprint" id="minute" aria-labelledby="mqask" data-mode="both" data-detail="Suggest a caption that makes your choice useful.">
+<div class="mqback"><strong><small>First minute</small><span>Our world and my country</span></strong><button type="button" id="mqclose">Open board →</button></div>
+<div class="mqbody">
+<div class="mqleft"><svg viewBox="0 0 230 164" aria-hidden="true" stroke="#153c4b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="114" cy="146" rx="94" ry="9" fill="#bddccd" stroke="none"/><rect x="55" y="28" width="118" height="123" rx="12" fill="#fffdf3"/><rect x="85" y="16" width="58" height="24" rx="6" fill="#ffcb69"/><path d="M74 65l7 8 13-16m10 9h44M74 94l7 8 13-16m10 9h44M74 123l7 8 13-16m10 9h25" fill="none"/><circle cx="167" cy="116" r="31" fill="#4cae97"/><path d="M167 97l6 13 14 2-10 10 2 13-12-6-13 6 3-13-10-10 14-2z" fill="#ffcb69"/></svg><small>Challenge · Week 2</small><strong>Start small</strong><p>Point, tap or sketch. You can work quietly.</p></div>
+<div class="mqwork"><div class="mqkind">Two possible answers</div><h2 tabindex="-1" autofocus id="mqask">A visitor guide has room for one image on its cover. Which would you choose?</h2>
+<div class="mqoptions"><button type="button" class="mqoption" data-slot="a" aria-pressed="false"><span class="mqletter" aria-hidden="true">A</span><span>A sketch map</span></button><button type="button" class="mqoption" data-slot="b" aria-pressed="false"><span class="mqletter" aria-hidden="true">B</span><span>A local symbol</span></button></div>
+<p hidden class="mqhint" id="mqhint">Think about what a new visitor wants to find out.</p><p role="status" aria-live="polite" class="mqfeed" id="mqfeed" hidden></p>
+<div class="mqcontrols"><button type="button" id="mqclue" aria-expanded="false" aria-controls="mqhint">Clue</button><button type="button" id="mqundo" hidden>Undo</button><button type="button" id="mqagain" hidden>Start again</button><button type="button" class="mqnext" id="mqnext">Open board →</button></div>
+</div></div></dialog>
+<script>(function () {
+'use strict';
+const el = id => document.getElementById(id);
+const dialog = el('minute');
+if (!dialog || typeof dialog.showModal !== 'function') {
+  el('mstart').hidden=true;
+  el('mtools').hidden=true;
+  el('mqbar').classList.remove('mcollapsed');
+  return;
+}
+const mode = dialog.dataset.mode;
+const buttons = Array.from(dialog.querySelectorAll('.mqoption'));
+const feed = el('mqfeed'), hint = el('mqhint'), clue=el('mqclue'), undo=el('mqundo'), next=el('mqnext');
+const again=el('mqagain');
+const selected=[];
+const label = b => b.querySelector('.mqletter');
+const done = dialog.dataset.detail;
+const mark = (b,on) => b.setAttribute('aria-pressed',String(on));
+function reveal(node) {
+ if (node.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom-10) node.scrollIntoView({block:'nearest'});
+}
+function say(text, retry){
+ feed.hidden=!text;
+ feed.dataset.ask=retry?'yes':'no';
+ feed.textContent=text;
+ if(text)reveal(feed);
+}
+function sequence(){
+ buttons.forEach((b)=>{
+   const i=selected.indexOf(b);
+   label(b).textContent= i===-1?'·':String(i+1);
+   mark(b,i!==-1);
+   b.setAttribute('aria-label',(i===-1?'Choose ':('Step '+(i+1)+'. '))+b.lastElementChild.textContent);
+ });
+ undo.disabled=selected.length===0;
+ if(selected.length===buttons.length){
+   const correct=selected.every((b,i)=>Number(b.dataset.slot)===i);
+   if(correct){
+    const focused=document.activeElement;
+    selected.forEach(b=>b.parentElement.append(b));
+    if(buttons.includes(focused))focused.focus({preventScroll:true});
+    say(done);
+   }
+   else {
+    const same = selected.findIndex((b,i)=>Number(b.dataset.slot)!==i);
+    say((same>0?'Keep the first step. Check what comes next. ':'Look again at which step comes first. ')+hint.textContent+' Undo a step or start again.',true);
+   }
+ } else { say(''); }
+}
+function toggleClue(on) {
+ hint.hidden=!on; clue.setAttribute('aria-expanded',String(on));
+ clue.textContent=on?'Hide clue':'Clue';
+ if(on)reveal(hint);
+}
+function clear() {
+ selected.length=0;
+ toggleClue(false);
+ if(mode==='order'){buttons.forEach(b=>b.parentElement.append(b));sequence();}
+ else { buttons.forEach(b=>mark(b,false)); say(''); }
+ if(mode==='do')next.textContent='Check my idea';
+}
+function open(){
+ if(dialog.open)return;
+ clear();dialog.showModal();dialog.scrollTop=0;
+}
+el('mstart').onclick=open;
+el('mqclose').onclick=()=>dialog.close();
+dialog.addEventListener('close',()=>{clear();});
+dialog.addEventListener('keydown',e=>e.stopPropagation());
+clue.onclick=()=>toggleClue(hint.hidden);
+buttons.forEach(b=>{
+ b.onclick=function(){
+   if(mode==='order'){
+    if(selected.includes(b))selected.splice(selected.indexOf(b));
+    else selected.push(b);
+    sequence();
+   } else {
+    buttons.forEach(x=>mark(x,x===b));
+    if(mode==='both' || b.dataset.slot===mode)say(done);
+    else {toggleClue(false);say(hint.textContent+' Take another look.',true);}
+   }
+ };
+});
+undo.onclick=()=>{selected.pop();sequence();};
+again.onclick=()=>{clear();buttons[0]?.focus({preventScroll:true});dialog.scrollTop=0;};
+next.onclick=()=>{
+ if(mode==='do' && feed.hidden) {say(done);next.textContent='Open board →';reveal(next);return;}
+ dialog.close();
+};
+el('mtools').onclick=()=>{
+ const off=el('mqbar').classList.toggle('mcollapsed');
+ el('mtools').setAttribute('aria-expanded',String(!off));
+ el('mtools').textContent=off?'Tools':'Hide tools';
+};
+el('clearAll')?.addEventListener('click',clear);
+if(location.hash==='#first-minute')open();
+})();</script>
+</body></html>
