@@ -234,10 +234,10 @@ jobs:
           # published-completion-verify.yml, domain-split-verify.yml) and WITH the Apps pin below, per L31: the Lessons pin 1611f8f4 -> e6fdd516d940db060bfadd7ce611fa3f3b201e8e, the merge of
           # Lessons #958 on Lessons main (a publisher pin move only; no published Lessons path moved), so this move changes no admission row.
           # Derived with git rev-parse on the Lessons checkout, never typed.
-          # Keep the released Lessons files from e6fdd516 paired with Apps b7f1a86d.
-          # 3d547e5f changes two test files only. It checks the exact Apps digests
-          # and exercises the unfiltered main push and filtered pull requests.
-          ref: ${{ github.repository == 'MattRoper1977/Lessons' && github.sha || '3d547e5ff6e7fc9046c24feb6d93c7f8eb91cd13' }}
+          # Pair the complete Lessons #1145 snapshot with Apps b7f1a86d.
+          # 67da52af changes only the two expected Apps digests in the
+          # cross-estate verifier. Keep all three Lessons references together.
+          ref: ${{ github.repository == 'MattRoper1977/Lessons' && github.sha || '67da52af7a57a65afff0feab8099d181518a0582' }}
           path: .sources/Lessons
           persist-credentials: false
       - uses: actions/checkout@v4
