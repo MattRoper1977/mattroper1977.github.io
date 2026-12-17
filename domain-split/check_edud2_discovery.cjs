@@ -1,12 +1,13 @@
 /* EDU-D2: verify the actual metadata filters and guarded public title map. */
 'use strict';
+const publicPathwayText = require('./expected_public_pathway.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 exports.verify = async ({page, origin}) => {
   const rows = await (await page.request.get(origin+'/Lessons/resources.json')).json();
   const mapResponse = await page.request.get(origin+'/Lessons/assets/catalogue/display-titles.json');
   const map = mapResponse.ok() ? await mapResponse.json() : null;
-  const title = r => { const e = map?.schema === 1 && map.entries?.[r.file]; return e && e.id === (r.id||'') && e.originalTitle === r.title ? e.displayTitle : r.title; };
+  const title = r => { const e = map?.schema === 1 && map.entries?.[r.file]; return publicPathwayText(e && e.id === (r.id||'') && e.originalTitle === r.title ? e.displayTitle : r.title); };
   const eligible = rows.filter(r => /^lesson$/i.test(r.type) && r.unit && r.file.includes('/Grow/'));
   assert(eligible.length, 'An existing GROW lesson supplies the unit filter journey');
   const lesson = eligible[0];

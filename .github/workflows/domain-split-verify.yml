@@ -37,6 +37,8 @@ jobs:
     # verdict stays fast and legible, and the mount can have whatever clock it needs without
     # hiding behind it.
     timeout-minutes: 60
+    outputs:
+      input_digest: ${{ steps.fault_inputs.outputs.digest }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -249,7 +251,10 @@ jobs:
           # published-completion-verify.yml, domain-split-verify.yml) and WITH the Apps pin below, per L31: the Lessons pin 1611f8f4 -> e6fdd516d940db060bfadd7ce611fa3f3b201e8e, the merge of
           # Lessons #958 on Lessons main (a publisher pin move only; no published Lessons path moved), so this move changes no admission row.
           # Derived with git rev-parse on the Lessons checkout, never typed.
-          ref: e6fdd516d940db060bfadd7ce611fa3f3b201e8e
+          # Pair the complete Lessons #1145 snapshot with Apps b7f1a86d.
+          # 67da52af changes only the two expected Apps digests in the
+          # cross-estate verifier. Keep all three Lessons references together.
+          ref: 67da52af7a57a65afff0feab8099d181518a0582
           path: .sources/Lessons
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -544,9 +549,8 @@ jobs:
           node domain-split/check_completion.cjs || browser_status=1
           # UX2 B5: two-tap reachability of every pre-order href, money/third-party on / and pupil
           # routes, the consent bar driven both ways, Appendix A copy and vocabulary, hrefs, hero,
-          # tiles = hub cards, sitemap — then the same gate with every planted mutation, which must go red
+          # tiles = hub cards, sitemap — the dependent job runs the same gate with every planted mutation.
           node domain-split/check_ux2_education.cjs || browser_status=1
-          node domain-split/check_ux2_education.cjs --red-proof || browser_status=1
           # HC4 §7.1: /stats/on-this-device/ answers and reads one record back on BOTH origins (real → planted → restored)
           node domain-split/check_device_stats_record.cjs _navigation-served domain-split/output/games || browser_status=1
           exit "$browser_status"
@@ -557,6 +561,18 @@ jobs:
           name: education-navigation-${{ github.run_id }}
           path: audit-output/education-navigation/
           retention-days: 30
+      - name: Fingerprint the education files and archive used by the browser checks
+        id: fault_inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s .sources/Lessons/tools/catalogue/PUBLICATION_ARCHIVE.json
+          cp .sources/Lessons/tools/catalogue/PUBLICATION_ARCHIVE.json audit-output/ux2-education/
+          digest=$(
+            find domain-split/output/education-{site,lessons,apps} .sources/Lessons/tools/catalogue/PUBLICATION_ARCHIVE.json -type f -print0 \
+              | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1
+          )
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
       - name: Save UX2 education gate evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -591,4 +607,73 @@ jobs:
           name: domain-split-publications
           path: domain-split/output
           include-hidden-files: true
+          retention-days: 30
+
+  ux2_faults:
+    name: Detect all nine planted education faults
+    needs: publications
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ux2-education-${{ github.run_id }}
+          path: ${{ runner.temp }}/ux2-inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: domain-split-publications
+          path: domain-split/output
+      - name: Verify the previous job's exact education inputs
+        shell: bash
+        env:
+          EXPECTED: ${{ needs.publications.outputs.input_digest }}
+        run: |
+          set -euo pipefail
+          mkdir -p .sources/Lessons/tools/catalogue
+          cp "$RUNNER_TEMP/ux2-inputs/PUBLICATION_ARCHIVE.json" .sources/Lessons/tools/catalogue/
+          actual=$(
+            find domain-split/output/education-{site,lessons,apps} .sources/Lessons/tools/catalogue/PUBLICATION_ARCHIVE.json -type f -print0 \
+              | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1
+          )
+          test "$actual" = "$EXPECTED"
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install the established education browser test runtime
+        run: |
+          npm install --no-save --no-package-lock playwright@1.54.2 linkedom@0.18.12
+          npx playwright install --with-deps chromium
+      - name: Exercise every planted fault against the same loopback publication
+        shell: bash
+        env:
+          MBM_EDUCATION_ORIGIN: http://127.0.0.1:4173
+          MBM_REQUIRE_TEACHING_PACKS: 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p _navigation-served/Lessons _navigation-served/Matt-s-Apps-
+          rsync -a domain-split/output/education-site/ _navigation-served/
+          rsync -a domain-split/output/education-lessons/ _navigation-served/Lessons/
+          rsync -a domain-split/output/education-apps/ _navigation-served/Matt-s-Apps-/
+          python -m http.server 4173 --bind 127.0.0.1 --directory _navigation-served > /tmp/navigation-http.log 2>&1 &
+          server=$!
+          python -m http.server 4174 --bind 127.0.0.1 --directory domain-split/output/games > /tmp/play-http.log 2>&1 &
+          play_server=$!
+          trap 'kill "$server" "$play_server" || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/Lessons/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node domain-split/check_ux2_education.cjs --red-proof
+      - name: Save fault detection evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ux2-faults-${{ github.run_id }}-${{ github.run_attempt }}
+          path: audit-output/ux2-education/ux2-education-red.json
+          if-no-files-found: error
           retention-days: 30
