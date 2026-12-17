@@ -275,7 +275,13 @@
     const slug = hub.slugForQuery(p.get('subject') || '');
     const pool = boards.filter(b => b.routes.includes(slug) && (b.pathway === pathway || b.pathway === 'ALL'));
     const selected = p.get('week');
-    weekButton(Array.from(new Set(pool.map(b => b.week))), selected);
+    // Community's Autumn 2 sequence is under All. Also offer its Spring 1
+    // weeks there, keeping the original pathway and default view intact.
+    const community = slug === 'x-community-projects' && pathway === 'ALL'
+      ? boards.filter(b => b.routes.includes(slug) && b.pathway === 'GROW') : [];
+    weekButton(Array.from(new Set([...pool, ...community].map(b => b.week))), selected);
+    const showCommunity = community.some(b => b.week === selected);
+    if (showCommunity) pool.push(...community);
     const week = selected || current;
     const allowed = !p.get('format') || p.get('format') === 'html';
     const eligible = allowed ? pool.filter(b => b.week === week).filter(b => {
@@ -294,7 +300,7 @@
 
     const heading = make('h2', week);
     heading.id = 'spring-boards-heading';
-    const label = pathway === 'ALL' ? 'All pathways' : hub.pathwayLabel(pathway);
+    const label = showCommunity ? hub.pathwayLabel('GROW') : pathway === 'ALL' ? 'All pathways' : hub.pathwayLabel(pathway);
     heading.append(make('span', label + ' · Full lesson boards'));
     const list = make('div', null, 'spring-links');
     for (const board of matches) {
