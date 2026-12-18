@@ -202,36 +202,68 @@
     if (cls) el.className = cls;
     return el;
   };
-  // Link through the public catalogue, with a pathway that has these boards.
-  // Use the ordinary search box so Clear filters restores the entire subject.
+  // A term is a destination, not a search. Only link to terms with real
+  // catalogue entries or published boards, preferring the current pathway.
+  const terms = ['Autumn 1', 'Autumn 2', 'Spring 1'];
+  function termLinks(slug, records, preferred) {
+    const pool = boards.filter(b => b.routes.includes(slug));
+    const links = [];
+    for (const term of terms) {
+      const available = new Set(records.filter(r => hub.termOf(r) === term).map(r => r._tier || 'ALL'));
+      if (term === 'Spring 1') {
+        for (const b of pool) available.add(b.pathway);
+        if (pool.some(b => b.pathway === 'ALL')) {
+          for (const r of records) available.add(r._tier || 'ALL');
+        }
+        if (slug === 'x-community-projects' && pool.length) available.add('ALL');
+      }
+      const pathway = [preferred, ...hub.PATHWAYS, 'ALL'].find(p => available.has(p));
+      if (!pathway) continue;
+      const link = make('a', term);
+      link.href = '/Lessons/subject.html?' + new URLSearchParams({subject: slug, pathway, term});
+      link.dataset.browseTerm = term;
+      if (preferred && preferred !== pathway) {
+        link.append(make('small', pathway === 'ALL' ? 'All' : hub.pathwayLabel(pathway)));
+      }
+      links.push(link);
+    }
+    return links;
+  }
+
+  // Topic links still deliberately narrow the Lifeskills list.
   function subjectLink(slug, pool, topic) {
-    const pw = hub.PATHWAYS.find(k => pool.some(b => b.pathway === k)) || 'ALL';
-    const q = topic ? 'Spring 1 · ' + topic : 'Spring 1';
-    const a = make('a', topic || 'Spring 1 · Weeks 1–6');
-    a.href = '/Lessons/subject.html?' + new URLSearchParams({subject: slug, pathway: pw, q});
+    const pathway = hub.PATHWAYS.find(k => pool.some(b => b.pathway === k)) || 'ALL';
+    const params = new URLSearchParams({subject: slug, pathway});
+    if (topic) params.set('q', 'Spring 1 · ' + topic);
+    else params.set('term', 'Spring 1');
+    const a = make('a', topic || 'Spring 1');
+    a.href = '/Lessons/subject.html?' + params;
     if (topic) a.dataset.springTopic = topic;
-    else a.dataset.springHub = slug;
     return a;
   }
 
   function addHubLinks() {
     for (const card of cards.querySelectorAll('.scard[data-card]')) {
       const slug = card.dataset.card;
-      const pool = boards.filter(b => b.routes.includes(slug));
       const body = card.querySelector('.body');
-      if (!pool.length || !body || body.querySelector('[data-spring-hub]')) continue;
+      if (!body || body.querySelector('[data-browse-term]')) continue;
       const links = make('div', null, 'spring-subject-links');
-      const all = subjectLink(slug, pool);
-      all.setAttribute('aria-label', card.querySelector('h3').textContent + ' · ' + all.textContent);
-      links.append(all);
-      // These subjects share the Lifeskills card. DT also has its own card.
-      if (slug === 'lifeskills') {
-        for (const topic of ['Challenge', 'Hospitality', 'PSHE', 'Vocational']) {
-          const part = pool.filter(b => b.subject === topic);
-          if (part.length) links.append(subjectLink(slug, part, topic));
-        }
+      const records = hub.state.rows.filter(r => r._card === slug);
+      for (const link of termLinks(slug, records)) {
+        if (link.dataset.browseTerm === 'Spring 1') link.dataset.springHub = slug;
+        link.setAttribute('aria-label', card.querySelector('h3').textContent + ' · ' + link.textContent);
+        links.append(link);
       }
-      body.append(links);
+      if (links.children.length) body.append(links);
+      if (slug === 'lifeskills') {
+        const topics = make('div', null, 'spring-subject-links spring-topics');
+        topics.append(make('strong', 'Spring 1 subjects'));
+        for (const topic of ['Challenge', 'Hospitality', 'PSHE', 'Vocational']) {
+          const part = boards.filter(b => b.routes.includes(slug) && b.subject === topic);
+          if (part.length) topics.append(subjectLink(slug, part, topic));
+        }
+        body.append(topics);
+      }
     }
   }
   if (cards) {
@@ -311,6 +343,56 @@
 
   const termId = 'unit|Spring 1';
   const nav = document.getElementById('term-nav');
+  // Show the existing term controls before the featured week and long
+  // week picker. Keep a way back from filtered or cross-pathway views.
+  if (nav) panel.before(nav);
+  function restoreTermLinks(slug, pathway) {
+    if (!nav) return;
+    const records = hub.state.rows.filter(r => r._card === slug);
+    for (const link of termLinks(slug, records, pathway)) {
+      const label = link.dataset.browseTerm;
+      if (nav.querySelector('[data-term-open="unit|' + label + '"]')) continue;
+      const later = Array.from(nav.children).find(el => {
+        const other = el.dataset.browseTerm || el.dataset.termOpen?.slice(5);
+        return hub.HALF_TERMS.indexOf(other) > hub.HALF_TERMS.indexOf(label);
+      });
+      nav.insertBefore(link, later || null);
+    }
+  }
+
+  // The catalogue redraws the whole list when opening an Autumn term.
+  // Look up the new controls, then reveal a week if none is already open.
+  nav?.addEventListener('click', event => {
+    const key = event.target.closest('button[data-term-open]')?.dataset.termOpen;
+    if (!['unit|Autumn 1', 'unit|Autumn 2'].includes(key)) return;
+    requestAnimationFrame(() => {
+      const selector = '[data-group="' + key + '"]';
+      const group = rows.querySelector(selector);
+      if (!group || group.lastElementChild.hidden) return;
+      if (!group.querySelector('.teaching-week > button[aria-expanded="true"]')) {
+        group.querySelector('.teaching-week > button, .retained-collection > button')?.click();
+      }
+      const heading = rows.querySelector(selector + ' > button');
+      heading?.focus({preventScroll: true});
+      heading?.scrollIntoView({block: 'start'});
+    });
+  });
+
+  // Older links used the search box for Spring. Honour their destination
+  // without letting a stale search cancel an Autumn week selection.
+  const initial = new URLSearchParams(location.search);
+  let landing = initial.get('term');
+  let legacy = initial.get('q') === 'Spring 1' && initial.has('pathway');
+  document.addEventListener('click', event => {
+    const week = event.target.closest('[data-week-filter]')?.dataset.weekFilter;
+    if (!week || week.startsWith('Spring 1 · ')) return;
+    const p = new URLSearchParams(location.search);
+    if (!/^Spring 1 · (Challenge|Hospitality|PSHE|Vocational)$/.test(p.get('q'))) return;
+    p.delete('q');
+    document.getElementById('search').value = '';
+    history.replaceState(history.state, '', location.pathname + '?' + p + location.hash);
+  }, true);
+
   const expanded = new Map();
   let lastView;
 
@@ -530,8 +612,26 @@
   const observer = new MutationObserver(update);
   function update() {
     observer.disconnect();
-    try { render(); }
-    finally { observer.observe(rows, {childList: true}); }
+    try {
+      const active = tabs.querySelector('[data-pathway][aria-selected="true"]');
+      if (!active) return;
+      const p = new URLSearchParams(location.search);
+      if (legacy) {
+        legacy = false;
+        if (!p.has('week')) landing = 'Spring 1';
+        const search = document.getElementById('search');
+        search.value = '';
+        search.dispatchEvent(new Event('input', {bubbles: true}));
+      }
+      render();
+      const slug = hub.slugForQuery(p.get('subject') || '');
+      restoreTermLinks(slug, active.dataset.pathway);
+      if (terms.includes(landing)) {
+        const target = nav?.querySelector('[data-term-open="unit|' + landing + '"]');
+        landing = null;
+        if (target) queueMicrotask(() => target.click());
+      }
+    } finally { observer.observe(rows, {childList: true}); }
   }
   update();
 })();
