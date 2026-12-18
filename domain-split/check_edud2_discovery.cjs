@@ -92,5 +92,32 @@ exports.verify = async ({page, origin}) => {
     const link = sixth.locator('a.go[data-board="'+last+'"]');
     assert(await link.isVisible() && await link.getAttribute('href') === '/spring-1/'+last+'/index.html', last);
   }
+  // Individual subject views share the catalogue's lesson URLs. Follow
+  // the actual hub links, including the weeks filed under another card.
+  await page.goto(origin+'/Lessons/');
+  await page.locator('#subject-finder').waitFor();
+  const options = await page.locator('#subject-choice option').allTextContents();
+  for (const subject of ['Challenge','Creative Arts','Enterprise','Hospitality','Independent Living',
+      'Personal Effectiveness','PSHE','RE','Vocational','Design and Technology','ICT and Computing']) {
+    assert(options.includes(subject), subject);
+  }
+  const direct = await page.locator('#scards [data-view-term]').evaluateAll(links =>
+    links.map(a => [a.getAttribute('aria-label'),a.href]));
+  for (const [name, term, weeks, lessons] of [
+      ['Challenge','Spring 1',6,6], ['Hospitality','Spring 1',6,12],
+      ['PSHE','Autumn 1',7,7], ['PSHE','Spring 1',6,6], ['Vocational','Spring 1',6,6],
+      ['Design and Technology','Autumn 2',8,8], ['ICT and Computing','Autumn 1',8,15],
+      ['RE','Spring 1',6,12]]) {
+    const label = name+' · '+term;
+    const match = direct.find(([text]) => text === label);
+    assert(match, label);
+    await page.goto(match[1]);
+    await page.locator('#rows .subject-week a.go:visible').first().waitFor();
+    assert(!await page.locator('#chooser').isVisible(), label);
+    assert.equal(await page.locator('#sub-name').textContent(), name);
+    assert.equal(await page.locator('#term-nav [aria-current]').textContent(), term);
+    assert(await page.locator('#rows .subject-week').count() >= weeks, label);
+    assert(await page.locator('#rows .subject-week a.lrow-title').count() >= lessons, label);
+  }
   return {widths:[320,390,900,1280],unit:lesson.unit,legacyReferenceSearch:true,titleMap:map?'available':'compatible fallback'};
 };
