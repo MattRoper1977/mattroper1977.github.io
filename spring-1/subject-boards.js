@@ -245,15 +245,18 @@
   // Additional subjects are views of the published collections. Keep the
   // original membership, download bindings, and saved item keys intact.
   const views = [
-    ['challenge', 'Challenge', 'lifeskills', /\/CHALLENGE_(BUILD|GROW)_A1_/, 'Challenge', 'Choose a challenge and collect evidence of your progress.'],
+    ['challenge', 'Challenge', 'lifeskills', /\/CHALLENGE_(BUILD|GROW)_A1_|\/(BUILD|GROW)_ASDAN_W15_(Sign_It_Off|Bank_It)/, 'Challenge', 'Choose a challenge and collect evidence of your progress.'],
     ['hospitality', 'Hospitality', 'lifeskills', /\/VOC_LAUNCH_HOSP_A2_/, 'Hospitality', 'Plan a café service, take orders and work with customers.'],
     ['pshe', 'PSHE', 'lifeskills', /^PSHE\/Grow\/Autumn_2_/, 'PSHE', 'Explore feelings, relationships and everyday choices.'],
-    ['vocational', 'Vocational', 'lifeskills', /\/VOC_(BUILD|LAUNCH)_A[12]_/, 'Vocational', 'Practise routines, workplace skills and teamwork.'],
+    ['vocational', 'Vocational', 'lifeskills', /\/VOC_(BUILD|LAUNCH)_A[12]_|\/VISITOR_GROW_A1_/, 'Vocational', 'Practise routines, workplace skills and teamwork.'],
     ['re', 'RE', 'humanities-re', /^Humanities\/Teaching_Packs\/RE_Autumn_/, 'RE', 'Explore beliefs, celebrations and different ways of living.'],
     ['independent-living', 'Independent Living', 'lifeskills', /^Life_Skills\//, null, 'Manage money, plan meals and practise skills for home.'],
     ['enterprise', 'Enterprise', 'lifeskills', /\/ENT_(GROW_A1|A2)_/, null, 'Develop an idea, plan costs and pitch it to a customer.'],
     ['personal-effectiveness', 'Personal Effectiveness', 'lifeskills', /\/PERSONAL_(GROW|LAUNCH)_A1_|\/lessons\/PEQ\/PEQ_W(9|10)_/, null, 'Set goals and plan how to work as a team.'],
-    ['creative-arts', 'Creative Arts', 'art-studio', /^Art\/(Build|Grow)\/CREATIVE_ARTS_A2_/, null, 'Combine colour, sound and movement in a group performance.'],
+    ['creative-arts', 'Creative Arts', 'art-studio', /^Art\/(Build|Grow|Launch)\/.*ART_(BUILD|GROW|LAUNCH)_A[12]_W\d+[^/]*\.html$/, null, 'Explore colour, sound and movement, develop your ideas and share your work.'],
+    ['careers-weeks', 'Careers', 'x-careers', /^Careers\/(Build|Launch)\/Autumn_[12]_/, 'Careers'],
+    ['community-weeks', 'Community Projects', 'x-community-projects', /^Community_Projects\//, 'Community Projects'],
+    ['food-weeks', 'Food', 'x-food', /^Food\/Build\/Autumn_1_/, null],
     ['design-and-technology', 'Design and Technology', 'x-dt', /^DT\/(Build|Launch)\/Autumn_[12]_/, 'Design and technology'],
     ['computing', 'ICT and Computing', 'x-ict', /^ICT\/Teaching_Packs\/GROW_Computing_Autumn2\/|\/lessons\/ICT\/LAUNCH_ICT_A2_/, 'ICT']
   ].map(([key, name, parent, match, spring, intro]) => ({slug: 'x-' + key, name, parent, match, spring, intro}));
@@ -269,11 +272,30 @@
   // are not separate rows in resources.json. Keep their reviewed order.
   function packWeeks(view) {
     const result = [];
-    function add(unit, pattern, titles) {
+    function add(unit, pattern, titles, digits = 2) {
       titles.forEach((title, i) => {
-        const path = pattern.replaceAll('{week}', String(i + 1).padStart(2, '0'));
+        const path = pattern.replaceAll('{week}', String(i + 1).padStart(digits, '0'));
         result.push({term: 'Autumn 1', week: i + 1, pathway: 'GROW', title, path, unit});
       });
+    }
+    if (view.slug === 'x-careers-weeks') {
+      add('Careers', 'Careers/Teaching_Packs/GROW/HTML/GROW_Careers_Aut1_W{week}.html', [
+        'Career development: where am I now?',
+        'Strengths with evidence',
+        'Interests, values and working preferences',
+        'Identity, stereotypes and opportunity',
+        'Transferable skills and employability evidence',
+        'Exploring career families',
+        'My career profile and enquiry plan'
+      ]);
+    }
+    if (view.slug === 'x-food-weeks') {
+      add('Food', 'GROW_FoodWise/Teaching_Packs/GROW/HTML/GROW_FOOD_W{week}.html', [
+        'Safe hands, safe kitchen',
+        'Make a snack and drink',
+        'Read it, make it',
+        'Judge it against the brief'
+      ], 1);
     }
     if (view.slug === 'x-pshe') {
       add('PSHE', 'PSHE/Teaching_Packs/GROW/HTML/GROW_PSHE_W{week}.html', [
@@ -298,20 +320,70 @@
     return result;
   }
 
+  // The original SUMMIT pack numbers weeks across the half-term break.
+  // Its Week 7 closes Autumn 1 and Weeks 8–12 are Autumn 2 Weeks 1–5.
+  const autumnLessons = [
+    ["x-careers-weeks", "Autumn 1", 7, "LAUNCH", "Careers Self-Audit: What Has Changed and What Comes Next?", "/autumn/careers-summit-a1-w07.html"],
+    ["x-careers-weeks", "Autumn 2", 1, "BUILD", "Things I can do", "/autumn/careers-base-a2-w01.html"],
+    ["x-challenge", "Autumn 2", 1, "BUILD", "Kindness in Action: Plan What Will Change", "/autumn/challenge-base-a2-w01.html"],
+    ["x-challenge", "Autumn 2", 2, "BUILD", "One Goal, Useful Roles", "/autumn/challenge-base-a2-w02.html"],
+    ["x-challenge", "Autumn 2", 3, "BUILD", "Kindness That Happens", "/autumn/challenge-base-a2-w03.html"],
+    ["x-challenge", "Autumn 2", 4, "BUILD", "Skills Challenge: Make, Practise, Review", "/autumn/challenge-base-a2-w04.html"],
+    ["x-challenge", "Autumn 2", 5, "BUILD", "Evidence With a Truth Trail", "/autumn/challenge-base-a2-w05.html"],
+    ["x-challenge", "Autumn 2", 6, "BUILD", "Share the Change, Hear the Response", "/autumn/challenge-base-a2-w06.html"],
+    ["x-community-weeks", "Autumn 1", 7, "LAUNCH", "Community Project Evidence Check: Claim, Proof & Gap", "/autumn/community-summit-a1-w07.html"],
+    ["x-community-weeks", "Autumn 2", 2, "ALL", "Planning our trip to the paintball centre", "/autumn/community-all-a2-w02.html"],
+    ["x-enterprise", "Autumn 2", 3, "GROW", "Can our kit station work?", "/autumn/enterprise-track-a2-w03.html"],
+    ["x-enterprise", "Autumn 2", 4, "GROW", "My Contribution, Our Team", "/autumn/enterprise-track-a2-w04.html"],
+    ["x-enterprise", "Autumn 2", 5, "GROW", "Eco or Sport Purpose Test", "/autumn/enterprise-track-a2-w05.html"],
+    ["x-enterprise", "Autumn 2", 6, "GROW", "Share the Project Journey", "/autumn/enterprise-track-a2-w06.html"],
+    ["x-hospitality", "Autumn 2", 1, "LAUNCH", "Hospitality Basics: Map the Service", "/autumn/hospitality-summit-a2-w01.html"],
+    ["x-hospitality", "Autumn 2", 2, "LAUNCH", "Food Preparation & Presentation: Standard vs Waste", "/autumn/hospitality-summit-a2-w02.html"],
+    ["x-hospitality", "Autumn 2", 3, "LAUNCH", "Front of House: Inclusive Customer Service", "/autumn/hospitality-summit-a2-w03.html"],
+    ["x-independent-living", "Autumn 1", 7, "LAUNCH", "Independence Evidence Check: Show, Explain & Improve", "/autumn/independent-living-summit-a1-w07.html"],
+    ["x-independent-living", "Autumn 2", 1, "LAUNCH", "Food Hygiene: Ready Before We Cook", "/autumn/independent-living-summit-a2-w01.html"],
+    ["x-independent-living", "Autumn 2", 2, "LAUNCH", "Prepare a Balanced Meal: Safe, Timed & Low-Waste", "/autumn/independent-living-summit-a2-w02.html"],
+    ["x-independent-living", "Autumn 2", 3, "LAUNCH", "Follow & Adapt a Recipe: One Change, No New Risk", "/autumn/independent-living-summit-a2-w03.html"],
+    ["x-independent-living", "Autumn 2", 4, "LAUNCH", "Plan a Healthy Week: Balance, Time, Culture & Routine", "/autumn/independent-living-summit-a2-w04.html"],
+    ["x-independent-living", "Autumn 2", 5, "LAUNCH", "Budget the Food Shop: Price, Portions & Best Value", "/autumn/independent-living-summit-a2-w05.html"],
+    ["x-personal-effectiveness", "Autumn 1", 7, "LAUNCH", "What Makes a Team Effective? Features, Advantages & Challenges", "/autumn/personal-effectiveness-summit-a1-w07.html"],
+    ["x-personal-effectiveness", "Autumn 2", 1, "GROW", "Jobs and Routes: What Fits Me?", "/autumn/personal-effectiveness-track-a2-w01.html"],
+    ["x-personal-effectiveness", "Autumn 2", 2, "GROW", "Subjects Into Careers", "/autumn/personal-effectiveness-track-a2-w02.html"],
+    ["x-personal-effectiveness", "Autumn 2", 3, "GROW", "Try the Job, Test the Fit", "/autumn/personal-effectiveness-track-a2-w03.html"],
+    ["x-personal-effectiveness", "Autumn 2", 4, "GROW", "Brief, Check, Handover", "/autumn/personal-effectiveness-track-a2-w04.html"],
+    ["x-personal-effectiveness", "Autumn 2", 5, "GROW", "Evidence With My Name On It", "/autumn/personal-effectiveness-track-a2-w05.html"],
+    ["x-personal-effectiveness", "Autumn 2", 6, "GROW", "My Future Profile: Now, Next, Maybe", "/autumn/personal-effectiveness-track-a2-w06.html"],
+    ["x-personal-effectiveness", "Autumn 2", 7, "GROW", "Profile to portfolio: checking the evidence", "/autumn/personal-effectiveness-track-a2-w07.html"],
+    ["x-personal-effectiveness", "Autumn 2", 1, "LAUNCH", "Agree the Team Contract: Goals, Roles & Ground Rules", "/autumn/personal-effectiveness-summit-a2-w01.html"],
+    ["x-personal-effectiveness", "Autumn 2", 2, "LAUNCH", "Plan the Team Activity: Barriers, Support & Review", "/autumn/personal-effectiveness-summit-a2-w02.html"],
+    ["x-personal-effectiveness", "Autumn 2", 3, "LAUNCH", "Use the Plan: Carry Out the Team Activity", "/autumn/personal-effectiveness-summit-a2-w03.html"],
+    ["x-personal-effectiveness", "Autumn 2", 4, "LAUNCH", "Adapt Under Pressure: Manage Barriers & Own My Role", "/autumn/personal-effectiveness-summit-a2-w04.html"],
+    ["x-personal-effectiveness", "Autumn 2", 5, "LAUNCH", "Review My Teamwork: Progress, Evidence & Next Action", "/autumn/personal-effectiveness-summit-a2-w05.html"],
+    ["x-vocational", "Autumn 1", 7, "LAUNCH", "Vocational Skills Review: Task, Support & Next Skill", "/autumn/vocational-summit-a1-w07.html"]
+  ];
+
   function viewLessons(view) {
     const items = new Map();
     const keep = item => items.set(item.path, item);
     packWeeks(view).forEach(keep);
+    for (const [slug, term, week, pathway, title, path] of autumnLessons) {
+      if (slug !== view.slug) continue;
+      const unit = slug === 'x-hospitality' ? 'Earlier plan' : '';
+      keep({term, week, pathway, title, path, unit});
+    }
     for (const r of hub.state.rows) {
       if (!view.match.test(r._path)) continue;
       const term = hub.termOf(r);
       const week = hub.weeksOf(r)[0]?.week;
       if (!terms.includes(term) || !week) continue;
       const pathway = r._tier || (r._path.startsWith('ICT/Teaching_Packs/GROW_') ? 'GROW' : 'ALL');
-      keep({term, week, pathway, title: hub.displayTitle(r), path: r._path, row: r});
+      const evidenceWeek = view.slug === 'x-challenge' && term === 'Autumn 2' && week === 7;
+      const row = evidenceWeek ? {...r, displayTitle: pathway === 'BUILD' ?
+        'Sign it off: my evidence folder' : 'Bank it: my challenge and the team'} : r;
+      keep({term, week, pathway, title: hub.displayTitle(row), path: r._path, row});
     }
     for (const b of boards) {
-      if (b.subject !== view.spring) continue;
+      if (b.subject !== view.spring && !(view.slug === 'x-community-weeks' && b.routes.includes(view.parent))) continue;
       keep({term: b.halfTerm, week: b.wk, pathway: b.pathway, title: b.title, path: b.href, board: b});
     }
     return [...items.values()].sort((a, b) => a.week - b.week ||
@@ -341,14 +413,23 @@
       const group = make('div', null, 'spring-subject-links');
       for (const term of availableTerms(list)) group.append(viewTermLink(view, term));
       if (!view.intro) {
-        // Keep Browse and the old subject URLs. The week links now also
-        // include DT weeks catalogued as D&T and the TRACK computing packs.
+        // Use the combined lists for recovered weeks. Keep Browse, the
+        // original URLs and all unaffected term links on these cards.
+        const keepTerm = term => view.slug.endsWith('-weeks') &&
+          term !== 'Autumn 1' && !(view.slug !== 'x-food-weeks' && term === 'Autumn 2');
         const existing = parent.querySelector('.spring-subject-links');
         if (existing) {
-          for (const a of group.children) {
+          for (const a of Array.from(group.children)) {
             const original = Array.from(existing.children).find(el => el.dataset.browseTerm === a.dataset.viewTerm);
+            if (keepTerm(a.dataset.viewTerm)) {
+              a.remove();
+              continue;
+            }
             a.dataset.browseTerm = a.dataset.viewTerm;
             if (original?.dataset.springHub) a.dataset.springHub = view.parent;
+          }
+          for (const link of Array.from(existing.children)) {
+            if (keepTerm(link.dataset.browseTerm)) group.append(link);
           }
           existing.replaceWith(group);
         }
@@ -436,8 +517,20 @@
     document.title = view.name + ' — Lessons — Made by Matt';
     byId('sub-name').textContent = view.name;
     byId('sub-icon').innerHTML = hub.ICONS[view.parent] || hub.ICONS.extra;
-    byId('lead').textContent = view.intro || (view.parent === 'x-dt' ?
-      'Explore materials, making and design, week by week.' : 'Digital skills, programming and practical projects.');
+    const hospitality = view.slug === 'x-hospitality' && selected === 'Autumn 2';
+    byId('lead').textContent = view.intro || {
+      'x-dt': 'Explore materials, making and design, week by week.',
+      'x-ict': 'Digital skills, programming and practical projects.',
+      'x-careers': 'Explore your strengths, job ideas and next steps.',
+      'x-community-projects': 'Find a local need, plan a project and show what changed.',
+      'x-food': 'Prepare food safely and review what you made.'
+    }[view.parent];
+    if (hospitality) {
+      const vocational = views.find(v => v.slug === 'x-vocational');
+      const link = make('a', 'Open Vocational for Weeks 1–3');
+      link.href = viewURL(vocational, selected, 'LAUNCH');
+      byId('lead').append(' Hospitality starts in Week 4. Weeks 1–3 here show the earlier plan. ', link);
+    }
     const nav = byId('term-nav');
     const options = document.querySelector('.subject-options');
     options.before(nav);
@@ -490,7 +583,8 @@
         return query.split(/\s+/).every(word => hay.includes(word));
       });
       const weeks = [...new Set(matches.map(item => item.week))];
-      const first = weeks.find(w => params.get('week') === selected + ' · Week ' + w) || weeks[0];
+      const first = weeks.find(w => params.get('week') === selected + ' · Week ' + w) ||
+        (hospitality && weeks.includes(4) ? 4 : weeks[0]);
       summary.textContent = selected + ' · ' + matches.length + (matches.length === 1 ? ' lesson' : ' lessons');
       rows.replaceChildren();
       if (!weeks.length) {
@@ -503,7 +597,8 @@
       for (const week of weeks) {
         const part = make('details', null, 'subject-week');
         part.open = week === first || !!query;
-        const heading = make('summary', selected + ' · Week ' + week);
+        const note = hospitality && week < 4 ? ' · Earlier plan' : '';
+        const heading = make('summary', selected + ' · Week ' + week + note);
         const items = matches.filter(item => item.week === week);
         heading.append(make('span', items.length + (items.length === 1 ? ' lesson' : ' lessons')));
         const ol = make('ol', null, 'lesson-list');
