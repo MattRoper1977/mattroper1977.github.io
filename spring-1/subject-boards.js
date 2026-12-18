@@ -324,6 +324,7 @@
   // Its Week 7 closes Autumn 1 and Weeks 8–12 are Autumn 2 Weeks 1–5.
   const autumnLessons = [
     ["x-careers-weeks", "Autumn 1", 7, "LAUNCH", "Careers Self-Audit: What Has Changed and What Comes Next?", "/autumn/careers-summit-a1-w07.html"],
+    ["x-careers-weeks", "Autumn 2", 1, "BUILD", "Things I can do", "/autumn/careers-base-a2-w01.html"],
     ["x-challenge", "Autumn 2", 1, "BUILD", "Kindness in Action: Plan What Will Change", "/autumn/challenge-base-a2-w01.html"],
     ["x-challenge", "Autumn 2", 2, "BUILD", "One Goal, Useful Roles", "/autumn/challenge-base-a2-w02.html"],
     ["x-challenge", "Autumn 2", 3, "BUILD", "Kindness That Happens", "/autumn/challenge-base-a2-w03.html"],
@@ -415,7 +416,7 @@
         // Use the combined lists for recovered weeks. Keep Browse, the
         // original URLs and all unaffected term links on these cards.
         const keepTerm = term => view.slug.endsWith('-weeks') &&
-          term !== 'Autumn 1' && !(view.slug === 'x-community-weeks' && term === 'Autumn 2');
+          term !== 'Autumn 1' && !(view.slug !== 'x-food-weeks' && term === 'Autumn 2');
         const existing = parent.querySelector('.spring-subject-links');
         if (existing) {
           for (const a of Array.from(group.children)) {

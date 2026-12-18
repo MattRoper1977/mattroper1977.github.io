@@ -105,7 +105,7 @@ exports.verify = async ({page, origin}) => {
     links.map(a => [a.getAttribute('aria-label'),a.href]));
   const recovered = new Set();
   for (const [name, term, weeks, lessons] of [
-      ['Careers','Autumn 1',7,28], ['Food','Autumn 1',6,22],
+      ['Careers','Autumn 1',7,28], ['Careers','Autumn 2',8,16], ['Food','Autumn 1',6,22],
       ['Community Projects','Autumn 1',7,25], ['Community Projects','Autumn 2',8,8],
       ['Creative Arts','Autumn 1',7,42], ['Creative Arts','Autumn 2',7,29],
       ['Challenge','Autumn 2',7,8], ['Hospitality','Autumn 2',7,11],
@@ -134,7 +134,7 @@ exports.verify = async ({page, origin}) => {
       assert.match(await page.locator('.subject-week summary').first().innerText(), /Earlier plan/);
     }
   }
-  assert(recovered.size >= 36, 'The recovered Autumn lessons are reachable through the subject cards');
+  assert(recovered.size >= 37, 'The recovered Autumn lessons are reachable through the subject cards');
   for (const link of recovered) {
     const response = await page.request.get(link);
     assert.equal(response.status(), 200, link);
