@@ -706,7 +706,7 @@ body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(
     </div>
   </div>
   <div class="bridge-bar">
-    <span><b>Faded model:</b> See how subtracting start temperature (20 °C) under matched controls reveals thermal conductors vs insulators.</span>
+    <span><b>Teacher model ·</b> See how subtracting start temperature (20 °C) under matched controls reveals thermal conductors vs insulators.</span>
   </div>
   <div class="grid2">
     <div class="card">
@@ -921,6 +921,7 @@ document.addEventListener('click', e => {
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -947,6 +948,7 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
 });
 

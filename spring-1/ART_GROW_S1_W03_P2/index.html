@@ -721,7 +721,7 @@ body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(
     </div>
     <div class="card">
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Look at the source</button><button class="tab-btn" data-idotab="1">2 · Make the first move</button><button class="tab-btn" data-idotab="2">3 · Try the change</button><button class="tab-btn" data-idotab="3">4 · Read and review</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Look at the source</b></p><p>I clip the paper sail loosely because I might need to move its hinge.</p><div class="wo"><span class="wl">Why is the paper sail clipped loosely instead of glued straight away?</span><span class="wp">Teacher model</span><span class="wa">A temporary clip lets the hinge move if the first rehearsal shows a problem.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Make the first move</b></p><p>I watch from the planned seat and find the mast hides the repair strip.</p><div class="wo"><span class="wl">What problem shows up when looking from the planned seat?</span><span class="wp">Teacher model</span><span class="wa">From that sightline, the mast blocks the viewer from seeing the repair strip.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Try the change</b></p><p>I slide the hinge sideways while keeping the seat still so I can test the change fairly.</p><div class="wo"><span class="wl">Why must the viewing seat stay still while the hinge slides sideways?</span><span class="wp">Teacher model</span><span class="wa">Holding the viewpoint fixed proves that shifting the hinge uncovered the repair.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Try the last move · Read and review</b></p><p>I mark the new hinge position on the plan because the strip is now visible and the next maker must locate it.</p><div class="wo"><span class="wl">Why mark the new hinge position directly onto the plan?</span><span class="wp">Teacher model</span><span class="wa">It turns the test result into a clear instruction for the next making session.</span></div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Look at the source</b></p><p>I clip the paper sail loosely because I might need to move its hinge.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">A temporary clip lets the hinge move if the first rehearsal shows a problem.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Make the first move</b></p><p>I watch from the planned seat and find the mast hides the repair strip.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">From that sightline, the mast blocks the viewer from seeing the repair strip.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Try the change</b></p><p>I slide the hinge sideways while keeping the seat still so I can test the change fairly.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Holding the viewpoint fixed proves that shifting the hinge uncovered the repair.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Worked example · Read and review</b></p><p>I mark the new hinge position on the plan because the strip is now visible and the next maker must locate it.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">It turns the test result into a clear instruction for the next making session.</span></div></div></div>
 
     </div>
   </div>
@@ -914,6 +914,7 @@ document.addEventListener('click', e => {
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -940,6 +941,7 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
 });
 

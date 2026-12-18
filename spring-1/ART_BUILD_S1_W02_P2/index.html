@@ -721,7 +721,7 @@ body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(
     </div>
     <div class="card">
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Look at the source</button><button class="tab-btn" data-idotab="1">2 · Make the first move</button><button class="tab-btn" data-idotab="2">3 · Try the change</button><button class="tab-btn" data-idotab="3">4 · Read and review</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Look at the source</b></p><p>I set a cut-paper hand close to a knot because the hand needs something to act on.</p><div class="wo"><span class="wl">Why set the cut-paper hand close to the knot?</span><span class="wp">Teacher model</span><span class="wa">Giving the hand a fixed prop makes its action clear across both frames.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Make the first move</b></p><p>I curl its fingers in frame one so the reach looks tight.</p><div class="wo"><span class="wl">How does frame one show tension?</span><span class="wp">Teacher model</span><span class="wa">The fingers curl tightly right beside the knot.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Try the change</b></p><p>I open the fingers in frame two while keeping the knot in place because I want one visible change.</p><div class="wo"><span class="wl">What changes in frame two while the knot stays still?</span><span class="wp">Teacher model</span><span class="wa">The fingers open wide so one clear gesture carries the shift.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Try the last move · Read and review</b></p><p>I set my frames edge to edge. I read the open hand as letting go and keep the same crop to make that clear.</p><div class="wo"><span class="wl">Why keep the same crop across both frames?</span><span class="wp">Teacher model</span><span class="wa">Keeping the knot and frame steady lets the open hand read clearly as letting go.</span></div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Look at the source</b></p><p>I set a cut-paper hand close to a knot because the hand needs something to act on.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Giving the hand a fixed prop makes its action clear across both frames.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Make the first move</b></p><p>I curl its fingers in frame one so the reach looks tight.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">The fingers curl tightly right beside the knot.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Try the change</b></p><p>I open the fingers in frame two while keeping the knot in place because I want one visible change.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">The fingers open wide so one clear gesture carries the shift.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Worked example · Read and review</b></p><p>I set my frames edge to edge. I read the open hand as letting go and keep the same crop to make that clear.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Keeping the knot and frame steady lets the open hand read clearly as letting go.</span></div></div></div>
 
     </div>
   </div>
@@ -914,6 +914,7 @@ document.addEventListener('click', e => {
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -940,6 +941,7 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
 });
 

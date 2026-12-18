@@ -721,7 +721,7 @@ body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(
     </div>
     <div class="card">
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Look at the source</button><button class="tab-btn" data-idotab="1">2 · Make the first move</button><button class="tab-btn" data-idotab="2">3 · Try the change</button><button class="tab-btn" data-idotab="3">4 · Read and review</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Look at the source</b></p><p>I leave a torn edge visible because a smooth face would hide the setback.</p><div class="wo"><span class="wl">Why leave the torn edge in sight instead of trimming it smooth?</span><span class="wp">Teacher model</span><span class="wa">Keeping the torn edge lets the viewer see the setback that the piece overcame.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Make the first move</b></p><p>I mount the repair seam towards the viewer so the return can be found.</p><div class="wo"><span class="wl">How does the mount angle help the audience read the piece?</span><span class="wp">Teacher model</span><span class="wa">Turning the repair seam towards the viewer puts the recovery in plain view.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Try the change</b></p><p>I invite a silent first look because my title would tell them what to see.</p><div class="wo"><span class="wl">Why cover the title and stay quiet during the first look?</span><span class="wp">Teacher model</span><span class="wa">A visible title would tell the viewer what to look for instead of testing the mount.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Try the last move · Read and review</b></p><p>The first finger lands on the seam, so I keep the mount and record that observation beside the finished pennant.</p><div class="wo"><span class="wl">What evidence proves the mount works for a fresh viewer?</span><span class="wp">Teacher model</span><span class="wa">The viewer points straight to the repair seam unaided, so that observation is recorded.</span></div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Look at the source</b></p><p>I leave a torn edge visible because a smooth face would hide the setback.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Keeping the torn edge lets the viewer see the setback that the piece overcame.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Make the first move</b></p><p>I mount the repair seam towards the viewer so the return can be found.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Turning the repair seam towards the viewer puts the recovery in plain view.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Try the change</b></p><p>I invite a silent first look because my title would tell them what to see.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">A visible title would tell the viewer what to look for instead of testing the mount.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Worked example · Read and review</b></p><p>The first finger lands on the seam, so I keep the mount and record that observation beside the finished pennant.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">The viewer points straight to the repair seam unaided, so that observation is recorded.</span></div></div></div>
 
     </div>
   </div>
@@ -914,6 +914,7 @@ document.addEventListener('click', e => {
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -940,6 +941,7 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
 });
 

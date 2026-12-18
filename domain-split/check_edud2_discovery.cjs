@@ -151,6 +151,14 @@ exports.verify = async ({page, origin}) => {
     assert.equal(await page.locator('main section.screen').count(), 8);
     assert.equal(await page.locator('main .opt-btn, main [data-tier], main .qtxt').count(), 0);
     assert.equal(await page.locator('#scr-wedo .source-panel svg').count() > 0, true);
+    assert.equal(await page.locator('main section.screen').evaluateAll(s => s.every(el => !el.textContent.includes('?'))), true);
+    await page.locator('nav.stages button').nth(2).click();
+    for (const step of await page.locator('#idoTabs button').all()) {
+      await step.click();
+      await page.locator('#idoRevStep').click();
+      assert(await page.locator('.ido-panel.on .wo.shown').count());
+      assert(!(await page.locator('#scr-ido').innerText()).includes('?'));
+    }
     assert.equal(await page.locator('a[href="sheets.html"]').count(), 1);
     const sheets = await page.request.get(origin + pick + 'sheets.html');
     assert.equal(sheets.status(), 200);

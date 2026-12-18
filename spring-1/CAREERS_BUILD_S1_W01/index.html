@@ -721,7 +721,7 @@ body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(
     </div>
     <div class="card">
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Open the purse</button><button class="tab-btn" data-idotab="1">2 · Place the fare</button><button class="tab-btn" data-idotab="2">3 · Keep the saving</button><button class="tab-btn" data-idotab="3">4 · Read back the week</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Open the purse</b></p><p>I put £10 on the mat. I leave three empty spaces for paid out, saved and loose so the same coin cannot go in two places.</p><div class="wo"><span class="wl">Why use three spaces?</span><span class="wp">Teacher model</span><span class="wa">They keep money paid to a shop apart from saved and loose money.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Place the fare</b></p><p>The fare slip says £2. I move £2 to paid out. Eight pounds stay in the purse because the ride was paid for.</p><div class="wo"><span class="wl">How much stays after the fare?</span><span class="wp">Teacher model</span><span class="wa">£8 stays. £10 less £2 is £8.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Keep the saving</b></p><p>I move £3 from the purse into the locker tin. The worker still owns it. I mark it as saved and count £5 loose.</p><div class="wo"><span class="wl">Who still owns the £3?</span><span class="wp">Teacher model</span><span class="wa">The worker does. Moving coins into the tin is saving.</span></div></div><div class="ido-panel" data-idopanel="3" data-pause="A new treat slip appears. Consider what happens to paid out and loose."><p><b>Try the last move · Read back the week</b></p><p>A new treat slip appears. Consider what happens to paid out and loose.</p><p data-worked-last="" hidden="">A treat costs £1. Now £3 was paid out, £3 was saved and £4 is loose. I count £3 + £3 + £4 to check the £10 start.</p><div class="wo"><span class="wl">Which total checks the starting purse?</span><span class="wp">Teacher model</span><span class="wa">£3 paid out plus £3 saved plus £4 loose makes £10.</span></div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Open the purse</b></p><p>I put £10 on the mat. I leave three empty spaces for paid out, saved and loose so the same coin cannot go in two places.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">They keep money paid to a shop apart from saved and loose money.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Place the fare</b></p><p>The fare slip says £2. I move £2 to paid out. Eight pounds stay in the purse because the ride was paid for.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">£8 stays. £10 less £2 is £8.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Keep the saving</b></p><p>I move £3 from the purse into the locker tin. The worker still owns it. I mark it as saved and count £5 loose.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">The worker does. Moving coins into the tin is saving.</span></div></div><div class="ido-panel" data-idopanel="3" data-pause="A new treat slip appears. Consider what happens to paid out and loose."><p><b>Worked example · Read back the week</b></p><p>A new treat slip appears. Consider what happens to paid out and loose.</p><p data-worked-last="" hidden="">A treat costs £1. Now £3 was paid out, £3 was saved and £4 is loose. I count £3 + £3 + £4 to check the £10 start.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">£3 paid out plus £3 saved plus £4 loose makes £10.</span></div></div></div>
 
     </div>
   </div>
@@ -914,6 +914,7 @@ document.addEventListener('click', e => {
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -940,6 +941,7 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
 });
 

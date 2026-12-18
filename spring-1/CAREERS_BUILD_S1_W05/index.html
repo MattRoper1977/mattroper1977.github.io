@@ -739,7 +739,7 @@ body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(
     </div>
     <div class="card">
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Take out the needs</button><button class="tab-btn" data-idotab="1">2 · Give each coin a job</button><button class="tab-btn" data-idotab="2">3 · Turn the price card</button><button class="tab-btn" data-idotab="3">4 · Test the new line</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Take out the needs</b></p><p>The parcel worker has £21. The ride costs £5 and lunch costs £6. I put £11 by those cards first so the worker can get to work and eat.</p><div class="wo"><span class="wl">How much is set aside for the two needs?</span><span class="wp">Teacher model</span><span class="wa">£11, from £5 plus £6.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Give each coin a job</b></p><p>I pick a £4 magazine. That leaves £6 to save. I count £11 + £4 + £6 and get the £21 wage back.</p><div class="wo"><span class="wl">How much goes into the tin?</span><span class="wp">Teacher model</span><span class="wa">£6 goes into the tin after the needs and magazine.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Turn the price card</b></p><p>Lunch now costs £8. That is £2 more. I keep the magazine and take two pounds from the planned saving to cover the rise.</p><div class="wo"><span class="wl">Which price went up, and by how much?</span><span class="wp">Teacher model</span><span class="wa">Lunch went from £6 to £8. The rise was £2.</span></div></div><div class="ido-panel" data-idopanel="3" data-pause="Count the new needs, the magazine and the saving back to the wage."><p><b>Try the last move · Test the new line</b></p><p>Count the new needs, the magazine and the saving back to the wage.</p><p data-worked-last="" hidden="">I set £4 by the saving tin. Now £13 + £4 + £4 makes £21. I keep the first line too so the change can be seen.</p><div class="wo"><span class="wl">How does the new plan balance?</span><span class="wp">Teacher model</span><span class="wa">£13 for needs, £4 for the magazine and £4 saved totals £21.</span></div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Take out the needs</b></p><p>The parcel worker has £21. The ride costs £5 and lunch costs £6. I put £11 by those cards first so the worker can get to work and eat.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">£11, from £5 plus £6.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Give each coin a job</b></p><p>I pick a £4 magazine. That leaves £6 to save. I count £11 + £4 + £6 and get the £21 wage back.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">£6 goes into the tin after the needs and magazine.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Turn the price card</b></p><p>Lunch now costs £8. That is £2 more. I keep the magazine and take two pounds from the planned saving to cover the rise.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Lunch went from £6 to £8. The rise was £2.</span></div></div><div class="ido-panel" data-idopanel="3" data-pause="Count the new needs, the magazine and the saving back to the wage."><p><b>Worked example · Test the new line</b></p><p>Count the new needs, the magazine and the saving back to the wage.</p><p data-worked-last="" hidden="">I set £4 by the saving tin. Now £13 + £4 + £4 makes £21. I keep the first line too so the change can be seen.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">£13 for needs, £4 for the magazine and £4 saved totals £21.</span></div></div></div>
 
     </div>
   </div>
@@ -929,6 +929,7 @@ document.addEventListener('click', e => {
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -955,6 +956,7 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
 });
 

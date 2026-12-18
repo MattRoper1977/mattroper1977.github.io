@@ -721,7 +721,7 @@ body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(
     </div>
     <div class="card">
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Look at the source</button><button class="tab-btn" data-idotab="1">2 · Make the first move</button><button class="tab-btn" data-idotab="2">3 · Try the change</button><button class="tab-btn" data-idotab="3">4 · Read and review</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Look at the source</b></p><p>I press a barely damp sponge on scrap first because paint collects along its lower edge.</p><div class="wo"><span class="wl">Why does the maker press the damp sponge on scrap paper first?</span><span class="wp">Teacher model</span><span class="wa">Extra paint pools along the lower edge, so testing on scrap stops a blot.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Make the first move</b></p><p>I lift it straight so I can see its broken print without a smear.</p><div class="wo"><span class="wl">What does lifting the sponge straight up prevent?</span><span class="wp">Teacher model</span><span class="wa">It leaves a crisp broken print instead of a sideways smear.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Try the change</b></p><p>I leave a finger-width between the next three prints because my rain should fall in separate patches.</p><div class="wo"><span class="wl">Why does the maker leave a finger-width gap between the three prints?</span><span class="wp">Teacher model</span><span class="wa">The clear spaces make the rain fall in separate patches rather than one puddle.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Try the last move · Read and review</b></p><p>I compare the strip to the first smear and keep the clear gaps; they make the pause visible.</p><div class="wo"><span class="wl">What comparison shows that the straight lift and clear gaps worked?</span><span class="wp">Teacher model</span><span class="wa">Compared with the first smear, the spaced prints keep each pause easy to see.</span></div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Look at the source</b></p><p>I press a barely damp sponge on scrap first because paint collects along its lower edge.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Extra paint pools along the lower edge, so testing on scrap stops a blot.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Make the first move</b></p><p>I lift it straight so I can see its broken print without a smear.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">It leaves a crisp broken print instead of a sideways smear.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Try the change</b></p><p>I leave a finger-width between the next three prints because my rain should fall in separate patches.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">The clear spaces make the rain fall in separate patches rather than one puddle.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Worked example · Read and review</b></p><p>I compare the strip to the first smear and keep the clear gaps; they make the pause visible.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Compared with the first smear, the spaced prints keep each pause easy to see.</span></div></div></div>
 
     </div>
   </div>
@@ -914,6 +914,7 @@ document.addEventListener('click', e => {
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -940,6 +941,7 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
 });
 

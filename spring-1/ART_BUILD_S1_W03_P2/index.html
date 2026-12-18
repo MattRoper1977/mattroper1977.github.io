@@ -721,7 +721,7 @@ body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(
     </div>
     <div class="card">
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Look at the source</button><button class="tab-btn" data-idotab="1">2 · Make the first move</button><button class="tab-btn" data-idotab="2">3 · Try the change</button><button class="tab-btn" data-idotab="3">4 · Read and review</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Look at the source</b></p><p>I read that the artist used cut paper shapes in the spiral collage so I name my source before I borrow its method.</p><div class="wo"><span class="wl">Why identify the artist and the spiral collage before starting the new study?</span><span class="wp">Teacher model</span><span class="wa">It credits the cut-paper method to the source artist first.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Make the first move</b></p><p>I tear three new shapes for a quay because I want my own place rather than a copy.</p><div class="wo"><span class="wl">How does the maker create a new piece instead of a copy?</span><span class="wp">Teacher model</span><span class="wa">They tear three fresh shapes to build their own harbour quay.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Try the change</b></p><p>I turn the last shape inwards to give my quiet harbour a sheltered end.</p><div class="wo"><span class="wl">What feeling choice did the maker make with the final shape?</span><span class="wp">Teacher model</span><span class="wa">Turning the end shape inwards gives the quiet harbour a sheltered feel.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Try the last move · Read and review</b></p><p>I write “Cut paper after looking at the artist's work; the inward turn is mine.” It tells my visitor what came from each maker.</p><div class="wo"><span class="wl">Why does the two-part caption help a gallery visitor?</span><span class="wp">Teacher model</span><span class="wa">It tells the visitor which idea came from the artist and which move belongs to the maker.</span></div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Look at the source</b></p><p>I read that the artist used cut paper shapes in the spiral collage so I name my source before I borrow its method.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">It credits the cut-paper method to the source artist first.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Make the first move</b></p><p>I tear three new shapes for a quay because I want my own place rather than a copy.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">They tear three fresh shapes to build their own harbour quay.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Try the change</b></p><p>I turn the last shape inwards to give my quiet harbour a sheltered end.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Turning the end shape inwards gives the quiet harbour a sheltered feel.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Worked example · Read and review</b></p><p>I write “Cut paper after looking at the artist's work; the inward turn is mine.” It tells my visitor what came from each maker.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">It tells the visitor which idea came from the artist and which move belongs to the maker.</span></div></div></div>
 
     </div>
   </div>
@@ -914,6 +914,7 @@ document.addEventListener('click', e => {
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -940,6 +941,7 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
 });
 

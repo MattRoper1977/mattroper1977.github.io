@@ -721,7 +721,7 @@ body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(
     </div>
     <div class="card">
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Look at the source</button><button class="tab-btn" data-idotab="1">2 · Make the first move</button><button class="tab-btn" data-idotab="2">3 · Try the change</button><button class="tab-btn" data-idotab="3">4 · Read and review</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Look at the source</b></p><p>I write my aim, a crease that springs open, before reading the slips so I have a standard.</p><div class="wo"><span class="wl">Why write down the maker's aim before reading the feedback slips?</span><span class="wp">Teacher model</span><span class="wa">Having the aim written down gives a clear standard for judging which comments help.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Make the first move</b></p><p>I set aside “lovely” as a preference and underline “I lost the crease under the tab” because it names a location.</p><div class="wo"><span class="wl">Why underline 'I lost the crease under the tab' instead of 'lovely'?</span><span class="wp">Teacher model</span><span class="wa">It pinpoints the exact spot where the viewer lost the feature, whereas 'lovely' is taste.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Try the change</b></p><p>I mock up a shorter tab because it could uncover the missing part without replacing the crescent.</p><div class="wo"><span class="wl">How does mocking up a shorter tab test that observation?</span><span class="wp">Teacher model</span><span class="wa">A shorter tab uncovers the hidden crease while keeping the folded crescent itself intact.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Try the last move · Read and review</b></p><p>I plan to use the same seat for both views so position cannot explain any improvement.</p><div class="wo"><span class="wl">Why keep the viewing seat fixed when testing the shorter tab?</span><span class="wp">Teacher model</span><span class="wa">Holding the seat steady ensures any improvement comes from the shorter tab, not a new angle.</span></div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Look at the source</b></p><p>I write my aim, a crease that springs open, before reading the slips so I have a standard.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Having the aim written down gives a clear standard for judging which comments help.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Make the first move</b></p><p>I set aside “lovely” as a preference and underline “I lost the crease under the tab” because it names a location.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">It pinpoints the exact spot where the viewer lost the feature, whereas 'lovely' is taste.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Try the change</b></p><p>I mock up a shorter tab because it could uncover the missing part without replacing the crescent.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">A shorter tab uncovers the hidden crease while keeping the folded crescent itself intact.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Worked example · Read and review</b></p><p>I plan to use the same seat for both views so position cannot explain any improvement.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Holding the seat steady ensures any improvement comes from the shorter tab, not a new angle.</span></div></div></div>
 
     </div>
   </div>
@@ -914,6 +914,7 @@ document.addEventListener('click', e => {
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -940,6 +941,7 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
 });
 

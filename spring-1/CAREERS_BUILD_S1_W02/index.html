@@ -721,7 +721,7 @@ body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(
     </div>
     <div class="card">
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Start at the desk</button><button class="tab-btn" data-idotab="1">2 · Find the gate time</button><button class="tab-btn" data-idotab="2">3 · Find the start</button><button class="tab-btn" data-idotab="3">4 · Run it forward</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Start at the desk</b></p><p>The store cupboard opens at 11:00. I set the clock there first because that is where the helper must report.</p><div class="wo"><span class="wl">What must happen by 11:00?</span><span class="wp">Teacher model</span><span class="wa">The helper must reach the reporting desk.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Find the gate time</b></p><p>I move back eight minutes for the walk from the gate. The gate must be reached by 10:52.</p><div class="wo"><span class="wl">Why stop at 10:52?</span><span class="wp">Teacher model</span><span class="wa">Eight minutes are still needed inside the gate.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Find the start</b></p><p>The marked path to the gate takes 12 minutes. Another 12 minutes back puts the leaving hand at 10:40.</p><div class="wo"><span class="wl">What time does the helper leave the marked point?</span><span class="wp">Teacher model</span><span class="wa">10:40. That allows 12 minutes to the gate.</span></div></div><div class="ido-panel" data-idopanel="3" data-pause="Follow the two walks forwards and check where the shift starts."><p><b>Try the last move · Run it forward</b></p><p>Follow the two walks forwards and check where the shift starts.</p><p data-worked-last="" hidden="">I trace 10:40 to 10:52 to 11:00. Both walks fit. If the path closes, the helper checks with the duty adult before setting off.</p><div class="wo"><span class="wl">How does the forward check end?</span><span class="wp">Teacher model</span><span class="wa">It ends at the desk at 11:00 after both walks.</span></div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Start at the desk</b></p><p>The store cupboard opens at 11:00. I set the clock there first because that is where the helper must report.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">The helper must reach the reporting desk.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Find the gate time</b></p><p>I move back eight minutes for the walk from the gate. The gate must be reached by 10:52.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Eight minutes are still needed inside the gate.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Find the start</b></p><p>The marked path to the gate takes 12 minutes. Another 12 minutes back puts the leaving hand at 10:40.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">10:40. That allows 12 minutes to the gate.</span></div></div><div class="ido-panel" data-idopanel="3" data-pause="Follow the two walks forwards and check where the shift starts."><p><b>Worked example · Run it forward</b></p><p>Follow the two walks forwards and check where the shift starts.</p><p data-worked-last="" hidden="">I trace 10:40 to 10:52 to 11:00. Both walks fit. If the path closes, the helper checks with the duty adult before setting off.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">It ends at the desk at 11:00 after both walks.</span></div></div></div>
 
     </div>
   </div>
@@ -914,6 +914,7 @@ document.addEventListener('click', e => {
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -940,6 +941,7 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
 });
 

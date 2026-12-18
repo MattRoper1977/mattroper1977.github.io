@@ -721,7 +721,7 @@ body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(
     </div>
     <div class="card">
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Look at the source</button><button class="tab-btn" data-idotab="1">2 · Make the first move</button><button class="tab-btn" data-idotab="2">3 · Try the change</button><button class="tab-btn" data-idotab="3">4 · Read and review</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Look at the source</b></p><p>I credit the artist's bridge scene beside a factual note about the bands of sky because readers need the source.</p><div class="wo"><span class="wl">What two details go on the source side of the skyline pocket panel?</span><span class="wp">Teacher model</span><span class="wa">The credit to the artist's bridge scene and a checkable note about its bands of sky.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Make the first move</b></p><p>I mount my own cut-paper skyline separately because I made that response.</p><div class="wo"><span class="wl">Why mount the cut-paper skyline in a separate adjoining space?</span><span class="wp">Teacher model</span><span class="wa">Separating the study makes clear that the pupil, not the artist, made the cut-paper response.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Try the change</b></p><p>I run a thin pointer from the bands note to my curved roof edge so the link can be checked.</p><div class="wo"><span class="wl">What job does the thin pointer do between the two cards?</span><span class="wp">Teacher model</span><span class="wa">It links the documented sky bands directly to the curved roof edge in the pupil's study.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Try the last move · Read and review</b></p><p>A reader asks whether the artist cut the skyline. I add “my cut-paper test” because the credit must distinguish our methods.</p><div class="wo"><span class="wl">Why add 'my cut-paper test' after the reader's question?</span><span class="wp">Teacher model</span><span class="wa">It clarifies the pupil's medium so no reader mistakes the cut-paper skyline for the artist's method.</span></div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Look at the source</b></p><p>I credit the artist's bridge scene beside a factual note about the bands of sky because readers need the source.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">The credit to the artist's bridge scene and a checkable note about its bands of sky.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Make the first move</b></p><p>I mount my own cut-paper skyline separately because I made that response.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Separating the study makes clear that the pupil, not the artist, made the cut-paper response.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Try the change</b></p><p>I run a thin pointer from the bands note to my curved roof edge so the link can be checked.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">It links the documented sky bands directly to the curved roof edge in the pupil's study.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Worked example · Read and review</b></p><p>A reader asks whether the artist cut the skyline. I add “my cut-paper test” because the credit must distinguish our methods.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">It clarifies the pupil's medium so no reader mistakes the cut-paper skyline for the artist's method.</span></div></div></div>
 
     </div>
   </div>
@@ -914,6 +914,7 @@ document.addEventListener('click', e => {
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -940,6 +941,7 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
 });
 
