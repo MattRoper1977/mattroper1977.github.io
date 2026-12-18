@@ -139,8 +139,9 @@
 
   window.MBM_EDU_SEARCH = Object.freeze({ SYNONYMS, fuzzyWordMatch, tokensMatch });
 
-  // Only the subject catalogue needs navigation to the Site-owned boards.
-  if (location.pathname === '/Lessons/subject.html' && document.body.classList.contains('mbm-subject')) {
+  // The Lessons hub and subject pages link to the same Site-owned boards.
+  if (document.body.classList.contains('mbm-hub-lessons') &&
+      ['/Lessons/', '/Lessons/index.html', '/Lessons/subject.html'].includes(location.pathname)) {
     const css = document.createElement('link');
     css.rel = 'stylesheet';
     css.href = '/spring-1/subject-boards.css';

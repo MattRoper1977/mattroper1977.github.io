@@ -5,7 +5,8 @@
   const hub = window.MBM_HUB;
   const rows = document.getElementById('rows');
   const tabs = document.getElementById('seg');
-  if (!hub || !rows || !tabs || document.getElementById('spring-boards')) return;
+  const cards = document.getElementById('scards');
+  if (!hub || (!cards && (!rows || !tabs)) || document.getElementById('spring-boards')) return;
 
   // Shown with no week filter: this teaching week of Spring 1 (term starts Mon 4 Jan 2027),
   // kept within the weeks that have boards.
@@ -189,8 +190,8 @@
     ["VOC_BUILD_S1_W06", ["lifeskills"], "Vocational", "BUILD", 1, "Our team and my part", null, false, "Reflect on how our team worked using actual Week 2 or Week 3 records, linking my part and help used to a clue and planning one next step.", 6]
   ].map(([code, routes, subject, pathway, sequence, title, previous, reserve, words, wk]) => ({
     code, routes, subject, pathway, sequence, title, previous, reserve, week: weekLabel(wk), wk,
-    href: '/spring-1/' + code + '/index.html', halfTerm: 'Spring 1',
-    keywords: [weekLabel(wk), 'Week ' + wk, 'Lesson ' + sequence, words, reserve ? 'Reserve' : '']
+    href: '/spring-1/' + code + '/index.html', halfTerm: 'Spring 1', outcome: words,
+    keywords: ['Spring 1 · ' + subject, weekLabel(wk), 'Week ' + wk, 'Lesson ' + sequence, words, reserve ? 'Reserve' : '']
   }));
   const landed = Math.max(...boards.map(b => b.wk));
   const today = Math.floor((Date.now() - Date.UTC(2027, 0, 4)) / 604800000) + 1;
@@ -201,6 +202,44 @@
     if (cls) el.className = cls;
     return el;
   };
+  // Link through the public catalogue, with a pathway that has these boards.
+  // Use the ordinary search box so Clear filters restores the entire subject.
+  function subjectLink(slug, pool, topic) {
+    const pw = hub.PATHWAYS.find(k => pool.some(b => b.pathway === k)) || 'ALL';
+    const q = topic ? 'Spring 1 · ' + topic : 'Spring 1';
+    const a = make('a', topic || 'Spring 1 · Weeks 1–6');
+    a.href = '/Lessons/subject.html?' + new URLSearchParams({subject: slug, pathway: pw, q});
+    if (topic) a.dataset.springTopic = topic;
+    else a.dataset.springHub = slug;
+    return a;
+  }
+
+  function addHubLinks() {
+    for (const card of cards.querySelectorAll('.scard[data-card]')) {
+      const slug = card.dataset.card;
+      const pool = boards.filter(b => b.routes.includes(slug));
+      const body = card.querySelector('.body');
+      if (!pool.length || !body || body.querySelector('[data-spring-hub]')) continue;
+      const links = make('div', null, 'spring-subject-links');
+      const all = subjectLink(slug, pool);
+      all.setAttribute('aria-label', card.querySelector('h3').textContent + ' · ' + all.textContent);
+      links.append(all);
+      // These subjects share the Lifeskills card. DT also has its own card.
+      if (slug === 'lifeskills') {
+        for (const topic of ['Challenge', 'Hospitality', 'PSHE', 'Vocational']) {
+          const part = pool.filter(b => b.subject === topic);
+          if (part.length) links.append(subjectLink(slug, part, topic));
+        }
+      }
+      body.append(links);
+    }
+  }
+  if (cards) {
+    new MutationObserver(addHubLinks).observe(cards, {childList: true});
+    addHubLinks();
+    return;
+  }
+
   const panel = make('section');
   panel.id = 'spring-boards';
   panel.hidden = true;
@@ -233,9 +272,12 @@
     title.href = board.href;
     title.title = board.title;
     title.textContent = board.title;
+    const outcome = card.querySelector('.lcard-outcome');
+    if (outcome) outcome.textContent = hub.relabel(board.outcome);
     for (const a of [open, prior, title]) {
       if (a.closest('.acc-body[hidden]')) a.tabIndex = -1;
     }
+    return true;
   }
 
   // The catalogue re-creates these controls when a filter or a tab changes.
@@ -267,43 +309,205 @@
     if (weeks.length) bar.hidden = false;
   }
 
+  const termId = 'unit|Spring 1';
+  const nav = document.getElementById('term-nav');
+  const expanded = new Map();
+  let lastView;
+
+  // The subject page replaces the catalogue rows on every filter change.
+  // Use its classes and labels even where the catalogue has no Spring group.
+  function group(id, label, classes) {
+    const section = make('section', null, classes);
+    section.dataset.group = id;
+    const body = make('div', null, 'acc-body');
+    body.id = 'panel-' + hub.slugify(id);
+    const button = make('button');
+    button.type = 'button';
+    button.dataset.toggle = id;
+    button.setAttribute('aria-controls', body.id);
+    const arrow = make('span', '▾', 'chev');
+    arrow.setAttribute('aria-hidden', 'true');
+    button.append(arrow, make('span', label), make('span', null, 'n'));
+    section.append(button, body);
+    return section;
+  }
+
+  // Only own the Spring controls. Other terms, downloads, saves and alternative
+  // versions still use the catalogue's handlers and survive its redraws.
+  function wire(section, count, initial, shortcut) {
+    const button = section.firstElementChild;
+    const body = button.nextElementSibling;
+    const key = section.dataset.group;
+    button.querySelector('.n').textContent = count;
+    function show(open) {
+      expanded.set(key, open);
+      button.setAttribute('aria-expanded', String(open));
+      if (shortcut) shortcut.setAttribute('aria-pressed', String(open));
+      body.hidden = !open;
+      for (const el of body.querySelectorAll('button,a[href]')) {
+        if (el.closest('.acc-body[hidden]')) el.tabIndex = -1;
+        else if (el.tabIndex === -1) el.removeAttribute('tabindex');
+      }
+    }
+    show(expanded.get(key) ?? initial);
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      show(body.hidden);
+    });
+    if (shortcut) shortcut.addEventListener('click', event => {
+      event.stopPropagation();
+      show(true);
+      button.focus({preventScroll: true});
+      button.scrollIntoView({block: 'start'});
+    });
+  }
+
+  function lesson(board, slug) {
+    const item = make('li', null, 'lesson-group');
+    item.dataset.lessonIdentity = board.href;
+    const list = make('ul', null, 'lrows');
+    // Use the catalogue's own accessible card, with no save action for a
+    // Site-only URL that the Lessons saved-items registry cannot resolve.
+    const record = {title: board.title, desc: board.outcome, type: 'lesson',
+      _path: board.href, _tier: board.pathway === 'ALL' ? '' : board.pathway, _card: slug};
+    list.innerHTML = hub.lessonCard(record, slug);
+    list.querySelector('[data-save]')?.remove();
+    list.querySelector('a.go').dataset.board = board.code;
+    item.append(make('div', null, 'lesson-position'), list);
+    return item;
+  }
+
+  function insertTerm(slug, matches, filtered) {
+    if (!matches.length || !nav) return;
+    let term = rows.querySelector('[data-group="unit|Spring 1"]');
+    let shortcut = nav.querySelector('[data-term-open="unit|Spring 1"]');
+    if (!term) {
+      term = group(termId, 'Spring 1', 'acc term-group');
+      shortcut = make('button', 'Spring 1');
+      shortcut.type = 'button';
+      shortcut.dataset.termOpen = termId;
+      const later = el => !['unit|Autumn 1','unit|Autumn 2'].includes(el.dataset.group || el.dataset.termOpen);
+      nav.insertBefore(shortcut, Array.from(nav.children).find(later) || null);
+      rows.querySelector(':scope > p.status')?.remove();
+      rows.insertBefore(term, Array.from(rows.children).find(later) || null);
+    }
+    const body = term.lastElementChild;
+    const catalogue = new Map(Array.from(body.querySelectorAll('.lrow[data-resource-path]'),
+      el => [el.dataset.resourcePath, el]));
+    const weeks = Array.from(new Set(matches.map(b => b.week)));
+    const first = weeks.includes(current) ? current : weeks[0];
+    const when = hub.halfTermWindow(hub.state.spine, hub.today());
+    const open = filtered || when?.label === 'Spring 1' || rows.children.length === 1;
+    const nativeOpen = term.firstElementChild.getAttribute('aria-expanded') === 'true';
+    let added = 0;
+    for (const week of weeks) {
+      const id = 'week|' + termId + '|' + week;
+      const items = matches.filter(b => b.week === week);
+      let part = Array.from(body.children).find(el => el.dataset.group === id);
+      if (!part) {
+        part = group(id, week, 'week-group teaching-week');
+        const after = Array.from(body.children).find(el => {
+          const label = el.dataset.group || '';
+          return !label.startsWith('week|' + termId + '|Spring 1 · Week ') ||
+            Number(label.split(' ').pop()) > items[0].wk;
+        });
+        body.insertBefore(part, after || null);
+      }
+      const content = part.lastElementChild;
+      const original = content.querySelector(':scope > .lesson-list');
+      const list = make('ol', null, 'lesson-list');
+      for (const board of items) {
+        const card = catalogue.get(board.previous);
+        let item;
+        if (card && original?.contains(card) && pairCard(card, board)) {
+          item = card.closest('.lesson-group');
+        } else {
+          item = lesson(board, slug);
+          added++;
+        }
+        const number = board.reserve ? 'Reserve' : 'Lesson ' + board.sequence;
+        item.querySelector('.lesson-position').textContent = board.subject + ' · ' + number +
+          (board.pathway === 'ALL' ? ' · All pathways' : '');
+        list.append(item);
+      }
+      if (original?.children.length) {
+        const extra = make('details', null, 'spring-other');
+        extra.append(make('summary', 'Other lessons and downloads'), original);
+        content.append(extra);
+      } else original?.remove();
+      content.prepend(list);
+      wire(part, items.length, week === first);
+    }
+    wire(term, matches.length, open || nativeOpen, shortcut);
+    const summary = document.getElementById('summary');
+    const status = document.getElementById('status');
+    if (added && summary) {
+      const label = added === 1 ? '1 Spring 1 board' : added + ' Spring 1 boards';
+      if (!rows.querySelector('.lrow:not([data-resource-path^="/spring-1/"])')) {
+        summary.textContent = label;
+        if (status?.firstChild?.nodeType === 3) status.firstChild.nodeValue = 'Showing ' + label + '. ';
+        const rescue = document.getElementById('search-rescue');
+        if (rescue) rescue.hidden = true;
+      } else {
+        summary.append(' · Plus ' + label);
+        if (status?.firstChild?.nodeType === 3) status.firstChild.nodeValue += 'Plus ' + label + '. ';
+      }
+    }
+    return shortcut;
+  }
+
   function render() {
     const active = tabs.querySelector('[data-pathway][aria-selected="true"]');
-    if (!active) { panel.hidden = true; return; }
+    panel.hidden = true;
+    panel.replaceChildren();
+    if (!active) return;
     const pathway = active.dataset.pathway;
     const p = new URLSearchParams(location.search);
     const slug = hub.slugForQuery(p.get('subject') || '');
-    const pool = boards.filter(b => b.routes.includes(slug) && (b.pathway === pathway || b.pathway === 'ALL'));
+    const view = location.search + '|' + pathway;
+    if (view !== lastView) { expanded.clear(); lastView = view; }
+    const subject = boards.filter(b => b.routes.includes(slug));
+    if (!subject.length) return;
+    // The catalogue's All tab holds unassigned resources. Community's
+    // Autumn 2 sequence lives there, so keep its TRACK follow-on visible.
+    const community = slug === 'x-community-projects' && pathway === 'ALL';
+    const pool = subject.filter(b => b.pathway === pathway || b.pathway === 'ALL' ||
+      (community && b.pathway === 'GROW'));
     const selected = p.get('week');
-    // Community's Autumn 2 sequence is under All. Also offer its Spring 1
-    // weeks there, keeping the original pathway and default view intact.
-    const community = slug === 'x-community-projects' && pathway === 'ALL'
-      ? boards.filter(b => b.routes.includes(slug) && b.pathway === 'GROW') : [];
-    weekButton(Array.from(new Set([...pool, ...community].map(b => b.week))), selected);
-    const showCommunity = community.some(b => b.week === selected);
-    if (showCommunity) pool.push(...community);
-    const week = selected || current;
-    const allowed = !p.get('format') || p.get('format') === 'html';
-    const eligible = allowed ? pool.filter(b => b.week === week).filter(b => {
+    weekButton(Array.from(new Set(pool.map(b => b.week))), selected);
+    if (p.get('format') && p.get('format') !== 'html') return;
+    if (!pool.length && !['week','unit','strand','q'].some(k => p.get(k))) {
+      const options = make('div', null, 'spring-subject-links');
+      for (const pw of hub.PATHWAYS) {
+        const available = subject.filter(b => b.pathway === pw);
+        if (!available.length) continue;
+        const a = subjectLink(slug, available);
+        a.textContent = 'Spring 1 · ' + hub.pathwayLabel(pw) + ' →';
+        options.append(a);
+      }
+      panel.append(options);
+      panel.removeAttribute('aria-labelledby');
+      panel.hidden = false;
+      return;
+    }
+    const eligible = pool.filter(b => {
+      if (selected && b.week !== selected) return false;
+      if (!p.get('unit') && !p.get('strand')) return true;
       const old = b.previous && hub.state.rows.find(r => r._path === b.previous);
       return (!p.get('unit') || old?.unit === p.get('unit')) &&
         (!p.get('strand') || old?.strand === p.get('strand'));
-    }) : [];
+    });
     const matches = hub.searchFilter(eligible, p.get('q') || '');
-    const editions = new Map(eligible.filter(b => b.previous).map(b => [b.previous, b]));
-    for (const card of rows.querySelectorAll('.lrow[data-resource-path]')) {
-      const board = editions.get(card.dataset.resourcePath);
-      if (board) pairCard(card, board);
-    }
-    panel.hidden = !matches.length;
-    if (!matches.length) { panel.replaceChildren(); return; }
-
+    if (!matches.length) return;
+    const shortcut = insertTerm(slug, matches, !!(selected || p.get('q') || p.get('unit') || p.get('strand')));
+    if (community && !selected && !p.get('q')) return;
+    const week = matches.some(b => b.week === current) ? current : matches[0].week;
     const heading = make('h2', week);
     heading.id = 'spring-boards-heading';
-    const label = showCommunity ? hub.pathwayLabel('GROW') : pathway === 'ALL' ? 'All pathways' : hub.pathwayLabel(pathway);
+    const label = community ? hub.pathwayLabel('GROW') : pathway === 'ALL' ? 'All pathways' : hub.pathwayLabel(pathway);
     heading.append(make('span', label + ' · Full lesson boards'));
     const list = make('div', null, 'spring-links');
-    for (const board of matches) {
+    for (const board of matches.filter(b => b.week === week)) {
       const a = linkTo(board);
       const marker = board.reserve ? 'Reserve' : board.pathway === 'ALL' ? 'All pathways' : 'Lesson ' + board.sequence;
       a.append(make('span', board.subject + ' · ' + marker), make('strong', board.title));
@@ -312,19 +516,22 @@
       a.append(arrow);
       list.append(a);
     }
-    panel.replaceChildren(heading, list);
-    if (!rows.querySelector('.lrow')) {
-      const empty = rows.querySelector('p.status');
-      if (empty) empty.textContent = 'No additional catalogue resources match these filters.';
-      const status = document.getElementById('status');
-      if (status?.firstChild?.nodeType === 3) status.firstChild.nodeValue = 'Showing the matching boards above. ';
-      const summary = document.getElementById('summary');
-      if (summary) summary.textContent = matches.length === 1 ? '1 full lesson board' : matches.length + ' full lesson boards';
+    panel.setAttribute('aria-labelledby', heading.id);
+    panel.append(heading, list);
+    if (shortcut && matches.some(b => b.week !== week)) {
+      const jump = make('button', 'Browse Spring 1 weeks ↓', 'spring-browse');
+      jump.type = 'button';
+      jump.addEventListener('click', () => shortcut.click());
+      panel.append(jump);
     }
+    panel.hidden = false;
   }
 
-  // Observe the top-level list only. Card action changes are descendants,
-  // and the subject controls live outside it, so this cannot trigger itself.
-  new MutationObserver(render).observe(rows, { childList: true });
-  render();
+  const observer = new MutationObserver(update);
+  function update() {
+    observer.disconnect();
+    try { render(); }
+    finally { observer.observe(rows, {childList: true}); }
+  }
+  update();
 })();
