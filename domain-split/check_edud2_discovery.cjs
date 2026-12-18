@@ -52,6 +52,27 @@ exports.verify = async ({page, origin}) => {
   await page.locator('#scards a[data-spring-hub]').first().waitFor();
   assert.equal(await page.locator('#scards a[data-spring-hub]').count(), 10);
   assert.equal(await page.locator('[data-card="lifeskills"] a[data-spring-topic]').count(), 4);
+  // Enter via the actual hub. A Spring search used to cancel every
+  // Autumn week selection, even though the week buttons were still visible.
+  const hubTerms = page.locator('#scards [data-card="science"] a[data-browse-term]');
+  assert.deepEqual(await hubTerms.allTextContents(), ['Autumn 1','Autumn 2','Spring 1']);
+  const destinations = await hubTerms.evaluateAll(links => links.map(a => a.href));
+  for (const url of destinations) {
+    const params = new URL(url).searchParams;
+    const term = params.get('term');
+    assert(!params.has('q'));
+    await page.goto(url);
+    await page.locator('#rows [data-group="unit|'+term+'"] a.go:visible').first().waitFor();
+    assert.deepEqual((await page.locator('#term-nav button').allTextContents()).slice(0,3),
+      ['Autumn 1','Autumn 2','Spring 1']);
+  }
+  await page.goto(origin+'/Lessons/subject.html?subject=science&pathway=BUILD&q=Spring+1');
+  await page.locator('#term-nav button[data-term-open="unit|Autumn 1"]').waitFor();
+  for (const term of ['Autumn 1','Autumn 2']) {
+    await page.locator('#sci-weeks [data-week-filter="'+term+' · Week 1"]').click();
+    await page.locator('#rows [data-group="unit|'+term+'"] a.go:visible').first().waitFor();
+    assert.equal(await page.locator('#search').inputValue(), '');
+  }
   for (const [subject, last] of [['science','SCI_BUILD_S1_W06_P2'],
       ['humanities-re','HUM_BUILD_S1_W06'], ['art-studio','ART_BUILD_S1_W06_P2']]) {
     await page.goto(origin+'/Lessons/subject.html?subject='+subject);
