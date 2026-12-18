@@ -589,7 +589,40 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 }
 @media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
 @media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
-@media print{#minute,.mtools,.mstart{display:none!important}}</style></head>
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -599,18 +632,16 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <span class="ttl">My week in three moments</span>
     <span class="meta">Humanities · BASE · Spring 1 · Week 1</span>
   </div>
-  <button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
   <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
   <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Temporary typing pad visible on this screen">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Public lesson setup and where to find the full notes privately">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -647,10 +678,10 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <button><span>7 · Check</span><small>33–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
-<div id="goalline"><b>Goal</b>I can put three events from a week in order and tell what happened before or after.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>I can put three events from a week in order and tell what happened before or after.</span></label><label><input type="checkbox" data-sc="1"><span>My three cards run from first to last.</span></label><label><input type="checkbox" data-sc="2"><span>I showed what came before or after.</span></label></div></div>
+<div id="goalline"><b>Goal</b>I can put three events from a week in order and tell what happened before or after.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>My three cards run from first to last.</span></label><label><input type="checkbox" data-sc="2"><span>I can show what came before or after.</span></label></div></div>
 <div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board">
   <span class="rr-tag">Board Rule</span>
   <div class="rr-steps"><span class="rr-step" data-rstep="0">Find three events </span> → <span class="rr-step" data-rstep="1"> Set them in order </span> → <span class="rr-step" data-rstep="2"> Tell the link</span></div>
@@ -658,129 +689,19 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 
 <main class="deck">
 
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive · The yard archive</h1>
-      <span class="pill">0–5 min · silent · on your own</span>
-      <span class="pill muted">Your card</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">Recall clues</button>
-      <button class="mini-btn gold" id="arrPlusBtn">★+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all (4 min)</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Open your book. Start with what you remember.</span>
-    <span class="pill ok">Quiet thinking time</span>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Look closely</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 406" role="img" aria-label="My week in three moments"><title>My week in three moments</title><rect x="1" y="1" width="658" height="404" rx="4" fill="#f3f1e8" stroke="#536b78" stroke-width="2"></rect><text x="16" y="26" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#193844">My week in three moments</text><rect x="36" y="96" width="95" height="29" rx="4" fill="#b88e67" stroke="#536b78" stroke-width="2"></rect><path d="M47 97l-5 -32 5 -7 5 39z" fill="#687f96" stroke="#395863" stroke-width="2"></path><path d="M73 97l-5 -32 5 -7 5 39z" fill="#687f96" stroke="#395863" stroke-width="2"></path><path d="M96 97l-5 -32 5 -7 5 39z" fill="#687f96" stroke="#395863" stroke-width="2"></path><text x="16" y="148" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Card C</text><rect x="252" y="96" width="95" height="29" rx="4" fill="#b88e67" stroke="#536b78" stroke-width="2"></rect><rect x="247" y="90" width="106" height="9" rx="4" fill="#937353" stroke="#536b78" stroke-width="2"></rect><text x="232" y="148" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Card A</text><rect x="468" y="96" width="95" height="29" rx="4" fill="#b88e67" stroke="#536b78" stroke-width="2"></rect><text x="448" y="148" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Card B</text><text x="15" y="179" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Choice of week</text><text x="15" y="200" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">Use three ordinary moments from your own week, or use this made-up desk</text><text x="15" y="220" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">week. No names or home details are needed. Tell, point, draw or write.</text><text x="15" y="248" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Desk week slips</text><text x="15" y="269" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">Early in the week the keeper put an empty pen box on the desk. In the</text><text x="15" y="289" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">middle of the week they filled it with pens. Near the end they put on the</text><text x="15" y="309" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">lid.</text><text x="15" y="337" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Picture set</text><text x="15" y="358" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">C shows pens sticking out. A shows a lid on the box. B shows the empty box.</text><text x="15" y="378" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">Move the letters onto three spaces: first, next, last.</text></svg></div>
-        <div class="canvas-bar"><span>The yard archive</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top">
-            <h3>Joining now?</h3>
-            <button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button>
-          </div>
-          <ul><li>Use your short-sequence card.</li></ul>
-          <div class="cc-foot">Return to the current stage when ready.</div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Open your book or use the type pad.</li><li class="dim">Try each recall question.</li><li class="dim">Think about the lead-in.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">In a strip of three week cards, what does first tell you?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Run your finger from the start of the strip. Stop at the first event you reach.</div><div class="ans">The event at the start</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">One event has already happened when another begins. Which word describes the one that has gone by?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Imagine pointing back along the strip. Which word tells a listener you are looking back in time?</div><div class="ans">Earlier</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">What should one event card tell a reader about your week?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Think of one moment you could show or tell. Finish the thought: On this card, someone ___.</div><div class="ans">One thing that happened</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">Look at choice of week. What will you need to find out?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Point to the material or record that led you to that decision.</div><div class="ans">Use three moments from one week. Draw or tell one on each card.</div></div><div class="book-frame">Answer the three recall questions in your book or usual mode.</div>
-      <div class="stretch-box" id="arrPlusBox">Give each event a short name so a friend can follow it.</div>
-      <div class="late-tip">Use your short-sequence card.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter · put in order</h1>
-      <span class="pill">5–8 min · on your own · write then show</span>
-      <span class="pill gold">First response</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare choices</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Work on your own first. Save the detail that decided it.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Put in order</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 122" role="img" aria-label="Inspect the brief"><title>Inspect the brief</title><rect x="1" y="1" width="658" height="120" rx="4" fill="#f3f1e8" stroke="#536b78" stroke-width="2"></rect><text x="16" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#193844">Inspect the brief</text><rect x="15" y="36" width="630" height="73" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><rect x="16" y="36" width="8" height="73" rx="4" fill="#60867a" stroke="#536b78" stroke-width="2"></rect><text x="35" y="58" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#193844">Decision brief</text><text x="35" y="80" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">At the start of a week a bag was empty. Later it held books. At</text><text x="35" y="100" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">the end it was zipped. What came in the middle?</text></svg></div>
-      <div class="canvas-bar"><span>Make a first choice.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">How to inspect the case</h3></div>
-        <ul><li>Look between the opening and closing events.</li><li>Point to one feature before you compare answers.</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the case.</li><li class="dim">Record your choice and reason.</li><li class="dim">Show it quietly or pass.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">At the start of a week a bag was empty. Later it held books. At the end it was zipped. What came in the middle?</p>
-      <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>A ·</b> Finding the empty bag</div><div class="opt-why">↻ Look between the opening and closing events.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>B ·</b> Putting the books in</div><div class="opt-why">✓ The empty bag starts the week. Closing the zip ends it. The books went in between.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C ·</b> Closing the top zip</div><div class="opt-why">↻ Look between the opening and closing events.</div></button></div>
-      <div class="tally-bar noprint">
-        <b>Silent tally:</b>
-
-
-
-
-      </div>
-      <div class="book-frame">
-        <b>In your book · one response</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">Frame</button>
-          <button data-tier="ind">Starter</button>
-          <button data-tier="asp">Own words</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">Point to the bag at the start and the zipped bag at the end. Which event belongs in the space between them?</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>Trace the bag from empty to zipped. What happened after the first moment and before the last?</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Name the middle event in the bag week. Tell how both the empty bag and the zipped bag help you place it.</div>
-      </div>
-      <div class="late-tip">Start with one choice. Tell an adult quietly if you prefer.</div>
-
-    </div>
-  </div>
-</section>
-
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do · Watch the model</h1>
       <span class="pill">8–13 min · teacher models → fade to you</span>
-      <span class="pill muted">Watch, then try</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal step boxes</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
@@ -793,148 +714,26 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
         <h2 id="idoVisTitle">Find a first event</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 248" role="img" aria-label="Find a first event"><title>Find a first event</title><rect x="1" y="1" width="658" height="246" rx="4" fill="#f3f1e8" stroke="#536b78" stroke-width="2"></rect><text x="16" y="26" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#193844">Find a first event</text><rect x="31" y="66" width="106" height="55" rx="4" fill="#eadbbc" stroke="#536b78" stroke-width="2"></rect><text x="16" y="148" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Page</text><rect x="247" y="66" width="106" height="55" rx="4" fill="#eadbbc" stroke="#536b78" stroke-width="2"></rect><line x1="267" y1="84" x2="324" y2="84" stroke="#536a7d" stroke-width="4" stroke-linecap="round"></line><text x="232" y="148" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Marked page</text><rect x="463" y="66" width="106" height="55" rx="4" fill="#eadbbc" stroke="#536b78" stroke-width="2"></rect><line x1="483" y1="84" x2="540" y2="84" stroke="#536a7d" stroke-width="4" stroke-linecap="round"></line><path d="M464 68l52 34 52 -34z" fill="#d5be96" stroke="#395863" stroke-width="2"></path><text x="448" y="148" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Folded page</text><text x="15" y="179" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Find a first event</text><text x="15" y="200" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">In a practice week, a maker took a plain page early in the week. Later they</text><text x="15" y="220" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">marked it. Near the end they folded it.</text></svg></div>
+      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 660 248" role="img" aria-label="Find a first event"><title>Find a first event</title><rect x="1" y="1" width="658" height="246" rx="4" fill="#f3f1e8" stroke="#536b78" stroke-width="2"></rect><text x="16" y="26" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#193844">Find a first event</text><rect x="31" y="66" width="106" height="55" rx="4" fill="#eadbbc" stroke="#536b78" stroke-width="2"></rect><text x="16" y="148" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Page</text><rect x="247" y="66" width="106" height="55" rx="4" fill="#eadbbc" stroke="#536b78" stroke-width="2"></rect><line x1="267" y1="84" x2="324" y2="84" stroke="#536a7d" stroke-width="4" stroke-linecap="round"></line><text x="232" y="148" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Marked page</text><rect x="463" y="66" width="106" height="55" rx="4" fill="#eadbbc" stroke="#536b78" stroke-width="2"></rect><line x1="483" y1="84" x2="540" y2="84" stroke="#536a7d" stroke-width="4" stroke-linecap="round"></line><path d="M464 68l52 34 52 -34z" fill="#d5be96" stroke="#395863" stroke-width="2"></path><text x="448" y="148" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Folded page</text><text x="15" y="179" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Find a first event</text><text x="15" y="200" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">In a practice week, a maker took a plain page early in the week. Later they</text><text x="15" y="220" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">marked it. Near the end they folded it.</text></svg></div>
       <div class="canvas-bar"><span id="idoVisCap">In a practice week, a maker took a plain page early in the week. Later they marked it. Near the end they folded it.</span></div>
       <div class="analogy-box" id="idoAnalogy">My practice week has three tickets: I chose some wool, wound it into a ball and put the ball on a shelf. Each ticket holds one event.</div>
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Watch the first example.</li><li class="dim">Anticipate the next move.</li><li class="dim">Try the last step before the reveal.</li></ol>
-      </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Find a first event</button><button class="tab-btn" data-idotab="1">2 · Find the middle</button><button class="tab-btn" data-idotab="2">3 · Place the end</button><button class="tab-btn" data-idotab="3">4 · Tell it back</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Find a first event</b></p><p>In a practice week, a maker took a plain page early in the week. Later they marked it. Near the end they folded it.</p><div class="wo"><span class="wl">Which card can begin the story?</span><span class="wp">Think, then reveal</span><span class="wa">I start with the plain page because the maker had it before adding a mark.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Find the middle</b></p><p>One drawing has a mark. The page is still flat.</p><div class="wo"><span class="wl">Where does the flat marked page go?</span><span class="wp">Think, then reveal</span><span class="wa">I put it after the plain page because the mark has appeared. It comes before the fold.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Place the end</b></p><p>The last drawing shows the marked page folded over.</p><div class="wo"><span class="wl">What tells me this is the later event?</span><span class="wp">Think, then reveal</span><span class="wa">I put the folded page last because the maker folded it after making the mark.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Try the last move · Tell it back</b></p><p>The three pictures now run from plain to marked to folded.</p><div class="wo"><span class="wl">How can I check my words?</span><span class="wp">Think, then reveal</span><span class="wa">I say “The maker marked the page before folding it.” I point to both pictures so a listener can check the link.</span></div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Find a first event</b></p><p>In a practice week, a maker took a plain page early in the week. Later they marked it. Near the end they folded it.</p><div class="wo"><span class="wl">Which card can begin the story?</span><span class="wp">Teacher model</span><span class="wa">I start with the plain page because the maker had it before adding a mark.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Find the middle</b></p><p>One drawing has a mark. The page is still flat.</p><div class="wo"><span class="wl">Where does the flat marked page go?</span><span class="wp">Teacher model</span><span class="wa">I put it after the plain page because the mark has appeared. It comes before the fold.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Place the end</b></p><p>The last drawing shows the marked page folded over.</p><div class="wo"><span class="wl">What tells me this is the later event?</span><span class="wp">Teacher model</span><span class="wa">I put the folded page last because the maker folded it after making the mark.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Try the last move · Tell it back</b></p><p>The three pictures now run from plain to marked to folded.</p><div class="wo"><span class="wl">How can I check my words?</span><span class="wp">Teacher model</span><span class="wa">I say “The maker marked the page before folding it.” I point to both pictures so a listener can check the link.</span></div></div></div>
       <details class="catch-card"><summary>Hear the worked decision</summary><p>I put the plain page first because the maker had it before there was a mark. I place the flat marked page next because it has the mark but no fold yet. I put the folded page last and point back one place to check what the maker did just before folding.</p></details>
     </div>
   </div>
 </section>
 
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do · complete the sequence</h1>
-      <span class="pill">13–17 min · together · decide privately or pass</span>
-      <span class="pill gold">Think together</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Think, compare with a partner, then volunteer a reason.</span>
-    <span class="pill ok" id="wd1Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Complete the sequence</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 230" role="img" aria-label="Study the cases"><title>Study the cases</title><rect x="1" y="1" width="658" height="228" rx="4" fill="#f3f1e8" stroke="#536b78" stroke-width="2"></rect><text x="16" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#193844">Study the cases</text><rect x="15" y="36" width="630" height="73" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><rect x="16" y="36" width="8" height="73" rx="4" fill="#60867a" stroke="#536b78" stroke-width="2"></rect><text x="35" y="58" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#193844">Record one</text><text x="35" y="80" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">A roll was blank, then stamped, then tied. Which event came just</text><text x="35" y="100" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">before tying?</text><rect x="15" y="118" width="630" height="73" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><rect x="16" y="118" width="8" height="73" rx="4" fill="#60867a" stroke="#536b78" stroke-width="2"></rect><text x="35" y="140" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#193844">Record two</text><text x="35" y="162" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">A cup was on a shelf before it went onto a tray. Which event</text><text x="35" y="182" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">happened first?</text><text id="stamp-3-0" x="30" y="215" fill="#33556a" font-family="sans-serif" font-size="15">Case 1</text><text id="stamp-3-1" x="160" y="215" fill="#33556a" font-family="sans-serif" font-size="15">Case 2</text></svg></div>
-      <div class="canvas-bar"><span id="wd1Cap">Use the evidence before hearing another reason.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Look for the deciding detail.</li><li class="dim">Compare your reasons.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">First case</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">A roll was blank, then stamped, then tied. Which event came just before tying?</div><div class="wd-clue" id="clue-wd1-0">Move back one place from the end.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">Stamping the roll</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">Tying up the roll</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">Taking a blank roll</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Second case</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">A cup was on a shelf before it went onto a tray. Which event happened first?</div><div class="wd-clue" id="clue-wd1-1">Follow the word before.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">Cup on the tray</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">Both at one time</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">Cup on the shelf</button></div><div class="wd-fb" id="fb-wd1-1"></div></div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="" >Start again</button><button type="button" id="useMore" class="" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>Mon · cut cloth. Fri · sell flag. Wed · sew flag. Are these in time order?</h2><p class="">Stop my pen at the first slip to move. Show where it goes.</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="">Move Wed before Fri. Cut, sew, sell. The days show the order.</p></div><div class="hingeStep" hidden><p class="">The sale moves to Thu. What comes just before the sale now?</p></div><div class="hingeStep" hidden><p class="">The sale now follows sewing on Wednesday. The day changed but the order stayed the same.</p></div></div><button type="button" id="hingeBack" class="" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>5 · We do 2 · Test the decision</h1>
-      <span class="pill">17–20 min · hinge and retry</span>
-      <span class="pill gold">Decision and reason</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Parallel recheck (no menu)</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Keep your first decision. Check it against a second case.</span>
-    <span class="pill ok" id="wd2Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Test the decision</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 230" role="img" aria-label="Study the cases"><title>Study the cases</title><rect x="1" y="1" width="658" height="228" rx="4" fill="#f3f1e8" stroke="#536b78" stroke-width="2"></rect><text x="16" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#193844">Study the cases</text><rect x="15" y="36" width="630" height="73" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><rect x="16" y="36" width="8" height="73" rx="4" fill="#60867a" stroke="#536b78" stroke-width="2"></rect><text x="35" y="58" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#193844">Case one</text><text x="35" y="80" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">A tag was cut first and hung last. A hole was punched between</text><text x="35" y="100" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">them. What follows cutting?</text><rect x="15" y="118" width="630" height="73" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><rect x="16" y="118" width="8" height="73" rx="4" fill="#60867a" stroke="#536b78" stroke-width="2"></rect><text x="35" y="140" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#193844">Hinge case</text><text x="35" y="162" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">A sheet was drawn on after it was opened. It was stored after</text><text x="35" y="182" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">drawing. Which link is right?</text><text id="stamp-4-0" x="30" y="215" fill="#33556a" font-family="sans-serif" font-size="15">Case 1</text><text id="stamp-4-1" x="160" y="215" fill="#33556a" font-family="sans-serif" font-size="15">Case 2</text></svg></div>
-      <div class="canvas-bar"><span id="wd2Cap">Use the evidence before hearing another reason.</span></div>
-      <div class="parallel-box" id="parallelBox"><h4>Parallel check</h4><p>A card was posted after it was signed. Which event came earlier?</p><button class="mini-btn" id="parRevBtn">Reveal after your try</button><div class="wd-fb ok" id="parAns">Signing the card came earlier.</div></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Try each case.</li><li class="dim">Keep your first answer before checking.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Rehearse</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">A tag was cut first and hung last. A hole was punched between them. What follows cutting?</div><div class="wd-clue" id="clue-wd2-0">Find the step between first and last.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">Cutting out the tag</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">Punching the hole</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">Hanging up the tag</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Hinge</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">A sheet was drawn on after it was opened. It was stored after drawing. Which link is right?</div><div class="wd-clue" id="clue-wd2-1">Read the two links one at a time.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">Opened before drawing</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">Stored before drawing</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">Drawn before opening</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div>
-      <div class="self-check">Point to the detail that supports your decision.</div>
-
-    </div>
-  </div>
-</div></section>
-
-
-<section class="screen" id="scr-solo"><div class="newunit"><div class="newbar"><span class="eyebrow">My task   /   One step at a time</span><div><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary" >Next step →</button></div></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source" tabindex="0"><p><b>Choice of week</b> · Use three ordinary moments from your own week, or use this made-up desk week. No names or home details are needed. Tell, point, draw or write.</p><p><b>Desk week slips</b> · Early in the week the keeper put an empty pen box on the desk. In the middle of the week they filled it with pens. Near the end they put on the lid.</p><p><b>Picture set</b> · C shows pens sticking out. A shows a lid on the box. B shows the empty box. Move the letters onto three spaces: first, next, last.</p></div><details ><summary>See the source picture</summary><div class="ref"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 406" role="img" aria-label="My week in three moments"><title>My week in three moments</title><rect x="1" y="1" width="658" height="404" rx="4" fill="#f3f1e8" stroke="#536b78" stroke-width="2"/><text x="16" y="26" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#193844">My week in three moments</text><rect x="36" y="96" width="95" height="29" rx="4" fill="#b88e67" stroke="#536b78" stroke-width="2"/><path d="M47 97l-5 -32 5 -7 5 39z" fill="#687f96" stroke="#395863" stroke-width="2"/><path d="M73 97l-5 -32 5 -7 5 39z" fill="#687f96" stroke="#395863" stroke-width="2"/><path d="M96 97l-5 -32 5 -7 5 39z" fill="#687f96" stroke="#395863" stroke-width="2"/><text x="16" y="148" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Card C</text><rect x="252" y="96" width="95" height="29" rx="4" fill="#b88e67" stroke="#536b78" stroke-width="2"/><rect x="247" y="90" width="106" height="9" rx="4" fill="#937353" stroke="#536b78" stroke-width="2"/><text x="232" y="148" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Card A</text><rect x="468" y="96" width="95" height="29" rx="4" fill="#b88e67" stroke="#536b78" stroke-width="2"/><text x="448" y="148" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Card B</text><text x="15" y="179" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Choice of week</text><text x="15" y="200" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">Use three ordinary moments from your own week, or use this made-up desk</text><text x="15" y="220" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">week. No names or home details are needed. Tell, point, draw or write.</text><text x="15" y="248" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Desk week slips</text><text x="15" y="269" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">Early in the week the keeper put an empty pen box on the desk. In the</text><text x="15" y="289" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">middle of the week they filled it with pens. Near the end they put on the</text><text x="15" y="309" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">lid.</text><text x="15" y="337" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Picture set</text><text x="15" y="358" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">C shows pens sticking out. A shows a lid on the box. B shows the empty box.</text><text x="15" y="378" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">Move the letters onto three spaces: first, next, last.</text></svg></div></details></div><div class="newtile alt"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Find three events</h2><p class="">Use three moments from one week. Draw or tell one on each card.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Set them in order</h2><p class="">Place your three cards from earliest to latest.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Tell the link</h2><p class="">Tell a partner what came before or after one event. Check the order together.</p></div><p class="cue">Use the format marked on your card. Keep your first attempt.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>My three cards run from first to last.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I showed what came before or after.</span></label><details><summary>Test the same work</summary><p class="">Hide the middle card. Use the two ends to show where it fits and why.</p></details></div></div></div></section><section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately • two things to look for</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>My three cards run from first to last.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I showed what came before or after.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check · A fresh case</h1>
-      <span class="pill">33–36 min · everyone answers · 1 / 2 / 3 or pass</span>
-      <span class="pill gold">Evidence check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare choices</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Use the new evidence to make your own decision.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Inspect the choices</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 246" role="img" aria-label="New evidence"><title>New evidence</title><rect x="1" y="1" width="658" height="244" rx="4" fill="#f3f1e8" stroke="#536b78" stroke-width="2"></rect><text x="16" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#193844">New evidence</text><rect x="15" y="36" width="630" height="73" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><rect x="16" y="36" width="8" height="73" rx="4" fill="#60867a" stroke="#536b78" stroke-width="2"></rect><text x="35" y="58" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#193844">Case</text><text x="35" y="80" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">A cap was found early, washed in the middle and worn near the</text><text x="35" y="100" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">end. What happened after washing?</text><rect x="15" y="118" width="630" height="53" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><rect x="16" y="118" width="8" height="53" rx="4" fill="#60867a" stroke="#536b78" stroke-width="2"></rect><text x="35" y="140" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#193844">Three possible readings</text><text x="35" y="162" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">Finding the cap / Washing the cap / Wearing the cap</text><rect x="15" y="180" width="630" height="53" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><rect x="16" y="180" width="8" height="53" rx="4" fill="#60867a" stroke="#536b78" stroke-width="2"></rect><text x="35" y="202" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#193844">Response</text><text x="35" y="224" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">Decide before opening the feedback.</text></svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Read the three possibilities.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Inspect 1</button><button class="mini-btn chk-scan-btn" data-scan="1">Inspect 2</button><button class="mini-btn chk-scan-btn" data-scan="2">Inspect 3</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Decide on your own.</li><li class="dim">Point to your evidence.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">A cap was found early, washed in the middle and worn near the end. What happened after washing?</p>
-      <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1 ·</b> Finding the cap</div><div class="opt-why">↻ Look one place later than the middle.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>2 ·</b> Washing the cap</div><div class="opt-why">↻ Look one place later than the middle.</div></button><button class="opt-btn" data-ok="1" data-idx="2"><div><b>3 ·</b> Wearing the cap</div><div class="opt-why">✓ Finding belongs at the start. Washing is the middle event itself.</div></button></div>
-      <div class="book-frame">My deciding detail was ___.</div>
-      <div class="late-tip">Join this case wherever you got to on your card.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-signoff"><div class="newunit"><div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit" class="" >Cover the follow-up</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p class="">Uniform desk. Three notes about one keeper. C · Wore the striped badge. A · Stitched on a stripe. B · Received a blank badge. Put the letters in time order.</p><button type="button" id="showB" class="primary" >Show part B →</button></div><div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p class="">Which event went just before wearing it? Give one clue.</p><button type="button" id="respond" class="primary" >After feedback →</button></div></div><div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Make your change in the same colour, on the same page, or in your usual way. Show an adult what you changed and why.</div><p class="cue">Optional private check • Tell an adult which step still feels hard. You can say red, amber or green, point to your card, or pass. Agree what will help and check it together.</p></div></div></section></main>
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · 13–17 min</div><h1>Use this example with We do on your card</h1><div class="source-panel" data-source="0"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 660 230" role="img" aria-label="Study the cases"><title>Study the cases</title><rect x="1" y="1" width="658" height="228" rx="4" fill="#f3f1e8" stroke="#536b78" stroke-width="2"></rect><text x="16" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#193844">Study the cases</text><rect x="15" y="36" width="630" height="73" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><rect x="16" y="36" width="8" height="73" rx="4" fill="#60867a" stroke="#536b78" stroke-width="2"></rect><text x="35" y="58" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#193844">Record one</text><text x="35" y="80" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">A roll was blank, then stamped, then tied. Which event came just</text><text x="35" y="100" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844"></text><rect x="15" y="118" width="630" height="73" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><rect x="16" y="118" width="8" height="73" rx="4" fill="#60867a" stroke="#536b78" stroke-width="2"></rect><text x="35" y="140" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#193844">Record two</text><text x="35" y="162" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">A cup was on a shelf before it went onto a tray. Which event</text><text x="35" y="182" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844"></text><text id="stamp-3-0" x="30" y="215" fill="#33556a" font-family="sans-serif" font-size="15">Case 1</text><text id="stamp-3-1" x="160" y="215" fill="#33556a" font-family="sans-serif" font-size="15">Case 2</text></svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Use this case with We do 2 on your card</h1><div class="source-panel" data-source="0"><p>Mon · cut cloth. Fri · sell flag. Wed · sew flag.</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main>
 
 <dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
@@ -948,8 +747,8 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"HUM_BUILD_S1_W01","title":"My week in three moments","world":"The yard archive","subject":"Humanities","pathway":"BASE","slot":"Date: ____ · Next","lo":"I can put three events from a week in order and tell what happened before or after.","sc":["I can put three events from a week in order and tell what happened before or after.","My three cards run from first to last.","I showed what came before or after."],"rule":"Find three events → Set them in order → Tell the link","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[1,2],"7":[2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"Find a first event","caption":"In a practice week, a maker took a plain page early in the week. Later they marked it. Near the end they folded it.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 248\" role=\"img\" aria-label=\"Find a first event\"><title>Find a first event<\/title><rect x=\"1\" y=\"1\" width=\"658\" height=\"246\" rx=\"4\" fill=\"#f3f1e8\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"16\" y=\"26\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#193844\">Find a first event<\/text><rect x=\"31\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"16\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Page<\/text><rect x=\"247\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><line x1=\"267\" y1=\"84\" x2=\"324\" y2=\"84\" stroke=\"#536a7d\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"232\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Marked page<\/text><rect x=\"463\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><line x1=\"483\" y1=\"84\" x2=\"540\" y2=\"84\" stroke=\"#536a7d\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M464 68l52 34 52 -34z\" fill=\"#d5be96\" stroke=\"#395863\" stroke-width=\"2\"/><text x=\"448\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Folded page<\/text><text x=\"15\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Find a first event<\/text><text x=\"15\" y=\"200\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">In a practice week, a maker took a plain page early in the week. Later they<\/text><text x=\"15\" y=\"220\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">marked it. Near the end they folded it.<\/text><\/svg>","rsteps":[0]},{"title":"Find the middle","caption":"One drawing has a mark. The page is still flat.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 228\" role=\"img\" aria-label=\"Find the middle\"><title>Find the middle<\/title><rect x=\"1\" y=\"1\" width=\"658\" height=\"226\" rx=\"4\" fill=\"#f3f1e8\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"16\" y=\"26\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#193844\">Find the middle<\/text><rect x=\"31\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"16\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Page<\/text><rect x=\"247\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><line x1=\"267\" y1=\"84\" x2=\"324\" y2=\"84\" stroke=\"#536a7d\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"232\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Marked page<\/text><rect x=\"463\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><line x1=\"483\" y1=\"84\" x2=\"540\" y2=\"84\" stroke=\"#536a7d\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M464 68l52 34 52 -34z\" fill=\"#d5be96\" stroke=\"#395863\" stroke-width=\"2\"/><text x=\"448\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Folded page<\/text><text x=\"15\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Find the middle<\/text><text x=\"15\" y=\"200\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">One drawing has a mark. The page is still flat.<\/text><\/svg>","rsteps":[1]},{"title":"Place the end","caption":"The last drawing shows the marked page folded over.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 228\" role=\"img\" aria-label=\"Place the end\"><title>Place the end<\/title><rect x=\"1\" y=\"1\" width=\"658\" height=\"226\" rx=\"4\" fill=\"#f3f1e8\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"16\" y=\"26\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#193844\">Place the end<\/text><rect x=\"31\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"16\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Page<\/text><rect x=\"247\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><line x1=\"267\" y1=\"84\" x2=\"324\" y2=\"84\" stroke=\"#536a7d\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"232\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Marked page<\/text><rect x=\"463\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><line x1=\"483\" y1=\"84\" x2=\"540\" y2=\"84\" stroke=\"#536a7d\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M464 68l52 34 52 -34z\" fill=\"#d5be96\" stroke=\"#395863\" stroke-width=\"2\"/><text x=\"448\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Folded page<\/text><text x=\"15\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Place the end<\/text><text x=\"15\" y=\"200\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">The last drawing shows the marked page folded over.<\/text><\/svg>","rsteps":[2]},{"title":"Tell it back","caption":"The three pictures now run from plain to marked to folded.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 228\" role=\"img\" aria-label=\"Tell it back\"><title>Tell it back<\/title><rect x=\"1\" y=\"1\" width=\"658\" height=\"226\" rx=\"4\" fill=\"#f3f1e8\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"16\" y=\"26\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#193844\">Tell it back<\/text><rect x=\"31\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"16\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Page<\/text><rect x=\"247\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><line x1=\"267\" y1=\"84\" x2=\"324\" y2=\"84\" stroke=\"#536a7d\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"232\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Marked page<\/text><rect x=\"463\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><line x1=\"483\" y1=\"84\" x2=\"540\" y2=\"84\" stroke=\"#536a7d\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M464 68l52 34 52 -34z\" fill=\"#d5be96\" stroke=\"#395863\" stroke-width=\"2\"/><text x=\"448\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Folded page<\/text><text x=\"15\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Tell it back<\/text><text x=\"15\" y=\"200\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">The three pictures now run from plain to marked to folded.<\/text><\/svg>","rsteps":[2]}],"wd1":[{"text":"A roll was blank, then stamped, then tied. Which event came just before tying?","choices":["Stamping the roll","Tying up the roll","Taking a blank roll"],"ok_idx":0,"clue":"Move back one place from the end.","why_ok":"The blank roll was earlier than the stamp, and tying is the end event itself.","why_no":"The blank roll was earlier than the stamp, and tying is the end event itself.","code":"First case"},{"text":"A cup was on a shelf before it went onto a tray. Which event happened first?","choices":["Cup on the tray","Both at one time","Cup on the shelf"],"ok_idx":2,"clue":"Follow the word before.","why_ok":"The tray comes later in the sentence. The word before separates the two events.","why_no":"The tray comes later in the sentence. The word before separates the two events.","code":"Second case"}],"wd2":[{"text":"A tag was cut first and hung last. A hole was punched between them. What follows cutting?","choices":["Cutting out the tag","Punching the hole","Hanging up the tag"],"ok_idx":1,"clue":"Find the step between first and last.","why_ok":"Hanging finishes the sequence. Cutting has already happened.","why_no":"Hanging finishes the sequence. Cutting has already happened.","code":"Rehearse","fixed_line":"Hanging finishes the sequence. Cutting has already happened."},{"text":"A sheet was drawn on after it was opened. It was stored after drawing. Which link is right?","choices":["Opened before drawing","Stored before drawing","Drawn before opening"],"ok_idx":0,"clue":"Read the two links one at a time.","why_ok":"Storage comes after drawing, and the sheet was already open when drawing began.","why_no":"Storage comes after drawing, and the sheet was already open when drawing began.","code":"Hinge","fixed_line":"Storage comes after drawing, and the sheet was already open when drawing began."}],"chkScans":[{"label":"A cap was found early, washed in the middle and worn near the end. What happened after washing?","note":"Inspect a cap was found early, washed in the middle and worn near the end. what happened after washing? beside the other details.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 122\" role=\"img\" aria-label=\"Inspect the evidence\"><title>Inspect the evidence<\/title><rect x=\"1\" y=\"1\" width=\"658\" height=\"120\" rx=\"4\" fill=\"#f3f1e8\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"16\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#193844\">Inspect the evidence<\/text><rect x=\"15\" y=\"36\" width=\"630\" height=\"73\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><rect x=\"16\" y=\"36\" width=\"8\" height=\"73\" rx=\"4\" fill=\"#60867a\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"35\" y=\"58\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#193844\">Case<\/text><text x=\"35\" y=\"80\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"400\" fill=\"#193844\">A cap was found early, washed in the middle and worn near the<\/text><text x=\"35\" y=\"100\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"400\" fill=\"#193844\">end. What happened after washing?<\/text><\/svg>"},{"label":"Finding the cap / Washing the cap / Wearing the cap","note":"Inspect finding the cap / washing the cap / wearing the cap beside the other details.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 102\" role=\"img\" aria-label=\"Inspect the evidence\"><title>Inspect the evidence<\/title><rect x=\"1\" y=\"1\" width=\"658\" height=\"100\" rx=\"4\" fill=\"#f3f1e8\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"16\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#193844\">Inspect the evidence<\/text><rect x=\"15\" y=\"36\" width=\"630\" height=\"53\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><rect x=\"16\" y=\"36\" width=\"8\" height=\"53\" rx=\"4\" fill=\"#60867a\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"35\" y=\"58\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#193844\">Three possible readings<\/text><text x=\"35\" y=\"80\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"400\" fill=\"#193844\">Finding the cap / Washing the cap / Wearing the cap<\/text><\/svg>"},{"label":"Decide before opening the feedback.","note":"Inspect decide before opening the feedback. beside the other details.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 102\" role=\"img\" aria-label=\"Inspect the evidence\"><title>Inspect the evidence<\/title><rect x=\"1\" y=\"1\" width=\"658\" height=\"100\" rx=\"4\" fill=\"#f3f1e8\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"16\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#193844\">Inspect the evidence<\/text><rect x=\"15\" y=\"36\" width=\"630\" height=\"53\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><rect x=\"16\" y=\"36\" width=\"8\" height=\"53\" rx=\"4\" fill=\"#60867a\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"35\" y=\"58\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#193844\">Response<\/text><text x=\"35\" y=\"80\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"400\" fill=\"#193844\">Decide before opening the feedback.<\/text><\/svg>"}],"deskRef":{"words":[["event","something that happened"],["before","earlier than"],["after","later than"],["order","which comes when"]],"sources":["Use three moments from one week. Draw or tell one on each card. Place your three cards from earliest to latest. Tell a partner what came before or after one event. Check the order together.","Use three ordinary moments from your own week, or use this made-up desk week. No names or home details are needed. Tell, point, draw or write.","Early in the week the keeper put an empty pen box on the desk. In the middle of the week they filled it with pens. Near the end they put on the lid.","C shows pens sticking out. A shows a lid on the box. B shows the empty box. Move the letters onto three spaces: first, next, last."],"analogy":"My practice week has three tickets: I chose some wool, wound it into a ball and put the ball on a shelf. Each ticket holds one event."},"nextStep":{"feedback":[{"label":"Find three events","look":"Find three events checked.","next":"What happened just once on this card?","edit":"Give each event a short name so a friend can follow it.","fresh":"First a maker opens a notebook. Later they put a leaf inside. Last they close it. Which event starts both versions?","expected":"Opening the notebook."},{"label":"Set them in order","look":"Set them in order checked.","next":"Which one happened before the others?","edit":"Hide the middle card. Tell what belongs in the gap.","fresh":"First a maker opens a notebook. Later they put a leaf inside. Last they close it. What is put inside in both versions?","expected":"A leaf."},{"label":"Tell the link","look":"Tell the link checked.","next":"Where is the card just before the one you chose?","edit":"Start at the last card and tell what came before it.","fresh":"First a maker opens a notebook. Later they put a leaf inside. Last they close it. An extra event is recorded after putting in the leaf but before closing the notebook: they add a strip of paper. What is the extra event?","expected":"Adding the strip of paper."},{"label":"Check the reason","look":"Tell the link checked.","next":"Where is the card just before the one you chose?","edit":"Start at the last card and tell what came before it.","fresh":"First a maker opens a notebook. Later they put a leaf inside. Last they close it. An extra event is recorded after putting in the leaf but before closing the notebook: they add a strip of paper. What stays at the end?","expected":"Closing the notebook."}],"plus":{"before":"First a maker opens a notebook. Later they put a leaf inside. Last they close it.","after":"An extra event is recorded after putting in the leaf but before closing the notebook: they add a strip of paper.","question":"What comes just before closing in each version?","expected":"At first it is putting in the leaf. With the extra event, it is adding the paper strip."}}}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"HUM_BUILD_S1_W01","title":"My week in three moments","world":"The yard archive","subject":"Humanities","pathway":"BASE","slot":"Date: ____ · Next","lo":"I can put three events from a week in order and tell what happened before or after.","sc":["My three cards run from first to last.","I can show what came before or after."],"rule":"Find three events → Set them in order → Tell the link","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[1,2],"7":[2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"Find a first event","caption":"In a practice week, a maker took a plain page early in the week. Later they marked it. Near the end they folded it.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 248\" role=\"img\" aria-label=\"Find a first event\"><title>Find a first event<\/title><rect x=\"1\" y=\"1\" width=\"658\" height=\"246\" rx=\"4\" fill=\"#f3f1e8\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"16\" y=\"26\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#193844\">Find a first event<\/text><rect x=\"31\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"16\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Page<\/text><rect x=\"247\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><line x1=\"267\" y1=\"84\" x2=\"324\" y2=\"84\" stroke=\"#536a7d\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"232\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Marked page<\/text><rect x=\"463\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><line x1=\"483\" y1=\"84\" x2=\"540\" y2=\"84\" stroke=\"#536a7d\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M464 68l52 34 52 -34z\" fill=\"#d5be96\" stroke=\"#395863\" stroke-width=\"2\"/><text x=\"448\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Folded page<\/text><text x=\"15\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Find a first event<\/text><text x=\"15\" y=\"200\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">In a practice week, a maker took a plain page early in the week. Later they<\/text><text x=\"15\" y=\"220\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">marked it. Near the end they folded it.<\/text><\/svg>","rsteps":[0]},{"title":"Find the middle","caption":"One drawing has a mark. The page is still flat.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 228\" role=\"img\" aria-label=\"Find the middle\"><title>Find the middle<\/title><rect x=\"1\" y=\"1\" width=\"658\" height=\"226\" rx=\"4\" fill=\"#f3f1e8\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"16\" y=\"26\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#193844\">Find the middle<\/text><rect x=\"31\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"16\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Page<\/text><rect x=\"247\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><line x1=\"267\" y1=\"84\" x2=\"324\" y2=\"84\" stroke=\"#536a7d\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"232\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Marked page<\/text><rect x=\"463\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><line x1=\"483\" y1=\"84\" x2=\"540\" y2=\"84\" stroke=\"#536a7d\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M464 68l52 34 52 -34z\" fill=\"#d5be96\" stroke=\"#395863\" stroke-width=\"2\"/><text x=\"448\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Folded page<\/text><text x=\"15\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Find the middle<\/text><text x=\"15\" y=\"200\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">One drawing has a mark. The page is still flat.<\/text><\/svg>","rsteps":[1]},{"title":"Place the end","caption":"The last drawing shows the marked page folded over.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 228\" role=\"img\" aria-label=\"Place the end\"><title>Place the end<\/title><rect x=\"1\" y=\"1\" width=\"658\" height=\"226\" rx=\"4\" fill=\"#f3f1e8\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"16\" y=\"26\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#193844\">Place the end<\/text><rect x=\"31\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"16\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Page<\/text><rect x=\"247\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><line x1=\"267\" y1=\"84\" x2=\"324\" y2=\"84\" stroke=\"#536a7d\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"232\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Marked page<\/text><rect x=\"463\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><line x1=\"483\" y1=\"84\" x2=\"540\" y2=\"84\" stroke=\"#536a7d\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M464 68l52 34 52 -34z\" fill=\"#d5be96\" stroke=\"#395863\" stroke-width=\"2\"/><text x=\"448\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Folded page<\/text><text x=\"15\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Place the end<\/text><text x=\"15\" y=\"200\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">The last drawing shows the marked page folded over.<\/text><\/svg>","rsteps":[2]},{"title":"Tell it back","caption":"The three pictures now run from plain to marked to folded.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 228\" role=\"img\" aria-label=\"Tell it back\"><title>Tell it back<\/title><rect x=\"1\" y=\"1\" width=\"658\" height=\"226\" rx=\"4\" fill=\"#f3f1e8\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"16\" y=\"26\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#193844\">Tell it back<\/text><rect x=\"31\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"16\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Page<\/text><rect x=\"247\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><line x1=\"267\" y1=\"84\" x2=\"324\" y2=\"84\" stroke=\"#536a7d\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"232\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Marked page<\/text><rect x=\"463\" y=\"66\" width=\"106\" height=\"55\" rx=\"4\" fill=\"#eadbbc\" stroke=\"#536b78\" stroke-width=\"2\"/><line x1=\"483\" y1=\"84\" x2=\"540\" y2=\"84\" stroke=\"#536a7d\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M464 68l52 34 52 -34z\" fill=\"#d5be96\" stroke=\"#395863\" stroke-width=\"2\"/><text x=\"448\" y=\"148\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Folded page<\/text><text x=\"15\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Tell it back<\/text><text x=\"15\" y=\"200\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">The three pictures now run from plain to marked to folded.<\/text><\/svg>","rsteps":[2]}],"deskRef":{"words":[["event","something that happened"],["before","earlier than"],["after","later than"],["order","which comes when"]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"My practice week has three tickets: I chose some wool, wound it into a ball and put the ball on a shelf. Each ticket holds one event."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["Find three events","Set them in order","Tell the link"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -1016,7 +815,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1082,48 +881,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all (4 min)' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1152,35 +909,6 @@ document.addEventListener('click', e => {
     return;
   }
 });
-
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
 
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
@@ -1213,76 +941,6 @@ $('idoRevStep').addEventListener('click', () => {
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
   wos.forEach(w => w.classList.toggle('shown', !all));
-});
-
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
 });
 
 // ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
@@ -1353,96 +1011,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Make ONE edit on the same page in your usual way.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all (4 min)';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1455,36 +1081,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function(){
-  function mark(group,index,done){
-    const stage=group==='wd1'?3:4;
-    const item=document.getElementById('stamp-'+stage+'-'+index);
-    if(item){item.textContent=done?'Checked':'Case '+(index+1);item.setAttribute('fill',done?'#24684c':'#48334e');}
-  }
-  window.__aaaOnWeDoSolve=function(group,index){mark(group,index,true);};
-  window.__aaaOnFix=function(group,index){mark(group,index,true);};
-  window.__aaaOnReset=function(){['wd1','wd2'].forEach(function(g){[0,1].forEach(function(i){mark(g,i,false);});});};
-})();
-</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1519,7 +1119,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1636,160 +1236,4 @@ setInterval(pace, 15000);
 stageChanged();
 window.addEventListener('load', function(){ later(); });
 })();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
-})();
-</script><dialog class="noprint" id="minute" aria-labelledby="mqask" data-mode="order" data-detail="Which note belongs between the other two?">
-<div class="mqback"><strong><small>First minute</small><span>My week in three moments</span></strong><button type="button" id="mqclose">Open board →</button></div>
-<div class="mqbody">
-<div class="mqleft"><svg viewBox="0 0 230 164" aria-hidden="true" stroke="#153c4b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="114" cy="146" rx="94" ry="9" fill="#bddccd" stroke="none"/><g transform="rotate(-11 107 83)"><path fill="#fffdf3" d="M33 37l48-9 49 13 48-8v103l-48 9-49-15-48 10z"/><path fill="#9fc5ec" d="M81 28v102l49 15V41z"/><path d="M42 112q24-5 35-29t40-10 44-24" fill="none" stroke-dasharray="4 9"/><path d="M51 62h15M49 72h9"/></g><circle cx="164" cy="98" r="41" fill="#ffcb69"/><circle cx="164" cy="98" r="32" fill="#fffdf3"/><path d="M175 74l-4 27-18 21 4-28z" fill="#ed9876"/><path d="M157 94l14 7-18 21z" fill="#153c4b"/></svg><small>Humanities · Week 1</small><strong>One step at a time</strong><p>Use the screen or jot the steps in your book.</p></div>
-<div class="mqwork"><div class="mqkind">Tap the steps in order</div><h2 tabindex="-1" autofocus id="mqask">A class keeps three notes. Put them in order.</h2>
-<div class="mqoptions"><button type="button" class="mqoption" data-slot="1" aria-pressed="false"><span class="mqletter" aria-hidden="true">·</span><span>Wednesday’s change</span></button><button type="button" class="mqoption" data-slot="2" aria-pressed="false"><span class="mqletter" aria-hidden="true">·</span><span>Friday’s review</span></button><button type="button" class="mqoption" data-slot="0" aria-pressed="false"><span class="mqletter" aria-hidden="true">·</span><span>Monday’s plan</span></button></div>
-<p hidden class="mqhint" id="mqhint">Use the days as clues.</p><p role="status" aria-live="polite" class="mqfeed" id="mqfeed" hidden></p>
-<div class="mqcontrols"><button type="button" id="mqclue" aria-expanded="false" aria-controls="mqhint">Clue</button><button type="button" id="mqundo" >Undo</button><button type="button" id="mqagain" >Start again</button><button type="button" class="mqnext" id="mqnext">Open board →</button></div>
-</div></div></dialog>
-<script>(function () {
-'use strict';
-const el = id => document.getElementById(id);
-const dialog = el('minute');
-if (!dialog || typeof dialog.showModal !== 'function') {
-  el('mstart').hidden=true;
-  el('mtools').hidden=true;
-  el('mqbar').classList.remove('mcollapsed');
-  return;
-}
-const mode = dialog.dataset.mode;
-const buttons = Array.from(dialog.querySelectorAll('.mqoption'));
-const feed = el('mqfeed'), hint = el('mqhint'), clue=el('mqclue'), undo=el('mqundo'), next=el('mqnext');
-const again=el('mqagain');
-const selected=[];
-const label = b => b.querySelector('.mqletter');
-const done = dialog.dataset.detail;
-const mark = (b,on) => b.setAttribute('aria-pressed',String(on));
-function reveal(node) {
- if (node.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom-10) node.scrollIntoView({block:'nearest'});
-}
-function say(text, retry){
- feed.hidden=!text;
- feed.dataset.ask=retry?'yes':'no';
- feed.textContent=text;
- if(text)reveal(feed);
-}
-function sequence(){
- buttons.forEach((b)=>{
-   const i=selected.indexOf(b);
-   label(b).textContent= i===-1?'·':String(i+1);
-   mark(b,i!==-1);
-   b.setAttribute('aria-label',(i===-1?'Choose ':('Step '+(i+1)+'. '))+b.lastElementChild.textContent);
- });
- undo.disabled=selected.length===0;
- if(selected.length===buttons.length){
-   const correct=selected.every((b,i)=>Number(b.dataset.slot)===i);
-   if(correct){
-    const focused=document.activeElement;
-    selected.forEach(b=>b.parentElement.append(b));
-    if(buttons.includes(focused))focused.focus({preventScroll:true});
-    say(done);
-   }
-   else {
-    const same = selected.findIndex((b,i)=>Number(b.dataset.slot)!==i);
-    say((same>0?'Keep the first step. Check what comes next. ':'Look again at which step comes first. ')+hint.textContent+' Undo a step or start again.',true);
-   }
- } else { say(''); }
-}
-function toggleClue(on) {
- hint.hidden=!on; clue.setAttribute('aria-expanded',String(on));
- clue.textContent=on?'Hide clue':'Clue';
- if(on)reveal(hint);
-}
-function clear() {
- selected.length=0;
- toggleClue(false);
- if(mode==='order'){buttons.forEach(b=>b.parentElement.append(b));sequence();}
- else { buttons.forEach(b=>mark(b,false)); say(''); }
- if(mode==='do')next.textContent='Check my idea';
-}
-function open(){
- if(dialog.open)return;
- clear();dialog.showModal();dialog.scrollTop=0;
-}
-el('mstart').onclick=open;
-el('mqclose').onclick=()=>dialog.close();
-dialog.addEventListener('close',()=>{clear();});
-dialog.addEventListener('keydown',e=>e.stopPropagation());
-clue.onclick=()=>toggleClue(hint.hidden);
-buttons.forEach(b=>{
- b.onclick=function(){
-   if(mode==='order'){
-    if(selected.includes(b))selected.splice(selected.indexOf(b));
-    else selected.push(b);
-    sequence();
-   } else {
-    buttons.forEach(x=>mark(x,x===b));
-    if(mode==='both' || b.dataset.slot===mode)say(done);
-    else {toggleClue(false);say(hint.textContent+' Take another look.',true);}
-   }
- };
-});
-undo.onclick=()=>{selected.pop();sequence();};
-again.onclick=()=>{clear();buttons[0]?.focus({preventScroll:true});dialog.scrollTop=0;};
-next.onclick=()=>{
- if(mode==='do' && feed.hidden) {say(done);next.textContent='Open board →';reveal(next);return;}
- dialog.close();
-};
-el('mtools').onclick=()=>{
- const off=el('mqbar').classList.toggle('mcollapsed');
- el('mtools').setAttribute('aria-expanded',String(!off));
- el('mtools').textContent=off?'Tools':'Hide tools';
-};
-el('clearAll')?.addEventListener('click',clear);
-if(location.hash==='#first-minute')open();
-})();</script>
-</body></html>
+</script></body></html>

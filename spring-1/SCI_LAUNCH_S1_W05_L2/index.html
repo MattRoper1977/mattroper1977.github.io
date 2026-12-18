@@ -611,7 +611,40 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 }
 @media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
 @media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
-@media print{#minute,.mtools,.mstart{display:none!important}}</style></head>
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -621,18 +654,16 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <span class="ttl">Assessment of breeding and DNA change</span>
     <span class="meta">Science · SUMMIT · Spring 1 · Week 5</span>
   </div>
-  <button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
   <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
   <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Type on this display">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Public lesson setup and where to find the full notes privately">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -669,177 +700,26 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <button><span>7 · Check</span><small>32–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
 <div id="goalline"><b>Goal</b>Compare selective breeding with direct DNA change (GM), link trial figures to a bounded claim, and evaluate a specific crop use.</div>
-<div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>Compare selective breeding with direct DNA change (GM), link trial figures to a bounded claim, and evaluate a specific crop use.</span></label><label><input type="checkbox" data-sc="1"><span>I can compare two methods and support a claim with figures.</span></label><label><input type="checkbox" data-sc="2"><span>I can give a decision, a limit and a reason for it.</span></label></div></div>
+<div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>I can compare two methods and support a claim with figures.</span></label><label><input type="checkbox" data-sc="2"><span>I can give a decision, a limit and a reason for it.</span></label></div></div>
 <div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board"><span class="rr-tag">Board rule</span><div class="rr-steps"><span class="rr-step" data-rstep="0">Study the case</span> → <span class="rr-step" data-rstep="1">Work alone</span> → <span class="rr-step" data-rstep="2">Keep your first answer</span> → <span class="rr-step" data-rstep="3">Reply separately</span></div></div>
 <main class="deck">
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive: Unscored warm-up: two ways traits are changed</h1>
-      <span class="pill">0–4 min · silent · on your own</span>
-      <span class="pill muted">📄 Your card · Arrival</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">Clues &amp; bridge</button>
-      <button class="mini-btn gold" id="arrPlusBtn">+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Calm start:</b> Refresh DNA, selective breeding, and direct DNA change calmly — warm-up stages are unscored.</span>
-    <span class="pill ok">Fictional cases · volunteers only</span>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Crop Genetics Review Panel · Breeding vs Direct DNA Change</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg viewBox="0 0 620 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison between multi-generation selective breeding of parent plants and direct laboratory DNA change">
-  <rect width="620" height="260" rx="12" fill="#f5f6fa"/>
-  <rect x="16" y="16" width="588" height="228" rx="10" fill="#ffffff" stroke="#cdd3e2" stroke-width="2"/>
-  <text x="32" y="42" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#2e3168">CROP GENETICS REVIEW PANEL · TWO DISTINCT METHODS (UNSCORED WARM-UP)</text>
-  <g transform="translate(32,56)">
-    <rect width="268" height="168" rx="8" fill="#f2f4fb" stroke="#8f98c7" stroke-width="1.8"/>
-    <text x="16" y="24" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#2e3168">Selective Breeding (Parents)</text>
-    <circle cx="58" cy="76" r="18" fill="#d9e6c9" stroke="#3c6626" stroke-width="2"/>
-    <text x="90" y="81" font-family="system-ui,sans-serif" font-size="14" font-weight="800" fill="#2e3168">×</text>
-    <circle cx="122" cy="76" r="18" fill="#d9e6c9" stroke="#3c6626" stroke-width="2"/>
-    <text x="156" y="81" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#2e3168">-></text>
-    <circle cx="198" cy="76" r="20" fill="#b7d698" stroke="#2d521a" stroke-width="2.2"/>
-    <text x="16" y="122" font-family="system-ui,sans-serif" font-size="11.5" fill="#23283d">1. Choose parents with desired trait</text>
-    <text x="16" y="144" font-family="system-ui,sans-serif" font-size="11.5" fill="#23283d">2. Breed &amp; select offspring over generations</text>
-  </g>
-  <g transform="translate(316,56)">
-    <rect width="272" height="168" rx="8" fill="#eef7f6" stroke="#78b0aa" stroke-width="1.8"/>
-    <text x="16" y="24" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#135750">Direct DNA Change (GM)</text>
-    <rect x="30" y="56" width="212" height="36" rx="6" fill="#ffffff" stroke="#1b6b63" stroke-width="2"/>
-    <text x="136" y="79" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="700" fill="#135750">...ATCG [TARGET GENE] CGTA...</text>
-    <text x="16" y="122" font-family="system-ui,sans-serif" font-size="11.5" fill="#1b3633">1. Directly alter or insert DNA in a lab</text>
-    <text x="16" y="144" font-family="system-ui,sans-serif" font-size="11.5" fill="#1b3633">2. Judge each specific use by trial data &amp; limits</text>
-  </g>
-</svg></div>
-        <div class="canvas-bar"><span>Compare parent crossing with direct DNA editing, then answer 3 unscored Arrival recalls.</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top">
-            <h3>Missed last lesson?</h3>
-            <button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button>
-          </div>
-          <ul><li>Ask an adult for your short-sequence card.</li></ul>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Sit down calmly and open your book or allocated card (or Type pad).</li><li class="dim">Answer the 3 recall questions on your own.</li><li class="dim">Try the Lead-in. Missed last session? Use your short-sequence card.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">What molecule inside cells carries inherited genetic instructions?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Think of the three-letter genetic molecule inside plant and animal nuclei.</div><div class="ans">✓ DNA.</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">In selective breeding, why do breeders often repeat parent selection across several generations?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Do all seedlings from two parents look identical, or do breeders select again?</div><div class="ans">✓ Offspring vary, so selecting and breeding over multiple generations strengthens and stabilises the desired inherited trait.</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">Does directly editing a plant&#x27;s own DNA sequence in a lab count as selective breeding or direct DNA change?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Ask whether parent plants were crossed or a lab altered the DNA sequence directly.</div><div class="ans">✓ Direct DNA change (GM / gene editing), because the DNA sequence is altered directly in a lab rather than via parent crosses.</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">Unscored warm-up: State the single clearest process difference between selecting parent plants and changing DNA directly.</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Method bridge:</b> Contrast choosing whole parent organisms to breed versus editing a DNA sequence in a lab.</div><div class="ans">✓ Selective breeding chooses parent organisms with desired traits and breeds selected offspring; direct DNA change alters DNA sequences directly in a lab.</div></div>
-      <div class="book-frame"><b>✎ In your book (frame only)</b>1) Genetic material: ___. 2) Breeders repeat across generations because offspring ___. 3) Lab sequence edit = ___ DNA change.</div>
-      <div class="stretch-box" id="arrPlusBox"><b>+ Next Step+ early-finisher challenge:</b> Why can selective breeding never guarantee that every single offspring inherits only the desired traits from both parents?</div>
-      <div class="late-tip">Joining now? Ask for the current step.</div>
-
-    </div>
-  </div>
-</section>
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter: Odd one out across three crop-genetics actions</h1>
-      <span class="pill">4–6 min · on your own · odd one out</span>
-      <span class="pill gold">🔍 Odd one out · unscored warm-up</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare all 3</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Why this matters:</b> Spot which action alters DNA directly instead of crossing chosen parents.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Odd One Out (Unscored) · Three Crop Actions</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg viewBox="0 0 620 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Odd one out warm-up comparing two selective breeding actions against one direct laboratory DNA edit">
-  <rect width="620" height="260" rx="12" fill="#f5f6fa"/>
-  <text x="22" y="34" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#2e3168">ODD ONE OUT (UNSCORED WARM-UP) · THREE CROP ACTIONS</text>
-  <g transform="translate(20,52)">
-    <rect width="184" height="122" rx="9" fill="#ffffff" stroke="#8f98c7" stroke-width="2"/>
-    <text x="14" y="28" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#2e3168">Action A</text>
-    <text x="14" y="54" font-family="system-ui,sans-serif" font-size="12" fill="#23283d">Choose two parent</text>
-    <text x="14" y="74" font-family="system-ui,sans-serif" font-size="12" fill="#23283d">berry plants with sweet</text>
-    <text x="14" y="94" font-family="system-ui,sans-serif" font-size="12" fill="#23283d">fruit and cross-pollinate.</text>
-  </g>
-  <g transform="translate(218,52)">
-    <rect width="184" height="122" rx="9" fill="#ffffff" stroke="#8f98c7" stroke-width="2"/>
-    <text x="14" y="28" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#2e3168">Action B</text>
-    <text x="14" y="54" font-family="system-ui,sans-serif" font-size="12" fill="#23283d">Directly edit a defined</text>
-    <text x="14" y="74" font-family="system-ui,sans-serif" font-size="12" fill="#23283d">DNA sequence inside</text>
-    <text x="14" y="94" font-family="system-ui,sans-serif" font-size="12" fill="#23283d">a plant cell in a lab.</text>
-  </g>
-  <g transform="translate(416,52)">
-    <rect width="184" height="122" rx="9" fill="#ffffff" stroke="#8f98c7" stroke-width="2"/>
-    <text x="14" y="28" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#2e3168">Action C</text>
-    <text x="14" y="54" font-family="system-ui,sans-serif" font-size="12" fill="#23283d">Pick the hardiest</text>
-    <text x="14" y="74" font-family="system-ui,sans-serif" font-size="12" fill="#23283d">offspring seedlings to</text>
-    <text x="14" y="94" font-family="system-ui,sans-serif" font-size="12" fill="#23283d">breed the next generation.</text>
-  </g>
-  <rect x="20" y="190" width="580" height="52" rx="8" fill="#eceef8" stroke="#2e3168" stroke-width="1.8"/>
-  <text x="36" y="221" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#23283d">Which action is the odd one out by genetic method, and why must we keep the two processes distinct?</text>
-</svg></div>
-      <div class="canvas-bar"><span>Find the odd method out and explain the mechanism difference.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">Know first · key terms on screen</h3></div>
-        <ul><li><b>Selective breeding:</b> Choose parents with a desired inherited trait -&gt; breed -&gt; select offspring across generations.</li><li><b>Direct DNA change (GM):</b> Alter or insert a defined DNA sequence directly in a lab (with or without foreign-species DNA).</li><li><b>4-part Q4 judgement:</b> Link specific trial counts to a concern, an evidence limit, and a value (keep fictional data honest).</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read all three items silently — two share a sound rule and one breaks it.</li><li class="dim">On your own: write A, B or C for the odd one out and your deciding reason.</li><li class="dim">Show your letter (or pass) when asked — then compare all 3.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Odd one out (unscored warm-up): Look at three crop-improvement actions. Two belong to the same genetic method and one uses a different method. Which is the odd one out, and why?</p>
-      <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>A ·</b> Action A: Choose two parent berry plants with sweet fruit and cross-pollinate them — odd one out because parents have no DNA. <span class="wd-trap">Parents carry DNA</span></div><div class="opt-why">✗ Parent berry plants pass traits via DNA during sexual reproduction.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>B ·</b> Action B: Directly edit a defined DNA sequence in a lab cell — odd one out because A and C select and breed parent/offspring plants.</div><div class="opt-why">✓ Correct: Action B alters a DNA sequence directly in a lab (GM), whereas A and C are selective breeding steps.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C ·</b> Action C: Pick the hardiest offspring seedlings to breed next generation — odd one out because seedlings never inherit traits. <span class="wd-trap">Seedlings inherit traits</span></div><div class="opt-why">✗ Selecting hardy offspring to breed next generation is a classic selective breeding step.</div></button></div>
-
-      <div class="book-frame">
-        <b>✎ In your book (board frames)</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">Gap frame</button>
-          <button data-tier="ind">Sentence starter</button>
-          <button data-tier="asp">Open prompt</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">Action ___ is the odd one out because it edits ___ directly, whereas A and C breed chosen ___.</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>I picked Action ___ as the odd one out because ___.</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Explain why Action B is mechanistically distinct from A and C even when no foreign-species gene is inserted.</div>
-      </div>
-      <div class="late-tip">↪ <b>Joining now?</b> Write the title, choose A, B or C on your own, and circle the deciding word.</div>
-
-    </div>
-  </div>
-</section>
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do: Rehearse Cases P &amp; Q + Assessment B check rules</h1>
       <span class="pill">6–10 min · teacher models → fade to you</span>
-      <span class="pill muted">📄 Pens down first</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal or cover</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
@@ -852,58 +732,31 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
         <h2 id="idoVisTitle">Step 1 · Unscored Case P (Breeding)</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-step unscored rehearsal model for Cases P and Q and evidence-based evaluation">
-  <rect width="620" height="250" rx="12" fill="#f5f6fa"/>
+      <div class="stage-canvas" id="idoSvg"><svg viewbox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-step unscored rehearsal model for Cases P and Q and evidence-based evaluation">
+  <rect width="620" height="250" rx="12" fill="#f5f6fa"></rect>
   <text x="22" y="34" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#2e3168">UNSCORED REHEARSAL · CASES P &amp; Q + CHECK PROTOCOL (STEP 1 OF 4)</text>
-  <rect x="20" y="54" width="136" height="84" rx="8" fill="#eceef8" stroke="#2e3168" stroke-width="2.5"/><text x="30" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#1e214d">1 · Case P</text><text x="30" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#464b6e">Selective breeding</text><rect x="166" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#c5cae0" stroke-width="2.5"/><text x="176" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#1e214d">2 · Case Q</text><text x="176" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#464b6e">Direct DNA change</text><rect x="312" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#c5cae0" stroke-width="2.5"/><text x="322" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#1e214d">3 · Trial Proof</text><text x="322" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#464b6e">Cite numbers & limits</text><rect x="458" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#c5cae0" stroke-width="2.5"/><text x="468" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#1e214d">4 · Check Rules</text><text x="468" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#464b6e">12m first + 4m reply</text>
-  <rect x="20" y="156" width="580" height="74" rx="9" fill="#ffffff" stroke="#2e3168" stroke-width="2"/>
+  <rect x="20" y="54" width="136" height="84" rx="8" fill="#eceef8" stroke="#2e3168" stroke-width="2.5"></rect><text x="30" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#1e214d">1 · Case P</text><text x="30" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#464b6e">Selective breeding</text><rect x="166" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#c5cae0" stroke-width="2.5"></rect><text x="176" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#1e214d">2 · Case Q</text><text x="176" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#464b6e">Direct DNA change</text><rect x="312" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#c5cae0" stroke-width="2.5"></rect><text x="322" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#1e214d">3 · Trial Proof</text><text x="322" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#464b6e">Cite numbers &amp; limits</text><rect x="458" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#c5cae0" stroke-width="2.5"></rect><text x="468" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#1e214d">4 · Check Rules</text><text x="468" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#464b6e">12m first + 4m reply</text>
+  <rect x="20" y="156" width="580" height="74" rx="9" fill="#ffffff" stroke="#2e3168" stroke-width="2"></rect>
   <text x="36" y="183" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#2e3168">Rehearsal principle:</text>
-  <text x="36" y="208" font-family="system-ui,sans-serif" font-size="12.1" fill="#1c1f33">Unscored Practice Case P: Growers choose parents with large fruits and breed them -> selective breeding across generations.</text>
+  <text x="36" y="208" font-family="system-ui,sans-serif" font-size="12.1" fill="#1c1f33">Unscored Practice Case P: Growers choose parents with large fruits and breed them -&gt; selective breeding across generations.</text>
 </svg></div>
       <div class="canvas-bar"><span id="idoVisCap">Choose parent plants with desired trait -&gt; breed &amp; select offspring.</span></div>
       <div class="analogy-box" id="idoAnalogy"><b>📖 Everyday analogy:</b> Selective breeding works like choosing two fast choir singers hoping their children inherit strong voices over generations; direct DNA change edits one specific note straight onto the sheet music.</div>
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Watch the worked steps — spot the deciding clue on screen.</li><li class="dim">Tell your partner the faded box before it is revealed.</li><li class="dim">Try the final faded check privately before tapping reveal.</li></ol>
-      </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Case P</button><button class="tab-btn" data-idotab="1">2 · Case Q</button><button class="tab-btn" data-idotab="2">3 · Trial proof</button><button class="tab-btn" data-idotab="3">4 · Check rules</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 1 · Unscored Practice Case P (Selective Breeding)</p><p style="margin:0 0 7px;">Fictional warm-up Case P rehearses parent-based breeding before the new check case.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Growers choose parent plants with large fruits and breed them together.</li><li>Because offspring vary, growers select suitable offspring and repeat over generations.</li></ul><div class="wo"><span class="wl">Process label:</span><span class="wp">Tap or write with pen…</span><span class="wa">Case P = selective breeding (parent selection + breeding).</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> No direct laboratory edit to a DNA base sequence takes place in P.</div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 2 · Unscored Practice Case Q (Direct DNA Change)</p><p style="margin:0 0 7px;">Fictional warm-up Case Q rehearses laboratory genetic modification / engineering.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>A laboratory directly changes a defined DNA sequence (or inserts a gene) in a plant.</li><li>Direct DNA change differs from crossing parents — even if no foreign species is used.</li></ul><div class="wo"><span class="wl">Process label:</span><span class="wp">Tap or write with pen…</span><span class="wa">Case Q = direct DNA change (GM / genetic engineering).</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Assessment B uses brand-new Cases R and S!</div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 3 · Link trial counts to a bounded judgement</p><p style="margin:0 0 7px;">Strong evaluations read what a table shows AND what it cannot establish.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Quote both counts (out of total plants) for any benefit claim — never say &#x27;all disease vanishes&#x27;.</li><li>Weigh 1 concern, 1 evidence limit (sites, yield, time), and 1 value (harm reduction, choice, fairness).</li></ul><div class="wo"><span class="wl">Open viewpoint rule:</span><span class="wp">Tap or write with pen…</span><span class="wa">Support, delay, or reject a use — marks reward evidence-fit reasoning.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Never cite a fictional classroom table as a real farm study.</div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 4 · How Assessment Case B runs</p><p style="margin:0 0 7px;">Keep your first Q1–Q4 attempt intact for marking, then respond to one feedback point.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>First 12 minutes of task time: complete Q1–Q4 on Fictional Case B (two new crop records).</li><li>Final feedback step: keep first work unchanged and add a separate revision separately.</li></ul><div class="wo"><span class="wl">Access integrity:</span><span class="wp">Tap or write with pen…</span><span class="wa">Reading/scribing exact words is allowed; any science hint is recorded.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Private responses and quiet pauses remain respected throughout.</div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 1 · Unscored Practice Case P (Selective Breeding)</p><p style="margin:0 0 7px;">Fictional warm-up Case P rehearses parent-based breeding before the new check case.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Growers choose parent plants with large fruits and breed them together.</li><li>Because offspring vary, growers select suitable offspring and repeat over generations.</li></ul><div class="wo"><span class="wl">Process label:</span><span class="wp">Teacher model</span><span class="wa">Case P = selective breeding (parent selection + breeding).</span></div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 2 · Unscored Practice Case Q (Direct DNA Change)</p><p style="margin:0 0 7px;">Fictional warm-up Case Q rehearses laboratory genetic modification / engineering.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>A laboratory directly changes a defined DNA sequence (or inserts a gene) in a plant.</li><li>Direct DNA change differs from crossing parents — even if no foreign species is used.</li></ul><div class="wo"><span class="wl">Process label:</span><span class="wp">Teacher model</span><span class="wa">Case Q = direct DNA change (GM / genetic engineering).</span></div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 3 · Link trial counts to a bounded judgement</p><p style="margin:0 0 7px;">Strong evaluations read what a table shows AND what it cannot establish.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Quote both counts (out of total plants) for any benefit claim — never say 'all disease vanishes'.</li><li>Weigh 1 concern, 1 evidence limit (sites, yield, time), and 1 value (harm reduction, choice, fairness).</li></ul><div class="wo"><span class="wl">Open viewpoint rule:</span><span class="wp">Teacher model</span><span class="wa">Support, delay, or reject a use — marks reward evidence-fit reasoning.</span></div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 4 · How Assessment Case B runs</p><p style="margin:0 0 7px;">Keep your first Q1–Q4 attempt intact for marking, then respond to one feedback point.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>First 12 minutes of task time: complete Q1–Q4 on Fictional Case B (two new crop records).</li><li>Final feedback step: keep first work unchanged and add a separate revision separately.</li></ul><div class="wo"><span class="wl">Access integrity:</span><span class="wp">Teacher model</span><span class="wa">Reading/scribing exact words is allowed; any science hint is recorded.</span></div></div></div>
 
     </div>
   </div>
 </section>
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do: Sort warm-up actions into Breeding vs Direct Change</h1>
-      <span class="pill">10–13 min · together · sort into two groups</span>
-      <span class="pill gold">🗂 Sort into two groups · unscored</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Practice together:</b> Sort Cards A, B, and C cleanly into Selective Breeding vs Direct DNA Change.</span>
-    <span class="pill ok" id="wd1Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Unscored Sort · Selective Breeding vs Direct DNA Change</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg viewBox="0 0 620 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sort three warm-up genetic actions into Selective Breeding or Direct DNA Change">
-  <rect width="620" height="260" rx="12" fill="#f5f6fa"/>
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · 13–17 min</div><h1>Use this example with We do on your card</h1><div class="source-panel" data-source="0"><svg viewbox="0 0 620 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sort three warm-up genetic actions into Selective Breeding or Direct DNA Change">
+  <rect width="620" height="260" rx="12" fill="#f5f6fa"></rect>
   <text x="22" y="34" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#2e3168">WE DO (UNSCORED) · SORT INTO TWO GROUPS: BREEDING VS DIRECT CHANGE</text>
   <g transform="translate(20,50)">
-    <rect id="gen5-box-A" width="180" height="186" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/>
+    <rect id="gen5-box-A" width="180" height="186" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"></rect>
     <text x="14" y="26" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#1e214d">Card A</text>
     <text x="14" y="54" font-family="system-ui,sans-serif" font-size="12" fill="#23283d">Choose parent plants</text>
     <text x="14" y="74" font-family="system-ui,sans-serif" font-size="12" fill="#23283d">with thick stems and</text>
@@ -911,7 +764,7 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <text id="gen5-st-A" x="14" y="160" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#485866">Pending group…</text>
   </g>
   <g transform="translate(220,50)">
-    <rect id="gen5-box-B" width="180" height="186" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/>
+    <rect id="gen5-box-B" width="180" height="186" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"></rect>
     <text x="14" y="26" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#1e214d">Card B</text>
     <text x="14" y="54" font-family="system-ui,sans-serif" font-size="12" fill="#23283d">Alter a defined DNA</text>
     <text x="14" y="74" font-family="system-ui,sans-serif" font-size="12" fill="#23283d">base sequence directly</text>
@@ -919,130 +772,19 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <text id="gen5-st-B" x="14" y="160" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#485866">Pending group…</text>
   </g>
   <g transform="translate(420,50)">
-    <rect id="gen5-box-C" width="180" height="186" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/>
+    <rect id="gen5-box-C" width="180" height="186" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"></rect>
     <text x="14" y="26" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#1e214d">Card C</text>
     <text x="14" y="54" font-family="system-ui,sans-serif" font-size="12" fill="#23283d">Insert a selected gene</text>
     <text x="14" y="74" font-family="system-ui,sans-serif" font-size="12" fill="#23283d">directly into an</text>
     <text x="14" y="94" font-family="system-ui,sans-serif" font-size="12" fill="#23283d">organism's genome.</text>
     <text id="gen5-st-C" x="14" y="160" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#485866">Pending group…</text>
   </g>
-</svg></div>
-      <div class="canvas-bar"><span id="wd1Cap">Vote 1, 2 or 3 to sort Cards A, B, and C into the right process group.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Take 10 seconds to check the deciding rule and sort each item into the right group.</li><li class="dim">Show 1, 2 or 3 fingers (or pass) — watch the live board update.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">Card A</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">Unscored warm-up sort — Card A: &#x27;Growers choose parent plants with thick wind-hardy stems and breed those chosen parents together.&#x27; Which group does Card A belong to?</div><div class="wd-clue" id="clue-wd1-0"><b>Spot the clue:</b> Ask whether growers are crossing chosen parent organisms or editing DNA molecules directly in a lab.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">1 · Direct DNA change (GM) — because choosing any two parents edits their base sequence directly in a dish</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">2 · Selective breeding — choosing parents with a desired inherited trait and breeding them</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">3 · Neither — stem thickness can never be influenced by inherited genes or parent selection</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Card B</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">Unscored warm-up sort — Card B: &#x27;Scientists in a laboratory directly alter a defined DNA base sequence inside a plant cell.&#x27; Which group does Card B belong to?</div><div class="wd-clue" id="clue-wd1-1"><b>Spot the clue:</b> Note whether the DNA sequence itself is modified directly rather than relying on parent crosses.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">1 · Direct DNA change (GM) — directly altering an organism&#x27;s DNA sequence in a laboratory</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">2 · Selective breeding — because no DNA from a different species was mentioned</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">3 · Purely environmental — changing soil water without touching genetic material at all</button></div><div class="wd-fb" id="fb-wd1-1"></div></div><div class="wd-item" id="wdi-wd1-2"><div class="wd-head"><span class="wd-code">Card C</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-2">Deciding clue</button></div><div class="wd-text">Unscored warm-up sort — Card C: &#x27;A lab team inserts a selected resistance gene directly into a crop plant&#x27;s genome.&#x27; Which group does Card C belong to?</div><div class="wd-clue" id="clue-wd1-2"><b>Spot the clue:</b> Check whether a gene is inserted directly into DNA.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="0">1 · Selective breeding — because all resistance traits only arise by natural field pollination</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="1">2 · Direct DNA change (GM) — inserting a selected gene directly alters the plant&#x27;s DNA</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="2">3 · Unrelated to genetics — inserting a gene leaves DNA and inherited traits unchanged</button></div><div class="wd-fb" id="fb-wd1-2"></div></div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="hingeControl" >Start again</button><button type="button" id="useMore" aria-expanded="false" class="hingeControl" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>Unscored practice. Two packs each held 25 bulbs. Nine in the old pack and four in the new pack were crushed. A buyer claims “Damage has stopped.”</h2><p class="hingeControl">Stop at the word that overstates the result. Repair the line using both figures.</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="hingeControl">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="hingeControl">“In these packs, 4 of 25 were crushed in the new pack and 9 of 25 in the old one.” Some damage remains.</p></div><div class="hingeStep" hidden><p class="hingeControl">Practice only. A label says “Easier to carry”. Did anyone in this packing test measure that?</p></div><div class="hingeStep" hidden><p class="hingeControl">The count concerns damage. Check carrying effort separately before adding that claim.</p></div></div><button type="button" id="hingeBack" class="hingeControl" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="hingeControl" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>More practice · Cropweft</h1>
-      <span class="pill">13–16 min · hinge &amp; fade · paired check</span>
-      <span class="pill gold">Decision check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Try another case</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Make a decision and give the evidence for it.</span>
-    <span class="pill ok" id="wd2Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Source record</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 272" role="img" aria-label="Source evidence for this question"><title>Evidence for the active question</title><g data-wd-source="0" style="display:inline"><rect x="0" y="0" width="640" height="272" rx="10" fill="white"/><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Case record</tspan></text><g transform="translate(0,38)"><text x="18" y="22" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#234b58"><tspan x="18" dy="0">Damaged out of 30</tspan></text><text x="22" y="47" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#183447"><tspan x="22" dy="0">Plot 1</tspan></text><rect x="133" y="33" width="390.0" height="14" rx="3" fill="#177a70" stroke="#234b58" stroke-width="2"/><text x="535" y="46" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#183447"><tspan x="535" dy="0">12</tspan></text><text x="22" y="72" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#183447"><tspan x="22" dy="0">Plot 2</tspan></text><rect x="133" y="58" width="162.5" height="14" rx="3" fill="#177a70" stroke="#234b58" stroke-width="2"/><text x="535" y="71" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#183447"><tspan x="535" dy="0">5</tspan></text><path d="M133 29 L133 78" stroke="#234b58" stroke-width="1" fill="none" /><text x="130" y="95" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#183447"><tspan x="130" dy="0">0</tspan></text><g transform="translate(0,102)"><rect x="10" y="8" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="34" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Plot 1</tspan></text><text x="211" y="34" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">12 of 30 damaged</tspan></text><rect x="10" y="61" width="614" height="48" rx="8" fill="#f5f1e8"/><text x="22" y="87" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Plot 2</tspan></text><text x="211" y="87" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">5 of 30 damaged</tspan></text></g></g></g><g data-wd-source="1" style="display:none"><rect x="0" y="0" width="640" height="272" rx="10" fill="white"/><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Draft 2</tspan></text><g transform="translate(0,38)"><text x="24" y="42" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="24" dy="0">Unscored warm-up repair — Provenance slip: &#x27;I will cite this</tspan><tspan x="24" dy="22">classroom worksheet table as a real published farm study from a</tspan><tspan x="24" dy="22">university.&#x27;</tspan></text></g></g><g data-wd-source="2" style="display:none"><rect x="0" y="0" width="640" height="272" rx="10" fill="white"/><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Hinge</tspan></text><g transform="translate(0,38)"><text x="24" y="42" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="24" dy="0">Unscored approach hinge: When judging whether to extend trials</tspan><tspan x="24" dy="22">of a DNA-changed crop, which approach earns full evaluation</tspan><tspan x="24" dy="22">credit?</tspan></text></g></g></svg></div>
-      <div class="canvas-bar"><span id="wd2Cap">Read the record for the active question.</span></div>
-      <div class="parallel-box" id="parallelBox">
-        <h4>🔄 Adaptive Parallel Recheck (No Menu)</h4>
-        <p style="margin:0 0 6px;font-weight:650;">In a fictional 30-plant tomato plot, usual plants had 15/30 cracked skins and GM tomato G had 5/30. State one bounded benefit with figures and one limit.</p>
-        <p style="margin:0 0 7px;font-size:13.5px;color:var(--soft);">Apply the method cleanly and give the deciding reason before revealing.</p>
-        <button class="mini-btn" id="parRevBtn">Reveal parallel check</button>
-        <div class="wd-fb ok" id="parAns" style="margin-top:7px;">Possible benefit: GM tomato G had fewer plants with cracked skins in this trial (5/30 vs 15/30, or 10 fewer), though one 30-plant plot does not test taste, yield, or other farm conditions.</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the question and locate the detail it asks about.</li><li class="dim">Choose an option. Show, point to or say your reason.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Question 1</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">At Cropweft a one-site trial found damage on twelve of thirty leaves in one plot and five of thirty in another. “The second plot is free of damage everywhere.” Which repair fits?</div><div class="wd-clue" id="clue-wd2-0">Check the remaining damaged leaves and the site count.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">1 · The second plot had no damaged leaves.</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">2 · All later plots will show seven fewer.</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">3 · Fewer leaves were damaged in this plot.</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Draft 2</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">Unscored warm-up repair — Provenance slip: &#x27;I will cite this classroom worksheet table as a real published farm study from a university.&#x27;</div><div class="wd-clue" id="clue-wd2-1"><b>Spot the clue:</b> Keep fictional assessment cases clearly marked as fictional teaching/check data.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">1 · Repair: &#x27;Keep the table marked as fictional assessment data and never invent a real source citation&#x27;</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">2 · Repair: &#x27;Cite the table as a published university farm trial so the evaluation sounds more credible&#x27;</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">3 · Repair: &#x27;Leave out all counts from Q3 because fictional practice tables cannot support any figures&#x27;</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div><div class="wd-item" id="wdi-wd2-2"><div class="wd-head"><span class="wd-code">Hinge</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-2">Deciding clue</button></div><div class="wd-text">Unscored approach hinge: When judging whether to extend trials of a DNA-changed crop, which approach earns full evaluation credit?</div><div class="wd-clue" id="clue-wd2-2"><b>Spot the clue:</b> Check the four Q4 ingredients: specific trial evidence, a concern, an evidence limit, and a value.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="0">1 · Declare every DNA change automatically 100% safe everywhere because one small trial looked helpful</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="1">2 · Declare every DNA change automatically wrong without reading any numbers from the trial table</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="2">3 · Cite the specific trial counts, weigh a concern and an evidence limit, name a value, and give a linked judgement</button></div><div class="wd-fb" id="fb-wd2-2"></div></div>
-      <div class="self-check">Give a quiet first answer. Ask to rehearse one step again if needed.</div>
-    </div>
-  </div>
-</div></section><section class="screen" id="scr-solo"><div class="newunit">
-<div class="newbar"><span class="eyebrow">My task   /   First attempt</span><div role="group" aria-label="Task steps"><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary">Next step →</button></div></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source rows" tabindex="0"><p>Case B • Crop R came from crossing selected parent plants.</p><p>For crop S, researchers altered a DNA sequence directly to resist one disease.</p><p>In one trial, 20 of 50 usual plants and 8 of 50 S plants had the disease.</p><p class="cue">Fictional data. Use only this case for the four questions.</p></div></div><div class="newtile alt"><div aria-live="polite"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Questions 1 and 2</h2><p>Name the method used for R and the method used for S. [2] Explain two steps in selective breeding. [2]</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Question 3</h2><p>Use both trial figures to support one possible benefit of S. [2]</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Question 4</h2><p>Should the trial continue on a larger scale? Include a concern, a limit of the evidence, a value that matters and a reason for your decision. [4]</p></div></div><div class="record">Work alone for 12 minutes. Keep the original. Then use four minutes to respond to real feedback separately.</div><details><summary>After marking only</summary><p>After feedback, choose one gap in your judgement. State a result that would make you change your advice.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can compare two methods and support a claim with figures.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can give a decision, a limit and a reason for it.</span></label></details></div></div></div></section>
-<section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can compare two methods and support a claim with figures.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can give a decision, a limit and a reason for it.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check: Check fresh Fictional Barley Trial T-3</h1>
-      <span class="pill">32–36 min · try quietly or pass</span>
-      <span class="pill gold">Fresh T-3 60-plant barley check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare all 3</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Hinge check:</b> Test balanced multi-factor judgement on fresh Fictional Barley Trial T-3 (24/60 vs 9/60).</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Fresh Check · Fictional Barley Trial T-3 (60 Plants)</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fresh check Fictional Barley Stem-Damage Trial T-3 comparing Usual Barley 24 out of 60 against DNA-edited Barley E 9 out of 60">
-  <rect width="620" height="250" rx="12" fill="#f5f6fa"/>
-  <text x="22" y="34" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#2e3168">FRESH CHECK · FICTIONAL BARLEY TRIAL T-3 (60 PLANTS PER PLOT)</text>
-  <rect x="24" y="52" width="572" height="176" rx="9" fill="#ffffff" stroke="#8f98c7" stroke-width="2"/>
-  <text x="44" y="82" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#1e214d">Fictional Wind-Damage Trial T-3 (One sheltered site, one season)</text>
-  <text x="44" y="114" font-family="system-ui,sans-serif" font-size="13" fill="#23283d">• Usual barley plot: <tspan font-weight="800">24 out of 60</tspan> plants stem-damaged</text>
-  <text x="44" y="142" font-family="system-ui,sans-serif" font-size="13" fill="#23283d">• DNA-edited barley E (direct DNA change): <tspan font-weight="800">9 out of 60</tspan> plants stem-damaged</text>
-  <text x="44" y="172" font-family="system-ui,sans-serif" font-size="12.5" fill="#464b6e">Grain yield, soil-insect impact, and multi-site storm performance were not yet tested.</text>
-  <text x="44" y="200" font-family="system-ui,sans-serif" font-size="12" fill="#2e3168">Which evaluation judgement fits Fictional Trial T-3?</text>
-</svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Use the scan buttons after voting to verify T-3&#x27;s 9/60 vs 24/60 drop and untested limits.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Check T-3 counts</button><button class="mini-btn chk-scan-btn" data-scan="1">Check T-3 limits</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the fresh check question silently — watch for the trap option.</li><li class="dim">Show 1, 2 or 3 fingers (or pass) together on 3-2-1.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Fresh check — Fictional Barley Trial T-3 (60 plants per plot, 1 sheltered site): Usual barley = 24/60 stem-damaged; DNA-edited barley E = 9/60 stem-damaged (yield &amp; soil insects untested). Which judgement is strongest?</p>
-      <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1 ·</b> Plant Barley E on every farm now: cutting stem damage from 24/60 to 9/60 proves strong harvest and ecosystem benefits.</div><div class="opt-why">✗ 9/60 still shows damaged stems, and grain yield, exposed storm sites, and soil insects were untested in T-3.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>2 ·</b> Extend multi-site trials: E cut damage (9/60 vs 24/60), yet yield, storms, and insect effects still need checking.</div><div class="opt-why">✓ Correct: cites 9/60 vs 24/60 benefit, notes untested yield/storm/insect limits, and links to harvest/ecosystem values.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3 ·</b> Reject Barley E now because 9 of 60 plants still took damage, proving the direct DNA edit failed across the whole plot.</div><div class="opt-why">✗ Cutting stem damage from 24/60 down to 9/60 shows a real reduction in this trial rather than total failure.</div></button></div>
-      <div class="book-frame"><b>Method depth check:</b> In Barley Trial T-3, why could a farmer care deeply about grain yield per plant even when stem damage dropped from 24/60 to 9/60?</div>
-      <div class="late-tip">↪ Everyone joins this hinge check together, whichever box you reached in My task.</div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-signoff"><div class="newunit">
-<div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit">Cover the follow-up</button></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p>Potato trial • L came from crossing hardy parents. M had a DNA sequence altered directly. In a greenhouse, 18 of 40 usual plants and 6 of 40 M plants had blight. How do the methods for L and M differ?</p><button type="button" id="showB" class="primary">Show part B →</button></div>
-<div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p>Use the figures to give one possible benefit and one limit. Add one next step from your feedback.</p><button type="button" id="respond" class="primary">After feedback →</button></div></div>
-<div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Respond in the same colour, on the same page, or in your usual mode. Show what changed or explain what you kept.</div>
-<p class="cue">Tell an adult privately which step helped. Ask for one change next time. You can point, speak, use your card or pass. Agree how you will check it.</p></div>
-</div></section></main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
+</svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Use this case with We do 2 on your card</h1><div class="source-panel" data-source="0"><p>Unscored practice. Two packs each held 25 bulbs. Nine in the old pack and four in the new pack were crushed. A buyer claims “Damage has stopped.”</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
     <h2 id="aaaModalTitle">Reference</h2>
     <button class="dlg-close" id="aaaModalClose">Close ×</button>
@@ -1054,8 +796,8 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"SCI_LAUNCH_S1_W05_L2","title":"Assessment of breeding and DNA change","world":"Crop Genetics Review Panel","subject":"Science","pathway":"SUMMIT","slot":"Date: ____ · Next","lo":"Compare selective breeding with direct DNA change (GM), link trial figures to a bounded claim, and evaluate a specific crop use.","sc":["Compare selective breeding with direct DNA change (GM), link trial figures to a bounded claim, and evaluate a specific crop use.","I can compare two methods and support a claim with figures.","I can give a decision, a limit and a reason for it."],"rule":"Study the case → Work alone → Keep your first answer → Reply separately","ruleActive":{"0":[0],"1":[0],"2":[0,1,2,3],"3":[0],"4":[1,2,3],"5":[0,1,2,3],"6":[1,2],"7":[0,1,2,3]},"stageTimes":[4,2,4,3,3,16,4,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step unscored rehearsal model for Cases P and Q and evidence-based evaluation\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f5f6fa\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#2e3168\">UNSCORED REHEARSAL · CASES P &amp; Q + CHECK PROTOCOL (STEP 1 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#eceef8\" stroke=\"#2e3168\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">1 · Case P<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Selective breeding<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">2 · Case Q<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Direct DNA change<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">3 · Trial Proof<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Cite numbers & limits<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">4 · Check Rules<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">12m first + 4m reply<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#2e3168\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#2e3168\">Rehearsal principle:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.1\" fill=\"#1c1f33\">Unscored Practice Case P: Growers choose parents with large fruits and breed them -> selective breeding across generations.<\/text>\n<\/svg>","title":"Step 1 · Unscored Case P (Breeding)","caption":"Choose parent plants with desired trait -> breed & select offspring.","rsteps":[0]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step unscored rehearsal model for Cases P and Q and evidence-based evaluation\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f5f6fa\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#2e3168\">UNSCORED REHEARSAL · CASES P &amp; Q + CHECK PROTOCOL (STEP 2 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">1 · Case P<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Selective breeding<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#eceef8\" stroke=\"#2e3168\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">2 · Case Q<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Direct DNA change<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">3 · Trial Proof<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Cite numbers & limits<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">4 · Check Rules<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">12m first + 4m reply<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#2e3168\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#2e3168\">Rehearsal principle:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.1\" fill=\"#1c1f33\">Unscored Practice Case Q: Lab alters a defined DNA sequence directly -> genetic modification (GM), with or without foreign DNA.<\/text>\n<\/svg>","title":"Step 2 · Unscored Case Q (Direct DNA)","caption":"Lab alters or inserts a defined DNA sequence directly (GM).","rsteps":[1]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step unscored rehearsal model for Cases P and Q and evidence-based evaluation\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f5f6fa\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#2e3168\">UNSCORED REHEARSAL · CASES P &amp; Q + CHECK PROTOCOL (STEP 3 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">1 · Case P<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Selective breeding<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">2 · Case Q<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Direct DNA change<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#eceef8\" stroke=\"#2e3168\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">3 · Trial Proof<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Cite numbers & limits<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">4 · Check Rules<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">12m first + 4m reply<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#2e3168\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#2e3168\">Rehearsal principle:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.1\" fill=\"#1c1f33\">Evaluating a fictional trial: Quote exact counts (e.g. diseased out of total), note a concern + limit + value, never overclaim.<\/text>\n<\/svg>","title":"Step 3 · Link figures, limits & values","caption":"Quote exact counts, avoid 'cures all', weigh concern + limit + value.","rsteps":[2]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step unscored rehearsal model for Cases P and Q and evidence-based evaluation\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f5f6fa\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#2e3168\">UNSCORED REHEARSAL · CASES P &amp; Q + CHECK PROTOCOL (STEP 4 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">1 · Case P<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Selective breeding<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">2 · Case Q<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Direct DNA change<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">3 · Trial Proof<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Cite numbers & limits<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#eceef8\" stroke=\"#2e3168\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">4 · Check Rules<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">12m first + 4m reply<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#2e3168\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#2e3168\">Rehearsal principle:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.1\" fill=\"#1c1f33\">Check protocol: Complete fictional Assessment B on your own first (keep first work unchanged), then add separate feedback reply.<\/text>\n<\/svg>","title":"Step 4 · Assessment B protocol","caption":"12m unaided first response on fictional R & S -> 4m feedback & reply.","rsteps":[3]}],"wd1":[{"code":"Card A","text":"Unscored warm-up sort — Card A: 'Growers choose parent plants with thick wind-hardy stems and breed those chosen parents together.' Which group does Card A belong to?","clue":"Ask whether growers are crossing chosen parent organisms or editing DNA molecules directly in a lab.","choices":["1 · Direct DNA change (GM) — because choosing any two parents edits their base sequence directly in a dish","2 · Selective breeding — choosing parents with a desired inherited trait and breeding them","3 · Neither — stem thickness can never be influenced by inherited genes or parent selection"],"ok_idx":1,"why_ok":"Choosing parent organisms with a desired trait and crossing them is the defining process of selective breeding.","why_no":"Selecting parents does not directly edit DNA in a laboratory."},{"code":"Card B","text":"Unscored warm-up sort — Card B: 'Scientists in a laboratory directly alter a defined DNA base sequence inside a plant cell.' Which group does Card B belong to?","clue":"Note whether the DNA sequence itself is modified directly rather than relying on parent crosses.","choices":["1 · Direct DNA change (GM) — directly altering an organism's DNA sequence in a laboratory","2 · Selective breeding — because no DNA from a different species was mentioned","3 · Purely environmental — changing soil water without touching genetic material at all"],"ok_idx":0,"why_ok":"Directly altering a defined DNA sequence in a lab is a direct DNA change (GM/gene editing), even within the same species.","why_no":"Direct DNA editing is not selective breeding, even when foreign-species DNA is not added."},{"code":"Card C","text":"Unscored warm-up sort — Card C: 'A lab team inserts a selected resistance gene directly into a crop plant's genome.' Which group does Card C belong to?","clue":"Check whether a gene is inserted directly into DNA.","choices":["1 · Selective breeding — because all resistance traits only arise by natural field pollination","2 · Direct DNA change (GM) — inserting a selected gene directly alters the plant's DNA","3 · Unrelated to genetics — inserting a gene leaves DNA and inherited traits unchanged"],"ok_idx":1,"why_ok":"Inserting a selected gene directly modifies the organism's DNA (genetic modification / genetic engineering).","why_no":"Laboratory gene insertion is direct DNA modification rather than parent cross-breeding."}],"wd2":[{"code":"Question 1","text":"At Cropweft a one-site trial found damage on twelve of thirty leaves in one plot and five of thirty in another. “The second plot is free of damage everywhere.” Which repair fits?","clue":"Check the remaining damaged leaves and the site count.","choices":["1 · The second plot had no damaged leaves.","2 · All later plots will show seven fewer.","3 · Fewer leaves were damaged in this plot."],"ok_idx":2,"why_ok":"Five damaged leaves remain. The difference is seven here and has not been tested elsewhere.","why_no":"Five damaged leaves disprove a claim of no damage in this plot.","fixed_line":"Fewer leaves were damaged in this plot. Five damaged leaves remain. The difference is seven here and has not been tested elsewhere."},{"code":"Draft 2","text":"Unscored warm-up repair — Provenance slip: 'I will cite this classroom worksheet table as a real published farm study from a university.'","clue":"Keep fictional assessment cases clearly marked as fictional teaching/check data.","choices":["1 · Repair: 'Keep the table marked as fictional assessment data and never invent a real source citation'","2 · Repair: 'Cite the table as a published university farm trial so the evaluation sounds more credible'","3 · Repair: 'Leave out all counts from Q3 because fictional practice tables cannot support any figures'"],"ok_idx":0,"why_ok":"Scientific integrity requires analysing the supplied figures accurately while never fabricating real-world citations.","why_no":"Inventing a university citation fabricates provenance, while dropping the supplied trial figures loses the evidence base.","fixed_line":"Use the fictional trial numbers accurately while keeping clear that the dataset is fictional."},{"code":"Hinge","text":"Unscored approach hinge: When judging whether to extend trials of a DNA-changed crop, which approach earns full evaluation credit?","clue":"Check the four Q4 ingredients: specific trial evidence, a concern, an evidence limit, and a value.","choices":["1 · Declare every DNA change automatically 100% safe everywhere because one small trial looked helpful","2 · Declare every DNA change automatically wrong without reading any numbers from the trial table","3 · Cite the specific trial counts, weigh a concern and an evidence limit, name a value, and give a linked judgement"],"ok_idx":2,"why_ok":"Balanced evaluation links specific evidence (counts), limits, concerns, and values to justify supporting, delaying, or rejecting a use.","why_no":"Sweeping blanket approvals or blanket rejections ignore the specific evidence and limits."}],"chkScans":[{"label":"Check T-3 counts","note":"Barley E had 9/60 stem-damaged vs 24/60 in usual barley (15 fewer damaged plants in one sheltered trial).","svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check Fictional Barley Stem-Damage Trial T-3 comparing Usual Barley 24 out of 60 against DNA-edited Barley E 9 out of 60\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f5f6fa\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#2e3168\">FRESH CHECK · FICTIONAL BARLEY TRIAL T-3 (60 PLANTS PER PLOT)<\/text>\n  <rect x=\"24\" y=\"52\" width=\"572\" height=\"176\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8f98c7\" stroke-width=\"2\"/>\n  <text x=\"44\" y=\"82\" font-family=\"system-ui,sans-serif\" font-size=\"13.5\" font-weight=\"800\" fill=\"#1e214d\">Fictional Wind-Damage Trial T-3 (One sheltered site, one season)<\/text>\n  <text x=\"44\" y=\"114\" font-family=\"system-ui,sans-serif\" font-size=\"13\" fill=\"#23283d\">• Usual barley plot: <tspan font-weight=\"800\">24 out of 60<\/tspan> plants stem-damaged<\/text>\n  <text x=\"44\" y=\"142\" font-family=\"system-ui,sans-serif\" font-size=\"13\" fill=\"#23283d\">• DNA-edited barley E (direct DNA change): <tspan font-weight=\"800\">9 out of 60<\/tspan> plants stem-damaged<\/text>\n  <text x=\"44\" y=\"172\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" fill=\"#464b6e\">Grain yield, soil-insect impact, and multi-site storm performance were not yet tested.<\/text>\n  <text x=\"44\" y=\"200\" font-family=\"system-ui,sans-serif\" font-size=\"12\" fill=\"#2e3168\">Which evaluation judgement fits Fictional Trial T-3?<\/text>\n<\/svg>"},{"label":"Check T-3 limits","note":"Grain yield, non-target soil insects, and exposed storm sites were untested — multi-site trials address these gaps.","svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check Fictional Barley Stem-Damage Trial T-3 comparing Usual Barley 24 out of 60 against DNA-edited Barley E 9 out of 60\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f5f6fa\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#2e3168\">FRESH CHECK · FICTIONAL BARLEY TRIAL T-3 (60 PLANTS PER PLOT)<\/text>\n  <rect x=\"24\" y=\"52\" width=\"572\" height=\"176\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8f98c7\" stroke-width=\"2\"/>\n  <text x=\"44\" y=\"82\" font-family=\"system-ui,sans-serif\" font-size=\"13.5\" font-weight=\"800\" fill=\"#1e214d\">Fictional Wind-Damage Trial T-3 (One sheltered site, one season)<\/text>\n  <text x=\"44\" y=\"114\" font-family=\"system-ui,sans-serif\" font-size=\"13\" fill=\"#23283d\">• Usual barley plot: <tspan font-weight=\"800\">24 out of 60<\/tspan> plants stem-damaged<\/text>\n  <text x=\"44\" y=\"142\" font-family=\"system-ui,sans-serif\" font-size=\"13\" fill=\"#23283d\">• DNA-edited barley E (direct DNA change): <tspan font-weight=\"800\">9 out of 60<\/tspan> plants stem-damaged<\/text>\n  <text x=\"44\" y=\"172\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" fill=\"#464b6e\">Grain yield, soil-insect impact, and multi-site storm performance were not yet tested.<\/text>\n  <text x=\"44\" y=\"200\" font-family=\"system-ui,sans-serif\" font-size=\"12\" fill=\"#2e3168\">Which evaluation judgement fits Fictional Trial T-3?<\/text>\n<\/svg>"}],"deskRef":{"words":[["Selective breeding","Choosing parent organisms with desired inherited traits, breeding them, and selecting offspring."],["DNA","Genetic material inside cells that carries inherited instructions."],["GM (direct DNA change)","Directly altering or inserting a DNA sequence in an organism (genetic modification / engineering)."],["Benefit","A specific useful outcome supported by evidence (e.g. fewer diseased plants in a trial)."],["Limit & value","Limit = what the data cannot yet establish; Value = an ethical/practical priority (e.g. reducing harm, fairness, choice)."]],"sources":["Practise with the first example. Put the example away before the assessment. The new record will open in My task."],"analogy":"Keep the first response and record any help. Use a separate space for the reply to feedback."},"nextStep":{"feedback":[{"label":"Q1–Q2 blurred selective breeding with direct DNA editing","look":"First response shows: q1–q2 blurred selective breeding with direct dna editing.","next":"Separate the two mechanisms: R chooses and breeds parent plants across generations; S alters a DNA sequence directly in a lab.","edit":"Keep your first draft visible and upgrade one line: Separate the two mechanisms: R chooses and breeds parent plants across generations; S alters a DNA sequence directly in a lab.","fresh":"What is the core process difference between Crop R and Crop S?","expected":"R crosses chosen parent plants and selects offspring; S directly alters the plant's DNA sequence in a laboratory."},{"label":"Q3 stated 'Crop S is healthier' without trial figures","look":"First response shows: q3 stated 'crop s is healthier' without trial figures.","next":"Quote both numbers from Fictional Assessment B: 8 out of 50 diseased in Crop S vs 20 out of 50 in usual crop (12 fewer).","edit":"Keep your first draft visible and upgrade one line: Quote both numbers from Fictional Assessment B: 8 out of 50 diseased in Crop S vs 20 out of 50 in usual crop (12 fewer).","fresh":"Which exact numbers in Assessment B support a possible benefit for Crop S?","expected":"8 out of 50 plants had disease in S compared with 20 out of 50 in the usual crop (12 fewer diseased plants)."},{"label":"Q3/Q4 claimed Crop S cures all disease everywhere","look":"First response shows: q3/q4 claimed crop s cures all disease everywhere.","next":"Qualify your claim: 8/50 plants in S still caught the disease, and this fictional 50-plant test covers only one site/disease.","edit":"Keep your first draft visible and upgrade one line: Qualify your claim: 8/50 plants in S still caught the disease, and this fictional 50-plant test covers only one site/disease.","fresh":"Name two things the 50-plant Assessment B table does NOT tell us yet.","expected":"Results across other farm sites/seasons, crop yield/taste, cost to farmers, or effects on surrounding wildlife."},{"label":"Q4 gave an opinion without a limit or named value","look":"First response shows: q4 gave an opinion without a limit or named value.","next":"Add one evidence limit (e.g. long-term yield/ecology untested) AND one value (e.g. reducing crop loss, farmer choice, or safety).","edit":"Keep your first draft visible and upgrade one line: Add one evidence limit (e.g. long-term yield/ecology untested) AND one value (e.g. reducing crop loss, farmer choice, or safety).","fresh":"Why must your first Q1–Q4 response stay intact before adding your feedback revision?","expected":"So marking reflects unaided first understanding while your separate separate reply shows progress from feedback."}],"plus":{"before":"Baseline setup keeps controls matched: Matched 50-plant plots of Usual Crop vs Crop S per site, equal planting density, same watering and disease scoring..","after":"Comparison setup varies ONE factor: Multi-site trial design for Crop S across three contrasting soil/weather regions over two seasons..","question":"What should you observe and compare? (Measure both disease count (/50) AND harvestable yield + non-target pollinator visits across all three sites.)","expected":"Multi-site data tests whether the 8/50 vs 20/50 disease drop holds outside one plot without hidden yield or ecological costs."}}}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"SCI_LAUNCH_S1_W05_L2","title":"Assessment of breeding and DNA change","world":"Crop Genetics Review Panel","subject":"Science","pathway":"SUMMIT","slot":"Date: ____ · Next","lo":"Compare selective breeding with direct DNA change (GM), link trial figures to a bounded claim, and evaluate a specific crop use.","sc":["I can compare two methods and support a claim with figures.","I can give a decision, a limit and a reason for it."],"rule":"Study the case → Work alone → Keep your first answer → Reply separately","ruleActive":{"0":[0],"1":[0],"2":[0,1,2,3],"3":[0],"4":[1,2,3],"5":[0,1,2,3],"6":[1,2],"7":[0,1,2,3]},"stageTimes":[4,2,4,3,3,16,4,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step unscored rehearsal model for Cases P and Q and evidence-based evaluation\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f5f6fa\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#2e3168\">UNSCORED REHEARSAL · CASES P &amp; Q + CHECK PROTOCOL (STEP 1 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#eceef8\" stroke=\"#2e3168\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">1 · Case P<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Selective breeding<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">2 · Case Q<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Direct DNA change<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">3 · Trial Proof<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Cite numbers & limits<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">4 · Check Rules<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">12m first + 4m reply<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#2e3168\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#2e3168\">Rehearsal principle:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.1\" fill=\"#1c1f33\">Unscored Practice Case P: Growers choose parents with large fruits and breed them -> selective breeding across generations.<\/text>\n<\/svg>","title":"Step 1 · Unscored Case P (Breeding)","caption":"Choose parent plants with desired trait -> breed & select offspring.","rsteps":[0]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step unscored rehearsal model for Cases P and Q and evidence-based evaluation\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f5f6fa\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#2e3168\">UNSCORED REHEARSAL · CASES P &amp; Q + CHECK PROTOCOL (STEP 2 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">1 · Case P<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Selective breeding<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#eceef8\" stroke=\"#2e3168\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">2 · Case Q<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Direct DNA change<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">3 · Trial Proof<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Cite numbers & limits<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">4 · Check Rules<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">12m first + 4m reply<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#2e3168\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#2e3168\">Rehearsal principle:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.1\" fill=\"#1c1f33\">Unscored Practice Case Q: Lab alters a defined DNA sequence directly -> genetic modification (GM), with or without foreign DNA.<\/text>\n<\/svg>","title":"Step 2 · Unscored Case Q (Direct DNA)","caption":"Lab alters or inserts a defined DNA sequence directly (GM).","rsteps":[1]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step unscored rehearsal model for Cases P and Q and evidence-based evaluation\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f5f6fa\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#2e3168\">UNSCORED REHEARSAL · CASES P &amp; Q + CHECK PROTOCOL (STEP 3 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">1 · Case P<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Selective breeding<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">2 · Case Q<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Direct DNA change<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#eceef8\" stroke=\"#2e3168\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">3 · Trial Proof<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Cite numbers & limits<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">4 · Check Rules<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">12m first + 4m reply<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#2e3168\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#2e3168\">Rehearsal principle:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.1\" fill=\"#1c1f33\">Evaluating a fictional trial: Quote exact counts (e.g. diseased out of total), note a concern + limit + value, never overclaim.<\/text>\n<\/svg>","title":"Step 3 · Link figures, limits & values","caption":"Quote exact counts, avoid 'cures all', weigh concern + limit + value.","rsteps":[2]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step unscored rehearsal model for Cases P and Q and evidence-based evaluation\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f5f6fa\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#2e3168\">UNSCORED REHEARSAL · CASES P &amp; Q + CHECK PROTOCOL (STEP 4 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">1 · Case P<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Selective breeding<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">2 · Case Q<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Direct DNA change<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c5cae0\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">3 · Trial Proof<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">Cite numbers & limits<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#eceef8\" stroke=\"#2e3168\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e214d\">4 · Check Rules<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#464b6e\">12m first + 4m reply<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#2e3168\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#2e3168\">Rehearsal principle:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.1\" fill=\"#1c1f33\">Check protocol: Complete fictional Assessment B on your own first (keep first work unchanged), then add separate feedback reply.<\/text>\n<\/svg>","title":"Step 4 · Assessment B protocol","caption":"12m unaided first response on fictional R & S -> 4m feedback & reply.","rsteps":[3]}],"deskRef":{"words":[["Selective breeding","Choosing parent organisms with desired inherited traits, breeding them, and selecting offspring."],["DNA","Genetic material inside cells that carries inherited instructions."],["GM (direct DNA change)","Directly altering or inserting a DNA sequence in an organism (genetic modification / engineering)."],["Benefit","A specific useful outcome supported by evidence (e.g. fewer diseased plants in a trial)."],["Limit & value","Limit = what the data cannot yet establish; Value = an ethical/practical priority (e.g. reducing harm, fairness, choice)."]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"Keep the first response and record any help. Use a separate space for the reply to feedback."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["Questions 1 and 2","Question 3","Question 4"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -1122,7 +864,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1188,48 +930,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1258,35 +958,6 @@ document.addEventListener('click', e => {
     return;
   }
 });
-
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
 
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
@@ -1319,76 +990,6 @@ $('idoRevStep').addEventListener('click', () => {
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
   wos.forEach(w => w.classList.toggle('shown', !all));
-});
-
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
 });
 
 // ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
@@ -1459,96 +1060,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Respond in the same colour, on the same page, or in your usual mode.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1561,88 +1130,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function(){
-  const mapCode = {"Card A": "A", "Card B": "B", "Card C": "C"};
-  const stampText = {"Card A": "✓ Selective breeding", "Card B": "✓ Direct DNA change (GM)", "Card C": "✓ Direct DNA change (GM)"};
-  const stampCol = {"Card A": "#1b6e49", "Card B": "#1b6e49", "Card C": "#1b6e49"};
-  const stampBg = {"Card A": "#e6f5ed", "Card B": "#e6f5ed", "Card C": "#e6f5ed"};
-  window.__aaaOnWeDoSolve = function(g, idx, optIdx, item){
-    if (g === 'wd1'){
-      const k = mapCode[item.code];
-      const st = document.getElementById('gen5-st-' + k);
-      const bx = document.getElementById('gen5-box-' + k);
-      if (st){ st.textContent = stampText[item.code]; st.setAttribute('fill', stampCol[item.code]); }
-      if (bx){ bx.setAttribute('fill', stampBg[item.code]); bx.setAttribute('stroke', stampCol[item.code]); }
-    }
-
-  };
-  window.__aaaOnFix = function(g, idx, item){
-
-  };
-  window.__aaaOnReset = function(){
-    ["A", "B", "C"].forEach(function(k){
-      const st = document.getElementById('gen5-st-' + k);
-      const bx = document.getElementById('gen5-box-' + k);
-      if (st){ st.textContent = 'Pending verdict…'; st.setAttribute('fill', '#485866'); }
-      if (bx){ bx.setAttribute('fill', '#ffffff'); bx.setAttribute('stroke', '#8a96a3'); }
-    });
-
-  };
-})();
-
-(function () {
-  const changed = ["wd2"];
-  const previousSolve = window.__aaaOnWeDoSolve;
-  const previousFix = window.__aaaOnFix;
-  const previousReset = window.__aaaOnReset;
-  function showRecord(group, index) {
-    const board = document.getElementById(group + 'Svg');
-    board.querySelectorAll('[data-wd-source]').forEach(view => {
-      view.style.display = Number(view.dataset.wdSource) === index ? 'inline' : 'none';
-    });
-  }
-  window.__aaaOnWeDoSolve = function (group, index, option, item) {
-    if (!changed.includes(group)) {
-      if (previousSolve) previousSolve(group, index, option, item);
-      return;
-    }
-    const cards = Array.from(document.querySelectorAll('[id^="wdi-' + group + '-"]'));
-    const next = cards.findIndex(card => card.classList.contains('active'));
-    showRecord(group, next < 0 ? index : next);
-    const caption = document.getElementById(group + 'Cap');
-    caption.textContent = next < 0 ? 'All decisions checked.' : 'Source for question ' + (next + 1) + '.';
-  };
-  window.__aaaOnFix = function (group, index, item) {
-    if (!changed.includes(group) && previousFix) previousFix(group, index, item);
-  };
-  window.__aaaOnReset = function () {
-    if (previousReset) previousReset();
-    changed.forEach(group => {
-      showRecord(group, 0);
-      document.getElementById(group + 'Cap').textContent = 'Read the record for the active question.';
-    });
-  };
-})();
-</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1677,7 +1168,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1794,185 +1285,4 @@ setInterval(pace, 15000);
 stageChanged();
 window.addEventListener('load', function(){ later(); });
 })();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
-})();
-
-(function(){
- const $=k=>document.getElementById(k);
- const all=s=>Array.from(document.querySelectorAll(s));
- const startArt=$('chkSvg').innerHTML,startNote=$('chkScanNote').textContent;
- $('useMore').addEventListener('click',()=>{
-   if(!$('extraHinge').hidden)$('extraHinge').scrollIntoView({block:'start'});
- });
- function mirror(cb,n){
-   let top=document.querySelector('#loDrawer [data-sc="'+n+'"]');
-   if(top.checked!==cb.checked){top.checked=cb.checked;top.dispatchEvent(new Event('change'));}
-   all('.privateTick[data-tick="'+n+'"]').forEach(x=>{x.checked=cb.checked});
- }
- all('.privateTick').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.tick)));
- all('#loDrawer [data-sc]').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.sc)));
- $('clearAll').addEventListener('click',()=>{
-   $('chkSvg').innerHTML=startArt;$('chkScanNote').textContent=startNote;
-   all('.chk-scan-btn, .wd-clue-btn, #arrClueBtn, #arrPlusBtn, #idoAnalogyBtn, #idoPenBtn, #wd1PenBtn, #parToggleBtn').forEach(x=>x.classList.remove('on'));
-   all('details').forEach(d=>d.open=false);
-   all('.catch-card').forEach(c=>{const b=c.querySelector('.tkaf-open');if(b){b.textContent='Open';c.classList.add('tkaf-shut')}});
-   $('parRevBtn').textContent='Reveal parallel check';
-   $('useMore').setAttribute('aria-expanded','false');
-   all('.source,.card').forEach(n=>n.scrollTop=0);
- });
-})();
-</script><dialog class="noprint" id="minute" aria-labelledby="mqask" data-mode="both" data-detail="Show where you will record a difference and the evidence for it.">
-<div class="mqback"><strong><small>First minute</small><span>Assessment of breeding and DNA change</span></strong><button type="button" id="mqclose">Open board →</button></div>
-<div class="mqbody">
-<div class="mqleft"><svg viewBox="0 0 230 164" aria-hidden="true" stroke="#153c4b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="114" cy="146" rx="94" ry="9" fill="#bddccd" stroke="none"/><path d="M67 32h54v13h-7v35l30 48q5 14-8 15H53q-15 0-9-14l31-49V45h-8z" fill="#fffdf3"/><path d="M63 103q18-11 35 0t28 0l17 26q5 13-7 14H53q-15 0-9-14z" fill="#4cae97"/><path d="M76 45h38m-15 15h14m-14 12h14M76 118h10" fill="none"/><circle cx="147" cy="70" r="38" fill="#9fc5ec"/><path d="M174 98l29 30q6 12-6 12l-32-35" fill="#153c4b"/><circle cx="147" cy="70" r="28" fill="#fffdf3"/><circle cx="140" cy="75" r="9" fill="#ffcb69"/><circle cx="158" cy="61" r="5" fill="#ed9876"/></svg><small>Science · Week 5</small><strong>A private start</strong><p>Keep the assessment covered. Work on your own.</p></div>
-<div class="mqwork"><div class="mqkind">Two possible answers</div><h2 tabindex="-1" autofocus id="mqask">A fresh assessment asks for a comparison. Which layout will keep both cases clear?</h2>
-<div class="mqoptions"><button type="button" class="mqoption" data-slot="a" aria-pressed="false"><span class="mqletter" aria-hidden="true">A</span><span>Two labelled columns</span></button><button type="button" class="mqoption" data-slot="b" aria-pressed="false"><span class="mqletter" aria-hidden="true">B</span><span>Two linked sentences</span></button></div>
-<p hidden class="mqhint" id="mqhint">Use the same comparison point for both cases. Leave the answers blank.</p><p role="status" aria-live="polite" class="mqfeed" id="mqfeed" hidden></p>
-<div class="mqcontrols"><button type="button" id="mqclue" aria-expanded="false" aria-controls="mqhint">Clue</button><button type="button" id="mqundo" hidden>Undo</button><button type="button" id="mqagain" hidden>Start again</button><button type="button" class="mqnext" id="mqnext">Open board →</button></div>
-</div></div></dialog>
-<script>(function () {
-'use strict';
-const el = id => document.getElementById(id);
-const dialog = el('minute');
-if (!dialog || typeof dialog.showModal !== 'function') {
-  el('mstart').hidden=true;
-  el('mtools').hidden=true;
-  el('mqbar').classList.remove('mcollapsed');
-  return;
-}
-const mode = dialog.dataset.mode;
-const buttons = Array.from(dialog.querySelectorAll('.mqoption'));
-const feed = el('mqfeed'), hint = el('mqhint'), clue=el('mqclue'), undo=el('mqundo'), next=el('mqnext');
-const again=el('mqagain');
-const selected=[];
-const label = b => b.querySelector('.mqletter');
-const done = dialog.dataset.detail;
-const mark = (b,on) => b.setAttribute('aria-pressed',String(on));
-function reveal(node) {
- if (node.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom-10) node.scrollIntoView({block:'nearest'});
-}
-function say(text, retry){
- feed.hidden=!text;
- feed.dataset.ask=retry?'yes':'no';
- feed.textContent=text;
- if(text)reveal(feed);
-}
-function sequence(){
- buttons.forEach((b)=>{
-   const i=selected.indexOf(b);
-   label(b).textContent= i===-1?'·':String(i+1);
-   mark(b,i!==-1);
-   b.setAttribute('aria-label',(i===-1?'Choose ':('Step '+(i+1)+'. '))+b.lastElementChild.textContent);
- });
- undo.disabled=selected.length===0;
- if(selected.length===buttons.length){
-   const correct=selected.every((b,i)=>Number(b.dataset.slot)===i);
-   if(correct){
-    const focused=document.activeElement;
-    selected.forEach(b=>b.parentElement.append(b));
-    if(buttons.includes(focused))focused.focus({preventScroll:true});
-    say(done);
-   }
-   else {
-    const same = selected.findIndex((b,i)=>Number(b.dataset.slot)!==i);
-    say((same>0?'Keep the first step. Check what comes next. ':'Look again at which step comes first. ')+hint.textContent+' Undo a step or start again.',true);
-   }
- } else { say(''); }
-}
-function toggleClue(on) {
- hint.hidden=!on; clue.setAttribute('aria-expanded',String(on));
- clue.textContent=on?'Hide clue':'Clue';
- if(on)reveal(hint);
-}
-function clear() {
- selected.length=0;
- toggleClue(false);
- if(mode==='order'){buttons.forEach(b=>b.parentElement.append(b));sequence();}
- else { buttons.forEach(b=>mark(b,false)); say(''); }
- if(mode==='do')next.textContent='Check my idea';
-}
-function open(){
- if(dialog.open)return;
- clear();dialog.showModal();dialog.scrollTop=0;
-}
-el('mstart').onclick=open;
-el('mqclose').onclick=()=>dialog.close();
-dialog.addEventListener('close',()=>{clear();});
-dialog.addEventListener('keydown',e=>e.stopPropagation());
-clue.onclick=()=>toggleClue(hint.hidden);
-buttons.forEach(b=>{
- b.onclick=function(){
-   if(mode==='order'){
-    if(selected.includes(b))selected.splice(selected.indexOf(b));
-    else selected.push(b);
-    sequence();
-   } else {
-    buttons.forEach(x=>mark(x,x===b));
-    if(mode==='both' || b.dataset.slot===mode)say(done);
-    else {toggleClue(false);say(hint.textContent+' Take another look.',true);}
-   }
- };
-});
-undo.onclick=()=>{selected.pop();sequence();};
-again.onclick=()=>{clear();buttons[0]?.focus({preventScroll:true});dialog.scrollTop=0;};
-next.onclick=()=>{
- if(mode==='do' && feed.hidden) {say(done);next.textContent='Open board →';reveal(next);return;}
- dialog.close();
-};
-el('mtools').onclick=()=>{
- const off=el('mqbar').classList.toggle('mcollapsed');
- el('mtools').setAttribute('aria-expanded',String(!off));
- el('mtools').textContent=off?'Tools':'Hide tools';
-};
-el('clearAll')?.addEventListener('click',clear);
-if(location.hash==='#first-minute')open();
-})();</script>
-</body></html>
+</script></body></html>

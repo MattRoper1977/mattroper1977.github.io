@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>Spring 1 · Get to work on time</title>
+<style>
+*{box-sizing:border-box}body{background:#edf3f4;color:#142d40;margin:0;font:16px/1.43 system-ui,sans-serif}main{max-width:910px;margin:auto;padding:20px 14px 48px}a{color:#075e59;font-weight:700}button,select,input,textarea{font:inherit;color:inherit;min-width:0;max-width:100%;border:1px solid #819ca5;border-radius:9px;background:white;padding:.58em}button{cursor:pointer;font-weight:670;padding:.65em 1em}button.primary{color:white;background:#075d55;border-color:#075d55}button:hover{box-shadow:0 0 0 2px #50b9a5}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d78820}button:disabled{opacity:.5;cursor:default}
+.panel,article{padding:clamp(15px,3vw,32px);border-radius:20px;background:white;border:1px solid #c9d8dd;margin:14px auto;box-shadow:0 6px 16px #0e3d4d0b}h1,h2,h3,p,ol,ul{margin:0}h1{font-size:clamp(1.52rem,4vw,2.1rem);line-height:1.16;letter-spacing:-.035em;margin:.32em 0}h2{font-size:1.2em}h3{font-size:1.05em;color:#104b5c}p+p,ul+p{margin-top:.35em}small,.muted{color:#445d70;font-size:.92em}.eyebrow{color:#08625c;font-size:.84em;font-weight:800;letter-spacing:.055em;text-transform:uppercase}.row,.actions,.tags{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}.row label{display:grid;font-size:.91em;gap:4px;flex:1 1 155px;font-weight:bold}.tags label{padding:5px 9px;background:#eef6f6;border-radius:8px}input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:#08625c}details{margin:13px 0;border-block:1px solid #d3e0e3;padding:11px 0}summary{cursor:pointer;font-weight:700;color:#0a5453}
+#notice{color:#863e16;font-weight:650}#printArea{overflow-wrap:anywhere}#nextbar{justify-content:space-between;position:sticky;bottom:5px;background:#e5eeef;border-radius:12px;padding:6px;z-index:2}
+article{max-width:820px;line-height:1.42;position:relative;font-size:17px}article.large{font-size:21px}article.cream{background:#fff8e6}article h2{font-size:1.38em;line-height:1.16;margin:.38em 0}article svg{max-width:100%;height:auto;display:block;margin:.4em auto;max-height:255px}
+article header{border-bottom:2px solid #185a66;padding-bottom:.6em}article .rowline{display:flex;align-items:center;gap:10px;font-size:.93em;flex-wrap:wrap}article .rowline svg{width:23px;height:23px;margin:0;flex-shrink:0}
+.block{padding:.72em 0;break-inside:avoid-page}.block+.block{border-top:1px solid #c0d3db}.block h3{margin-bottom:.28em}.number{display:inline-block;background:#e6f2f1;color:#0e514f;border-radius:6px;padding:.12em .5em;margin-right:.5em}
+.hint{border-left:3px solid #2d8477;margin:.42em 0;padding:.24em .72em;background:#f1f8f7}
+.choice{display:block;border-left:2px solid #bed2d9;padding-left:.56em;margin:.23em 0}.note{font-size:.92em;color:#25495d}
+.write{height:1.4em;border-bottom:1px dotted #758995;margin:3px 0}.checks{line-height:1.5}article fieldset{margin:.6em 0 0;border:1px solid #b3cbd4;border-radius:9px;padding:.42em .75em;font-size:.93em}legend{font-weight:700}
+#queue>div{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d4e2e5;padding:5px}#queue button{font-size:.84rem;padding:.4em .7em}
+[hidden]{display:none!important}#mode{background:#133746;color:white;border:none;border-radius:10px;padding:12px}#mode a{color:white}
+@media screen and (min-width:760px){.bigSource svg{max-height:304px}}
+@media screen and (max-width:560px){.row label{flex-basis:120px}.row select{width:100%}.block svg{width:100%;max-height:none}.actions button{flex-grow:1}#nextbar{gap:5px}#nextbar button{padding:.6em}main{padding:10px}}
+@page{size:A4;margin:11mm 12mm}
+@media print{
+ body,main,#printArea{background:white;padding:0;margin:0;max-width:none}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ main>:not(#printArea),.noprint{display:none!important}article,article.large{font-family:Arial,sans-serif;color:#102639;border:none;box-shadow:none;max-width:none;margin:0;padding:0;border-radius:0;line-height:1.24;font-size:11.6pt}
+ article.large{font-size:15.5pt;line-height:1.31}article+article{break-before:page}
+ .block{padding:.42em 0}article .newleaf{break-before:page}article .record{break-before:avoid-page}article header{padding-bottom:.35em}article .pageHint{display:block;font-weight:bold;color:#175850;font-size:.82em;letter-spacing:.05em;margin-bottom:.4em}article h2{font-size:1.22em}article .block svg{max-height:44mm}article.large .block svg{max-height:65mm}
+ .block h3{break-after:avoid}article header{break-inside:avoid;break-after:avoid-page}.write{height:1.25em}.hint{padding:.15em .55em}article .block[hidden]{display:block!important}
+ .staffPage{height:272mm;break-before:page;font-family:Arial,sans-serif}
+}
+@media screen{.pageHint{display:none}}
+
+</style>
+</head>
+<body>
+<main>
+<div id="mode">Teacher preparation · Keep off the projector &nbsp; <a href="./">Back to board</a></div>
+<section class="panel" id="controls">
+<div class="eyebrow">Spring 1 · Teacher copy</div>
+
+<h1 id="title"></h1>
+<p id="goal"></p>
+<p class="muted">Allocate one card. Print it for the book or support folder. Fold the later sections under until needed.</p>
+<div class="row">
+<label>Pupil number<select id="num"></select></label>
+<label>Card<select id="card"><option value="">Select a card</option><option value="0">Supported · blue circle</option><option value="1">Guided · orange square</option><option value="2">Independent · purple plus</option><option value="3">Missed lesson · green hexagon</option></select></label>
+<label>Lesson date<input id="date" type="date"></label>
+</div>
+<div class="row">
+<label>Show it as<select id="way"></select></label>
+<label>Focus for this pupil<select id="focus"></select></label>
+</div>
+<details id="access"><summary>Access and print settings</summary>
+<div class="tags" id="tags"></div>
+<button type="button" id="apply">Use this pupil’s settings on this device</button><p class="muted">Optional. Uses matching access tags and suggests a focus from the saved target in this browser. Check both before printing. No details are sent or saved.</p><p id="result" role="status"></p>
+</details>
+
+<div class="actions"><button class="primary" type="button" id="print">Print this card</button><button type="button" id="preview">Preview one step</button></div>
+<div id="notice" role="status"></div>
+</section>
+
+<section id="printArea"></section>
+<div id="nextbar" hidden class="actions"><button id="back">← Back</button><strong id="position"></strong><button id="next">Next →</button></div>
+<noscript>Enable scripts to prepare and print one card.</noscript>
+</main>
+<script type="application/json" id="materials">{"CAREERS_BUILD_S1_W02":{"code":"CAREERS_BUILD_S1_W02","week":2,"title":"Get to work on time","subject":"Careers","path":"BASE","goal":"I can work back from a shift to find when to leave.","sc":["I can find a bus and a time to leave. Both walks fit.","I can show where to wait and gave work my new arrival time."],"words":[["deadline","the time something must happen by"],["route","the way from one point to another"],["delay","extra waiting or travel time"]],"arr":"Which time tells a worker when they must be ready?","choice":"Which time tells a worker when they must be ready? A · The duty start time B · The time a bus departs C · The time a gate opens","clue":"Look for the time attached to starting work.","starter":["Read the slip in words Which time should the worker use as the deadline at the desk? Two notices: The key desk opens at 10:00. A worker must be there by 09:55. The inside walk from the gate takes 4 minutes.",["A · 10:00 at desk","B · 09:51 at desk","C · 09:55 at desk"]],"frames":["I chose ___ because ___.","The detail that matters is…","Give your choice and the reason."],"model":"I need to be at the desk by 10. A five-minute walk means reaching the gate by 9:55.","we":["What is the latest time at the main door? Clock strip: A helper must be inside by 12:15. The path from the main door takes seven minutes.",["12:08 at door","12:15 at door","12:22 at door"]],"we2":["A shift starts at 10:00. Bus A gets to the gate at 09:50. Bus B gets there at 09:57. The walk to the desk takes 5 minutes.",[]],"source":["Shift card · B must be at the duty desk by 09:40. The meeting point is six minutes on foot from the staffed stop. Walk five minutes from the bus to the duty desk. Take a pass and the duty contact card.","Bus board · Leaves stop 09:20, reaches gate 09:44. Leaves stop 08:55, reaches gate 09:15. Leaves stop 09:10, reaches gate 09:30.","Change slip · After B reaches the staffed stop, the bus B picked is delayed by 12 minutes. Its arrival moves by 12 minutes too. The duty lead takes updates at work."],"main":[["Choose the service","Move a bus strip next to the shift. Allow for the walk from the gate. Keep the latest bus that fits."],["Set the leaving clock","Start at the chosen bus time. Move the clock back for the first walk. Add what B takes."],["Deal with the delay","Use the change slip. Point to a safe place to wait. Give the duty lead the new desk time."]],"help":[["Bus ___ to ___. Desk at ___. · Example from practice — A clinic bus reaches its gate at 13:10. A three-minute walk puts the visitor at the desk at 13:13.","Leave at ___. Carry ___.","The bus is ___. B will reach the desk at ___."],["Does reaching the gate mean B is at the desk?","Which part happens before the bus leaves?","Which time will the duty lead need?"]],"deep":"Move the delay back by one minute at a time. At what delay would the worker just reach the desk on time?","ways":["Sketch a clock and mark the route ends.","Draw the trip in four frames with times.","Trace the route while an adult records the times."],"check":["Read the slip in words When is the latest safe leaving time on this plan? Trip slip: The shift begins at 13:30. It takes 12 minutes to reach the building and 3 more minutes to the linen counter.",["1 · 13:18 leave","2 · 13:15 leave","3 · 13:27 leave"]],"exit":["A loading desk expects a helper at 08:50. The van drops them at the gate at 08:38. The gate-to-desk walk takes eight minutes. How much time is spare?","A notice then adds six minutes to the van trip. What desk time should the helper report, and where can they check the notice?"],"short":["I need to be at the desk by 10. A five-minute walk means reaching the gate by 9:55.","The walk now takes ten minutes. Work back again.","A desk slot is 11:30. The gate is five minutes away. A bus ride takes 20 minutes. Find the latest bus start.","Count back both parts.","Try five extra minutes of travel. What needs to change?","Check the real bus strips and change slip. Flag any delay to the lead."],"exam":false,"stFig":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 650 116\" role=\"img\" aria-label=\"Key desk · source records\"><title>Key desk · source records</title><rect x=\"1\" y=\"1\" width=\"648\" height=\"114\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"></rect><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Key desk · source records</text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"></rect><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Two notices</text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The key desk opens at 10:00. A worker must be there by 09:55. The</text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">inside walk from the gate takes 4 minutes.</text></svg>","checkFig":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 650 116\" role=\"img\" aria-label=\"Linen counter · source records\"><title>Linen counter · source records</title><rect x=\"1\" y=\"1\" width=\"648\" height=\"114\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"></rect><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Linen counter · source records</text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"></rect><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Trip slip</text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The shift begins at 13:30. It takes 12 minutes to reach the</text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">building and 3 more minutes to the linen counter.</text></svg>","mainFig":"","endFig":""}}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
+const DB=JSON.parse($('materials').textContent);
+let L=Object.values(DB)[0],step=0;
+const tags={large:'Large print',words:'Word bank',frame:'Sentence stems',now:'Now and next',space:'Extra space',cream:'Cream paper',read:'Read aloud',time:'Extra time',pause:'Quiet pause'};
+const goals=['Use evidence','Start independently','Explain a reason','Speak or sign','Read key words','Work in order','Check my work','Take a calm pause','Use a measurement','Work with a partner'];
+const prompts=['Which detail in the source supports your decision?','What is the first move you can make without a reminder?','Why does your detail support that choice?','How would you explain your choice in one short phrase?','Which key word tells you what matters here?','What comes next and how do you know?','What did you check before keeping or changing your first try?','Which step will you return to after your pause?','What does the number or measurement tell you?','Which detail did your partner notice and what do you think?'];
+const option=(v,t)=>'<option value="'+v+'">'+esc(t)+'</option>';
+const setTags=names=>Object.keys(tags).forEach(k=>$('t_'+k).checked=names.includes(k));
+$('tags').innerHTML=Object.entries(tags).map(([k,v])=>'<label><input type="checkbox" id="t_'+k+'"> '+v+'</label>').join('');
+$('num').innerHTML=option('','Blank')+Array.from({length:20},(_,i)=>option(i+1,'Pupil '+(i+1))).join('');
+$('focus').innerHTML=goals.map((x,i)=>option(i,x)).join('');
+function setLesson(lesson){
+ L=lesson;$('title').textContent=L.title;$('goal').textContent=L.goal;
+ $('way').innerHTML=option('','Tick by hand')+L.ways.map((x,i)=>option(i,x)).join('');
+ $('card').value='';$('num').value='';$('focus').value=0;setTags([]);clearPreview();
+}
+function pick(){
+ return {n:$('num').value,r:$('card').value,w:$('way').value,f:Number($('focus').value),date:$('date').value,tags:Object.keys(tags).filter(k=>$('t_'+k).checked)};
+}
+function ready(a){
+ if(a.r===''){$('notice').textContent='Select the card privately before printing.';$('card').focus();return false}
+ $('notice').textContent='';return true
+}
+function mark(i){return '<svg viewBox="0 0 24 24" aria-label="Card marker">'+['<circle fill="#165bba" cx="12" cy="12" r="10"/>','<rect fill="#db6818" x="2" y="2" width="20" height="20"/>','<path fill="#753cac" d="M9 1h6v8h8v6h-8v8H9v-8H1V9h8z"/>','<path fill="#147642" d="M1 12 6 2h12l5 10-5 10H6z"/>'][i]+'</svg>'}
+function render(a){
+ const r=+a.r,s=r===0,g=r===1,open=r===2,miss=r===3,has=k=>a.tags.includes(k);
+ const p=x=>x?'<p>'+esc(x)+'</p>':'',hint=x=>x?'<p class="hint">'+esc(x)+'</p>':'';
+ const line='<div class="write"></div>',lines=line+(has('space')?line:'');
+ const q=(set,pic='')=>pic+p(set[0])+set[1].map(t=>'<span class="choice">'+esc(t)+'</span>').join('');
+ const show='<fieldset><legend>Show it as (your teacher ticks one)</legend>'+L.ways.map((x,i)=>'<div>'+(a.w===String(i)?'☑ ':'☐ ')+esc(x)+'</div>').join('')+'</fieldset>';
+ const leaf=t=>!miss&&['We do · Use the shared example','My task · Source','Check · Use this fresh case'].includes(t);
+ const tag='<div class="pageHint">'+markText()+'</div>';
+ function markText(){return esc(L.title)+(a.n?' · Pupil '+esc(a.n):'')+' · '+(a.date?esc(a.date.split('-').reverse().join('/')):'Date ____________')}
+ let b=[],add=(title,body)=>b.push('<section class="block'+(leaf(title)?' newleaf':'')+(title==='Keep this card'?' record':'')+'">'+(leaf(title)?tag:'')+'<h3><span class="number">'+(b.length+1)+'</span>'+esc(title)+'</h3>'+body+'</section>');
+ const header='<header><div class="rowline">'+mark(r)+'<b>'+esc(L.subject)+' · '+esc(L.path)+' · Spring 1 · Week '+L.week+'</b> '+(a.n?'Pupil '+esc(a.n)+' · ':'')+'Date '+(a.date?esc(a.date.split('-').reverse().join('/')):'____________')+'</div><h2>'+esc(L.title)+'</h2>'+p(L.goal)+show+'</header>';
+ const support=has('read')?'Your reader can read the words aloud. ':'';
+ const pace=(has('time')?'Use your agreed extra time. ':'')+(has('pause')?'Pause quietly, then return to the same step.':'');
+ const bank=L.words.map(([word,meaning])=>'<p><b>'+esc(word)+'</b> · '+esc(meaning)+'</p>').join('');
+ const target=prompts[a.f];
+ if(miss){
+  const names=['Watch the model','Together','Your turn','Build on it','Test your idea','Back to the task'];
+  L.short.forEach((x,i)=>add(names[i],p(x)+(i===0?hint(support+pace):lines)));
+  add('Rejoin the class',p(L.exam?'Put this practice away before the timed task.':'Use the same move on step 1 of your task card.')+p('☐ I can start the first step.')+p(target));
+ }else{
+  add('Arrival · Start on your own',p(s?L.choice:L.arr)+(g?hint(L.clue):'')+(open?p('Give a reason for your first idea.'):'')+hint(support+pace)+lines);
+  add('Starter · Keep your first idea',q(L.starter,L.stFig)+(open?p(L.frames[r]):hint(L.frames[r]))+(s?hint('I choose ___ because I noticed ___.'):g?hint('My first clue was …'):'')+lines);
+  add('I do · Watch the model',p('Follow one move at a time. Notice the detail that changes the decision.')+((s||has('frame'))?hint('Worked example · '+L.model):''));
+  add('We do · Use the shared example',((s||has('words'))?bank:'')+q(L.we)+(s?hint('Match a detail on the board. My choice is ___ because ___ .'):g?hint('The detail that helped me decide was …'):p('Use the source to rule out the closest alternative.'))+lines);
+  add('We do 2 · Try the next case',q(L.we2)+(s?hint('The detail is ___. It tells me ___.'):g?hint('I would … because …'):p('Defend your decision using the case.'))+lines+p('☐ I checked my first idea against the example.'));
+  add('My task · Source',L.mainFig+L.source.map(p).join('')+hint(L.exam?'Work alone for 12 minutes. Keep your first attempt. Use only agreed access help.':'Keep the first try in your book or agreed format. Use the move you practised together.'));
+  L.main.forEach(([title,doIt],i)=>{
+   const supportLine=L.exam?'':s?(L.help[0][i]||['First I notice ___ . That tells me ___ .','The detail ___ supports ___ .','My decision is ___ because ___ .'][i]):g?(L.help[1][i]||['Start with the detail that …','The evidence suggests …','I decided to … because …'][i]):'';
+   add('My task '+(i+1)+' · '+title,p(doIt)+hint(supportLine)+(has('frame')&&!L.exam&&!s?hint('I used ___ to decide ___ .'):'')+lines+p(['☐ I checked the first step.','☐ I checked the detail I used.','☐ I kept my own first try.'][i]));
+  });
+  if(open)add(L.exam?'After marking only':'Deepen the same work',p(L.deep)+lines);
+  add('Check · Use this fresh case',q(L.check,L.checkFig)+(s?hint('I chose ___ . The clue was ___ .'):g?hint('My evidence for this is …'):p('Explain which detail settles the decision.'))+lines+p(target));
+  add('Exit · A',L.endFig+p(L.exit[0])+(s?hint('I notice ___ . I think ___ .'):g?hint('From this case I can tell …'):'')+lines);
+  add('Exit · B',p(L.exit[1])+(s?hint('I would ___ because ___ .'):g?hint('The strongest reason is …'):'')+lines);
+  add('My evidence',L.sc.map(x=>p('☐ '+x)).join('')+p('You did __________ independently. Next, __________.')+p('Keep your first try. Respond in the same colour, on the same page, or usual mode.')+lines+p('Optional · Red / Amber / Green or pass. Tell an adult privately.'));
+ }
+ add('Keep this card',p('☐ Kept in folder    ☐ In book    ☐ I worked independently')+p('WS · Help I used ____________________________'));
+ return '<article class="'+(has('large')?'large ':'')+(has('cream')?'cream':'')+'">'+header+b.map((html,i)=>has('now')?html.replace('</section>','<p class="note">Next · '+esc(i===b.length-1?'Put this card away':b[i+1].split('</span>')[1].split('</h3>')[0])+'</p></section>'):html).join('')+'</article>';
+}
+function clearPreview(){$('printArea').replaceChildren();$('notice').textContent='';$('nextbar').hidden=true}
+function show(i){
+ const blocks=Array.from($('printArea').querySelectorAll('.block'));
+ if(!blocks.length)return;
+ step=Math.max(0,Math.min(i,blocks.length-1));blocks.forEach((b,j)=>b.hidden=step!==j);
+ $('position').textContent=(step+1)+' / '+blocks.length;$('nextbar').hidden=false;
+ $('back').disabled=step===0;$('next').disabled=step===blocks.length-1;
+ $('printArea').scrollIntoView({block:'start'});
+}
+$('controls').addEventListener('change',clearPreview);
+$('back').onclick=()=>show(step-1);$('next').onclick=()=>show(step+1);
+$('preview').onclick=()=>{const a=pick();if(ready(a)){$('printArea').innerHTML=render(a);show(0)}};
+function send(html){clearPreview();$('printArea').innerHTML=html;window.print()}
+window.addEventListener('afterprint',clearPreview);
+$('print').onclick=()=>{const a=pick();if(ready(a))send(render(a))};
+setLesson(L);
+$('apply').onclick=()=>{
+ const n=$('num').value;
+ if(!n){$('result').textContent='Enter the pupil number first.';return}
+ try{
+  const tags=JSON.parse(localStorage.getItem('mbm_pupil_profile_v1')||'{}')?.pupils?.[n]?.adapt;
+  const target=JSON.parse(localStorage.getItem('mbm_iedp_targets_v1')||'{}')?.[n];
+  const text=Array.isArray(tags)?tags.filter(t=>typeof t==='string').join(' ').toLowerCase():'';
+  const matches={large:/large print|enlarged|bigger text/,words:/word bank|vocab/,now:/one (task|step|thing)|now and next|chunk|visual steps|checklist/,space:/space|spacing/,cream:/cream|tint|coloured paper/,frame:/sentence|writing frame/,time:/extra time/,read:/reader|read aloud/,pause:/break|calm/};
+  const active=Object.keys(matches).filter(k=>matches[k].test(text));
+  const focus=typeof target==='string'?[ /evidence|detail|source/i,/start|initiat|independen/i,/justify|reason|explain/i,/verbal|communicat|speak/i,/read|vocab|word/i,/sequence|instruction/i,/check|review|proof/i,/regulat|calm|break/i,/calculat|number|measure/i,/partner|peer|turn.taking/i ].findIndex(r=>r.test(target)):-1;
+  if(active.length)setTags(active);
+  if(focus>=0)$('focus').value=String(focus);
+  clearPreview();
+  $('result').textContent=(active.length?'Review the selected print settings. ':'No matching print settings. ')+(focus<0?'Set the focus yourself.':'Check the suggested focus against the current plan.');
+ }catch(e){$('result').textContent='Local settings unavailable. Use the manual controls.'}
+};
+$('num').addEventListener('change',()=>{setTags([]);$('result').textContent='';$('focus').value='0';$('card').value='';$('way').value=''});
+
+</script>
+</body>
+</html>

@@ -611,7 +611,40 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 }
 @media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
 @media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
-@media print{#minute,.mtools,.mstart{display:none!important}}</style></head>
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -621,18 +654,16 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <span class="ttl">Assessment of evidence and review</span>
     <span class="meta">Science · SUMMIT · Spring 1 · Week 5</span>
   </div>
-  <button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
   <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
   <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Type on this display">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Public lesson setup and where to find the full notes privately">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -669,125 +700,26 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <button><span>7 · Check</span><small>32–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
 <div id="goalline"><b>Goal</b>Use the trial results to judge a claim. Keep your first score and show a separate response to feedback.</div>
-<div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>Use the trial results to judge a claim. Keep your first score and show a separate response to feedback.</span></label><label><input type="checkbox" data-sc="1"><span>I can compare group results and judge how far a claim goes.</span></label><label><input type="checkbox" data-sc="2"><span>I can keep my first work and use feedback to plan one next step.</span></label></div></div>
+<div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>I can compare group results and judge how far a claim goes.</span></label><label><input type="checkbox" data-sc="2"><span>I can keep my first work and use feedback to plan one next step.</span></label></div></div>
 <div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board"><span class="rr-tag">Board rule</span><div class="rr-steps"><span class="rr-step" data-rstep="0">Study the case</span> → <span class="rr-step" data-rstep="1">Work alone</span> → <span class="rr-step" data-rstep="2">Keep your first answer</span> → <span class="rr-step" data-rstep="3">Reply separately</span></div></div>
 <main class="deck">
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive: Evidence Review Desk opens</h1>
-      <span class="pill">0–4 min · silent · on your own</span>
-      <span class="pill muted">📄 Card side 1</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">Clues &amp; bridge</button>
-      <button class="mini-btn gold" id="arrPlusBtn">+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Calm start:</b> Today combines a brief unscored warm-up with your 12-minute Assessment C check (/10) and a calm private review of Checks A, B &amp; C. Zero public ranking — take a quiet pause anytime.</span>
-    <span class="pill ok">Fictional cases · volunteers only</span>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>How Today&#x27;s Assessment C &amp; Private Review Runs</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg viewBox="0 0 640 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Evidence Review Desk showing how the 40-minute assessment and review runs: unscored warm-up checks on unequal groups and statement types, 12-minute unaided Assessment C (Q1-Q4 out of 10), and 4-minute feedback plus own revision."><rect width="640" height="245" fill="#f7f8fc"/><g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle"><rect x="16" y="10" width="608" height="30" rx="8" fill="#1f2652"/><text x="320" y="30" font-size="12.5" font-weight="850" fill="#f4d892">THE EVIDENCE REVIEW DESK · ASSESSMENT C &amp; EVIDENCE REVIEW</text><rect x="20" y="50" width="188" height="146" rx="9" fill="#ffffff" stroke="#36417d" stroke-width="2"/><text x="114" y="72" font-size="11.5" font-weight="850" fill="#1f2652">1 · WARM-UP (UNSCORED)</text><text x="114" y="98" font-size="10.8" font-weight="750" fill="#16222d">• Check unequal</text><text x="114" y="115" font-size="10.8" font-weight="800" fill="#36417d">group sizes fairly</text><text x="114" y="140" font-size="10.8" font-weight="750" fill="#16222d">• Sort each claim</text><text x="114" y="157" font-size="10.8" font-weight="750" fill="#16222d">by evidence role</text><text x="114" y="180" font-size="10.2" font-weight="750" fill="#485866">Skill check only</text><rect x="226" y="50" width="188" height="146" rx="9" fill="#eceff9" stroke="#36417d" stroke-width="2"/><text x="320" y="72" font-size="11.5" font-weight="850" fill="#1f2652">2 · ASSESSMENT C (/10)</text><text x="320" y="98" font-size="10.8" font-weight="750" fill="#16222d">12 min unaided first</text><text x="320" y="115" font-size="10.8" font-weight="750" fill="#16222d">response on Q1–Q4</text><text x="320" y="140" font-size="10.8" font-weight="800" fill="#1b6e49">New fictional crop</text><text x="320" y="157" font-size="10.8" font-weight="800" fill="#1b6e49">trial (40 plants each)</text><text x="320" y="180" font-size="10.2" font-weight="750" fill="#485866">Check first-work rule</text><rect x="432" y="50" width="188" height="146" rx="9" fill="#ffffff" stroke="#1b6e49" stroke-width="2"/><text x="526" y="72" font-size="11.5" font-weight="850" fill="#135236">3 · FEEDBACK &amp; REVIEW</text><text x="526" y="98" font-size="10.8" font-weight="750" fill="#16222d">4 min marked feedback</text><text x="526" y="115" font-size="10.8" font-weight="750" fill="#16222d">+ own separate edit</text><text x="526" y="140" font-size="10.8" font-weight="750" fill="#16222d">Review Checks A, B, C:</text><text x="526" y="157" font-size="10.8" font-weight="800" fill="#135236">1 secure + 1 action</text><text x="526" y="180" font-size="10.2" font-weight="750" fill="#485866">No public ranking!</text><rect x="20" y="206" width="600" height="28" rx="7" fill="#eceff9" stroke="#36417d" stroke-width="1.5"/><text x="320" y="224" font-size="11.2" font-weight="800" fill="#1f2652">Curriculum check under recorded conditions · No public ranking · Scores never set a fixed ability label</text></g></svg></div>
-        <div class="canvas-bar"><span>Check the three calm phases: Unscored Warm-Up → 12-Min Unaided Check C → 4-Min Feedback &amp; Private Review.</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top"><h3>Joining after a gap?</h3><button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button></div>
-          <ul><li>Use the quick start your teacher gives you. Point, say or show one idea.</li></ul>
-          <div class="cc-foot">Rejoin the class at the current step. You can ask for a quiet rehearsal.</div></div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Sit down and open your book (or use Type pad).</li><li class="dim">Answer the 3 recall questions on your own using your card.</li><li class="dim">Try the Lead-in. Missed last lesson? Ask for your short-sequence card.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">When two trial groups have different sizes (for example 20 plants vs 50 plants), should you compare raw counts alone or rates/percentages? Explain why.</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Think about why 12 out of 20 beats 15 out of 50 even though 15 is larger than 12.</div><div class="ans">✓ Compare rates or percentages — a larger group can have a bigger raw count even with a lower success rate.</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">Name the FOUR statement categories we sort during an evidence review (measured numbers, preference, scope boundary, improvement action).</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Think of the four roles: measured figure, opinion, scope bound, and practice target.</div><div class="ans">✓ DATA (measured values), VIEW (personal preference), LIMIT (e.g. one season only), and NEXT STEP (practise a named skill).</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">After receiving teacher feedback on a scored check, why do we keep our FIRST answer visible beside our new revision?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Think about how keeping original work visible helps both pupil and adult see real progress.</div><div class="ans">✓ So genuine progress and unaided first performance stay visible, and feedback revisions are recorded honestly without overwriting the original score.</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">How do we write a clear, evidence-backed report on a new trial and turn marked feedback into a precise next learning step?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Word prompts / bridge:</b> Think about one idea from your first two checks (A or B) that you want to explain even more clearly today.</div><div class="ans">✓ Compare fair fractions or percentages with exact units, qualify &#x27;always&#x27; claims using trial limits, and set a named-skill next step while keeping first work separate.</div></div>
-      <div class="book-frame"><b>✎ In your book (frame only)</b>A trustworthy evidence report uses ___ and turns feedback into ___.</div>
-      <div class="stretch-box" id="arrPlusBox"><b>+ Next Step+ early-finisher challenge:</b> Why do scientists and learners both benefit from keeping first measurements/answers visible beside later revisions?</div>
-      <div class="late-tip">Joining now? Ask for the current step.</div>
-
-    </div>
-  </div>
-</section>
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter: Spot the Fault · Audit a Reviewer Claim (Unscored)</h1>
-      <span class="pill">4–6 min · on your own · try then show</span>
-      <span class="pill gold">Spot the Fault</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare all 3</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Why this matters:</b> Read the draft reviewer statement on your own and pinpoint the ONE exact evidence fault before our warm-up models.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Unscored Warm-Up · Draft Reviewer Claim</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg viewBox="0 0 640 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spot the Fault starter displaying a flawed evidence-review statement claiming a strong personal opinion makes missing data unnecessary."><rect width="640" height="315" rx="12" fill="#f7f8fc" stroke="#b9bed6" stroke-width="2"/><rect x="22" y="18" width="10" height="22" rx="2" fill="#36417d"/><text x="42" y="35" font-family="Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="850" fill="#1f2652">SPOT THE FAULT · AUDIT THIS EVIDENCE CLAIM (UNSCORED)</text><line x1="22" y1="50" x2="618" y2="50" stroke="#cdd1e3" stroke-width="2"/><rect x="28" y="68" width="584" height="104" rx="10" fill="#ffffff" stroke="#36417d" stroke-width="2.2"/><text x="320" y="96" font-family="Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="850" text-anchor="middle" fill="#36417d">DRAFT REVIEWER STATEMENT:</text><text x="320" y="128" font-family="Segoe UI,Arial,sans-serif" font-size="14.2" font-weight="800" text-anchor="middle" fill="#16222d">“If a reviewer holds a strong personal opinion about a</text><text x="320" y="150" font-family="Segoe UI,Arial,sans-serif" font-size="14.2" font-weight="800" text-anchor="middle" fill="#16222d">crop trial, missing data are unnecessary to prove the claim.”</text><rect x="28" y="186" width="584" height="68" rx="9" fill="#eceff9" stroke="#36417d" stroke-width="1.5"/><text x="320" y="210" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="850" text-anchor="middle" fill="#1f2652">EVIDENCE STANDARD TO TEST AGAINST:</text><text x="320" y="232" font-family="Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="750" text-anchor="middle" fill="#16222d">What must every scientific claim actually rest on, and what happens when data are missing?</text><rect x="28" y="268" width="584" height="30" rx="7" fill="#1f2652"/><text x="320" y="287" font-family="Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="800" text-anchor="middle" fill="#f4d892">Choose Option A, B or C to pinpoint the exact fault (unscored warm-up).</text></svg></div>
-      <div class="canvas-bar"><span>Test the claim against our core standard: every scientific claim needs evidence answering the actual question.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">Know first · method terms on screen</h3></div>
-        <ul><li><b>Evidence:</b> Measured information used to test a scientific claim.</li><li><b>Justify:</b> Give clear reasons and cited evidence supporting a judgement.</li><li><b>Review:</b> Check completed work honestly and decide one specific next practice step.</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the case and all three options silently.</li><li class="dim">On your own: write A, B or C and your deciding reason in your book.</li><li class="dim">Show your letter (or pass) when asked — then compare all 3.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Spot the ONE exact fault in this draft reviewer claim: “If a reviewer holds a strong personal opinion about a crop trial, missing data are unnecessary to prove the claim.”</p>
-      <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>A</b> Personal opinions replace trial measurements whenever data look messy</div><div class="opt-why">✗ No — strong personal opinions never replace measured evidence; scientific claims must be tested against data answering the actual question.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>B</b> A scientific claim needs data answering the question, not bare opinion</div><div class="opt-why">✓ Exact fault spotted! An opinion or preference (VIEW) cannot substitute for measured evidence (DATA) — missing data must stay marked missing.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C</b> Reviewers may never mention any values or limits in an evidence report</div><div class="opt-why">✗ No — good reports explicitly separate measured DATA and trial LIMITS from personal VIEWS rather than banning values or limits.</div></button></div>
-
-      <div class="book-frame">
-        <b>✎ In your book (frames only — use your card)</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">Frame A</button>
-          <button data-tier="ind">Frame B</button>
-          <button data-tier="asp">Frame C</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">Option ___ spots the exact fault because an opinion cannot replace ___.</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>Option ___ is right because scientific claims must match ___, leaving gaps marked ___.</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Identify the fault and explain why separating DATA from VIEW keeps reviews honest.</div>
-      </div>
-      <div class="late-tip">↪ <b>Just arrived?</b> Write the title, pick A, B or C on your own, and circle the deciding word.</div>
-
-    </div>
-  </div>
-</section>
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do: Model Fair Rates, 4 Review Cards &amp; Check C Protocol (4 steps)</h1>
       <span class="pill">6–10 min · teacher models → fade to you</span>
-      <span class="pill muted">📄 Card side 1 · pens down first</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal or cover</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
@@ -800,154 +732,25 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
         <h2 id="idoVisTitle">Step 1 · Unequal Groups → Compare Fraction or % (S-1)</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="STEP 1 · UNEQUAL GROUPS → FRACTION OR % (S-1 WARM-UP)"><rect width="640" height="310" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="420" height="30" rx="15" fill="#36417d"/><text x="34" y="31" font-size="10.6" font-weight="850" fill="#ffffff">STEP 1 · UNEQUAL GROUPS → FRACTION OR % (S-1 WARM-UP)</text><text x="618" y="31" font-size="11.5" font-weight="800" text-anchor="end" fill="#485866">EVIDENCE REVIEW DESK</text><rect x="20" y="54" width="188" height="156" rx="10" fill="#e6f5ed" stroke="#1b6e49" stroke-width="2.2"/><rect x="20" y="54" width="188" height="30" rx="10" fill="#243b55"/><text x="114" y="74" font-size="12.5" font-weight="850" text-anchor="middle" fill="#f4d892">1 · FAIR RATE</text><text x="114" y="108" font-size="11.6" font-weight="850" text-anchor="middle" fill="#1f2652">Unequal group sizes?</text><text x="114" y="130" font-size="11.6" font-weight="850" text-anchor="middle" fill="#a5352e">Never use raw count!</text><text x="114" y="152" font-size="11.6" font-weight="850" text-anchor="middle" fill="#1b6e49">Compare fraction / %</text><text x="114" y="174" font-size="11.5" font-weight="850" text-anchor="middle" fill="#1b6e49">Check matched care ✓</text><path d="M210 130 H222" stroke="#243b55" stroke-width="3"/><rect x="226" y="54" width="188" height="156" rx="10" fill="#ffffff" stroke="#c8d0d6" stroke-width="2.2"/><rect x="226" y="54" width="188" height="30" rx="10" fill="#243b55"/><text x="320" y="74" font-size="12.5" font-weight="850" text-anchor="middle" fill="#f4d892">2 · 4 CARD TYPES</text><text x="320" y="108" font-size="11.5" font-weight="650" text-anchor="middle" fill="#485866">DATA · VIEW · LIMIT</text><text x="320" y="130" font-size="11.5" font-weight="650" text-anchor="middle" fill="#485866">NEXT STEP…</text><path d="M416 130 H428" stroke="#243b55" stroke-width="3"/><rect x="432" y="54" width="188" height="156" rx="10" fill="#ffffff" stroke="#c8d0d6" stroke-width="2.2"/><rect x="432" y="54" width="188" height="30" rx="10" fill="#243b55"/><text x="526" y="74" font-size="12.3" font-weight="850" text-anchor="middle" fill="#f4d892">3 · CHECK C + REVIEW</text><text x="526" y="108" font-size="11.5" font-weight="650" text-anchor="middle" fill="#485866">Q1–Q4 (/10) first</text><text x="526" y="130" font-size="11.5" font-weight="650" text-anchor="middle" fill="#485866">coming in Step 3…</text><rect x="20" y="224" width="600" height="72" rx="10" fill="#f0f2f5" stroke="#c8d0d6" stroke-width="1.4"/><text x="320" y="252" font-size="11.5" font-weight="850" text-anchor="middle" fill="#243b55">S-1 Warm-up teaches the fair-rate check — it does NOT supply answers to Assessment C</text><text x="320" y="276" font-size="11.5" font-weight="650" text-anchor="middle" fill="#485866">Check the measure, the comparison group, and how many observations were made.</text></g></svg></div>
+      <div class="stage-canvas" id="idoSvg"><svg viewbox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="STEP 1 · UNEQUAL GROUPS → FRACTION OR % (S-1 WARM-UP)"><rect width="640" height="310" fill="#f7f5ef"></rect><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="420" height="30" rx="15" fill="#36417d"></rect><text x="34" y="31" font-size="10.6" font-weight="850" fill="#ffffff">STEP 1 · UNEQUAL GROUPS → FRACTION OR % (S-1 WARM-UP)</text><text x="618" y="31" font-size="11.5" font-weight="800" text-anchor="end" fill="#485866">EVIDENCE REVIEW DESK</text><rect x="20" y="54" width="188" height="156" rx="10" fill="#e6f5ed" stroke="#1b6e49" stroke-width="2.2"></rect><rect x="20" y="54" width="188" height="30" rx="10" fill="#243b55"></rect><text x="114" y="74" font-size="12.5" font-weight="850" text-anchor="middle" fill="#f4d892">1 · FAIR RATE</text><text x="114" y="108" font-size="11.6" font-weight="850" text-anchor="middle" fill="#1f2652">Unequal group sizes?</text><text x="114" y="130" font-size="11.6" font-weight="850" text-anchor="middle" fill="#a5352e">Never use raw count!</text><text x="114" y="152" font-size="11.6" font-weight="850" text-anchor="middle" fill="#1b6e49">Compare fraction / %</text><text x="114" y="174" font-size="11.5" font-weight="850" text-anchor="middle" fill="#1b6e49">Check matched care ✓</text><path d="M210 130 H222" stroke="#243b55" stroke-width="3"></path><rect x="226" y="54" width="188" height="156" rx="10" fill="#ffffff" stroke="#c8d0d6" stroke-width="2.2"></rect><rect x="226" y="54" width="188" height="30" rx="10" fill="#243b55"></rect><text x="320" y="74" font-size="12.5" font-weight="850" text-anchor="middle" fill="#f4d892">2 · 4 CARD TYPES</text><text x="320" y="108" font-size="11.5" font-weight="650" text-anchor="middle" fill="#485866">DATA · VIEW · LIMIT</text><text x="320" y="130" font-size="11.5" font-weight="650" text-anchor="middle" fill="#485866">NEXT STEP…</text><path d="M416 130 H428" stroke="#243b55" stroke-width="3"></path><rect x="432" y="54" width="188" height="156" rx="10" fill="#ffffff" stroke="#c8d0d6" stroke-width="2.2"></rect><rect x="432" y="54" width="188" height="30" rx="10" fill="#243b55"></rect><text x="526" y="74" font-size="12.3" font-weight="850" text-anchor="middle" fill="#f4d892">3 · CHECK C + REVIEW</text><text x="526" y="108" font-size="11.5" font-weight="650" text-anchor="middle" fill="#485866">Q1–Q4 (/10) first</text><text x="526" y="130" font-size="11.5" font-weight="650" text-anchor="middle" fill="#485866">coming in Step 3…</text><rect x="20" y="224" width="600" height="72" rx="10" fill="#f0f2f5" stroke="#c8d0d6" stroke-width="1.4"></rect><text x="320" y="252" font-size="11.5" font-weight="850" text-anchor="middle" fill="#243b55">S-1 Warm-up teaches the fair-rate check — it does NOT supply answers to Assessment C</text><text x="320" y="276" font-size="11.5" font-weight="650" text-anchor="middle" fill="#485866">Check the measure, the comparison group, and how many observations were made.</text></g></svg></div>
       <div class="canvas-bar"><span id="idoVisCap">In unscored warm-up S-1, compare success fractions/% (not raw counts) and verify matched conditions.</span></div>
-      <div class="analogy-box" id="idoAnalogy"><b>📖 Everyday analogy:</b> Like a coach reviewing match film alongside a pupil: you keep the original match score unchanged, use real stats (conversion %, not just raw shots) to see what worked, and pick ONE specific drill for next training rather than saying &#x27;play better&#x27;.</div>
+      <div class="analogy-box" id="idoAnalogy"><b>📖 Everyday analogy:</b> Like a coach reviewing match film alongside a pupil: you keep the original match score unchanged, use real stats (conversion %, not just raw shots) to see what worked, and pick ONE specific drill for next training rather than saying 'play better'.</div>
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Track Steps 1–3: unequal-group fractions/% → 4 review card types → 12 min unaided Check C + 4 min feedback.</li><li class="dim">Notice: warm-up S-1 teaches the method only — it does NOT supply Assessment C&#x27;s answers.</li><li class="dim">Confirm all three rules in Step 4 before fixing three broken review notes together.</li></ol>
-      </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Fair Rate (S-1)</button><button class="tab-btn" data-idotab="1">2 · 4 Card Types</button><button class="tab-btn" data-idotab="2">3 · Check C Rules</button><button class="tab-btn" data-idotab="3">4 · Model Fades</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Unequal Groups Need Fractions or % (Warm-Up S-1)</p><p style="margin:0 0 7px;">S-1 (fictional practice) compares two breeding groups of unequal size.</p><ul style="margin:0 0 8px;padding-left:20px;"><li><b>Fair-rate rule:</b> compare the <b>fraction or percentage successful</b>, NEVER just the raw count!</li><li><b>Check conditions:</b> verify whether area, care, and timing matched before blaming the method.</li><li><b>Unscored warm-up:</b> S-1 practises the fair check without supplying Assessment C's numbers.</li></ul><div class="wo"><span class="wl">S-1 check</span><span class="wp">Tap or write with pen…</span><span class="wa">Unequal group sizes → compare fraction / % + verify matched care.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Fair-rate comparison rule locked.</div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Separate DATA, VIEW, LIMIT &amp; NEXT STEP</p><p style="margin:0 0 7px;">Four crisp review cards keep scientific reports sharp and honest.</p><ul style="margin:0 0 8px;padding-left:20px;"><li><b>DATA:</b> measured values (counts, fractions/%, kg/plot). <b>VIEW:</b> a personal preference.</li><li><b>LIMIT:</b> a scope bound such as 'only one season' or unmeasured non-target effects.</li><li><b>NEXT STEP:</b> practise a <b>named skill</b> (never vague 'be better at science').</li></ul><div class="wo"><span class="wl">4 cards</span><span class="wp">Tap or write with pen…</span><span class="wa">DATA · VIEW · LIMIT · NEXT STEP kept cleanly distinct.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> All four statement categories clear.</div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: How Assessment C (/10) &amp; Private Review Run</p><p style="margin:0 0 7px;">Fair assessment separates your unaided first work from your valuable post-feedback revision.</p><ul style="margin:0 0 8px;padding-left:20px;"><li><b>12 min unaided first:</b> complete Q1–Q4 (/10) on the new fictional crop trial (adult may read verbatim or scribe exact words).</li><li><b>4 min feedback & own edit:</b> keep your first scored script <b>completely intact</b> and write revisions in the same colour, on the same page, or in your usual mode.</li><li><b>Private review (Checks A, B, C):</b> zero public ranking, no fixed ability labels — pick 1 secure idea & 1 specific practice action.</li></ul><div class="wo"><span class="wl">Integrity</span><span class="wp">Tap or write with pen…</span><span class="wa">12 min unaided first → keep 1st score intact → separate separate revision.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Assessment C timing and integrity rules locked.</div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Your go (faded): Unequal Groups, Useful Action &amp; First Work</p><p style="margin:0 0 7px;">Cover Steps 1–3. Confirm all three warm-up rules before starting Assessment C.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>When two trial groups have unequal sizes, compare ___ (not raw count).</li><li>What makes a next step useful, and why do we never rub out our first scored response?</li></ul><div class="wo"><span class="wl">Rate &amp; action</span><span class="wp">Tap or write with pen…</span><span class="wa">Compare fraction or % · Name BOTH exact skill AND concrete practice action.</span></div><div class="wo"><span class="wl">First work</span><span class="wp">Tap or write with pen…</span><span class="wa">Keep first work intact so unaided performance and genuine progress stay clear.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Ready to fix Broken Notes A, B and C together.</div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Unequal Groups Need Fractions or % (Warm-Up S-1)</p><p style="margin:0 0 7px;">S-1 (fictional practice) compares two breeding groups of unequal size.</p><ul style="margin:0 0 8px;padding-left:20px;"><li><b>Fair-rate rule:</b> compare the <b>fraction or percentage successful</b>, NEVER just the raw count!</li><li><b>Check conditions:</b> verify whether area, care, and timing matched before blaming the method.</li><li><b>Unscored warm-up:</b> S-1 practises the fair check without supplying Assessment C's numbers.</li></ul><div class="wo"><span class="wl">S-1 check</span><span class="wp">Teacher model</span><span class="wa">Unequal group sizes → compare fraction / % + verify matched care.</span></div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Separate DATA, VIEW, LIMIT &amp; NEXT STEP</p><p style="margin:0 0 7px;">Four crisp review cards keep scientific reports sharp and honest.</p><ul style="margin:0 0 8px;padding-left:20px;"><li><b>DATA:</b> measured values (counts, fractions/%, kg/plot). <b>VIEW:</b> a personal preference.</li><li><b>LIMIT:</b> a scope bound such as 'only one season' or unmeasured non-target effects.</li><li><b>NEXT STEP:</b> practise a <b>named skill</b> (never vague 'be better at science').</li></ul><div class="wo"><span class="wl">4 cards</span><span class="wp">Teacher model</span><span class="wa">DATA · VIEW · LIMIT · NEXT STEP kept cleanly distinct.</span></div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: How Assessment C (/10) &amp; Private Review Run</p><p style="margin:0 0 7px;">Fair assessment separates your unaided first work from your valuable post-feedback revision.</p><ul style="margin:0 0 8px;padding-left:20px;"><li><b>12 min unaided first:</b> complete Q1–Q4 (/10) on the new fictional crop trial (adult may read verbatim or scribe exact words).</li><li><b>4 min feedback &amp; own edit:</b> keep your first scored script <b>completely intact</b> and write revisions in the same colour, on the same page, or in your usual mode.</li><li><b>Private review (Checks A, B, C):</b> zero public ranking, no fixed ability labels — pick 1 secure idea &amp; 1 specific practice action.</li></ul><div class="wo"><span class="wl">Integrity</span><span class="wp">Teacher model</span><span class="wa">12 min unaided first → keep 1st score intact → separate separate revision.</span></div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Your go (faded): Unequal Groups, Useful Action &amp; First Work</p><p style="margin:0 0 7px;">Cover Steps 1–3. Confirm all three warm-up rules before starting Assessment C.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>When two trial groups have unequal sizes, compare ___ (not raw count).</li><li>What makes a next step useful, and why do we never rub out our first scored response?</li></ul><div class="wo"><span class="wl">Rate &amp; action</span><span class="wp">Teacher model</span><span class="wa">Compare fraction or % · Name BOTH exact skill AND concrete practice action.</span></div><div class="wo"><span class="wl">First work</span><span class="wp">Teacher model</span><span class="wa">Keep first work intact so unaided performance and genuine progress stay clear.</span></div></div></div>
 
     </div>
   </div>
 </section>
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do · Plot A</h1>
-      <span class="pill">10–13 min · think first · you can pass</span>
-      <span class="pill gold">Practice together</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Read the source before choosing.</span>
-    <span class="pill ok" id="wd1Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Source record</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 325" role="img" aria-label="Source evidence for this question"><title>Evidence for the active question</title><g data-wd-source="0" style="display:inline"><rect x="0" y="0" width="640" height="325" rx="10" fill="white"/><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Note A</tspan></text><g transform="translate(0,38)"><text x="24" y="42" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="24" dy="0">Broken Note A (unscored): “Group 2 had 15 healthy plants vs 12</tspan><tspan x="24" dy="22">in Group 1, so Group 2 wins — even though Group 2 tested 50</tspan><tspan x="24" dy="22">plants and Group 1 tested 20.” What is the fault?</tspan></text></g></g><g data-wd-source="1" style="display:none"><rect x="0" y="0" width="640" height="325" rx="10" fill="white"/><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Case record</tspan></text><g transform="translate(0,38)"><text x="18" y="22" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#234b58"><tspan x="18" dy="0">Yield in kg</tspan></text><text x="22" y="47" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#183447"><tspan x="22" dy="0">Bed K</tspan></text><rect x="133" y="33" width="292.5" height="14" rx="3" fill="#177a70" stroke="#234b58" stroke-width="2"/><text x="535" y="46" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#183447"><tspan x="535" dy="0">15</tspan></text><text x="22" y="72" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#183447"><tspan x="22" dy="0">Bed L</tspan></text><rect x="133" y="58" width="370.5" height="14" rx="3" fill="#177a70" stroke="#234b58" stroke-width="2"/><text x="535" y="71" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#183447"><tspan x="535" dy="0">19</tspan></text><path d="M133 29 L133 78" stroke="#234b58" stroke-width="1" fill="none" /><text x="130" y="95" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#183447"><tspan x="130" dy="0">0</tspan></text><g transform="translate(0,102)"><rect x="10" y="8" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="34" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Bed K</tspan></text><text x="211" y="34" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">15 kg harvested</tspan></text><rect x="10" y="61" width="614" height="48" rx="8" fill="#f5f1e8"/><text x="22" y="87" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Bed L</tspan></text><text x="211" y="87" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">19 kg harvested</tspan></text><rect x="10" y="114" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="140" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Scope</tspan></text><text x="211" y="140" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">One matched trial</tspan></text></g></g></g><g data-wd-source="2" style="display:none"><rect x="0" y="0" width="640" height="325" rx="10" fill="white"/><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Note C</tspan></text><g transform="translate(0,38)"><text x="24" y="42" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="24" dy="0">Broken Note C (unscored): “My next learning step: I will just</tspan><tspan x="24" dy="22">try harder and be better at science next term.” What is the</tspan><tspan x="24" dy="22">fault?</tspan></text></g></g></svg></div>
-      <div class="canvas-bar"><span id="wd1Cap">Read the record for the active question.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the question and locate the detail it asks about.</li><li class="dim">Choose an option. Show, point to or say your reason.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">Note A</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">Broken Note A (unscored): “Group 2 had 15 healthy plants vs 12 in Group 1, so Group 2 wins — even though Group 2 tested 50 plants and Group 1 tested 20.” What is the fault?</div><div class="wd-clue" id="clue-wd1-0"><b>Spot the clue:</b> Convert both to percentages: 12/20 = 60% vs 15/50 = 30%!</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">1 · Raw count on unequal groups</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">2 · Overclaimed always rule</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">3 · Vague general next wish</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Question 2</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">At Plot A a single trial weighs 15 kg and 19 kg from matched beds. A pupil&#x27;s review note says “I need to compare yields fairly.” Which conclusion stays inside the evidence?</div><div class="wd-clue" id="clue-wd1-1">Compare what was weighed with what was never tested.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">1 · The second bed will always yield 4 kg more.</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">2 · The second bed yielded 4 kg more here.</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">3 · The second bed cost 4 kg less to grow.</button></div><div class="wd-fb" id="fb-wd1-1"></div></div><div class="wd-item" id="wdi-wd1-2"><div class="wd-head"><span class="wd-code">Note C</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-2">Deciding clue</button></div><div class="wd-text">Broken Note C (unscored): “My next learning step: I will just try harder and be better at science next term.” What is the fault?</div><div class="wd-clue" id="clue-wd1-2"><b>Spot the clue:</b> Ask whether Note C names a specific science skill AND a concrete practice action.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="0">1 · Raw count on unequal groups</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="1">2 · Overclaimed always rule</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="2">3 · Vague general next wish</button></div><div class="wd-fb" id="fb-wd1-2"></div></div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="hingeControl" >Start again</button><button type="button" id="useMore" aria-expanded="false" class="hingeControl" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>Unscored practice. A delivery log shows damage to 3 of 10 glass jars and 4 of 20 metal tins. Which group had the higher share of damage?</h2><p class="hingeControl">Give both groups a common total. Check the claim “Four is bigger, so tins were worse.”</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="hingeControl">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="hingeControl">3 in 10 equals 6 in 20. The jars had the higher share in this delivery, even though more tins were damaged.</p></div><div class="hingeStep" hidden><p class="hingeControl">Practice only. A second delivery lists five damaged tins. Can we compare its share with the first delivery yet?</p></div><div class="hingeStep" hidden><p class="hingeControl">The total number of tins in that delivery is missing. Ask for the total before comparing shares.</p></div></div><button type="button" id="hingeBack" class="hingeControl" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="hingeControl" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>More practice · Plot A</h1>
-      <span class="pill">13–16 min · hinge &amp; fade → ready for task</span>
-      <span class="pill gold">Decision check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Try another case</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Make a decision and give the evidence for it.</span>
-    <span class="pill ok" id="wd2Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Source record</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 325" role="img" aria-label="Source evidence for this question"><title>Evidence for the active question</title><g data-wd-source="0" style="display:inline"><rect x="0" y="0" width="640" height="325" rx="10" fill="white"/><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Repair 1</tspan></text><g transform="translate(0,38)"><text x="24" y="42" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="24" dy="0">Fix this broken 4-card sort: “Calling ‘Only one season’ DATA and</tspan><tspan x="24" dy="22">‘Measured values’ a personal VIEW.” Which match is accurate?</tspan></text></g></g><g data-wd-source="1" style="display:none"><rect x="0" y="0" width="640" height="325" rx="10" fill="white"/><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Repair 2</tspan></text><g transform="translate(0,38)"><text x="24" y="42" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="24" dy="0">Fix this assessment-integrity fault: “After teacher feedback,</tspan><tspan x="24" dy="22">rub out my first scored answer and replace it with the improved</tspan><tspan x="24" dy="22">version.”</tspan></text></g></g><g data-wd-source="2" style="display:none"><rect x="0" y="0" width="640" height="325" rx="10" fill="white"/><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Case record</tspan></text><g transform="translate(0,38)"><text x="18" y="22" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#234b58"><tspan x="18" dy="0">Yield in kg</tspan></text><text x="22" y="47" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#183447"><tspan x="22" dy="0">Bed K</tspan></text><rect x="133" y="33" width="292.5" height="14" rx="3" fill="#177a70" stroke="#234b58" stroke-width="2"/><text x="535" y="46" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#183447"><tspan x="535" dy="0">15</tspan></text><text x="22" y="72" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#183447"><tspan x="22" dy="0">Bed L</tspan></text><rect x="133" y="58" width="370.5" height="14" rx="3" fill="#177a70" stroke="#234b58" stroke-width="2"/><text x="535" y="71" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#183447"><tspan x="535" dy="0">19</tspan></text><path d="M133 29 L133 78" stroke="#234b58" stroke-width="1" fill="none" /><text x="130" y="95" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#183447"><tspan x="130" dy="0">0</tspan></text><g transform="translate(0,102)"><rect x="10" y="8" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="34" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Bed K</tspan></text><text x="211" y="34" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">15 kg harvested</tspan></text><rect x="10" y="61" width="614" height="48" rx="8" fill="#f5f1e8"/><text x="22" y="87" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Bed L</tspan></text><text x="211" y="87" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">19 kg harvested</tspan></text><rect x="10" y="114" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="140" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Scope</tspan></text><text x="211" y="140" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">One matched trial</tspan></text></g></g></g></svg></div>
-      <div class="canvas-bar"><span id="wd2Cap">Read the record for the active question.</span></div>
-      <div class="parallel-box" id="parallelBox">
-        <h4>🔄 Adaptive Parallel Recheck (No Menu) — Integrity Check · Should First Score Change After Feedback?</h4>
-        <p style="margin:0 0 6px;font-weight:650;">A pupil finishes Assessment C, gets 7/10, and immediately improves Q3 after teacher feedback to a full-mark answer. Should the teacher change the original 7/10 score to 10/10?</p>
-        <p style="margin:0 0 7px;font-size:13.5px;color:var(--soft);">A pupil scores 7/10 unaided on Assessment C, then improves Q3 to full marks after teacher feedback. Should the teacher overwrite 7/10 with 10/10?</p>
-        <button class="mini-btn" id="parRevBtn">Reveal parallel check</button>
-        <div class="wd-fb ok" id="parAns" style="margin-top:7px;">No — keep the unaided 7/10 first score intact AND record the separate feedback revision positively as genuine progress.</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the question and locate the detail it asks about.</li><li class="dim">Choose an option. Show, point to or say your reason.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Repair 1</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">Fix this broken 4-card sort: “Calling ‘Only one season’ DATA and ‘Measured values’ a personal VIEW.” Which match is accurate?</div><div class="wd-clue" id="clue-wd2-0"><b>Spot the clue:</b> Match all four review cards: Measured values, Preference, Only one season, Practise a named skill.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">Measured values = DATA; Preference = VIEW; 1 season = LIMIT; Skill = NEXT</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">Measured values = VIEW; Preference = DATA; 1 season = NEXT; Skill = LIMIT</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">Measured values = LIMIT; Preference = NEXT; 1 season = DATA; Skill = VIEW</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Repair 2</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">Fix this assessment-integrity fault: “After teacher feedback, rub out my first scored answer and replace it with the improved version.”</div><div class="wd-clue" id="clue-wd2-1"><b>Spot the clue:</b> Recall why first scored work and later revisions must stay separate.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">Rubbing out first answers makes every book look tidy and identical</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">Keep first work intact for marking; write feedback edits separately</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">Ignore all feedback so your original answer never has to be checked</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div><div class="wd-item" id="wdi-wd2-2"><div class="wd-head"><span class="wd-code">Question 3</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-2">Deciding clue</button></div><div class="wd-text">At Plot A a single trial weighs 15 kg and 19 kg from matched beds. A pupil&#x27;s review note says “I need to compare yields fairly.” Which practice action fits the pupil&#x27;s own review note?</div><div class="wd-clue" id="clue-wd2-2">Match the action to a comparison skill.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="0">1 · Copy both bed names into a new heading.</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="1">2 · Rewrite the final sentence more neatly.</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="2">3 · Calculate two yields per equal plot area.</button></div><div class="wd-fb" id="fb-wd2-2"></div></div>
-      <div class="self-check">Give a quiet first answer. Ask to rehearse one step again if needed.</div>
-    </div>
-  </div>
-</div></section><section class="screen" id="scr-solo"><div class="newunit">
-<div class="newbar"><span class="eyebrow">My task   /   First attempt</span><div role="group" aria-label="Task steps"><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary">Next step →</button></div></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source rows" tabindex="0"><div class="benchArt picBack"><div id="soloSvg"><svg viewBox="0 0 700 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="THE EVIDENCE REVIEW DESK · ASSESSMENT C REPORT (Q1–Q4, /10)"><rect x="2" y="2" width="696" height="386" rx="14" fill="#fbf7ec" stroke="#b8aea0" stroke-width="2"/><rect x="24" y="20" width="11" height="22" rx="2" fill="#36417d"/><text x="44" y="37" font-family="Segoe UI,Arial,sans-serif" font-size="14.4" font-weight="850" fill="#16222d">THE EVIDENCE REVIEW DESK · ASSESSMENT C REPORT (Q1–Q4, /10)</text><line x1="24" y1="54" x2="676" y2="54" stroke="#d2c7b8" stroke-width="2"/><rect x="24" y="72" width="204" height="148" rx="9" fill="#ffffff" stroke="#36417d" stroke-width="2"/><rect x="24" y="72" width="204" height="32" rx="9" fill="#243b55"/><text x="126" y="93" font-family="Segoe UI,Arial,sans-serif" font-size="13.5" font-weight="800" text-anchor="middle" fill="#f4d892">1 · NEW TRIAL TABLE</text><text x="126" y="132" font-family="Segoe UI,Arial,sans-serif" font-size="12.2" font-weight="750" text-anchor="middle" fill="#16222d">40 plants each (equal care)</text><text x="126" y="158" font-family="Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="650" text-anchor="middle" fill="#485866">Damaged: Usual 16 · Chg 8</text><text x="126" y="196" font-family="Segoe UI,Arial,sans-serif" font-size="12.0" font-weight="750" text-anchor="middle" fill="#1f2652">Yield: Usual 12 · Chg 14 kg</text><rect x="248" y="72" width="204" height="148" rx="9" fill="#ffffff" stroke="#36417d" stroke-width="2"/><rect x="248" y="72" width="204" height="32" rx="9" fill="#243b55"/><text x="350" y="93" font-family="Segoe UI,Arial,sans-serif" font-size="13.5" font-weight="800" text-anchor="middle" fill="#f4d892">2 · Q1–Q4 (/10 FIRST)</text><text x="350" y="132" font-family="Segoe UI,Arial,sans-serif" font-size="13.0" font-weight="750" text-anchor="middle" fill="#16222d">Q1 [3]: Damage + frac/%</text><text x="350" y="158" font-family="Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="650" text-anchor="middle" fill="#485866">Q2 [1]: Yield diff + unit</text><text x="350" y="196" font-family="Segoe UI,Arial,sans-serif" font-size="11.3" font-weight="750" text-anchor="middle" fill="#1f2652">Q3 [4]: Eval &#x27;always&#x27; · Q4 [2]</text><rect x="472" y="72" width="204" height="148" rx="9" fill="#ffffff" stroke="#36417d" stroke-width="2"/><rect x="472" y="72" width="204" height="32" rx="9" fill="#243b55"/><text x="574" y="93" font-family="Segoe UI,Arial,sans-serif" font-size="13.5" font-weight="800" text-anchor="middle" fill="#f4d892">3 · REVIEW &amp; ACTION</text><text x="574" y="132" font-family="Segoe UI,Arial,sans-serif" font-size="13.0" font-weight="750" text-anchor="middle" fill="#16222d">Keep 1st response intact!</text><text x="574" y="158" font-family="Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="650" text-anchor="middle" fill="#485866">4 min actual feedback</text><text x="574" y="196" font-family="Segoe UI,Arial,sans-serif" font-size="12.0" font-weight="750" text-anchor="middle" fill="#1f2652">Pick 1 secure + 1 action</text><rect x="24" y="236" width="652" height="72" rx="9" fill="#eceff9" stroke="#b8c2cc" stroke-width="1.5"/><text x="350" y="264" font-family="Segoe UI,Arial,sans-serif" font-size="10.3" font-weight="800" text-anchor="middle" fill="#1f2652">Assessment C is fictional data (1 season only) — complete Q1–Q4 unaided FIRST, then revise separately</text><text x="350" y="290" font-family="Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="650" text-anchor="middle" fill="#16222d">Adult may read aloud or scribe exact words (any science hint is recorded); no public ranking.</text><rect x="24" y="322" width="652" height="46" rx="8" fill="#fdeceb" stroke="#a5352e" stroke-width="2"/><text x="350" y="350" font-family="Segoe UI,Arial,sans-serif" font-size="11.2" font-weight="850" text-anchor="middle" fill="#8c2620">Offline paper check ONLY · No live genetic work or personal details · Scores ≠ fixed ability label</text></svg></div><button class="enlarge-btn" data-enlarge="soloSvg">Enlarge picture</button></div><p>Case C • Two plots had equal area and care for one season.</p><p>Usual crop • 16 of 40 plants damaged, 12 kg harvested.</p><p>Changed crop • 8 of 40 plants damaged, 14 kg harvested.</p><p class="cue">Fictional data. Use only this case for the four questions.</p></div></div><div class="newtile alt"><div aria-live="polite"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Questions 1 and 2</h2><p>Give both damage rates as fractions or percentages and compare them. [3] How did the yield per plot differ? Include the unit. [1]</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Question 3</h2><p>Judge the claim ‘The changed crop is always better’. Use both measures, a limit and a reasoned verdict. [4]</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Question 4</h2><p>Suggest one further check and explain why it would help. [2]</p></div></div><div class="record">Work alone for 12 minutes. Keep the original. Then use four minutes to respond to real feedback separately.</div><details><summary>After marking only</summary><p>After marking, find the word carrying the biggest claim in your report. What result would make you alter that word?</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can compare group results and judge how far a claim goes.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can keep my first work and use feedback to plan one next step.</span></label></details></div></div></div></section>
-<section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can compare group results and judge how far a claim goes.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can keep my first work and use feedback to plan one next step.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check: Which Next Learning Step Is Actually Useful?</h1>
-      <span class="pill">32–36 min · try quietly or pass</span>
-      <span class="pill gold">Useful Next Step Hinge</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare all 3</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Hinge check:</b> Verify what makes a next step specific and actionable before completing your final Post-Feedback Review Exit.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Hinge Check · Choosing a Useful Next Learning Step</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg viewBox="0 0 640 305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HINGE CHECK · WHICH NEXT LEARNING STEP IS ACTUALLY USEFUL?"><rect width="640" height="305" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="16" y="12" width="608" height="72" rx="10" fill="#243b55"/><text x="32" y="34" font-size="12.0" font-weight="850" fill="#f4d892">HINGE CHECK · WHICH NEXT LEARNING STEP IS ACTUALLY USEFUL?</text><text x="32" y="56" font-size="12.3" font-weight="750" fill="#ffffff">After reviewing Checks A, B and C privately, you need one precise next-step target</text><text x="32" y="75" font-size="11.8" font-weight="650" fill="#dbe6f0">Check which statement names BOTH an exact science idea AND a concrete practice action.</text><rect x="16" y="98" width="194" height="192" rx="11" fill="#ffffff" stroke="#9aa5b1" stroke-width="2.3"/><text x="113" y="126" font-size="13.5" font-weight="850" text-anchor="middle" fill="#16222d">1 · VAGUE WISH</text><text x="113" y="160" font-size="12.5" font-weight="750" text-anchor="middle" fill="#16222d">I will just try to be</text><text x="113" y="182" font-size="12.5" font-weight="750" text-anchor="middle" fill="#16222d">better at science overall</text><rect x="28" y="222" width="170" height="44" rx="8" fill="#f2f4f7"/><text x="113" y="248" font-size="11.3" font-weight="800" text-anchor="middle" fill="#485866">Check against rule</text><rect x="223" y="98" width="194" height="192" rx="11" fill="#ffffff" stroke="#9aa5b1" stroke-width="2.3"/><text x="320" y="126" font-size="13.5" font-weight="850" text-anchor="middle" fill="#16222d">2 · NAMED ACTION</text><text x="320" y="160" font-size="12.5" font-weight="750" text-anchor="middle" fill="#16222d">Practise explaining how</text><text x="320" y="182" font-size="12.5" font-weight="750" text-anchor="middle" fill="#16222d">inherited variants spread</text><rect x="235" y="222" width="170" height="44" rx="8" fill="#f2f4f7"/><text x="320" y="248" font-size="11.3" font-weight="800" text-anchor="middle" fill="#485866">Check against rule</text><rect x="430" y="98" width="194" height="192" rx="11" fill="#ffffff" stroke="#9aa5b1" stroke-width="2.3"/><text x="527" y="126" font-size="13.5" font-weight="850" text-anchor="middle" fill="#16222d">3 · ERASE SCORE</text><text x="527" y="160" font-size="12.5" font-weight="750" text-anchor="middle" fill="#16222d">Hide first answers so</text><text x="527" y="182" font-size="12.5" font-weight="750" text-anchor="middle" fill="#16222d">only fixed work shows</text><rect x="442" y="222" width="170" height="44" rx="8" fill="#f2f4f7"/><text x="527" y="248" font-size="11.3" font-weight="800" text-anchor="middle" fill="#485866">Check against rule</text></g></svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Vote 1, 2 or 3 first — then tap each scan button to test every option.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Scan Option 1</button><button class="mini-btn chk-scan-btn" data-scan="1">Scan Option 2</button><button class="mini-btn chk-scan-btn" data-scan="2">Scan Option 3</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Compare all three review statements against our named-skill + concrete-action standard.</li><li class="dim">Show 1, 2 or 3 fingers (or pass) together on 3-2-1 (unscored).</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Unscored review hinge: After checking your work, which next learning step is actually useful and actionable?</p>
-      <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1</b> I will aim to work harder across every science topic next half term</div><div class="opt-why">✗ Too vague! &#x27;Be better at science&#x27; does not name which exact skill needs work or what practice action to take.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>2</b> I will practise explaining how an inherited variant spreads over time</div><div class="opt-why">✓ Useful next step! It names BOTH the exact science idea AND a clear practice action you can actually do and verify.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3</b> I will rub out my first scored answer so only the revised line shows</div><div class="opt-why">✗ No — always keep first scored work intact and record revisions separately so honest progress can be seen.</div></button></div>
-      <div class="book-frame"><b>Depth check:</b> A useful next step names the exact science/evidence skill to improve AND a concrete practice action while preserving first work intact.</div>
-      <div class="late-tip">↪ Everyone joins this hinge check, whichever box you reached in My task.</div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-signoff"><div class="newunit">
-<div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit">Cover the follow-up</button></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p>Two different plots have 10 damaged plants out of 50 and 5 out of 20. Compare their damage rates. Which rate is higher? What would you check next?</p><button type="button" id="showB" class="primary">Show part B →</button></div>
-<div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p>Keep the original score. Record a separate reply to real feedback or explain what you kept. Name one secure skill and a specific practice action.</p><button type="button" id="respond" class="primary">After feedback →</button></div></div>
-<div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Respond in the same colour, on the same page, or in your usual mode. Show what changed or explain what you kept.</div>
-<p class="cue">Tell an adult privately which step helped. Ask for one change next time. You can point, speak, use your card or pass. Agree how you will check it.</p></div>
-</div></section></main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · 13–17 min</div><h1>Use this example with We do on your card</h1><div class="source-panel" data-source="0"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 640 325" role="img" aria-label="Source evidence for this question"><title>Evidence for the active question</title><g data-wd-source="0" style="display:inline"><rect x="0" y="0" width="640" height="325" rx="10" fill="white"></rect><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Note A</tspan></text><g transform="translate(0,38)"><text x="24" y="42" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="24" dy="0">Broken Note A (unscored): “Group 2 had 15 healthy plants vs 12</tspan><tspan x="24" dy="22">in Group 1, so Group 2 wins — even though Group 2 tested 50</tspan><tspan x="24" dy="22">plants and Group 1 tested 20.”</tspan></text></g></g><g data-wd-source="1" style="display:none"><rect x="0" y="0" width="640" height="325" rx="10" fill="white"></rect><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Case record</tspan></text><g transform="translate(0,38)"><text x="18" y="22" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#234b58"><tspan x="18" dy="0">Yield in kg</tspan></text><text x="22" y="47" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#183447"><tspan x="22" dy="0">Bed K</tspan></text><rect x="133" y="33" width="292.5" height="14" rx="3" fill="#177a70" stroke="#234b58" stroke-width="2"></rect><text x="535" y="46" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#183447"><tspan x="535" dy="0">15</tspan></text><text x="22" y="72" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#183447"><tspan x="22" dy="0">Bed L</tspan></text><rect x="133" y="58" width="370.5" height="14" rx="3" fill="#177a70" stroke="#234b58" stroke-width="2"></rect><text x="535" y="71" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#183447"><tspan x="535" dy="0">19</tspan></text><path d="M133 29 L133 78" stroke="#234b58" stroke-width="1" fill="none"></path><text x="130" y="95" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#183447"><tspan x="130" dy="0">0</tspan></text><g transform="translate(0,102)"><rect x="10" y="8" width="614" height="48" rx="8" fill="#edf5f4"></rect><text x="22" y="34" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Bed K</tspan></text><text x="211" y="34" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">15 kg harvested</tspan></text><rect x="10" y="61" width="614" height="48" rx="8" fill="#f5f1e8"></rect><text x="22" y="87" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Bed L</tspan></text><text x="211" y="87" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">19 kg harvested</tspan></text><rect x="10" y="114" width="614" height="48" rx="8" fill="#edf5f4"></rect><text x="22" y="140" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Scope</tspan></text><text x="211" y="140" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">One matched trial</tspan></text></g></g></g><g data-wd-source="2" style="display:none"><rect x="0" y="0" width="640" height="325" rx="10" fill="white"></rect><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Note C</tspan></text><g transform="translate(0,38)"><text x="24" y="42" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="24" dy="0">Broken Note C (unscored): “My next learning step: I will just</tspan><tspan x="24" dy="22">try harder and be better at science next term.” What is the</tspan><tspan x="24" dy="22">…</tspan></text></g></g></svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Use this case with We do 2 on your card</h1><div class="source-panel" data-source="0"><p>Unscored practice. A delivery log shows damage to 3 of 10 glass jars and 4 of 20 metal tins.</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
     <h2 id="aaaModalTitle">Reference</h2>
     <button class="dlg-close" id="aaaModalClose">Close ×</button>
@@ -959,8 +762,8 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"SCI_LAUNCH_S1_W05_L3","title":"Assessment of evidence and review","world":"The Evidence Review Desk","subject":"Science","pathway":"SUMMIT","slot":"Date: ____ · Next","lo":"Use the trial results to judge a claim. Keep your first score and show a separate response to feedback.","sc":["Use the trial results to judge a claim. Keep your first score and show a separate response to feedback.","I can compare group results and judge how far a claim goes.","I can keep my first work and use feedback to plan one next step."],"rule":"Study the case → Work alone → Keep your first answer → Reply separately","ruleActive":{"0":[0,1],"1":[1],"2":[0,1,2,3,4],"3":[0,3,4],"4":[1,4],"5":[0,1,2,3,4],"6":[4],"7":[4]},"stageTimes":[4,2,4,3,3,16,4,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"STEP 1 · UNEQUAL GROUPS → FRACTION OR % (S-1 WARM-UP)\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"420\" height=\"30\" rx=\"15\" fill=\"#36417d\"/><text x=\"34\" y=\"31\" font-size=\"10.6\" font-weight=\"850\" fill=\"#ffffff\">STEP 1 · UNEQUAL GROUPS → FRACTION OR % (S-1 WARM-UP)<\/text><text x=\"618\" y=\"31\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"end\" fill=\"#485866\">EVIDENCE REVIEW DESK<\/text><rect x=\"20\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#e6f5ed\" stroke=\"#1b6e49\" stroke-width=\"2.2\"/><rect x=\"20\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"114\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">1 · FAIR RATE<\/text><text x=\"114\" y=\"108\" font-size=\"11.6\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1f2652\">Unequal group sizes?<\/text><text x=\"114\" y=\"130\" font-size=\"11.6\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#a5352e\">Never use raw count!<\/text><text x=\"114\" y=\"152\" font-size=\"11.6\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1b6e49\">Compare fraction / %<\/text><text x=\"114\" y=\"174\" font-size=\"11.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1b6e49\">Check matched care ✓<\/text><path d=\"M210 130 H222\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"320\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">2 · 4 CARD TYPES<\/text><text x=\"320\" y=\"108\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">DATA · VIEW · LIMIT<\/text><text x=\"320\" y=\"130\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">NEXT STEP…<\/text><path d=\"M416 130 H428\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"526\" y=\"74\" font-size=\"12.3\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">3 · CHECK C + REVIEW<\/text><text x=\"526\" y=\"108\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">Q1–Q4 (/10) first<\/text><text x=\"526\" y=\"130\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">coming in Step 3…<\/text><rect x=\"20\" y=\"224\" width=\"600\" height=\"72\" rx=\"10\" fill=\"#f0f2f5\" stroke=\"#c8d0d6\" stroke-width=\"1.4\"/><text x=\"320\" y=\"252\" font-size=\"11.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#243b55\">S-1 Warm-up teaches the fair-rate check — it does NOT supply answers to Assessment C<\/text><text x=\"320\" y=\"276\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">Check the measure, the comparison group, and how many observations were made.<\/text><\/g><\/svg>","title":"Step 1 · Unequal Groups → Compare Fraction or % (S-1)","caption":"In unscored warm-up S-1, compare success fractions/% (not raw counts) and verify matched conditions.","rsteps":[0]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"STEP 2 · SEPARATE DATA, VIEW, LIMIT &amp; NEXT STEP\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"420\" height=\"30\" rx=\"15\" fill=\"#36417d\"/><text x=\"34\" y=\"31\" font-size=\"11.8\" font-weight=\"850\" fill=\"#ffffff\">STEP 2 · SEPARATE DATA, VIEW, LIMIT &amp; NEXT STEP<\/text><text x=\"618\" y=\"31\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"end\" fill=\"#485866\">EVIDENCE REVIEW DESK<\/text><rect x=\"20\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"20\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"114\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">1 · FAIR RATE<\/text><text x=\"114\" y=\"108\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">Compare fractions/%<\/text><text x=\"114\" y=\"130\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">&amp; matched controls ✓<\/text><path d=\"M210 130 H222\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#e6f5ed\" stroke=\"#1b6e49\" stroke-width=\"2.2\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"320\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">2 · 4 CARD TYPES<\/text><text x=\"320\" y=\"108\" font-size=\"11.2\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#194c7a\">Measured values = DATA<\/text><text x=\"320\" y=\"130\" font-size=\"11.4\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#82490c\">Preference = VIEW<\/text><text x=\"320\" y=\"152\" font-size=\"11.4\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#a5352e\">1 season = LIMIT<\/text><text x=\"320\" y=\"174\" font-size=\"11.4\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1b6e49\">Named skill = NEXT<\/text><path d=\"M416 130 H428\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"526\" y=\"74\" font-size=\"12.3\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">3 · CHECK C + REVIEW<\/text><text x=\"526\" y=\"108\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">Q1–Q4 (/10) first<\/text><text x=\"526\" y=\"130\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">coming in Step 3…<\/text><rect x=\"20\" y=\"224\" width=\"600\" height=\"72\" rx=\"10\" fill=\"#f0f2f5\" stroke=\"#c8d0d6\" stroke-width=\"1.4\"/><text x=\"320\" y=\"252\" font-size=\"11.8\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#243b55\">A useful next step names ONE exact skill AND ONE concrete practice action<\/text><text x=\"320\" y=\"276\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">‘Practise explaining how an inherited variant spreads’ beats vague ‘be better at science’.<\/text><\/g><\/svg>","title":"Step 2 · Sort DATA, VIEW, LIMIT & NEXT STEP","caption":"Keep measured values (DATA), preferences (VIEW), 1-season bounds (LIMIT), and named practice actions (NEXT STEP) distinct.","rsteps":[1]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"STEP 3 · HOW ASSESSMENT C (/10) &amp; REVIEW WORK\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"420\" height=\"30\" rx=\"15\" fill=\"#36417d\"/><text x=\"34\" y=\"31\" font-size=\"11.8\" font-weight=\"850\" fill=\"#ffffff\">STEP 3 · HOW ASSESSMENT C (/10) &amp; REVIEW WORK<\/text><text x=\"618\" y=\"31\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"end\" fill=\"#485866\">EVIDENCE REVIEW DESK<\/text><rect x=\"20\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"20\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"114\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">1 · FAIR RATE<\/text><text x=\"114\" y=\"108\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">Rate + controls ✓<\/text><text x=\"114\" y=\"130\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">Units included ✓<\/text><path d=\"M210 130 H222\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"320\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">2 · 4 CARD TYPES<\/text><text x=\"320\" y=\"108\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">DATA / VIEW / LIMIT<\/text><text x=\"320\" y=\"130\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">/ NEXT STEP clear ✓<\/text><path d=\"M416 130 H428\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#e6f5ed\" stroke=\"#1b6e49\" stroke-width=\"2.2\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"526\" y=\"74\" font-size=\"12.3\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">3 · CHECK C + REVIEW<\/text><text x=\"526\" y=\"108\" font-size=\"11.4\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1f2652\">12 min unaided Q1–Q4<\/text><text x=\"526\" y=\"130\" font-size=\"11.4\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#a86416\">Keep 1st score intact!<\/text><text x=\"526\" y=\"152\" font-size=\"11.4\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1b6e49\">4 min real feedback<\/text><text x=\"526\" y=\"174\" font-size=\"11.4\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1b6e49\">+ separate revision ✓<\/text><rect x=\"20\" y=\"224\" width=\"600\" height=\"72\" rx=\"10\" fill=\"#243b55\" stroke=\"#c8d0d6\" stroke-width=\"1.4\"/><text x=\"320\" y=\"252\" font-size=\"11.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">Keep first work separate from later improvement — scores NEVER set a fixed ability label<\/text><text x=\"320\" y=\"276\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#ffffff\">Review Checks A, B &amp; C privately: pick 1 secure idea and 1 precise practice action.<\/text><\/g><\/svg>","title":"Step 3 · Assessment C (/10) & Private Review Protocol","caption":"12 min unaided Q1–Q4 first, keep first score intact, then 4 min real feedback + own separate revision across Checks A, B & C.","rsteps":[2,3,4]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"STEP 4 · MODEL FADES — RATE, TYPES &amp; FIRST-WORK RULE\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"420\" height=\"30\" rx=\"15\" fill=\"#36417d\"/><text x=\"34\" y=\"31\" font-size=\"10.5\" font-weight=\"850\" fill=\"#ffffff\">STEP 4 · MODEL FADES — RATE, TYPES &amp; FIRST-WORK RULE<\/text><text x=\"618\" y=\"31\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"end\" fill=\"#485866\">EVIDENCE REVIEW DESK<\/text><rect x=\"20\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"20\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"114\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">1 · FAIR RATE<\/text><text x=\"114\" y=\"108\" font-size=\"11.8\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1f2652\">Unequal groups:<\/text><text x=\"114\" y=\"130\" font-size=\"11.8\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#a86416\">compare what?<\/text><path d=\"M210 130 H222\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"320\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">2 · 4 CARD TYPES<\/text><text x=\"320\" y=\"108\" font-size=\"11.8\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1f2652\">What makes a next<\/text><text x=\"320\" y=\"130\" font-size=\"11.8\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#a86416\">step truly useful?<\/text><path d=\"M416 130 H428\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"526\" y=\"74\" font-size=\"12.3\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">3 · CHECK C + REVIEW<\/text><text x=\"526\" y=\"108\" font-size=\"11.8\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1f2652\">Why keep first<\/text><text x=\"526\" y=\"130\" font-size=\"11.8\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#a86416\">work separate?<\/text><rect x=\"20\" y=\"224\" width=\"600\" height=\"72\" rx=\"10\" fill=\"#f0f2f5\" stroke=\"#c8d0d6\" stroke-width=\"1.4\"/><text x=\"320\" y=\"252\" font-size=\"11.8\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#243b55\">Faded check: confirm all three rules before fixing broken review notes together<\/text><text x=\"320\" y=\"276\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">Reveal the worked notes only after trying aloud or on paper.<\/text><\/g><\/svg>","title":"Step 4 · Faded Model Check (Your Turn)","caption":"Confirm unequal-group rates, useful next steps, and keeping first work separate before starting Q1–Q4.","rsteps":[0,1,4]}],"wd1":[{"code":"Note A","text":"Broken Note A (unscored): “Group 2 had 15 healthy plants vs 12 in Group 1, so Group 2 wins — even though Group 2 tested 50 plants and Group 1 tested 20.” What is the fault?","clue":"Convert both to percentages: 12/20 = 60% vs 15/50 = 30%!","choices":["1 · Raw count on unequal groups","2 · Overclaimed always rule","3 · Vague general next wish"],"ok_idx":0,"why_ok":"Raw count on unequal groups! 12/20 (60%) beats 15/50 (30%) — always compare fractions or percentages when group sizes differ.","why_no":"Check the group sizes: 20 vs 50 are unequal, so comparing 15 vs 12 raw plants misleads — compare 60% vs 30%."},{"code":"Question 2","text":"At Plot A a single trial weighs 15 kg and 19 kg from matched beds. A pupil's review note says “I need to compare yields fairly.” Which conclusion stays inside the evidence?","clue":"Compare what was weighed with what was never tested.","choices":["1 · The second bed will always yield 4 kg more.","2 · The second bed yielded 4 kg more here.","3 · The second bed cost 4 kg less to grow."],"ok_idx":1,"why_ok":"19 minus 15 is 4 kg. One trial supplies neither future yields nor costs.","why_no":"One trial cannot establish an outcome for all future harvests."},{"code":"Note C","text":"Broken Note C (unscored): “My next learning step: I will just try harder and be better at science next term.” What is the fault?","clue":"Ask whether Note C names a specific science skill AND a concrete practice action.","choices":["1 · Raw count on unequal groups","2 · Overclaimed always rule","3 · Vague general next wish"],"ok_idx":2,"why_ok":"Vague next step! A useful next step names ONE exact science idea/skill AND a concrete practice action.","why_no":"'Be better at science' gives no actionable target — name the exact skill and how to practise it."}],"wd2":[{"code":"Repair 1","text":"Fix this broken 4-card sort: “Calling ‘Only one season’ DATA and ‘Measured values’ a personal VIEW.” Which match is accurate?","clue":"Match all four review cards: Measured values, Preference, Only one season, Practise a named skill.","choices":["Measured values = DATA; Preference = VIEW; 1 season = LIMIT; Skill = NEXT","Measured values = VIEW; Preference = DATA; 1 season = NEXT; Skill = LIMIT","Measured values = LIMIT; Preference = NEXT; 1 season = DATA; Skill = VIEW"],"ok_idx":0,"why_ok":"Locked! DATA = measured values · VIEW = personal preference · LIMIT = only one season · NEXT STEP = practise a named skill.","why_no":"Keep all four distinct: measured values (DATA), preference (VIEW), 1 season (LIMIT), named skill practice (NEXT STEP).","fixed_line":"DATA = measured values · VIEW = preference · LIMIT = only one season · NEXT STEP = named skill."},{"code":"Repair 2","text":"Fix this assessment-integrity fault: “After teacher feedback, rub out my first scored answer and replace it with the improved version.”","clue":"Recall why first scored work and later revisions must stay separate.","choices":["Rubbing out first answers makes every book look tidy and identical","Keep first work intact for marking; write feedback edits separately","Ignore all feedback so your original answer never has to be checked"],"ok_idx":1,"why_ok":"Locked! Mark unaided work first; keep the first scored response intact and record a separate revision separately so genuine progress is visible.","why_no":"Later improvement is valuable, yet it must NOT overwrite or replace the original unaided first score.","fixed_line":"Keep first scored response intact; record real feedback and a separate revision separately."},{"code":"Question 3","text":"At Plot A a single trial weighs 15 kg and 19 kg from matched beds. A pupil's review note says “I need to compare yields fairly.” Which practice action fits the pupil's own review note?","clue":"Match the action to a comparison skill.","choices":["1 · Copy both bed names into a new heading.","2 · Rewrite the final sentence more neatly.","3 · Calculate two yields per equal plot area."],"ok_idx":2,"why_ok":"Working with equal areas practises the named skill and gives an answer the pupil can check.","why_no":"Practise a calculation that addresses the named skill."}],"chkScans":[{"label":"Scan Option 1","note":"Option 1 is too vague — it names neither an exact skill nor a concrete practice step!","svg":"<svg viewBox=\"0 0 640 305\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"HINGE CHECK · WHICH NEXT LEARNING STEP IS ACTUALLY USEFUL?\"><rect width=\"640\" height=\"305\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"16\" y=\"12\" width=\"608\" height=\"72\" rx=\"10\" fill=\"#243b55\"/><text x=\"32\" y=\"34\" font-size=\"12.0\" font-weight=\"850\" fill=\"#f4d892\">HINGE CHECK · WHICH NEXT LEARNING STEP IS ACTUALLY USEFUL?<\/text><text x=\"32\" y=\"56\" font-size=\"12.3\" font-weight=\"750\" fill=\"#ffffff\">After reviewing Checks A, B and C privately, you need one precise next-step target<\/text><text x=\"32\" y=\"75\" font-size=\"11.8\" font-weight=\"650\" fill=\"#dbe6f0\">Check which statement names BOTH an exact science idea AND a concrete practice action.<\/text><rect x=\"16\" y=\"98\" width=\"194\" height=\"192\" rx=\"11\" fill=\"#fdeceb\" stroke=\"#a5352e\" stroke-width=\"2.3\"/><text x=\"113\" y=\"126\" font-size=\"13.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#16222d\">1 · VAGUE WISH<\/text><text x=\"113\" y=\"160\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">I will just try to be<\/text><text x=\"113\" y=\"182\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">better at science overall<\/text><rect x=\"28\" y=\"222\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#f9dad8\"/><text x=\"113\" y=\"248\" font-size=\"11.3\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#7f231e\">✗ Too vague to practise<\/text><rect x=\"223\" y=\"98\" width=\"194\" height=\"192\" rx=\"11\" fill=\"#ffffff\" stroke=\"#9aa5b1\" stroke-width=\"2.3\"/><text x=\"320\" y=\"126\" font-size=\"13.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#16222d\">2 · NAMED ACTION<\/text><text x=\"320\" y=\"160\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">Practise explaining how<\/text><text x=\"320\" y=\"182\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">inherited variants spread<\/text><rect x=\"235\" y=\"222\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#f2f4f7\"/><text x=\"320\" y=\"248\" font-size=\"11.3\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#485866\">Check against rule<\/text><rect x=\"430\" y=\"98\" width=\"194\" height=\"192\" rx=\"11\" fill=\"#ffffff\" stroke=\"#9aa5b1\" stroke-width=\"2.3\"/><text x=\"527\" y=\"126\" font-size=\"13.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#16222d\">3 · ERASE SCORE<\/text><text x=\"527\" y=\"160\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">Hide first answers so<\/text><text x=\"527\" y=\"182\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">only fixed work shows<\/text><rect x=\"442\" y=\"222\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#f2f4f7\"/><text x=\"527\" y=\"248\" font-size=\"11.3\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#485866\">Check against rule<\/text><\/g><\/svg>"},{"label":"Scan Option 2","note":"Option 2 is right: names an exact science skill AND a clear practice action!","svg":"<svg viewBox=\"0 0 640 305\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"HINGE CHECK · WHICH NEXT LEARNING STEP IS ACTUALLY USEFUL?\"><rect width=\"640\" height=\"305\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"16\" y=\"12\" width=\"608\" height=\"72\" rx=\"10\" fill=\"#243b55\"/><text x=\"32\" y=\"34\" font-size=\"12.0\" font-weight=\"850\" fill=\"#f4d892\">HINGE CHECK · WHICH NEXT LEARNING STEP IS ACTUALLY USEFUL?<\/text><text x=\"32\" y=\"56\" font-size=\"12.3\" font-weight=\"750\" fill=\"#ffffff\">After reviewing Checks A, B and C privately, you need one precise next-step target<\/text><text x=\"32\" y=\"75\" font-size=\"11.8\" font-weight=\"650\" fill=\"#dbe6f0\">Check which statement names BOTH an exact science idea AND a concrete practice action.<\/text><rect x=\"16\" y=\"98\" width=\"194\" height=\"192\" rx=\"11\" fill=\"#ffffff\" stroke=\"#9aa5b1\" stroke-width=\"2.3\"/><text x=\"113\" y=\"126\" font-size=\"13.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#16222d\">1 · VAGUE WISH<\/text><text x=\"113\" y=\"160\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">I will just try to be<\/text><text x=\"113\" y=\"182\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">better at science overall<\/text><rect x=\"28\" y=\"222\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#f2f4f7\"/><text x=\"113\" y=\"248\" font-size=\"11.3\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#485866\">Check against rule<\/text><rect x=\"223\" y=\"98\" width=\"194\" height=\"192\" rx=\"11\" fill=\"#e6f5ed\" stroke=\"#1b6e49\" stroke-width=\"2.3\"/><text x=\"320\" y=\"126\" font-size=\"13.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#16222d\">2 · NAMED ACTION<\/text><text x=\"320\" y=\"160\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">Practise explaining how<\/text><text x=\"320\" y=\"182\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">inherited variants spread<\/text><rect x=\"235\" y=\"222\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#d6f0e2\"/><text x=\"320\" y=\"248\" font-size=\"11.3\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">✓ Exact skill + action<\/text><rect x=\"430\" y=\"98\" width=\"194\" height=\"192\" rx=\"11\" fill=\"#ffffff\" stroke=\"#9aa5b1\" stroke-width=\"2.3\"/><text x=\"527\" y=\"126\" font-size=\"13.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#16222d\">3 · ERASE SCORE<\/text><text x=\"527\" y=\"160\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">Hide first answers so<\/text><text x=\"527\" y=\"182\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">only fixed work shows<\/text><rect x=\"442\" y=\"222\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#f2f4f7\"/><text x=\"527\" y=\"248\" font-size=\"11.3\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#485866\">Check against rule<\/text><\/g><\/svg>"},{"label":"Scan Option 3","note":"Option 3 erases first work — always keep first scored responses intact beside revisions!","svg":"<svg viewBox=\"0 0 640 305\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"HINGE CHECK · WHICH NEXT LEARNING STEP IS ACTUALLY USEFUL?\"><rect width=\"640\" height=\"305\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"16\" y=\"12\" width=\"608\" height=\"72\" rx=\"10\" fill=\"#243b55\"/><text x=\"32\" y=\"34\" font-size=\"12.0\" font-weight=\"850\" fill=\"#f4d892\">HINGE CHECK · WHICH NEXT LEARNING STEP IS ACTUALLY USEFUL?<\/text><text x=\"32\" y=\"56\" font-size=\"12.3\" font-weight=\"750\" fill=\"#ffffff\">After reviewing Checks A, B and C privately, you need one precise next-step target<\/text><text x=\"32\" y=\"75\" font-size=\"11.8\" font-weight=\"650\" fill=\"#dbe6f0\">Check which statement names BOTH an exact science idea AND a concrete practice action.<\/text><rect x=\"16\" y=\"98\" width=\"194\" height=\"192\" rx=\"11\" fill=\"#ffffff\" stroke=\"#9aa5b1\" stroke-width=\"2.3\"/><text x=\"113\" y=\"126\" font-size=\"13.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#16222d\">1 · VAGUE WISH<\/text><text x=\"113\" y=\"160\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">I will just try to be<\/text><text x=\"113\" y=\"182\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">better at science overall<\/text><rect x=\"28\" y=\"222\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#f2f4f7\"/><text x=\"113\" y=\"248\" font-size=\"11.3\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#485866\">Check against rule<\/text><rect x=\"223\" y=\"98\" width=\"194\" height=\"192\" rx=\"11\" fill=\"#ffffff\" stroke=\"#9aa5b1\" stroke-width=\"2.3\"/><text x=\"320\" y=\"126\" font-size=\"13.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#16222d\">2 · NAMED ACTION<\/text><text x=\"320\" y=\"160\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">Practise explaining how<\/text><text x=\"320\" y=\"182\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">inherited variants spread<\/text><rect x=\"235\" y=\"222\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#f2f4f7\"/><text x=\"320\" y=\"248\" font-size=\"11.3\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#485866\">Check against rule<\/text><rect x=\"430\" y=\"98\" width=\"194\" height=\"192\" rx=\"11\" fill=\"#fdeceb\" stroke=\"#a5352e\" stroke-width=\"2.3\"/><text x=\"527\" y=\"126\" font-size=\"13.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#16222d\">3 · ERASE SCORE<\/text><text x=\"527\" y=\"160\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">Hide first answers so<\/text><text x=\"527\" y=\"182\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">only fixed work shows<\/text><rect x=\"442\" y=\"222\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#f9dad8\"/><text x=\"527\" y=\"248\" font-size=\"10.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#7f231e\">✗ Breaks honest progress<\/text><\/g><\/svg>"}],"deskRef":{"words":[["Evidence","Measured information used to test a scientific claim."],["Comparison","Examining similarities and differences fairly (using fractions/% if group sizes differ)."],["Cause","Something that helps produce an effect (requires controls, not just a group difference)."],["Justify","Give clear reasons and cited evidence supporting a judgement."],["Review","Check completed work honestly and decide one specific next practice step."],["Qualified","A careful judgement that states both what evidence backs AND where limits stop it."]],"sources":["Practise with the first example. Put the example away before the assessment. The new record will open in My task."],"analogy":"Keep the first response and record any help. Use a separate space for the reply to feedback."},"nextStep":{"feedback":[{"label":"Include fractions/% AND exact units (Q1–Q2)","look":"Writes '16 vs 8' without fractions/% or writes '2' without 'kg per plot'.","next":"Convert both counts to fractions/percentages (16/40 = 40%, 8/40 = 20%) and state exact units (2 kg more per plot).","edit":"Add your separate separate fraction/% and 'kg per plot' upgrade beside Q1–Q2 (keeping first answer intact).","fresh":"In a 50-plant trial, Usual had 20 damaged plants and Changed had 10. Compare using % and a comparison.","expected":"Usual = 20/50 (40%) vs Changed = 10/50 (20%) — half the damage rate (10 fewer plants / 20 percentage points lower)."},{"label":"Qualify 'always' explicitly with a trial limit (Q3)","look":"Cites damage & yield benefits yet agrees 'always better' without noting the 1-season or unmeasured limit.","next":"State why better on two measures in ONE season never proves better in every respect always.","edit":"Add a separate separate limit & qualified judgement sentence beside Q3.","fresh":"A 1-week battery test lasts 2 hours longer than usual. Evaluate: 'This battery is always better.'","expected":"Backed for 1-week runtime (+2 h), yet 1 week cannot prove 'always better' without testing lifespan, safety, cold weather, and cost."},{"label":"Link your Q4 follow-up check to a specific gap","look":"Writes 'do more tests' without stating WHAT to test or WHY.","next":"Name a concrete check (multi-season, multi-site, non-target organisms, or cost) and explain which gap it closes.","edit":"Add a separate separate 'Check + Purpose' line beside Q4.","fresh":"Propose one follow-up check for a single-farm trial and explain its exact purpose.","expected":"Repeat across multiple sites and seasons to check whether the yield gain holds under different weather and soil conditions."},{"label":"+ Next Step Plus · cross-check pattern & replicate variance","look":"Already scores strongly across Q1–Q4 unaided and sets a crisp named-skill action.","next":"Explain in a separate unscored note why repeating matched plots across randomised blocks tests plot-to-plot variation.","edit":"Add your unscored replicate-variance critique and cross-check (A/B/C) pattern summary.","fresh":"Why is summing Checks A, B and C into /30 ONLY valid when all three ran under comparable recorded conditions?","expected":"Unequal hints, missing checks, or unrecorded support make raw totals misleading; keeping individual /10 conditions clear preserves honesty."}],"plus":{"before":"Review Note A: 'Changed had 8 damaged vs 16 so it is always better. Yield went up 2. Next step: do better at science. (Erased original Q3.)'","after":"Review Note B: 'First response kept intact. Q1: Usual 16/40 (40%) vs Changed 8/40 (20%) — half the damage rate (8 fewer). Q2: +2 kg/plot. Q3: Lower damage & higher yield in 1 season do NOT prove always better (no multi-season, non-target, or cost data). Q4: Repeat across 3 seasons to test weather variation. Separate edit: added unit kg/plot. Next step: practise linking Q4 checks to specific trial gaps.'","question":"Identify THREE reporting or review upgrades in Review Note B over Review Note A.","expected":"1. Uses fractions/% (40% vs 20%) and exact unit (+2 kg/plot) while qualifying 'always' with 1-season limits and purposeful Q4 check; 2. Keeps first scored response intact rather than erasing it; 3. Replaces vague 'do better at science' with a named-skill practice action."}}}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"SCI_LAUNCH_S1_W05_L3","title":"Assessment of evidence and review","world":"The Evidence Review Desk","subject":"Science","pathway":"SUMMIT","slot":"Date: ____ · Next","lo":"Use the trial results to judge a claim. Keep your first score and show a separate response to feedback.","sc":["I can compare group results and judge how far a claim goes.","I can keep my first work and use feedback to plan one next step."],"rule":"Study the case → Work alone → Keep your first answer → Reply separately","ruleActive":{"0":[0,1],"1":[1],"2":[0,1,2,3,4],"3":[0,3,4],"4":[1,4],"5":[0,1,2,3,4],"6":[4],"7":[4]},"stageTimes":[4,2,4,3,3,16,4,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"STEP 1 · UNEQUAL GROUPS → FRACTION OR % (S-1 WARM-UP)\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"420\" height=\"30\" rx=\"15\" fill=\"#36417d\"/><text x=\"34\" y=\"31\" font-size=\"10.6\" font-weight=\"850\" fill=\"#ffffff\">STEP 1 · UNEQUAL GROUPS → FRACTION OR % (S-1 WARM-UP)<\/text><text x=\"618\" y=\"31\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"end\" fill=\"#485866\">EVIDENCE REVIEW DESK<\/text><rect x=\"20\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#e6f5ed\" stroke=\"#1b6e49\" stroke-width=\"2.2\"/><rect x=\"20\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"114\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">1 · FAIR RATE<\/text><text x=\"114\" y=\"108\" font-size=\"11.6\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1f2652\">Unequal group sizes?<\/text><text x=\"114\" y=\"130\" font-size=\"11.6\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#a5352e\">Never use raw count!<\/text><text x=\"114\" y=\"152\" font-size=\"11.6\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1b6e49\">Compare fraction / %<\/text><text x=\"114\" y=\"174\" font-size=\"11.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1b6e49\">Check matched care ✓<\/text><path d=\"M210 130 H222\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"320\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">2 · 4 CARD TYPES<\/text><text x=\"320\" y=\"108\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">DATA · VIEW · LIMIT<\/text><text x=\"320\" y=\"130\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">NEXT STEP…<\/text><path d=\"M416 130 H428\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"526\" y=\"74\" font-size=\"12.3\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">3 · CHECK C + REVIEW<\/text><text x=\"526\" y=\"108\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">Q1–Q4 (/10) first<\/text><text x=\"526\" y=\"130\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">coming in Step 3…<\/text><rect x=\"20\" y=\"224\" width=\"600\" height=\"72\" rx=\"10\" fill=\"#f0f2f5\" stroke=\"#c8d0d6\" stroke-width=\"1.4\"/><text x=\"320\" y=\"252\" font-size=\"11.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#243b55\">S-1 Warm-up teaches the fair-rate check — it does NOT supply answers to Assessment C<\/text><text x=\"320\" y=\"276\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">Check the measure, the comparison group, and how many observations were made.<\/text><\/g><\/svg>","title":"Step 1 · Unequal Groups → Compare Fraction or % (S-1)","caption":"In unscored warm-up S-1, compare success fractions/% (not raw counts) and verify matched conditions.","rsteps":[0]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"STEP 2 · SEPARATE DATA, VIEW, LIMIT &amp; NEXT STEP\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"420\" height=\"30\" rx=\"15\" fill=\"#36417d\"/><text x=\"34\" y=\"31\" font-size=\"11.8\" font-weight=\"850\" fill=\"#ffffff\">STEP 2 · SEPARATE DATA, VIEW, LIMIT &amp; NEXT STEP<\/text><text x=\"618\" y=\"31\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"end\" fill=\"#485866\">EVIDENCE REVIEW DESK<\/text><rect x=\"20\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"20\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"114\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">1 · FAIR RATE<\/text><text x=\"114\" y=\"108\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">Compare fractions/%<\/text><text x=\"114\" y=\"130\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">&amp; matched controls ✓<\/text><path d=\"M210 130 H222\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#e6f5ed\" stroke=\"#1b6e49\" stroke-width=\"2.2\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"320\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">2 · 4 CARD TYPES<\/text><text x=\"320\" y=\"108\" font-size=\"11.2\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#194c7a\">Measured values = DATA<\/text><text x=\"320\" y=\"130\" font-size=\"11.4\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#82490c\">Preference = VIEW<\/text><text x=\"320\" y=\"152\" font-size=\"11.4\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#a5352e\">1 season = LIMIT<\/text><text x=\"320\" y=\"174\" font-size=\"11.4\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1b6e49\">Named skill = NEXT<\/text><path d=\"M416 130 H428\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"526\" y=\"74\" font-size=\"12.3\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">3 · CHECK C + REVIEW<\/text><text x=\"526\" y=\"108\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">Q1–Q4 (/10) first<\/text><text x=\"526\" y=\"130\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">coming in Step 3…<\/text><rect x=\"20\" y=\"224\" width=\"600\" height=\"72\" rx=\"10\" fill=\"#f0f2f5\" stroke=\"#c8d0d6\" stroke-width=\"1.4\"/><text x=\"320\" y=\"252\" font-size=\"11.8\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#243b55\">A useful next step names ONE exact skill AND ONE concrete practice action<\/text><text x=\"320\" y=\"276\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">‘Practise explaining how an inherited variant spreads’ beats vague ‘be better at science’.<\/text><\/g><\/svg>","title":"Step 2 · Sort DATA, VIEW, LIMIT & NEXT STEP","caption":"Keep measured values (DATA), preferences (VIEW), 1-season bounds (LIMIT), and named practice actions (NEXT STEP) distinct.","rsteps":[1]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"STEP 3 · HOW ASSESSMENT C (/10) &amp; REVIEW WORK\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"420\" height=\"30\" rx=\"15\" fill=\"#36417d\"/><text x=\"34\" y=\"31\" font-size=\"11.8\" font-weight=\"850\" fill=\"#ffffff\">STEP 3 · HOW ASSESSMENT C (/10) &amp; REVIEW WORK<\/text><text x=\"618\" y=\"31\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"end\" fill=\"#485866\">EVIDENCE REVIEW DESK<\/text><rect x=\"20\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"20\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"114\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">1 · FAIR RATE<\/text><text x=\"114\" y=\"108\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">Rate + controls ✓<\/text><text x=\"114\" y=\"130\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">Units included ✓<\/text><path d=\"M210 130 H222\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"320\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">2 · 4 CARD TYPES<\/text><text x=\"320\" y=\"108\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">DATA / VIEW / LIMIT<\/text><text x=\"320\" y=\"130\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">/ NEXT STEP clear ✓<\/text><path d=\"M416 130 H428\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#e6f5ed\" stroke=\"#1b6e49\" stroke-width=\"2.2\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"526\" y=\"74\" font-size=\"12.3\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">3 · CHECK C + REVIEW<\/text><text x=\"526\" y=\"108\" font-size=\"11.4\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1f2652\">12 min unaided Q1–Q4<\/text><text x=\"526\" y=\"130\" font-size=\"11.4\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#a86416\">Keep 1st score intact!<\/text><text x=\"526\" y=\"152\" font-size=\"11.4\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1b6e49\">4 min real feedback<\/text><text x=\"526\" y=\"174\" font-size=\"11.4\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1b6e49\">+ separate revision ✓<\/text><rect x=\"20\" y=\"224\" width=\"600\" height=\"72\" rx=\"10\" fill=\"#243b55\" stroke=\"#c8d0d6\" stroke-width=\"1.4\"/><text x=\"320\" y=\"252\" font-size=\"11.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">Keep first work separate from later improvement — scores NEVER set a fixed ability label<\/text><text x=\"320\" y=\"276\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#ffffff\">Review Checks A, B &amp; C privately: pick 1 secure idea and 1 precise practice action.<\/text><\/g><\/svg>","title":"Step 3 · Assessment C (/10) & Private Review Protocol","caption":"12 min unaided Q1–Q4 first, keep first score intact, then 4 min real feedback + own separate revision across Checks A, B & C.","rsteps":[2,3,4]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"STEP 4 · MODEL FADES — RATE, TYPES &amp; FIRST-WORK RULE\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"420\" height=\"30\" rx=\"15\" fill=\"#36417d\"/><text x=\"34\" y=\"31\" font-size=\"10.5\" font-weight=\"850\" fill=\"#ffffff\">STEP 4 · MODEL FADES — RATE, TYPES &amp; FIRST-WORK RULE<\/text><text x=\"618\" y=\"31\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"end\" fill=\"#485866\">EVIDENCE REVIEW DESK<\/text><rect x=\"20\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"20\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"114\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">1 · FAIR RATE<\/text><text x=\"114\" y=\"108\" font-size=\"11.8\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1f2652\">Unequal groups:<\/text><text x=\"114\" y=\"130\" font-size=\"11.8\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#a86416\">compare what?<\/text><path d=\"M210 130 H222\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"320\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">2 · 4 CARD TYPES<\/text><text x=\"320\" y=\"108\" font-size=\"11.8\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1f2652\">What makes a next<\/text><text x=\"320\" y=\"130\" font-size=\"11.8\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#a86416\">step truly useful?<\/text><path d=\"M416 130 H428\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"526\" y=\"74\" font-size=\"12.3\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">3 · CHECK C + REVIEW<\/text><text x=\"526\" y=\"108\" font-size=\"11.8\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1f2652\">Why keep first<\/text><text x=\"526\" y=\"130\" font-size=\"11.8\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#a86416\">work separate?<\/text><rect x=\"20\" y=\"224\" width=\"600\" height=\"72\" rx=\"10\" fill=\"#f0f2f5\" stroke=\"#c8d0d6\" stroke-width=\"1.4\"/><text x=\"320\" y=\"252\" font-size=\"11.8\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#243b55\">Faded check: confirm all three rules before fixing broken review notes together<\/text><text x=\"320\" y=\"276\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">Reveal the worked notes only after trying aloud or on paper.<\/text><\/g><\/svg>","title":"Step 4 · Faded Model Check (Your Turn)","caption":"Confirm unequal-group rates, useful next steps, and keeping first work separate before starting Q1–Q4.","rsteps":[0,1,4]}],"deskRef":{"words":[["Evidence","Measured information used to test a scientific claim."],["Comparison","Examining similarities and differences fairly (using fractions/% if group sizes differ)."],["Cause","Something that helps produce an effect (requires controls, not just a group difference)."],["Justify","Give clear reasons and cited evidence supporting a judgement."],["Review","Check completed work honestly and decide one specific next practice step."],["Qualified","A careful judgement that states both what evidence backs AND where limits stop it."]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"Keep the first response and record any help. Use a separate space for the reply to feedback."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["Questions 1 and 2","Question 3","Question 4"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -1027,7 +830,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1093,48 +896,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1163,35 +924,6 @@ document.addEventListener('click', e => {
     return;
   }
 });
-
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
 
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
@@ -1224,76 +956,6 @@ $('idoRevStep').addEventListener('click', () => {
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
   wos.forEach(w => w.classList.toggle('shown', !all));
-});
-
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
 });
 
 // ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
@@ -1364,96 +1026,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Respond in the same colour, on the same page, or in your usual mode.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1466,59 +1096,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function () {
-  const changed = ["wd1", "wd2"];
-  const previousSolve = window.__aaaOnWeDoSolve;
-  const previousFix = window.__aaaOnFix;
-  const previousReset = window.__aaaOnReset;
-  function showRecord(group, index) {
-    const board = document.getElementById(group + 'Svg');
-    board.querySelectorAll('[data-wd-source]').forEach(view => {
-      view.style.display = Number(view.dataset.wdSource) === index ? 'inline' : 'none';
-    });
-  }
-  window.__aaaOnWeDoSolve = function (group, index, option, item) {
-    if (!changed.includes(group)) {
-      if (previousSolve) previousSolve(group, index, option, item);
-      return;
-    }
-    const cards = Array.from(document.querySelectorAll('[id^="wdi-' + group + '-"]'));
-    const next = cards.findIndex(card => card.classList.contains('active'));
-    showRecord(group, next < 0 ? index : next);
-    const caption = document.getElementById(group + 'Cap');
-    caption.textContent = next < 0 ? 'All decisions checked.' : 'Source for question ' + (next + 1) + '.';
-  };
-  window.__aaaOnFix = function (group, index, item) {
-    if (!changed.includes(group) && previousFix) previousFix(group, index, item);
-  };
-  window.__aaaOnReset = function () {
-    if (previousReset) previousReset();
-    changed.forEach(group => {
-      showRecord(group, 0);
-      document.getElementById(group + 'Cap').textContent = 'Read the record for the active question.';
-    });
-  };
-})();
-</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1553,7 +1134,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1670,185 +1251,4 @@ setInterval(pace, 15000);
 stageChanged();
 window.addEventListener('load', function(){ later(); });
 })();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
-})();
-
-(function(){
- const $=k=>document.getElementById(k);
- const all=s=>Array.from(document.querySelectorAll(s));
- const startArt=$('chkSvg').innerHTML,startNote=$('chkScanNote').textContent;
- $('useMore').addEventListener('click',()=>{
-   if(!$('extraHinge').hidden)$('extraHinge').scrollIntoView({block:'start'});
- });
- function mirror(cb,n){
-   let top=document.querySelector('#loDrawer [data-sc="'+n+'"]');
-   if(top.checked!==cb.checked){top.checked=cb.checked;top.dispatchEvent(new Event('change'));}
-   all('.privateTick[data-tick="'+n+'"]').forEach(x=>{x.checked=cb.checked});
- }
- all('.privateTick').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.tick)));
- all('#loDrawer [data-sc]').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.sc)));
- $('clearAll').addEventListener('click',()=>{
-   $('chkSvg').innerHTML=startArt;$('chkScanNote').textContent=startNote;
-   all('.chk-scan-btn, .wd-clue-btn, #arrClueBtn, #arrPlusBtn, #idoAnalogyBtn, #idoPenBtn, #wd1PenBtn, #parToggleBtn').forEach(x=>x.classList.remove('on'));
-   all('details').forEach(d=>d.open=false);
-   all('.catch-card').forEach(c=>{const b=c.querySelector('.tkaf-open');if(b){b.textContent='Open';c.classList.add('tkaf-shut')}});
-   $('parRevBtn').textContent='Reveal parallel check';
-   $('useMore').setAttribute('aria-expanded','false');
-   all('.source,.card').forEach(n=>n.scrollTop=0);
- });
-})();
-</script><dialog class="noprint" id="minute" aria-labelledby="mqask" data-mode="a" data-detail="Describe where you will show what you changed.">
-<div class="mqback"><strong><small>First minute</small><span>Assessment of evidence and review</span></strong><button type="button" id="mqclose">Open board →</button></div>
-<div class="mqbody">
-<div class="mqleft"><svg viewBox="0 0 230 164" aria-hidden="true" stroke="#153c4b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="114" cy="146" rx="94" ry="9" fill="#bddccd" stroke="none"/><path d="M67 32h54v13h-7v35l30 48q5 14-8 15H53q-15 0-9-14l31-49V45h-8z" fill="#fffdf3"/><path d="M63 103q18-11 35 0t28 0l17 26q5 13-7 14H53q-15 0-9-14z" fill="#4cae97"/><path d="M76 45h38m-15 15h14m-14 12h14M76 118h10" fill="none"/><circle cx="147" cy="70" r="38" fill="#9fc5ec"/><path d="M174 98l29 30q6 12-6 12l-32-35" fill="#153c4b"/><circle cx="147" cy="70" r="28" fill="#fffdf3"/><circle cx="140" cy="75" r="9" fill="#ffcb69"/><circle cx="158" cy="61" r="5" fill="#ed9876"/></svg><small>Science · Week 5</small><strong>A private start</strong><p>Keep the assessment covered. Work on your own.</p></div>
-<div class="mqwork"><div class="mqkind">Choose one</div><h2 tabindex="-1" autofocus id="mqask">A first score must remain visible after feedback. Which layout will show the change?</h2>
-<div class="mqoptions"><button type="button" class="mqoption" data-slot="a" aria-pressed="false"><span class="mqletter" aria-hidden="true">A</span><span>A separate response under the first attempt</span></button><button type="button" class="mqoption" data-slot="b" aria-pressed="false"><span class="mqletter" aria-hidden="true">B</span><span>A new answer over the first one</span></button></div>
-<p hidden class="mqhint" id="mqhint">Someone reviewing the work needs to see both stages.</p><p role="status" aria-live="polite" class="mqfeed" id="mqfeed" hidden></p>
-<div class="mqcontrols"><button type="button" id="mqclue" aria-expanded="false" aria-controls="mqhint">Clue</button><button type="button" id="mqundo" hidden>Undo</button><button type="button" id="mqagain" hidden>Start again</button><button type="button" class="mqnext" id="mqnext">Open board →</button></div>
-</div></div></dialog>
-<script>(function () {
-'use strict';
-const el = id => document.getElementById(id);
-const dialog = el('minute');
-if (!dialog || typeof dialog.showModal !== 'function') {
-  el('mstart').hidden=true;
-  el('mtools').hidden=true;
-  el('mqbar').classList.remove('mcollapsed');
-  return;
-}
-const mode = dialog.dataset.mode;
-const buttons = Array.from(dialog.querySelectorAll('.mqoption'));
-const feed = el('mqfeed'), hint = el('mqhint'), clue=el('mqclue'), undo=el('mqundo'), next=el('mqnext');
-const again=el('mqagain');
-const selected=[];
-const label = b => b.querySelector('.mqletter');
-const done = dialog.dataset.detail;
-const mark = (b,on) => b.setAttribute('aria-pressed',String(on));
-function reveal(node) {
- if (node.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom-10) node.scrollIntoView({block:'nearest'});
-}
-function say(text, retry){
- feed.hidden=!text;
- feed.dataset.ask=retry?'yes':'no';
- feed.textContent=text;
- if(text)reveal(feed);
-}
-function sequence(){
- buttons.forEach((b)=>{
-   const i=selected.indexOf(b);
-   label(b).textContent= i===-1?'·':String(i+1);
-   mark(b,i!==-1);
-   b.setAttribute('aria-label',(i===-1?'Choose ':('Step '+(i+1)+'. '))+b.lastElementChild.textContent);
- });
- undo.disabled=selected.length===0;
- if(selected.length===buttons.length){
-   const correct=selected.every((b,i)=>Number(b.dataset.slot)===i);
-   if(correct){
-    const focused=document.activeElement;
-    selected.forEach(b=>b.parentElement.append(b));
-    if(buttons.includes(focused))focused.focus({preventScroll:true});
-    say(done);
-   }
-   else {
-    const same = selected.findIndex((b,i)=>Number(b.dataset.slot)!==i);
-    say((same>0?'Keep the first step. Check what comes next. ':'Look again at which step comes first. ')+hint.textContent+' Undo a step or start again.',true);
-   }
- } else { say(''); }
-}
-function toggleClue(on) {
- hint.hidden=!on; clue.setAttribute('aria-expanded',String(on));
- clue.textContent=on?'Hide clue':'Clue';
- if(on)reveal(hint);
-}
-function clear() {
- selected.length=0;
- toggleClue(false);
- if(mode==='order'){buttons.forEach(b=>b.parentElement.append(b));sequence();}
- else { buttons.forEach(b=>mark(b,false)); say(''); }
- if(mode==='do')next.textContent='Check my idea';
-}
-function open(){
- if(dialog.open)return;
- clear();dialog.showModal();dialog.scrollTop=0;
-}
-el('mstart').onclick=open;
-el('mqclose').onclick=()=>dialog.close();
-dialog.addEventListener('close',()=>{clear();});
-dialog.addEventListener('keydown',e=>e.stopPropagation());
-clue.onclick=()=>toggleClue(hint.hidden);
-buttons.forEach(b=>{
- b.onclick=function(){
-   if(mode==='order'){
-    if(selected.includes(b))selected.splice(selected.indexOf(b));
-    else selected.push(b);
-    sequence();
-   } else {
-    buttons.forEach(x=>mark(x,x===b));
-    if(mode==='both' || b.dataset.slot===mode)say(done);
-    else {toggleClue(false);say(hint.textContent+' Take another look.',true);}
-   }
- };
-});
-undo.onclick=()=>{selected.pop();sequence();};
-again.onclick=()=>{clear();buttons[0]?.focus({preventScroll:true});dialog.scrollTop=0;};
-next.onclick=()=>{
- if(mode==='do' && feed.hidden) {say(done);next.textContent='Open board →';reveal(next);return;}
- dialog.close();
-};
-el('mtools').onclick=()=>{
- const off=el('mqbar').classList.toggle('mcollapsed');
- el('mtools').setAttribute('aria-expanded',String(!off));
- el('mtools').textContent=off?'Tools':'Hide tools';
-};
-el('clearAll')?.addEventListener('click',clear);
-if(location.hash==='#first-minute')open();
-})();</script>
-</body></html>
+</script></body></html>

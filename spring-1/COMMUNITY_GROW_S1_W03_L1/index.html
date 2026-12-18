@@ -611,7 +611,40 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 }
 @media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
 @media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
-@media print{#minute,.mtools,.mstart{display:none!important}}</style></head>
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -621,18 +654,16 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <span class="ttl">Plan the task steps</span>
     <span class="meta">Community project · TRACK · Spring 1 · Week 3</span>
   </div>
-  <button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
   <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
   <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Type on this display">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Public lesson setup and where to find the full notes privately">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -669,124 +700,26 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <button><span>7 · Check</span><small>33–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
 <div id="goalline"><b>Goal</b>Build an ordered task plan from our goal and show where my own job fits.</div>
-<div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>Build an ordered task plan from our goal and show where my own job fits.</span></label><label><input type="checkbox" data-sc="1"><span>I can put jobs in order and explain why one comes first.</span></label><label><input type="checkbox" data-sc="2"><span>I can show my handover and who checks the open question.</span></label></div></div>
+<div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>I can put jobs in order and explain why one comes first.</span></label><label><input type="checkbox" data-sc="2"><span>I can show my handover and who checks the open question.</span></label></div></div>
 <div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board"><span class="rr-tag">Board rule</span><div class="rr-steps"><span class="rr-step" data-rstep="0">Order the work</span> → <span class="rr-step" data-rstep="1">Name a dependency</span> → <span class="rr-step" data-rstep="2">Leave a handover</span></div></div>
 <main class="deck">
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive · The six-step workbench</h1>
-      <span class="pill">0–5 min · silent · on your own</span>
-      <span class="pill muted">Your card</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">Recall clues</button>
-      <button class="mini-btn gold" id="arrPlusBtn">+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Open your book. Start with what you remember.</span>
-    <span class="pill ok">Quiet thinking time</span>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Look closely</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Opening evidence · Word list, available. Card, blank. Storage, sleeve" viewBox="0 0 600 310" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>Opening evidence</title><rect x="0" y="0" width="600" height="310" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#355978" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >Opening evidence</text><rect x="12" y="49" width="576" height="99" rx="5" fill="#fffdf6" stroke="#b7c5cc" stroke-width="2"/><rect x="22" y="66" width="164" height="57" rx="3" fill="#fff5d1" stroke="#927b4b" stroke-width="2"/><text x="104" y="100" font-size="18" font-weight="700" fill="#355978" text-anchor="middle">Word list</text><path d="M188 95 L213 95" fill="none" stroke="#355978" stroke-width="3"/><path d="M205 88l9 7-9 7" fill="none" stroke="#355978" stroke-width="3"/><rect x="216" y="66" width="164" height="57" rx="3" fill="#fff5d1" stroke="#927b4b" stroke-width="2"/><text x="298" y="100" font-size="18" font-weight="700" fill="#355978" text-anchor="middle">Card</text><path d="M382 95 L407 95" fill="none" stroke="#355978" stroke-width="3"/><path d="M399 88l9 7-9 7" fill="none" stroke="#355978" stroke-width="3"/><rect x="410" y="66" width="164" height="57" rx="3" fill="#fff5d1" stroke="#927b4b" stroke-width="2"/><text x="492" y="100" font-size="18" font-weight="700" fill="#355978" text-anchor="middle">Storage</text><rect x="14" y="157" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="158" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="184" font-size="17" font-weight="700" fill="#355978" >Word list</text><text x="212" y="185" font-size="20" font-weight="500" fill="#193043" >available</text><rect x="14" y="207" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="208" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="234" font-size="17" font-weight="700" fill="#355978" >Card</text><text x="212" y="235" font-size="20" font-weight="500" fill="#193043" >blank</text><rect x="14" y="257" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="258" width="183" height="41" rx="5" fill="#e6eee3" stroke="none" stroke-width="2"/><text x="29" y="284" font-size="17" font-weight="700" fill="#355978" >Storage</text><text x="212" y="285" font-size="20" font-weight="500" fill="#193043" >sleeve</text></svg></div>
-        <div class="canvas-bar"><span>The six-step workbench</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top"><h3>Joining after a gap?</h3><button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button></div>
-          <ul><li>Use the quick start your teacher gives you. Point, say or show one idea.</li></ul>
-          <div class="cc-foot">Rejoin the class at the current step. You can ask for a quiet rehearsal.</div></div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Open your book or use the type pad.</li><li class="dim">Try each recall question.</li><li class="dim">Think about the lead-in.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">What sets the finish point for a task plan?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Think about what the steps are meant to achieve.</div><div class="ans">The agreed goal</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">Which line gives a person a particular job?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Look for somebody and an action that belongs to them.</div><div class="ans">Writer drafts two</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">Why keep a reader's reply with a draft?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Think about what the next writer needs to know.</div><div class="ans">To show what needs fixing</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">Word list, blank cards and a storage sleeve lie on the bench. Which item would you consult before writing?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Work backwards from what the first writer needs to know.</div><div class="ans">The agreed word list.</div></div><div class="book-frame"><b>In your book</b>Keep your first idea. Point out the detail you used.</div>
-      <div class="stretch-box" id="arrPlusBox">Mark where two actions could run together and still feed the next one.</div>
-      <div class="late-tip">Joining now? Ask for the current step.</div>
-
-    </div>
-  </div>
-</section>
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter · put in order</h1>
-      <span class="pill">5–8 min · on your own · try then show</span>
-      <span class="pill gold">First response</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare choices</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Work on your own first. Save the detail that decided it.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>put in order</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Starter evidence · Slips, read / write / confirm. Blank card, on table" viewBox="0 0 600 260" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>Starter evidence</title><rect x="0" y="0" width="600" height="260" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#355978" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >Starter evidence</text><rect x="12" y="49" width="576" height="99" rx="5" fill="#fffdf6" stroke="#b7c5cc" stroke-width="2"/><rect x="22" y="66" width="164" height="57" rx="3" fill="#fff5d1" stroke="#927b4b" stroke-width="2"/><text x="104" y="100" font-size="18" font-weight="700" fill="#355978" text-anchor="middle">Slips</text><path d="M188 95 L213 95" fill="none" stroke="#355978" stroke-width="3"/><path d="M205 88l9 7-9 7" fill="none" stroke="#355978" stroke-width="3"/><rect x="216" y="66" width="164" height="57" rx="3" fill="#fff5d1" stroke="#927b4b" stroke-width="2"/><text x="298" y="100" font-size="18" font-weight="700" fill="#355978" text-anchor="middle">Blank card</text><rect x="14" y="157" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="158" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="184" font-size="17" font-weight="700" fill="#355978" >Slips</text><text x="212" y="185" font-size="20" font-weight="500" fill="#193043" >read / write / confirm</text><rect x="14" y="207" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="208" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="234" font-size="17" font-weight="700" fill="#355978" >Blank card</text><text x="212" y="235" font-size="20" font-weight="500" fill="#193043" >on table</text></svg></div>
-      <div class="canvas-bar"><span>Make a first choice.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">How to inspect the case</h3></div>
-        <ul><li>Find what the writer must know before making the first mark.</li><li>Check what has to exist before a reader can test a draft.</li><li>Put the three slips in a working sequence.</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the case.</li><li class="dim">Record your choice and reason.</li><li class="dim">Show it quietly or pass.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Put three slips in a workable order for a first draft.</p>
-      <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>A ·</b> Write, read, confirm word</div><div class="opt-why">↻ Trace what has to exist before a reader can start.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>B ·</b> Read, confirm word, write</div><div class="opt-why">↻ Start with the information the writer needs to make the first mark.</div></button><button class="opt-btn" data-ok="1" data-idx="2"><div><b>C ·</b> Confirm word, write, read</div><div class="opt-why">✓ The agreed word guides writing and a reader needs a draft to read.</div></button></div>
-
-      <div class="book-frame">
-        <b>In your book · one response</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">Frame</button>
-          <button data-tier="ind">Starter</button>
-          <button data-tier="asp">Own words</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">I chose ___ because ___.</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>The detail that matters is…</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Give your choice and the reason.</div>
-      </div>
-      <div class="late-tip">Start with one choice. Tell an adult quietly if you prefer.</div>
-
-    </div>
-  </div>
-</section>
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do · Watch the model</h1>
       <span class="pill">8–13 min · teacher models → fade to you</span>
-      <span class="pill muted">Watch, then try</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal or cover</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
@@ -799,148 +732,25 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
         <h2 id="idoVisTitle">Turn the goal into actions</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Worked model · Turn the goal into actions · Word check, planner. Kit, helper. Draft four, writer" viewBox="0 0 600 310" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>Worked model · Turn the goal into actions</title><rect x="0" y="0" width="600" height="310" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#355978" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >Worked model · Turn the goal into actions</text><rect x="12" y="49" width="576" height="99" rx="5" fill="#fffdf6" stroke="#b7c5cc" stroke-width="2"/><rect x="22" y="66" width="164" height="57" rx="3" fill="#fff5d1" stroke="#927b4b" stroke-width="2"/><text x="104" y="100" font-size="18" font-weight="700" fill="#355978" text-anchor="middle">Word check</text><path d="M188 95 L213 95" fill="none" stroke="#355978" stroke-width="3"/><path d="M205 88l9 7-9 7" fill="none" stroke="#355978" stroke-width="3"/><rect x="216" y="66" width="164" height="57" rx="3" fill="#fff5d1" stroke="#927b4b" stroke-width="2"/><text x="298" y="100" font-size="18" font-weight="700" fill="#355978" text-anchor="middle">Kit</text><path d="M382 95 L407 95" fill="none" stroke="#355978" stroke-width="3"/><path d="M399 88l9 7-9 7" fill="none" stroke="#355978" stroke-width="3"/><rect x="410" y="66" width="164" height="57" rx="3" fill="#fff5d1" stroke="#927b4b" stroke-width="2"/><text x="492" y="100" font-size="18" font-weight="700" fill="#355978" text-anchor="middle">Draft four</text><rect x="14" y="157" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="158" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="184" font-size="17" font-weight="700" fill="#355978" >Word check</text><text x="212" y="185" font-size="20" font-weight="500" fill="#193043" >planner</text><path d="M28 198 L28 215" fill="none" stroke="#355978" stroke-width="3"/><rect x="14" y="207" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="208" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="234" font-size="17" font-weight="700" fill="#355978" >Kit</text><text x="212" y="235" font-size="20" font-weight="500" fill="#193043" >helper</text><path d="M28 248 L28 265" fill="none" stroke="#355978" stroke-width="3"/><rect x="14" y="257" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="258" width="183" height="41" rx="5" fill="#e6eee3" stroke="none" stroke-width="2"/><text x="29" y="284" font-size="17" font-weight="700" fill="#355978" >Draft four</text><text x="212" y="285" font-size="20" font-weight="500" fill="#193043" >writer</text></svg></div>
+      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Worked model · Turn the goal into actions · Word check, planner. Kit, helper. Draft four, writer" viewbox="0 0 600 310" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>Worked model · Turn the goal into actions</title><rect x="0" y="0" width="600" height="310" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"></rect><rect x="0" y="0" width="600" height="39" rx="0" fill="#355978" stroke="none" stroke-width="2"></rect><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff">Worked model · Turn the goal into actions</text><rect x="12" y="49" width="576" height="99" rx="5" fill="#fffdf6" stroke="#b7c5cc" stroke-width="2"></rect><rect x="22" y="66" width="164" height="57" rx="3" fill="#fff5d1" stroke="#927b4b" stroke-width="2"></rect><text x="104" y="100" font-size="18" font-weight="700" fill="#355978" text-anchor="middle">Word check</text><path d="M188 95 L213 95" fill="none" stroke="#355978" stroke-width="3"></path><path d="M205 88l9 7-9 7" fill="none" stroke="#355978" stroke-width="3"></path><rect x="216" y="66" width="164" height="57" rx="3" fill="#fff5d1" stroke="#927b4b" stroke-width="2"></rect><text x="298" y="100" font-size="18" font-weight="700" fill="#355978" text-anchor="middle">Kit</text><path d="M382 95 L407 95" fill="none" stroke="#355978" stroke-width="3"></path><path d="M399 88l9 7-9 7" fill="none" stroke="#355978" stroke-width="3"></path><rect x="410" y="66" width="164" height="57" rx="3" fill="#fff5d1" stroke="#927b4b" stroke-width="2"></rect><text x="492" y="100" font-size="18" font-weight="700" fill="#355978" text-anchor="middle">Draft four</text><rect x="14" y="157" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"></rect><rect x="15" y="158" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"></rect><text x="29" y="184" font-size="17" font-weight="700" fill="#355978">Word check</text><text x="212" y="185" font-size="20" font-weight="500" fill="#193043">planner</text><path d="M28 198 L28 215" fill="none" stroke="#355978" stroke-width="3"></path><rect x="14" y="207" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"></rect><rect x="15" y="208" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"></rect><text x="29" y="234" font-size="17" font-weight="700" fill="#355978">Kit</text><text x="212" y="235" font-size="20" font-weight="500" fill="#193043">helper</text><path d="M28 248 L28 265" fill="none" stroke="#355978" stroke-width="3"></path><rect x="14" y="257" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"></rect><rect x="15" y="258" width="183" height="41" rx="5" fill="#e6eee3" stroke="none" stroke-width="2"></rect><text x="29" y="284" font-size="17" font-weight="700" fill="#355978">Draft four</text><text x="212" y="285" font-size="20" font-weight="500" fill="#193043">writer</text></svg></div>
       <div class="canvas-bar"><span id="idoVisCap">Word check · planner  /  Kit · helper  /  Draft four · writer</span></div>
       <div class="analogy-box" id="idoAnalogy">Following a recipe works because the next person gets something they can use, such as a measured ingredient.</div>
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Watch the first example.</li><li class="dim">Anticipate the next move.</li><li class="dim">Try the last step before the reveal.</li></ol>
-      </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Turn the goal into actions</button><button class="tab-btn" data-idotab="1">2 · Make the order earn its place</button><button class="tab-btn" data-idotab="2">3 · Give the check a consequence</button><button class="tab-btn" data-idotab="3">4 · Find my own handover</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Turn the goal into actions</b></p><p>We want four pot-label drafts that a reader can use. I place six slips on the table. They say check the words, get card and pens, draft four, read them, fix unclear words and store the drafts. I say each verb aloud. A card that just says team gives no instruction, so I put it with the role slips.</p><div class="wo"><span class="wl">Which slip makes the content of the writing possible?</span><span class="wp">Think, then reveal</span><span class="wa">Checking the words supplies what the writer needs to put on the card.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Make the order earn its place</b></p><p>I lay out the first three slips. The planner confirms the words, the helper brings the card and pens, and the writer drafts four. Checking words and gathering kit might overlap if roles and space allow. The writer still needs both before writing. I trace those two routes with my finger to show the dependency.</p><div class="wo"><span class="wl">Which action needs two things ready?</span><span class="wp">Think, then reveal</span><span class="wa">Drafting needs an agreed word and the kit to write it.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Give the check a consequence</b></p><p>The checker reads the four drafts and points out any unclear word. The writer fixes that word and asks for another read. Only then does the team store the drafts and the note. I move the storage slip to the end. If I file everything before the check, the writer loses a chance to make a useful change.</p><div class="wo"><span class="wl">What should happen between a fix and storage?</span><span class="wp">Think, then reveal</span><span class="wa">Give the reader a chance to try the changed word again.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Try the last move · Find my own handover</b></p><p>The team wants four drafts.</p><div class="wo"><span class="wl">Which record could someone keep from this planning job?</span><span class="wp">Think, then reveal</span><span class="wa">My ordered actions, role marks, dependency reason and open booking check. In the model my part is to draft two of them and hand them to the checker. On my plan I mark the role before mine and the person waiting after it. A booking still needs checking. I name an adult to check it before the plan review. A finished set of slips proves planning work only.</span></div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Turn the goal into actions</b></p><p>We want four pot-label drafts that a reader can use. I place six slips on the table. They say check the words, get card and pens, draft four, read them, fix unclear words and store the drafts. I say each verb aloud. A card that just says team gives no instruction, so I put it with the role slips.</p><div class="wo"><span class="wl">Which slip makes the content of the writing possible?</span><span class="wp">Teacher model</span><span class="wa">Checking the words supplies what the writer needs to put on the card.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Make the order earn its place</b></p><p>I lay out the first three slips. The planner confirms the words, the helper brings the card and pens, and the writer drafts four. Checking words and gathering kit might overlap if roles and space allow. The writer still needs both before writing. I trace those two routes with my finger to show the dependency.</p><div class="wo"><span class="wl">Which action needs two things ready?</span><span class="wp">Teacher model</span><span class="wa">Drafting needs an agreed word and the kit to write it.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Give the check a consequence</b></p><p>The checker reads the four drafts and points out any unclear word. The writer fixes that word and asks for another read. Only then does the team store the drafts and the note. I move the storage slip to the end. If I file everything before the check, the writer loses a chance to make a useful change.</p><div class="wo"><span class="wl">What should happen between a fix and storage?</span><span class="wp">Teacher model</span><span class="wa">Give the reader a chance to try the changed word again.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Try the last move · Find my own handover</b></p><p>The team wants four drafts.</p><div class="wo"><span class="wl">Which record could someone keep from this planning job?</span><span class="wp">Teacher model</span><span class="wa">My ordered actions, role marks, dependency reason and open booking check. In the model my part is to draft two of them and hand them to the checker. On my plan I mark the role before mine and the person waiting after it. A booking still needs checking. I name an adult to check it before the plan review. A finished set of slips proves planning work only.</span></div></div></div>
 
     </div>
   </div>
 </section>
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do · find the missing step</h1>
-      <span class="pill">13–17 min · think first · you can pass</span>
-      <span class="pill gold">Think together</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Think, compare with a partner, then volunteer a reason.</span>
-    <span class="pill ok" id="wd1Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>find the missing step</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="First case · evidence · Desk, empty. Words, checked" viewBox="0 0 600 152" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>First case · evidence</title><rect x="0" y="0" width="600" height="152" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#355978" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >First case · evidence</text><rect x="14" y="49" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="50" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="76" font-size="17" font-weight="700" fill="#355978" >Desk</text><text x="212" y="77" font-size="20" font-weight="500" fill="#193043" >empty</text><rect x="14" y="99" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="100" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="126" font-size="17" font-weight="700" fill="#355978" >Words</text><text x="212" y="127" font-size="20" font-weight="500" fill="#193043" >checked</text></svg><svg viewBox="0 0 600 23" style="max-height:22px" aria-hidden="true"><text id="stamp-3-0" x="12" y="17" font-size="15" fill="#48334e">Case 1</text></svg><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Second case · evidence · Writer, four drafts. Next note, which words unclear" viewBox="0 0 600 260" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>Second case · evidence</title><rect x="0" y="0" width="600" height="260" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#355978" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >Second case · evidence</text><rect x="12" y="49" width="576" height="99" rx="5" fill="#fffdf6" stroke="#b7c5cc" stroke-width="2"/><rect x="45" y="62" width="114.5" height="65" rx="3" fill="#edf4ef" stroke="#788a8b" stroke-width="2"/><path d="M55 84 L152.5 84" fill="none" stroke="#728c8a" stroke-width="3"/><path d="M55 96 L130 96" fill="none" stroke="#96a39e" stroke-width="3"/><rect x="165" y="67" width="114.5" height="65" rx="3" fill="#fff2d6" stroke="#788a8b" stroke-width="2"/><path d="M175 84 L272.5 84" fill="none" stroke="#728c8a" stroke-width="3"/><path d="M175 96 L250 96" fill="none" stroke="#96a39e" stroke-width="3"/><rect x="285" y="62" width="114.5" height="65" rx="3" fill="#edf4ef" stroke="#788a8b" stroke-width="2"/><path d="M295 84 L392.5 84" fill="none" stroke="#728c8a" stroke-width="3"/><path d="M295 96 L370 96" fill="none" stroke="#96a39e" stroke-width="3"/><rect x="405" y="67" width="114.5" height="65" rx="3" fill="#fff2d6" stroke="#788a8b" stroke-width="2"/><path d="M415 84 L512.5 84" fill="none" stroke="#728c8a" stroke-width="3"/><path d="M415 96 L490 96" fill="none" stroke="#96a39e" stroke-width="3"/><rect x="14" y="157" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="158" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="184" font-size="17" font-weight="700" fill="#355978" >Writer</text><text x="212" y="185" font-size="20" font-weight="500" fill="#193043" >four drafts</text><rect x="14" y="207" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="208" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="234" font-size="17" font-weight="700" fill="#355978" >Next note</text><text x="212" y="235" font-size="20" font-weight="500" fill="#193043" >which words unclear</text></svg><svg viewBox="0 0 600 23" style="max-height:22px" aria-hidden="true"><text id="stamp-3-1" x="12" y="17" font-size="15" fill="#48334e">Case 2</text></svg></div>
-      <div class="canvas-bar"><span id="wd1Cap">Discuss what the two records let you decide.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Look for the deciding detail.</li><li class="dim">Compare your reasons.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">First case</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">Find the missing step between the word check and writing with an empty desk.</div><div class="wd-clue" id="clue-wd1-0">Look at what the writer could actually use at that desk.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">Bring the card and pens</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">File the completed set</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">Note the final response</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Second case</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">Find the missing role when four drafts wait for someone to try the words.</div><div class="wd-clue" id="clue-wd1-1">Follow the drafts to the person who tests their purpose.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">A planner to count them</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">A checker to read them</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">A keeper to store them</button></div><div class="wd-fb" id="fb-wd1-1"></div></div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="hingeControl" >Start again</button><button type="button" id="useMore" aria-expanded="false" class="hingeControl" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>A team is making welcome packs. These slips are mixed up. Seal bags. Count contents. Agree the list. Fill bags. How can the checker avoid opening every bag twice?</h2><p class="hingeControl">Point to the first slip. Direct each move and pause where the packer hands over to the checker.</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="hingeControl">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="hingeControl">Agree the list, fill bags, count each bag against the list, then seal. The packer hands the open bag and list to the checker.</p></div><div class="hingeStep" hidden><p class="hingeControl">A new slip says “Fix any gaps”. A checker finds a missing item. Where does the bag go before sealing, and who needs to see it again?</p></div><div class="hingeStep" hidden><p class="hingeControl">Return the open bag to the packer to fix the gap. The checker needs the bag and list for a fresh count before anyone seals it.</p></div></div><button type="button" id="hingeBack" class="hingeControl" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="hingeControl" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>More practice · Test the decision</h1>
-      <span class="pill">17–20 min · hinge and retry</span>
-      <span class="pill gold">Decision and reason</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Try another case</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Keep your first decision. Check it against a second case.</span>
-    <span class="pill ok" id="wd2Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Hinge</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="First case · evidence · First read, one word unclear. Writer, word rewritten" viewBox="0 0 600 152" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>First case · evidence</title><rect x="0" y="0" width="600" height="152" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#355978" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >First case · evidence</text><rect x="14" y="49" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="50" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="76" font-size="17" font-weight="700" fill="#355978" >First read</text><text x="212" y="77" font-size="20" font-weight="500" fill="#193043" >one word unclear</text><rect x="14" y="99" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="100" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="126" font-size="17" font-weight="700" fill="#355978" >Writer</text><text x="212" y="127" font-size="20" font-weight="500" fill="#193043" >word rewritten</text></svg><svg viewBox="0 0 600 23" style="max-height:22px" aria-hidden="true"><text id="stamp-4-0" x="12" y="17" font-size="15" fill="#48334e">Case 1</text></svg><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Second case · evidence · Group, 4 drafts. My share, 2 drafts. Next, reader" viewBox="0 0 600 202" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>Second case · evidence</title><rect x="0" y="0" width="600" height="202" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#355978" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >Second case · evidence</text><rect x="14" y="49" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="50" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="76" font-size="17" font-weight="700" fill="#355978" >Group</text><text x="212" y="77" font-size="20" font-weight="500" fill="#193043" >4 drafts</text><rect x="14" y="99" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="100" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="126" font-size="17" font-weight="700" fill="#355978" >My share</text><text x="212" y="127" font-size="20" font-weight="500" fill="#193043" >2 drafts</text><rect x="14" y="149" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="150" width="183" height="41" rx="5" fill="#e6eee3" stroke="none" stroke-width="2"/><text x="29" y="176" font-size="17" font-weight="700" fill="#355978" >Next</text><text x="212" y="177" font-size="20" font-weight="500" fill="#193043" >reader</text></svg><svg viewBox="0 0 600 23" style="max-height:22px" aria-hidden="true"><text id="stamp-4-1" x="12" y="17" font-size="15" fill="#48334e">Case 2</text></svg></div>
-      <div class="canvas-bar"><span id="wd2Cap">Use each record once. Keep the first answer.</span></div>
-      <div class="parallel-box" id="parallelBox"><h4>Parallel check</h4><p>The helper has got the pens but nobody has checked the words. Can the writer start the final wording?</p><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Parallel case · Kit, ready. Words, unchecked" viewBox="0 0 600 152" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>Parallel case</title><rect x="0" y="0" width="600" height="152" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#355978" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >Parallel case</text><rect x="14" y="49" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="50" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="76" font-size="17" font-weight="700" fill="#355978" >Kit</text><text x="212" y="77" font-size="20" font-weight="500" fill="#193043" >ready</text><rect x="14" y="99" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="100" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="126" font-size="17" font-weight="700" fill="#355978" >Words</text><text x="212" y="127" font-size="20" font-weight="500" fill="#193043" >unchecked</text></svg><button class="mini-btn" id="parRevBtn">Reveal after your try</button><div class="wd-fb ok" id="parAns">Pause the final wording and ask the planner for the word list. The kit check alone is insufficient.</div></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Try each case.</li><li class="dim">Keep your first answer before checking.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Rehearse</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">An unclear word has been rewritten. What step belongs before storage?</div><div class="wd-clue" id="clue-wd2-0">Follow the reason the word was changed.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">Make four spare tags</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">Close the folder now</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">Ask for another read</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Hinge</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">A team needs four drafts. A learner has two to write. Which handover fits?</div><div class="wd-clue" id="clue-wd2-1">Compare the person's share with the whole group job.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">Pass my two to the checker</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">File my two as all finished</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">Tick all four as mine</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div>
-      <div class="self-check">Give a quiet first answer. Ask to rehearse one step again if needed.</div>
-    </div>
-  </div>
-</div></section><section class="screen" id="scr-solo"><div class="newunit">
-<div class="newbar"><span class="eyebrow">My task   /   One step at a time</span><div role="group" aria-label="Task steps"><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary">Next step →</button></div></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source" tabindex="0"><p><b>Practice slip 1</b>  The goal is four clear pot labels. First check which words the users need.</p><p><b>Practice slip 2</b>  Get the agreed card and pens. Check the table is ready before work starts.</p><p><b>Practice slip 3</b>  Draft the four labels. Each writer knows which part to do.</p><p><b>Practice slip 4</b>  Ask a reader to check each draft. Keep any words that are hard to read.</p><p><b>Practice slip 5</b>  Change the unclear words. Ask the reader to check the new draft.</p><p><b>Practice slip 6</b>  Store the checked drafts and clear the table. An adult agrees any later use.</p><details><summary>See the picture</summary><div id="soloSvg"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Worked project reference · 1 Check words needed, Planner. 2 Get card and pens, Helper. 3 Draft four labels, Writer. 4 Read check, Checker. 5 Fix unclear words, Writer. 6 Store the drafts, Team" viewBox="0 0 600 555" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>Worked project reference</title><rect x="0" y="0" width="600" height="555" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#355978" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >Worked project reference</text><rect x="12" y="49" width="576" height="99" rx="5" fill="#fffdf6" stroke="#b7c5cc" stroke-width="2"/><rect x="40" y="69" width="190" height="60" rx="3" fill="#fff5d1" stroke="#927b4b" stroke-width="2"/><rect x="48" y="60" width="190" height="60" rx="3" fill="#fff5d1" stroke="#927b4b" stroke-width="2"/><path d="M308 114l163-42 5 14-164 43-22-2z" fill="#68868a" stroke="#355978" stroke-width="3"/><path d="M481 119 L545 119" fill="none" stroke="#a9b6b3" stroke-width="3"/><rect x="14" y="157" width="572" height="62" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="158" width="183" height="60" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="184" font-size="17" font-weight="700" fill="#355978" >1 Check words</text><text x="29" y="207" font-size="17" font-weight="700" fill="#355978" >needed</text><text x="212" y="185" font-size="20" font-weight="500" fill="#193043" >Planner</text><rect x="14" y="226" width="572" height="62" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="227" width="183" height="60" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="253" font-size="17" font-weight="700" fill="#355978" >2 Get card and</text><text x="29" y="276" font-size="17" font-weight="700" fill="#355978" >pens</text><text x="212" y="254" font-size="20" font-weight="500" fill="#193043" >Helper</text><rect x="14" y="295" width="572" height="62" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="296" width="183" height="60" rx="5" fill="#e6eee3" stroke="none" stroke-width="2"/><text x="29" y="322" font-size="17" font-weight="700" fill="#355978" >3 Draft four</text><text x="29" y="345" font-size="17" font-weight="700" fill="#355978" >labels</text><text x="212" y="323" font-size="20" font-weight="500" fill="#193043" >Writer</text><rect x="14" y="364" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="365" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="391" font-size="17" font-weight="700" fill="#355978" >4 Read check</text><text x="212" y="392" font-size="20" font-weight="500" fill="#193043" >Checker</text><rect x="14" y="414" width="572" height="62" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="415" width="183" height="60" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="441" font-size="17" font-weight="700" fill="#355978" >5 Fix unclear</text><text x="29" y="464" font-size="17" font-weight="700" fill="#355978" >words</text><text x="212" y="442" font-size="20" font-weight="500" fill="#193043" >Writer</text><rect x="14" y="483" width="572" height="62" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="484" width="183" height="60" rx="5" fill="#e6eee3" stroke="none" stroke-width="2"/><text x="29" y="510" font-size="17" font-weight="700" fill="#355978" >6 Store the</text><text x="29" y="533" font-size="17" font-weight="700" fill="#355978" >drafts</text><text x="212" y="511" font-size="20" font-weight="500" fill="#193043" >Team</text></svg></div><button class="enlarge-btn" data-enlarge="soloSvg">Enlarge picture</button></details></div></div><div class="newtile alt"><div aria-live="polite"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Lay the action slips</h2><p>Bring the real goal. Write or choose one slip per action and move them into a workable order. Put the finish where everyone can see it.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Connect roles</h2><p>Place role slips by each action. Pick your actual part. Rehearse the handover with a partner and explain one action that depends on another.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Keep a usable plan</h2><p>Save the order in your book or with an approved work-only record. Add actual help, one open question, who will check it and when the team will review.</p></div></div><p class="cue">Use the format marked on your card. Keep your first attempt.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can put jobs in order and explain why one comes first.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can show my handover and who checks the open question.</span></label><details><summary>Test the same work</summary><p>Temporarily remove one slip. Which later job would be affected first? Put the slip where it prevents the problem.</p></details></div></div></div></section>
-<section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can put jobs in order and explain why one comes first.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can show my handover and who checks the open question.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check · A fresh case</h1>
-      <span class="pill">33–36 min · try quietly or pass</span>
-      <span class="pill gold">Evidence check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare choices</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Use the new evidence to make your own decision.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Inspect the choices</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One more case · Slips, write / fix / store. Reader note, empty" viewBox="0 0 600 260" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>One more case</title><rect x="0" y="0" width="600" height="260" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#355978" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >One more case</text><rect x="12" y="49" width="576" height="99" rx="5" fill="#fffdf6" stroke="#b7c5cc" stroke-width="2"/><rect x="22" y="66" width="164" height="57" rx="3" fill="#fff5d1" stroke="#927b4b" stroke-width="2"/><text x="104" y="100" font-size="18" font-weight="700" fill="#355978" text-anchor="middle">Slips</text><path d="M188 95 L213 95" fill="none" stroke="#355978" stroke-width="3"/><path d="M205 88l9 7-9 7" fill="none" stroke="#355978" stroke-width="3"/><rect x="216" y="66" width="164" height="57" rx="3" fill="#fff5d1" stroke="#927b4b" stroke-width="2"/><text x="298" y="100" font-size="18" font-weight="700" fill="#355978" text-anchor="middle">Reader note</text><rect x="14" y="157" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="158" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="184" font-size="17" font-weight="700" fill="#355978" >Slips</text><text x="212" y="185" font-size="20" font-weight="500" fill="#193043" >write / fix / store</text><rect x="14" y="207" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="208" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="234" font-size="17" font-weight="700" fill="#355978" >Reader note</text><text x="212" y="235" font-size="20" font-weight="500" fill="#193043" >empty</text></svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Read the three possibilities.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Inspect 1</button><button class="mini-btn chk-scan-btn" data-scan="1">Inspect 2</button><button class="mini-btn chk-scan-btn" data-scan="2">Inspect 3</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Decide on your own.</li><li class="dim">Point to your evidence.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">A folder plan says “write, fix, store”. What is the missing link?</p>
-      <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1 ·</b> Agree the storage shelf</div><div class="opt-why">↻ Ask how the writer would know what to change.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>2 ·</b> Get a reader's response</div><div class="opt-why">✓ A reader can point to a word that needs attention.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3 ·</b> Fetch a second folder</div><div class="opt-why">↻ Look at the information needed for the middle action.</div></button></div>
-      <div class="book-frame">My deciding detail was ___.</div>
-      <div class="late-tip">Join this case wherever you got to on your card.</div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-signoff"><div class="newunit">
-<div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit">Cover the follow-up</button></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p>The team stores its drafts before a reader sees them. Move one slip and explain your reason.</p><button type="button" id="showB" class="primary">Show part B →</button></div>
-<div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p>Who should receive a draft after an unclear word is fixed?</p><button type="button" id="respond" class="primary">After feedback →</button></div></div>
-<div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Respond in the same colour, on the same page, or in your usual mode. Show what changed or explain what you kept.</div>
-<p class="cue">Tell an adult privately which step helped. Ask for one change next time. You can point, speak, use your card or pass. Agree how you will check it.</p></div>
-</div></section></main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · 13–17 min</div><h1>Use this example with We do on your card</h1><div class="source-panel" data-source="0"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="First case · evidence · Desk, empty. Words, checked" viewbox="0 0 600 152" font-family="Arial, sans-serif"><title>First case · evidence</title><rect x="0" y="0" width="600" height="152" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"></rect><rect x="0" y="0" width="600" height="39" rx="0" fill="#355978" stroke="none" stroke-width="2"></rect><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff">First case · evidence</text><rect x="14" y="49" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"></rect><rect x="15" y="50" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"></rect><text x="29" y="76" font-size="17" font-weight="700" fill="#355978">Desk</text><text x="212" y="77" font-size="20" font-weight="500" fill="#193043">empty</text><rect x="14" y="99" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"></rect><rect x="15" y="100" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"></rect><text x="29" y="126" font-size="17" font-weight="700" fill="#355978">Words</text><text x="212" y="127" font-size="20" font-weight="500" fill="#193043">checked</text></svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Use this case with We do 2 on your card</h1><div class="source-panel" data-source="0"><p>A team is making welcome packs. These slips are mixed up. Seal bags. Count contents. Agree the list. Fill bags.</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
     <h2 id="aaaModalTitle">Reference</h2>
     <button class="dlg-close" id="aaaModalClose">Close ×</button>
@@ -952,8 +762,8 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"COMMUNITY_GROW_S1_W03_L1","title":"Plan the task steps","world":"The six-step workbench","subject":"Community project","pathway":"TRACK","slot":"Date: ____ · Next","lo":"Build an ordered task plan from our goal and show where my own job fits.","sc":["Build an ordered task plan from our goal and show where my own job fits.","I can put jobs in order and explain why one comes first.","I can show my handover and who checks the open question."],"rule":"Order the work → Name a dependency → Leave a handover","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[1,2],"7":[2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"Turn the goal into actions","caption":"Word check · planner  /  Kit · helper  /  Draft four · writer","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked model · Turn the goal into actions · Word check, planner. Kit, helper. Draft four, writer\" viewBox=\"0 0 600 310\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Worked model · Turn the goal into actions<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"310\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#355978\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Worked model · Turn the goal into actions<\/text><rect x=\"12\" y=\"49\" width=\"576\" height=\"99\" rx=\"5\" fill=\"#fffdf6\" stroke=\"#b7c5cc\" stroke-width=\"2\"/><rect x=\"22\" y=\"66\" width=\"164\" height=\"57\" rx=\"3\" fill=\"#fff5d1\" stroke=\"#927b4b\" stroke-width=\"2\"/><text x=\"104\" y=\"100\" font-size=\"18\" font-weight=\"700\" fill=\"#355978\" text-anchor=\"middle\">Word check<\/text><path d=\"M188 95 L213 95\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><path d=\"M205 88l9 7-9 7\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"216\" y=\"66\" width=\"164\" height=\"57\" rx=\"3\" fill=\"#fff5d1\" stroke=\"#927b4b\" stroke-width=\"2\"/><text x=\"298\" y=\"100\" font-size=\"18\" font-weight=\"700\" fill=\"#355978\" text-anchor=\"middle\">Kit<\/text><path d=\"M382 95 L407 95\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><path d=\"M399 88l9 7-9 7\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"410\" y=\"66\" width=\"164\" height=\"57\" rx=\"3\" fill=\"#fff5d1\" stroke=\"#927b4b\" stroke-width=\"2\"/><text x=\"492\" y=\"100\" font-size=\"18\" font-weight=\"700\" fill=\"#355978\" text-anchor=\"middle\">Draft four<\/text><rect x=\"14\" y=\"157\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"158\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"184\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Word check<\/text><text x=\"212\" y=\"185\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >planner<\/text><path d=\"M28 198 L28 215\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"14\" y=\"207\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"208\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"234\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Kit<\/text><text x=\"212\" y=\"235\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >helper<\/text><path d=\"M28 248 L28 265\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"14\" y=\"257\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"258\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e6eee3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"284\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Draft four<\/text><text x=\"212\" y=\"285\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >writer<\/text><\/svg>","rsteps":[0]},{"title":"Make the order earn its place","caption":"Agreed words · needed to draft  /  Card and pens · needed to draft  /  Meeting point · writer starts","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked model · Make the order earn its place · Agreed words, needed to draft. Card and pens, needed to draft. Meeting point, writer starts\" viewBox=\"0 0 600 294\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Worked model · Make the order earn its place<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"294\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#355978\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Worked model · Make the order earn its place<\/text><rect x=\"12\" y=\"49\" width=\"576\" height=\"81\" rx=\"5\" fill=\"#fffdf6\" stroke=\"#b7c5cc\" stroke-width=\"2\"/><rect x=\"26\" y=\"57\" width=\"172\" height=\"27\" rx=\"5\" fill=\"#e1e8f4\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"26\" y=\"94\" width=\"172\" height=\"27\" rx=\"5\" fill=\"#f6dfb1\" stroke=\"none\" stroke-width=\"2\"/><text x=\"41\" y=\"76\" font-size=\"17\" font-weight=\"700\" fill=\"#193043\" >Agreed words<\/text><text x=\"41\" y=\"114\" font-size=\"17\" font-weight=\"700\" fill=\"#193043\" >Card and pens<\/text><path d=\"M198 70 L286 89\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><path d=\"M198 108 L286 89\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><path d=\"M286 89 L361 89\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"361\" y=\"70\" width=\"196\" height=\"39\" rx=\"5\" fill=\"#e3eddd\" stroke=\"#355978\" stroke-width=\"2\"/><text x=\"380\" y=\"96\" font-size=\"17\" font-weight=\"700\" fill=\"#193043\" >Writer can start<\/text><rect x=\"14\" y=\"141\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"142\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"168\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Agreed words<\/text><text x=\"212\" y=\"169\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >needed to draft<\/text><rect x=\"14\" y=\"191\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"192\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"218\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Card and pens<\/text><text x=\"212\" y=\"219\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >needed to draft<\/text><rect x=\"14\" y=\"241\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"242\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e6eee3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"268\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Meeting point<\/text><text x=\"212\" y=\"269\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >writer starts<\/text><\/svg>","rsteps":[1]},{"title":"Give the check a consequence","caption":"Checker · read draft  /  Writer · fix unclear word  /  Checker · reread  /  Team · store","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked model · Give the check a consequence · Checker, read draft. Writer, fix unclear word. Checker, reread. Team, store\" viewBox=\"0 0 600 360\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Worked model · Give the check a consequence<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"360\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#355978\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Worked model · Give the check a consequence<\/text><rect x=\"12\" y=\"49\" width=\"576\" height=\"99\" rx=\"5\" fill=\"#fffdf6\" stroke=\"#b7c5cc\" stroke-width=\"2\"/><rect x=\"22\" y=\"66\" width=\"164\" height=\"57\" rx=\"3\" fill=\"#fff5d1\" stroke=\"#927b4b\" stroke-width=\"2\"/><text x=\"104\" y=\"100\" font-size=\"18\" font-weight=\"700\" fill=\"#355978\" text-anchor=\"middle\">Checker<\/text><path d=\"M188 95 L213 95\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><path d=\"M205 88l9 7-9 7\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"216\" y=\"66\" width=\"164\" height=\"57\" rx=\"3\" fill=\"#fff5d1\" stroke=\"#927b4b\" stroke-width=\"2\"/><text x=\"298\" y=\"100\" font-size=\"18\" font-weight=\"700\" fill=\"#355978\" text-anchor=\"middle\">Writer<\/text><path d=\"M382 95 L407 95\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><path d=\"M399 88l9 7-9 7\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"410\" y=\"66\" width=\"164\" height=\"57\" rx=\"3\" fill=\"#fff5d1\" stroke=\"#927b4b\" stroke-width=\"2\"/><text x=\"492\" y=\"100\" font-size=\"18\" font-weight=\"700\" fill=\"#355978\" text-anchor=\"middle\">Checker<\/text><rect x=\"14\" y=\"157\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"158\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"184\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Checker<\/text><text x=\"212\" y=\"185\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >read draft<\/text><path d=\"M28 198 L28 215\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"14\" y=\"207\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"208\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"234\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Writer<\/text><text x=\"212\" y=\"235\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >fix unclear word<\/text><path d=\"M28 248 L28 265\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"14\" y=\"257\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"258\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e6eee3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"284\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Checker<\/text><text x=\"212\" y=\"285\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >reread<\/text><path d=\"M28 298 L28 315\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"14\" y=\"307\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"308\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"334\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Team<\/text><text x=\"212\" y=\"335\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >store<\/text><\/svg>","rsteps":[2]},{"title":"Find my own handover","caption":"Group draft count · 4  /  My draft count · 2  /  Next role · checker","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked model · Find my own handover · Group draft count, 4. My draft count, 2. Next role, checker\" viewBox=\"0 0 600 309\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Worked model · Find my own handover<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"309\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#355978\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Worked model · Find my own handover<\/text><rect x=\"12\" y=\"49\" width=\"576\" height=\"94\" rx=\"5\" fill=\"#fffdf6\" stroke=\"#b7c5cc\" stroke-width=\"2\"/><path d=\"M55 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"52\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M92 85 L92 58\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"68\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><path d=\"M192 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"189\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M229 85 L229 58\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"205\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><path d=\"M329 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"326\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M366 85 L366 58\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"342\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><path d=\"M466 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"463\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M503 85 L503 58\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"479\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><rect x=\"14\" y=\"156\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"157\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"183\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Group draft count<\/text><text x=\"212\" y=\"184\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >4<\/text><rect x=\"14\" y=\"206\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"207\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"233\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >My draft count<\/text><text x=\"212\" y=\"234\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >2<\/text><rect x=\"14\" y=\"256\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"257\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e6eee3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"283\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Next role<\/text><text x=\"212\" y=\"284\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >checker<\/text><\/svg>","rsteps":[2]}],"wd1":[{"code":"First case","text":"Find the missing step between the word check and writing with an empty desk.","choices":["Bring the card and pens","File the completed set","Note the final response"],"ok_idx":0,"clue":"Look at what the writer could actually use at that desk.","why_ok":"The helper must supply the writing materials.","why_no":"Check what is physically present before drafting."},{"code":"Second case","text":"Find the missing role when four drafts wait for someone to try the words.","choices":["A planner to count them","A checker to read them","A keeper to store them"],"ok_idx":1,"clue":"Follow the drafts to the person who tests their purpose.","why_ok":"Reading supplies the information needed for a fix.","why_no":"Think about what the next writer needs to hear."}],"wd2":[{"code":"Rehearse","text":"An unclear word has been rewritten. What step belongs before storage?","choices":["Make four spare tags","Close the folder now","Ask for another read"],"ok_idx":2,"clue":"Follow the reason the word was changed.","why_ok":"A new read shows whether the fix helped.","why_no":"Look for evidence about the revised word itself.","fixed_line":"A new read shows whether the fix helped."},{"code":"Hinge","text":"A team needs four drafts. A learner has two to write. Which handover fits?","choices":["Pass my two to the checker","File my two as all finished","Tick all four as mine"],"ok_idx":0,"clue":"Compare the person's share with the whole group job.","why_ok":"Two is this person's contribution. The next role checks their drafts.","why_no":"Look at both the quantity and the next person.","fixed_line":"Two is this person's contribution. The next role checks their drafts."}],"chkScans":[{"label":"Slips","note":"Inspect slips beside the rest of this record.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Inspect · Slips · Slips, write / fix / store\" viewBox=\"0 0 600 210\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Inspect · Slips<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"210\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#355978\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Inspect · Slips<\/text><rect x=\"12\" y=\"49\" width=\"576\" height=\"99\" rx=\"5\" fill=\"#fffdf6\" stroke=\"#b7c5cc\" stroke-width=\"2\"/><rect x=\"22\" y=\"66\" width=\"164\" height=\"57\" rx=\"3\" fill=\"#fff5d1\" stroke=\"#927b4b\" stroke-width=\"2\"/><text x=\"104\" y=\"100\" font-size=\"18\" font-weight=\"700\" fill=\"#355978\" text-anchor=\"middle\">Slips<\/text><rect x=\"14\" y=\"157\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"158\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"184\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Slips<\/text><text x=\"212\" y=\"185\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >write / fix / store<\/text><\/svg>"},{"label":"Reader note","note":"Inspect reader note beside the rest of this record.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Inspect · Reader note · Reader note, empty\" viewBox=\"0 0 600 210\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Inspect · Reader note<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"210\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#355978\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Inspect · Reader note<\/text><rect x=\"12\" y=\"49\" width=\"576\" height=\"99\" rx=\"5\" fill=\"#fffdf6\" stroke=\"#b7c5cc\" stroke-width=\"2\"/><rect x=\"22\" y=\"66\" width=\"164\" height=\"57\" rx=\"3\" fill=\"#fff5d1\" stroke=\"#927b4b\" stroke-width=\"2\"/><text x=\"104\" y=\"100\" font-size=\"18\" font-weight=\"700\" fill=\"#355978\" text-anchor=\"middle\">Reader note<\/text><rect x=\"14\" y=\"157\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"158\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"184\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Reader note<\/text><text x=\"212\" y=\"185\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >empty<\/text><\/svg>"},{"label":"Whole record","note":"Ask how the writer would know what to change.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"One more case · Slips, write / fix / store. Reader note, empty\" viewBox=\"0 0 600 260\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>One more case<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"260\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#355978\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >One more case<\/text><rect x=\"12\" y=\"49\" width=\"576\" height=\"99\" rx=\"5\" fill=\"#fffdf6\" stroke=\"#b7c5cc\" stroke-width=\"2\"/><rect x=\"22\" y=\"66\" width=\"164\" height=\"57\" rx=\"3\" fill=\"#fff5d1\" stroke=\"#927b4b\" stroke-width=\"2\"/><text x=\"104\" y=\"100\" font-size=\"18\" font-weight=\"700\" fill=\"#355978\" text-anchor=\"middle\">Slips<\/text><path d=\"M188 95 L213 95\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><path d=\"M205 88l9 7-9 7\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"216\" y=\"66\" width=\"164\" height=\"57\" rx=\"3\" fill=\"#fff5d1\" stroke=\"#927b4b\" stroke-width=\"2\"/><text x=\"298\" y=\"100\" font-size=\"18\" font-weight=\"700\" fill=\"#355978\" text-anchor=\"middle\">Reader note<\/text><rect x=\"14\" y=\"157\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"158\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"184\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Slips<\/text><text x=\"212\" y=\"185\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >write / fix / store<\/text><rect x=\"14\" y=\"207\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"208\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"234\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Reader note<\/text><text x=\"212\" y=\"235\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >empty<\/text><\/svg>"}],"deskRef":{"words":[["task","A piece of work to do."],["plan","Steps to help us do a task."],["order","Which step comes first or next."],["role","The part I take on."],["resource","A thing we need for the task."],["check","Look or ask to find out."],["review","Look back and decide what to change."],["backup","Another safe way if plans change."]],"sources":["The goal is four clear pot labels. First check which words the users need.","Get the agreed card and pens. Check the table is ready before work starts.","Draft the four labels. Each writer knows which part to do.","Ask a reader to check each draft. Keep any words that are hard to read.","Change the unclear words. Ask the reader to check the new draft.","Store the checked drafts and clear the table. An adult agrees any later use."],"analogy":"Following a recipe works because the next person gets something they can use, such as a measured ingredient."},"nextStep":{"feedback":[{"label":"Order the work","look":"A step has no action","next":"Run a finger along the six role slips in the bench model.","edit":"Bring the real goal. Write or choose one slip per action and move them into a workable order. Put the finish where everyone can see it.","fresh":"A slip says only “reader”. Turn it into something a helper can follow.","expected":"Ask the reader to try the draft words and tell the writer which ones are unclear."},{"label":"Name a dependency","look":"A handover is missing","next":"Find where the planner's words meet the helper's materials.","edit":"Place role slips by each action. Pick your actual part. Rehearse the handover with a partner and explain one action that depends on another.","fresh":"A checker is ready but the writer still holds the only draft. What should the plan show?","expected":"The writer passes the draft to the checker before the read can start."},{"label":"Leave a handover","look":"The plan ends before rechecking","next":"Look for a booking reply before relying on the work space.","edit":"Save the order in your book or with an approved work-only record. Add actual help, one open question, who will check it and when the team will review.","fresh":"An unclear heading has been fixed. The plan ends at fix. What needs adding?","expected":"Ask for another read, keep the result, then store the checked draft."},{"label":"Check the claim","look":"Only the group job is visible","next":"Point to an action you actually took.","edit":"Add your own action and the help you used to your record.","fresh":"Three people made a role plan. What would show the learner’s contribution to planning?","expected":"Keep their ordered slips, dependency reason or personal handover with the help they used."}],"plus":{"before":"The helper and planner prepare the materials and words at the same time.","after":"The writer wants to begin because the words are ready, although the chosen paper is still missing.","question":"Where may roles overlap, and where must a handover wait?","expected":"Checking words and materials can overlap, but drafting on the agreed material waits for both. Identify who will report on paper and when."}}}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"COMMUNITY_GROW_S1_W03_L1","title":"Plan the task steps","world":"The six-step workbench","subject":"Community project","pathway":"TRACK","slot":"Date: ____ · Next","lo":"Build an ordered task plan from our goal and show where my own job fits.","sc":["I can put jobs in order and explain why one comes first.","I can show my handover and who checks the open question."],"rule":"Order the work → Name a dependency → Leave a handover","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[1,2],"7":[2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"Turn the goal into actions","caption":"Word check · planner  /  Kit · helper  /  Draft four · writer","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked model · Turn the goal into actions · Word check, planner. Kit, helper. Draft four, writer\" viewBox=\"0 0 600 310\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Worked model · Turn the goal into actions<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"310\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#355978\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Worked model · Turn the goal into actions<\/text><rect x=\"12\" y=\"49\" width=\"576\" height=\"99\" rx=\"5\" fill=\"#fffdf6\" stroke=\"#b7c5cc\" stroke-width=\"2\"/><rect x=\"22\" y=\"66\" width=\"164\" height=\"57\" rx=\"3\" fill=\"#fff5d1\" stroke=\"#927b4b\" stroke-width=\"2\"/><text x=\"104\" y=\"100\" font-size=\"18\" font-weight=\"700\" fill=\"#355978\" text-anchor=\"middle\">Word check<\/text><path d=\"M188 95 L213 95\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><path d=\"M205 88l9 7-9 7\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"216\" y=\"66\" width=\"164\" height=\"57\" rx=\"3\" fill=\"#fff5d1\" stroke=\"#927b4b\" stroke-width=\"2\"/><text x=\"298\" y=\"100\" font-size=\"18\" font-weight=\"700\" fill=\"#355978\" text-anchor=\"middle\">Kit<\/text><path d=\"M382 95 L407 95\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><path d=\"M399 88l9 7-9 7\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"410\" y=\"66\" width=\"164\" height=\"57\" rx=\"3\" fill=\"#fff5d1\" stroke=\"#927b4b\" stroke-width=\"2\"/><text x=\"492\" y=\"100\" font-size=\"18\" font-weight=\"700\" fill=\"#355978\" text-anchor=\"middle\">Draft four<\/text><rect x=\"14\" y=\"157\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"158\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"184\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Word check<\/text><text x=\"212\" y=\"185\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >planner<\/text><path d=\"M28 198 L28 215\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"14\" y=\"207\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"208\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"234\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Kit<\/text><text x=\"212\" y=\"235\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >helper<\/text><path d=\"M28 248 L28 265\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"14\" y=\"257\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"258\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e6eee3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"284\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Draft four<\/text><text x=\"212\" y=\"285\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >writer<\/text><\/svg>","rsteps":[0]},{"title":"Make the order earn its place","caption":"Agreed words · needed to draft  /  Card and pens · needed to draft  /  Meeting point · writer starts","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked model · Make the order earn its place · Agreed words, needed to draft. Card and pens, needed to draft. Meeting point, writer starts\" viewBox=\"0 0 600 294\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Worked model · Make the order earn its place<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"294\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#355978\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Worked model · Make the order earn its place<\/text><rect x=\"12\" y=\"49\" width=\"576\" height=\"81\" rx=\"5\" fill=\"#fffdf6\" stroke=\"#b7c5cc\" stroke-width=\"2\"/><rect x=\"26\" y=\"57\" width=\"172\" height=\"27\" rx=\"5\" fill=\"#e1e8f4\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"26\" y=\"94\" width=\"172\" height=\"27\" rx=\"5\" fill=\"#f6dfb1\" stroke=\"none\" stroke-width=\"2\"/><text x=\"41\" y=\"76\" font-size=\"17\" font-weight=\"700\" fill=\"#193043\" >Agreed words<\/text><text x=\"41\" y=\"114\" font-size=\"17\" font-weight=\"700\" fill=\"#193043\" >Card and pens<\/text><path d=\"M198 70 L286 89\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><path d=\"M198 108 L286 89\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><path d=\"M286 89 L361 89\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"361\" y=\"70\" width=\"196\" height=\"39\" rx=\"5\" fill=\"#e3eddd\" stroke=\"#355978\" stroke-width=\"2\"/><text x=\"380\" y=\"96\" font-size=\"17\" font-weight=\"700\" fill=\"#193043\" >Writer can start<\/text><rect x=\"14\" y=\"141\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"142\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"168\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Agreed words<\/text><text x=\"212\" y=\"169\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >needed to draft<\/text><rect x=\"14\" y=\"191\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"192\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"218\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Card and pens<\/text><text x=\"212\" y=\"219\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >needed to draft<\/text><rect x=\"14\" y=\"241\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"242\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e6eee3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"268\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Meeting point<\/text><text x=\"212\" y=\"269\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >writer starts<\/text><\/svg>","rsteps":[1]},{"title":"Give the check a consequence","caption":"Checker · read draft  /  Writer · fix unclear word  /  Checker · reread  /  Team · store","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked model · Give the check a consequence · Checker, read draft. Writer, fix unclear word. Checker, reread. Team, store\" viewBox=\"0 0 600 360\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Worked model · Give the check a consequence<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"360\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#355978\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Worked model · Give the check a consequence<\/text><rect x=\"12\" y=\"49\" width=\"576\" height=\"99\" rx=\"5\" fill=\"#fffdf6\" stroke=\"#b7c5cc\" stroke-width=\"2\"/><rect x=\"22\" y=\"66\" width=\"164\" height=\"57\" rx=\"3\" fill=\"#fff5d1\" stroke=\"#927b4b\" stroke-width=\"2\"/><text x=\"104\" y=\"100\" font-size=\"18\" font-weight=\"700\" fill=\"#355978\" text-anchor=\"middle\">Checker<\/text><path d=\"M188 95 L213 95\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><path d=\"M205 88l9 7-9 7\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"216\" y=\"66\" width=\"164\" height=\"57\" rx=\"3\" fill=\"#fff5d1\" stroke=\"#927b4b\" stroke-width=\"2\"/><text x=\"298\" y=\"100\" font-size=\"18\" font-weight=\"700\" fill=\"#355978\" text-anchor=\"middle\">Writer<\/text><path d=\"M382 95 L407 95\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><path d=\"M399 88l9 7-9 7\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"410\" y=\"66\" width=\"164\" height=\"57\" rx=\"3\" fill=\"#fff5d1\" stroke=\"#927b4b\" stroke-width=\"2\"/><text x=\"492\" y=\"100\" font-size=\"18\" font-weight=\"700\" fill=\"#355978\" text-anchor=\"middle\">Checker<\/text><rect x=\"14\" y=\"157\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"158\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"184\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Checker<\/text><text x=\"212\" y=\"185\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >read draft<\/text><path d=\"M28 198 L28 215\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"14\" y=\"207\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"208\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"234\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Writer<\/text><text x=\"212\" y=\"235\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >fix unclear word<\/text><path d=\"M28 248 L28 265\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"14\" y=\"257\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"258\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e6eee3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"284\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Checker<\/text><text x=\"212\" y=\"285\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >reread<\/text><path d=\"M28 298 L28 315\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"14\" y=\"307\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"308\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"334\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Team<\/text><text x=\"212\" y=\"335\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >store<\/text><\/svg>","rsteps":[2]},{"title":"Find my own handover","caption":"Group draft count · 4  /  My draft count · 2  /  Next role · checker","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked model · Find my own handover · Group draft count, 4. My draft count, 2. Next role, checker\" viewBox=\"0 0 600 309\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Worked model · Find my own handover<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"309\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#355978\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Worked model · Find my own handover<\/text><rect x=\"12\" y=\"49\" width=\"576\" height=\"94\" rx=\"5\" fill=\"#fffdf6\" stroke=\"#b7c5cc\" stroke-width=\"2\"/><path d=\"M55 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"52\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M92 85 L92 58\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"68\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><path d=\"M192 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"189\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M229 85 L229 58\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"205\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><path d=\"M329 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"326\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M366 85 L366 58\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"342\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><path d=\"M466 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"463\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M503 85 L503 58\" fill=\"none\" stroke=\"#355978\" stroke-width=\"3\"/><rect x=\"479\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><rect x=\"14\" y=\"156\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"157\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"183\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Group draft count<\/text><text x=\"212\" y=\"184\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >4<\/text><rect x=\"14\" y=\"206\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"207\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"233\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >My draft count<\/text><text x=\"212\" y=\"234\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >2<\/text><rect x=\"14\" y=\"256\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"257\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e6eee3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"283\" font-size=\"17\" font-weight=\"700\" fill=\"#355978\" >Next role<\/text><text x=\"212\" y=\"284\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >checker<\/text><\/svg>","rsteps":[2]}],"deskRef":{"words":[["task","A piece of work to do."],["plan","Steps to help us do a task."],["order","Which step comes first or next."],["role","The part I take on."],["resource","A thing we need for the task."],["check","Look or ask to find out."],["review","Look back and decide what to change."],["backup","Another safe way if plans change."]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"Following a recipe works because the next person gets something they can use, such as a measured ingredient."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["Lay the action slips","Connect roles","Keep a usable plan"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -1020,7 +830,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1086,48 +896,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1156,35 +924,6 @@ document.addEventListener('click', e => {
     return;
   }
 });
-
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
 
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
@@ -1217,76 +956,6 @@ $('idoRevStep').addEventListener('click', () => {
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
   wos.forEach(w => w.classList.toggle('shown', !all));
-});
-
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
 });
 
 // ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
@@ -1357,96 +1026,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Respond in the same colour, on the same page, or in your usual mode.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1459,36 +1096,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function(){
-  function mark(group,index,done){
-    const stage=group==='wd1'?3:4;
-    const item=document.getElementById('stamp-'+stage+'-'+index);
-    if(item){item.textContent=done?'Checked':'Case '+(index+1);item.setAttribute('fill',done?'#24684c':'#48334e');}
-  }
-  window.__aaaOnWeDoSolve=function(group,index){mark(group,index,true);};
-  window.__aaaOnFix=function(group,index){mark(group,index,true);};
-  window.__aaaOnReset=function(){['wd1','wd2'].forEach(function(g){[0,1].forEach(function(i){mark(g,i,false);});});};
-})();
-</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1523,7 +1134,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1640,185 +1251,4 @@ setInterval(pace, 15000);
 stageChanged();
 window.addEventListener('load', function(){ later(); });
 })();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
-})();
-
-(function(){
- const $=k=>document.getElementById(k);
- const all=s=>Array.from(document.querySelectorAll(s));
- const startArt=$('chkSvg').innerHTML,startNote=$('chkScanNote').textContent;
- $('useMore').addEventListener('click',()=>{
-   if(!$('extraHinge').hidden)$('extraHinge').scrollIntoView({block:'start'});
- });
- function mirror(cb,n){
-   let top=document.querySelector('#loDrawer [data-sc="'+n+'"]');
-   if(top.checked!==cb.checked){top.checked=cb.checked;top.dispatchEvent(new Event('change'));}
-   all('.privateTick[data-tick="'+n+'"]').forEach(x=>{x.checked=cb.checked});
- }
- all('.privateTick').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.tick)));
- all('#loDrawer [data-sc]').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.sc)));
- $('clearAll').addEventListener('click',()=>{
-   $('chkSvg').innerHTML=startArt;$('chkScanNote').textContent=startNote;
-   all('.chk-scan-btn, .wd-clue-btn, #arrClueBtn, #arrPlusBtn, #idoAnalogyBtn, #idoPenBtn, #wd1PenBtn, #parToggleBtn').forEach(x=>x.classList.remove('on'));
-   all('details').forEach(d=>d.open=false);
-   all('.catch-card').forEach(c=>{const b=c.querySelector('.tkaf-open');if(b){b.textContent='Open';c.classList.add('tkaf-shut')}});
-   $('parRevBtn').textContent='Reveal parallel check';
-   $('useMore').setAttribute('aria-expanded','false');
-   all('.source,.card').forEach(n=>n.scrollTop=0);
- });
-})();
-</script><dialog class="noprint" id="minute" aria-labelledby="mqask" data-mode="order" data-detail="Choose the step where a second pair of eyes could help.">
-<div class="mqback"><strong><small>First minute</small><span>Plan the task steps</span></strong><button type="button" id="mqclose">Open board →</button></div>
-<div class="mqbody">
-<div class="mqleft"><svg viewBox="0 0 230 164" aria-hidden="true" stroke="#153c4b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="114" cy="146" rx="94" ry="9" fill="#bddccd" stroke="none"/><path d="M30 142V80l40-35 39 35v62z" fill="#fffdf3"/><path d="M51 141V99h25v42" fill="#4cae97"/><path d="M104 142V56l43-33 43 33v86" fill="#ffcb69"/><path d="M134 142v-36h26v36M120 67h16v17h-16zM159 67h16v17h-16z" fill="#fffdf3"/><circle cx="191" cy="94" r="21" fill="#4cae97"/><path d="M191 95v47M18 142h196"/></svg><small>Community · Week 3</small><strong>One step at a time</strong><p>Use the screen or jot the steps in your book.</p></div>
-<div class="mqwork"><div class="mqkind">Tap the steps in order</div><h2 tabindex="-1" autofocus id="mqask">Our display must fit an empty frame. What order makes sense?</h2>
-<div class="mqoptions"><button type="button" class="mqoption" data-slot="1" aria-pressed="false"><span class="mqletter" aria-hidden="true">·</span><span>Make a paper sample</span></button><button type="button" class="mqoption" data-slot="2" aria-pressed="false"><span class="mqletter" aria-hidden="true">·</span><span>Check the fit</span></button><button type="button" class="mqoption" data-slot="0" aria-pressed="false"><span class="mqletter" aria-hidden="true">·</span><span>Measure the opening</span></button></div>
-<p hidden class="mqhint" id="mqhint">Use the space you have to decide what to make.</p><p role="status" aria-live="polite" class="mqfeed" id="mqfeed" hidden></p>
-<div class="mqcontrols"><button type="button" id="mqclue" aria-expanded="false" aria-controls="mqhint">Clue</button><button type="button" id="mqundo" >Undo</button><button type="button" id="mqagain" >Start again</button><button type="button" class="mqnext" id="mqnext">Open board →</button></div>
-</div></div></dialog>
-<script>(function () {
-'use strict';
-const el = id => document.getElementById(id);
-const dialog = el('minute');
-if (!dialog || typeof dialog.showModal !== 'function') {
-  el('mstart').hidden=true;
-  el('mtools').hidden=true;
-  el('mqbar').classList.remove('mcollapsed');
-  return;
-}
-const mode = dialog.dataset.mode;
-const buttons = Array.from(dialog.querySelectorAll('.mqoption'));
-const feed = el('mqfeed'), hint = el('mqhint'), clue=el('mqclue'), undo=el('mqundo'), next=el('mqnext');
-const again=el('mqagain');
-const selected=[];
-const label = b => b.querySelector('.mqletter');
-const done = dialog.dataset.detail;
-const mark = (b,on) => b.setAttribute('aria-pressed',String(on));
-function reveal(node) {
- if (node.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom-10) node.scrollIntoView({block:'nearest'});
-}
-function say(text, retry){
- feed.hidden=!text;
- feed.dataset.ask=retry?'yes':'no';
- feed.textContent=text;
- if(text)reveal(feed);
-}
-function sequence(){
- buttons.forEach((b)=>{
-   const i=selected.indexOf(b);
-   label(b).textContent= i===-1?'·':String(i+1);
-   mark(b,i!==-1);
-   b.setAttribute('aria-label',(i===-1?'Choose ':('Step '+(i+1)+'. '))+b.lastElementChild.textContent);
- });
- undo.disabled=selected.length===0;
- if(selected.length===buttons.length){
-   const correct=selected.every((b,i)=>Number(b.dataset.slot)===i);
-   if(correct){
-    const focused=document.activeElement;
-    selected.forEach(b=>b.parentElement.append(b));
-    if(buttons.includes(focused))focused.focus({preventScroll:true});
-    say(done);
-   }
-   else {
-    const same = selected.findIndex((b,i)=>Number(b.dataset.slot)!==i);
-    say((same>0?'Keep the first step. Check what comes next. ':'Look again at which step comes first. ')+hint.textContent+' Undo a step or start again.',true);
-   }
- } else { say(''); }
-}
-function toggleClue(on) {
- hint.hidden=!on; clue.setAttribute('aria-expanded',String(on));
- clue.textContent=on?'Hide clue':'Clue';
- if(on)reveal(hint);
-}
-function clear() {
- selected.length=0;
- toggleClue(false);
- if(mode==='order'){buttons.forEach(b=>b.parentElement.append(b));sequence();}
- else { buttons.forEach(b=>mark(b,false)); say(''); }
- if(mode==='do')next.textContent='Check my idea';
-}
-function open(){
- if(dialog.open)return;
- clear();dialog.showModal();dialog.scrollTop=0;
-}
-el('mstart').onclick=open;
-el('mqclose').onclick=()=>dialog.close();
-dialog.addEventListener('close',()=>{clear();});
-dialog.addEventListener('keydown',e=>e.stopPropagation());
-clue.onclick=()=>toggleClue(hint.hidden);
-buttons.forEach(b=>{
- b.onclick=function(){
-   if(mode==='order'){
-    if(selected.includes(b))selected.splice(selected.indexOf(b));
-    else selected.push(b);
-    sequence();
-   } else {
-    buttons.forEach(x=>mark(x,x===b));
-    if(mode==='both' || b.dataset.slot===mode)say(done);
-    else {toggleClue(false);say(hint.textContent+' Take another look.',true);}
-   }
- };
-});
-undo.onclick=()=>{selected.pop();sequence();};
-again.onclick=()=>{clear();buttons[0]?.focus({preventScroll:true});dialog.scrollTop=0;};
-next.onclick=()=>{
- if(mode==='do' && feed.hidden) {say(done);next.textContent='Open board →';reveal(next);return;}
- dialog.close();
-};
-el('mtools').onclick=()=>{
- const off=el('mqbar').classList.toggle('mcollapsed');
- el('mtools').setAttribute('aria-expanded',String(!off));
- el('mtools').textContent=off?'Tools':'Hide tools';
-};
-el('clearAll')?.addEventListener('click',clear);
-if(location.hash==='#first-minute')open();
-})();</script>
-</body></html>
+</script></body></html>

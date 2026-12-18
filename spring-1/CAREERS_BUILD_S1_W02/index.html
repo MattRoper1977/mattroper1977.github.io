@@ -589,7 +589,40 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 }
 @media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
 @media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
-@media print{#minute,.mtools,.mstart{display:none!important}}</style></head>
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -599,18 +632,16 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <span class="ttl">Get to work on time</span>
     <span class="meta">Careers · BASE · Spring 1 · Week 2</span>
   </div>
-  <button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
   <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
   <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Temporary typing pad visible on this screen">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Public lesson setup and where to find the full notes privately">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -647,10 +678,10 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <button><span>7 · Check</span><small>33–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
-<div id="goalline"><b>Goal</b>I can work back from a shift to find when to leave.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>I can work back from a shift to find when to leave.</span></label><label><input type="checkbox" data-sc="1"><span>I found a bus and a time to leave. Both walks fit.</span></label><label><input type="checkbox" data-sc="2"><span>I showed where to wait and gave work my new arrival time.</span></label></div></div>
+<div id="goalline"><b>Goal</b>I can work back from a shift to find when to leave.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>I can find a bus and a time to leave. Both walks fit.</span></label><label><input type="checkbox" data-sc="2"><span>I can show where to wait and gave work my new arrival time.</span></label></div></div>
 <div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board">
   <span class="rr-tag">Board Rule</span>
   <div class="rr-steps"><span class="rr-step" data-rstep="0">Choose the service </span> → <span class="rr-step" data-rstep="1"> Set the leaving clock </span> → <span class="rr-step" data-rstep="2"> Deal with the delay</span></div>
@@ -658,129 +689,19 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 
 <main class="deck">
 
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive · Wrennotch duty desk</h1>
-      <span class="pill">0–5 min · silent · on your own</span>
-      <span class="pill muted">Your card</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">Recall clues</button>
-      <button class="mini-btn gold" id="arrPlusBtn">★+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all (4 min)</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Open your book. Start with what you remember.</span>
-    <span class="pill ok">Quiet thinking time</span>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Look closely</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 96" role="img" aria-label="Wrennotch duty desk"><title>Wrennotch duty desk</title><rect x="1" y="1" width="648" height="94" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Wrennotch duty desk</text><rect x="10" y="36" width="630" height="51" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Today’s materials</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">Moveable clock hands, paper timetable and three bus strips.</text></svg></div>
-        <div class="canvas-bar"><span>Wrennotch duty desk</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top">
-            <h3>Joining now?</h3>
-            <button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button>
-          </div>
-          <ul><li>Use your short-sequence card.</li></ul>
-          <div class="cc-foot">Return to the current stage when ready.</div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Open your book or use the type pad.</li><li class="dim">Try each recall question.</li><li class="dim">Think about the lead-in.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">Which time tells a worker when they must be ready?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Look for the time attached to starting work.</div><div class="ans">The duty start time</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">What is part of a door-to-desk journey?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Trace the last part before reporting.</div><div class="ans">The walk inside</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">What does a delay notice usually change?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Read what the notice says has changed.</div><div class="ans">The expected time</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">What must a route card tell the worker about the last walk?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Point to the material or record that led you to that decision.</div><div class="ans">Where the bus ends and where work starts.</div></div><div class="book-frame">In your book · Look for the time attached to starting work. / Trace the last part before reporting. / Read what the notice says has changed.</div>
-      <div class="stretch-box" id="arrPlusBox">Which bus works but leaves earlier?</div>
-      <div class="late-tip">Use your short-sequence card.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter · match the pair</h1>
-      <span class="pill">5–8 min · on your own · write then show</span>
-      <span class="pill gold">First response</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare choices</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Work on your own first. Save the detail that decided it.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Match the pair</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 116" role="img" aria-label="Key desk · source records"><title>Key desk · source records</title><rect x="1" y="1" width="648" height="114" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Key desk · source records</text><rect x="10" y="36" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Two notices</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">The key desk opens at 10:00. A worker must be there by 09:55. The</text><text x="24" y="97" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">inside walk from the gate takes 4 minutes.</text></svg></div>
-      <div class="canvas-bar"><span>Make a first choice.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">How to inspect the case</h3></div>
-        <ul><li>Find the time that names the worker, not just the door.</li><li>Point to one feature before you compare answers.</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the case.</li><li class="dim">Record your choice and reason.</li><li class="dim">Show it quietly or pass.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Which time should the worker use as the deadline at the desk?</p>
-      <details><summary>Read the slip in words</summary><p>Which time should the worker use as the deadline at the desk? Two notices: The key desk opens at 10:00. A worker must be there by 09:55. The inside walk from the gate takes 4 minutes.</p></details><div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>A ·</b> 10:00 at desk</div><div class="opt-why">10:00 is when the desk opens to visitors.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>B ·</b> 09:51 at desk</div><div class="opt-why">09:51 is the latest gate time, not the desk deadline.</div></button><button class="opt-btn" data-ok="1" data-idx="2"><div><b>C ·</b> 09:55 at desk</div><div class="opt-why">The notice gives 09:55 as the worker’s reporting time.</div></button></div>
-      <div class="tally-bar noprint">
-        <b>Silent tally:</b>
-
-
-
-
-      </div>
-      <div class="book-frame">
-        <b>In your book · one response</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">Frame</button>
-          <button data-tier="ind">Starter</button>
-          <button data-tier="asp">Own words</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">I chose ___ because ___.</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>The detail that matters is…</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Give your choice and the reason.</div>
-      </div>
-      <div class="late-tip">Start with one choice. Tell an adult quietly if you prefer.</div>
-
-    </div>
-  </div>
-</section>
-
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do · Watch the model</h1>
       <span class="pill">8–13 min · teacher models → fade to you</span>
-      <span class="pill muted">Watch, then try</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal step boxes</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
@@ -793,148 +714,26 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
         <h2 id="idoVisTitle">Start at the desk</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 159" role="img" aria-label="The store cupboard shift · Start at the desk"><title>The store cupboard shift · Start at the desk</title><rect x="1" y="1" width="648" height="157" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="23" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#19383e">The store cupboard shift</text><circle cx="81" cy="80" r="48" fill="#fffdf3" stroke="#344f54" stroke-width="2"></circle><path d="M81.0 38.0 L81.0 34.0" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M102.0 43.6 L104.0 40.2" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M117.4 59.0 L120.8 57.0" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M123.0 80.0 L127.0 80.0" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M117.4 101.0 L120.8 103.0" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M102.0 116.4 L104.0 119.8" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M81.0 122.0 L81.0 126.0" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M60.0 116.4 L58.0 119.8" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M44.6 101.0 L41.2 103.0" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M39.0 80.0 L35.0 80.0" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M44.6 59.0 L41.2 57.0" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M60.0 43.6 L58.0 40.2" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M81 80 L68.5 58.35" fill="none" stroke="#32444a" stroke-width="5" stroke-linecap="round"></path><path d="M81 80 L81.0 42.0" fill="none" stroke="#227b72" stroke-width="3" stroke-linecap="round"></path><circle cx="81" cy="80" r="3" fill="#384f54" stroke="#344f54" stroke-width="2"></circle><text x="24" y="149" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#19383e">11:00</text><text x="202" y="55" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#19383e">Start at the desk</text><text x="202" y="86" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#19383e">Report 11:00 / gate to desk 8 min</text></svg></div>
+      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 650 159" role="img" aria-label="The store cupboard shift · Start at the desk"><title>The store cupboard shift · Start at the desk</title><rect x="1" y="1" width="648" height="157" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="23" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#19383e">The store cupboard shift</text><circle cx="81" cy="80" r="48" fill="#fffdf3" stroke="#344f54" stroke-width="2"></circle><path d="M81.0 38.0 L81.0 34.0" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M102.0 43.6 L104.0 40.2" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M117.4 59.0 L120.8 57.0" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M123.0 80.0 L127.0 80.0" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M117.4 101.0 L120.8 103.0" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M102.0 116.4 L104.0 119.8" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M81.0 122.0 L81.0 126.0" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M60.0 116.4 L58.0 119.8" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M44.6 101.0 L41.2 103.0" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M39.0 80.0 L35.0 80.0" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M44.6 59.0 L41.2 57.0" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M60.0 43.6 L58.0 40.2" fill="none" stroke="#395559" stroke-width="2" stroke-linecap="round"></path><path d="M81 80 L68.5 58.35" fill="none" stroke="#32444a" stroke-width="5" stroke-linecap="round"></path><path d="M81 80 L81.0 42.0" fill="none" stroke="#227b72" stroke-width="3" stroke-linecap="round"></path><circle cx="81" cy="80" r="3" fill="#384f54" stroke="#344f54" stroke-width="2"></circle><text x="24" y="149" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#19383e">11:00</text><text x="202" y="55" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#19383e">Start at the desk</text><text x="202" y="86" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#19383e">Report 11:00 / gate to desk 8 min</text></svg></div>
       <div class="canvas-bar"><span id="idoVisCap">The store cupboard opens at 11:00. I set the clock there first because that is where the helper must report.</span></div>
       <div class="analogy-box" id="idoAnalogy">I start at the reporting desk because reaching the gate is only part of the trip. I move both walks back, then run them forward to see if the clock lands on 11:00.</div>
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Watch the first example.</li><li class="dim">Anticipate the next move.</li><li class="dim">Try the last step before the reveal.</li></ol>
-      </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Start at the desk</button><button class="tab-btn" data-idotab="1">2 · Find the gate time</button><button class="tab-btn" data-idotab="2">3 · Find the start</button><button class="tab-btn" data-idotab="3">4 · Run it forward</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Start at the desk</b></p><p>The store cupboard opens at 11:00. I set the clock there first because that is where the helper must report.</p><div class="wo"><span class="wl">What must happen by 11:00?</span><span class="wp">Think, then reveal</span><span class="wa">The helper must reach the reporting desk.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Find the gate time</b></p><p>I move back eight minutes for the walk from the gate. The gate must be reached by 10:52.</p><div class="wo"><span class="wl">Why stop at 10:52?</span><span class="wp">Think, then reveal</span><span class="wa">Eight minutes are still needed inside the gate.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Find the start</b></p><p>The marked path to the gate takes 12 minutes. Another 12 minutes back puts the leaving hand at 10:40.</p><div class="wo"><span class="wl">What time does the helper leave the marked point?</span><span class="wp">Think, then reveal</span><span class="wa">10:40. That allows 12 minutes to the gate.</span></div></div><div class="ido-panel" data-idopanel="3" data-pause="Follow the two walks forwards and check where the shift starts."><p><b>Try the last move · Run it forward</b></p><p>Follow the two walks forwards and check where the shift starts.</p><p data-worked-last="" hidden="">I trace 10:40 to 10:52 to 11:00. Both walks fit. If the path closes, the helper checks with the duty adult before setting off.</p><div class="wo"><span class="wl">How does the forward check end?</span><span class="wp">Think, then reveal</span><span class="wa">It ends at the desk at 11:00 after both walks.</span></div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Start at the desk</b></p><p>The store cupboard opens at 11:00. I set the clock there first because that is where the helper must report.</p><div class="wo"><span class="wl">What must happen by 11:00?</span><span class="wp">Teacher model</span><span class="wa">The helper must reach the reporting desk.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Find the gate time</b></p><p>I move back eight minutes for the walk from the gate. The gate must be reached by 10:52.</p><div class="wo"><span class="wl">Why stop at 10:52?</span><span class="wp">Teacher model</span><span class="wa">Eight minutes are still needed inside the gate.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Find the start</b></p><p>The marked path to the gate takes 12 minutes. Another 12 minutes back puts the leaving hand at 10:40.</p><div class="wo"><span class="wl">What time does the helper leave the marked point?</span><span class="wp">Teacher model</span><span class="wa">10:40. That allows 12 minutes to the gate.</span></div></div><div class="ido-panel" data-idopanel="3" data-pause="Follow the two walks forwards and check where the shift starts."><p><b>Try the last move · Run it forward</b></p><p>Follow the two walks forwards and check where the shift starts.</p><p data-worked-last="" hidden="">I trace 10:40 to 10:52 to 11:00. Both walks fit. If the path closes, the helper checks with the duty adult before setting off.</p><div class="wo"><span class="wl">How does the forward check end?</span><span class="wp">Teacher model</span><span class="wa">It ends at the desk at 11:00 after both walks.</span></div></div></div>
 
     </div>
   </div>
 </section>
 
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do · read the data</h1>
-      <span class="pill">13–17 min · together · decide privately or pass</span>
-      <span class="pill gold">Think together</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Think, compare with a partner, then volunteer a reason.</span>
-    <span class="pill ok" id="wd1Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Read the data</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 116" role="img" aria-label="Hall doors · source records"><title>Hall doors · source records</title><rect x="1" y="1" width="648" height="114" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Hall doors · source records</text><rect x="10" y="36" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Clock strip</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">A helper must be inside by 12:15. The path from the main door</text><text x="24" y="97" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">takes seven minutes.</text></svg></div>
-      <div class="canvas-bar"><span id="wd1Cap">Use the evidence before hearing another reason.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Look for the deciding detail.</li><li class="dim">Compare your reasons.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">Hall doors</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">What is the latest time at the main door?</div><div class="w3-source"><button type="button" class="btn small" data-w3-record="wd1-0">View Hall doors drawing</button><dl style="margin:.4rem 0"><dt><b>Clock strip</b></dt><dd style="margin:0 0 .3rem">A helper must be inside by 12:15. The path from the main door takes seven minutes.</dd></dl></div><div class="wd-clue" id="clue-wd1-0">Trace the path backwards from the inside time.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">12:08 at door</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">12:15 at door</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">12:22 at door</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Sorting shift</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">Which is the latest arrival that fits?</div><div class="w3-source"><button type="button" class="btn small" data-w3-record="wd1-1">View Sorting shift drawing</button><dl style="margin:.4rem 0"><dt><b>Three slips</b></dt><dd style="margin:0 0 .3rem">Arrival at the sorting yard must be by 08:35. Red bus arrives 08:30. Blue arrives 08:40. Grey arrives 08:20.</dd></dl></div><div class="wd-clue" id="clue-wd1-1">Put the yard time on the clock and compare each arrival.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">Blue bus, 08:40</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">Red bus, 08:30</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">Grey bus, 08:20</button></div><div class="wd-fb" id="fb-wd1-1"></div></div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="" >Start again</button><button type="button" id="useMore" class="" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>A shift starts at 10:00. Bus A gets to the gate at 09:50. Bus B gets there at 09:57. The walk to the desk takes 5 minutes.</h2><p class="">Put a finger on the latest bus that fits. Trace the walk to the desk.</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="">A gets there in time. The worker reaches the desk at 09:55. B would mean 10:02.</p></div><div class="hingeStep" hidden><p class="">A leaves the stop at 09:35. It takes 8 minutes to walk to the stop. When must the worker leave at the latest?</p></div><div class="hingeStep" hidden><p class="">09:27. Walk 8 minutes to the stop for 09:35. Check by counting forwards.</p></div></div><button type="button" id="hingeBack" class="" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>5 · We do 2 · Test the decision</h1>
-      <span class="pill">17–20 min · hinge and retry</span>
-      <span class="pill gold">Decision and reason</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Parallel recheck (no menu)</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Keep your first decision. Check it against a second case.</span>
-    <span class="pill ok" id="wd2Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Test the decision</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 116" role="img" aria-label="Tram notice · source records"><title>Tram notice · source records</title><rect x="1" y="1" width="648" height="114" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Tram notice · source records</text><rect x="10" y="36" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Service update</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">A tram was due at the counter stop at 10:18. The notice adds</text><text x="24" y="97" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">eight minutes. The counter is beside the stop.</text></svg></div>
-      <div class="canvas-bar"><span id="wd2Cap">Use the evidence before hearing another reason.</span></div>
-      <div class="parallel-box" id="parallelBox"><h4>Parallel check</h4><p>A cupboard runner reaches a building at 12:12 and needs six more minutes inside. Can the runner reach a 12:16 desk start?</p><button class="mini-btn" id="parRevBtn">Reveal after your try</button><div class="wd-fb ok" id="parAns">No. Arrival at the desk is 12:18, two minutes after the start.</div></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Try each case.</li><li class="dim">Keep your first answer before checking.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Tram notice</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">Which new stop time goes in the update?</div><div class="w3-source"><button type="button" class="btn small" data-w3-record="wd2-0">View Tram notice drawing</button><dl style="margin:.4rem 0"><dt><b>Service update</b></dt><dd style="margin:0 0 .3rem">A tram was due at the counter stop at 10:18. The notice adds eight minutes. The counter is beside the stop.</dd></dl></div><div class="wd-clue" id="clue-wd2-0">A delay moves the minute hand forwards.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">10:10 at stop</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">10:18 at stop</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">10:26 at stop</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Shut gate</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">What should the worker do first?</div><div class="w3-source"><button type="button" class="btn small" data-w3-record="wd2-1">View Shut gate drawing</button><dl style="margin:.4rem 0"><dt><b>Depot notice</b></dt><dd style="margin:0 0 .3rem">The usual gate is shut. A staffed office is beside it. The side gate has no public entry sign or route notice.</dd></dl></div><div class="wd-clue" id="clue-wd2-1">Look for a person who can confirm an allowed route.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">Ask office staff</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">Try the side gate</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">Wait by the side gate</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div>
-      <div class="self-check"><b>Quiet check-in</b> Point to the detail you used. Show an adult if you want to revisit it.</div>
-
-    </div>
-  </div>
-</div></section>
-
-
-<section class="screen" id="scr-solo"><div class="newunit"><div class="newbar"><span class="eyebrow">My task   /   One step at a time</span><div><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary" >Next step →</button></div></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source" tabindex="0"><p><b>Shift card</b> · B must be at the duty desk by 09:40. The meeting point is six minutes on foot from the staffed stop. Walk five minutes from the bus to the duty desk. Take a pass and the duty contact card.</p><p><b>Bus board</b> · Leaves stop 09:20, reaches gate 09:44. Leaves stop 08:55, reaches gate 09:15. Leaves stop 09:10, reaches gate 09:30.</p><p><b>Change slip</b> · After B reaches the staffed stop, the bus B picked is delayed by 12 minutes. Its arrival moves by 12 minutes too. The duty lead takes updates at work.</p></div><details ><summary>See the source picture</summary><div class="ref"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 94" role="img" aria-label="Wrennotch duty desk"><title>Wrennotch duty desk</title><rect x="1" y="1" width="648" height="92" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"/><text x="15" y="23" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#19383e">Wrennotch duty desk</text><rect x="11" y="32" width="202" height="52" rx="3" fill="#edf5ed" stroke="#73938a" stroke-width="1"/><text x="18" y="53" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Bus strip</text><text x="18" y="74" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#19383e">09:20 to 09:44</text><rect x="221" y="32" width="202" height="52" rx="3" fill="#edf5ed" stroke="#73938a" stroke-width="1"/><text x="228" y="53" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Bus strip</text><text x="228" y="74" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#19383e">08:55 to 09:15</text><rect x="431" y="32" width="202" height="52" rx="3" fill="#edf5ed" stroke="#73938a" stroke-width="1"/><text x="438" y="53" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Bus strip</text><text x="438" y="74" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#19383e">09:10 to 09:30</text></svg></div></details></div><div class="newtile alt"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Choose the service</h2><p class="">Move a bus strip next to the shift. Allow for the walk from the gate. Keep the latest bus that fits.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Set the leaving clock</h2><p class="">Start at the chosen bus time. Move the clock back for the first walk. Add what B takes.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Deal with the delay</h2><p class="">Use the change slip. Point to a safe place to wait. Give the duty lead the new desk time.</p></div><p class="cue">Use the format marked on your card. Keep your first attempt.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I found a bus and a time to leave. Both walks fit.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I showed where to wait and gave work my new arrival time.</span></label><details><summary>Test the same work</summary><p class="">Move the delay back by one minute at a time. At what delay would the worker just reach the desk on time?</p></details></div></div></div></section><section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately • two things to look for</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I found a bus and a time to leave. Both walks fit.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I showed where to wait and gave work my new arrival time.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check · A fresh case</h1>
-      <span class="pill">33–36 min · everyone answers · 1 / 2 / 3 or pass</span>
-      <span class="pill gold">Evidence check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare choices</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Use the new evidence to make your own decision.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Inspect the choices</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 116" role="img" aria-label="Linen counter · source records"><title>Linen counter · source records</title><rect x="1" y="1" width="648" height="114" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Linen counter · source records</text><rect x="10" y="36" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Trip slip</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">The shift begins at 13:30. It takes 12 minutes to reach the</text><text x="24" y="97" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">building and 3 more minutes to the linen counter.</text></svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Read the three possibilities.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Shift</button><button class="mini-btn chk-scan-btn" data-scan="1">To the building</button><button class="mini-btn chk-scan-btn" data-scan="2">To the counter</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Decide on your own.</li><li class="dim">Point to your evidence.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">When is the latest safe leaving time on this plan?</p>
-      <details><summary>Read the slip in words</summary><p>When is the latest safe leaving time on this plan? Trip slip: The shift begins at 13:30. It takes 12 minutes to reach the building and 3 more minutes to the linen counter.</p></details><div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1 ·</b> 13:18 leave</div><div class="opt-why">13:18 allows the outside trip but leaves no time for the inside walk.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>2 ·</b> 13:15 leave</div><div class="opt-why">12 plus 3 is 15 minutes. Starting at 13:15 reaches the counter at 13:30.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3 ·</b> 13:27 leave</div><div class="opt-why">13:27 allows only the last three minutes.</div></button></div>
-      <div class="book-frame">My deciding detail was ___.</div>
-      <div class="late-tip">Join this case wherever you got to on your card.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-signoff"><div class="newunit"><div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit" class="" >Cover the follow-up</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p class="">A loading desk expects a helper at 08:50. The van drops them at the gate at 08:38. The gate-to-desk walk takes eight minutes. How much time is spare?</p><button type="button" id="showB" class="primary" >Show part B →</button></div><div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p class="">A notice then adds six minutes to the van trip. What desk time should the helper report, and where can they check the notice?</p><button type="button" id="respond" class="primary" >After feedback →</button></div></div><div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Make your change in the same colour, on the same page, or in your usual way. Show an adult what you changed and why.</div><p class="cue">Optional private check • Tell an adult which step still feels hard. You can say red, amber or green, point to your card, or pass. Agree what will help and check it together.</p></div></div></section></main>
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · 13–17 min</div><h1>Use this example with We do on your card</h1><div class="source-panel" data-source="0"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 650 116" role="img" aria-label="Hall doors · source records"><title>Hall doors · source records</title><rect x="1" y="1" width="648" height="114" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Hall doors · source records</text><rect x="10" y="36" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Clock strip</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">A helper must be inside by 12:15. The path from the main door</text><text x="24" y="97" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">takes seven minutes.</text></svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Use this case with We do 2 on your card</h1><div class="source-panel" data-source="0"><p>A shift starts at 10:00. Bus A gets to the gate at 09:50. Bus B gets there at 09:57. The walk to the desk takes 5 minutes.</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main>
 
 <dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
@@ -948,8 +747,8 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"CAREERS_BUILD_S1_W02","title":"Get to work on time","world":"Wrennotch duty desk","subject":"Careers","pathway":"BASE","slot":"Date: ____ · Next","lo":"I can work back from a shift to find when to leave.","sc":["I can work back from a shift to find when to leave.","I found a bus and a time to leave. Both walks fit.","I showed where to wait and gave work my new arrival time."],"rule":"Choose the service → Set the leaving clock → Deal with the delay","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[1,2],"7":[2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"Start at the desk","caption":"The store cupboard opens at 11:00. I set the clock there first because that is where the helper must report.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 159\" role=\"img\" aria-label=\"The store cupboard shift · Start at the desk\"><title>The store cupboard shift · Start at the desk<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"157\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"23\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#19383e\">The store cupboard shift<\/text><circle cx=\"81\" cy=\"80\" r=\"48\" fill=\"#fffdf3\" stroke=\"#344f54\" stroke-width=\"2\"/><path d=\"M81.0 38.0 L81.0 34.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M102.0 43.6 L104.0 40.2\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M117.4 59.0 L120.8 57.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M123.0 80.0 L127.0 80.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M117.4 101.0 L120.8 103.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M102.0 116.4 L104.0 119.8\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M81.0 122.0 L81.0 126.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M60.0 116.4 L58.0 119.8\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M44.6 101.0 L41.2 103.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M39.0 80.0 L35.0 80.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M44.6 59.0 L41.2 57.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M60.0 43.6 L58.0 40.2\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M81 80 L68.5 58.35\" fill=\"none\" stroke=\"#32444a\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M81 80 L81.0 42.0\" fill=\"none\" stroke=\"#227b72\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"81\" cy=\"80\" r=\"3\" fill=\"#384f54\" stroke=\"#344f54\" stroke-width=\"2\"/><text x=\"24\" y=\"149\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#19383e\">11:00<\/text><text x=\"202\" y=\"55\" font-family=\"Arial,sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#19383e\">Start at the desk<\/text><text x=\"202\" y=\"86\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"400\" fill=\"#19383e\">Report 11:00 / gate to desk 8 min<\/text><\/svg>","rsteps":[0]},{"title":"Find the gate time","caption":"I move back eight minutes for the walk from the gate. The gate must be reached by 10:52.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 159\" role=\"img\" aria-label=\"The store cupboard shift · Find the gate time\"><title>The store cupboard shift · Find the gate time<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"157\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"23\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#19383e\">The store cupboard shift<\/text><circle cx=\"81\" cy=\"80\" r=\"48\" fill=\"#fffdf3\" stroke=\"#344f54\" stroke-width=\"2\"/><path d=\"M81.0 38.0 L81.0 34.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M102.0 43.6 L104.0 40.2\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M117.4 59.0 L120.8 57.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M123.0 80.0 L127.0 80.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M117.4 101.0 L120.8 103.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M102.0 116.4 L104.0 119.8\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M81.0 122.0 L81.0 126.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M60.0 116.4 L58.0 119.8\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M44.6 101.0 L41.2 103.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M39.0 80.0 L35.0 80.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M44.6 59.0 L41.2 57.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M60.0 43.6 L58.0 40.2\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M81 80 L67.02 59.27\" fill=\"none\" stroke=\"#32444a\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M81 80 L52.76 54.57\" fill=\"none\" stroke=\"#227b72\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"81\" cy=\"80\" r=\"3\" fill=\"#384f54\" stroke=\"#344f54\" stroke-width=\"2\"/><text x=\"24\" y=\"149\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#19383e\">10:52<\/text><text x=\"202\" y=\"55\" font-family=\"Arial,sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#19383e\">Find the gate time<\/text><text x=\"202\" y=\"86\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"400\" fill=\"#19383e\">11:00 less 8 min = 10:52<\/text><\/svg>","rsteps":[1]},{"title":"Find the start","caption":"The marked path to the gate takes 12 minutes. Another 12 minutes back puts the leaving hand at 10:40.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 159\" role=\"img\" aria-label=\"The store cupboard shift · Find the start\"><title>The store cupboard shift · Find the start<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"157\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"23\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#19383e\">The store cupboard shift<\/text><circle cx=\"81\" cy=\"80\" r=\"48\" fill=\"#fffdf3\" stroke=\"#344f54\" stroke-width=\"2\"/><path d=\"M81.0 38.0 L81.0 34.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M102.0 43.6 L104.0 40.2\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M117.4 59.0 L120.8 57.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M123.0 80.0 L127.0 80.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M117.4 101.0 L120.8 103.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M102.0 116.4 L104.0 119.8\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M81.0 122.0 L81.0 126.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M60.0 116.4 L58.0 119.8\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M44.6 101.0 L41.2 103.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M39.0 80.0 L35.0 80.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M44.6 59.0 L41.2 57.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M60.0 43.6 L58.0 40.2\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M81 80 L64.93 60.85\" fill=\"none\" stroke=\"#32444a\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M81 80 L48.09 99.0\" fill=\"none\" stroke=\"#227b72\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"81\" cy=\"80\" r=\"3\" fill=\"#384f54\" stroke=\"#344f54\" stroke-width=\"2\"/><text x=\"24\" y=\"149\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#19383e\">10:40<\/text><text x=\"202\" y=\"55\" font-family=\"Arial,sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#19383e\">Find the start<\/text><text x=\"202\" y=\"86\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"400\" fill=\"#19383e\">10:52 less 12 min = 10:40<\/text><\/svg>","rsteps":[2]},{"title":"Run it forward","caption":"I trace 10:40 to 10:52 to 11:00. Both walks fit. If the path closes, the helper checks with the duty adult before setting off.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 159\" role=\"img\" aria-label=\"The store cupboard shift · Run it forward\"><title>The store cupboard shift · Run it forward<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"157\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"23\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#19383e\">The store cupboard shift<\/text><circle cx=\"81\" cy=\"80\" r=\"48\" fill=\"#fffdf3\" stroke=\"#344f54\" stroke-width=\"2\"/><path d=\"M81.0 38.0 L81.0 34.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M102.0 43.6 L104.0 40.2\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M117.4 59.0 L120.8 57.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M123.0 80.0 L127.0 80.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M117.4 101.0 L120.8 103.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M102.0 116.4 L104.0 119.8\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M81.0 122.0 L81.0 126.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M60.0 116.4 L58.0 119.8\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M44.6 101.0 L41.2 103.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M39.0 80.0 L35.0 80.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M44.6 59.0 L41.2 57.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M60.0 43.6 L58.0 40.2\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M81 80 L68.5 58.35\" fill=\"none\" stroke=\"#32444a\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M81 80 L81.0 42.0\" fill=\"none\" stroke=\"#227b72\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"81\" cy=\"80\" r=\"3\" fill=\"#384f54\" stroke=\"#344f54\" stroke-width=\"2\"/><text x=\"24\" y=\"149\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#19383e\">11:00<\/text><text x=\"202\" y=\"55\" font-family=\"Arial,sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#19383e\">Run it forward<\/text><text x=\"202\" y=\"86\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"400\" fill=\"#19383e\">10:40 point / 10:52 gate / 11:00 desk<\/text><\/svg>","rsteps":[2]}],"wd1":[{"name":"Hall doors","goal":"What is the latest time at the main door?","text":"What is the latest time at the main door? Clock strip: A helper must be inside by 12:15. The path from the main door takes seven minutes.","clue":"Trace the path backwards from the inside time.","choices":["12:08 at door","12:15 at door","12:22 at door"],"answer":"12:08 at door","ok_idx":0,"why_ok":"Seven minutes back from 12:15 is 12:08.","why_no":"Arriving at the door at 12:15 leaves the walk undone. 12:22 adds the walk after the deadline.","optionNotes":["Seven minutes back from 12:15 is 12:08.","Arriving at the door at 12:15 leaves the walk undone.","12:22 adds the walk after the deadline."],"source":[["Clock strip","A helper must be inside by 12:15. The path from the main door takes seven minutes.","t"]],"code":"Hall doors","sourceRows":[["Clock strip","A helper must be inside by 12:15. The path from the main door takes seven minutes.","t"]],"picture":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 116\" role=\"img\" aria-label=\"Hall doors · source records\"><title>Hall doors · source records<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"114\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Hall doors · source records<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Clock strip<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">A helper must be inside by 12:15. The path from the main door<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">takes seven minutes.<\/text><\/svg>"},{"name":"Sorting shift","goal":"Which is the latest arrival that fits?","text":"Which is the latest arrival that fits? Three slips: Arrival at the sorting yard must be by 08:35. Red bus arrives 08:30. Blue arrives 08:40. Grey arrives 08:20.","clue":"Put the yard time on the clock and compare each arrival.","choices":["Blue bus, 08:40","Red bus, 08:30","Grey bus, 08:20"],"answer":"Red bus, 08:30","ok_idx":1,"why_ok":"08:30 is the latest arrival before 08:35.","why_no":"08:40 is five minutes after the yard deadline. 08:20 fits but an arrival ten minutes later still fits.","optionNotes":["08:40 is five minutes after the yard deadline.","08:30 is the latest arrival before 08:35.","08:20 fits but an arrival ten minutes later still fits."],"source":[["Three slips","Arrival at the sorting yard must be by 08:35. Red bus arrives 08:30. Blue arrives 08:40. Grey arrives 08:20.","t"]],"code":"Sorting shift","sourceRows":[["Three slips","Arrival at the sorting yard must be by 08:35. Red bus arrives 08:30. Blue arrives 08:40. Grey arrives 08:20.","t"]],"picture":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 116\" role=\"img\" aria-label=\"Sorting shift · source records\"><title>Sorting shift · source records<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"114\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Sorting shift · source records<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Three slips<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">Arrival at the sorting yard must be by 08:35. Red bus arrives<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">08:30. Blue arrives 08:40. Grey arrives 08:20.<\/text><\/svg>"}],"wd2":[{"name":"Tram notice","goal":"Which new stop time goes in the update?","text":"Which new stop time goes in the update? Service update: A tram was due at the counter stop at 10:18. The notice adds eight minutes. The counter is beside the stop.","clue":"A delay moves the minute hand forwards.","choices":["10:10 at stop","10:18 at stop","10:26 at stop"],"answer":"10:26 at stop","ok_idx":2,"why_ok":"Eight minutes after 10:18 is 10:26.","why_no":"10:10 moves the clock back eight minutes. 10:18 is the time before the notice.","optionNotes":["10:10 moves the clock back eight minutes.","10:18 is the time before the notice.","Eight minutes after 10:18 is 10:26."],"source":[["Service update","A tram was due at the counter stop at 10:18. The notice adds eight minutes. The counter is beside the stop.","t"]],"code":"Tram notice","sourceRows":[["Service update","A tram was due at the counter stop at 10:18. The notice adds eight minutes. The counter is beside the stop.","t"]],"fixed_line":"Eight minutes after 10:18 is 10:26.","picture":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 116\" role=\"img\" aria-label=\"Tram notice · source records\"><title>Tram notice · source records<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"114\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Tram notice · source records<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Service update<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">A tram was due at the counter stop at 10:18. The notice adds<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">eight minutes. The counter is beside the stop.<\/text><\/svg>"},{"name":"Shut gate","goal":"What should the worker do first?","text":"What should the worker do first? Depot notice: The usual gate is shut. A staffed office is beside it. The side gate has no public entry sign or route notice.","clue":"Look for a person who can confirm an allowed route.","choices":["Ask office staff","Try the side gate","Wait by the side gate"],"answer":"Ask office staff","ok_idx":0,"why_ok":"The staffed office can check the closure and confirm the next step.","why_no":"There is no notice giving access at the side gate. Waiting by that gate leaves the change unverified.","optionNotes":["The staffed office can check the closure and confirm the next step.","There is no notice giving access at the side gate.","Waiting by that gate leaves the change unverified."],"source":[["Depot notice","The usual gate is shut. A staffed office is beside it. The side gate has no public entry sign or route notice.","t"]],"code":"Shut gate","sourceRows":[["Depot notice","The usual gate is shut. A staffed office is beside it. The side gate has no public entry sign or route notice.","t"]],"fixed_line":"The staffed office can check the closure and confirm the next step.","picture":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 116\" role=\"img\" aria-label=\"Shut gate · source records\"><title>Shut gate · source records<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"114\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Shut gate · source records<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Depot notice<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The usual gate is shut. A staffed office is beside it. The side<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">gate has no public entry sign or route notice.<\/text><\/svg>"}],"chkScans":[{"label":"Shift","note":"The linen counter shift starts at 13:30.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 96\" role=\"img\" aria-label=\"Shift\"><title>Shift<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"94\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Shift<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"51\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Shift<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The linen counter shift starts at 13:30.<\/text><\/svg>"},{"label":"To the building","note":"The outside journey takes 12 minutes.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 96\" role=\"img\" aria-label=\"To the building\"><title>To the building<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"94\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">To the building<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"51\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">To the building<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The outside journey takes 12 minutes.<\/text><\/svg>"},{"label":"To the counter","note":"It takes 3 more minutes inside.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 96\" role=\"img\" aria-label=\"To the counter\"><title>To the counter<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"94\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">To the counter<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"51\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">To the counter<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">It takes 3 more minutes inside.<\/text><\/svg>"}],"deskRef":{"words":[["deadline","the time something must happen by"],["route","the way from one point to another"],["delay","extra waiting or travel time"]],"sources":["Shift card · B must be at the duty desk by 09:40. The meeting point is six minutes on foot from the staffed stop. Walk five minutes from the bus to the duty desk. Take a pass and the duty contact card.","Bus board · Leaves stop 09:20, reaches gate 09:44. Leaves stop 08:55, reaches gate 09:15. Leaves stop 09:10, reaches gate 09:30.","Change slip · After B reaches the staffed stop, the bus B picked is delayed by 12 minutes. Its arrival moves by 12 minutes too. The duty lead takes updates at work."],"analogy":"I start at the reporting desk because reaching the gate is only part of the trip. I move both walks back, then run them forward to see if the clock lands on 11:00."},"nextStep":{"feedback":[{"label":"Start at the desk","look":"The store cupboard opens at 11:00. I set the clock there first because that is where the helper must report.","next":"What must happen by 11:00?","edit":"Use the worked slip to check your answer.","fresh":"A map ends at the lift. The helper reports upstairs. What extra part needs timing?","expected":"The lift and the walk to the reporting point upstairs."},{"label":"Find the gate time","look":"I move back eight minutes for the walk from the gate. The gate must be reached by 10:52.","next":"Why stop at 10:52?","edit":"Use the worked slip to check your answer.","fresh":"A gate closes at 16:20. A walk from the sorting shed takes six minutes. When must the helper leave?","expected":"16:14 allows six minutes to the gate."},{"label":"Find the start","look":"The marked path to the gate takes 12 minutes. Another 12 minutes back puts the leaving hand at 10:40.","next":"What time does the helper leave the marked point?","edit":"Use the worked slip to check your answer.","fresh":"A pickup moves from 10:50 to 11:02. How long is the delay?","expected":"Twelve minutes: ten to the hour and two more."},{"label":"Run it forward","look":"I trace 10:40 to 10:52 to 11:00. Both walks fit. If the path closes, the helper checks with the duty adult before setting off.","next":"How does the forward check end?","edit":"Use the worked slip to check your answer.","fresh":"A helper leaves at 12:32. The two walks take five and nine minutes. Can they reach a 12:45 start?","expected":"No. They reach it at 12:46, one minute late."}],"plus":{"before":"A shift begins at 13:25. A bus reaches a gate at 13:17. The walk takes six minutes.","after":"The same bus reaches the same gate. A signed diversion adds four minutes to the walk.","question":"Does the same bus still fit? Show what changes on the clock.","expected":"First arrival 13:23, two minutes spare. After the diversion the desk time is 13:27, two minutes late."}}}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"CAREERS_BUILD_S1_W02","title":"Get to work on time","world":"Wrennotch duty desk","subject":"Careers","pathway":"BASE","slot":"Date: ____ · Next","lo":"I can work back from a shift to find when to leave.","sc":["I can find a bus and a time to leave. Both walks fit.","I can show where to wait and gave work my new arrival time."],"rule":"Choose the service → Set the leaving clock → Deal with the delay","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[1,2],"7":[2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"Start at the desk","caption":"The store cupboard opens at 11:00. I set the clock there first because that is where the helper must report.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 159\" role=\"img\" aria-label=\"The store cupboard shift · Start at the desk\"><title>The store cupboard shift · Start at the desk<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"157\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"23\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#19383e\">The store cupboard shift<\/text><circle cx=\"81\" cy=\"80\" r=\"48\" fill=\"#fffdf3\" stroke=\"#344f54\" stroke-width=\"2\"/><path d=\"M81.0 38.0 L81.0 34.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M102.0 43.6 L104.0 40.2\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M117.4 59.0 L120.8 57.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M123.0 80.0 L127.0 80.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M117.4 101.0 L120.8 103.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M102.0 116.4 L104.0 119.8\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M81.0 122.0 L81.0 126.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M60.0 116.4 L58.0 119.8\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M44.6 101.0 L41.2 103.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M39.0 80.0 L35.0 80.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M44.6 59.0 L41.2 57.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M60.0 43.6 L58.0 40.2\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M81 80 L68.5 58.35\" fill=\"none\" stroke=\"#32444a\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M81 80 L81.0 42.0\" fill=\"none\" stroke=\"#227b72\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"81\" cy=\"80\" r=\"3\" fill=\"#384f54\" stroke=\"#344f54\" stroke-width=\"2\"/><text x=\"24\" y=\"149\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#19383e\">11:00<\/text><text x=\"202\" y=\"55\" font-family=\"Arial,sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#19383e\">Start at the desk<\/text><text x=\"202\" y=\"86\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"400\" fill=\"#19383e\">Report 11:00 / gate to desk 8 min<\/text><\/svg>","rsteps":[0]},{"title":"Find the gate time","caption":"I move back eight minutes for the walk from the gate. The gate must be reached by 10:52.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 159\" role=\"img\" aria-label=\"The store cupboard shift · Find the gate time\"><title>The store cupboard shift · Find the gate time<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"157\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"23\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#19383e\">The store cupboard shift<\/text><circle cx=\"81\" cy=\"80\" r=\"48\" fill=\"#fffdf3\" stroke=\"#344f54\" stroke-width=\"2\"/><path d=\"M81.0 38.0 L81.0 34.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M102.0 43.6 L104.0 40.2\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M117.4 59.0 L120.8 57.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M123.0 80.0 L127.0 80.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M117.4 101.0 L120.8 103.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M102.0 116.4 L104.0 119.8\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M81.0 122.0 L81.0 126.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M60.0 116.4 L58.0 119.8\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M44.6 101.0 L41.2 103.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M39.0 80.0 L35.0 80.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M44.6 59.0 L41.2 57.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M60.0 43.6 L58.0 40.2\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M81 80 L67.02 59.27\" fill=\"none\" stroke=\"#32444a\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M81 80 L52.76 54.57\" fill=\"none\" stroke=\"#227b72\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"81\" cy=\"80\" r=\"3\" fill=\"#384f54\" stroke=\"#344f54\" stroke-width=\"2\"/><text x=\"24\" y=\"149\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#19383e\">10:52<\/text><text x=\"202\" y=\"55\" font-family=\"Arial,sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#19383e\">Find the gate time<\/text><text x=\"202\" y=\"86\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"400\" fill=\"#19383e\">11:00 less 8 min = 10:52<\/text><\/svg>","rsteps":[1]},{"title":"Find the start","caption":"The marked path to the gate takes 12 minutes. Another 12 minutes back puts the leaving hand at 10:40.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 159\" role=\"img\" aria-label=\"The store cupboard shift · Find the start\"><title>The store cupboard shift · Find the start<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"157\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"23\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#19383e\">The store cupboard shift<\/text><circle cx=\"81\" cy=\"80\" r=\"48\" fill=\"#fffdf3\" stroke=\"#344f54\" stroke-width=\"2\"/><path d=\"M81.0 38.0 L81.0 34.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M102.0 43.6 L104.0 40.2\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M117.4 59.0 L120.8 57.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M123.0 80.0 L127.0 80.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M117.4 101.0 L120.8 103.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M102.0 116.4 L104.0 119.8\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M81.0 122.0 L81.0 126.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M60.0 116.4 L58.0 119.8\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M44.6 101.0 L41.2 103.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M39.0 80.0 L35.0 80.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M44.6 59.0 L41.2 57.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M60.0 43.6 L58.0 40.2\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M81 80 L64.93 60.85\" fill=\"none\" stroke=\"#32444a\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M81 80 L48.09 99.0\" fill=\"none\" stroke=\"#227b72\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"81\" cy=\"80\" r=\"3\" fill=\"#384f54\" stroke=\"#344f54\" stroke-width=\"2\"/><text x=\"24\" y=\"149\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#19383e\">10:40<\/text><text x=\"202\" y=\"55\" font-family=\"Arial,sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#19383e\">Find the start<\/text><text x=\"202\" y=\"86\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"400\" fill=\"#19383e\">10:52 less 12 min = 10:40<\/text><\/svg>","rsteps":[2]},{"title":"Run it forward","caption":"I trace 10:40 to 10:52 to 11:00. Both walks fit. If the path closes, the helper checks with the duty adult before setting off.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 159\" role=\"img\" aria-label=\"The store cupboard shift · Run it forward\"><title>The store cupboard shift · Run it forward<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"157\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"23\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#19383e\">The store cupboard shift<\/text><circle cx=\"81\" cy=\"80\" r=\"48\" fill=\"#fffdf3\" stroke=\"#344f54\" stroke-width=\"2\"/><path d=\"M81.0 38.0 L81.0 34.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M102.0 43.6 L104.0 40.2\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M117.4 59.0 L120.8 57.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M123.0 80.0 L127.0 80.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M117.4 101.0 L120.8 103.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M102.0 116.4 L104.0 119.8\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M81.0 122.0 L81.0 126.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M60.0 116.4 L58.0 119.8\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M44.6 101.0 L41.2 103.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M39.0 80.0 L35.0 80.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M44.6 59.0 L41.2 57.0\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M60.0 43.6 L58.0 40.2\" fill=\"none\" stroke=\"#395559\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M81 80 L68.5 58.35\" fill=\"none\" stroke=\"#32444a\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M81 80 L81.0 42.0\" fill=\"none\" stroke=\"#227b72\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"81\" cy=\"80\" r=\"3\" fill=\"#384f54\" stroke=\"#344f54\" stroke-width=\"2\"/><text x=\"24\" y=\"149\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#19383e\">11:00<\/text><text x=\"202\" y=\"55\" font-family=\"Arial,sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#19383e\">Run it forward<\/text><text x=\"202\" y=\"86\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"400\" fill=\"#19383e\">10:40 point / 10:52 gate / 11:00 desk<\/text><\/svg>","rsteps":[2]}],"deskRef":{"words":[["deadline","the time something must happen by"],["route","the way from one point to another"],["delay","extra waiting or travel time"]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"I start at the reporting desk because reaching the gate is only part of the trip. I move both walks back, then run them forward to see if the clock lands on 11:00."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["Choose the service","Set the leaving clock","Deal with the delay"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -1016,7 +815,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1082,48 +881,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all (4 min)' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1152,35 +909,6 @@ document.addEventListener('click', e => {
     return;
   }
 });
-
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
 
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
@@ -1213,76 +941,6 @@ $('idoRevStep').addEventListener('click', () => {
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
   wos.forEach(w => w.classList.toggle('shown', !all));
-});
-
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
 });
 
 // ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
@@ -1353,96 +1011,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Make ONE edit on the same page in your usual way.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all (4 min)';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1455,81 +1081,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function(){
- const d=JSON.parse(document.getElementById('aaa-cfg').textContent);
- function show(g,i){const box=document.getElementById(g+'Svg');if(box&&d[g][i])box.innerHTML=d[g][i].picture;}
- window.__aaaOnWeDoSolve=function(g,i){show(g,Number(i));};
- window.__aaaOnFix=function(g,i){show(g,Number(i));};
- window.__aaaOnReset=function(){show('wd1',0);show('wd2',0);};
- document.addEventListener('click',function(event){
- const record=event.target.closest('[data-w3-record]');
- if(record){const v=record.dataset.w3Record.split('-');show(v[0],Number(v[1]));}
- const b=event.target.closest('button[data-wdg][data-wdi][data-wdo]');
- if(!b)return;
- const g=b.dataset.wdg,i=Number(b.dataset.wdi),j=Number(b.dataset.wdo),p=d[g][i],f=document.getElementById('fb-'+g+'-'+i);
- show(g,i);if(j!==p.ok_idx&&f)f.textContent=p.optionNotes[j];
- });
- window.addEventListener('beforeprint',function(){document.querySelectorAll('.ld-sheet').forEach(function(s){let top=s.querySelector('.ld-topline');if(top)top.textContent=d.title;let hdr=s.querySelector('h1');if(hdr&&s.classList.contains('ld-taskpage'))hdr.textContent='My task';});});
-})();
-
-(function(){
- const cfg=JSON.parse(document.getElementById('aaa-cfg').textContent);
-
- function clean(root){
-   if(!root)return;
-   const rx=/\b(Supported|Guided|Independent|Aspire)\b/g;
-   const changes={Supported:'◆',Guided:'▲',Independent:'▲',Aspire:'★'};
-   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
-   while(walker.nextNode())nodes.push(walker.currentNode);
-   nodes.forEach(n=>{
-     if(n.parentElement.closest('script,style,.staff-only'))return;
-     let v=n.nodeValue;
-     v=v.replace(/2 · Independent starter/g,'2 · Starter').replace(/\[  \] I \(Independent\)    \[  \] Hint    \[  \] WS \(Worked with support\)/g,'[  ] On my own    [  ] With help    [  ] I chose    |    [  ] This is my own work').replace(rx,m=>changes[m]).replace(/CAREERS_BUILD_S1_W[0-9]+/g,cfg.title).replace(/\bBUILD\b/g,'').replace(/✓ Repaired wording:/g,'Reason:');
-     if(v!==n.nodeValue)n.nodeValue=v;
-   });
- }
- const holder=document.getElementById('ldPrint');
- for(const holderId of ['ldPrint','ldProfileNote','ldPackSummary']){
-    const node=document.getElementById(holderId);
-    if(node)new MutationObserver(()=>clean(node)).observe(node,{childList:true,subtree:true});
- }
- window.addEventListener('beforeprint',()=>clean(holder));
- const last=document.querySelector('[data-idopanel="3"]'),step=cfg.idoSteps[3];
- function update(){
-   if(!last.classList.contains('on'))return;
-   const yes=last.querySelector('.wo').classList.contains('shown');
-   last.querySelector('[data-worked-last]').hidden=!yes;
-   document.getElementById('idoVisCap').textContent=yes?step.caption:last.dataset.pause;
-   const fig=document.getElementById('idoSvg');
-   fig.innerHTML=yes?step.svg:cfg.idoSteps[2].svg;
-   document.getElementById('idoVisTitle').textContent=yes?step.title:'Use the previous step';
- }
- document.querySelectorAll('[data-idotab]').forEach(b=>b.addEventListener('click',update));
- new MutationObserver(update).observe(last.querySelector('.wo'),{attributes:true,attributeFilter:['class']});
- document.addEventListener('click',function(e){
-    const b=e.target.closest('.wd-fix-btn');if(b){const box=document.getElementById('fix-'+b.dataset.wdg+'-'+b.dataset.wdi);if(box)box.textContent='Reason: '+cfg[b.dataset.wdg][Number(b.dataset.wdi)].fixed_line;}
- });
-})();
-</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1564,7 +1119,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1681,160 +1236,4 @@ setInterval(pace, 15000);
 stageChanged();
 window.addEventListener('load', function(){ later(); });
 })();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
-})();
-</script><dialog class="noprint" id="minute" aria-labelledby="mqask" data-mode="order" data-detail="How much spare time is there between arriving and starting?">
-<div class="mqback"><strong><small>First minute</small><span>Get to work on time</span></strong><button type="button" id="mqclose">Open board →</button></div>
-<div class="mqbody">
-<div class="mqleft"><svg viewBox="0 0 230 164" aria-hidden="true" stroke="#153c4b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="114" cy="146" rx="94" ry="9" fill="#bddccd" stroke="none"/><rect x="83" y="30" width="56" height="54" rx="10" fill="none" stroke-width="10"/><rect x="33" y="55" width="161" height="86" rx="12" fill="#4cae97"/><path d="M34 90l76 16 85-16V61q-1-9-12-9H45q-12 0-11 12z" fill="#fffdf3"/><rect x="101" y="92" rx="4" width="22" height="24" fill="#ffcb69"/><circle cx="179" cy="54" r="26" fill="#ffcb69"/><path d="M165 55l10 9 17-21" fill="none" stroke-width="5"/></svg><small>Careers · Week 2</small><strong>One step at a time</strong><p>Use the screen or jot the steps in your book.</p></div>
-<div class="mqwork"><div class="mqkind">Tap the steps in order</div><h2 tabindex="-1" autofocus id="mqask">A shift starts at 10. Put the journey in time order.</h2>
-<div class="mqoptions"><button type="button" class="mqoption" data-slot="0" aria-pressed="false"><span class="mqletter" aria-hidden="true">·</span><span>Leave at 09:20</span></button><button type="button" class="mqoption" data-slot="2" aria-pressed="false"><span class="mqletter" aria-hidden="true">·</span><span>Start at 10:00</span></button><button type="button" class="mqoption" data-slot="1" aria-pressed="false"><span class="mqletter" aria-hidden="true">·</span><span>Arrive at 09:50</span></button></div>
-<p hidden class="mqhint" id="mqhint">Look at the hour before comparing the minutes.</p><p role="status" aria-live="polite" class="mqfeed" id="mqfeed" hidden></p>
-<div class="mqcontrols"><button type="button" id="mqclue" aria-expanded="false" aria-controls="mqhint">Clue</button><button type="button" id="mqundo" >Undo</button><button type="button" id="mqagain" >Start again</button><button type="button" class="mqnext" id="mqnext">Open board →</button></div>
-</div></div></dialog>
-<script>(function () {
-'use strict';
-const el = id => document.getElementById(id);
-const dialog = el('minute');
-if (!dialog || typeof dialog.showModal !== 'function') {
-  el('mstart').hidden=true;
-  el('mtools').hidden=true;
-  el('mqbar').classList.remove('mcollapsed');
-  return;
-}
-const mode = dialog.dataset.mode;
-const buttons = Array.from(dialog.querySelectorAll('.mqoption'));
-const feed = el('mqfeed'), hint = el('mqhint'), clue=el('mqclue'), undo=el('mqundo'), next=el('mqnext');
-const again=el('mqagain');
-const selected=[];
-const label = b => b.querySelector('.mqletter');
-const done = dialog.dataset.detail;
-const mark = (b,on) => b.setAttribute('aria-pressed',String(on));
-function reveal(node) {
- if (node.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom-10) node.scrollIntoView({block:'nearest'});
-}
-function say(text, retry){
- feed.hidden=!text;
- feed.dataset.ask=retry?'yes':'no';
- feed.textContent=text;
- if(text)reveal(feed);
-}
-function sequence(){
- buttons.forEach((b)=>{
-   const i=selected.indexOf(b);
-   label(b).textContent= i===-1?'·':String(i+1);
-   mark(b,i!==-1);
-   b.setAttribute('aria-label',(i===-1?'Choose ':('Step '+(i+1)+'. '))+b.lastElementChild.textContent);
- });
- undo.disabled=selected.length===0;
- if(selected.length===buttons.length){
-   const correct=selected.every((b,i)=>Number(b.dataset.slot)===i);
-   if(correct){
-    const focused=document.activeElement;
-    selected.forEach(b=>b.parentElement.append(b));
-    if(buttons.includes(focused))focused.focus({preventScroll:true});
-    say(done);
-   }
-   else {
-    const same = selected.findIndex((b,i)=>Number(b.dataset.slot)!==i);
-    say((same>0?'Keep the first step. Check what comes next. ':'Look again at which step comes first. ')+hint.textContent+' Undo a step or start again.',true);
-   }
- } else { say(''); }
-}
-function toggleClue(on) {
- hint.hidden=!on; clue.setAttribute('aria-expanded',String(on));
- clue.textContent=on?'Hide clue':'Clue';
- if(on)reveal(hint);
-}
-function clear() {
- selected.length=0;
- toggleClue(false);
- if(mode==='order'){buttons.forEach(b=>b.parentElement.append(b));sequence();}
- else { buttons.forEach(b=>mark(b,false)); say(''); }
- if(mode==='do')next.textContent='Check my idea';
-}
-function open(){
- if(dialog.open)return;
- clear();dialog.showModal();dialog.scrollTop=0;
-}
-el('mstart').onclick=open;
-el('mqclose').onclick=()=>dialog.close();
-dialog.addEventListener('close',()=>{clear();});
-dialog.addEventListener('keydown',e=>e.stopPropagation());
-clue.onclick=()=>toggleClue(hint.hidden);
-buttons.forEach(b=>{
- b.onclick=function(){
-   if(mode==='order'){
-    if(selected.includes(b))selected.splice(selected.indexOf(b));
-    else selected.push(b);
-    sequence();
-   } else {
-    buttons.forEach(x=>mark(x,x===b));
-    if(mode==='both' || b.dataset.slot===mode)say(done);
-    else {toggleClue(false);say(hint.textContent+' Take another look.',true);}
-   }
- };
-});
-undo.onclick=()=>{selected.pop();sequence();};
-again.onclick=()=>{clear();buttons[0]?.focus({preventScroll:true});dialog.scrollTop=0;};
-next.onclick=()=>{
- if(mode==='do' && feed.hidden) {say(done);next.textContent='Open board →';reveal(next);return;}
- dialog.close();
-};
-el('mtools').onclick=()=>{
- const off=el('mqbar').classList.toggle('mcollapsed');
- el('mtools').setAttribute('aria-expanded',String(!off));
- el('mtools').textContent=off?'Tools':'Hide tools';
-};
-el('clearAll')?.addEventListener('click',clear);
-if(location.hash==='#first-minute')open();
-})();</script>
-</body></html>
+</script></body></html>

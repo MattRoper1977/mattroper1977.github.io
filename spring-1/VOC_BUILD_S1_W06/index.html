@@ -611,7 +611,40 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 }
 @media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
 @media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
-@media print{#minute,.mtools,.mstart{display:none!important}}</style></head>
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -621,18 +654,16 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <span class="ttl">Our team and my part</span>
     <span class="meta">Vocational · BASE · Spring 1 · Week 6</span>
   </div>
-  <button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
   <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
   <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Type on this display">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Public lesson setup and where to find the full notes privately">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -669,180 +700,31 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <button><span>7 · Check</span><small>33–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
 <div id="goalline"><b>Goal</b>Reflect on how our team worked using actual Week 2 or Week 3 records, linking my part and help used to a clue and planning one next step.</div>
-<div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>Reflect on how our team worked using actual Week 2 or Week 3 records, linking my part and help used to a clue and planning one next step.</span></label><label><input type="checkbox" data-sc="1"><span>I can show my part in the team and what help I had.</span></label><label><input type="checkbox" data-sc="2"><span>I can use a real clue and agree one next step and a date.</span></label></div></div>
+<div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>I can show my part in the team and what help I had.</span></label><label><input type="checkbox" data-sc="2"><span>I can use a real clue and agree one next step and a date.</span></label></div></div>
 <div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board"><span class="rr-tag">Board rule</span><div class="rr-steps"><span class="rr-step" data-rstep="0">Locate W2/W3 record (keep old dates &amp; gaps)</span> → <span class="rr-step" data-rstep="1">Show MY part &amp; record clue</span> → <span class="rr-step" data-rstep="2">Plan 1 next step &amp; help</span> → <span class="rr-step" data-rstep="3">Log feedback reply separately</span></div></div>
 <main class="deck">
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive: Gathering Weeks 1–5 work &amp; spotting team weeks</h1>
-      <span class="pill">0–5 min · silent · on your own</span>
-      <span class="pill muted">📄 Your card · Arrival</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">Clues &amp; bridge</button>
-      <button class="mini-btn gold" id="arrPlusBtn">+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Calm start:</b> Calm assessing review: usual aid and pauses welcome; we review existing Weeks 1–5 work with zero new practical tasks.</span>
-    <span class="pill ok">Fictional cases · volunteers only</span>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Team Evidence Review Desk · Five-Week Index &amp; Rules</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg viewBox="0 0 620 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five-week work folder audit highlighting Week 2 shared tray and Week 3 checking turn alongside code, date, and gap tags">
-  <rect width="620" height="260" rx="12" fill="#f6f5f2"/>
-  <rect x="16" y="16" width="588" height="228" rx="10" fill="#ffffff" stroke="#d5cec2" stroke-width="2"/>
-  <text x="32" y="42" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#5c3a21">TEAM EVIDENCE REVIEW DESK · FIVE-WEEK AUDIT &amp; TEAM RECORDS</text>
-  <g transform="translate(32,56)">
-    <rect width="276" height="168" rx="8" fill="#fcf7f0" stroke="#c4a282" stroke-width="1.8"/>
-    <text x="14" y="24" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#5c3a21">Weeks 1 to 5 Work Index</text>
-    <text x="14" y="48" font-family="system-ui,sans-serif" font-size="11.3" fill="#4f4339">W1: Choice, reason &amp; trial (own focus)</text>
-    <rect x="10" y="57" width="256" height="44" rx="5" fill="#e8f4ec" stroke="#2d6a4f" stroke-width="1.6"/>
-    <text x="16" y="75" font-family="system-ui,sans-serif" font-size="11.5" font-weight="800" fill="#1d5c3b">W2: Shared tray — my part &amp; joint check</text>
-    <text x="16" y="93" font-family="system-ui,sans-serif" font-size="11.5" font-weight="800" fill="#1d5c3b">W3: Shared checking turn &amp; handover</text>
-    <text x="14" y="120" font-family="system-ui,sans-serif" font-size="11.3" fill="#4f4339">W4: Plan &amp; flat-space check (own focus)</text>
-    <text x="14" y="140" font-family="system-ui,sans-serif" font-size="11.3" fill="#4f4339">W5: Ready sign &amp; 4-step log (own focus)</text>
-    <text x="14" y="159" font-family="system-ui,sans-serif" font-size="10.8" font-weight="700" fill="#8b2e16">Review existing records only — no new task!</text>
-  </g>
-  <g transform="translate(322,56)">
-    <rect width="266" height="168" rx="8" fill="#f3f6fa" stroke="#8da3ba" stroke-width="1.8"/>
-    <text x="14" y="24" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#234567">Truthful Review Checks</text>
-    <text x="14" y="52" font-family="system-ui,sans-serif" font-size="11.6" fill="#1f2d3a">• Check code, original date &amp; storage</text>
-    <text x="14" y="76" font-family="system-ui,sans-serif" font-size="11.6" fill="#1f2d3a">• Point to clue showing YOUR part</text>
-    <text x="14" y="100" font-family="system-ui,sans-serif" font-size="11.6" fill="#1f2d3a">• Note earlier help vs today's help</text>
-    <text x="14" y="124" font-family="system-ui,sans-serif" font-size="11.6" fill="#8b2e16">• Missing record? Keep the gap clear!</text>
-    <text x="14" y="150" font-family="system-ui,sans-serif" font-size="11.3" font-weight="700" fill="#234567">Keep 1st reply apart from later feedback</text>
-  </g>
-</svg></div>
-        <div class="canvas-bar"><span>Check which weeks hold team records and how dates/gaps work, then answer 3 Arrival recalls.</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top">
-            <h3>Missed last lesson?</h3>
-            <button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button>
-          </div>
-          <ul><li>Ask an adult for your short-sequence card.</li></ul>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Sit down calmly and open your book or allocated card (or Type pad).</li><li class="dim">Answer the 3 recall questions on your own.</li><li class="dim">Try the Lead-in. Missed last session? Use your short-sequence card.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">Across Weeks 1 to 5, which two weeks focused on working with a partner or in a shared team role?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Look at the green highlighted rows in the five-week work list: shared tray and checking turn.</div><div class="ans">✓ Week 2 (shared work-tray task) and Week 3 (shared checking turn and handover).</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">Why should you keep the original date on earlier work separate from today&#x27;s review date?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Think about knowing when the original task happened versus today&#x27;s review.</div><div class="ans">✓ So everyone can see when the real task happened versus when today&#x27;s review took place.</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">If an earlier worksheet is missing from your folder today, should you invent it or mark a clear gap?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Remember: honest gaps can be followed up later, whereas invented sheets break trust.</div><div class="ans">✓ Mark it honestly as a missing gap (and note any memory as recollection until checked) — never invent backdated work.</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">Why doesn&#x27;t a finished shared team tray by itself prove which part each person in the team did?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Method bridge:</b> Think about whether a finished tray on a shelf tells you who placed items, who checked, or what prompts helped.</div><div class="ans">✓ A shared tray shows the finished group item, not which part each person did or what help each person used.</div></div>
-      <div class="book-frame"><b>✎ In your book (frame only)</b>1) Team records sit in Weeks ___ and ___. 2) Keep old task ___ apart from today&#x27;s review date. 3) Missing sheets stay marked as a ___.</div>
-      <div class="stretch-box" id="arrPlusBox"><b>+ Next Step+ early-finisher challenge:</b> Why is an index list of Weeks 1–5 helpful for finding your work, yet not a replacement for the actual stored sheets?</div>
-      <div class="late-tip">Joining now? Ask for the current step.</div>
-
-    </div>
-  </div>
-</section>
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter: Match Part, Record &amp; Gap before opening folders</h1>
-      <span class="pill">5–8 min · on your own · match the pair</span>
-      <span class="pill gold">🔗 Match the pair · Part, Record &amp; Gap</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare all 3</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Why this matters:</b> Lock in the exact meanings of Part, Record, and Gap so every claim stays clear.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Match the Pair · Part, Record &amp; Gap</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg viewBox="0 0 620 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Match the pair starter linking Record, Part, and Gap to their exact work-review meanings">
-  <rect width="620" height="260" rx="12" fill="#f6f5f2"/>
-  <text x="22" y="34" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#5c3a21">MATCH THE PAIR · THREE CORE WORK-REVIEW WORDS</text>
-  <g transform="translate(22,52)">
-    <rect width="178" height="118" rx="9" fill="#ffffff" stroke="#b8997a" stroke-width="2"/>
-    <text x="89" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#5c3a21">1 · Part</text>
-    <text x="89" y="64" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#2c2219">Match to exact</text>
-    <text x="89" y="84" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#2c2219">review meaning</text>
-  </g>
-  <g transform="translate(221,52)">
-    <rect width="178" height="118" rx="9" fill="#ffffff" stroke="#b8997a" stroke-width="2"/>
-    <text x="89" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#5c3a21">2 · Record</text>
-    <text x="89" y="64" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#2c2219">Match to exact</text>
-    <text x="89" y="84" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#2c2219">review meaning</text>
-  </g>
-  <g transform="translate(420,52)">
-    <rect width="178" height="118" rx="9" fill="#ffffff" stroke="#b8997a" stroke-width="2"/>
-    <text x="89" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#5c3a21">3 · Gap</text>
-    <text x="89" y="64" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#2c2219">Match to exact</text>
-    <text x="89" y="84" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#2c2219">review meaning</text>
-  </g>
-  <rect x="22" y="186" width="576" height="54" rx="8" fill="#f7efe6" stroke="#5c3a21" stroke-width="1.8"/>
-  <text x="38" y="218" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#3d2615">Which option pairs Part, Record, and Gap accurately before we open our own Week 2 or Week 3 folder?</text>
-</svg></div>
-      <div class="canvas-bar"><span>Match Part, Record, and Gap cleanly before opening your folder.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">Know first · key terms on screen</h3></div>
-        <ul><li><b>Team &amp; part:</b> Team = people working on one task; Part = the specific bit I did (shown by a record clue).</li><li><b>Record &amp; date:</b> Record = kept work/observation (code &amp; storage place); keep original date apart from review date.</li><li><b>Gap &amp; next step:</b> Gap = missing work/fact kept clear; Next step = one familiar action to try next with review date.</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the target item and the three candidate pairings silently.</li><li class="dim">On your own: write A, B or C for the matching pair and what links them.</li><li class="dim">Show your letter (or pass) when asked — then compare all 3.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Match the pair: Which option matches Part, Record, and Gap to their exact meanings for today&#x27;s five-week team review?</p>
-      <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>A ·</b> Part = work still missing · Record = a brand-new craft task today · Gap = the bit I did. <span class="wd-trap">Swaps Part &amp; Gap + invents task</span></div><div class="opt-why">✗ Swaps Part and Gap, and no new practical task is introduced today.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>B ·</b> Part = the bit I did · Record = words or work kept from a task · Gap = work or a fact still missing.</div><div class="opt-why">✓ Correct: Part is the bit I did, Record is kept work/words, and Gap is work or a fact still missing.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C ·</b> Part = everything my partner did · Record = guessing from memory alone · Gap = rubbing out old dates. <span class="wd-trap">Claims partner work &amp; erases dates</span></div><div class="opt-why">✗ Your reflection covers your own part, memory is checked against records, and original dates stay intact.</div></button></div>
-
-      <div class="book-frame">
-        <b>✎ In your book (board frames)</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">Gap frame</button>
-          <button data-tier="ind">Sentence starter</button>
-          <button data-tier="asp">Open prompt</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">Match ___ is right because Part is the bit I ___, Record is kept work, and Gap is still ___.</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>I chose Option ___ because ___.</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Confirm Option ___ and explain why keeping &#x27;Gap&#x27; distinct from &#x27;Record&#x27; matters in an assessing week.</div>
-      </div>
-      <div class="late-tip">↪ <b>Joining now?</b> Write the title, choose A, B or C on your own, and circle the deciding word.</div>
-
-    </div>
-  </div>
-</section>
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do: Walk through the 4-step truthful review protocol</h1>
       <span class="pill">8–13 min · teacher models → fade to you</span>
-      <span class="pill muted">📄 Pens down first</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal or cover</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
   <div class="bridge-bar">
-    <span><b>Faded model:</b> Review how to check codes, dates, clues, and gaps without pre-filling anyone&#x27;s personal reflection.</span>
+    <span><b>Faded model:</b> Review how to check codes, dates, clues, and gaps without pre-filling anyone's personal reflection.</span>
   </div>
   <div class="grid2">
     <div class="card">
@@ -850,11 +732,11 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
         <h2 id="idoVisTitle">Step 1 · Locate W2 or W3 team record</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-step review protocol for auditing Week 2 or Week 3 team evidence without pre-judging learner answers">
-  <rect width="620" height="250" rx="12" fill="#f6f5f2"/>
+      <div class="stage-canvas" id="idoSvg"><svg viewbox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-step review protocol for auditing Week 2 or Week 3 team evidence without pre-judging learner answers">
+  <rect width="620" height="250" rx="12" fill="#f6f5f2"></rect>
   <text x="22" y="34" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#5c3a21">REVIEW PROTOCOL · AUDIT, CLUE, GAPS &amp; NEXT STEP (STEP 1 OF 4)</text>
-  <rect x="20" y="54" width="136" height="84" rx="8" fill="#f7efe6" stroke="#5c3a21" stroke-width="2.5"/><text x="30" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#3d2615">1 · Locate</text><text x="30" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#5c4c3e">W2 or W3 code & date</text><rect x="166" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#cfc5b9" stroke-width="2.5"/><text x="176" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#3d2615">2 · Own Clue</text><text x="176" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#5c4c3e">What shows MY part?</text><rect x="312" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#cfc5b9" stroke-width="2.5"/><text x="322" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#3d2615">3 · Keep Gaps</text><text x="322" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#5c4c3e">Memory ≠ filed sheet</text><rect x="458" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#cfc5b9" stroke-width="2.5"/><text x="468" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#3d2615">4 · 1st vs Reply</text><text x="468" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#5c4c3e">Separate review lines</text>
-  <rect x="20" y="156" width="580" height="74" rx="9" fill="#ffffff" stroke="#5c3a21" stroke-width="2"/>
+  <rect x="20" y="54" width="136" height="84" rx="8" fill="#f7efe6" stroke="#5c3a21" stroke-width="2.5"></rect><text x="30" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#3d2615">1 · Locate</text><text x="30" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#5c4c3e">W2 or W3 code &amp; date</text><rect x="166" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#cfc5b9" stroke-width="2.5"></rect><text x="176" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#3d2615">2 · Own Clue</text><text x="176" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#5c4c3e">What shows MY part?</text><rect x="312" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#cfc5b9" stroke-width="2.5"></rect><text x="322" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#3d2615">3 · Keep Gaps</text><text x="322" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#5c4c3e">Memory ≠ filed sheet</text><rect x="458" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#cfc5b9" stroke-width="2.5"></rect><text x="468" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#3d2615">4 · 1st vs Reply</text><text x="468" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#5c4c3e">Separate review lines</text>
+  <rect x="20" y="156" width="580" height="74" rx="9" fill="#ffffff" stroke="#5c3a21" stroke-width="2"></rect>
   <text x="36" y="183" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#5c3a21">Protocol check:</text>
   <text x="36" y="208" font-family="system-ui,sans-serif" font-size="12.1" fill="#24190f">Check process (no pre-filled answer!): Locate my Week 2 tray or Week 3 checking record; log code, original date, and folder spot.</text>
 </svg></div>
@@ -863,45 +745,18 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Watch the worked steps — spot the deciding clue on screen.</li><li class="dim">Tell your partner the faded box before it is revealed.</li><li class="dim">Try the final faded check privately before tapping reveal.</li></ol>
-      </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Locate</button><button class="tab-btn" data-idotab="1">2 · Own clue</button><button class="tab-btn" data-idotab="2">3 · Keep gaps</button><button class="tab-btn" data-idotab="3">4 · Next step</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 1 · Locate a Week 2 or Week 3 team record</p><p style="margin:0 0 7px;">Weeks 2 and 3 hold our team-work tasks; Weeks 1, 4, and 5 hold their own individual task focus.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Look for Week 2 (shared tray part &amp; joint check) or Week 3 (checking turn &amp; handover).</li><li>Note the work code, the original day it was done, and where it is stored.</li></ul><div class="wo"><span class="wl">Confidentiality rule:</span><span class="wp">Tap or write with pen…</span><span class="wa">Use your own records only and generic &#x27;my partner&#x27; wording.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Do not pre-fill answers before keeping the learner&#x27;s first reply!</div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 2 · Link my part &amp; help to a record clue</p><p style="margin:0 0 7px;">Ask: &#x27;Which part of this record shows what I did?&#x27;</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Show or say your own part AND the help you used during that earlier task.</li><li>Point to a clue on the sheet and say what helped our team or could change.</li></ul><div class="wo"><span class="wl">Help boundary:</span><span class="wp">Tap or write with pen…</span><span class="wa">Keep earlier task help separate from today&#x27;s reading, scribing, or cues.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> No forced positive answer is needed — honest change ideas count!</div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 3 · Keep missing work &amp; memories truthful</p><p style="margin:0 0 7px;">Never invent missing work or claim a whole shared product.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>A finished shared tray alone does not prove either person&#x27;s contribution.</li><li>If a sheet is missing, mark memory as recollection, keep the gap clear, and plan a file check.</li></ul><div class="wo"><span class="wl">Assessing boundary:</span><span class="wp">Tap or write with pen…</span><span class="wa">Zero new practical making or sorting tasks are introduced today.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> An audit list indexes where work lives; keep actual stored sheets.</div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 4 · Build a next-step plan &amp; separate reply</p><p style="margin:0 0 7px;">Keep your initial reflection intact, then log your feedback reply separately.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Choose one familiar next step for team work, the help you need, and a review date.</li><li>After one specific feedback point, record your new reply on the separate second section.</li></ul><div class="wo"><span class="wl">Final 4 checks:</span><span class="wp">Tap or write with pen…</span><span class="wa">Findable work · clear old date · clear part/help · clear next step &amp; review date.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Pointing, speech, drawing, writing, usual aid, and pauses all welcome.</div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 1 · Locate a Week 2 or Week 3 team record</p><p style="margin:0 0 7px;">Weeks 2 and 3 hold our team-work tasks; Weeks 1, 4, and 5 hold their own individual task focus.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Look for Week 2 (shared tray part &amp; joint check) or Week 3 (checking turn &amp; handover).</li><li>Note the work code, the original day it was done, and where it is stored.</li></ul><div class="wo"><span class="wl">Confidentiality rule:</span><span class="wp">Teacher model</span><span class="wa">Use your own records only and generic 'my partner' wording.</span></div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 2 · Link my part &amp; help to a record clue</p><p style="margin:0 0 7px;">Ask: 'Which part of this record shows what I did?'</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Show or say your own part AND the help you used during that earlier task.</li><li>Point to a clue on the sheet and say what helped our team or could change.</li></ul><div class="wo"><span class="wl">Help boundary:</span><span class="wp">Teacher model</span><span class="wa">Keep earlier task help separate from today's reading, scribing, or cues.</span></div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 3 · Keep missing work &amp; memories truthful</p><p style="margin:0 0 7px;">Never invent missing work or claim a whole shared product.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>A finished shared tray alone does not prove either person's contribution.</li><li>If a sheet is missing, mark memory as recollection, keep the gap clear, and plan a file check.</li></ul><div class="wo"><span class="wl">Assessing boundary:</span><span class="wp">Teacher model</span><span class="wa">Zero new practical making or sorting tasks are introduced today.</span></div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 4 · Build a next-step plan &amp; separate reply</p><p style="margin:0 0 7px;">Keep your initial reflection intact, then log your feedback reply separately.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Choose one familiar next step for team work, the help you need, and a review date.</li><li>After one specific feedback point, record your new reply on the separate second section.</li></ul><div class="wo"><span class="wl">Final 4 checks:</span><span class="wp">Teacher model</span><span class="wa">Findable work · clear old date · clear part/help · clear next step &amp; review date.</span></div></div></div>
 
     </div>
   </div>
 </section>
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do: Sort verified contribution records from gaps</h1>
-      <span class="pill">13–17 min · together · sort into two groups</span>
-      <span class="pill gold">🗂 Sort into two groups · verified vs gap</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Practice together:</b> Separate a verified dated contribution record from an unmarked shared tray or missing sheet.</span>
-    <span class="pill ok" id="wd1Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Sort Into Two Groups · Verified Own Record vs Gap</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg viewBox="0 0 620 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sort three archive items into Verified Individual Team Evidence versus Gap or Insufficient Alone">
-  <rect width="620" height="260" rx="12" fill="#f6f5f2"/>
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · 13–17 min</div><h1>Use this example with We do on your card</h1><div class="source-panel" data-source="0"><svg viewbox="0 0 620 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sort three archive items into Verified Individual Team Evidence versus Gap or Insufficient Alone">
+  <rect width="620" height="260" rx="12" fill="#f6f5f2"></rect>
   <text x="22" y="34" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#5c3a21">WE DO · SORT INTO TWO GROUPS: VERIFIED OWN RECORD VS GAP / INSUFFICIENT</text>
   <g transform="translate(20,50)">
-    <rect id="voc6-box-A" width="180" height="186" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/>
+    <rect id="voc6-box-A" width="180" height="186" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"></rect>
     <text x="14" y="26" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#3d2615">Sample Item A</text>
     <text x="14" y="54" font-family="system-ui,sans-serif" font-size="12" fill="#2c2219">Dated Week 3 sheet</text>
     <text x="14" y="74" font-family="system-ui,sans-serif" font-size="12" fill="#2c2219">with code, storage box,</text>
@@ -909,7 +764,7 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <text id="voc6-st-A" x="14" y="160" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#485866">Pending group…</text>
   </g>
   <g transform="translate(220,50)">
-    <rect id="voc6-box-B" width="180" height="186" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/>
+    <rect id="voc6-box-B" width="180" height="186" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"></rect>
     <text x="14" y="26" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#3d2615">Sample Item B</text>
     <text x="14" y="54" font-family="system-ui,sans-serif" font-size="12" fill="#2c2219">A tidy shared tray</text>
     <text x="14" y="74" font-family="system-ui,sans-serif" font-size="12" fill="#8b2e16">on a shelf with zero</text>
@@ -917,168 +772,19 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <text id="voc6-st-B" x="14" y="160" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#485866">Pending group…</text>
   </g>
   <g transform="translate(420,50)">
-    <rect id="voc6-box-C" width="180" height="186" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/>
+    <rect id="voc6-box-C" width="180" height="186" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"></rect>
     <text x="14" y="26" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#3d2615">Sample Item C</text>
     <text x="14" y="54" font-family="system-ui,sans-serif" font-size="12" fill="#2c2219">'I think I helped in</text>
     <text x="14" y="74" font-family="system-ui,sans-serif" font-size="12" fill="#8b2e16">Week 2, though my</text>
     <text x="14" y="94" font-family="system-ui,sans-serif" font-size="12" fill="#8b2e16">record sheet is missing.'</text>
     <text id="voc6-st-C" x="14" y="160" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#485866">Pending group…</text>
   </g>
-</svg></div>
-      <div class="canvas-bar"><span id="wd1Cap">Vote 1, 2 or 3 to sort Items A, B, and C into Verified Own Record vs Gap / Insufficient.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Take 10 seconds to check the deciding rule and sort each item into the right group.</li><li class="dim">Show 1, 2 or 3 fingers (or pass) — watch the live board update.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">Item A</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">Sort into two groups (Verified Own Team Record vs Gap / Insufficient Alone) — Sample Item A: &#x27;A dated Week 3 sheet with learner code, storage slot, and an observed note of the learner&#x27;s checking turn and prompt card used.&#x27;</div><div class="wd-clue" id="clue-wd1-0"><b>Spot the clue:</b> Check whether code, original date, storage place, own action, and help used are all shown.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">1 · Gap / Insufficient Alone — because using any prompt card cancels out a team record</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">2 · Verified Own Team Record — shows code, original date, storage location, own part, and help used</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">3 · Unrelated to team work — Week 3 shared checking roles never involve working with a partner</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Item B</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">Sort into two groups — Sample Item B: &#x27;A finished shared work tray sitting neatly on a shelf, with zero dated sheet or observation showing who placed or checked any item.&#x27;</div><div class="wd-clue" id="clue-wd1-1"><b>Spot the clue:</b> Ask whether a finished shared product by itself proves what each person actually did.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">1 · Gap / Insufficient Alone — a shared product alone cannot prove which part each person contributed</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">2 · Verified Own Team Record — anyone in the room can claim 100% of the shared tray without a record</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">3 · Verified Own Team Record — write today&#x27;s date on the tray and invent each person&#x27;s steps</button></div><div class="wd-fb" id="fb-wd1-1"></div></div><div class="wd-item" id="wdi-wd1-2"><div class="wd-head"><span class="wd-code">Item C</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-2">Deciding clue</button></div><div class="wd-text">Sort into two groups — Sample Item C: &#x27;A learner recalls helping on the Week 2 shared tray, yet the Week 2 record sheet cannot be found in the folder right now.&#x27;</div><div class="wd-clue" id="clue-wd1-2"><b>Spot the clue:</b> Keep memory recorded honestly as recollection while keeping the missing sheet flagged as a gap.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="0">1 · Verified Own Team Record — memory alone replaces the missing Week 2 record sheet completely</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="1">2 · Gap / Insufficient Alone — log memory as recollection, retain the gap, and plan a file check</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="2">3 · Run a brand-new tray-packing practical test right now and backdate the sheet to Week 2</button></div><div class="wd-fb" id="fb-wd1-2"></div></div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="hingeControl" >Start again</button><button type="button" id="useMore" aria-expanded="false" class="hingeControl" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>A team photo shows six cards in a row. A note says “The helper counted them.” Does that show who laid them out?</h2><p class="hingeControl">Point to what is proved. Cover any claim that still needs a clue.</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="hingeControl">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="hingeControl">The photo shows the cards in a row. The note tells us who counted. We still need a clue about who laid them out.</p></div><div class="hingeStep" hidden><p class="hingeControl">A second note says “The pupil placed three cards after one prompt.” Can we mark all six as done alone?</p></div><div class="hingeStep" hidden><p class="hingeControl">Record three cards and the prompt. Leave the other three open until there is evidence.</p></div></div><button type="button" id="hingeBack" class="hingeControl" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="hingeControl" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>More practice: Repair date/task errors &amp; pass the shared-tray Hinge</h1>
-      <span class="pill">17–20 min · hinge &amp; fade · paired check</span>
-      <span class="pill gold">🎯 Hinge: shared tray with missing record</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Try another case</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Faded hinge check:</b> Keep original dates intact, avoid substitute practicals, and pass the missing-record Hinge.</span>
-    <span class="pill ok" id="wd2Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Archive Audit Repairs &amp; Shared-Tray Hinge</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two faulty archive-audit habits and the shared-tray contribution hinge">
-  <rect width="620" height="250" rx="12" fill="#f6f5f2"/>
-  <text x="22" y="32" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#5c3a21">WE DO 2 · AUDIT REPAIRS &amp; CONTRIBUTION-CLUE HINGE</text>
-  <rect id="voc6-rep-0" x="20" y="48" width="580" height="54" rx="8" fill="#fff7ed" stroke="#c9823b" stroke-width="2"/>
-  <text id="voc6-rep-txt-0" x="34" y="80" font-family="system-ui,sans-serif" font-size="12.2" font-weight="700" fill="#24190f">Audit 1: 'Overwrite the old Week 2 task date with today's review date so every sheet matches.'</text>
-  <rect id="voc6-rep-1" x="20" y="114" width="580" height="54" rx="8" fill="#fff7ed" stroke="#c9823b" stroke-width="2"/>
-  <text id="voc6-rep-txt-1" x="34" y="146" font-family="system-ui,sans-serif" font-size="12.2" font-weight="700" fill="#24190f">Audit 2: 'Week 2 sheet is missing, so run a brand-new tray-sorting practical test today instead.'</text>
-  <rect id="voc6-rep-2" x="20" y="180" width="580" height="54" rx="8" fill="#eef4f8" stroke="#637d92" stroke-width="2"/>
-  <text id="voc6-rep-txt-2" x="34" y="212" font-family="system-ui,sans-serif" font-size="12.2" font-weight="700" fill="#24190f">Hinge: A shared finished tray is on the shelf, yet your contribution record is missing. What do we log?</text>
-</svg></div>
-      <div class="canvas-bar"><span id="wd2Cap">Repair Audits 1 &amp; 2, then settle the shared-tray missing-record Hinge.</span></div>
-      <div class="parallel-box" id="parallelBox">
-        <h4>🔄 Adaptive Parallel Recheck (No Menu)</h4>
-        <p style="margin:0 0 6px;font-weight:650;">Parallel check: A shared finished tray sits on the side table, yet your own Week 2 contribution sheet is missing and Week 3 is also missing. What must we record today instead of inventing a contribution?</p>
-        <p style="margin:0 0 7px;font-size:13.5px;color:var(--soft);">Apply the method cleanly and give the deciding reason before revealing.</p>
-        <button class="mini-btn" id="parRevBtn">Reveal parallel check</button>
-        <div class="wd-fb ok" id="parAns" style="margin-top:7px;">Retain the clear missing-record gap, record any memory strictly as unverified recollection, and log a dated retrieval action with staff.</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Tell your partner the exact clue that settles each item before tapping.</li><li class="dim">How did the We do feel? Circle 1, 2 or 3 on your card — an adult will read it as you start Box 1.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Audit 1</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">Audit error: &#x27;When filing Weeks 1 to 5 today, rub out the old task dates and write today&#x27;s review date on every single page.&#x27;</div><div class="wd-clue" id="clue-wd2-0"><b>Spot the clue:</b> Keep original task dates clear and separate from today&#x27;s review date.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">1 · Update all earlier sheets to today&#x27;s review date so the whole folder shares one tidy date</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">2 · Keep original work dates intact on old sheets and write today&#x27;s date only on the review sheet</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">3 · Leave every date line blank across both the earlier work and today&#x27;s team review sheet</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Audit 2</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">Boundary error: &#x27;If someone&#x27;s Week 2 team record is missing, set up a brand-new practical making task today to replace it.&#x27;</div><div class="wd-clue" id="clue-wd2-1"><b>Spot the clue:</b> Remember today&#x27;s assessing-week rule: review existing records only; introduce no new practical task.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">1 · Use an available Week 3 team record or log a clear gap — run zero new practical tasks today</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">2 · Invent a brand-new craft project today and pretend on paper that it happened back in Week 2</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">3 · Borrow a partner&#x27;s Week 2 sheet as proof of your own turn because both worked at one table</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div><div class="wd-item" id="wdi-wd2-2"><div class="wd-head"><span class="wd-code">Hinge</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-2">Deciding clue</button></div><div class="wd-text">Contribution-clue hinge: During a review turn, we ask &#x27;Which part of this record shows what you did?&#x27; Only a shared finished tray is present and the learner&#x27;s contribution sheet is missing. What is the truthful decision?</div><div class="wd-clue" id="clue-wd2-2"><b>Spot the clue:</b> Distinguish a shared group product from individual contribution evidence.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="0">1 · Credit the learner with completing the shared tray unaided because the finished tray sits on the shelf</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="1">2 · Keep the missing-record gap, log recollection as unverified, and plan a file check (or use Week 3)</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="2">3 · Count today&#x27;s verbal description of Week 2 as verified written proof so no filing gap stays open</button></div><div class="wd-fb" id="fb-wd2-2"></div></div>
-      <div class="self-check">Give a quiet first answer. Ask to rehearse one step again if needed.</div>
-    </div>
-  </div>
-</div></section><section class="screen" id="scr-solo"><div class="newunit">
-<div class="newbar"><span class="eyebrow">My task   /   One step at a time</span><div role="group" aria-label="Task steps"><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary">Next step →</button></div></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source" tabindex="0"><p>Work check • Week 1 choice and trial. Week 2 shared tray. Week 3 checking turn. Week 4 flat space. Week 5 Ready sign. Use saved work only. Keep each old date, code and place. Mark gaps honestly.</p><details><summary>See the picture</summary><div id="soloSvg"><svg viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-box Team Review and Next-Step Plan guide covering Record Link, Own Part and Clue, and Five-Week Audit plus Next Step">
-  <rect width="560" height="250" rx="12" fill="#f6f5f2"/>
-  <text x="20" y="30" font-family="system-ui,sans-serif" font-size="13.8" font-weight="800" fill="#5c3a21">TEAM REVIEW &amp; NEXT-STEP PLAN · OUR TEAM AND MY PART (WEEKS 1–5)</text>
-  <rect x="20" y="44" width="166" height="188" rx="9" fill="#ffffff" stroke="#5c3a21" stroke-width="2"/>
-  <text x="32" y="70" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#5c3a21">Box 1 · Team Record</text>
-  <text x="32" y="96" font-family="system-ui,sans-serif" font-size="11.3" fill="#24190f">Pick W2 shared tray</text>
-  <text x="32" y="114" font-family="system-ui,sans-serif" font-size="11.3" fill="#24190f">OR W3 checking turn</text>
-  <text x="32" y="138" font-family="system-ui,sans-serif" font-size="11.3" fill="#24190f">Log code, old date</text>
-  <text x="32" y="156" font-family="system-ui,sans-serif" font-size="11.3" fill="#24190f">&amp; where work is kept</text>
-  <rect x="32" y="174" width="142" height="42" rx="6" fill="#f7efe6"/>
-  <text x="103" y="199" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#5c3a21">Keep gaps truthful</text>
-
-  <rect x="197" y="44" width="166" height="188" rx="9" fill="#ffffff" stroke="#5c3a21" stroke-width="2"/>
-  <text x="209" y="70" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#5c3a21">Box 2 · Part &amp; Clue</text>
-  <text x="209" y="96" font-family="system-ui,sans-serif" font-size="11.3" fill="#24190f">Show my own part &amp;</text>
-  <text x="209" y="114" font-family="system-ui,sans-serif" font-size="11.3" fill="#24190f">help used that day</text>
-  <text x="209" y="138" font-family="system-ui,sans-serif" font-size="11.3" fill="#24190f">What helped / change</text>
-  <text x="209" y="156" font-family="system-ui,sans-serif" font-size="11.3" fill="#24190f">+ point to record clue</text>
-  <rect x="209" y="174" width="142" height="42" rx="6" fill="#f7efe6"/>
-  <text x="280" y="199" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#5c3a21">Keep 1st reply intact</text>
-
-  <rect x="374" y="44" width="166" height="188" rx="9" fill="#ffffff" stroke="#5c3a21" stroke-width="2"/>
-  <text x="386" y="70" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#5c3a21">Box 3 · Audit &amp; Next</text>
-  <text x="386" y="96" font-family="system-ui,sans-serif" font-size="11.3" fill="#24190f">Audit W1–W5 status</text>
-  <text x="386" y="114" font-family="system-ui,sans-serif" font-size="11.3" fill="#24190f">(kept / partial / gap)</text>
-  <text x="386" y="138" font-family="system-ui,sans-serif" font-size="11.3" fill="#24190f">Plan 1 next step, help</text>
-  <text x="386" y="156" font-family="system-ui,sans-serif" font-size="11.3" fill="#24190f">needed &amp; review date</text>
-  <rect x="386" y="174" width="142" height="42" rx="6" fill="#f7efe6"/>
-  <text x="457" y="199" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#5c3a21">Separate feedback line</text>
-</svg></div><button class="enlarge-btn" data-enlarge="soloSvg">Enlarge picture</button></details></div></div><div class="newtile alt"><div aria-live="polite"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Locate team record and audit</h2><p>Find a Week 2 or 3 team record. Give the code, date and place. Mark any gaps across Weeks 1–5.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Reflect on my part and clue</h2><p>Show your own part and the help you had. Give one clue. What helped or could change?</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Build a next-step plan</h2><p>Plan one team step with help and a review date. Keep your first reply and your response to feedback separate.</p></div></div><p class="cue">Use the format marked on your card. Keep your first attempt.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can show my part in the team and what help I had.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can use a real clue and agree one next step and a date.</span></label><details><summary>Test the same work</summary><p>Read the same entry with the help line covered. Which claim might now sound too strong? Put the line back.</p></details></div></div></div></section>
-<section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can show my part in the team and what help I had.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can use a real clue and agree one next step and a date.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check: Check truthful audit choices on Sample Folder F-3</h1>
-      <span class="pill">33–36 min · try quietly or pass</span>
-      <span class="pill gold">Fresh F-3 folder audit check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare all 3</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Hinge check:</b> Judge how Sample Folder F-3 uses verified W3-E1 while keeping W2&#x27;s missing sheet honest.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Fresh Check · Sample Review Folder F-3</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fresh check Sample Review Folder F-3 where Week 3 checking sheet is verified while Week 2 sheet is still missing">
-  <rect width="620" height="250" rx="12" fill="#f6f5f2"/>
-  <text x="22" y="34" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#5c3a21">FRESH CHECK · SAMPLE REVIEW FOLDER F-3 (TRUTHFUL AUDIT)</text>
-  <rect x="24" y="52" width="572" height="176" rx="9" fill="#ffffff" stroke="#b8997a" stroke-width="2"/>
-  <text x="44" y="82" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#3d2615">Sample Folder F-3 Contents</text>
-  <text x="44" y="112" font-family="system-ui,sans-serif" font-size="13" fill="#2c2219">• Week 3 Sheet (Code W3-E1, dated, Folder Slot B): logs learner's checking turn, prompt card used, and handover.</text>
-  <text x="44" y="142" font-family="system-ui,sans-serif" font-size="13" fill="#8b2e16">• Week 2 Sheet: missing from folder (only a shared finished tray sits on the cupboard shelf).</text>
-  <text x="44" y="172" font-family="system-ui,sans-serif" font-size="12.5" fill="#4f4339">• Weeks 1, 4, 5: own dated sheets stored in Folder Slot B.</text>
-  <text x="44" y="200" font-family="system-ui,sans-serif" font-size="12" fill="#5c3a21">Which review and five-week audit plan handles Folder F-3 truthfully?</text>
-</svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Use the scan buttons after voting to verify F-3&#x27;s W3 clue link and W2 gap note.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Check W3 team link</button><button class="mini-btn chk-scan-btn" data-scan="1">Check W2 honest gap</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the fresh check question silently — watch for the trap option.</li><li class="dim">Show 1, 2 or 3 fingers (or pass) together on 3-2-1.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Fresh check — Sample Folder F-3 holds a verified dated Week 3 checking sheet (Code W3-E1, Slot B), dated W1/W4/W5 sheets, and a missing Week 2 sheet (only a shared shelf tray exists). Which audit and review plan is truthful?</p>
-      <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="1" data-idx="0"><div><b>1 ·</b> Use verified W3-E1 for team reflection, log W1/W3/W4/W5 in Slot B, and keep W2 marked as a missing gap.</div><div class="opt-why">✓ Correct: uses verified W3-E1 for team reflection, cross-references W1/W3/W4/W5, and keeps W2 as an honest gap with retrieval check.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>2 ·</b> Claim the learner built the whole Week 2 shared shelf tray alone and write a fake Week 2 date on a blank sheet. <span class="wd-trap">Claims unverified tray &amp; fakes date</span></div><div class="opt-why">✗ A shared shelf tray cannot prove solo completion, and faking dates fabricates evidence.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3 ·</b> Set up a brand-new practical tray-building test today and replace all original W1–W5 dates with today&#x27;s date. <span class="wd-trap">Runs new task &amp; erases old dates</span></div><div class="opt-why">✗ Assessing Week 6 introduces no new practical tasks and preserves every original task date.</div></button></div>
-      <div class="book-frame"><b>Method depth check:</b> In Sample Folder F-3, why must we still keep Weeks 1, 4, and 5 logged in the audit table even though we pick Week 3 for the team reflection?</div>
-      <div class="late-tip">↪ Everyone joins this hinge check together, whichever box you reached in My task.</div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-signoff"><div class="newunit">
-<div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit">Cover the follow-up</button></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p>A Week 2 note in Box 4 says, “Put three cards in a tray after one spoken hint. Partner checked labels.” The Week 5 sheet is missing. What was the learner’s part? What help did they get?</p><button type="button" id="showB" class="primary">Show part B →</button></div>
-<div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p>How should the gap be recorded? Give one team goal and say what help would be useful.</p><button type="button" id="respond" class="primary">After feedback →</button></div></div>
-<div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Respond in the same colour, on the same page, or in your usual mode. Show what changed or explain what you kept.</div>
-<p class="cue">Tell an adult privately which step helped. Ask for one change next time. You can point, speak, use your card or pass. Agree how you will check it.</p></div>
-</div></section></main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
+</svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Use this case with We do 2 on your card</h1><div class="source-panel" data-source="0"><p>A team photo shows six cards in a row.</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
     <h2 id="aaaModalTitle">Reference</h2>
     <button class="dlg-close" id="aaaModalClose">Close ×</button>
@@ -1090,8 +796,8 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"VOC_BUILD_S1_W06","title":"Our team and my part","world":"Team Evidence Review Desk","subject":"Vocational","pathway":"BASE","slot":"Date: ____ · Next","lo":"Reflect on how our team worked using actual Week 2 or Week 3 records, linking my part and help used to a clue and planning one next step.","sc":["Reflect on how our team worked using actual Week 2 or Week 3 records, linking my part and help used to a clue and planning one next step.","I can show my part in the team and what help I had.","I can use a real clue and agree one next step and a date."],"rule":"Locate W2/W3 record (keep old dates & gaps) → Show MY part & record clue → Plan 1 next step & help → Log feedback reply separately","ruleActive":{"0":[0],"1":[0,1],"2":[0,1,2,3],"3":[0,1],"4":[0,1,3],"5":[0,1,2,3],"6":[0,1,2],"7":[0,1,2,3]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step review protocol for auditing Week 2 or Week 3 team evidence without pre-judging learner answers\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f6f5f2\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#5c3a21\">REVIEW PROTOCOL · AUDIT, CLUE, GAPS &amp; NEXT STEP (STEP 1 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#f7efe6\" stroke=\"#5c3a21\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">1 · Locate<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">W2 or W3 code & date<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">2 · Own Clue<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">What shows MY part?<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">3 · Keep Gaps<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">Memory ≠ filed sheet<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">4 · 1st vs Reply<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">Separate review lines<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#5c3a21\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#5c3a21\">Protocol check:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.1\" fill=\"#24190f\">Check process (no pre-filled answer!): Locate my Week 2 tray or Week 3 checking record; log code, original date, and folder spot.<\/text>\n<\/svg>","title":"Step 1 · Locate W2 or W3 team record","caption":"Check work code, original task date, and folder location across Weeks 1–5.","rsteps":[0]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step review protocol for auditing Week 2 or Week 3 team evidence without pre-judging learner answers\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f6f5f2\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#5c3a21\">REVIEW PROTOCOL · AUDIT, CLUE, GAPS &amp; NEXT STEP (STEP 2 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">1 · Locate<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">W2 or W3 code & date<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#f7efe6\" stroke=\"#5c3a21\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">2 · Own Clue<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">What shows MY part?<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">3 · Keep Gaps<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">Memory ≠ filed sheet<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">4 · 1st vs Reply<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">Separate review lines<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#5c3a21\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#5c3a21\">Protocol check:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.1\" fill=\"#24190f\">Link to a clue: Show which line or tick on your dated sheet records YOUR part and the help used on that day.<\/text>\n<\/svg>","title":"Step 2 · Link my part to a clue","caption":"Show which line/mark proves MY part and help used (not pre-filled!).","rsteps":[1]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step review protocol for auditing Week 2 or Week 3 team evidence without pre-judging learner answers\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f6f5f2\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#5c3a21\">REVIEW PROTOCOL · AUDIT, CLUE, GAPS &amp; NEXT STEP (STEP 3 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">1 · Locate<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">W2 or W3 code & date<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">2 · Own Clue<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">What shows MY part?<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#f7efe6\" stroke=\"#5c3a21\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">3 · Keep Gaps<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">Memory ≠ filed sheet<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">4 · 1st vs Reply<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">Separate review lines<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#5c3a21\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#5c3a21\">Protocol check:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.1\" fill=\"#24190f\">Truthful gaps: A shared tray alone never proves each person's part; if a sheet is missing, log recollection + keep the gap.<\/text>\n<\/svg>","title":"Step 3 · Keep gaps & memories honest","caption":"Shared tray alone ≠ own proof; missing sheets stay marked as gaps.","rsteps":[2]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step review protocol for auditing Week 2 or Week 3 team evidence without pre-judging learner answers\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f6f5f2\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#5c3a21\">REVIEW PROTOCOL · AUDIT, CLUE, GAPS &amp; NEXT STEP (STEP 4 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">1 · Locate<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">W2 or W3 code & date<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">2 · Own Clue<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">What shows MY part?<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">3 · Keep Gaps<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">Memory ≠ filed sheet<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#f7efe6\" stroke=\"#5c3a21\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">4 · 1st vs Reply<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">Separate review lines<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#5c3a21\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#5c3a21\">Protocol check:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.1\" fill=\"#24190f\">Two-stage review: Keep your first reflection & next-step plan unchanged; record later feedback replies & review date separately.<\/text>\n<\/svg>","title":"Step 4 · Separate first reply & feedback","caption":"Keep first reflection & next step intact; log later reply & review date below.","rsteps":[3]}],"wd1":[{"code":"Item A","text":"Sort into two groups (Verified Own Team Record vs Gap / Insufficient Alone) — Sample Item A: 'A dated Week 3 sheet with learner code, storage slot, and an observed note of the learner's checking turn and prompt card used.'","clue":"Check whether code, original date, storage place, own action, and help used are all shown.","choices":["1 · Gap / Insufficient Alone — because using any prompt card cancels out a team record","2 · Verified Own Team Record — shows code, original date, storage location, own part, and help used","3 · Unrelated to team work — Week 3 shared checking roles never involve working with a partner"],"ok_idx":1,"why_ok":"A dated Week 3 record showing code, storage spot, own checking contribution, and support used is strong verified evidence.","why_no":"Recorded support is a valid, honest part of verified evidence rather than a reason to discard it."},{"code":"Item B","text":"Sort into two groups — Sample Item B: 'A finished shared work tray sitting neatly on a shelf, with zero dated sheet or observation showing who placed or checked any item.'","clue":"Ask whether a finished shared product by itself proves what each person actually did.","choices":["1 · Gap / Insufficient Alone — a shared product alone cannot prove which part each person contributed","2 · Verified Own Team Record — anyone in the room can claim 100% of the shared tray without a record","3 · Verified Own Team Record — write today's date on the tray and invent each person's steps"],"ok_idx":0,"why_ok":"A shared tray without an individual contribution record leaves each person's actual part unverified.","why_no":"Never assign a whole shared product to one learner or invent backdated contribution notes."},{"code":"Item C","text":"Sort into two groups — Sample Item C: 'A learner recalls helping on the Week 2 shared tray, yet the Week 2 record sheet cannot be found in the folder right now.'","clue":"Keep memory recorded honestly as recollection while keeping the missing sheet flagged as a gap.","choices":["1 · Verified Own Team Record — memory alone replaces the missing Week 2 record sheet completely","2 · Gap / Insufficient Alone — log memory as recollection, retain the gap, and plan a file check","3 · Run a brand-new tray-packing practical test right now and backdate the sheet to Week 2"],"ok_idx":1,"why_ok":"Recollection stays marked as recollection until checked against actual dated work, with a clear gap and retrieval action.","why_no":"Today's memory or a new practical task must never be passed off as an earlier dated Week 2 record."}],"wd2":[{"code":"Audit 1","text":"Audit error: 'When filing Weeks 1 to 5 today, rub out the old task dates and write today's review date on every single page.'","clue":"Keep original task dates clear and separate from today's review date.","choices":["1 · Update all earlier sheets to today's review date so the whole folder shares one tidy date","2 · Keep original work dates intact on old sheets and write today's date only on the review sheet","3 · Leave every date line blank across both the earlier work and today's team review sheet"],"ok_idx":1,"why_ok":"Keeping original dates apart from today's review date preserves an honest five-week timeline.","why_no":"Overwriting or omitting dates destroys evidence provenance across the five formative weeks.","fixed_line":"Preserve original task dates on earlier work and log today's review date separately."},{"code":"Audit 2","text":"Boundary error: 'If someone's Week 2 team record is missing, set up a brand-new practical making task today to replace it.'","clue":"Remember today's assessing-week rule: review existing records only; introduce no new practical task.","choices":["1 · Use an available Week 3 team record or log a clear gap — run zero new practical tasks today","2 · Invent a brand-new craft project today and pretend on paper that it happened back in Week 2","3 · Borrow a partner's Week 2 sheet as proof of your own turn because both worked at one table"],"ok_idx":0,"why_ok":"Assessing Week 6 reviews actual Weeks 1–5 evidence and retains honest gaps rather than substituting new practical tasks.","why_no":"Inventing tasks or using a partner's sheet in place of your own contribution record breaks honest evidence rules.","fixed_line":"Review existing records or log an honest gap and retrieval plan; run no new practical task."},{"code":"Hinge","text":"Contribution-clue hinge: During a review turn, we ask 'Which part of this record shows what you did?' Only a shared finished tray is present and the learner's contribution sheet is missing. What is the truthful decision?","clue":"Distinguish a shared group product from individual contribution evidence.","choices":["1 · Credit the learner with completing the shared tray unaided because the finished tray sits on the shelf","2 · Keep the missing-record gap, log recollection as unverified, and plan a file check (or use Week 3)","3 · Count today's verbal description of Week 2 as verified written proof so no filing gap stays open"],"ok_idx":1,"why_ok":"Retaining the gap and planning a retrieval check (or using a verified Week 3 record) keeps individual evidence truthful.","why_no":"A finished shared tray never proves individual steps, and today's verbal memory must be logged as recollection rather than verified proof."}],"chkScans":[{"label":"Check W3 team link","note":"Use verified Sheet W3-E1 (code, old date, Slot B) to reflect on own checking turn, prompt card help, and handover.","svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check Sample Review Folder F-3 where Week 3 checking sheet is verified while Week 2 sheet is still missing\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f6f5f2\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#5c3a21\">FRESH CHECK · SAMPLE REVIEW FOLDER F-3 (TRUTHFUL AUDIT)<\/text>\n  <rect x=\"24\" y=\"52\" width=\"572\" height=\"176\" rx=\"9\" fill=\"#ffffff\" stroke=\"#b8997a\" stroke-width=\"2\"/>\n  <text x=\"44\" y=\"82\" font-family=\"system-ui,sans-serif\" font-size=\"13.5\" font-weight=\"800\" fill=\"#3d2615\">Sample Folder F-3 Contents<\/text>\n  <text x=\"44\" y=\"112\" font-family=\"system-ui,sans-serif\" font-size=\"13\" fill=\"#2c2219\">• Week 3 Sheet (Code W3-E1, dated, Folder Slot B): logs learner's checking turn, prompt card used, and handover.<\/text>\n  <text x=\"44\" y=\"142\" font-family=\"system-ui,sans-serif\" font-size=\"13\" fill=\"#8b2e16\">• Week 2 Sheet: missing from folder (only a shared finished tray sits on the cupboard shelf).<\/text>\n  <text x=\"44\" y=\"172\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" fill=\"#4f4339\">• Weeks 1, 4, 5: own dated sheets stored in Folder Slot B.<\/text>\n  <text x=\"44\" y=\"200\" font-family=\"system-ui,sans-serif\" font-size=\"12\" fill=\"#5c3a21\">Which review and five-week audit plan handles Folder F-3 truthfully?<\/text>\n<\/svg>"},{"label":"Check W2 honest gap","note":"Keep Week 2 marked as 'missing contribution sheet — retrieval check' rather than claiming the shared shelf tray!","svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check Sample Review Folder F-3 where Week 3 checking sheet is verified while Week 2 sheet is still missing\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f6f5f2\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#5c3a21\">FRESH CHECK · SAMPLE REVIEW FOLDER F-3 (TRUTHFUL AUDIT)<\/text>\n  <rect x=\"24\" y=\"52\" width=\"572\" height=\"176\" rx=\"9\" fill=\"#ffffff\" stroke=\"#b8997a\" stroke-width=\"2\"/>\n  <text x=\"44\" y=\"82\" font-family=\"system-ui,sans-serif\" font-size=\"13.5\" font-weight=\"800\" fill=\"#3d2615\">Sample Folder F-3 Contents<\/text>\n  <text x=\"44\" y=\"112\" font-family=\"system-ui,sans-serif\" font-size=\"13\" fill=\"#2c2219\">• Week 3 Sheet (Code W3-E1, dated, Folder Slot B): logs learner's checking turn, prompt card used, and handover.<\/text>\n  <text x=\"44\" y=\"142\" font-family=\"system-ui,sans-serif\" font-size=\"13\" fill=\"#8b2e16\">• Week 2 Sheet: missing from folder (only a shared finished tray sits on the cupboard shelf).<\/text>\n  <text x=\"44\" y=\"172\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" fill=\"#4f4339\">• Weeks 1, 4, 5: own dated sheets stored in Folder Slot B.<\/text>\n  <text x=\"44\" y=\"200\" font-family=\"system-ui,sans-serif\" font-size=\"12\" fill=\"#5c3a21\">Which review and five-week audit plan handles Folder F-3 truthfully?<\/text>\n<\/svg>"}],"deskRef":{"words":[["Team","People who work together on one shared task."],["Part","The specific bit I did in the team task."],["Record","Words, ticks, or work kept from a task with its code and storage place."],["Help","Support used with a task (keep earlier task help separate from today's review help)."],["Date","The day the original work was done (kept apart from today's review date)."],["Gap","Work or a fact still missing — kept clear rather than guessed or invented."],["Next step","One familiar thing to try next time in a team, with a date to review it."]],"sources":["Weeks 1–5 Work Audit Map (No New Practical Task Today): W1: Choice, reason & trial · W2: Shared tray (own part & joint check — TEAM) · W3: Checking turn & handover (TEAM) · W4: Flat task space · W5: Ready sign & 4-step record.","Four Final Review Checks: 1) Can the stored work be found again (code & place)? 2) Is the original date clear? 3) Are my own part, clue & help clear (with any gaps honest)? 4) Are my next step & review date clear?","Five-Week Work Map & Team Focus: W1: Choice, reason & trial · W2: Shared work tray, own part & joint check (TEAM) · W3: Shared checking turn & handover (TEAM) · W4: Plan, try & check for clear space · W5: Ready sign & 4-step record. Audit each as available, partial, missing, or not observed.","Clues, Gaps, Confidentiality & Separate Replies: 1) Link your own part and earlier help to a clue on the dated record (shared tray alone ≠ proof). 2) Keep original dates apart from today's review date. 3) Retain missing records as clear gaps (no new practical task). 4) Keep first reply unchanged; log post-feedback reply and review date separately."],"analogy":"Reviewing team evidence works like checking a signed library card: a book sitting on a table shows the book exists, whereas the dated card shows who checked it and when."},"nextStep":{"feedback":[{"label":"Named a team feeling without pointing to a record clue","look":"First response shows: named a team feeling without pointing to a record clue.","next":"Point to or quote the exact line/tick on your Week 2 or Week 3 sheet that shows your part and earlier help.","edit":"Keep your first draft visible and upgrade one line: Point to or quote the exact line/tick on your Week 2 or Week 3 sheet that shows your part and earlier help.","fresh":"Which two weeks from Weeks 1 to 5 hold our team-work records?","expected":"Week 2 (shared work-tray task) and Week 3 (shared checking role and handover)."},{"label":"Claimed a whole shared tray without an own-part record","look":"First response shows: claimed a whole shared tray without an own-part record.","next":"Separate shared product from own part: note what the dated record actually shows (or keep the gap clear).","edit":"Keep your first draft visible and upgrade one line: Separate shared product from own part: note what the dated record actually shows (or keep the gap clear).","fresh":"Which part of your chosen record shows what YOU actually did?","expected":"The dated observation/entry naming my specific action and the help I used (not a shared tray alone)."},{"label":"Wrote today's date in place of the original work date","look":"First response shows: wrote today's date in place of the original work date.","next":"Keep the original Week 2/3 date on the work reference line and put today's date only on the review-date line.","edit":"Keep your first draft visible and upgrade one line: Keep the original Week 2/3 date on the work reference line and put today's date only on the review-date line.","fresh":"What must we do if a piece of earlier work or a contribution note is missing?","expected":"Keep the gap clear, mark any memory as recollection until checked, and note a retrieval action — never invent work."},{"label":"Wrote 'do better' instead of one concrete team next step","look":"First response shows: wrote 'do better' instead of one concrete team next step.","next":"Pick one familiar team action (e.g. 'use handover check card with partner'), name help needed, and set a review date.","edit":"Keep your first draft visible and upgrade one line: Pick one familiar team action (e.g. 'use handover check card with partner'), name help needed, and set a review date.","fresh":"Why do we keep our first reflection unchanged before adding our reply to feedback?","expected":"So our initial unaided/supported account stays genuine while our later feedback reply and next step stand clearly alongside it."}],"plus":{"before":"Baseline setup keeps controls matched: Both reviews use verified dated individual contribution records, generic partner wording, and preserved original dates..","after":"Comparison setup varies ONE factor: Comparing team support across Week 2 (shared work-tray preparation) and Week 3 (shared checking and handover role) when both records exist..","question":"What should you observe and compare? (Compare whether visual turn/checking prompts in Week 3 made role handover clearer than Week 2's setup.)","expected":"Comparing two verified records pinpoints one specific handover or help habit to carry forward as the next step."}}}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"VOC_BUILD_S1_W06","title":"Our team and my part","world":"Team Evidence Review Desk","subject":"Vocational","pathway":"BASE","slot":"Date: ____ · Next","lo":"Reflect on how our team worked using actual Week 2 or Week 3 records, linking my part and help used to a clue and planning one next step.","sc":["I can show my part in the team and what help I had.","I can use a real clue and agree one next step and a date."],"rule":"Locate W2/W3 record (keep old dates & gaps) → Show MY part & record clue → Plan 1 next step & help → Log feedback reply separately","ruleActive":{"0":[0],"1":[0,1],"2":[0,1,2,3],"3":[0,1],"4":[0,1,3],"5":[0,1,2,3],"6":[0,1,2],"7":[0,1,2,3]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step review protocol for auditing Week 2 or Week 3 team evidence without pre-judging learner answers\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f6f5f2\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#5c3a21\">REVIEW PROTOCOL · AUDIT, CLUE, GAPS &amp; NEXT STEP (STEP 1 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#f7efe6\" stroke=\"#5c3a21\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">1 · Locate<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">W2 or W3 code & date<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">2 · Own Clue<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">What shows MY part?<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">3 · Keep Gaps<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">Memory ≠ filed sheet<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">4 · 1st vs Reply<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">Separate review lines<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#5c3a21\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#5c3a21\">Protocol check:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.1\" fill=\"#24190f\">Check process (no pre-filled answer!): Locate my Week 2 tray or Week 3 checking record; log code, original date, and folder spot.<\/text>\n<\/svg>","title":"Step 1 · Locate W2 or W3 team record","caption":"Check work code, original task date, and folder location across Weeks 1–5.","rsteps":[0]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step review protocol for auditing Week 2 or Week 3 team evidence without pre-judging learner answers\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f6f5f2\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#5c3a21\">REVIEW PROTOCOL · AUDIT, CLUE, GAPS &amp; NEXT STEP (STEP 2 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">1 · Locate<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">W2 or W3 code & date<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#f7efe6\" stroke=\"#5c3a21\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">2 · Own Clue<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">What shows MY part?<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">3 · Keep Gaps<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">Memory ≠ filed sheet<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">4 · 1st vs Reply<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">Separate review lines<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#5c3a21\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#5c3a21\">Protocol check:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.1\" fill=\"#24190f\">Link to a clue: Show which line or tick on your dated sheet records YOUR part and the help used on that day.<\/text>\n<\/svg>","title":"Step 2 · Link my part to a clue","caption":"Show which line/mark proves MY part and help used (not pre-filled!).","rsteps":[1]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step review protocol for auditing Week 2 or Week 3 team evidence without pre-judging learner answers\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f6f5f2\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#5c3a21\">REVIEW PROTOCOL · AUDIT, CLUE, GAPS &amp; NEXT STEP (STEP 3 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">1 · Locate<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">W2 or W3 code & date<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">2 · Own Clue<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">What shows MY part?<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#f7efe6\" stroke=\"#5c3a21\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">3 · Keep Gaps<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">Memory ≠ filed sheet<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">4 · 1st vs Reply<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">Separate review lines<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#5c3a21\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#5c3a21\">Protocol check:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.1\" fill=\"#24190f\">Truthful gaps: A shared tray alone never proves each person's part; if a sheet is missing, log recollection + keep the gap.<\/text>\n<\/svg>","title":"Step 3 · Keep gaps & memories honest","caption":"Shared tray alone ≠ own proof; missing sheets stay marked as gaps.","rsteps":[2]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step review protocol for auditing Week 2 or Week 3 team evidence without pre-judging learner answers\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f6f5f2\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#5c3a21\">REVIEW PROTOCOL · AUDIT, CLUE, GAPS &amp; NEXT STEP (STEP 4 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">1 · Locate<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">W2 or W3 code & date<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">2 · Own Clue<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">What shows MY part?<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc5b9\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">3 · Keep Gaps<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">Memory ≠ filed sheet<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#f7efe6\" stroke=\"#5c3a21\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#3d2615\">4 · 1st vs Reply<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#5c4c3e\">Separate review lines<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#5c3a21\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#5c3a21\">Protocol check:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.1\" fill=\"#24190f\">Two-stage review: Keep your first reflection & next-step plan unchanged; record later feedback replies & review date separately.<\/text>\n<\/svg>","title":"Step 4 · Separate first reply & feedback","caption":"Keep first reflection & next step intact; log later reply & review date below.","rsteps":[3]}],"deskRef":{"words":[["Team","People who work together on one shared task."],["Part","The specific bit I did in the team task."],["Record","Words, ticks, or work kept from a task with its code and storage place."],["Help","Support used with a task (keep earlier task help separate from today's review help)."],["Date","The day the original work was done (kept apart from today's review date)."],["Gap","Work or a fact still missing — kept clear rather than guessed or invented."],["Next step","One familiar thing to try next time in a team, with a date to review it."]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"Reviewing team evidence works like checking a signed library card: a book sitting on a table shows the book exists, whereas the dated card shows who checked it and when."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["Locate team record and audit","Reflect on my part and clue","Build a next-step plan"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -1158,7 +864,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1224,48 +930,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1294,35 +958,6 @@ document.addEventListener('click', e => {
     return;
   }
 });
-
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
 
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
@@ -1355,76 +990,6 @@ $('idoRevStep').addEventListener('click', () => {
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
   wos.forEach(w => w.classList.toggle('shown', !all));
-});
-
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
 });
 
 // ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
@@ -1495,96 +1060,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Respond in the same colour, on the same page, or in your usual mode.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1597,71 +1130,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function(){
-  const mapCode = {"Item A": "A", "Item B": "B", "Item C": "C"};
-  const stampText = {"Item A": "✓ Verified own team record", "Item B": "✓ Insufficient (no own part)", "Item C": "✓ Recollection + retain gap"};
-  const stampCol = {"Item A": "#1b6e49", "Item B": "#8b2e16", "Item C": "#8b2e16"};
-  const stampBg = {"Item A": "#e6f5ed", "Item B": "#fdeee9", "Item C": "#fdeee9"};
-  window.__aaaOnWeDoSolve = function(g, idx, optIdx, item){
-    if (g === 'wd1'){
-      const k = mapCode[item.code];
-      const st = document.getElementById('voc6-st-' + k);
-      const bx = document.getElementById('voc6-box-' + k);
-      if (st){ st.textContent = stampText[item.code]; st.setAttribute('fill', stampCol[item.code]); }
-      if (bx){ bx.setAttribute('fill', stampBg[item.code]); bx.setAttribute('stroke', stampCol[item.code]); }
-    }
-    if (g === 'wd2'){
-      const r = document.getElementById('voc6-rep-' + idx);
-      const t = document.getElementById('voc6-rep-txt-' + idx);
-      if (r){ r.setAttribute('fill', '#e6f5ed'); r.setAttribute('stroke', '#1b6e49'); }
-      if (t && item.fixed_line){ t.textContent = '✓ ' + item.fixed_line; t.setAttribute('fill', '#135236'); }
-      else if (t && idx === 2){ t.textContent = "✓ Hinge solved: Retain the missing-record gap & retrieval check — never claim the whole shared tray as yours."; t.setAttribute('fill', '#135236'); }
-    }
-  };
-  window.__aaaOnFix = function(g, idx, item){
-    if (g === 'wd2'){
-      const r = document.getElementById('voc6-rep-' + idx);
-      const t = document.getElementById('voc6-rep-txt-' + idx);
-      if (r){ r.setAttribute('fill', '#e6f5ed'); r.setAttribute('stroke', '#1b6e49'); }
-      if (t && item.fixed_line){ t.textContent = '✓ ' + item.fixed_line; t.setAttribute('fill', '#135236'); }
-    }
-  };
-  window.__aaaOnReset = function(){
-    ["A", "B", "C"].forEach(function(k){
-      const st = document.getElementById('voc6-st-' + k);
-      const bx = document.getElementById('voc6-box-' + k);
-      if (st){ st.textContent = 'Pending verdict…'; st.setAttribute('fill', '#485866'); }
-      if (bx){ bx.setAttribute('fill', '#ffffff'); bx.setAttribute('stroke', '#8a96a3'); }
-    });
-    const orig = [["#fff7ed", "#c9823b", "Audit 1: 'Overwrite the old Week 2 task date with today's review date so every sheet matches.'"], ["#fff7ed", "#c9823b", "Audit 2: 'Week 2 sheet is missing, so run a brand-new tray-sorting practical test today instead.'"], ["#eef4f8", "#637d92", "Hinge: A shared finished tray is on the shelf, yet your contribution record is missing. What do we log?"]];
-    orig.forEach(function(o, i){
-      const r = document.getElementById('voc6-rep-' + i);
-      const t = document.getElementById('voc6-rep-txt-' + i);
-      if (r){ r.setAttribute('fill', o[0]); r.setAttribute('stroke', o[1]); }
-      if (t){ t.textContent = o[2]; t.setAttribute('fill', '#16222d'); }
-    });
-  };
-})();
-</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1696,7 +1168,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1813,185 +1285,4 @@ setInterval(pace, 15000);
 stageChanged();
 window.addEventListener('load', function(){ later(); });
 })();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
-})();
-
-(function(){
- const $=k=>document.getElementById(k);
- const all=s=>Array.from(document.querySelectorAll(s));
- const startArt=$('chkSvg').innerHTML,startNote=$('chkScanNote').textContent;
- $('useMore').addEventListener('click',()=>{
-   if(!$('extraHinge').hidden)$('extraHinge').scrollIntoView({block:'start'});
- });
- function mirror(cb,n){
-   let top=document.querySelector('#loDrawer [data-sc="'+n+'"]');
-   if(top.checked!==cb.checked){top.checked=cb.checked;top.dispatchEvent(new Event('change'));}
-   all('.privateTick[data-tick="'+n+'"]').forEach(x=>{x.checked=cb.checked});
- }
- all('.privateTick').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.tick)));
- all('#loDrawer [data-sc]').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.sc)));
- $('clearAll').addEventListener('click',()=>{
-   $('chkSvg').innerHTML=startArt;$('chkScanNote').textContent=startNote;
-   all('.chk-scan-btn, .wd-clue-btn, #arrClueBtn, #arrPlusBtn, #idoAnalogyBtn, #idoPenBtn, #wd1PenBtn, #parToggleBtn').forEach(x=>x.classList.remove('on'));
-   all('details').forEach(d=>d.open=false);
-   all('.catch-card').forEach(c=>{const b=c.querySelector('.tkaf-open');if(b){b.textContent='Open';c.classList.add('tkaf-shut')}});
-   $('parRevBtn').textContent='Reveal parallel check';
-   $('useMore').setAttribute('aria-expanded','false');
-   all('.source,.card').forEach(n=>n.scrollTop=0);
- });
-})();
-</script><dialog class="noprint" id="minute" aria-labelledby="mqask" data-mode="b" data-detail="Point to the part you could back up with a sample or a witness note.">
-<div class="mqback"><strong><small>First minute</small><span>Our team and my part</span></strong><button type="button" id="mqclose">Open board →</button></div>
-<div class="mqbody">
-<div class="mqleft"><svg viewBox="0 0 230 164" aria-hidden="true" stroke="#153c4b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="114" cy="146" rx="94" ry="9" fill="#bddccd" stroke="none"/><path fill="#ffcb69" d="M30 63h166v66q0 13-12 13H40q-10 0-10-13z"/><path fill="#fffdf3" d="M55 63V26h29v37zm68 0V37h55v26z"/><path d="M56 37h14M56 49h9M135 63V38M167 63V38"/><rect x="24" y="63" width="178" height="25" rx="5" fill="#4cae97"/><rect x="89" y="102" width="49" height="15" rx="5" fill="#fffdf3"/></svg><small>Vocational · Week 6</small><strong>Start small</strong><p>Point, tap or sketch. You can work quietly.</p></div>
-<div class="mqwork"><div class="mqkind">Choose one</div><h2 tabindex="-1" autofocus id="mqask">Which review shows a person’s own part in a team job?</h2>
-<div class="mqoptions"><button type="button" class="mqoption" data-slot="a" aria-pressed="false"><span class="mqletter" aria-hidden="true">A</span><span>We did well.</span></button><button type="button" class="mqoption" data-slot="b" aria-pressed="false"><span class="mqletter" aria-hidden="true">B</span><span>I checked two labels while my partner packed.</span></button></div>
-<p hidden class="mqhint" id="mqhint">Look for a task and a detail someone can check.</p><p role="status" aria-live="polite" class="mqfeed" id="mqfeed" hidden></p>
-<div class="mqcontrols"><button type="button" id="mqclue" aria-expanded="false" aria-controls="mqhint">Clue</button><button type="button" id="mqundo" hidden>Undo</button><button type="button" id="mqagain" hidden>Start again</button><button type="button" class="mqnext" id="mqnext">Open board →</button></div>
-</div></div></dialog>
-<script>(function () {
-'use strict';
-const el = id => document.getElementById(id);
-const dialog = el('minute');
-if (!dialog || typeof dialog.showModal !== 'function') {
-  el('mstart').hidden=true;
-  el('mtools').hidden=true;
-  el('mqbar').classList.remove('mcollapsed');
-  return;
-}
-const mode = dialog.dataset.mode;
-const buttons = Array.from(dialog.querySelectorAll('.mqoption'));
-const feed = el('mqfeed'), hint = el('mqhint'), clue=el('mqclue'), undo=el('mqundo'), next=el('mqnext');
-const again=el('mqagain');
-const selected=[];
-const label = b => b.querySelector('.mqletter');
-const done = dialog.dataset.detail;
-const mark = (b,on) => b.setAttribute('aria-pressed',String(on));
-function reveal(node) {
- if (node.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom-10) node.scrollIntoView({block:'nearest'});
-}
-function say(text, retry){
- feed.hidden=!text;
- feed.dataset.ask=retry?'yes':'no';
- feed.textContent=text;
- if(text)reveal(feed);
-}
-function sequence(){
- buttons.forEach((b)=>{
-   const i=selected.indexOf(b);
-   label(b).textContent= i===-1?'·':String(i+1);
-   mark(b,i!==-1);
-   b.setAttribute('aria-label',(i===-1?'Choose ':('Step '+(i+1)+'. '))+b.lastElementChild.textContent);
- });
- undo.disabled=selected.length===0;
- if(selected.length===buttons.length){
-   const correct=selected.every((b,i)=>Number(b.dataset.slot)===i);
-   if(correct){
-    const focused=document.activeElement;
-    selected.forEach(b=>b.parentElement.append(b));
-    if(buttons.includes(focused))focused.focus({preventScroll:true});
-    say(done);
-   }
-   else {
-    const same = selected.findIndex((b,i)=>Number(b.dataset.slot)!==i);
-    say((same>0?'Keep the first step. Check what comes next. ':'Look again at which step comes first. ')+hint.textContent+' Undo a step or start again.',true);
-   }
- } else { say(''); }
-}
-function toggleClue(on) {
- hint.hidden=!on; clue.setAttribute('aria-expanded',String(on));
- clue.textContent=on?'Hide clue':'Clue';
- if(on)reveal(hint);
-}
-function clear() {
- selected.length=0;
- toggleClue(false);
- if(mode==='order'){buttons.forEach(b=>b.parentElement.append(b));sequence();}
- else { buttons.forEach(b=>mark(b,false)); say(''); }
- if(mode==='do')next.textContent='Check my idea';
-}
-function open(){
- if(dialog.open)return;
- clear();dialog.showModal();dialog.scrollTop=0;
-}
-el('mstart').onclick=open;
-el('mqclose').onclick=()=>dialog.close();
-dialog.addEventListener('close',()=>{clear();});
-dialog.addEventListener('keydown',e=>e.stopPropagation());
-clue.onclick=()=>toggleClue(hint.hidden);
-buttons.forEach(b=>{
- b.onclick=function(){
-   if(mode==='order'){
-    if(selected.includes(b))selected.splice(selected.indexOf(b));
-    else selected.push(b);
-    sequence();
-   } else {
-    buttons.forEach(x=>mark(x,x===b));
-    if(mode==='both' || b.dataset.slot===mode)say(done);
-    else {toggleClue(false);say(hint.textContent+' Take another look.',true);}
-   }
- };
-});
-undo.onclick=()=>{selected.pop();sequence();};
-again.onclick=()=>{clear();buttons[0]?.focus({preventScroll:true});dialog.scrollTop=0;};
-next.onclick=()=>{
- if(mode==='do' && feed.hidden) {say(done);next.textContent='Open board →';reveal(next);return;}
- dialog.close();
-};
-el('mtools').onclick=()=>{
- const off=el('mqbar').classList.toggle('mcollapsed');
- el('mtools').setAttribute('aria-expanded',String(!off));
- el('mtools').textContent=off?'Tools':'Hide tools';
-};
-el('clearAll')?.addEventListener('click',clear);
-if(location.hash==='#first-minute')open();
-})();</script>
-</body></html>
+</script></body></html>
