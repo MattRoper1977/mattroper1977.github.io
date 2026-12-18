@@ -47,5 +47,29 @@ exports.verify = async ({page, origin}) => {
     assert((await result.first().getAttribute('href')).endsWith(encodeURI(lesson.file)));
   }
   await page.setViewportSize({width:390,height:844});
+  // Week filters alone missed missing boards in the ordinary half-term list.
+  await page.goto(origin+'/Lessons/');
+  await page.locator('#scards a[data-spring-hub]').first().waitFor();
+  assert.equal(await page.locator('#scards a[data-spring-hub]').count(), 10);
+  assert.equal(await page.locator('[data-card="lifeskills"] a[data-spring-topic]').count(), 4);
+  for (const [subject, last] of [['science','SCI_BUILD_S1_W06_P2'],
+      ['humanities-re','HUM_BUILD_S1_W06'], ['art-studio','ART_BUILD_S1_W06_P2']]) {
+    await page.goto(origin+'/Lessons/subject.html?subject='+subject);
+    await page.locator('#rows .teaching-week a[data-board]').first().waitFor({state:'attached'});
+    const terms = await page.locator('#term-nav button').allTextContents();
+    assert(terms.includes('Autumn 2') && terms[terms.indexOf('Autumn 2')+1] === 'Spring 1', subject);
+    await page.locator('#term-nav button[data-term-open="unit|Spring 1"]').click();
+    const weeks = page.locator('#rows [data-group="unit|Spring 1"] .teaching-week');
+    assert.equal(await weeks.count(), 6, subject);
+    for (let n=0; n<6; n++) {
+      const week = weeks.nth(n);
+      assert.match(await week.locator(':scope > button').innerText(), new RegExp('Spring 1 · Week '+(n+1)));
+      assert.equal(await week.locator('a.go[data-board]').count(), 2, subject);
+    }
+    const sixth = weeks.last(), heading = sixth.locator(':scope > button');
+    if (await heading.getAttribute('aria-expanded') !== 'true') await heading.click();
+    const link = sixth.locator('a.go[data-board="'+last+'"]');
+    assert(await link.isVisible() && await link.getAttribute('href') === '/spring-1/'+last+'/index.html', last);
+  }
   return {widths:[320,390,900,1280],unit:lesson.unit,legacyReferenceSearch:true,titleMap:map?'available':'compatible fallback'};
 };
