@@ -103,7 +103,15 @@ exports.verify = async ({page, origin}) => {
   }
   const direct = await page.locator('#scards [data-view-term]').evaluateAll(links =>
     links.map(a => [a.getAttribute('aria-label'),a.href]));
+  const recovered = new Set();
   for (const [name, term, weeks, lessons] of [
+      ['Careers','Autumn 1',7,28], ['Food','Autumn 1',6,22],
+      ['Community Projects','Autumn 1',7,25], ['Community Projects','Autumn 2',8,8],
+      ['Creative Arts','Autumn 1',7,42], ['Creative Arts','Autumn 2',7,29],
+      ['Challenge','Autumn 2',7,8], ['Hospitality','Autumn 2',7,11],
+      ['Vocational','Autumn 1',7,15], ['Enterprise','Autumn 2',6,6],
+      ['Personal Effectiveness','Autumn 1',7,13], ['Personal Effectiveness','Autumn 2',7,14],
+      ['Independent Living','Autumn 1',7,24], ['Independent Living','Autumn 2',7,9],
       ['Challenge','Spring 1',6,6], ['Hospitality','Spring 1',6,12],
       ['PSHE','Autumn 1',7,7], ['PSHE','Spring 1',6,6], ['Vocational','Spring 1',6,6],
       ['Design and Technology','Autumn 2',8,8], ['ICT and Computing','Autumn 1',8,15],
@@ -118,6 +126,19 @@ exports.verify = async ({page, origin}) => {
     assert.equal(await page.locator('#term-nav [aria-current]').textContent(), term);
     assert(await page.locator('#rows .subject-week').count() >= weeks, label);
     assert(await page.locator('#rows .subject-week a.lrow-title').count() >= lessons, label);
+    const links = await page.locator('#rows .subject-week a.go[href^="/autumn/"]').evaluateAll(as => as.map(a => a.href));
+    for (const link of links) recovered.add(link);
+    if (label === 'Hospitality · Autumn 2') {
+      assert.match(await page.locator('.subject-week[open] summary').innerText(), /Week 4/);
+      assert.match(await page.locator('#lead a').getAttribute('href'), /subject=x-vocational/);
+      assert.match(await page.locator('.subject-week summary').first().innerText(), /Earlier plan/);
+    }
+  }
+  assert(recovered.size >= 36, 'The recovered Autumn lessons are reachable through the subject cards');
+  for (const link of recovered) {
+    const response = await page.request.get(link);
+    assert.equal(response.status(), 200, link);
+    assert((await response.text()).includes('/Lessons/subject.html?subject='), link);
   }
   return {widths:[320,390,900,1280],unit:lesson.unit,legacyReferenceSearch:true,titleMap:map?'available':'compatible fallback'};
 };
