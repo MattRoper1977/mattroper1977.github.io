@@ -611,7 +611,40 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 }
 @media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
 @media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
-@media print{#minute,.mtools,.mstart{display:none!important}}</style></head>
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -621,18 +654,16 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <span class="ttl">Sexual health and getting advice</span>
     <span class="meta">PSHE, RSHE &amp; Citizenship · SUMMIT · Spring 1 · Week 5</span>
   </div>
-  <button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
   <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
   <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Type on this display">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Public lesson setup and where to find the full notes privately">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -669,130 +700,31 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <button><span>7 · Check</span><small>33–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
 <div id="goalline"><b>Goal</b>To create a plain-fact guide explaining why feeling well does not rule out an STI, distinguishing pregnancy prevention from STI risk reduction, and explaining confidential advice with clear safety limits.</div>
-<div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>To create a plain-fact guide explaining why feeling well does not rule out an STI, distinguishing pregnancy prevention from STI risk reduction, and explaining confidential advice with clear safety limits.</span></label><label><input type="checkbox" data-sc="1"><span>I can explain why feeling well is not a test and compare two types of protection.</span></label><label><input type="checkbox" data-sc="2"><span>I can ask about privacy, its safety limits and a backup source of help.</span></label></div></div>
+<div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>I can explain why feeling well is not a test and compare two types of protection.</span></label><label><input type="checkbox" data-sc="2"><span>I can ask about privacy, its safety limits and a backup source of help.</span></label></div></div>
 <div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board"><span class="rr-tag">Board rule</span><div class="rr-steps"><span class="rr-step" data-rstep="0">Use fictional third-person cases ONLY</span> → <span class="rr-step" data-rstep="1">Feeling well ≠ no STI (ask health pro)</span> → <span class="rr-step" data-rstep="2">Pill = pregnancy only; condoms lower many STI risks</span> → <span class="rr-step" data-rstep="3">Confidential = private with safety limits</span> → <span class="rr-step" data-rstep="4">Trusted adult + backup; urgent care never waits</span></div></div>
 <main class="deck">
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive: Health Advice Desk opens</h1>
-      <span class="pill">0–5 min · silent · on your own</span>
-      <span class="pill muted">📄 Card side 1</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">Clues &amp; bridge</button>
-      <button class="mini-btn gold" id="arrPlusBtn">+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Calm start:</b> Three plain-fact cards sit on the desk using fictional third-person adult cases ONLY. Never share personal health or relationship details — private responses, quiet pauses, and Pass are always respected.</span>
-    <span class="pill ok">Fictional cases · volunteers only</span>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Three Plain-Fact Health Advice Rules (Fictional Adult Cases)</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg viewBox="0 0 640 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Health Advice Desk showing three plain-fact information cards for fictional Adult Character A: Card 1 Feeling well is not a test, Card 2 Pregnancy prevention vs STI risk reduction, and Card 3 Confidential advice private in care AND"><rect width="640" height="245" fill="#f7fbfc"/><g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle"><rect x="16" y="10" width="608" height="30" rx="8" fill="#103740"/><text x="320" y="30" font-size="12.5" font-weight="850" fill="#f4d892">THE HEALTH ADVICE DESK · THREE PLAIN-FACT RULES (FICTIONAL ADULT CASES)</text><rect x="20" y="50" width="192" height="146" rx="9" fill="#ffffff" stroke="#1e5c6b" stroke-width="2"/><text x="116" y="72" font-size="11.5" font-weight="850" fill="#103740">1 · TESTING &amp; SIGNS</text><text x="116" y="98" font-size="11" font-weight="750" fill="#16222d">Check what signs</text><text x="116" y="116" font-size="11" font-weight="750" fill="#16222d">can &amp; cannot prove.</text><text x="116" y="142" font-size="10.8" font-weight="750" fill="#1e5c6b">Compare feeling well</text><text x="116" y="164" font-size="10.5" font-weight="750" fill="#485866">with asking a health</text><text x="116" y="180" font-size="10.5" font-weight="750" fill="#485866">pro about testing.</text><rect x="224" y="50" width="192" height="146" rx="9" fill="#ffffff" stroke="#1b6e49" stroke-width="2"/><text x="320" y="72" font-size="11.5" font-weight="850" fill="#135236">2 · TWO HEALTH AIMS</text><text x="320" y="98" font-size="11" font-weight="750" fill="#16222d">Match each method</text><text x="320" y="116" font-size="11" font-weight="750" fill="#a5352e">to its actual aim:</text><text x="320" y="142" font-size="10.8" font-weight="750" fill="#135236">pregnancy prevention</text><text x="320" y="162" font-size="10.5" font-weight="750" fill="#16222d">vs reducing STI risk</text><text x="320" y="178" font-size="10.5" font-weight="750" fill="#485866">(check both clearly).</text><rect x="428" y="50" width="192" height="146" rx="9" fill="#ffffff" stroke="#194c7a" stroke-width="2"/><text x="524" y="72" font-size="11.5" font-weight="850" fill="#0f3150">3 · PRIVATE + SAFE</text><text x="524" y="98" font-size="11" font-weight="750" fill="#16222d">Check what stays</text><text x="524" y="116" font-size="11" font-weight="750" fill="#16222d">private in care AND</text><text x="524" y="142" font-size="10.8" font-weight="750" fill="#0f3150">what safety rule</text><text x="524" y="162" font-size="10.5" font-weight="750" fill="#16222d">applies if there is</text><text x="524" y="178" font-size="10.5" font-weight="750" fill="#485866">risk of serious harm.</text><rect x="20" y="206" width="600" height="28" rx="7" fill="#e8f4f7" stroke="#1e5c6b" stroke-width="1.5"/><text x="320" y="224" font-size="11.2" font-weight="800" fill="#103740">Fictional third-person cases ONLY · Personal health stays strictly private · Pass always respected</text></g></svg></div>
-        <div class="canvas-bar"><span>Review Testing &amp; Signs, Two Health Aims, and Private + Safe calmly before answering.</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top"><h3>Joining after a gap?</h3><button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button></div>
-          <ul><li>Use the quick start your teacher gives you. Point, say or show one idea.</li></ul>
-          <div class="cc-foot">Rejoin the class at the current step. You can ask for a quiet rehearsal.</div></div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Sit down and open your book (or use Type pad).</li><li class="dim">Answer the 3 recall questions on your own using your card.</li><li class="dim">Try the Lead-in. Missed last lesson? Ask for your short-sequence card.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">If a fictional adult feels completely well, what does that show about whether they have a sexually transmitted infection (STI)?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Think about whether someone can carry an infection without noticing signs.</div><div class="ans">✓ Feeling well does not prove there is no STI: some STIs cause no noticeable symptoms at all, so only professional advice and suitable testing can check.</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">Name TWO different health aims people may ask a health professional about.</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Compare a method aimed at pregnancy prevention against one that lowers STI risk.</div><div class="ans">✓ Preventing pregnancy (contraception) and reducing the risk of sexually transmitted infections (STIs).</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">What does &#x27;confidential&#x27; mean in health care?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Weigh everyday medical privacy alongside an adult&#x27;s duty to keep someone safe.</div><div class="ans">✓ Confidential means private care with clear safety limits: staff keep information private, yet may need to share a serious safety concern to protect someone (and usually explain this first).</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">How can someone get accurate, private sexual health advice while understanding testing, protection limits, and confidentiality?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Word prompts / bridge:</b> Think about how clear facts and an upfront privacy question help someone get timely, trustworthy care.</div><div class="ans">✓ Use plain factual rules: seek professional advice even without symptoms, keep pregnancy and STI aims distinct, ask privacy limits up front, and never delay urgent care.</div></div>
-      <div class="book-frame"><b>✎ In your book (frame only)</b>Getting safe, private health advice starts by knowing ___ and asking ___.</div>
-      <div class="stretch-box" id="arrPlusBox"><b>+ Next Step+ early-finisher challenge:</b> Why is knowing the safety limits of confidentiality BEFORE sharing details reassuring rather than scary?</div>
-      <div class="late-tip">Joining now? Ask for the current step.</div>
-
-    </div>
-  </div>
-</section>
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter: True or False with a Reason · Fictional Case 1</h1>
-      <span class="pill">5–8 min · on your own · try then show</span>
-      <span class="pill gold">True or False + Reason</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare all 3</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Why this matters:</b> Judge Fictional Adult Character B&#x27;s statement privately (or pass) and pair your verdict with a plain factual reason.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Fictional Case 1 · Feeling Well vs Infection Risk</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg viewBox="0 0 640 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="True or False with a Reason starter displaying Adult Character B's statement claiming that feeling well proves no STI is present."><rect width="640" height="315" rx="12" fill="#f7fbfc" stroke="#b5c9ce" stroke-width="2"/><rect x="22" y="18" width="10" height="22" rx="2" fill="#1e5c6b"/><text x="42" y="35" font-family="Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="850" fill="#103740">TRUE OR FALSE WITH A REASON · FICTIONAL CASE 1</text><line x1="22" y1="50" x2="618" y2="50" stroke="#c8dce0" stroke-width="2"/><rect x="28" y="68" width="584" height="106" rx="10" fill="#ffffff" stroke="#1e5c6b" stroke-width="2.2"/><text x="320" y="96" font-family="Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="850" text-anchor="middle" fill="#1e5c6b">FICTIONAL ADULT CHARACTER B CLAIMS:</text><text x="320" y="128" font-family="Segoe UI,Arial,sans-serif" font-size="14.5" font-weight="800" text-anchor="middle" fill="#16222d">“If an adult feels completely well after a possible</text><text x="320" y="150" font-family="Segoe UI,Arial,sans-serif" font-size="14.5" font-weight="800" text-anchor="middle" fill="#16222d">STI risk, that proves there is no infection.”</text><rect x="28" y="188" width="584" height="66" rx="9" fill="#e8f4f7" stroke="#1e5c6b" stroke-width="1.5"/><text x="320" y="212" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="850" text-anchor="middle" fill="#103740">KEEP IT THIRD-PERSON &amp; FACTUAL:</text><text x="320" y="234" font-family="Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="750" text-anchor="middle" fill="#16222d">Judge Character B's statement as True or False and pair your verdict with a plain health reason.</text><rect x="28" y="268" width="584" height="30" rx="7" fill="#103740"/><text x="320" y="287" font-family="Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="800" text-anchor="middle" fill="#f4d892">Choose Option A, B or C privately (or pass — never share personal health history).</text></svg></div>
-      <div class="canvas-bar"><span>Use fictional third-person facts ONLY — check whether feeling well rules out an STI.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">Know first · method terms on screen</h3></div>
-        <ul><li><b>STI:</b> A sexually transmitted infection passed through sexual contact; some cause no signs.</li><li><b>Contraception:</b> Methods used to help prevent pregnancy; many do not protect against STIs.</li><li><b>Confidential:</b> Private care with clear safety limits if someone faces serious risk of harm.</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the case and all three options silently.</li><li class="dim">On your own: write A, B or C and your deciding reason in your book.</li><li class="dim">Show your letter (or pass) when asked — then compare all 3.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Fictional Case 1: Adult Character B claims, “If an adult feels completely well after a possible STI risk, that proves there is no infection.” True or False — and why?</p>
-      <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="1" data-idx="0"><div><b>A</b> False: some STIs cause no signs, so ask a health professional</div><div class="opt-why">✓ Exact! Because some STIs cause no noticeable symptoms, feeling well cannot rule out an infection — a health professional can advise on suitable tests and timing.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>B</b> True: every STI causes clear noticeable signs straight away</div><div class="opt-why">✗ False — many STIs can be present without obvious symptoms, so waiting to feel ill is unsafe.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C</b> False: classmates should diagnose the infection and pick a test</div><div class="opt-why">✗ Careful — while Character B is wrong, a classroom NEVER diagnoses anyone or picks tests or treatment; a qualified health professional advises.</div></button></div>
-
-      <div class="book-frame">
-        <b>✎ In your book (frames only — use your card)</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">Frame A</button>
-          <button data-tier="ind">Frame B</button>
-          <button data-tier="asp">Frame C</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">Option ___ is right because some STIs ___ and a health professional advises on ___.</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>Character B&#x27;s statement is ___ (Option ___) because ___, and the class never ___.</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Judge B&#x27;s claim and distinguish seeking professional advice from diagnosing someone.</div>
-      </div>
-      <div class="late-tip">↪ <b>Just arrived?</b> Write the title, pick A, B or C on your own, and circle the deciding word.</div>
-
-    </div>
-  </div>
-</section>
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do: Model Three Plain-Fact Health Rules (4 steps)</h1>
       <span class="pill">8–13 min · teacher models → fade to you</span>
-      <span class="pill muted">📄 Card side 1 · pens down first</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal or cover</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
   <div class="bridge-bar">
-    <span><b>Faded model:</b> Follow three factual third-person rules covering silent STIs, pregnancy vs STI protection limits, and confidential care with safety limits.</span>
+    <span><b>Teacher model ·</b> Follow three factual third-person rules covering silent STIs, pregnancy vs STI protection limits, and confidential care with safety limits.</span>
   </div>
   <div class="grid2">
     <div class="card">
@@ -800,154 +732,25 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
         <h2 id="idoVisTitle">Step 1 · Feeling Well Does Not Rule Out an STI</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="STEP 1 · FEELING WELL DOES NOT RULE OUT AN STI"><rect width="640" height="310" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="420" height="30" rx="15" fill="#1e5c6b"/><text x="34" y="31" font-size="11.8" font-weight="850" fill="#ffffff">STEP 1 · FEELING WELL DOES NOT RULE OUT AN STI</text><text x="618" y="31" font-size="11.5" font-weight="800" text-anchor="end" fill="#485866">HEALTH ADVICE DESK</text><rect x="20" y="54" width="188" height="156" rx="10" fill="#e6f5ed" stroke="#1b6e49" stroke-width="2.2"/><rect x="20" y="54" width="188" height="30" rx="10" fill="#243b55"/><text x="114" y="74" font-size="12.5" font-weight="850" text-anchor="middle" fill="#f4d892">1 · TESTING FACTS</text><text x="114" y="108" font-size="11.8" font-weight="850" text-anchor="middle" fill="#103740">Some STIs have NO</text><text x="114" y="130" font-size="11.8" font-weight="850" text-anchor="middle" fill="#103740">noticeable signs</text><text x="114" y="152" font-size="11.6" font-weight="850" text-anchor="middle" fill="#1b6e49">Ask health pro on</text><text x="114" y="174" font-size="11.6" font-weight="850" text-anchor="middle" fill="#1b6e49">tests &amp; timing ✓</text><path d="M210 130 H222" stroke="#243b55" stroke-width="3"/><rect x="226" y="54" width="188" height="156" rx="10" fill="#ffffff" stroke="#c8d0d6" stroke-width="2.2"/><rect x="226" y="54" width="188" height="30" rx="10" fill="#243b55"/><text x="320" y="74" font-size="12.5" font-weight="850" text-anchor="middle" fill="#f4d892">2 · TWO AIMS</text><text x="320" y="108" font-size="11.5" font-weight="650" text-anchor="middle" fill="#485866">Pregnancy vs STI</text><text x="320" y="130" font-size="11.5" font-weight="650" text-anchor="middle" fill="#485866">coming in Step 2…</text><path d="M416 130 H428" stroke="#243b55" stroke-width="3"/><rect x="432" y="54" width="188" height="156" rx="10" fill="#ffffff" stroke="#c8d0d6" stroke-width="2.2"/><rect x="432" y="54" width="188" height="30" rx="10" fill="#243b55"/><text x="526" y="74" font-size="12.5" font-weight="850" text-anchor="middle" fill="#f4d892">3 · PRIVACY LIMITS</text><text x="526" y="108" font-size="11.5" font-weight="650" text-anchor="middle" fill="#485866">Confidential care</text><text x="526" y="130" font-size="11.5" font-weight="650" text-anchor="middle" fill="#485866">coming in Step 3…</text><rect x="20" y="224" width="600" height="72" rx="10" fill="#f0f2f5" stroke="#c8d0d6" stroke-width="1.4"/><text x="320" y="252" font-size="11.8" font-weight="850" text-anchor="middle" fill="#243b55">No symptoms ≠ no infection — a health professional advises on tests and timing</text><text x="320" y="276" font-size="11.5" font-weight="650" text-anchor="middle" fill="#485866">The classroom never diagnoses a person, promises a test result, or chooses treatment.</text></g></svg></div>
+      <div class="stage-canvas" id="idoSvg"><svg viewbox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="STEP 1 · FEELING WELL DOES NOT RULE OUT AN STI"><rect width="640" height="310" fill="#f7f5ef"></rect><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="420" height="30" rx="15" fill="#1e5c6b"></rect><text x="34" y="31" font-size="11.8" font-weight="850" fill="#ffffff">STEP 1 · FEELING WELL DOES NOT RULE OUT AN STI</text><text x="618" y="31" font-size="11.5" font-weight="800" text-anchor="end" fill="#485866">HEALTH ADVICE DESK</text><rect x="20" y="54" width="188" height="156" rx="10" fill="#e6f5ed" stroke="#1b6e49" stroke-width="2.2"></rect><rect x="20" y="54" width="188" height="30" rx="10" fill="#243b55"></rect><text x="114" y="74" font-size="12.5" font-weight="850" text-anchor="middle" fill="#f4d892">1 · TESTING FACTS</text><text x="114" y="108" font-size="11.8" font-weight="850" text-anchor="middle" fill="#103740">Some STIs have NO</text><text x="114" y="130" font-size="11.8" font-weight="850" text-anchor="middle" fill="#103740">noticeable signs</text><text x="114" y="152" font-size="11.6" font-weight="850" text-anchor="middle" fill="#1b6e49">Ask health pro on</text><text x="114" y="174" font-size="11.6" font-weight="850" text-anchor="middle" fill="#1b6e49">tests &amp; timing ✓</text><path d="M210 130 H222" stroke="#243b55" stroke-width="3"></path><rect x="226" y="54" width="188" height="156" rx="10" fill="#ffffff" stroke="#c8d0d6" stroke-width="2.2"></rect><rect x="226" y="54" width="188" height="30" rx="10" fill="#243b55"></rect><text x="320" y="74" font-size="12.5" font-weight="850" text-anchor="middle" fill="#f4d892">2 · TWO AIMS</text><text x="320" y="108" font-size="11.5" font-weight="650" text-anchor="middle" fill="#485866">Pregnancy vs STI</text><text x="320" y="130" font-size="11.5" font-weight="650" text-anchor="middle" fill="#485866">coming in Step 2…</text><path d="M416 130 H428" stroke="#243b55" stroke-width="3"></path><rect x="432" y="54" width="188" height="156" rx="10" fill="#ffffff" stroke="#c8d0d6" stroke-width="2.2"></rect><rect x="432" y="54" width="188" height="30" rx="10" fill="#243b55"></rect><text x="526" y="74" font-size="12.5" font-weight="850" text-anchor="middle" fill="#f4d892">3 · PRIVACY LIMITS</text><text x="526" y="108" font-size="11.5" font-weight="650" text-anchor="middle" fill="#485866">Confidential care</text><text x="526" y="130" font-size="11.5" font-weight="650" text-anchor="middle" fill="#485866">coming in Step 3…</text><rect x="20" y="224" width="600" height="72" rx="10" fill="#f0f2f5" stroke="#c8d0d6" stroke-width="1.4"></rect><text x="320" y="252" font-size="11.8" font-weight="850" text-anchor="middle" fill="#243b55">No symptoms ≠ no infection — a health professional advises on tests and timing</text><text x="320" y="276" font-size="11.5" font-weight="650" text-anchor="middle" fill="#485866">The classroom never diagnoses a person, promises a test result, or chooses treatment.</text></g></svg></div>
       <div class="canvas-bar"><span id="idoVisCap">Some STIs have no noticeable signs — a health professional advises on suitable tests and timing (class never diagnoses).</span></div>
-      <div class="analogy-box" id="idoAnalogy"><b>📖 Everyday analogy:</b> Like asking a qualified optician before buying glasses rather than guessing from a friend&#x27;s advice: you can feel fine yet still benefit from a check, tinted lenses and reading lenses serve different aims, and you can ask clearly what stays on your private record.</div>
+      <div class="analogy-box" id="idoAnalogy"><b>📖 Everyday analogy:</b> Like asking a qualified optician before buying glasses rather than guessing from a friend's advice: you can feel fine yet still benefit from a check, tinted lenses and reading lenses serve different aims, and you can ask clearly what stays on your private record.</div>
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Track Steps 1–3: silent STIs → pregnancy vs STI protection limits → confidential care &amp; trusted-adult routes.</li><li class="dim">Notice: strictly third-person fictional adults — never diagnose, prescribe, or share personal details.</li><li class="dim">Review privately in Step 4 before deciding for Fictional Clients 1, 2 and 3.</li></ol>
-      </div>
-      <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Silent STIs</button><button class="tab-btn" data-idotab="1">2 · Two Aims</button><button class="tab-btn" data-idotab="2">3 · Privacy Limits</button><button class="tab-btn" data-idotab="3">4 · Model Fades</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Feeling Well Does Not Rule Out an STI</p><p style="margin:0 0 7px;">Fictional Adult A feels well after a possible STI risk — can feeling fine prove zero infection?</p><ul style="margin:0 0 8px;padding-left:20px;"><li><b>Plain fact:</b> some STIs cause <b>no noticeable symptoms</b> at all, so feeling well cannot rule out an infection.</li><li><b>Sound step:</b> ask a qualified <b>sexual health professional</b> about suitable tests and the right timing.</li><li><b>Classroom limit:</b> we never diagnose a character, promise a test result, or choose treatment.</li></ul><div class="wo"><span class="wl">Testing fact</span><span class="wp">Tap or write with pen…</span><span class="wa">No symptoms ≠ no STI · Ask a health professional on tests &amp; timing.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Silent-STI fact and no-diagnosis limit clear.</div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Pregnancy Prevention vs Reducing STI Risk</p><p style="margin:0 0 7px;">Two different health questions require clear, accurate facts — never guess one method covers both.</p><ul style="margin:0 0 8px;padding-left:20px;"><li><b>Contraceptive pill:</b> helps prevent <b>pregnancy only</b> — it does <b>NOT</b> protect against STIs.</li><li><b>Condoms (barrier):</b> correct use helps prevent pregnancy AND <b>lowers the risk of many STIs</b>, yet <b>cannot remove every risk</b>.</li><li><b>Classroom limit:</b> a health professional advises on suitable choices — we never prescribe a method.</li></ul><div class="wo"><span class="wl">Two aims</span><span class="wp">Tap or write with pen…</span><span class="wa">Pill = pregnancy only · Condom lowers many STI risks (never removes all).</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Both aims and honest limits separated cleanly.</div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Confidential Advice, Safety Limits &amp; Trusted Routes</p><p style="margin:0 0 7px;">Confidential advice is available including for young people under sixteen (assessed by a health professional).</p><ul style="margin:0 0 8px;padding-left:20px;"><li><b>Ask up front:</b> “What will stay private, and when might you need to share a serious safety concern?”</li><li><b>Safety limit:</b> private care is NOT absolute secrecy — staff may share a serious risk of harm to protect someone (usually discussed first).</li><li><b>Trusted routes:</b> ask trusted staff privately to help reach a health pro (if unavailable/unhelpful, try another trusted adult or safeguarding lead). <b>Urgent care never waits for class.</b></li></ul><div class="wo"><span class="wl">Private + safe</span><span class="wp">Tap or write with pen…</span><span class="wa">Ask privacy Q first · Serious harm shared · Backup adult + urgent care first.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Confidentiality limits and safe routes locked.</div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Your go (faded): Review All 3 Plain-Fact Rules Privately</p><p style="margin:0 0 7px;">Cover Steps 1–3. Review all three third-person rules quietly (or pass).</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Can feeling well rule out an STI? ___. Does the contraceptive pill protect against STIs? ___.</li><li>What privacy question can Adult A ask first, and what if the first trusted adult is unavailable?</li></ul><div class="wo"><span class="wl">Facts 1 &amp; 2</span><span class="wp">Tap or write with pen…</span><span class="wa">No (some STIs have no signs) · No (pill = pregnancy only; condoms lower many risks, not all).</span></div><div class="wo"><span class="wl">Fact 3</span><span class="wp">Tap or write with pen…</span><span class="wa">&#x27;What stays private &amp; when might you share a safety concern?&#x27; · Try another trusted adult or safeguarding lead.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Ready to advise Fictional Cases 1, 2 and 3.</div></div></div>
+      <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Silent STIs</button><button class="tab-btn" data-idotab="1">2 · Two Aims</button><button class="tab-btn" data-idotab="2">3 · Privacy Limits</button><button class="tab-btn" data-idotab="3">4 · Final check</button></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Feeling Well Does Not Rule Out an STI</p><ul style="margin:0 0 8px;padding-left:20px;"><li><b>Plain fact:</b> some STIs cause <b>no noticeable symptoms</b> at all, so feeling well cannot rule out an infection.</li><li><b>Sound step:</b> ask a qualified <b>sexual health professional</b> about suitable tests and the right timing.</li><li><b>Classroom limit:</b> we never diagnose a character, promise a test result, or choose treatment.</li></ul><div class="wo"><span class="wl">Testing fact</span><span class="wp">Teacher model</span><span class="wa">No symptoms ≠ no STI · Ask a health professional on tests &amp; timing.</span></div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Pregnancy Prevention vs Reducing STI Risk</p><p style="margin:0 0 7px;">Two different health questions require clear, accurate facts — never guess one method covers both.</p><ul style="margin:0 0 8px;padding-left:20px;"><li><b>Contraceptive pill:</b> helps prevent <b>pregnancy only</b> — it does <b>NOT</b> protect against STIs.</li><li><b>Condoms (barrier):</b> correct use helps prevent pregnancy AND <b>lowers the risk of many STIs</b>, yet <b>cannot remove every risk</b>.</li><li><b>Classroom limit:</b> a health professional advises on suitable choices — we never prescribe a method.</li></ul><div class="wo"><span class="wl">Two aims</span><span class="wp">Teacher model</span><span class="wa">Pill = pregnancy only · Condom lowers many STI risks (never removes all).</span></div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Confidential Advice, Safety Limits &amp; Trusted Routes</p><p style="margin:0 0 7px;">Confidential advice is available including for young people under sixteen (assessed by a health professional).</p><ul style="margin:0 0 8px;padding-left:20px;"><li><b>Safety limit:</b> private care is NOT absolute secrecy — staff may share a serious risk of harm to protect someone (usually discussed first).</li><li><b>Trusted routes:</b> ask trusted staff privately to help reach a health pro (if unavailable/unhelpful, try another trusted adult or safeguarding lead). <b>Urgent care never waits for class.</b></li></ul><div class="wo"><span class="wl">Private + safe</span><span class="wp">Teacher model</span><span class="wa">Ask privacy Q first · Serious harm shared · Backup adult + urgent care first.</span></div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Final model: Review All 3 Plain-Fact Rules Privately</p><p style="margin:0 0 7px;">Cover Steps 1–3. Review all three third-person rules quietly (or pass).</p><div class="wo"><span class="wl">Facts 1 &amp; 2</span><span class="wp">Teacher model</span><span class="wa">No (some STIs have no signs) · No (pill = pregnancy only; condoms lower many risks, not all).</span></div><div class="wo"><span class="wl">Fact 3</span><span class="wp">Teacher model</span><span class="wa">I ask about privacy and when a safety concern must be shared. · Try another trusted adult or safeguarding lead.</span></div></div></div>
 
     </div>
   </div>
 </section>
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do · Clinic advice cards</h1>
-      <span class="pill">13–17 min · think first · you can pass</span>
-      <span class="pill gold">Practice together</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Read the source before choosing.</span>
-    <span class="pill ok" id="wd1Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Source record</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 223" role="img" aria-label="Source evidence for this question"><title>Evidence for the active question</title><g data-wd-source="0" style="display:inline"><rect x="0" y="0" width="640" height="223" rx="10" fill="white"/><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Case record</tspan></text><g transform="translate(0,38)"><rect x="10" y="8" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="34" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Card M</tspan></text><text x="211" y="34" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Testing advice</tspan></text><rect x="10" y="61" width="614" height="48" rx="8" fill="#f5f1e8"/><text x="22" y="87" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Card N</tspan></text><text x="211" y="87" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Contraception</tspan></text><rect x="10" y="114" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="140" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Response</tspan></text><text x="211" y="140" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Fictional cases or pass</tspan></text></g></g><g data-wd-source="1" style="display:none"><rect x="0" y="0" width="640" height="223" rx="10" fill="white"/><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Case record</tspan></text><g transform="translate(0,38)"><rect x="10" y="8" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="34" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Card M</tspan></text><text x="211" y="34" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Testing advice</tspan></text><rect x="10" y="61" width="614" height="48" rx="8" fill="#f5f1e8"/><text x="22" y="87" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Card N</tspan></text><text x="211" y="87" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Contraception</tspan></text><rect x="10" y="114" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="140" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Response</tspan></text><text x="211" y="140" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Fictional cases or pass</tspan></text></g></g><g data-wd-source="2" style="display:none"><rect x="0" y="0" width="640" height="223" rx="10" fill="white"/><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Case record</tspan></text><g transform="translate(0,38)"><rect x="10" y="8" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="34" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Card M</tspan></text><text x="211" y="34" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Testing advice</tspan></text><rect x="10" y="61" width="614" height="48" rx="8" fill="#f5f1e8"/><text x="22" y="87" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Card N</tspan></text><text x="211" y="87" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Contraception</tspan></text><rect x="10" y="114" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="140" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Response</tspan></text><text x="211" y="140" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Fictional cases or pass</tspan></text></g></g></svg></div>
-      <div class="canvas-bar"><span id="wd1Cap">Read the record for the active question.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the question and locate the detail it asks about.</li><li class="dim">Choose an option. Show, point to or say your reason.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">Question 1</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">At the clinic, two fictional adults review clinic information cards. Use the cards or pass. Card M offers testing advice. Card N discusses contraception. A card claims that looking well settles whether someone has an STI. Which source could help check this?</div><div class="wd-clue" id="clue-wd1-0">Ask what appearance can actually show.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">1 · A health professional&#x27;s testing advice</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">2 · A friend&#x27;s guess from appearance</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">3 · A list of days without symptoms</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Question 2</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">At the clinic, two fictional adults review clinic information cards. Use the cards or pass. Card M offers testing advice. Card N discusses contraception. Card N describes an implant used to prevent pregnancy. Which second question still matters?</div><div class="wd-clue" id="clue-wd1-1">Separate the two aims on the cards.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">1 · Does the implant stop every STI?</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">2 · What helps reduce STI risk?</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">3 · Can feeling well confirm protection?</button></div><div class="wd-fb" id="fb-wd1-1"></div></div><div class="wd-item" id="wdi-wd1-2"><div class="wd-head"><span class="wd-code">Question 3</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-2">Deciding clue</button></div><div class="wd-text">At the clinic, two fictional adults review clinic information cards. Use the cards or pass. Card M offers testing advice. Card N discusses contraception. A leaflet says a private service shares nothing under any circumstances. What should a reader check?</div><div class="wd-clue" id="clue-wd1-2">Look for the boundary of confidentiality.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="0">1 · Which visitor asked the last question</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="1">2 · How to avoid mentioning any concern</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="2">3 · When safety concerns may be shared</button></div><div class="wd-fb" id="fb-wd1-2"></div></div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="hingeControl" >Start again</button><button type="button" id="useMore" aria-expanded="false" class="hingeControl" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>An advice leaflet for fictional adults promises “Every detail stays secret in every situation.” Which words need checking?</h2><p class="hingeControl">Mark the absolute promise. Suggest a question the adult could ask before sharing details, or pass.</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="hingeControl">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="hingeControl">“What stays private, and when might you need to tell someone to keep me safe?” The words “every situation” promise too much.</p></div><div class="hingeStep" hidden><p class="hingeControl">Another line reads “Feeling well proves there is no infection.” What should the editor change?</p></div><div class="hingeStep" hidden><p class="hingeControl">Some STIs have no symptoms. A health professional can advise about tests and timing. The leaflet cannot rule out infection.</p></div></div><button type="button" id="hingeBack" class="hingeControl" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="hingeControl" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>More practice · Clinic advice cards</h1>
-      <span class="pill">17–20 min · hinge &amp; fade → ready for task</span>
-      <span class="pill gold">Decision check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Try another case</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Make a decision and give the evidence for it.</span>
-    <span class="pill ok" id="wd2Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Source record</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 223" role="img" aria-label="Source evidence for this question"><title>Evidence for the active question</title><g data-wd-source="0" style="display:inline"><rect x="0" y="0" width="640" height="223" rx="10" fill="white"/><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Case record</tspan></text><g transform="translate(0,38)"><rect x="10" y="8" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="34" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Card M</tspan></text><text x="211" y="34" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Testing advice</tspan></text><rect x="10" y="61" width="614" height="48" rx="8" fill="#f5f1e8"/><text x="22" y="87" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Card N</tspan></text><text x="211" y="87" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Contraception</tspan></text><rect x="10" y="114" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="140" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Response</tspan></text><text x="211" y="140" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Fictional cases or pass</tspan></text></g></g><g data-wd-source="1" style="display:none"><rect x="0" y="0" width="640" height="223" rx="10" fill="white"/><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Case record</tspan></text><g transform="translate(0,38)"><rect x="10" y="8" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="34" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Card M</tspan></text><text x="211" y="34" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Testing advice</tspan></text><rect x="10" y="61" width="614" height="48" rx="8" fill="#f5f1e8"/><text x="22" y="87" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Card N</tspan></text><text x="211" y="87" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Contraception</tspan></text><rect x="10" y="114" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="140" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Response</tspan></text><text x="211" y="140" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Fictional cases or pass</tspan></text></g></g><g data-wd-source="2" style="display:none"><rect x="0" y="0" width="640" height="223" rx="10" fill="white"/><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Case record</tspan></text><g transform="translate(0,38)"><rect x="10" y="8" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="34" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Card M</tspan></text><text x="211" y="34" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Testing advice</tspan></text><rect x="10" y="61" width="614" height="48" rx="8" fill="#f5f1e8"/><text x="22" y="87" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Card N</tspan></text><text x="211" y="87" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Contraception</tspan></text><rect x="10" y="114" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="140" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Response</tspan></text><text x="211" y="140" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Fictional cases or pass</tspan></text></g></g></svg></div>
-      <div class="canvas-bar"><span id="wd2Cap">Read the record for the active question.</span></div>
-      <div class="parallel-box" id="parallelBox">
-        <h4>🔄 Adaptive Parallel Recheck (No Menu) — Parallel Check · Pill &amp; STI Protection</h4>
-        <p style="margin:0 0 6px;font-weight:650;">A contraceptive pill helps prevent pregnancy. Does it also protect against STIs? Explain in one plain factual sentence.</p>
-        <p style="margin:0 0 7px;font-size:13.5px;color:var(--soft);">A contraceptive pill helps prevent pregnancy. Does it also protect against STIs? Give one clear plain-fact sentence.</p>
-        <button class="mini-btn" id="parRevBtn">Reveal parallel check</button>
-        <div class="wd-fb ok" id="parAns" style="margin-top:7px;">No — the contraceptive pill helps prevent pregnancy only and does not protect against STIs; ask a health professional about reducing infection risk (correct condom use lowers many STI risks yet cannot remove every risk).</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the question and locate the detail it asks about.</li><li class="dim">Choose an option. Show, point to or say your reason.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Question 1</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">At the clinic, two fictional adults review clinic information cards. Use the cards or pass. Card M offers testing advice. Card N discusses contraception. A poster promises that a barrier removes all infection risk. Which wording is accurate?</div><div class="wd-clue" id="clue-wd2-0">Notice the scope of the promise.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">1 · Removes the risk of every STI</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">2 · Can lower the risk of many STIs</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">3 · Confirms that testing is unnecessary</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Question 2</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">At the clinic, two fictional adults review clinic information cards. Use the cards or pass. Card M offers testing advice. Card N discusses contraception. At one of two advice points the helper is unavailable. A fictional person needs urgent help. What next?</div><div class="wd-clue" id="clue-wd2-1">Check whether it is safe to wait.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">1 · Wait for that helper&#x27;s next slot.</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">2 · Ask peers to judge the symptoms.</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">3 · Seek available help now.</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div><div class="wd-item" id="wdi-wd2-2"><div class="wd-head"><span class="wd-code">Question 3</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-2">Deciding clue</button></div><div class="wd-text">At the clinic, two fictional adults review clinic information cards. Use the cards or pass. Card M offers testing advice. Card N discusses contraception. A new card describes an injection for pregnancy prevention. Which label fits its scope?</div><div class="wd-clue" id="clue-wd2-2">Read which aim is named on the card.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="0">1 · Pregnancy protection only</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="1">2 · STI protection only</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="2">3 · Both kinds of protection</button></div><div class="wd-fb" id="fb-wd2-2"></div></div>
-      <div class="self-check">Give a quiet first answer. Ask to rehearse one step again if needed.</div>
-    </div>
-  </div>
-</div></section><section class="screen" id="scr-solo"><div class="newunit">
-<div class="newbar"><span class="eyebrow">My task   /   One step at a time</span><div role="group" aria-label="Task steps"><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary">Next step →</button></div></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source rows" tabindex="0"><div class="benchArt picBack"><div id="soloSvg"><svg viewBox="0 0 700 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="THE HEALTH ADVICE DESK · MAKE A PLAIN-FACT GUIDE FOR SOMEONE ELSE"><rect x="2" y="2" width="696" height="386" rx="14" fill="#fbf7ec" stroke="#b8aea0" stroke-width="2"/><rect x="24" y="20" width="11" height="22" rx="2" fill="#1e5c6b"/><text x="44" y="37" font-family="Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="850" fill="#16222d">THE HEALTH ADVICE DESK · MAKE A PLAIN-FACT GUIDE FOR SOMEONE ELSE</text><line x1="24" y1="54" x2="676" y2="54" stroke="#d2c7b8" stroke-width="2"/><rect x="24" y="72" width="204" height="148" rx="9" fill="#ffffff" stroke="#1e5c6b" stroke-width="2"/><rect x="24" y="72" width="204" height="32" rx="9" fill="#243b55"/><text x="126" y="93" font-family="Segoe UI,Arial,sans-serif" font-size="13.5" font-weight="800" text-anchor="middle" fill="#f4d892">1 · TESTING FACTS</text><text x="126" y="132" font-family="Segoe UI,Arial,sans-serif" font-size="13.0" font-weight="750" text-anchor="middle" fill="#16222d">Feeling well ≠ no STI</text><text x="126" y="158" font-family="Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="650" text-anchor="middle" fill="#485866">Some STIs have no signs</text><text x="126" y="196" font-family="Segoe UI,Arial,sans-serif" font-size="10.8" font-weight="750" text-anchor="middle" fill="#103740">Ask health pro on tests/timing</text><rect x="248" y="72" width="204" height="148" rx="9" fill="#ffffff" stroke="#1e5c6b" stroke-width="2"/><rect x="248" y="72" width="204" height="32" rx="9" fill="#243b55"/><text x="350" y="93" font-family="Segoe UI,Arial,sans-serif" font-size="13.5" font-weight="800" text-anchor="middle" fill="#f4d892">2 · TWO HEALTH AIMS</text><text x="350" y="132" font-family="Segoe UI,Arial,sans-serif" font-size="10.7" font-weight="750" text-anchor="middle" fill="#16222d">Pill = pregnancy only (no STI)</text><text x="350" y="158" font-family="Segoe UI,Arial,sans-serif" font-size="11.1" font-weight="650" text-anchor="middle" fill="#485866">Condoms lower many STI risks</text><text x="350" y="196" font-family="Segoe UI,Arial,sans-serif" font-size="10.3" font-weight="750" text-anchor="middle" fill="#103740">No method removes EVERY risk</text><rect x="472" y="72" width="204" height="148" rx="9" fill="#ffffff" stroke="#1e5c6b" stroke-width="2"/><rect x="472" y="72" width="204" height="32" rx="9" fill="#243b55"/><text x="574" y="93" font-family="Segoe UI,Arial,sans-serif" font-size="13.5" font-weight="800" text-anchor="middle" fill="#f4d892">3 · PRIVATE ROUTES</text><text x="574" y="132" font-family="Segoe UI,Arial,sans-serif" font-size="12.2" font-weight="750" text-anchor="middle" fill="#16222d">Ask privacy &amp; safety limits</text><text x="574" y="158" font-family="Segoe UI,Arial,sans-serif" font-size="10.7" font-weight="650" text-anchor="middle" fill="#485866">Trusted adult / safeguarding lead</text><text x="574" y="196" font-family="Segoe UI,Arial,sans-serif" font-size="12.0" font-weight="750" text-anchor="middle" fill="#103740">Urgent care never waits!</text><rect x="24" y="236" width="652" height="72" rx="9" fill="#e8f4f7" stroke="#b8c2cc" stroke-width="1.5"/><text x="350" y="264" font-family="Segoe UI,Arial,sans-serif" font-size="10.6" font-weight="800" text-anchor="middle" fill="#103740">Privacy question to include: &#x27;What stays private, and when might you need to share a safety concern?&#x27;</text><text x="350" y="290" font-family="Segoe UI,Arial,sans-serif" font-size="10.9" font-weight="650" text-anchor="middle" fill="#16222d">Confidential advice is available including under 16 (health pro assesses care); serious harm may be shared.</text><rect x="24" y="322" width="652" height="46" rx="8" fill="#fdeceb" stroke="#a5352e" stroke-width="2"/><text x="350" y="350" font-family="Segoe UI,Arial,sans-serif" font-size="10.4" font-weight="850" text-anchor="middle" fill="#8c2620">Fictional third-person cases ONLY · Zero personal disclosure · Never diagnose or prescribe · Pass valid</text></svg></div><button class="enlarge-btn" data-enlarge="soloSvg">Enlarge picture</button></div><p>Fictional guide.</p><p>Some STIs have no signs.</p><p>A health professional can advise about tests.</p><p>The pill helps prevent pregnancy but gives no STI protection.</p><p>Correct condom use reduces many STI risks and helps prevent pregnancy.</p><p>Risk can remain.</p><p>Advice is usually private.</p><p>A serious safety concern may need to be shared.</p><p>Pass or work privately.</p></div></div><div class="newtile alt"><div aria-live="polite"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Testing and symptoms guide box</h2><p>Explain why feeling well cannot rule out an STI. Signpost professional advice about testing without diagnosing.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Pregnancy vs infection risk box</h2><p>Compare what the pill and condoms aim to prevent. State a limit.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Private help and safety limits box</h2><p>Write a privacy question. Explain the serious safety exception. Give a trusted route to help and a back-up.</p></div></div><p class="cue">Use the made-up case only. You can pass.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can explain why feeling well is not a test and compare two types of protection.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can ask about privacy, its safety limits and a backup source of help.</span></label><details><summary>Test the same work</summary><p>Remove “always” from one claim in the guide. Is it accurate now? Replace any remaining promise with a precise limit.</p></details></div></div></div></section>
-<section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can explain why feeling well is not a test and compare two types of protection.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can ask about privacy, its safety limits and a backup source of help.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check: Sound Advice · Fictional Adult Feels Well After Possible Risk</h1>
-      <span class="pill">33–36 min · try quietly or pass</span>
-      <span class="pill gold">Silent-STI Fact Hinge</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare all 3</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Hinge check:</b> Verify the plain-fact advice for Fictional Adult A before completing unseen Fictional Brief D (pass respected).</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Hinge Check · Fictional Adult Feels Well After STI Risk</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg viewBox="0 0 640 305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HINGE CHECK · FICTIONAL ADULT FEELS WELL AFTER POSSIBLE STI RISK"><rect width="640" height="305" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="16" y="12" width="608" height="72" rx="10" fill="#243b55"/><text x="32" y="34" font-size="11.8" font-weight="850" fill="#f4d892">HINGE CHECK · FICTIONAL ADULT FEELS WELL AFTER POSSIBLE STI RISK</text><text x="32" y="56" font-size="10.4" font-weight="750" fill="#ffffff">Adult Character A feels well after a possible STI risk and has not spoken to a health professional</text><text x="32" y="75" font-size="11.8" font-weight="650" fill="#dbe6f0">Pick the sound plain-fact advice before showing 1, 2 or 3 fingers (or pass).</text><rect x="16" y="98" width="194" height="192" rx="11" fill="#ffffff" stroke="#9aa5b1" stroke-width="2.3"/><text x="113" y="126" font-size="13.5" font-weight="850" text-anchor="middle" fill="#16222d">1 · NO INFECTION</text><text x="113" y="160" font-size="12.4" font-weight="750" text-anchor="middle" fill="#16222d">Feeling well proves there</text><text x="113" y="182" font-size="12.5" font-weight="750" text-anchor="middle" fill="#16222d">is no infection present</text><rect x="28" y="222" width="170" height="44" rx="8" fill="#f2f4f7"/><text x="113" y="248" font-size="11.3" font-weight="800" text-anchor="middle" fill="#485866">Check against rule</text><rect x="223" y="98" width="194" height="192" rx="11" fill="#ffffff" stroke="#9aa5b1" stroke-width="2.3"/><text x="320" y="126" font-size="13.5" font-weight="850" text-anchor="middle" fill="#16222d">2 · ASK HEALTH PRO</text><text x="320" y="160" font-size="12.4" font-weight="750" text-anchor="middle" fill="#16222d">Ask a health professional</text><text x="320" y="182" font-size="12.5" font-weight="750" text-anchor="middle" fill="#16222d">about advice and tests</text><rect x="235" y="222" width="170" height="44" rx="8" fill="#f2f4f7"/><text x="320" y="248" font-size="11.3" font-weight="800" text-anchor="middle" fill="#485866">Check against rule</text><rect x="430" y="98" width="194" height="192" rx="11" fill="#ffffff" stroke="#9aa5b1" stroke-width="2.3"/><text x="527" y="126" font-size="13.5" font-weight="850" text-anchor="middle" fill="#16222d">3 · WAIT FOR SIGNS</text><text x="527" y="160" font-size="12.5" font-weight="750" text-anchor="middle" fill="#16222d">Wait until every possible</text><text x="527" y="182" font-size="12.5" font-weight="750" text-anchor="middle" fill="#16222d">symptom appears first</text><rect x="442" y="222" width="170" height="44" rx="8" fill="#f2f4f7"/><text x="527" y="248" font-size="11.3" font-weight="800" text-anchor="middle" fill="#485866">Check against rule</text></g></svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Vote 1, 2 or 3 first — then tap each scan button to test every option.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Scan Option 1</button><button class="mini-btn chk-scan-btn" data-scan="1">Scan Option 2</button><button class="mini-btn chk-scan-btn" data-scan="2">Scan Option 3</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Compare all three candidate advice lines neutrally against Case 1 facts.</li><li class="dim">Show 1, 2 or 3 fingers privately (or pass) on 3-2-1.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Fictional Adult Character A feels well after a possible STI risk. Which advice is sound and factual?</p>
-      <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1</b> Feeling well proves clearly that there is no infection present</div><div class="opt-why">✗ No — some STIs cause no noticeable symptoms, so feeling well can never rule out an infection.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>2</b> Ask a health professional about advice and tests; some STIs have no signs</div><div class="opt-why">✓ Exact! Because some STIs cause no symptoms, a sexual health professional can advise on suitable tests and timing (the class never diagnoses).</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3</b> Wait until every possible symptom appears before asking for advice</div><div class="opt-why">✗ No — waiting to feel ill delays helpful advice and care; a person does not need symptoms to ask a health professional.</div></button></div>
-      <div class="book-frame"><b>Depth check:</b> Some STIs cause no symptoms — a qualified health professional advises on suitable tests and timing without waiting for symptoms.</div>
-      <div class="late-tip">↪ Everyone joins this hinge check, whichever box you reached in My task.</div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-signoff"><div class="newunit">
-<div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit">Cover the follow-up</button></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p>Fictional adult D feels well but is worried about a possible STI. D fears everyone will be told. Give a reason to seek professional advice. What could D ask about privacy and its limits?</p><button type="button" id="showB" class="primary">Show part B →</button></div>
-<div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p>Name a route to help and a back-up. Use only the fictional case. You can pass.</p><button type="button" id="respond" class="primary">After feedback →</button></div></div>
-<div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Respond in the same colour, on the same page, or in your usual mode. Show what changed or explain what you kept.</div>
-<p class="cue">Tell an adult privately which step helped. Ask for one change next time. You can point, speak, use your card or pass. Agree how you will check it.</p></div>
-</div></section></main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · Use your card · 13–17 min</div><h1>Match the health claim to a relevant source of advice.</h1><div class="source-panel" data-source="0"><svg viewbox="0 0 984 228" role="img" aria-label="Fictional clinic · Information cards"><rect width="100%" height="100%" fill="#f4f8fa"></rect><path d="M0 0H984V55H0Z" fill="#123b4d"></path><text x="492" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#ffffff">Fictional clinic · Information cards</text><rect x="16" y="70" width="468" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="250" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">Card M</text><text x="250" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">Testing advice</text><rect x="500" y="70" width="468" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="734" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">Card N</text><text x="734" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">Contraception information</text></svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Try the new case on your card</h1><div class="source-panel" data-source="0"><p>An advice leaflet for fictional adults promises “Every detail stays secret in every situation.”</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
     <h2 id="aaaModalTitle">Reference</h2>
     <button class="dlg-close" id="aaaModalClose">Close ×</button>
@@ -959,8 +762,8 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"RSE_LAUNCH_S1_W05","title":"Sexual health and getting advice","world":"The Health Advice Desk","subject":"RSE","pathway":"SUMMIT","slot":"Date: ____ · Next","lo":"To create a plain-fact guide explaining why feeling well does not rule out an STI, distinguishing pregnancy prevention from STI risk reduction, and explaining confidential advice with clear safety limits.","sc":["To create a plain-fact guide explaining why feeling well does not rule out an STI, distinguishing pregnancy prevention from STI risk reduction, and explaining confidential advice with clear safety limits.","I can explain why feeling well is not a test and compare two types of protection.","I can ask about privacy, its safety limits and a backup source of help."],"rule":"1 · Use fictional third-person cases ONLY → 2 · Feeling well ≠ no STI (ask health pro) → 3 · Pill = pregnancy only; condoms lower many STI risks → 4 · Confidential = private with safety limits → 5 · Trusted adult + backup; urgent care never waits","ruleActive":{"0":[0,3],"1":[0,1],"2":[0,1,2,3,4],"3":[1,2,3],"4":[2,3,4],"5":[0,1,2,3,4],"6":[0,1],"7":[0,1,3,4]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"STEP 1 · FEELING WELL DOES NOT RULE OUT AN STI\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"420\" height=\"30\" rx=\"15\" fill=\"#1e5c6b\"/><text x=\"34\" y=\"31\" font-size=\"11.8\" font-weight=\"850\" fill=\"#ffffff\">STEP 1 · FEELING WELL DOES NOT RULE OUT AN STI<\/text><text x=\"618\" y=\"31\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"end\" fill=\"#485866\">HEALTH ADVICE DESK<\/text><rect x=\"20\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#e6f5ed\" stroke=\"#1b6e49\" stroke-width=\"2.2\"/><rect x=\"20\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"114\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">1 · TESTING FACTS<\/text><text x=\"114\" y=\"108\" font-size=\"11.8\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#103740\">Some STIs have NO<\/text><text x=\"114\" y=\"130\" font-size=\"11.8\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#103740\">noticeable signs<\/text><text x=\"114\" y=\"152\" font-size=\"11.6\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1b6e49\">Ask health pro on<\/text><text x=\"114\" y=\"174\" font-size=\"11.6\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1b6e49\">tests &amp; timing ✓<\/text><path d=\"M210 130 H222\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"320\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">2 · TWO AIMS<\/text><text x=\"320\" y=\"108\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">Pregnancy vs STI<\/text><text x=\"320\" y=\"130\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">coming in Step 2…<\/text><path d=\"M416 130 H428\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"526\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">3 · PRIVACY LIMITS<\/text><text x=\"526\" y=\"108\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">Confidential care<\/text><text x=\"526\" y=\"130\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">coming in Step 3…<\/text><rect x=\"20\" y=\"224\" width=\"600\" height=\"72\" rx=\"10\" fill=\"#f0f2f5\" stroke=\"#c8d0d6\" stroke-width=\"1.4\"/><text x=\"320\" y=\"252\" font-size=\"11.8\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#243b55\">No symptoms ≠ no infection — a health professional advises on tests and timing<\/text><text x=\"320\" y=\"276\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">The classroom never diagnoses a person, promises a test result, or chooses treatment.<\/text><\/g><\/svg>","title":"Step 1 · Feeling Well Does Not Rule Out an STI","caption":"Some STIs have no noticeable signs — a health professional advises on suitable tests and timing (class never diagnoses).","rsteps":[0,1]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"STEP 2 · SEPARATE PREGNANCY PREVENTION &amp; STI RISK\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"420\" height=\"30\" rx=\"15\" fill=\"#1e5c6b\"/><text x=\"34\" y=\"31\" font-size=\"10.9\" font-weight=\"850\" fill=\"#ffffff\">STEP 2 · SEPARATE PREGNANCY PREVENTION &amp; STI RISK<\/text><text x=\"618\" y=\"31\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"end\" fill=\"#485866\">HEALTH ADVICE DESK<\/text><rect x=\"20\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"20\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"114\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">1 · TESTING FACTS<\/text><text x=\"114\" y=\"108\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">Some STIs silent<\/text><text x=\"114\" y=\"130\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">Ask health pro ✓<\/text><path d=\"M210 130 H222\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#e6f5ed\" stroke=\"#1b6e49\" stroke-width=\"2.2\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"320\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">2 · TWO AIMS<\/text><text x=\"320\" y=\"108\" font-size=\"11.6\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#a5352e\">Pill: pregnancy only<\/text><text x=\"320\" y=\"130\" font-size=\"11.3\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#a5352e\">(zero STI protection)<\/text><text x=\"320\" y=\"152\" font-size=\"11.6\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1b6e49\">Condom used right:<\/text><text x=\"320\" y=\"174\" font-size=\"11.3\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1b6e49\">lowers many STI risks<\/text><path d=\"M416 130 H428\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"526\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">3 · PRIVACY LIMITS<\/text><text x=\"526\" y=\"108\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">Confidential care<\/text><text x=\"526\" y=\"130\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">coming in Step 3…<\/text><rect x=\"20\" y=\"224\" width=\"600\" height=\"72\" rx=\"10\" fill=\"#f0f2f5\" stroke=\"#c8d0d6\" stroke-width=\"1.4\"/><text x=\"320\" y=\"252\" font-size=\"9.9\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#243b55\">Correct condom use helps prevent pregnancy &amp; lowers many STI risks — yet never removes EVERY risk<\/text><text x=\"320\" y=\"276\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">Ask a health professional about both aims; the class never prescribes a method.<\/text><\/g><\/svg>","title":"Step 2 · Pregnancy Prevention vs Reducing STI Risk","caption":"The contraceptive pill helps prevent pregnancy only (no STI protection); correct condom use lowers many STI risks yet cannot remove every risk.","rsteps":[2]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"STEP 3 · CONFIDENTIAL ADVICE, SAFETY LIMITS &amp; ROUTES\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"420\" height=\"30\" rx=\"15\" fill=\"#1e5c6b\"/><text x=\"34\" y=\"31\" font-size=\"10.3\" font-weight=\"850\" fill=\"#ffffff\">STEP 3 · CONFIDENTIAL ADVICE, SAFETY LIMITS &amp; ROUTES<\/text><text x=\"618\" y=\"31\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"end\" fill=\"#485866\">HEALTH ADVICE DESK<\/text><rect x=\"20\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"20\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"114\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">1 · TESTING FACTS<\/text><text x=\"114\" y=\"108\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">Feeling well ≠ test<\/text><text x=\"114\" y=\"130\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">Ask health pro ✓<\/text><path d=\"M210 130 H222\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"320\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">2 · TWO AIMS<\/text><text x=\"320\" y=\"108\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">Pill ≠ STI barrier<\/text><text x=\"320\" y=\"130\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">Condom limit noted ✓<\/text><path d=\"M416 130 H428\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#e6f5ed\" stroke=\"#1b6e49\" stroke-width=\"2.2\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"526\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">3 · PRIVACY LIMITS<\/text><text x=\"526\" y=\"108\" font-size=\"11.3\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#194c7a\">Private care (incl. u16)<\/text><text x=\"526\" y=\"130\" font-size=\"11.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#194c7a\">Ask privacy Q first!<\/text><text x=\"526\" y=\"152\" font-size=\"11.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#a86416\">Serious harm shared<\/text><text x=\"526\" y=\"174\" font-size=\"11.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1b6e49\">Trusted staff route ✓<\/text><rect x=\"20\" y=\"224\" width=\"600\" height=\"72\" rx=\"10\" fill=\"#243b55\" stroke=\"#c8d0d6\" stroke-width=\"1.4\"/><text x=\"320\" y=\"252\" font-size=\"11.8\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">Ask first: &#x27;What stays private, and when might you need to share a safety concern?&#x27;<\/text><text x=\"320\" y=\"276\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#ffffff\">Try another trusted adult or safeguarding lead if needed; urgent care never waits for class.<\/text><\/g><\/svg>","title":"Step 3 · Confidential Advice, Safety Limits & Routes","caption":"Ask what stays private and when serious harm must be shared; trusted staff (or backup/safeguarding lead) help reach advice, and urgent care never waits.","rsteps":[3,4]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"STEP 4 · MODEL FADES — 3 FACTS &amp; PRIVACY QUESTION\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"420\" height=\"30\" rx=\"15\" fill=\"#1e5c6b\"/><text x=\"34\" y=\"31\" font-size=\"11.1\" font-weight=\"850\" fill=\"#ffffff\">STEP 4 · MODEL FADES — 3 FACTS &amp; PRIVACY QUESTION<\/text><text x=\"618\" y=\"31\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"end\" fill=\"#485866\">HEALTH ADVICE DESK<\/text><rect x=\"20\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"20\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"114\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">1 · TESTING FACTS<\/text><text x=\"114\" y=\"108\" font-size=\"11.8\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#103740\">Can feeling well<\/text><text x=\"114\" y=\"130\" font-size=\"11.8\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#a86416\">rule out an STI?<\/text><path d=\"M210 130 H222\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"320\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">2 · TWO AIMS<\/text><text x=\"320\" y=\"108\" font-size=\"11.8\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#103740\">Does the pill guard<\/text><text x=\"320\" y=\"130\" font-size=\"11.8\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#a86416\">against STIs? Limit?<\/text><path d=\"M416 130 H428\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"526\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">3 · PRIVACY LIMITS<\/text><text x=\"526\" y=\"108\" font-size=\"11.8\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#103740\">What privacy Q can<\/text><text x=\"526\" y=\"130\" font-size=\"11.8\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#a86416\">Character A ask?<\/text><rect x=\"20\" y=\"224\" width=\"600\" height=\"72\" rx=\"10\" fill=\"#f0f2f5\" stroke=\"#c8d0d6\" stroke-width=\"1.4\"/><text x=\"320\" y=\"252\" font-size=\"11.8\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#243b55\">Faded check: tell your partner all 3 plain facts (third-person only; pass respected)<\/text><text x=\"320\" y=\"276\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">Reveal the worked notes only after thinking privately or checking with a partner.<\/text><\/g><\/svg>","title":"Step 4 · Faded Model Check (Your Turn)","caption":"Review all three factual pillars privately using Fictional Adult Character A (pass always respected).","rsteps":[1,2,3]}],"wd1":[{"code":"Question 1","text":"At the clinic, two fictional adults review clinic information cards. Use the cards or pass. Card M offers testing advice. Card N discusses contraception. A card claims that looking well settles whether someone has an STI. Which source could help check this?","clue":"Ask what appearance can actually show.","choices":["1 · A health professional's testing advice","2 · A friend's guess from appearance","3 · A list of days without symptoms"],"ok_idx":0,"why_ok":"Some infections cause no symptoms. A health professional can advise about tests.","why_no":"Feeling well alone cannot show whether a test is needed."},{"code":"Question 2","text":"At the clinic, two fictional adults review clinic information cards. Use the cards or pass. Card M offers testing advice. Card N discusses contraception. Card N describes an implant used to prevent pregnancy. Which second question still matters?","clue":"Separate the two aims on the cards.","choices":["1 · Does the implant stop every STI?","2 · What helps reduce STI risk?","3 · Can feeling well confirm protection?"],"ok_idx":1,"why_ok":"An implant helps prevent pregnancy. It does not protect against STIs.","why_no":"Pregnancy and STI prevention are two different aims."},{"code":"Question 3","text":"At the clinic, two fictional adults review clinic information cards. Use the cards or pass. Card M offers testing advice. Card N discusses contraception. A leaflet says a private service shares nothing under any circumstances. What should a reader check?","clue":"Look for the boundary of confidentiality.","choices":["1 · Which visitor asked the last question","2 · How to avoid mentioning any concern","3 · When safety concerns may be shared"],"ok_idx":2,"why_ok":"The service can explain what stays private and when information may need to be shared for safety.","why_no":"A privacy promise needs to cover what happens if someone is at risk."}],"wd2":[{"code":"Question 1","text":"At the clinic, two fictional adults review clinic information cards. Use the cards or pass. Card M offers testing advice. Card N discusses contraception. A poster promises that a barrier removes all infection risk. Which wording is accurate?","clue":"Notice the scope of the promise.","choices":["1 · Removes the risk of every STI","2 · Can lower the risk of many STIs","3 · Confirms that testing is unnecessary"],"ok_idx":1,"why_ok":"Correct condom use reduces many STI risks. It does not remove all risk.","why_no":"Be careful with promises that cover every infection in all circumstances.","fixed_line":"Can lower the risk of many STIs. Correct condom use reduces many STI risks. It does not remove all risk."},{"code":"Question 2","text":"At the clinic, two fictional adults review clinic information cards. Use the cards or pass. Card M offers testing advice. Card N discusses contraception. At one of two advice points the helper is unavailable. A fictional person needs urgent help. What next?","clue":"Check whether it is safe to wait.","choices":["1 · Wait for that helper's next slot.","2 · Ask peers to judge the symptoms.","3 · Seek available help now."],"ok_idx":2,"why_ok":"Urgent concerns need prompt help. Another trusted adult or suitable service can help.","why_no":"Check whether support is available at the other point.","fixed_line":"Seek available help now. Urgent concerns need prompt help. Another trusted adult or suitable service can help."},{"code":"Question 3","text":"At the clinic, two fictional adults review clinic information cards. Use the cards or pass. Card M offers testing advice. Card N discusses contraception. A new card describes an injection for pregnancy prevention. Which label fits its scope?","clue":"Read which aim is named on the card.","choices":["1 · Pregnancy protection only","2 · STI protection only","3 · Both kinds of protection"],"ok_idx":0,"why_ok":"A contraceptive injection helps prevent pregnancy and does not protect against STIs.","why_no":"Find evidence for protection against infection as a separate aim."}],"chkScans":[{"label":"Scan Option 1","note":"Option 1 is unsafe — some STIs cause no noticeable signs at all!","svg":"<svg viewBox=\"0 0 640 305\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"HINGE CHECK · FICTIONAL ADULT FEELS WELL AFTER POSSIBLE STI RISK\"><rect width=\"640\" height=\"305\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"16\" y=\"12\" width=\"608\" height=\"72\" rx=\"10\" fill=\"#243b55\"/><text x=\"32\" y=\"34\" font-size=\"11.8\" font-weight=\"850\" fill=\"#f4d892\">HINGE CHECK · FICTIONAL ADULT FEELS WELL AFTER POSSIBLE STI RISK<\/text><text x=\"32\" y=\"56\" font-size=\"10.4\" font-weight=\"750\" fill=\"#ffffff\">Adult Character A feels well after a possible STI risk and has not spoken to a health professional<\/text><text x=\"32\" y=\"75\" font-size=\"11.8\" font-weight=\"650\" fill=\"#dbe6f0\">Pick the sound plain-fact advice before showing 1, 2 or 3 fingers (or pass).<\/text><rect x=\"16\" y=\"98\" width=\"194\" height=\"192\" rx=\"11\" fill=\"#fdeceb\" stroke=\"#a5352e\" stroke-width=\"2.3\"/><text x=\"113\" y=\"126\" font-size=\"13.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#16222d\">1 · NO INFECTION<\/text><text x=\"113\" y=\"160\" font-size=\"12.4\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">Feeling well proves there<\/text><text x=\"113\" y=\"182\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">is no infection present<\/text><rect x=\"28\" y=\"222\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#f9dad8\"/><text x=\"113\" y=\"248\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#7f231e\">✗ Some STIs have no signs<\/text><rect x=\"223\" y=\"98\" width=\"194\" height=\"192\" rx=\"11\" fill=\"#ffffff\" stroke=\"#9aa5b1\" stroke-width=\"2.3\"/><text x=\"320\" y=\"126\" font-size=\"13.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#16222d\">2 · ASK HEALTH PRO<\/text><text x=\"320\" y=\"160\" font-size=\"12.4\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">Ask a health professional<\/text><text x=\"320\" y=\"182\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">about advice and tests<\/text><rect x=\"235\" y=\"222\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#f2f4f7\"/><text x=\"320\" y=\"248\" font-size=\"11.3\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#485866\">Check against rule<\/text><rect x=\"430\" y=\"98\" width=\"194\" height=\"192\" rx=\"11\" fill=\"#ffffff\" stroke=\"#9aa5b1\" stroke-width=\"2.3\"/><text x=\"527\" y=\"126\" font-size=\"13.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#16222d\">3 · WAIT FOR SIGNS<\/text><text x=\"527\" y=\"160\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">Wait until every possible<\/text><text x=\"527\" y=\"182\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">symptom appears first<\/text><rect x=\"442\" y=\"222\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#f2f4f7\"/><text x=\"527\" y=\"248\" font-size=\"11.3\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#485866\">Check against rule<\/text><\/g><\/svg>"},{"label":"Scan Option 2","note":"Option 2 is right: ask a sexual health professional about advice and suitable tests!","svg":"<svg viewBox=\"0 0 640 305\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"HINGE CHECK · FICTIONAL ADULT FEELS WELL AFTER POSSIBLE STI RISK\"><rect width=\"640\" height=\"305\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"16\" y=\"12\" width=\"608\" height=\"72\" rx=\"10\" fill=\"#243b55\"/><text x=\"32\" y=\"34\" font-size=\"11.8\" font-weight=\"850\" fill=\"#f4d892\">HINGE CHECK · FICTIONAL ADULT FEELS WELL AFTER POSSIBLE STI RISK<\/text><text x=\"32\" y=\"56\" font-size=\"10.4\" font-weight=\"750\" fill=\"#ffffff\">Adult Character A feels well after a possible STI risk and has not spoken to a health professional<\/text><text x=\"32\" y=\"75\" font-size=\"11.8\" font-weight=\"650\" fill=\"#dbe6f0\">Pick the sound plain-fact advice before showing 1, 2 or 3 fingers (or pass).<\/text><rect x=\"16\" y=\"98\" width=\"194\" height=\"192\" rx=\"11\" fill=\"#ffffff\" stroke=\"#9aa5b1\" stroke-width=\"2.3\"/><text x=\"113\" y=\"126\" font-size=\"13.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#16222d\">1 · NO INFECTION<\/text><text x=\"113\" y=\"160\" font-size=\"12.4\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">Feeling well proves there<\/text><text x=\"113\" y=\"182\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">is no infection present<\/text><rect x=\"28\" y=\"222\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#f2f4f7\"/><text x=\"113\" y=\"248\" font-size=\"11.3\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#485866\">Check against rule<\/text><rect x=\"223\" y=\"98\" width=\"194\" height=\"192\" rx=\"11\" fill=\"#e6f5ed\" stroke=\"#1b6e49\" stroke-width=\"2.3\"/><text x=\"320\" y=\"126\" font-size=\"13.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#16222d\">2 · ASK HEALTH PRO<\/text><text x=\"320\" y=\"160\" font-size=\"12.4\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">Ask a health professional<\/text><text x=\"320\" y=\"182\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">about advice and tests<\/text><rect x=\"235\" y=\"222\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#d6f0e2\"/><text x=\"320\" y=\"248\" font-size=\"11.3\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">✓ Sound factual advice<\/text><rect x=\"430\" y=\"98\" width=\"194\" height=\"192\" rx=\"11\" fill=\"#ffffff\" stroke=\"#9aa5b1\" stroke-width=\"2.3\"/><text x=\"527\" y=\"126\" font-size=\"13.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#16222d\">3 · WAIT FOR SIGNS<\/text><text x=\"527\" y=\"160\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">Wait until every possible<\/text><text x=\"527\" y=\"182\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">symptom appears first<\/text><rect x=\"442\" y=\"222\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#f2f4f7\"/><text x=\"527\" y=\"248\" font-size=\"11.3\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#485866\">Check against rule<\/text><\/g><\/svg>"},{"label":"Scan Option 3","note":"Option 3 delays helpful care — never wait to feel ill before asking for advice!","svg":"<svg viewBox=\"0 0 640 305\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"HINGE CHECK · FICTIONAL ADULT FEELS WELL AFTER POSSIBLE STI RISK\"><rect width=\"640\" height=\"305\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"16\" y=\"12\" width=\"608\" height=\"72\" rx=\"10\" fill=\"#243b55\"/><text x=\"32\" y=\"34\" font-size=\"11.8\" font-weight=\"850\" fill=\"#f4d892\">HINGE CHECK · FICTIONAL ADULT FEELS WELL AFTER POSSIBLE STI RISK<\/text><text x=\"32\" y=\"56\" font-size=\"10.4\" font-weight=\"750\" fill=\"#ffffff\">Adult Character A feels well after a possible STI risk and has not spoken to a health professional<\/text><text x=\"32\" y=\"75\" font-size=\"11.8\" font-weight=\"650\" fill=\"#dbe6f0\">Pick the sound plain-fact advice before showing 1, 2 or 3 fingers (or pass).<\/text><rect x=\"16\" y=\"98\" width=\"194\" height=\"192\" rx=\"11\" fill=\"#ffffff\" stroke=\"#9aa5b1\" stroke-width=\"2.3\"/><text x=\"113\" y=\"126\" font-size=\"13.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#16222d\">1 · NO INFECTION<\/text><text x=\"113\" y=\"160\" font-size=\"12.4\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">Feeling well proves there<\/text><text x=\"113\" y=\"182\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">is no infection present<\/text><rect x=\"28\" y=\"222\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#f2f4f7\"/><text x=\"113\" y=\"248\" font-size=\"11.3\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#485866\">Check against rule<\/text><rect x=\"223\" y=\"98\" width=\"194\" height=\"192\" rx=\"11\" fill=\"#ffffff\" stroke=\"#9aa5b1\" stroke-width=\"2.3\"/><text x=\"320\" y=\"126\" font-size=\"13.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#16222d\">2 · ASK HEALTH PRO<\/text><text x=\"320\" y=\"160\" font-size=\"12.4\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">Ask a health professional<\/text><text x=\"320\" y=\"182\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">about advice and tests<\/text><rect x=\"235\" y=\"222\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#f2f4f7\"/><text x=\"320\" y=\"248\" font-size=\"11.3\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#485866\">Check against rule<\/text><rect x=\"430\" y=\"98\" width=\"194\" height=\"192\" rx=\"11\" fill=\"#fdeceb\" stroke=\"#a5352e\" stroke-width=\"2.3\"/><text x=\"527\" y=\"126\" font-size=\"13.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#16222d\">3 · WAIT FOR SIGNS<\/text><text x=\"527\" y=\"160\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">Wait until every possible<\/text><text x=\"527\" y=\"182\" font-size=\"12.5\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#16222d\">symptom appears first<\/text><rect x=\"442\" y=\"222\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#f9dad8\"/><text x=\"527\" y=\"248\" font-size=\"11.3\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#7f231e\">✗ Do not wait to feel ill<\/text><\/g><\/svg>"}],"deskRef":{"words":[["Sexual health","Health and wellbeing linked to sexual contact and relationships; a health professional can advise."],["STI","A sexually transmitted infection passed through sexual contact; some cause no noticeable signs."],["Contraception","Methods used to help prevent pregnancy; many methods do NOT protect against STIs."],["Condom","A barrier method: correct use helps prevent pregnancy and lowers many STI risks, yet cannot remove every risk."],["Confidential","Private health care with clear safety limits: staff may share a serious risk of harm to protect someone."],["Trusted adult","A staff member or safeguarding lead who can privately help a young person reach a health professional."]],"sources":["Case 1 (Feeling well ≠ test): Some STIs have no symptoms. A health professional advises on suitable tests and timing. Class never diagnoses or picks treatment.","Case 2 (Two health aims): Contraceptive pill helps prevent pregnancy ONLY (not STIs). Correct condom use helps prevent pregnancy and lowers many STI risks, without removing every risk. Class never prescribes.","Case 3 (Confidentiality & routes): Confidential advice is available including under 16 (health pro assesses care), with clear serious-harm limits (usually discussed first). Ask: 'What stays private, and when might you share a safety concern?'","Safeguarding & Support: Ask trusted staff privately to help reach a suitable health professional; if unavailable/unhelpful, try another trusted adult or safeguarding lead. Urgent care never waits for class. Do NOT list named clinics, numbers, or websites.","We do practice record: At the clinic, two fictional adults review clinic information cards. Use the cards or pass. Card M offers testing advice. Card N discusses contraception."],"analogy":"Like asking a qualified optician before buying glasses rather than guessing from a friend's advice: you can feel fine yet still benefit from a check, tinted lenses and reading lenses serve different aims, and you can ask clearly what stays on your private record."},"nextStep":{"feedback":[{"label":"Keep advice separate from diagnosing or prescribing","look":"Guesses whether Character A 'has an infection' or tells A which contraception to use.","next":"Explain why A should ask a qualified health professional without diagnosing or prescribing.","edit":"Revise Box 1 or Box 2 so every line directs Character A to professional advice rather than diagnosing.","fresh":"A fictional adult asks a friend which test and medicine to take. What is the safer plain-fact reply?","expected":"Ask a qualified health professional — they advise on suitable tests, timing, and care without guessing."},{"label":"Keep pregnancy prevention and STI protection distinct","look":"Claims the pill blocks STIs or claims condoms remove 100% of every risk.","next":"State clearly that the pill prevents pregnancy only, and correct condom use lowers many STI risks without removing every risk.","edit":"Check both sentences in Box 2 for exact plain-fact accuracy.","fresh":"Does a method that helps prevent pregnancy automatically protect against STIs?","expected":"No — pregnancy prevention and STI risk reduction are separate aims; ask a health professional about both."},{"label":"State confidentiality's safety limit & backup trusted adult","look":"Writes 'confidential means staff can never tell anyone anything' or omits a backup adult.","next":"Include the safety limit (serious harm may be shared, usually discussed first) plus a backup trusted adult or safeguarding lead.","edit":"Add the safety limit and backup adult route to Box 3.","fresh":"What can a fictional adult ask at the start of a private appointment to feel clear about privacy?","expected":"'What stays private, and when might you need to share a serious safety concern?'"},{"label":"+ Next Step Plus · emphasise promptness & urgent-care priority","look":"Already covers silent STIs, two health aims with limits, privacy question, and backup trusted adult.","next":"Explain clearly why urgent health care must never wait for a classroom process or for every privacy question to be settled first.","edit":"Add a crisp urgent-care priority callout box to your reader guide.","fresh":"Why should a plain-fact health guide put an urgent-care reminder near the top?","expected":"Prompt professional care protects immediate health and safety and must never be delayed by a school routine."}],"plus":{"before":"Guide Draft A: 'If you feel fine you don't need a test. The pill stops STIs too, and clinics promise total secrecy no matter what danger exists.'","after":"Guide Draft B: 'Some STIs cause no noticeable signs, so feeling well cannot rule out infection — ask a health professional about suitable tests and timing. The contraceptive pill helps prevent pregnancy only (not STIs); correct condom use lowers many STI risks yet cannot remove every risk. Confidential care is private with clear safety limits (ask what stays private and when serious harm may be shared); ask trusted staff privately or a backup/safeguarding lead, and never delay urgent care.'","question":"Identify THREE vital factual or safety upgrades in Guide Draft B over Guide Draft A.","expected":"1. Corrects silent-STI myth (feeling well ≠ no infection, ask health pro); 2. Separates pill's pregnancy aim from condom STI risk reduction and its honest limit; 3. Replaces absolute-secrecy myth with accurate confidentiality safety limits, backup adult route, and urgent-care priority."}}}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"RSE_LAUNCH_S1_W05","title":"Sexual health and getting advice","world":"The Health Advice Desk","subject":"RSE","pathway":"SUMMIT","slot":"Date: ____ · Next","lo":"To create a plain-fact guide explaining why feeling well does not rule out an STI, distinguishing pregnancy prevention from STI risk reduction, and explaining confidential advice with clear safety limits.","sc":["I can explain why feeling well is not a test and compare two types of protection.","I can ask about privacy, its safety limits and a backup source of help."],"rule":"1 · Use fictional third-person cases ONLY → 2 · Feeling well ≠ no STI (ask health pro) → 3 · Pill = pregnancy only; condoms lower many STI risks → 4 · Confidential = private with safety limits → 5 · Trusted adult + backup; urgent care never waits","ruleActive":{"0":[0,3],"1":[0,1],"2":[0,1,2,3,4],"3":[1,2,3],"4":[2,3,4],"5":[0,1,2,3,4],"6":[0,1],"7":[0,1,3,4]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"STEP 1 · FEELING WELL DOES NOT RULE OUT AN STI\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"420\" height=\"30\" rx=\"15\" fill=\"#1e5c6b\"/><text x=\"34\" y=\"31\" font-size=\"11.8\" font-weight=\"850\" fill=\"#ffffff\">STEP 1 · FEELING WELL DOES NOT RULE OUT AN STI<\/text><text x=\"618\" y=\"31\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"end\" fill=\"#485866\">HEALTH ADVICE DESK<\/text><rect x=\"20\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#e6f5ed\" stroke=\"#1b6e49\" stroke-width=\"2.2\"/><rect x=\"20\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"114\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">1 · TESTING FACTS<\/text><text x=\"114\" y=\"108\" font-size=\"11.8\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#103740\">Some STIs have NO<\/text><text x=\"114\" y=\"130\" font-size=\"11.8\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#103740\">noticeable signs<\/text><text x=\"114\" y=\"152\" font-size=\"11.6\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1b6e49\">Ask health pro on<\/text><text x=\"114\" y=\"174\" font-size=\"11.6\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1b6e49\">tests &amp; timing ✓<\/text><path d=\"M210 130 H222\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"320\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">2 · TWO AIMS<\/text><text x=\"320\" y=\"108\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">Pregnancy vs STI<\/text><text x=\"320\" y=\"130\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">coming in Step 2…<\/text><path d=\"M416 130 H428\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"526\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">3 · PRIVACY LIMITS<\/text><text x=\"526\" y=\"108\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">Confidential care<\/text><text x=\"526\" y=\"130\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">coming in Step 3…<\/text><rect x=\"20\" y=\"224\" width=\"600\" height=\"72\" rx=\"10\" fill=\"#f0f2f5\" stroke=\"#c8d0d6\" stroke-width=\"1.4\"/><text x=\"320\" y=\"252\" font-size=\"11.8\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#243b55\">No symptoms ≠ no infection — a health professional advises on tests and timing<\/text><text x=\"320\" y=\"276\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">The classroom never diagnoses a person, promises a test result, or chooses treatment.<\/text><\/g><\/svg>","title":"Step 1 · Feeling Well Does Not Rule Out an STI","caption":"Some STIs have no noticeable signs — a health professional advises on suitable tests and timing (class never diagnoses).","rsteps":[0,1]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"STEP 2 · SEPARATE PREGNANCY PREVENTION &amp; STI RISK\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"420\" height=\"30\" rx=\"15\" fill=\"#1e5c6b\"/><text x=\"34\" y=\"31\" font-size=\"10.9\" font-weight=\"850\" fill=\"#ffffff\">STEP 2 · SEPARATE PREGNANCY PREVENTION &amp; STI RISK<\/text><text x=\"618\" y=\"31\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"end\" fill=\"#485866\">HEALTH ADVICE DESK<\/text><rect x=\"20\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"20\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"114\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">1 · TESTING FACTS<\/text><text x=\"114\" y=\"108\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">Some STIs silent<\/text><text x=\"114\" y=\"130\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">Ask health pro ✓<\/text><path d=\"M210 130 H222\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#e6f5ed\" stroke=\"#1b6e49\" stroke-width=\"2.2\"/><rect x=\"226\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"320\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">2 · TWO AIMS<\/text><text x=\"320\" y=\"108\" font-size=\"11.6\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#a5352e\">Pill: pregnancy only<\/text><text x=\"320\" y=\"130\" font-size=\"11.3\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#a5352e\">(zero STI protection)<\/text><text x=\"320\" y=\"152\" font-size=\"11.6\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1b6e49\">Condom used right:<\/text><text x=\"320\" y=\"174\" font-size=\"11.3\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1b6e49\">lowers many STI risks<\/text><path d=\"M416 130 H428\" stroke=\"#243b55\" stroke-width=\"3\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"/><rect x=\"432\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"/><text x=\"526\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">3 · PRIVACY LIMITS<\/text><text x=\"526\" y=\"108\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">Confidential care<\/text><text x=\"526\" y=\"130\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">coming in Step 3…<\/text><rect x=\"20\" y=\"224\" width=\"600\" height=\"72\" rx=\"10\" fill=\"#f0f2f5\" stroke=\"#c8d0d6\" stroke-width=\"1.4\"/><text x=\"320\" y=\"252\" font-size=\"9.9\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#243b55\">Correct condom use helps prevent pregnancy &amp; lowers many STI risks — yet never removes EVERY risk<\/text><text x=\"320\" y=\"276\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#485866\">Ask a health professional about both aims; the class never prescribes a method.<\/text><\/g><\/svg>","title":"Step 2 · Pregnancy Prevention vs Reducing STI Risk","caption":"The contraceptive pill helps prevent pregnancy only (no STI protection); correct condom use lowers many STI risks yet cannot remove every risk.","rsteps":[2]},{"svg":"<svg viewbox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"STEP 3 · CONFIDENTIAL ADVICE, SAFETY LIMITS &amp; ROUTES\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"><\/rect><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"420\" height=\"30\" rx=\"15\" fill=\"#1e5c6b\"><\/rect><text x=\"34\" y=\"31\" font-size=\"10.3\" font-weight=\"850\" fill=\"#ffffff\">STEP 3 · CONFIDENTIAL ADVICE, SAFETY LIMITS &amp; ROUTES<\/text><text x=\"618\" y=\"31\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"end\" fill=\"#485866\">HEALTH ADVICE DESK<\/text><rect x=\"20\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"><\/rect><rect x=\"20\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"><\/rect><text x=\"114\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">1 · TESTING FACTS<\/text><text x=\"114\" y=\"108\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">Feeling well ≠ test<\/text><text x=\"114\" y=\"130\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">Ask health pro ✓<\/text><path d=\"M210 130 H222\" stroke=\"#243b55\" stroke-width=\"3\"><\/path><rect x=\"226\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c8d0d6\" stroke-width=\"2.2\"><\/rect><rect x=\"226\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"><\/rect><text x=\"320\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">2 · TWO AIMS<\/text><text x=\"320\" y=\"108\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">Pill ≠ STI barrier<\/text><text x=\"320\" y=\"130\" font-size=\"11.6\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#135236\">Condom limit noted ✓<\/text><path d=\"M416 130 H428\" stroke=\"#243b55\" stroke-width=\"3\"><\/path><rect x=\"432\" y=\"54\" width=\"188\" height=\"156\" rx=\"10\" fill=\"#e6f5ed\" stroke=\"#1b6e49\" stroke-width=\"2.2\"><\/rect><rect x=\"432\" y=\"54\" width=\"188\" height=\"30\" rx=\"10\" fill=\"#243b55\"><\/rect><text x=\"526\" y=\"74\" font-size=\"12.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">3 · PRIVACY LIMITS<\/text><text x=\"526\" y=\"108\" font-size=\"11.3\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#194c7a\">Private care (incl. u16)<\/text><text x=\"526\" y=\"130\" font-size=\"11.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#194c7a\">Ask privacy Q first!<\/text><text x=\"526\" y=\"152\" font-size=\"11.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#a86416\">Serious harm shared<\/text><text x=\"526\" y=\"174\" font-size=\"11.5\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#1b6e49\">Trusted staff route ✓<\/text><rect x=\"20\" y=\"224\" width=\"600\" height=\"72\" rx=\"10\" fill=\"#243b55\" stroke=\"#c8d0d6\" stroke-width=\"1.4\"><\/rect><text x=\"320\" y=\"252\" font-size=\"11.8\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#f4d892\">I ask about privacy and the limits of confidentiality.<\/text><text x=\"320\" y=\"276\" font-size=\"11.5\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#ffffff\">Try another trusted adult or safeguarding lead if needed; urgent care never waits for class.<\/text><\/g><\/svg>","title":"Step 3 · Confidential Advice, Safety Limits & Routes","caption":"Ask what stays private and when serious harm must be shared; trusted staff (or backup/safeguarding lead) help reach advice, and urgent care never waits.","rsteps":[3,4]},{"svg":"<svg viewBox=\"0 0 984 228\" role=\"img\" aria-label=\"Worked example · The three moves\"><rect width=\"100%\" height=\"100%\" fill=\"#f4f8fa\"/><path d=\"M0 0H984V55H0Z\" fill=\"#123b4d\"/><text x=\"492\" y=\"37\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"27\" font-weight=\"700\" fill=\"#ffffff\">Worked example · The three moves<\/text><rect x=\"16\" y=\"70\" width=\"306\" height=\"143\" rx=\"13\" fill=\"#ffffff\" stroke=\"#aac7ca\" stroke-width=\"1.4\"/><text x=\"169\" y=\"99\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0a675d\">1<\/text><text x=\"169\" y=\"145\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">Silent STIs<\/text><rect x=\"338\" y=\"70\" width=\"306\" height=\"143\" rx=\"13\" fill=\"#ffffff\" stroke=\"#aac7ca\" stroke-width=\"1.4\"/><text x=\"491\" y=\"99\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0a675d\">2<\/text><text x=\"491\" y=\"145\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">Two Aims<\/text><rect x=\"660\" y=\"70\" width=\"306\" height=\"143\" rx=\"13\" fill=\"#ffffff\" stroke=\"#aac7ca\" stroke-width=\"1.4\"/><text x=\"813\" y=\"99\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0a675d\">3<\/text><text x=\"813\" y=\"145\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">Privacy Limits<\/text><\/svg>","title":"Applying the method","caption":"Follow the three moves in order. Watch how I check the result.","rsteps":[1,2,3]}],"deskRef":{"words":[["Sexual health","Health and wellbeing linked to sexual contact and relationships; a health professional can advise."],["STI","A sexually transmitted infection passed through sexual contact; some cause no noticeable signs."],["Contraception","Methods used to help prevent pregnancy; many methods do NOT protect against STIs."],["Condom","A barrier method: correct use helps prevent pregnancy and lowers many STI risks, yet cannot remove every risk."],["Confidential","Private health care with clear safety limits: staff may share a serious risk of harm to protect someone."],["Trusted adult","A staff member or safeguarding lead who can privately help a young person reach a health professional."]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"Like asking a qualified optician before buying glasses rather than guessing from a friend's advice: you can feel fine yet still benefit from a check, tinted lenses and reading lenses serve different aims, and you can ask clearly what stays on your private record."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["Testing and symptoms guide box","Pregnancy vs infection risk box","Private help and safety limits box"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -1027,7 +830,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1093,48 +896,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1164,39 +925,11 @@ document.addEventListener('click', e => {
   }
 });
 
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
-
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -1223,77 +956,8 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
-});
-
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
 });
 
 // ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
@@ -1364,96 +1028,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Respond in the same colour, on the same page, or in your usual mode.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1466,59 +1098,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function () {
-  const changed = ["wd1", "wd2"];
-  const previousSolve = window.__aaaOnWeDoSolve;
-  const previousFix = window.__aaaOnFix;
-  const previousReset = window.__aaaOnReset;
-  function showRecord(group, index) {
-    const board = document.getElementById(group + 'Svg');
-    board.querySelectorAll('[data-wd-source]').forEach(view => {
-      view.style.display = Number(view.dataset.wdSource) === index ? 'inline' : 'none';
-    });
-  }
-  window.__aaaOnWeDoSolve = function (group, index, option, item) {
-    if (!changed.includes(group)) {
-      if (previousSolve) previousSolve(group, index, option, item);
-      return;
-    }
-    const cards = Array.from(document.querySelectorAll('[id^="wdi-' + group + '-"]'));
-    const next = cards.findIndex(card => card.classList.contains('active'));
-    showRecord(group, next < 0 ? index : next);
-    const caption = document.getElementById(group + 'Cap');
-    caption.textContent = next < 0 ? 'All decisions checked.' : 'Source for question ' + (next + 1) + '.';
-  };
-  window.__aaaOnFix = function (group, index, item) {
-    if (!changed.includes(group) && previousFix) previousFix(group, index, item);
-  };
-  window.__aaaOnReset = function () {
-    if (previousReset) previousReset();
-    changed.forEach(group => {
-      showRecord(group, 0);
-      document.getElementById(group + 'Cap').textContent = 'Read the record for the active question.';
-    });
-  };
-})();
-</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1553,7 +1136,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1670,185 +1253,4 @@ setInterval(pace, 15000);
 stageChanged();
 window.addEventListener('load', function(){ later(); });
 })();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
-})();
-
-(function(){
- const $=k=>document.getElementById(k);
- const all=s=>Array.from(document.querySelectorAll(s));
- const startArt=$('chkSvg').innerHTML,startNote=$('chkScanNote').textContent;
- $('useMore').addEventListener('click',()=>{
-   if(!$('extraHinge').hidden)$('extraHinge').scrollIntoView({block:'start'});
- });
- function mirror(cb,n){
-   let top=document.querySelector('#loDrawer [data-sc="'+n+'"]');
-   if(top.checked!==cb.checked){top.checked=cb.checked;top.dispatchEvent(new Event('change'));}
-   all('.privateTick[data-tick="'+n+'"]').forEach(x=>{x.checked=cb.checked});
- }
- all('.privateTick').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.tick)));
- all('#loDrawer [data-sc]').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.sc)));
- $('clearAll').addEventListener('click',()=>{
-   $('chkSvg').innerHTML=startArt;$('chkScanNote').textContent=startNote;
-   all('.chk-scan-btn, .wd-clue-btn, #arrClueBtn, #arrPlusBtn, #idoAnalogyBtn, #idoPenBtn, #wd1PenBtn, #parToggleBtn').forEach(x=>x.classList.remove('on'));
-   all('details').forEach(d=>d.open=false);
-   all('.catch-card').forEach(c=>{const b=c.querySelector('.tkaf-open');if(b){b.textContent='Open';c.classList.add('tkaf-shut')}});
-   $('parRevBtn').textContent='Reveal parallel check';
-   $('useMore').setAttribute('aria-expanded','false');
-   all('.source,.card').forEach(n=>n.scrollTop=0);
- });
-})();
-</script><dialog class="noprint" id="minute" aria-labelledby="mqask" data-mode="do" data-detail="Which source in the lesson could confirm the answer?">
-<div class="mqback"><strong><small>First minute</small><span>Sexual health and getting advice</span></strong><button type="button" id="mqclose">Open board →</button></div>
-<div class="mqbody">
-<div class="mqleft"><svg viewBox="0 0 230 164" aria-hidden="true" stroke="#153c4b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="114" cy="146" rx="94" ry="9" fill="#bddccd" stroke="none"/><path fill="#fffdf3" d="M48 23h105q16 0 16 15v43q0 15-15 15H90l-30 22 3-22H48q-17 0-17-16V39q0-16 17-16z"/><path fill="#ffcb69" d="M119 75h64q17 0 17 16v28q0 14-15 14h-8l3 18-28-18h-29q-18 0-18-16V91q0-16 14-16z"/><path d="M54 48h87M54 65h38M126 97h52M126 113h31" fill="none"/></svg><small>RSE · Week 5</small><strong>Keep it fictional</strong><p>Use the example. You can pass or work quietly.</p></div>
-<div class="mqwork"><div class="mqkind">Try it in your book</div><h2 tabindex="-1" autofocus id="mqask">A fictional student wants reliable information about a health service.</h2>
-<div class="mqoptions"><div class="mqstep"><span class="mqletter">1</span><span>Sketch a signpost with space for the service and a verified way to contact it.</span></div><div class="mqstep"><span class="mqletter">2</span><span>Add one question about what happens at a visit.</span></div></div>
-<p hidden class="mqhint" id="mqhint">Use the fictional case only. No personal details belong on the board.</p><p role="status" aria-live="polite" class="mqfeed" id="mqfeed" hidden></p>
-<div class="mqcontrols"><button type="button" id="mqclue" aria-expanded="false" aria-controls="mqhint">Clue</button><button type="button" id="mqundo" hidden>Undo</button><button type="button" id="mqagain" hidden>Start again</button><button type="button" class="mqnext" id="mqnext">Check my idea</button></div>
-</div></div></dialog>
-<script>(function () {
-'use strict';
-const el = id => document.getElementById(id);
-const dialog = el('minute');
-if (!dialog || typeof dialog.showModal !== 'function') {
-  el('mstart').hidden=true;
-  el('mtools').hidden=true;
-  el('mqbar').classList.remove('mcollapsed');
-  return;
-}
-const mode = dialog.dataset.mode;
-const buttons = Array.from(dialog.querySelectorAll('.mqoption'));
-const feed = el('mqfeed'), hint = el('mqhint'), clue=el('mqclue'), undo=el('mqundo'), next=el('mqnext');
-const again=el('mqagain');
-const selected=[];
-const label = b => b.querySelector('.mqletter');
-const done = dialog.dataset.detail;
-const mark = (b,on) => b.setAttribute('aria-pressed',String(on));
-function reveal(node) {
- if (node.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom-10) node.scrollIntoView({block:'nearest'});
-}
-function say(text, retry){
- feed.hidden=!text;
- feed.dataset.ask=retry?'yes':'no';
- feed.textContent=text;
- if(text)reveal(feed);
-}
-function sequence(){
- buttons.forEach((b)=>{
-   const i=selected.indexOf(b);
-   label(b).textContent= i===-1?'·':String(i+1);
-   mark(b,i!==-1);
-   b.setAttribute('aria-label',(i===-1?'Choose ':('Step '+(i+1)+'. '))+b.lastElementChild.textContent);
- });
- undo.disabled=selected.length===0;
- if(selected.length===buttons.length){
-   const correct=selected.every((b,i)=>Number(b.dataset.slot)===i);
-   if(correct){
-    const focused=document.activeElement;
-    selected.forEach(b=>b.parentElement.append(b));
-    if(buttons.includes(focused))focused.focus({preventScroll:true});
-    say(done);
-   }
-   else {
-    const same = selected.findIndex((b,i)=>Number(b.dataset.slot)!==i);
-    say((same>0?'Keep the first step. Check what comes next. ':'Look again at which step comes first. ')+hint.textContent+' Undo a step or start again.',true);
-   }
- } else { say(''); }
-}
-function toggleClue(on) {
- hint.hidden=!on; clue.setAttribute('aria-expanded',String(on));
- clue.textContent=on?'Hide clue':'Clue';
- if(on)reveal(hint);
-}
-function clear() {
- selected.length=0;
- toggleClue(false);
- if(mode==='order'){buttons.forEach(b=>b.parentElement.append(b));sequence();}
- else { buttons.forEach(b=>mark(b,false)); say(''); }
- if(mode==='do')next.textContent='Check my idea';
-}
-function open(){
- if(dialog.open)return;
- clear();dialog.showModal();dialog.scrollTop=0;
-}
-el('mstart').onclick=open;
-el('mqclose').onclick=()=>dialog.close();
-dialog.addEventListener('close',()=>{clear();});
-dialog.addEventListener('keydown',e=>e.stopPropagation());
-clue.onclick=()=>toggleClue(hint.hidden);
-buttons.forEach(b=>{
- b.onclick=function(){
-   if(mode==='order'){
-    if(selected.includes(b))selected.splice(selected.indexOf(b));
-    else selected.push(b);
-    sequence();
-   } else {
-    buttons.forEach(x=>mark(x,x===b));
-    if(mode==='both' || b.dataset.slot===mode)say(done);
-    else {toggleClue(false);say(hint.textContent+' Take another look.',true);}
-   }
- };
-});
-undo.onclick=()=>{selected.pop();sequence();};
-again.onclick=()=>{clear();buttons[0]?.focus({preventScroll:true});dialog.scrollTop=0;};
-next.onclick=()=>{
- if(mode==='do' && feed.hidden) {say(done);next.textContent='Open board →';reveal(next);return;}
- dialog.close();
-};
-el('mtools').onclick=()=>{
- const off=el('mqbar').classList.toggle('mcollapsed');
- el('mtools').setAttribute('aria-expanded',String(!off));
- el('mtools').textContent=off?'Tools':'Hide tools';
-};
-el('clearAll')?.addEventListener('click',clear);
-if(location.hash==='#first-minute')open();
-})();</script>
-</body></html>
+</script></body></html>

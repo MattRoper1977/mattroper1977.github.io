@@ -589,7 +589,40 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 }
 @media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
 @media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
-@media print{#minute,.mtools,.mstart{display:none!important}}</style></head>
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -599,18 +632,16 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <span class="ttl">Refresh our project focus</span>
     <span class="meta">Community project · TRACK · Spring 1 · Week 1</span>
   </div>
-  <button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
   <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
   <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Temporary typing pad visible on this screen">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Public lesson setup and where to find the full notes privately">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -647,10 +678,10 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <button><span>7 · Check</span><small>33–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
-<div id="goalline"><b>Goal</b>Compare two ways to meet a real need and put my reasoned proposal to the group.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>Compare two ways to meet a real need and put my reasoned proposal to the group.</span></label><label><input type="checkbox" data-sc="1"><span>I compared two ideas against a need somebody had checked.</span></label><label><input type="checkbox" data-sc="2"><span>I explained my choice and changed one detail after a reply.</span></label></div></div>
+<div id="goalline"><b>Goal</b>Compare two ways to meet a real need and put my reasoned proposal to the group.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>I can compare two ideas against a need somebody had checked.</span></label><label><input type="checkbox" data-sc="2"><span>I explained my choice and changed one detail after a reply.</span></label></div></div>
 <div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board">
   <span class="rr-tag">Board Rule</span>
   <div class="rr-steps"><span class="rr-step" data-rstep="0">Find the user </span> → <span class="rr-step" data-rstep="1"> Weigh two ideas </span> → <span class="rr-step" data-rstep="2"> Plan the trial</span></div>
@@ -658,129 +689,19 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 
 <main class="deck">
 
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive · The sign proposal desk</h1>
-      <span class="pill">0–5 min · silent · on your own</span>
-      <span class="pill muted">Your card</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">Recall clues</button>
-      <button class="mini-btn gold" id="arrPlusBtn">★+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all (4 min)</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Open your book. Start with what you remember.</span>
-    <span class="pill ok">Quiet thinking time</span>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Look closely</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Opening evidence · Review, reader leaned closer. Draft space, one short line" viewBox="0 0 600 152" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>Opening evidence</title><rect x="0" y="0" width="600" height="152" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#416044" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >Opening evidence</text><rect x="14" y="49" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="50" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="76" font-size="17" font-weight="700" fill="#416044" >Review</text><text x="212" y="77" font-size="20" font-weight="500" fill="#193043" >reader leaned closer</text><rect x="14" y="99" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="100" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="126" font-size="17" font-weight="700" fill="#416044" >Draft space</text><text x="212" y="127" font-size="20" font-weight="500" fill="#193043" >one short line</text></svg></div>
-        <div class="canvas-bar"><span>The sign proposal desk</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top">
-            <h3>Joining now?</h3>
-            <button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button>
-          </div>
-          <ul><li>Use your short-sequence card.</li></ul>
-          <div class="cc-foot">Return to the current stage when ready.</div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Open your book or use the type pad.</li><li class="dim">Try each recall question.</li><li class="dim">Think about the lead-in.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">What makes a review useful for the next job?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Think about what the previous work taught the team.</div><div class="ans">A change people noticed</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">Which person can explain a problem with a sign?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Look for first-hand experience of using the sign.</div><div class="ans">A reader who used it</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">What should happen before a group uses a new space?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Think about who can agree to the use of that space.</div><div class="ans">Check with the adult</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">A sign has room for one short line. What would you find out before redrawing it?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Start with the person trying to use the sign.</div><div class="ans">Which line the reader needs to find.</div></div><div class="book-frame"><b>In your book</b>Keep your first idea. Point out the detail you used.</div>
-      <div class="stretch-box" id="arrPlusBox">If the source is only a suggestion, say how you would check it.</div>
-      <div class="late-tip">Use your short-sequence card.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter · spot the fault</h1>
-      <span class="pill">5–8 min · on your own · write then show</span>
-      <span class="pill gold">First response</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare choices</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Work on your own first. Save the detail that decided it.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>spot the fault</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Starter evidence · Review, heading hard to see. Idea, larger letters. Approval, empty" viewBox="0 0 600 305" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>Starter evidence</title><rect x="0" y="0" width="600" height="305" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#416044" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >Starter evidence</text><rect x="12" y="49" width="576" height="90" rx="5" fill="#fffdf6" stroke="#b7c5cc" stroke-width="2"/><rect x="31" y="61" width="198" height="60" rx="5" fill="#f6f0d7" stroke="#897954" stroke-width="2"/><text x="106" y="98" font-size="16" font-weight="700" fill="#193043" >Open</text><rect x="298" y="61" width="264" height="60" rx="5" fill="#f6f0d7" stroke="#897954" stroke-width="2"/><text x="353" y="107" font-size="42" font-weight="700" fill="#193043" >Open</text><rect x="14" y="152" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="153" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="179" font-size="17" font-weight="700" fill="#416044" >Review</text><text x="212" y="180" font-size="20" font-weight="500" fill="#193043" >heading hard to see</text><rect x="14" y="202" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="203" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="229" font-size="17" font-weight="700" fill="#416044" >Idea</text><text x="212" y="230" font-size="20" font-weight="500" fill="#193043" >larger letters</text><rect x="14" y="252" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="253" width="183" height="41" rx="5" fill="#e6eee3" stroke="none" stroke-width="2"/><text x="29" y="279" font-size="17" font-weight="700" fill="#416044" >Approval</text><text x="212" y="280" font-size="20" font-weight="500" fill="#193043" >empty</text></svg></div>
-      <div class="canvas-bar"><span>Make a first choice.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">How to inspect the case</h3></div>
-        <ul><li>Check what the reader actually asked for.</li><li>Look at the approval box beside the idea.</li><li>Tell a suggested draft apart from an agreed public display.</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the case.</li><li class="dim">Record your choice and reason.</li><li class="dim">Show it quietly or pass.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Spot the fault in this proposal. A reader asked for a clearer heading. The note says the new sign is already approved.</p>
-      <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>A ·</b> It uses a reader's own comment</div><div class="opt-why">↻ Locate the decision record alongside the idea.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>B ·</b> It suggests a small first draft</div><div class="opt-why">↻ Look for a reply from someone who can make the decision.</div></button><button class="opt-btn" data-ok="1" data-idx="2"><div><b>C ·</b> It treats a suggestion as agreed</div><div class="opt-why">✓ A useful idea still needs agreement before public display.</div></button></div>
-      <div class="tally-bar noprint">
-        <b>Silent tally:</b>
-
-
-
-
-      </div>
-      <div class="book-frame">
-        <b>In your book · one response</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">Frame</button>
-          <button data-tier="ind">Starter</button>
-          <button data-tier="asp">Own words</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">I chose ___ because ___.</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>The detail that matters is…</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Give your choice and the reason.</div>
-      </div>
-      <div class="late-tip">Start with one choice. Tell an adult quietly if you prefer.</div>
-
-    </div>
-  </div>
-</section>
-
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do · Watch the model</h1>
       <span class="pill">8–13 min · teacher models → fade to you</span>
-      <span class="pill muted">Watch, then try</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal step boxes</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
@@ -793,147 +714,25 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
         <h2 id="idoVisTitle">Notice the difficulty</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 188" role="img" aria-label="Five waiting; three asked"><title>Five waiting; three asked</title><rect width="620" height="188" rx="10" fill="#f5f2e8"/><g font-family="system-ui,sans-serif"><text x="25" y="31" font-size="19" fill="#18384a">Notice the difficulty</text><circle cx="60" cy="82" r="17" fill="#d4944a"/><circle cx="115" cy="82" r="17" fill="#d4944a"/><circle cx="170" cy="82" r="17" fill="#d4944a"/><circle cx="225" cy="82" r="17" fill="#cbd8d5"/><circle cx="280" cy="82" r="17" fill="#cbd8d5"/><text x="36" y="129" font-size="19" fill="#18384a">Queue observation</text><rect x="372" y="51" width="208" height="80" rx="5" fill="#fff" stroke="#315366" stroke-width="2"/><text x="389" y="82" font-size="19" fill="#18384a">When can I return?</text></g></svg></div>
+      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 620 188" role="img" aria-label="Five waiting; three asked"><title>Five waiting; three asked</title><rect width="620" height="188" rx="10" fill="#f5f2e8"></rect><g font-family="system-ui,sans-serif"><text x="25" y="31" font-size="19" fill="#18384a">Notice the difficulty</text><circle cx="60" cy="82" r="17" fill="#d4944a"></circle><circle cx="115" cy="82" r="17" fill="#d4944a"></circle><circle cx="170" cy="82" r="17" fill="#d4944a"></circle><circle cx="225" cy="82" r="17" fill="#cbd8d5"></circle><circle cx="280" cy="82" r="17" fill="#cbd8d5"></circle><text x="36" y="129" font-size="19" fill="#18384a">Queue observation</text><rect x="372" y="51" width="208" height="80" rx="5" fill="#fff" stroke="#315366" stroke-width="2"></rect><text x="389" y="82" font-size="19" fill="#18384a">Time to return</text></g></svg></div>
       <div class="canvas-bar"><span id="idoVisCap">Five waiting; three asked</span></div>
       <div class="analogy-box" id="idoAnalogy">Trying one paper layout is like moving a chair before setting out a whole row. One try can change the plan.</div>
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Watch the first example.</li><li class="dim">Anticipate the next move.</li><li class="dim">Try the last step before the reveal.</li></ol>
-      </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Notice the difficulty</button><button class="tab-btn" data-idotab="1">2 · Sketch both ideas</button><button class="tab-btn" data-idotab="2">3 · Plan a trial</button><button class="tab-btn" data-idotab="3">4 · Keep the decision open</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Recording booth queues · Notice the difficulty</b></p><p>I draw five dots for the people in the queue and ring the three who asked when to return. I record their question before suggesting a fix. The count tells us who asked on this occasion.</p><div class="wo"><span class="wl">Why keep the question beside the count?</span><span class="wp">Think, then reveal</span><span class="wa">Five people waited but only three asked about a return time.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Recording booth queues · Sketch both ideas</b></p><p>A counter tells visitors where they stand. A timed slip lets them go away and come back. I ask a visitor to compare the two. They say they need to leave the booth for a while, so a position alone may not help.</p><div class="wo"><span class="wl">What does a position leave uncertain?</span><span class="wp">Think, then reveal</span><span class="wa">It tells the visitor how many people are ahead but gives no return time.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Recording booth queues · Plan a trial</b></p><p>I suggest drawing five slips in pencil. One organiser asks who would enter the times. I keep the first sketch and add a space for the booth helper. I record this change and the question that led to it.</p><div class="wo"><span class="wl">What would count as evidence from a trial?</span><span class="wp">Think, then reveal</span><span class="wa">Ask a visitor to read their slip and say when they would come back.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Recording booth queues · Keep the decision open</b></p><p>I can make a paper draft now. I name the adult who will check the booth booking and ask before the next session. A trial can only be offered after that reply.</p><div class="wo"><span class="wl">What can go on the project board today?</span><span class="wp">Think, then reveal</span><span class="wa">The user question, both sketches, the revised proposal and the pending check.</span></div></div></div><details><summary>Original source demonstration</summary><p><b>Worked example · Find the need behind the idea</b></p><p>In our example a reader leaned close to a project sign and asked what it said. I put that observation from the review beside the sign. My need is for readers to find the message from their usual spot. A new sign is one possible response. First I want to hear if someone noticed a different need.</p><p><b>Worked example · Give both options a chance</b></p><p>I sketch two versions on spare paper. One uses a short heading in bigger letters. The other keeps the heading small and adds more detail. Extra detail could answer a question for a close reader. Bigger letters might help a reader find the main message from their usual spot. Neither sketch has been tried yet.</p><p><b>Worked example · Recommend one small test</b></p><p>I tell the group I would try the large heading first because the reader struggled to see the old print. One person prefers extra details. I listen and add a question about which information is essential. We can draw one draft with card and a pen and invite one reader to try it. My suggestion is a proposal.</p><p><b>Try the last move · Pass on a proposal</b></p><p>I put my first idea and the revised question side by side.</p></details>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Recording booth queues · Notice the difficulty</b></p><p>I draw five dots for the people in the queue and ring the three who asked when to return. I record their question before suggesting a fix. The count tells us who asked on this occasion.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Five people waited but only three asked about a return time.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Recording booth queues · Sketch both ideas</b></p><p>A counter tells visitors where they stand. A timed slip lets them go away and come back. I ask a visitor to compare the two. They say they need to leave the booth for a while, so a position alone may not help.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">It tells the visitor how many people are ahead but gives no return time.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Recording booth queues · Plan a trial</b></p><p>I suggest drawing five slips in pencil. One organiser asks who would enter the times. I keep the first sketch and add a space for the booth helper. I record this change and the question that led to it.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Ask a visitor to read their slip and say when they would come back.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Recording booth queues · Keep the decision open</b></p><p>I can make a paper draft now. I name the adult who will check the booth booking and ask before the next session. A trial can only be offered after that reply.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">The user question, both sketches, the revised proposal and the pending check.</span></div></div></div><details><summary>Original source demonstration</summary><p><b>Worked example · Find the need behind the idea</b></p><p>In our example a reader leaned close to a project sign and asked what it said. I put that observation from the review beside the sign. My need is for readers to find the message from their usual spot. A new sign is one possible response. First I want to hear if someone noticed a different need.</p><p><b>Worked example · Give both options a chance</b></p><p>I sketch two versions on spare paper. One uses a short heading in bigger letters. The other keeps the heading small and adds more detail. Extra detail could answer a question for a close reader. Bigger letters might help a reader find the main message from their usual spot. Neither sketch has been tried yet.</p><p><b>Worked example · Recommend one small test</b></p><p>I tell the group I would try the large heading first because the reader struggled to see the old print. One person prefers extra details. I listen and add a question about which information is essential. We can draw one draft with card and a pen and invite one reader to try it. My suggestion is a proposal.</p><p><b>Try the last move · Pass on a proposal</b></p><p>I put my first idea and the revised question side by side.</p></details>
     </div>
   </div>
 </section>
 
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do · decide for a client</h1>
-      <span class="pill">13–17 min · together · decide privately or pass</span>
-      <span class="pill gold">Think together</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Think, compare with a partner, then volunteer a reason.</span>
-    <span class="pill ok" id="wd1Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>decide for a client</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="First case · evidence · Reader, stops at fork. Sign, price only" viewBox="0 0 600 152" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>First case · evidence</title><rect x="0" y="0" width="600" height="152" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#416044" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >First case · evidence</text><rect x="14" y="49" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="50" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="76" font-size="17" font-weight="700" fill="#416044" >Reader</text><text x="212" y="77" font-size="20" font-weight="500" fill="#193043" >stops at fork</text><rect x="14" y="99" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="100" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="126" font-size="17" font-weight="700" fill="#416044" >Sign</text><text x="212" y="127" font-size="20" font-weight="500" fill="#193043" >price only</text></svg><svg viewBox="0 0 600 23" style="max-height:22px" aria-hidden="true"><text id="stamp-3-0" x="12" y="17" font-size="15" fill="#48334e">Case 1</text></svg><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Second case · evidence · Idea, one draft in corridor. Space, shared" viewBox="0 0 600 152" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>Second case · evidence</title><rect x="0" y="0" width="600" height="152" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#416044" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >Second case · evidence</text><rect x="14" y="49" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="50" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="76" font-size="17" font-weight="700" fill="#416044" >Idea</text><text x="212" y="77" font-size="20" font-weight="500" fill="#193043" >one draft in corridor</text><rect x="14" y="99" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="100" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="126" font-size="17" font-weight="700" fill="#416044" >Space</text><text x="212" y="127" font-size="20" font-weight="500" fill="#193043" >shared</text></svg><svg viewBox="0 0 600 23" style="max-height:22px" aria-hidden="true"><text id="stamp-3-1" x="12" y="17" font-size="15" fill="#48334e">Case 2</text></svg></div>
-      <div class="canvas-bar"><span id="wd1Cap">Discuss what the two records let you decide.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Look for the deciding detail.</li><li class="dim">Compare your reasons.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">First case</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">A reader can see the sign but cannot find the start of the queue. Which first test fits?</div><div class="wd-clue" id="clue-wd1-0">Follow the reader's journey to the point of difficulty.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">Try an arrow at the split</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">Try a bigger price number</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">Try a longer opening time</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Second case</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">A group wants to try a draft in a shared corridor. Who should check access?</div><div class="wd-clue" id="clue-wd1-1">Identify who has authority over the proposed location.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">A reader who can see the heading</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">An adult responsible for the space</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">A pupil who likes the drawing</button></div><div class="wd-fb" id="fb-wd1-1"></div></div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="" >Start again</button><button type="button" id="useMore" class="" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>Visitors miss a turn on the way to a hall. One suggests a large arrow at the turn. Another suggests a map at the door. You have one sheet. Which gets a trial?</h2><p class="">Sketch two quick ideas or direct the pen. Point to the detail that might help at the turn.</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="">An arrow shows the direction at the moment of choice. A map could show the whole route. Try a paper version with a user before fixing anything.</p></div><div class="hingeStep" hidden><p class="">The visitor explains, “I get lost before I reach the turn.” Does the same idea still solve the problem?</p></div><div class="hingeStep" hidden><p class="">A map at the door may now help earlier. An earlier arrow could work too. Test where the visitor first needs help and ask permission before use.</p></div></div><button type="button" id="hingeBack" class="" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>5 · We do 2 · Test the decision</h1>
-      <span class="pill">17–20 min · hinge and retry</span>
-      <span class="pill gold">Decision and reason</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Parallel recheck (no menu)</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Keep your first decision. Check it against a second case.</span>
-    <span class="pill ok" id="wd2Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Hinge</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="First case · evidence · Comment, one vital word lost. Draft, still on paper" viewBox="0 0 600 152" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>First case · evidence</title><rect x="0" y="0" width="600" height="152" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#416044" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >First case · evidence</text><rect x="14" y="49" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="50" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="76" font-size="17" font-weight="700" fill="#416044" >Comment</text><text x="212" y="77" font-size="20" font-weight="500" fill="#193043" >one vital word lost</text><rect x="14" y="99" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="100" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="126" font-size="17" font-weight="700" fill="#416044" >Draft</text><text x="212" y="127" font-size="20" font-weight="500" fill="#193043" >still on paper</text></svg><svg viewBox="0 0 600 23" style="max-height:22px" aria-hidden="true"><text id="stamp-4-0" x="12" y="17" font-size="15" fill="#48334e">Case 1</text></svg><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Second case · evidence · Card, on table. Reader reply, blank" viewBox="0 0 600 152" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>Second case · evidence</title><rect x="0" y="0" width="600" height="152" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#416044" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >Second case · evidence</text><rect x="14" y="49" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="50" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="76" font-size="17" font-weight="700" fill="#416044" >Card</text><text x="212" y="77" font-size="20" font-weight="500" fill="#193043" >on table</text><rect x="14" y="99" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="100" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="126" font-size="17" font-weight="700" fill="#416044" >Reader reply</text><text x="212" y="127" font-size="20" font-weight="500" fill="#193043" >blank</text></svg><svg viewBox="0 0 600 23" style="max-height:22px" aria-hidden="true"><text id="stamp-4-1" x="12" y="17" font-size="15" fill="#48334e">Case 2</text></svg></div>
-      <div class="canvas-bar"><span id="wd2Cap">Use each record once. Keep the first answer.</span></div>
-      <div class="parallel-box" id="parallelBox"><h4>Parallel check</h4><p>A trial needs a counter that another team uses. Give a first step the pupil can take now.</p><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Parallel case · Counter, shared. Paper, available. Permission, pending" viewBox="0 0 600 310" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>Parallel case</title><rect x="0" y="0" width="600" height="310" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#416044" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >Parallel case</text><rect x="12" y="49" width="576" height="99" rx="5" fill="#fffdf6" stroke="#b7c5cc" stroke-width="2"/><rect x="40" y="69" width="190" height="60" rx="3" fill="#fff5d1" stroke="#927b4b" stroke-width="2"/><rect x="48" y="60" width="190" height="60" rx="3" fill="#fff5d1" stroke="#927b4b" stroke-width="2"/><path d="M308 114l163-42 5 14-164 43-22-2z" fill="#68868a" stroke="#416044" stroke-width="3"/><path d="M481 119 L545 119" fill="none" stroke="#a9b6b3" stroke-width="3"/><rect x="14" y="157" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="158" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="184" font-size="17" font-weight="700" fill="#416044" >Counter</text><text x="212" y="185" font-size="20" font-weight="500" fill="#193043" >shared</text><rect x="14" y="207" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="208" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="234" font-size="17" font-weight="700" fill="#416044" >Paper</text><text x="212" y="235" font-size="20" font-weight="500" fill="#193043" >available</text><rect x="14" y="257" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="258" width="183" height="41" rx="5" fill="#e6eee3" stroke="none" stroke-width="2"/><text x="29" y="284" font-size="17" font-weight="700" fill="#416044" >Permission</text><text x="212" y="285" font-size="20" font-weight="500" fill="#193043" >pending</text></svg><button class="mini-btn" id="parRevBtn">Reveal after your try</button><div class="wd-fb ok" id="parAns">Sketch a sample on paper and ask the adult to check the counter before use.</div></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Try each case.</li><li class="dim">Keep your first answer before checking.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Rehearse</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">A partner says the short heading loses a vital word. What next?</div><div class="wd-clue" id="clue-wd2-0">Compare the comment with what a reader needs to learn.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">Copy the old sign without a trial</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">Record that both designs passed</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">Ask which word and revise the draft</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Hinge</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">Card is ready but nobody has asked a reader yet. Which report fits?</div><div class="wd-clue" id="clue-wd2-1">Separate preparation from an observed response.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">Draft ready for a reader trial</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">Reader approved the new draft</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">Group finished the public sign</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div>
-      <div class="self-check"><b>Quiet check-in</b> Point to the detail you used. Show an adult if you want to revisit it.</div>
-
-    </div>
-  </div>
-</div></section>
-
-
-<section class="screen" id="scr-solo"><div class="newunit"><div class="newbar"><span class="eyebrow">My task   /   One step at a time</span><div><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary" >Next step →</button></div></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source" tabindex="0"><p><b>Practice slip 1</b> · Make one sample and ask a reader if it is clear.</p><p><b>Practice slip 2</b> · Promise that a trip is booked with no booking record.</p><p><b>Practice slip 3</b> · Choose a task because it meets a checked need.</p><p><b>Practice slip 4</b> · Plan more work than the time or materials allow.</p><p><b>Practice slip 5</b> · Ask a quiet learner how they want to take part.</p><p><b>Practice slip 6</b> · Mark the partner’s request as not yet confirmed.</p></div><details ><summary>See the source picture</summary><div class="ref"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Worked project reference · Need, Who needs help?. Two options, What could we do?. Reason, Why this step?. Resources, What do we need?. Approval, What must be checked?. First step, Who will check it?" viewBox="0 0 600 352" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>Worked project reference</title><rect x="0" y="0" width="600" height="352" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#416044" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >Worked project reference</text><rect x="14" y="49" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="50" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="76" font-size="17" font-weight="700" fill="#416044" >Need</text><text x="212" y="77" font-size="20" font-weight="500" fill="#193043" >Who needs help?</text><rect x="14" y="99" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="100" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="126" font-size="17" font-weight="700" fill="#416044" >Two options</text><text x="212" y="127" font-size="20" font-weight="500" fill="#193043" >What could we do?</text><rect x="14" y="149" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="150" width="183" height="41" rx="5" fill="#e6eee3" stroke="none" stroke-width="2"/><text x="29" y="176" font-size="17" font-weight="700" fill="#416044" >Reason</text><text x="212" y="177" font-size="20" font-weight="500" fill="#193043" >Why this step?</text><rect x="14" y="199" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="200" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="226" font-size="17" font-weight="700" fill="#416044" >Resources</text><text x="212" y="227" font-size="20" font-weight="500" fill="#193043" >What do we need?</text><rect x="14" y="249" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="250" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="276" font-size="17" font-weight="700" fill="#416044" >Approval</text><text x="212" y="277" font-size="20" font-weight="500" fill="#193043" >What must be checked?</text><rect x="14" y="299" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="300" width="183" height="41" rx="5" fill="#e6eee3" stroke="none" stroke-width="2"/><text x="29" y="326" font-size="17" font-weight="700" fill="#416044" >First step</text><text x="212" y="327" font-size="20" font-weight="500" fill="#193043" >Who will check it?</text></svg></div></details></div><div class="newtile alt"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>State a need</h2><p class="">Bring the review. Ask who used the work and what that person found hard. Put the need on a proposal slip.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Pitch two options</h2><p class="">Make or sketch two quick options. Trade a reason with a partner, listen and mark the one you prefer.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Propose a first test</h2><p class="">Put your idea on the project board. Add one small first step, the kit, the help and a check someone will make. Edit one detail after feedback.</p></div><p class="cue">Use the format marked on your card. Keep your first attempt.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I compared two ideas against a need somebody had checked.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I explained my choice and changed one detail after a reply.</span></label><details><summary>Test the same work</summary><p class="">Use the rejected sketch. Which bit, if any, could repair the preferred draft without adding more kit?</p></details></div></div></div></section><section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately • two things to look for</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I compared two ideas against a need somebody had checked.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I explained my choice and changed one detail after a reply.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check · A fresh case</h1>
-      <span class="pill">33–36 min · everyone answers · 1 / 2 / 3 or pass</span>
-      <span class="pill gold">Evidence check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare choices</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Use the new evidence to make your own decision.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Inspect the choices</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One more case · Reader, at other wall. Print, readable close up" viewBox="0 0 600 152" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>One more case</title><rect x="0" y="0" width="600" height="152" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#416044" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >One more case</text><rect x="14" y="49" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="50" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="76" font-size="17" font-weight="700" fill="#416044" >Reader</text><text x="212" y="77" font-size="20" font-weight="500" fill="#193043" >at other wall</text><rect x="14" y="99" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="100" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="126" font-size="17" font-weight="700" fill="#416044" >Print</text><text x="212" y="127" font-size="20" font-weight="500" fill="#193043" >readable close up</text></svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Read the three possibilities.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Inspect 1</button><button class="mini-btn chk-scan-btn" data-scan="1">Inspect 2</button><button class="mini-btn chk-scan-btn" data-scan="2">Inspect 3</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Decide on your own.</li><li class="dim">Point to your evidence.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">A team can move a timetable or make a bigger heading. People keep looking on the wrong wall. Which trial fits the evidence?</p>
-      <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1 ·</b> Test a border around the title</div><div class="opt-why">↻ Follow where people looked before comparing the designs.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>2 ·</b> Test a copy where people look</div><div class="opt-why">✓ Location is the observed difficulty. An adult would need to agree the trial spot.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3 ·</b> Test a thicker pen on each time</div><div class="opt-why">↻ Compare trouble finding a sign with trouble reading it.</div></button></div>
-      <div class="book-frame">My deciding detail was ___.</div>
-      <div class="late-tip">Join this case wherever you got to on your card.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-signoff"><div class="newunit"><div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit" class="" >Cover the follow-up</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p class="">A tray keeps getting mixed up. Two proposals are a word tag and a symbol. How would you pick one for a trial?</p><button type="button" id="showB" class="primary" >Show part B →</button><div class="benchArt picBack"><div id="exitPicM"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Exit evidence · Tray, items mixed up. Ideas, word tag or symbol. Trial, pending" viewBox="0 0 600 310" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>Exit evidence</title><rect x="0" y="0" width="600" height="310" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#416044" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >Exit evidence</text><rect x="12" y="49" width="576" height="99" rx="5" fill="#fffdf6" stroke="#b7c5cc" stroke-width="2"/><rect x="67" y="62" width="163" height="55" rx="3" fill="#fffdf7" stroke="#788a8b" stroke-width="2"/><rect x="59" y="70" width="160" height="51" rx="3" fill="#fffdf7" stroke="#788a8b" stroke-width="2"/><path d="M76 83 L182 83" fill="none" stroke="#99aba9" stroke-width="3"/><path d="M45 94h210l-17 41H62z" fill="#d5dfbf" stroke="#416044" stroke-width="3"/><rect x="112" y="103" width="76" height="21" rx="3" fill="#fff5d1" stroke="#927b4b" stroke-width="2"/><rect x="352" y="62" width="163" height="55" rx="3" fill="#fffdf7" stroke="#788a8b" stroke-width="2"/><rect x="344" y="70" width="160" height="51" rx="3" fill="#fffdf7" stroke="#788a8b" stroke-width="2"/><path d="M361 83 L467 83" fill="none" stroke="#99aba9" stroke-width="3"/><path d="M330 94h210l-17 41H347z" fill="#c5d7e5" stroke="#416044" stroke-width="3"/><rect x="397" y="103" width="76" height="21" rx="3" fill="#fff5d1" stroke="#927b4b" stroke-width="2"/><rect x="14" y="157" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="158" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="184" font-size="17" font-weight="700" fill="#416044" >Tray</text><text x="212" y="185" font-size="20" font-weight="500" fill="#193043" >items mixed up</text><rect x="14" y="207" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="208" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="234" font-size="17" font-weight="700" fill="#416044" >Ideas</text><text x="212" y="235" font-size="20" font-weight="500" fill="#193043" >word tag or symbol</text><rect x="14" y="257" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="258" width="183" height="41" rx="5" fill="#e6eee3" stroke="none" stroke-width="2"/><text x="29" y="284" font-size="17" font-weight="700" fill="#416044" >Trial</text><text x="212" y="285" font-size="20" font-weight="500" fill="#193043" >pending</text></svg></div><button class="enlarge-btn" data-enlarge="exitPicM">Enlarge picture</button></div></div><div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p class="">Which reply or permission would you keep open?</p><button type="button" id="respond" class="primary" >After feedback →</button></div></div><div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Make your change in the same colour, on the same page, or in your usual way. Show an adult what you changed and why.</div><p class="cue">Optional private check • Tell an adult which step still feels hard. You can say red, amber or green, point to your card, or pass. Agree what will help and check it together.</p></div></div></section></main>
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · Use your card · 13–17 min</div><h1>Trace the queue from a new visitor’s position.</h1><div class="source-panel" data-source="0"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="First case · evidence · Reader, stops at fork. Sign, price only" viewbox="0 0 600 152" font-family="Arial, sans-serif"><title>First case · evidence</title><rect x="0" y="0" width="600" height="152" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"></rect><rect x="0" y="0" width="600" height="39" rx="0" fill="#416044" stroke="none" stroke-width="2"></rect><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff">First case · evidence</text><rect x="14" y="49" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"></rect><rect x="15" y="50" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"></rect><text x="29" y="76" font-size="17" font-weight="700" fill="#416044">Reader</text><text x="212" y="77" font-size="20" font-weight="500" fill="#193043">stops at fork</text><rect x="14" y="99" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"></rect><rect x="15" y="100" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"></rect><text x="29" y="126" font-size="17" font-weight="700" fill="#416044">Sign</text><text x="212" y="127" font-size="20" font-weight="500" fill="#193043">price only</text></svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Try the new case on your card</h1><div class="source-panel" data-source="0"><p>Visitors miss a turn on the way to a hall. One suggests a large arrow at the turn. Another suggests a map at the door. You have one sheet.</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main>
 
 <dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
@@ -947,8 +746,8 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"COMMUNITY_GROW_S1_W01_L2","title":"Refresh our project focus","world":"The sign proposal desk","subject":"Community project","pathway":"TRACK","slot":"Date: ____ · Next","lo":"Compare two ways to meet a real need and put my reasoned proposal to the group.","sc":["Compare two ways to meet a real need and put my reasoned proposal to the group.","I compared two ideas against a need somebody had checked.","I explained my choice and changed one detail after a reply."],"rule":"Find the user → Weigh two ideas → Plan the trial","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[1,2],"7":[2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"Notice the difficulty","caption":"Five waiting; three asked","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 188\" role=\"img\" aria-label=\"Five waiting; three asked\"><title>Five waiting; three asked<\/title><rect width=\"620\" height=\"188\" rx=\"10\" fill=\"#f5f2e8\"/><g font-family=\"system-ui,sans-serif\"><text x=\"25\" y=\"31\" font-size=\"19\" fill=\"#18384a\">Notice the difficulty<\/text><circle cx=\"60\" cy=\"82\" r=\"17\" fill=\"#d4944a\"/><circle cx=\"115\" cy=\"82\" r=\"17\" fill=\"#d4944a\"/><circle cx=\"170\" cy=\"82\" r=\"17\" fill=\"#d4944a\"/><circle cx=\"225\" cy=\"82\" r=\"17\" fill=\"#cbd8d5\"/><circle cx=\"280\" cy=\"82\" r=\"17\" fill=\"#cbd8d5\"/><text x=\"36\" y=\"129\" font-size=\"19\" fill=\"#18384a\">Queue observation<\/text><rect x=\"372\" y=\"51\" width=\"208\" height=\"80\" rx=\"5\" fill=\"#fff\" stroke=\"#315366\" stroke-width=\"2\"/><text x=\"389\" y=\"82\" font-size=\"19\" fill=\"#18384a\">When can I return?<\/text><\/g><\/svg>","rsteps":[0]},{"title":"Sketch both ideas","caption":"Place counter or return slip","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 188\" role=\"img\" aria-label=\"Place counter or return slip\"><title>Place counter or return slip<\/title><rect width=\"620\" height=\"188\" rx=\"10\" fill=\"#f5f2e8\"/><g font-family=\"system-ui,sans-serif\"><text x=\"25\" y=\"31\" font-size=\"19\" fill=\"#18384a\">Sketch both ideas<\/text><circle cx=\"60\" cy=\"82\" r=\"17\" fill=\"#d4944a\"/><circle cx=\"115\" cy=\"82\" r=\"17\" fill=\"#d4944a\"/><circle cx=\"170\" cy=\"82\" r=\"17\" fill=\"#d4944a\"/><circle cx=\"225\" cy=\"82\" r=\"17\" fill=\"#cbd8d5\"/><circle cx=\"280\" cy=\"82\" r=\"17\" fill=\"#cbd8d5\"/><text x=\"36\" y=\"129\" font-size=\"19\" fill=\"#18384a\">Queue observation<\/text><rect x=\"372\" y=\"51\" width=\"208\" height=\"80\" rx=\"5\" fill=\"#fff\" stroke=\"#315366\" stroke-width=\"2\"/><text x=\"389\" y=\"82\" font-size=\"19\" fill=\"#18384a\">Position or time?<\/text><\/g><\/svg>","rsteps":[1]},{"title":"Plan a trial","caption":"Five blank slips on scrap","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 188\" role=\"img\" aria-label=\"Five blank slips on scrap\"><title>Five blank slips on scrap<\/title><rect width=\"620\" height=\"188\" rx=\"10\" fill=\"#f5f2e8\"/><g font-family=\"system-ui,sans-serif\"><text x=\"25\" y=\"31\" font-size=\"19\" fill=\"#18384a\">Plan a trial<\/text><circle cx=\"60\" cy=\"82\" r=\"17\" fill=\"#d4944a\"/><circle cx=\"115\" cy=\"82\" r=\"17\" fill=\"#d4944a\"/><circle cx=\"170\" cy=\"82\" r=\"17\" fill=\"#d4944a\"/><circle cx=\"225\" cy=\"82\" r=\"17\" fill=\"#cbd8d5\"/><circle cx=\"280\" cy=\"82\" r=\"17\" fill=\"#cbd8d5\"/><text x=\"36\" y=\"129\" font-size=\"19\" fill=\"#18384a\">Queue observation<\/text><rect x=\"372\" y=\"51\" width=\"208\" height=\"80\" rx=\"5\" fill=\"#fff\" stroke=\"#315366\" stroke-width=\"2\"/><text x=\"389\" y=\"82\" font-size=\"19\" fill=\"#18384a\">Return at ______<\/text><\/g><\/svg>","rsteps":[2]},{"title":"Keep the decision open","caption":"Draft ready; permission pending","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 188\" role=\"img\" aria-label=\"Draft ready; permission pending\"><title>Draft ready; permission pending<\/title><rect width=\"620\" height=\"188\" rx=\"10\" fill=\"#f5f2e8\"/><g font-family=\"system-ui,sans-serif\"><text x=\"25\" y=\"31\" font-size=\"19\" fill=\"#18384a\">Keep the decision open<\/text><circle cx=\"60\" cy=\"82\" r=\"17\" fill=\"#d4944a\"/><circle cx=\"115\" cy=\"82\" r=\"17\" fill=\"#d4944a\"/><circle cx=\"170\" cy=\"82\" r=\"17\" fill=\"#d4944a\"/><circle cx=\"225\" cy=\"82\" r=\"17\" fill=\"#cbd8d5\"/><circle cx=\"280\" cy=\"82\" r=\"17\" fill=\"#cbd8d5\"/><text x=\"36\" y=\"129\" font-size=\"19\" fill=\"#18384a\">Queue observation<\/text><rect x=\"372\" y=\"51\" width=\"208\" height=\"80\" rx=\"5\" fill=\"#fff\" stroke=\"#315366\" stroke-width=\"2\"/><text x=\"389\" y=\"82\" font-size=\"19\" fill=\"#18384a\">Decision: pending<\/text><\/g><\/svg>","rsteps":[2]}],"wd1":[{"code":"First case","text":"A reader can see the sign but cannot find the start of the queue. Which first test fits?","choices":["Try an arrow at the split","Try a bigger price number","Try a longer opening time"],"ok_idx":0,"clue":"Follow the reader's journey to the point of difficulty.","why_ok":"The problem is choosing a direction at the split.","why_no":"Match the trial to the reader's decision."},{"code":"Second case","text":"A group wants to try a draft in a shared corridor. Who should check access?","choices":["A reader who can see the heading","An adult responsible for the space","A pupil who likes the drawing"],"ok_idx":1,"clue":"Identify who has authority over the proposed location.","why_ok":"The space holder can confirm access before a trial.","why_no":"Separate a design opinion from permission to use space."}],"wd2":[{"code":"Rehearse","text":"A partner says the short heading loses a vital word. What next?","choices":["Copy the old sign without a trial","Record that both designs passed","Ask which word and revise the draft"],"ok_idx":2,"clue":"Compare the comment with what a reader needs to learn.","why_ok":"The team can test a revised message and keep the first idea.","why_no":"Look for an action the pupil can take on the comment.","fixed_line":"The team can test a revised message and keep the first idea."},{"code":"Hinge","text":"Card is ready but nobody has asked a reader yet. Which report fits?","choices":["Draft ready for a reader trial","Reader approved the new draft","Group finished the public sign"],"ok_idx":0,"clue":"Separate preparation from an observed response.","why_ok":"A ready draft is a first step. A reader's response is still missing.","why_no":"Find a response written by a reader.","fixed_line":"A ready draft is a first step. A reader's response is still missing."}],"chkScans":[{"label":"Reader","note":"Inspect reader beside the rest of this record.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Inspect · Reader · Reader, at other wall\" viewBox=\"0 0 600 102\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Inspect · Reader<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"102\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#416044\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Inspect · Reader<\/text><rect x=\"14\" y=\"49\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"50\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"76\" font-size=\"17\" font-weight=\"700\" fill=\"#416044\" >Reader<\/text><text x=\"212\" y=\"77\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >at other wall<\/text><\/svg>"},{"label":"Print","note":"Inspect print beside the rest of this record.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Inspect · Print · Print, readable close up\" viewBox=\"0 0 600 102\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Inspect · Print<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"102\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#416044\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Inspect · Print<\/text><rect x=\"14\" y=\"49\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"50\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"76\" font-size=\"17\" font-weight=\"700\" fill=\"#416044\" >Print<\/text><text x=\"212\" y=\"77\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >readable close up<\/text><\/svg>"},{"label":"Whole record","note":"Follow where people looked before comparing the designs.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"One more case · Reader, at other wall. Print, readable close up\" viewBox=\"0 0 600 152\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>One more case<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"152\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#416044\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >One more case<\/text><rect x=\"14\" y=\"49\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"50\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"76\" font-size=\"17\" font-weight=\"700\" fill=\"#416044\" >Reader<\/text><text x=\"212\" y=\"77\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >at other wall<\/text><rect x=\"14\" y=\"99\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"100\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"126\" font-size=\"17\" font-weight=\"700\" fill=\"#416044\" >Print<\/text><text x=\"212\" y=\"127\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >readable close up<\/text><\/svg>"}],"deskRef":{"words":[["reflect","Think back on what you did."],["role","The job you took on."],["teamwork","Working with others on a shared task."],["challenge","A part that was hard to do."],["skill","Something you learn to do well."],["impact","The change our work helps to make."],["evidence","Work or records that show what you did."],["next step","One thing you will work on next."]],"sources":["Make one sample and ask a reader if it is clear.","Promise that a trip is booked with no booking record.","Choose a task because it meets a checked need.","Plan more work than the time or materials allow.","Ask a quiet learner how they want to take part.","Mark the partner’s request as not yet confirmed."],"analogy":"Trying one paper layout is like moving a chair before setting out a whole row. One try can change the plan."},"nextStep":{"feedback":[{"label":"Find the user","look":"The user is missing","next":"Follow the reader's sight line back to the sign.","edit":"Bring the review. Ask who used the work and what that person found hard. Put the need on a proposal slip.","fresh":"A shelf has spare space. What would you find out before proposing more dividers?","expected":"Ask a shelf user what is hard to find and record the response."},{"label":"Weigh two ideas","look":"One option has no reason","next":"Compare the amount of room each sign gives the heading.","edit":"Make or sketch two quick options. Trade a reason with a partner, listen and mark the one you prefer.","fresh":"A visitor cannot tell where to wait. Compare a waiting-point sign with a price list.","expected":"A waiting-point sign addresses where to stand. Trial a paper version with a visitor."},{"label":"Plan the trial","look":"A trial has no first step","next":"Find the empty reply space on the trial slip.","edit":"Put your idea on the project board. Add one small first step, the kit, the help and a check someone will make. Edit one detail after feedback.","fresh":"A team suggests two ways to mark drawers. What small piece of work could happen first?","expected":"Draw the two ideas on scraps and ask a drawer user to try finding an item."},{"label":"Check the claim","look":"A reply is assumed","next":"Point to an action you actually took.","edit":"Add your own action and the help you used to your record.","fresh":"A group wants to display its idea in a shared room. Nobody has agreed yet. What goes on the slip?","expected":"Record the proposed place and the adult who will check before display."}],"plus":{"before":"One reader cannot see the timetable heading from a seat.","after":"Another reader can see it but cannot tell which column is for the next activity.","question":"Could one paper trial help both readers? What would each reader need to test?","expected":"Try a clearer main heading and clear column headings on one draft. Ask one reader to locate it from their seat and the other to find the right column."}}}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"COMMUNITY_GROW_S1_W01_L2","title":"Refresh our project focus","world":"The sign proposal desk","subject":"Community project","pathway":"TRACK","slot":"Date: ____ · Next","lo":"Compare two ways to meet a real need and put my reasoned proposal to the group.","sc":["I can compare two ideas against a need somebody had checked.","I explained my choice and changed one detail after a reply."],"rule":"Find the user → Weigh two ideas → Plan the trial","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[1,2],"7":[2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"Notice the difficulty","caption":"Five waiting; three asked","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 620 188\" role=\"img\" aria-label=\"Five waiting; three asked\"><title>Five waiting; three asked<\/title><rect width=\"620\" height=\"188\" rx=\"10\" fill=\"#f5f2e8\"><\/rect><g font-family=\"system-ui,sans-serif\"><text x=\"25\" y=\"31\" font-size=\"19\" fill=\"#18384a\">Notice the difficulty<\/text><circle cx=\"60\" cy=\"82\" r=\"17\" fill=\"#d4944a\"><\/circle><circle cx=\"115\" cy=\"82\" r=\"17\" fill=\"#d4944a\"><\/circle><circle cx=\"170\" cy=\"82\" r=\"17\" fill=\"#d4944a\"><\/circle><circle cx=\"225\" cy=\"82\" r=\"17\" fill=\"#cbd8d5\"><\/circle><circle cx=\"280\" cy=\"82\" r=\"17\" fill=\"#cbd8d5\"><\/circle><text x=\"36\" y=\"129\" font-size=\"19\" fill=\"#18384a\">Queue observation<\/text><rect x=\"372\" y=\"51\" width=\"208\" height=\"80\" rx=\"5\" fill=\"#fff\" stroke=\"#315366\" stroke-width=\"2\"><\/rect><text x=\"389\" y=\"82\" font-size=\"19\" fill=\"#18384a\">Time to return<\/text><\/g><\/svg>","rsteps":[0]},{"title":"Sketch both ideas","caption":"Place counter or return slip","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 620 188\" role=\"img\" aria-label=\"Place counter or return slip\"><title>Place counter or return slip<\/title><rect width=\"620\" height=\"188\" rx=\"10\" fill=\"#f5f2e8\"><\/rect><g font-family=\"system-ui,sans-serif\"><text x=\"25\" y=\"31\" font-size=\"19\" fill=\"#18384a\">Sketch both ideas<\/text><circle cx=\"60\" cy=\"82\" r=\"17\" fill=\"#d4944a\"><\/circle><circle cx=\"115\" cy=\"82\" r=\"17\" fill=\"#d4944a\"><\/circle><circle cx=\"170\" cy=\"82\" r=\"17\" fill=\"#d4944a\"><\/circle><circle cx=\"225\" cy=\"82\" r=\"17\" fill=\"#cbd8d5\"><\/circle><circle cx=\"280\" cy=\"82\" r=\"17\" fill=\"#cbd8d5\"><\/circle><text x=\"36\" y=\"129\" font-size=\"19\" fill=\"#18384a\">Queue observation<\/text><rect x=\"372\" y=\"51\" width=\"208\" height=\"80\" rx=\"5\" fill=\"#fff\" stroke=\"#315366\" stroke-width=\"2\"><\/rect><text x=\"389\" y=\"82\" font-size=\"19\" fill=\"#18384a\">Place or time<\/text><\/g><\/svg>","rsteps":[1]},{"title":"Plan a trial","caption":"Five blank slips on scrap","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 188\" role=\"img\" aria-label=\"Five blank slips on scrap\"><title>Five blank slips on scrap<\/title><rect width=\"620\" height=\"188\" rx=\"10\" fill=\"#f5f2e8\"/><g font-family=\"system-ui,sans-serif\"><text x=\"25\" y=\"31\" font-size=\"19\" fill=\"#18384a\">Plan a trial<\/text><circle cx=\"60\" cy=\"82\" r=\"17\" fill=\"#d4944a\"/><circle cx=\"115\" cy=\"82\" r=\"17\" fill=\"#d4944a\"/><circle cx=\"170\" cy=\"82\" r=\"17\" fill=\"#d4944a\"/><circle cx=\"225\" cy=\"82\" r=\"17\" fill=\"#cbd8d5\"/><circle cx=\"280\" cy=\"82\" r=\"17\" fill=\"#cbd8d5\"/><text x=\"36\" y=\"129\" font-size=\"19\" fill=\"#18384a\">Queue observation<\/text><rect x=\"372\" y=\"51\" width=\"208\" height=\"80\" rx=\"5\" fill=\"#fff\" stroke=\"#315366\" stroke-width=\"2\"/><text x=\"389\" y=\"82\" font-size=\"19\" fill=\"#18384a\">Return at ______<\/text><\/g><\/svg>","rsteps":[2]},{"title":"Keep the decision open","caption":"Draft ready; permission pending","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 188\" role=\"img\" aria-label=\"Draft ready; permission pending\"><title>Draft ready; permission pending<\/title><rect width=\"620\" height=\"188\" rx=\"10\" fill=\"#f5f2e8\"/><g font-family=\"system-ui,sans-serif\"><text x=\"25\" y=\"31\" font-size=\"19\" fill=\"#18384a\">Keep the decision open<\/text><circle cx=\"60\" cy=\"82\" r=\"17\" fill=\"#d4944a\"/><circle cx=\"115\" cy=\"82\" r=\"17\" fill=\"#d4944a\"/><circle cx=\"170\" cy=\"82\" r=\"17\" fill=\"#d4944a\"/><circle cx=\"225\" cy=\"82\" r=\"17\" fill=\"#cbd8d5\"/><circle cx=\"280\" cy=\"82\" r=\"17\" fill=\"#cbd8d5\"/><text x=\"36\" y=\"129\" font-size=\"19\" fill=\"#18384a\">Queue observation<\/text><rect x=\"372\" y=\"51\" width=\"208\" height=\"80\" rx=\"5\" fill=\"#fff\" stroke=\"#315366\" stroke-width=\"2\"/><text x=\"389\" y=\"82\" font-size=\"19\" fill=\"#18384a\">Decision: pending<\/text><\/g><\/svg>","rsteps":[2]}],"deskRef":{"words":[["reflect","Think back on what you did."],["role","The job you took on."],["teamwork","Working with others on a shared task."],["challenge","A part that was hard to do."],["skill","Something you learn to do well."],["impact","The change our work helps to make."],["evidence","Work or records that show what you did."],["next step","One thing you will work on next."]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"Trying one paper layout is like moving a chair before setting out a whole row. One try can change the plan."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["State a need","Pitch two options","Propose a first test"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -1015,7 +814,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1081,48 +880,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all (4 min)' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1152,39 +909,11 @@ document.addEventListener('click', e => {
   }
 });
 
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
-
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -1211,77 +940,8 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
-});
-
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
 });
 
 // ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
@@ -1352,96 +1012,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Make ONE edit on the same page in your usual way.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all (4 min)';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1454,36 +1082,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function(){
-  function mark(group,index,done){
-    const stage=group==='wd1'?3:4;
-    const item=document.getElementById('stamp-'+stage+'-'+index);
-    if(item){item.textContent=done?'Checked':'Case '+(index+1);item.setAttribute('fill',done?'#24684c':'#48334e');}
-  }
-  window.__aaaOnWeDoSolve=function(group,index){mark(group,index,true);};
-  window.__aaaOnFix=function(group,index){mark(group,index,true);};
-  window.__aaaOnReset=function(){['wd1','wd2'].forEach(function(g){[0,1].forEach(function(i){mark(g,i,false);});});};
-})();
-</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1518,7 +1120,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1635,160 +1237,4 @@ setInterval(pace, 15000);
 stageChanged();
 window.addEventListener('load', function(){ later(); });
 })();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
-})();
-</script><dialog class="noprint" id="minute" aria-labelledby="mqask" data-mode="both" data-detail="Name one way to check whether the idea helped a new visitor.">
-<div class="mqback"><strong><small>First minute</small><span>Refresh our project focus</span></strong><button type="button" id="mqclose">Open board →</button></div>
-<div class="mqbody">
-<div class="mqleft"><svg viewBox="0 0 230 164" aria-hidden="true" stroke="#153c4b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="114" cy="146" rx="94" ry="9" fill="#bddccd" stroke="none"/><path d="M30 142V80l40-35 39 35v62z" fill="#fffdf3"/><path d="M51 141V99h25v42" fill="#4cae97"/><path d="M104 142V56l43-33 43 33v86" fill="#ffcb69"/><path d="M134 142v-36h26v36M120 67h16v17h-16zM159 67h16v17h-16z" fill="#fffdf3"/><circle cx="191" cy="94" r="21" fill="#4cae97"/><path d="M191 95v47M18 142h196"/></svg><small>Community · Week 1</small><strong>Start small</strong><p>Point, tap or sketch. You can work quietly.</p></div>
-<div class="mqwork"><div class="mqkind">Two possible answers</div><h2 tabindex="-1" autofocus id="mqask">Visitors keep missing the collection point. What could the team try?</h2>
-<div class="mqoptions"><button type="button" class="mqoption" data-slot="a" aria-pressed="false"><span class="mqletter" aria-hidden="true">A</span><span>A sign at the turning</span></button><button type="button" class="mqoption" data-slot="b" aria-pressed="false"><span class="mqletter" aria-hidden="true">B</span><span>A simple route card</span></button></div>
-<p hidden class="mqhint" id="mqhint">Start with the problem the visitor faces.</p><p role="status" aria-live="polite" class="mqfeed" id="mqfeed" hidden></p>
-<div class="mqcontrols"><button type="button" id="mqclue" aria-expanded="false" aria-controls="mqhint">Clue</button><button type="button" id="mqundo" hidden>Undo</button><button type="button" id="mqagain" hidden>Start again</button><button type="button" class="mqnext" id="mqnext">Open board →</button></div>
-</div></div></dialog>
-<script>(function () {
-'use strict';
-const el = id => document.getElementById(id);
-const dialog = el('minute');
-if (!dialog || typeof dialog.showModal !== 'function') {
-  el('mstart').hidden=true;
-  el('mtools').hidden=true;
-  el('mqbar').classList.remove('mcollapsed');
-  return;
-}
-const mode = dialog.dataset.mode;
-const buttons = Array.from(dialog.querySelectorAll('.mqoption'));
-const feed = el('mqfeed'), hint = el('mqhint'), clue=el('mqclue'), undo=el('mqundo'), next=el('mqnext');
-const again=el('mqagain');
-const selected=[];
-const label = b => b.querySelector('.mqletter');
-const done = dialog.dataset.detail;
-const mark = (b,on) => b.setAttribute('aria-pressed',String(on));
-function reveal(node) {
- if (node.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom-10) node.scrollIntoView({block:'nearest'});
-}
-function say(text, retry){
- feed.hidden=!text;
- feed.dataset.ask=retry?'yes':'no';
- feed.textContent=text;
- if(text)reveal(feed);
-}
-function sequence(){
- buttons.forEach((b)=>{
-   const i=selected.indexOf(b);
-   label(b).textContent= i===-1?'·':String(i+1);
-   mark(b,i!==-1);
-   b.setAttribute('aria-label',(i===-1?'Choose ':('Step '+(i+1)+'. '))+b.lastElementChild.textContent);
- });
- undo.disabled=selected.length===0;
- if(selected.length===buttons.length){
-   const correct=selected.every((b,i)=>Number(b.dataset.slot)===i);
-   if(correct){
-    const focused=document.activeElement;
-    selected.forEach(b=>b.parentElement.append(b));
-    if(buttons.includes(focused))focused.focus({preventScroll:true});
-    say(done);
-   }
-   else {
-    const same = selected.findIndex((b,i)=>Number(b.dataset.slot)!==i);
-    say((same>0?'Keep the first step. Check what comes next. ':'Look again at which step comes first. ')+hint.textContent+' Undo a step or start again.',true);
-   }
- } else { say(''); }
-}
-function toggleClue(on) {
- hint.hidden=!on; clue.setAttribute('aria-expanded',String(on));
- clue.textContent=on?'Hide clue':'Clue';
- if(on)reveal(hint);
-}
-function clear() {
- selected.length=0;
- toggleClue(false);
- if(mode==='order'){buttons.forEach(b=>b.parentElement.append(b));sequence();}
- else { buttons.forEach(b=>mark(b,false)); say(''); }
- if(mode==='do')next.textContent='Check my idea';
-}
-function open(){
- if(dialog.open)return;
- clear();dialog.showModal();dialog.scrollTop=0;
-}
-el('mstart').onclick=open;
-el('mqclose').onclick=()=>dialog.close();
-dialog.addEventListener('close',()=>{clear();});
-dialog.addEventListener('keydown',e=>e.stopPropagation());
-clue.onclick=()=>toggleClue(hint.hidden);
-buttons.forEach(b=>{
- b.onclick=function(){
-   if(mode==='order'){
-    if(selected.includes(b))selected.splice(selected.indexOf(b));
-    else selected.push(b);
-    sequence();
-   } else {
-    buttons.forEach(x=>mark(x,x===b));
-    if(mode==='both' || b.dataset.slot===mode)say(done);
-    else {toggleClue(false);say(hint.textContent+' Take another look.',true);}
-   }
- };
-});
-undo.onclick=()=>{selected.pop();sequence();};
-again.onclick=()=>{clear();buttons[0]?.focus({preventScroll:true});dialog.scrollTop=0;};
-next.onclick=()=>{
- if(mode==='do' && feed.hidden) {say(done);next.textContent='Open board →';reveal(next);return;}
- dialog.close();
-};
-el('mtools').onclick=()=>{
- const off=el('mqbar').classList.toggle('mcollapsed');
- el('mtools').setAttribute('aria-expanded',String(!off));
- el('mtools').textContent=off?'Tools':'Hide tools';
-};
-el('clearAll')?.addEventListener('click',clear);
-if(location.hash==='#first-minute')open();
-})();</script>
-</body></html>
+</script></body></html>

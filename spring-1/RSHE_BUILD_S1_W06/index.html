@@ -611,7 +611,40 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 }
 @media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
 @media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
-@media print{#minute,.mtools,.mstart{display:none!important}}</style></head>
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -621,18 +654,16 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <span class="ttl">Showing a Healthy-Relationship Rule</span>
     <span class="meta">RSHE · BASE · Spring 1 · Week 6</span>
   </div>
-  <button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
   <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
   <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Type on this display">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Public lesson setup and where to find the full notes privately">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -669,130 +700,31 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <button><span>7 · Check</span><small>33–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
 <div id="goalline"><b>Goal</b>Show a healthy-relationship rule clearly using plain words, a made-up scene of what people say and do, and a calm trusted-adult step.</div>
-<div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>Show a healthy-relationship rule clearly using plain words, a made-up scene of what people say and do, and a calm trusted-adult step.</span></label><label><input type="checkbox" data-sc="1"><span>I can give a simple rule and show it in words and actions.</span></label><label><input type="checkbox" data-sc="2"><span>I can show how to put it right and who can help.</span></label></div></div>
+<div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>I can give a simple rule and show it in words and actions.</span></label><label><input type="checkbox" data-sc="2"><span>I can show how to put it right and who can help.</span></label></div></div>
 <div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board"><span class="rr-tag">Board rule</span><div class="rr-steps"><span class="rr-step" data-rstep="0">Show real actions, not vague lines: write the plain rule, show what people say and do, and name a trusted adult.</span></div></div>
 <main class="deck">
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive: Showing a Healthy-Relationship Rule</h1>
-      <span class="pill">0–5 min · silent · on your own</span>
-      <span class="pill muted">📄 Card side 1</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">Clues &amp; bridge</button>
-      <button class="mini-btn gold" id="arrPlusBtn">+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Calm start:</b> We use the cards, not our own stories. No names. You can pass. Questions can go in the question box. Every rule card today uses made-up labels (Member A / Member B).</span>
-    <span class="pill ok">Third-person cards · no names · you can pass</span>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Healthy Rules Showcase · Noticeboard Spec &amp; Four Unit Rules</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four unit rules and three-part specification for designing a demonstration card"><rect width="640" height="310" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#1a6354"/><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">HEALTHY RULES SHOWCASE · NOTICEBOARD SPEC &amp; FOUR UNIT RULES</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Read the verified cards calmly before answering</text><rect x="20" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#1a6354" stroke-width="2"/><rect x="20" y="62" width="192" height="26" rx="10" fill="#1a6354"/><text x="116" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">FOUR UNIT RULES (PICK 1)</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">R1: Respect a calm &#x27;no&#x27;.</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">R2: Safe touch is wanted &amp;</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">never secret.</text><text x="30" y="171" font-size="9.5" font-weight="700" fill="#16222d">R3: Check feelings gently</text><text x="30" y="192" font-size="9.5" font-weight="700" fill="#16222d">instead of guessing.</text><text x="30" y="213" font-size="9.5" font-weight="700" fill="#16222d">R4: Kind friends protect</text><text x="30" y="234" font-size="9.5" font-weight="700" fill="#16222d">safety via a trusted adult.</text><rect x="224" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#243b55" stroke-width="2"/><rect x="224" y="62" width="192" height="26" rx="10" fill="#243b55"/><text x="320" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">3-PART CARD SPEC</text><text x="234" y="108" font-size="9.5" font-weight="700" fill="#16222d">Part 1: Plain rule words</text><text x="234" y="129" font-size="9.5" font-weight="700" fill="#16222d">(no vague slogans).</text><text x="234" y="150" font-size="9.5" font-weight="700" fill="#16222d">Part 2: Third-person scene</text><text x="234" y="171" font-size="9.5" font-weight="700" fill="#16222d">(exact words &amp; actions).</text><text x="234" y="192" font-size="9.5" font-weight="700" fill="#16222d">Part 3: Calm repair +</text><text x="234" y="213" font-size="9.5" font-weight="700" fill="#16222d">trusted-adult route.</text><rect x="428" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#8c5812" stroke-width="2"/><rect x="428" y="62" width="192" height="26" rx="10" fill="#8c5812"/><text x="524" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">QUALITY CHECKS</text><text x="438" y="108" font-size="9.5" font-weight="700" fill="#16222d">Third-person labels ONLY</text><text x="438" y="129" font-size="9.5" font-weight="700" fill="#16222d">(Member A / Member B).</text><text x="438" y="150" font-size="9.5" font-weight="800" fill="#16222d">Clear action shown?</text><text x="438" y="171" font-size="9.5" font-weight="700" fill="#16222d">Spoken + non-spoken adult</text><text x="438" y="192" font-size="9.5" font-weight="800" fill="#16222d">help + backup included?</text><text x="438" y="213" font-size="9.5" font-weight="700" fill="#16222d">Pause or Pass always open.</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"/><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Third-person cards ONLY · Zero personal sharing · Pause, Pass &amp; trusted-adult route open.</text></g></svg></div>
-        <div class="canvas-bar"><span>Inspect the cards calmly before trying the three recalls.</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top"><h3>Joining after a gap?</h3><button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button></div>
-          <ul><li>Use the quick start your teacher gives you. Point, say or show one idea.</li></ul>
-          <div class="cc-foot">Rejoin the class at the current step. You can ask for a quiet rehearsal.</div></div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Sit down and open your book (or use Type pad).</li><li class="dim">Answer the 3 recall questions on your own using your card.</li><li class="dim">Try the Lead-in. Missed last lesson? Ask for your short-sequence card.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">What makes a clear rule card better than a vague poster saying &#x27;Be nice&#x27;?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Contrast exact behaviour with slogans.</div><div class="ans">✓ It gives a plain exact rule, shows what respectful words and actions look like, and tells you who to ask for help.</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">Name two healthy-relationship rules learned so far in this unit.</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Recall rules from earlier lessons in this unit.</div><div class="ans">✓ Any two from: respect a calm no, safe touch is wanted and never secret, check feelings gently, kind friends tell a trusted adult about safety worries.</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">What must every rule card include if someone breaks the rule?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Always close with a safe adult route.</div><div class="ans">✓ One calm line to put things right plus how to tell a trusted adult (talk, written card, or backup adult).</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">Why does showing what people say and do teach a healthy-relationship rule better than a vague poster line?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Word prompts / bridge:</b> Link clear words and actions to real everyday clarity.</div><div class="ans">✓ Showing real words and actions removes guesswork so people know right away what respect looks and sounds like.</div></div>
-      <div class="book-frame"><b>✎ In your book (frame only)</b>Showing exact words and actions works better than a slogan because readers can see ___ and know ___.</div>
-      <div class="stretch-box" id="arrPlusBox"><b>+ Next Step+ early-finisher challenge:</b> How can a paired &#x27;Rule Followed vs Rule Broken&#x27; scene make a noticeboard card even clearer while staying calm and non-graphic?</div>
-      <div class="late-tip">Joining now? Ask for the current step.</div>
-
-    </div>
-  </div>
-</section>
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter: Strongest Evidence · Demonstrating &#x27;Respect a Calm No&#x27;</h1>
-      <span class="pill">5–8 min · on your own · try then show</span>
-      <span class="pill gold">Strongest Evidence</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare all 3</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Why this matters:</b> Pick which action best shows the rule &#x27;Respect a calm no&#x27;.alm no&#x27;.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Three Candidates for &#x27;Respect a Calm No&#x27;</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three pieces of evidence for respecting a calm no"><rect width="640" height="310" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#1a6354"/><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">THREE CANDIDATES FOR &#x27;RESPECT A CALM NO&#x27;</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Pick which action best shows the rule &#x27;Respect a calm no&#x27;.</text><rect x="20" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#8c5812" stroke-width="2"/><rect x="20" y="62" width="192" height="26" rx="10" fill="#8c5812"/><text x="116" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">EVIDENCE A</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">Writing &#x27;Respect no!&#x27; in</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">large letters on a folder</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">while still nagging a friend.</text><rect x="224" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#1a6354" stroke-width="2"/><rect x="224" y="62" width="192" height="26" rx="10" fill="#1a6354"/><text x="320" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">EVIDENCE B</text><text x="234" y="108" font-size="9.5" font-weight="700" fill="#16222d">Stopping straight away when</text><text x="234" y="129" font-size="9.5" font-weight="700" fill="#16222d">a friend says &#x27;not today&#x27;</text><text x="234" y="150" font-size="9.5" font-weight="700" fill="#16222d">without sulking or pushing.</text><rect x="428" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#243b55" stroke-width="2"/><rect x="428" y="62" width="192" height="26" rx="10" fill="#243b55"/><text x="524" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">EVIDENCE C</text><text x="438" y="108" font-size="9.5" font-weight="700" fill="#16222d">Asking five more times in a</text><text x="438" y="129" font-size="9.5" font-weight="700" fill="#16222d">politer voice until the</text><text x="438" y="150" font-size="9.5" font-weight="700" fill="#16222d">friend finally gives in.</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"/><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Compare words against clear actions before choosing A, B or C.</text></g></svg></div>
-      <div class="canvas-bar"><span>Read every detail on the cards before choosing A, B or C.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">Know first · method terms on screen</h3></div>
-        <ul><li><b>Demonstrate:</b> Show a rule clearly through words and kind actions, not just a short title.</li><li><b>Visible action:</b> Words or actions that another person can clearly see or hear.</li><li><b>Putting things right calmly:</b> A calm step to restate a limit or get trusted-adult help when a rule is broken.</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the case and all three options silently.</li><li class="dim">On your own: write A, B or C and your deciding reason in your book.</li><li class="dim">Show your letter (or pass) when asked — then compare all 3.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Strongest evidence: Which option actually demonstrates the healthy-relationship rule &#x27;Respect a calm no&#x27;?</p>
-      <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>A</b> Evidence A — writing &#x27;Respect no!&#x27; on a folder while still nagging. <span class="wd-trap">Slogan only.</span></div><div class="opt-why">✗ Words on a folder mean nothing if behaviour ignores the rule.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>B</b> Evidence B — stopping straight away without sulking, teasing, or pushing. <span class="wd-trap">Strongest evidence.</span></div><div class="opt-why">✓ Stopping calmly straight away is direct clear proof of respecting a boundary.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C</b> Evidence C — asking five more times politely until the friend gives in. <span class="wd-trap">Pressure trap.</span></div><div class="opt-why">✗ Repeated asking wears down a boundary instead of respecting &#x27;no&#x27;.</div></button></div>
-
-      <div class="book-frame">
-        <b>✎ In your book (frames only — use your card)</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">Frame A</button>
-          <button data-tier="ind">Frame B</button>
-          <button data-tier="asp">Frame C</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">Look at what each person actually does after hearing 'no'. Rule out Evidence A first because nagging ignores 'no', then pick between B and C.</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>Pick the strongest evidence among A, B, and C and explain why Evidence C fails despite sounding polite.</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Pick the strongest evidence and say why real actions show a rule better than a short title.</div>
-      </div>
-      <div class="late-tip">↪ <b>Just arrived?</b> Write the title, pick A, B or C on your own, and circle the deciding word.</div>
-
-    </div>
-  </div>
-</section>
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do: Model Designing a 3-Part Demonstration Card (Craft Bench A, 4 steps)</h1>
       <span class="pill">8–13 min · teacher models → fade to you</span>
-      <span class="pill muted">📄 Card side 1 · pens down first</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal or cover</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
   <div class="bridge-bar">
-    <span><b>Faded model:</b> Watch how we build a complete 3-part demonstration card for &#x27;Listen and take fair turns&#x27; at a SEPARATE bench (Craft Bench A) so the four unit rules stay open for My task.</span>
+    <span><b>Teacher model ·</b> Watch how we build a complete 3-part demonstration card for 'Listen and take fair turns' at a SEPARATE bench (Craft Bench A) so the four unit rules stay open for My task.</span>
   </div>
   <div class="grid2">
     <div class="card">
@@ -800,154 +732,25 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
         <h2 id="idoVisTitle">1 · Plain Rule</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Slategrove plain rule card"><rect width="640" height="310" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#1a6354"/><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">STEP 1 · WORKED SPEC (CRAFT BENCH A)</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Part 1: State the healthy-relationship rule in plain words</text><rect x="20" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#8c5812" stroke-width="2"/><rect x="20" y="62" width="294" height="26" rx="10" fill="#8c5812"/><text x="167" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">VAGUE SLOGAN</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">&#x27;Be nice to everyone!&#x27;</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">(Too vague — does not show</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">what to say or do.)</text><rect x="326" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#1a6354" stroke-width="2"/><rect x="326" y="62" width="294" height="26" rx="10" fill="#1a6354"/><text x="473" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">PLAIN RULE</text><text x="336" y="108" font-size="9.5" font-weight="700" fill="#16222d">&#x27;Listen while a partner</text><text x="336" y="129" font-size="9.5" font-weight="700" fill="#16222d">speaks and take fair turns</text><text x="336" y="150" font-size="9.5" font-weight="700" fill="#16222d">with shared tools.&#x27;</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"/><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Third-person craft model keeps the 4 unit rules open for My task.</text></g></svg></div>
-      <div class="canvas-bar"><span id="idoVisCap">Inputs only: Craft Bench A rule statement (tap Reveal).</span></div>
-      <div class="analogy-box" id="idoAnalogy"><b>📖 Everyday analogy:</b> Like a clear recipe photo beside the ingredients: &#x27;Make good food!&#x27; tells nobody what to do, while exact steps and a safety check let anyone follow it cleanly.</div>
+      <div class="stage-canvas" id="idoSvg"><svg viewbox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Slategrove plain rule card"><rect width="640" height="310" fill="#f7f5ef"></rect><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#1a6354"></rect><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">STEP 1 · WORKED SPEC (CRAFT BENCH A)</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Part 1: State the healthy-relationship rule in plain words</text><rect x="20" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#8c5812" stroke-width="2"></rect><rect x="20" y="62" width="294" height="26" rx="10" fill="#8c5812"></rect><text x="167" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">VAGUE SLOGAN</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">'Be nice to everyone!'</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">(Too vague — does not show</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">what to say or do.)</text><rect x="326" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#1a6354" stroke-width="2"></rect><rect x="326" y="62" width="294" height="26" rx="10" fill="#1a6354"></rect><text x="473" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">PLAIN RULE</text><text x="336" y="108" font-size="9.5" font-weight="700" fill="#16222d">'Listen while a partner</text><text x="336" y="129" font-size="9.5" font-weight="700" fill="#16222d">speaks and take fair turns</text><text x="336" y="150" font-size="9.5" font-weight="700" fill="#16222d">with shared tools.'</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"></rect><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Third-person craft model keeps the 4 unit rules open for My task.</text></g></svg></div>
+      <div class="canvas-bar"><span id="idoVisCap">Inputs only: Craft Bench A rule statement (use Show working).</span></div>
+      <div class="analogy-box" id="idoAnalogy"><b>📖 Everyday analogy:</b> Like a clear recipe photo beside the ingredients: 'Make good food!' tells nobody what to do, while exact steps and a safety check let anyone follow it cleanly.</div>
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Inspect each craft card part silently before tapping Reveal.</li><li class="dim">Notice how Part 1 (plain rule), Part 2 (clear action), and Part 3 (repair + adult) fit together.</li><li class="dim">Try Step 4 before ranking Reading Room B&#x27;s draft cards together.</li></ol>
-      </div>
-      <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Plain Rule</button><button class="tab-btn" data-idotab="1">2 · In Action</button><button class="tab-btn" data-idotab="2">3 · Repair &amp; Adult</button><button class="tab-btn" data-idotab="3">4 · Model Fades</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Turn a Rule Into Part 1 (Plain Rule) at Craft Bench A</p><p style="margin:0 0 8px;">Worked-model third-person case (separate from My task): At Craft Bench A, the club wants a clear display card demonstrating &#x27;Listen and take fair turns&#x27; — NOT a vague poster saying &#x27;Be good!&#x27;</p><div class="wo"><span class="wl">Reveal worked move</span><span class="wp">Tap or write with pen…</span><span class="wa">Part 1 (Plain rule statement): &#x27;Listen while a partner speaks and take fair turns with shared tools.&#x27;<br>Why it beats a slogan: Anyone reading the card knows the exact respectful habit straight away.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Tap Reveal to see how Part 1 states a rule clearly without vague slogans.</div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Show Clear Words &amp; Actions (Part 2) at Craft Bench A</p><p style="margin:0 0 8px;">Worked-model third-person case: Next, Craft Bench A needs Part 2 — a short third-person scene showing what &#x27;Listen and take fair turns&#x27; actually looks and sounds like.</p><div class="wo"><span class="wl">Reveal worked move</span><span class="wp">Tap or write with pen…</span><span class="wa">Clear words and actions: Member A pauses while Member B finishes an idea, asks &#x27;May I use the glue stick next?&#x27;, and hands it back after two minutes.<br>Why clear evidence matters: You can SEE and HEAR the rule being demonstrated clearly.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Tap Reveal to inspect Part 2&#x27;s concrete clear words and actions.</div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Add Calm Fix &amp; Trusted-Adult Route (Part 3) at Craft Bench A</p><p style="margin:0 0 8px;">Worked-model check: Finally, Craft Bench A needs Part 3 — what happens if someone refuses fair turns, snatches tools, or pressures a partner?</p><div class="wo"><span class="wl">Reveal worked move</span><span class="wp">Tap or write with pen…</span><span class="wa">Putting things right calmly: State a calm boundary once (&#x27;Please wait until I finish this line&#x27;).<br>Trusted-adult route: If snatching, pressure, or unfairness continues, step back calmly and tell a trusted adult (quiet spoken words, written help card, or backup adult).</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Tap Reveal to lock Part 3: putting things right calmly and telling a trusted adult.</div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Your go (faded): Check All Three Parts of the Spec</p><p style="margin:0 0 7px;">Cover Steps 1 to 3 and test each step before moving to We do.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Why does Part 1 reject vague slogans like 'Be nice'?</li><li>What must Part 2 show clearly?</li><li>What two things belong in Part 3?</li></ul><div class="wo"><span class="wl">Parts 1 &amp; 2</span><span class="wp">Tap or write with pen…</span><span class="wa">Part 1 gives a plain exact rule; Part 2 shows third-person clear words and respectful actions.</span></div><div class="wo"><span class="wl">Part 3</span><span class="wp">Tap or write with pen…</span><span class="wa">One calm line to put things right plus telling a trusted adult (talk, written card, or backup adult) if the rule is broken.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Ready to test the separate We do case together.</div></div></div>
+      <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Plain Rule</button><button class="tab-btn" data-idotab="1">2 · In Action</button><button class="tab-btn" data-idotab="2">3 · Repair &amp; Adult</button><button class="tab-btn" data-idotab="3">4 · Final check</button></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Turn a Rule Into Part 1 (Plain Rule) at Craft Bench A</p><p style="margin:0 0 8px;">Worked-model third-person case (separate from My task): At Craft Bench A, the club wants a clear display card demonstrating 'Listen and take fair turns' — NOT a vague poster saying 'Be good!'</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Part 1 (Plain rule statement): 'Listen while a partner speaks and take fair turns with shared tools.'<br>Why it beats a slogan: Anyone reading the card knows the exact respectful habit straight away.</span></div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Show Clear Words &amp; Actions (Part 2) at Craft Bench A</p><p style="margin:0 0 8px;">Worked-model third-person case: Next, Craft Bench A needs Part 2 — a short third-person scene showing what 'Listen and take fair turns' actually looks and sounds like.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Clear words and actions: Member A pauses while Member B finishes an idea, asks to use the glue stick next, and hands it back after two minutes.<br>Why clear evidence matters: You can SEE and HEAR the rule being demonstrated clearly.</span></div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Add Calm Fix &amp; Trusted-Adult Route (Part 3) at Craft Bench A</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Putting things right calmly: State a calm boundary once ('Please wait until I finish this line').<br>Trusted-adult route: If snatching, pressure, or unfairness continues, step back calmly and tell a trusted adult (quiet spoken words, written help card, or backup adult).</span></div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Final model: Check All Three Parts of the Spec</p><p style="margin:0 0 7px;">Cover Steps 1 to 3 and test each step before moving to We do.</p><div class="wo"><span class="wl">Parts 1 &amp; 2</span><span class="wp">Teacher model</span><span class="wa">Part 1 gives a plain exact rule; Part 2 shows third-person clear words and respectful actions.</span></div><div class="wo"><span class="wl">Part 3</span><span class="wp">Teacher model</span><span class="wa">One calm line to put things right plus telling a trusted adult (talk, written card, or backup adult) if the rule is broken.</span></div></div></div>
 
     </div>
   </div>
 </section>
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do: Rank and Justify · Reading Room B Draft Cards</h1>
-      <span class="pill">13–17 min · think first · you can pass</span>
-      <span class="pill gold">Rank and Justify</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Practice together:</b> Rank and check draft rule cards at Reading Room B (separate from My task).</span>
-    <span class="pill ok" id="wd1Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Reading Room B · Draft Cards</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg viewBox="0 0 640 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="READING ROOM B · DRAFT CARDS"><rect width="640" height="315" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="16" y="12" width="608" height="46" rx="10" fill="#243b55"/><text x="30" y="31" font-size="12.0" font-weight="850" fill="#f4d892">READING ROOM B · DRAFT CARDS</text><text x="30" y="49" font-size="11.8" font-weight="700" fill="#ffffff">Separate practice case — decide each item before checking</text><rect id="rs6-box-1" x="16" y="72" width="194" height="196" rx="10" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/><rect x="16" y="72" width="194" height="30" rx="10" fill="#e6f4f0"/><text x="113" y="92" font-size="13.0" font-weight="850" text-anchor="middle" fill="#0f3d33">CARD X</text><text x="28" y="124" font-size="12.5" font-weight="700" fill="#16222d">Comparing &#x27;Stay safe!&#x27;</text><text x="28" y="144" font-size="12.5" font-weight="700" fill="#16222d">vs clear action +</text><text x="28" y="164" font-size="12.5" font-weight="700" fill="#16222d">adult</text><text id="rs6-st-1" x="113" y="252" font-size="11.2" font-weight="850" text-anchor="middle" fill="#485866">Pending check…</text><rect id="rs6-box-2" x="223" y="72" width="194" height="196" rx="10" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/><rect x="223" y="72" width="194" height="30" rx="10" fill="#e6f4f0"/><text x="320" y="92" font-size="13.0" font-weight="850" text-anchor="middle" fill="#0f3d33">CARD Y</text><text x="235" y="124" font-size="12.5" font-weight="700" fill="#16222d">Spotting why &#x27;stay</text><text x="235" y="144" font-size="12.5" font-weight="700" fill="#16222d">silent&#x27; fails</text><text id="rs6-st-2" x="320" y="252" font-size="11.2" font-weight="850" text-anchor="middle" fill="#485866">Pending check…</text><rect id="rs6-box-3" x="430" y="72" width="194" height="196" rx="10" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/><rect x="430" y="72" width="194" height="30" rx="10" fill="#e6f4f0"/><text x="527" y="92" font-size="13.0" font-weight="850" text-anchor="middle" fill="#0f3d33">CARD Z</text><text x="442" y="124" font-size="12.5" font-weight="700" fill="#16222d">Completing Part 3 if</text><text x="442" y="144" font-size="12.5" font-weight="700" fill="#16222d">&#x27;step back&#x27; is ignored</text><text id="rs6-st-3" x="527" y="252" font-size="11.2" font-weight="850" text-anchor="middle" fill="#485866">Pending check…</text><rect x="16" y="278" width="608" height="26" rx="8" fill="#e6f4f0"/><text x="320" y="295" font-size="12.0" font-weight="800" text-anchor="middle" fill="#0f3d33">Vote 1, 2 or 3 (or Pass) on each item to lock the guided bench checks.</text></g></svg></div>
-      <div class="canvas-bar"><span id="wd1Cap">Vote 1, 2 or 3 (or Pass) on each item to test the separate practice case.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the practice case carefully before deciding.</li><li class="dim">Show 1, 2 or 3 fingers (or Pass) together on 3-2-1.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">Card X</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">At Reading Room B, Member E and Member F rank three draft cards demonstrating &#x27;Respect personal space and safe touch&#x27;. Draft A says only &#x27;Stay safe!&#x27; Draft B shows asking before a high-five, accepting a wave calmly, and telling a trusted adult if someone ignores stop. Which ranks strongest?</div><div class="wd-clue" id="clue-wd1-0"><b>Spot the clue:</b> Check which draft shows exact clear actions PLUS a trusted-adult route.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">1 · Draft A because two short words are fastest to read</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">2 · Draft B because it shows exact actions and an adult route</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">3 · Neither because rules do not need examples on a noticeboard</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Card Y</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">At Reading Room B, Draft C says: &#x27;Member E stands too close after Member F asks for space, and Member F should stay silent to be polite.&#x27; Why does Draft C rank weakest?</div><div class="wd-clue" id="clue-wd1-1"><b>Spot the clue:</b> Test Draft C against both boundary respect and safe-help rules.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">1 · Because it tells Member F to stay silent when a boundary is broken</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">2 · Because it uses third-person letters instead of real pupil names</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">3 · Because reading rooms do not need personal-space guidelines</button></div><div class="wd-fb" id="fb-wd1-1"></div></div><div class="wd-item" id="wdi-wd1-2"><div class="wd-head"><span class="wd-code">Card Z</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-2">Deciding clue</button></div><div class="wd-text">At Reading Room B, Member F adds Part 3 to Draft B: what should happen if someone ignores a calm &#x27;please step back&#x27;?</div><div class="wd-clue" id="clue-wd1-2"><b>Spot the clue:</b> Pair moving to a safe space with telling a trusted adult.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="0">1 · Push back harder to prove who owns the reading bench</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="1">2 · Wait until the end of term before mentioning the problem</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="2">3 · Move to a safe space and tell a trusted adult or backup adult</button></div><div class="wd-fb" id="fb-wd1-2"></div></div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="hingeControl" >Start again</button><button type="button" id="useMore" aria-expanded="false" class="hingeControl" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>A team chat rule says “Be kind”. A pupil asks “Leave my clip out.” What would show the rule?</h2><p class="hingeControl">Direct the editor’s next move. Keep the clip or cut it?</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="hingeControl">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="hingeControl">“OK, I’ll take it out.” Remove the clip before sharing. The action shows the pupil was heard.</p></div><div class="hingeStep" hidden><p class="hingeControl">The editor says “OK” but leaves the clip in the draft. How can the team put it right?</p></div><div class="hingeStep" hidden><p class="hingeControl">Pause the post. Remove the clip and check the draft. If someone keeps pushing, tell a trusted adult.</p></div></div><button type="button" id="hingeBack" class="hingeControl" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="hingeControl" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>More practice: Repair Thin Demonstration Cards at Reading Room B + 3-Part Spec Hinge</h1>
-      <span class="pill">17–20 min · hinge &amp; fade → ready for task</span>
-      <span class="pill gold">Live Repair &amp; Parallel Check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Try another case</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Faded hinge check:</b> Repair two weak rule cards and lock all three essential parts of our demonstration spec.</span>
-    <span class="pill ok" id="wd2Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Repair Bench · Reading Room Draft Cards</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg viewBox="0 0 640 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="REPAIR BENCH · READING ROOM DRAFT CARDS"><rect width="640" height="315" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="16" y="12" width="608" height="34" rx="9" fill="#1a6354"/><text x="320" y="34" font-size="13.0" font-weight="850" text-anchor="middle" fill="#ffffff">REPAIR BENCH · READING ROOM DRAFT CARDS</text><rect id="rs6-rep-0" x="16" y="58" width="608" height="74" rx="10" fill="#fdeceb" stroke="#a5352e" stroke-width="2"/><text x="30" y="80" font-size="11.5" font-weight="850" fill="#a5352e">REPAIR 1 · PRACTICE CASE</text><text id="rs6-rep-txt-0" x="30" y="107" font-size="12.2" font-weight="750" fill="#16222d">Thin Card 1: &#x27;Rule: Respect feelings. Action: Always know what everyone feels.&#x27;</text><rect id="rs6-rep-1" x="16" y="144" width="608" height="74" rx="10" fill="#fef4e2" stroke="#8c5812" stroke-width="2"/><text x="30" y="166" font-size="11.5" font-weight="850" fill="#8c5812">REPAIR 2 · PRACTICE CASE</text><text id="rs6-rep-txt-1" x="30" y="193" font-size="12.2" font-weight="750" fill="#16222d">Thin Card 2: &#x27;Rule: Kind friends help. Action: Pick up dropped books.&#x27; (No Part 3!)</text><rect id="rs6-rep-2" x="16" y="230" width="608" height="72" rx="10" fill="#e6f4f0" stroke="#1a6354" stroke-width="2"/><text x="30" y="252" font-size="11.5" font-weight="850" fill="#0f3d33">HINGE · KEY RULE</text><text id="rs6-rep-txt-2" x="30" y="279" font-size="12.2" font-weight="750" fill="#16222d">Hinge: What three parts must EVERY strong rule demonstration card include?</text></g></svg></div>
-      <div class="canvas-bar"><span id="wd2Cap">Resolve each repair on the practice case before starting My task.</span></div>
-      <div class="parallel-box" id="parallelBox">
-        <h4>🔄 Adaptive Parallel Recheck (No Menu) — Parallel Check · Testing a Noticeboard Card</h4>
-        <p style="margin:0 0 6px;font-weight:650;">A noticeboard card says: &#x27;Rule: Check feelings gently. Scene: Member P notices Member Q looks quiet and asks once: Are you okay, or would you like space? Repair: Respect their reply; tell a trusted adult if worried.&#x27; Does it meet all three parts of the spec?</p>
-        <p style="margin:0 0 7px;font-size:13.5px;color:var(--soft);">A noticeboard card says: &#x27;Rule: Check feelings gently. Scene: Member P notices Member Q looks quiet and asks once: Are you okay, or would you like space? Repair: Respect their reply; tell a trusted adult if worried.&#x27; Does it meet all three parts of the spec?</p>
-        <button class="mini-btn" id="parRevBtn">Reveal parallel check</button>
-        <div class="wd-fb ok" id="parAns" style="margin-top:7px;">Yes — plain exact rule, clear made-up words/action, and clear respect + trusted-adult route.</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Tell your partner the exact clue that settles each hinge item.</li><li class="dim">If the group wobbles, run the Parallel Recheck; then circle 1, 2 or 3 on your card.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Repair 1</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">Repair this thin demonstration card at Reading Room B: &#x27;Rule: Respect feelings. Action: Always know what everyone feels.&#x27;</div><div class="wd-clue" id="clue-wd2-0"><b>Spot the clue:</b> Replace mind-reading with checking gently and respecting quiet space.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">1 · Action: Guess people&#x27;s mood from across the room and announce it</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">2 · Action: Notice clues, check gently once, and respect quiet space</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">3 · Action: Ignore every facial expression and never speak to partners</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Repair 2</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">Repair this incomplete demonstration card at Reading Room B: &#x27;Rule: Kind friends help. Action: Help pick up dropped books.&#x27; (Missing Part 3!)</div><div class="wd-clue" id="clue-wd2-1"><b>Spot the clue:</b> Add what happens when a safety worry arises instead of an everyday spill.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">1 · Part 3: If a safety worry arises, tell a trusted adult calmly</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">2 · Part 3: Never mention any worry so friends stay completely happy</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">3 · Part 3: Ask the whole reading room to vote on what to do next</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div><div class="wd-item" id="wdi-wd2-2"><div class="wd-head"><span class="wd-code">Hinge</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-2">Deciding clue</button></div><div class="wd-text">What three parts must EVERY strong Healthy-Relationship Rule Demonstration Card include?</div><div class="wd-clue" id="clue-wd2-2"><b>Spot the clue:</b> Check all three craft steps from rule statement to safety route.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="0">1 · A colourful border, a catchy rhyming slogan, and ten emojis</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="1">2 · Only a list of unfair behaviours with no calm examples shown</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="2">3 · Plain rule, clear third-person action, and trusted-adult route</button></div><div class="wd-fb" id="fb-wd2-2"></div></div>
-      <div class="self-check">Give a quiet first answer. Ask to rehearse one step again if needed.</div>
-    </div>
-  </div>
-</div></section><section class="screen" id="scr-solo"><div class="newunit">
-<div class="newbar"><span class="eyebrow">My task   /   One step at a time</span><div role="group" aria-label="Task steps"><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary">Next step →</button></div></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source rows" tabindex="0"><div class="benchArt picBack"><div id="soloSvg"><svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Noticeboard specification and four unit rules for designing a demonstration card"><rect width="640" height="310" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#1a6354"/><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">HEALTHY RULES SHOWCASE · NOTICEBOARD SPEC &amp; FOUR UNIT RULES</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Read every detail carefully · keep working boxes blank until you decide</text><rect x="20" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#1a6354" stroke-width="2"/><rect x="20" y="62" width="192" height="26" rx="10" fill="#1a6354"/><text x="116" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">FOUR UNIT RULES (PICK 1)</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">R1: Respect a calm &#x27;no&#x27;.</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">R2: Safe touch is wanted &amp;</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">never secret.</text><text x="30" y="171" font-size="9.5" font-weight="700" fill="#16222d">R3: Check feelings gently</text><text x="30" y="192" font-size="9.5" font-weight="700" fill="#16222d">instead of guessing.</text><text x="30" y="213" font-size="9.5" font-weight="700" fill="#16222d">R4: Kind friends protect</text><text x="30" y="234" font-size="9.5" font-weight="700" fill="#16222d">safety via a trusted adult.</text><rect x="224" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#243b55" stroke-width="2"/><rect x="224" y="62" width="192" height="26" rx="10" fill="#243b55"/><text x="320" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">3-PART CARD SPEC</text><text x="234" y="108" font-size="9.5" font-weight="700" fill="#16222d">Part 1: Plain rule words</text><text x="234" y="129" font-size="9.5" font-weight="700" fill="#16222d">(no vague slogans).</text><text x="234" y="150" font-size="9.5" font-weight="700" fill="#16222d">Part 2: Third-person scene</text><text x="234" y="171" font-size="9.5" font-weight="700" fill="#16222d">(exact words &amp; actions).</text><text x="234" y="192" font-size="9.5" font-weight="700" fill="#16222d">Part 3: Calm repair +</text><text x="234" y="213" font-size="9.5" font-weight="700" fill="#16222d">trusted-adult route.</text><rect x="428" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#8c5812" stroke-width="2"/><rect x="428" y="62" width="192" height="26" rx="10" fill="#8c5812"/><text x="524" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">QUALITY CHECKS</text><text x="438" y="108" font-size="9.5" font-weight="700" fill="#16222d">Third-person labels ONLY</text><text x="438" y="129" font-size="9.5" font-weight="700" fill="#16222d">(Member A / Member B).</text><text x="438" y="150" font-size="9.5" font-weight="800" fill="#16222d">Clear action shown?</text><text x="438" y="171" font-size="9.5" font-weight="700" fill="#16222d">Spoken + non-spoken adult</text><text x="438" y="192" font-size="9.5" font-weight="800" fill="#16222d">help + backup included?</text><text x="438" y="213" font-size="9.5" font-weight="700" fill="#16222d">Pause or Pass always open.</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"/><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Third-person cards ONLY · Zero personal sharing · Pause, Pass &amp; trusted-adult route open.</text></g></svg></div><button class="enlarge-btn" data-enlarge="soloSvg">Enlarge picture</button></div><p>R1 • Respect a “no”.</p><p>R2 • Touch must be safe and wanted or part of agreed care, never secret.</p><p>R3 • Ask how someone feels.</p><p>R4 • Tell a trusted adult about safety worries.</p><p>Fictional examples only. You can pass.</p></div></div><div class="newtile alt"><div aria-live="polite"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Write your chosen rule</h2><p>Pick a rule. Write it in plain words that tell someone what to do.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Show it in action</h2><p>Make up a short scene. Show two people’s words and actions.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Add help if broken</h2><p>Give a calm line to put things right. Show who could help and how to reach them.</p></div></div><p class="cue">Use the made-up case only. You can pass.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can give a simple rule and show it in words and actions.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can show how to put it right and who can help.</span></label><details><summary>Test the same work</summary><p>Cover the rule on your card. Which action still lets a reader work it out?</p></details></div></div></div></section>
-<section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can give a simple rule and show it in words and actions.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can show how to put it right and who can help.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check: Check · Checking a Vague Poster at Study Bench C</h1>
-      <span class="pill">33–36 min · try quietly or pass</span>
-      <span class="pill gold">3-Part Card Check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare all 3</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Hinge check:</b> Test our 3-part demonstration spec on a fresh third-person poster (Study Bench C) before the Exit.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Fresh Check · Study Bench C Poster</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Study Bench C vague poster audit check"><rect width="640" height="310" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#1a6354"/><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">FRESH CHECK · STUDY BENCH C POSTER</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Inspect every detail against the source before voting 1, 2 or 3</text><rect x="20" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#8c5812" stroke-width="2"/><rect x="20" y="62" width="294" height="26" rx="10" fill="#8c5812"/><text x="167" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">POSTER ON WALL</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">&#x27;Be nice!&#x27;</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">(No plain rule detail,</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">no clear scene,</text><text x="30" y="171" font-size="9.5" font-weight="700" fill="#16222d">no trusted-adult route.)</text><rect x="326" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#1a6354" stroke-width="2"/><rect x="326" y="62" width="294" height="26" rx="10" fill="#1a6354"/><text x="473" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">CARD CHECK</text><text x="336" y="108" font-size="9.5" font-weight="700" fill="#16222d">Why does &#x27;Be nice!&#x27; fail</text><text x="336" y="129" font-size="9.5" font-weight="700" fill="#16222d">our 3-part rule card</text><text x="336" y="150" font-size="9.5" font-weight="800" fill="#16222d">check?</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"/><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Test all three verdicts against our 3-part spec before voting 1, 2 or 3.</text></g></svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Vote 1, 2 or 3 first — then tap each scan button to test every option.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Scan Option 1</button><button class="mini-btn chk-scan-btn" data-scan="1">Scan Option 2</button><button class="mini-btn chk-scan-btn" data-scan="2">Scan Option 3</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the fresh check silently and test all three options against the evidence.</li><li class="dim">Show 1, 2 or 3 fingers (or Pass) together on 3-2-1.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">At Study Bench C, a rule card says only &#x27;Be nice!&#x27; with no clear action and no trusted adult to tell. Why does this card fall short?</p>
-      <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="1" data-idx="0"><div><b>1</b> A vague line does not show kind actions or how to ask an adult for help. <span class="wd-trap">Spec gap</span></div><div class="opt-why">✓ Without a plain rule, clear action, and trusted-adult route, readers cannot apply the card.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>2</b> Short two-word posters break all the club noticeboard paper-size rules. <span class="wd-trap">Format trap</span></div><div class="opt-why">✗ The flaw is missing clear behavioural guidance and safety steps, not paper size.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3</b> Rule cards should only list punishments instead of calm kind actions. <span class="wd-trap">Punishment trap</span></div><div class="opt-why">✗ Strong cards teach exact respectful behaviour and safe help routes.</div></button></div>
-      <div class="book-frame"><b>Depth check:</b> Clear demonstrations tell readers exactly what respectful words/actions look like and how to get adult help if a rule is broken.</div>
-      <div class="late-tip">↪ Everyone joins this hinge check, whichever box you reached in My task.</div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-signoff"><div class="newunit">
-<div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit">Cover the follow-up</button></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p>G wants to borrow headphones. H says, “No, thanks.” What can G say and do? How can H get help if G keeps asking?</p><button type="button" id="showB" class="primary">Show part B →</button></div>
-<div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p>Why is stopping at the first no better than saying sorry after asking five times?</p><button type="button" id="respond" class="primary">After feedback →</button></div></div>
-<div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Respond in the same colour, on the same page, or in your usual mode. Show what changed or explain what you kept.</div>
-<p class="cue">Tell an adult privately which step helped. Ask for one change next time. You can point, speak, use your card or pass. Agree how you will check it.</p></div>
-</div></section></main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · Use your card · 13–17 min</div><h1>Rank the drafts by the clearest evidence of fair turns.</h1><div class="source-panel" data-source="0"><svg viewbox="0 0 984 267" role="img" aria-label="Reading room · Personal space"><rect width="100%" height="100%" fill="#f4f8fa"></rect><path d="M0 0H984V55H0Z" fill="#123b4d"></path><text x="492" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#ffffff">Reading room · Personal space</text><rect x="16" y="70" width="468" height="182" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="250" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">Draft A</text><text x="250" y="186" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">“Stay safe!”</text><rect x="500" y="70" width="468" height="182" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="734" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">Draft B</text><text x="734" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">Shows an offer, a wave</text><text x="734" y="186" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">instead and an adult to tell if</text><text x="734" y="227" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">a stop is ignored.</text></svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Try the new case on your card</h1><div class="source-panel" data-source="0"><p>A team chat rule says “Be kind”.</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
     <h2 id="aaaModalTitle">Reference</h2>
     <button class="dlg-close" id="aaaModalClose">Close ×</button>
@@ -959,8 +762,8 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"RSHE_BUILD_S1_W06","title":"Showing a Healthy-Relationship Rule","world":"Healthy Rules Showcase","subject":"RSHE","pathway":"BASE","slot":"Date: ____ · Next","lo":"Show a healthy-relationship rule clearly using plain words, a made-up scene of what people say and do, and a calm trusted-adult step.","sc":["Show a healthy-relationship rule clearly using plain words, a made-up scene of what people say and do, and a calm trusted-adult step.","I can give a simple rule and show it in words and actions.","I can show how to put it right and who can help."],"rule":"Show real actions, not vague lines: write the plain rule, show what people say and do, and name a trusted adult.","ruleActive":{"0":[0],"1":[0,2],"2":[0,1,2,3,4],"3":[1,2],"4":[1,2,4],"5":[0,1,2,3,4],"6":[4],"7":[2,4]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Slategrove plain rule card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#1a6354\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 1 · WORKED SPEC (CRAFT BENCH A)<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Part 1: State the healthy-relationship rule in plain words<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8c5812\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#8c5812\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">VAGUE SLOGAN<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;Be nice to everyone!&#x27;<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(Too vague — does not show<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">what to say or do.)<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1a6354\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#1a6354\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">PLAIN RULE<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;Listen while a partner<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">speaks and take fair turns<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">with shared tools.&#x27;<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Third-person craft model keeps the 4 unit rules open for My task.<\/text><\/g><\/svg>","title":"1 · Plain Rule","caption":"Inputs only: Craft Bench A rule statement (tap Reveal).","rsteps":[0,1]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Slategrove clear action card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#1a6354\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 2 · CLEAR ACTION (SLATEGROVE)<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Part 2: Show exact words and actions that prove the rule<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1a6354\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#1a6354\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">THIRD-PERSON SCENE<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Member A waits until B<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">finishes speaking, asks<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"800\" fill=\"#16222d\">&#x27;May I use the glue next?&#x27;,<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">and returns it fairly.<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">SPEC CHECK<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Clear words: YES<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Clear action: YES<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Third-person only: YES<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Good demonstrations show real clear habits, not just abstract labels.<\/text><\/g><\/svg>","title":"2 · In Action","caption":"Inputs only: showing the rule in clear action at Craft Bench A (tap Reveal).","rsteps":[2]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Slategrove repair and adult card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#1a6354\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 3 · REPAIR &amp; TRUSTED ADULT (SLATEGROVE)<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Part 3: State calm repair + trusted-adult route if broken<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CALM BOUNDARY<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;Please wait until I finish<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">this line.&#x27;<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8c5812\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#8c5812\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">IF BROKEN<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Step back calmly and tell<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">a trusted adult (talk, card,<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">or backup adult).<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Every complete demonstration card covers: 1. Plain rule · 2. Action · 3. Repair &amp; Adult.<\/text><\/g><\/svg>","title":"3 · Repair & Adult","caption":"Inputs only: Part 3 putting things right calmly and trusted-adult step (tap Reveal).","rsteps":[3]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Model fades recap card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#1a6354\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 4 · MODEL FADES (TEST THE METHOD)<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Cover Steps 1 to 3 and state each check before revealing<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1a6354\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#1a6354\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">PARTS 1 &amp; 2<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Plain exact rule +<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">clear 3rd-person scene.<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8c5812\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#8c5812\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">PART 3 · SAFE<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Calm boundary line +<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">trusted-adult route.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Next: rank draft rule cards at Reading Room B.<\/text><\/g><\/svg>","title":"4 · Model Fades","caption":"Cover Steps 1 to 3 and test each check before We do.","rsteps":[0,1,2,3]}],"wd1":[{"code":"Card X","text":"At Reading Room B, Member E and Member F rank three draft cards demonstrating 'Respect personal space and safe touch'. Draft A says only 'Stay safe!' Draft B shows asking before a high-five, accepting a wave calmly, and telling a trusted adult if someone ignores stop. Which ranks strongest?","clue":"Check which draft shows exact clear actions PLUS a trusted-adult route.","choices":["1 · Draft A because two short words are fastest to read","2 · Draft B because it shows exact actions and an adult route","3 · Neither because rules do not need examples on a noticeboard"],"ok_idx":1,"why_ok":"Draft B demonstrates exact respectful actions (asking, accepting a wave) and clearly includes the trusted-adult safety route.","why_no":"A two-word slogan leaves out both clear behaviour and what to do when a boundary is crossed."},{"code":"Card Y","text":"At Reading Room B, Draft C says: 'Member E stands too close after Member F asks for space, and Member F should stay silent to be polite.' Why does Draft C rank weakest?","clue":"Test Draft C against both boundary respect and safe-help rules.","choices":["1 · Because it tells Member F to stay silent when a boundary is broken","2 · Because it uses third-person letters instead of real pupil names","3 · Because reading rooms do not need personal-space guidelines"],"ok_idx":0,"why_ok":"Draft C fails because it advises silence instead of respectful space, calm boundaries, and telling a trusted adult.","why_no":"Third-person letters are good practice; the fault is telling someone to stay silent over a broken boundary."},{"code":"Card Z","text":"At Reading Room B, Member F adds Part 3 to Draft B: what should happen if someone ignores a calm 'please step back'?","clue":"Pair moving to a safe space with telling a trusted adult.","choices":["1 · Push back harder to prove who owns the reading bench","2 · Wait until the end of term before mentioning the problem","3 · Move to a safe space and tell a trusted adult or backup adult"],"ok_idx":2,"why_ok":"Moving away calmly and telling a trusted adult (or backup adult) keeps everyone safe without arguing.","why_no":"Pushing back or waiting weeks fails to resolve a boundary breach safely."}],"wd2":[{"code":"Repair 1","text":"Repair this thin demonstration card at Reading Room B: 'Rule: Respect feelings. Action: Always know what everyone feels.'","clue":"Replace mind-reading with checking gently and respecting quiet space.","choices":["1 · Action: Guess people's mood from across the room and announce it","2 · Action: Notice clues, check gently once, and respect quiet space","3 · Action: Ignore every facial expression and never speak to partners"],"ok_idx":1,"why_ok":"Checking gently once ('Are you okay, or would you like space?') demonstrates genuine respect without mind-reading.","why_no":"Guessing loudly or ignoring others completely fails to demonstrate respectful checking.","fixed_line":"Rule: Check feelings gently. Action: Notice clues, ask kindly once ('Are you okay, or would you like space?'), and respect the reply."},{"code":"Repair 2","text":"Repair this incomplete demonstration card at Reading Room B: 'Rule: Kind friends help. Action: Help pick up dropped books.' (Missing Part 3!)","clue":"Add what happens when a safety worry arises instead of an everyday spill.","choices":["1 · Part 3: If a safety worry arises, tell a trusted adult calmly","2 · Part 3: Never mention any worry so friends stay completely happy","3 · Part 3: Ask the whole reading room to vote on what to do next"],"ok_idx":0,"why_ok":"Adding the trusted-adult safety boundary completes the 3-part demonstration spec cleanly.","why_no":"Hiding worries or taking a room vote breaks safety and privacy rules.","fixed_line":"Part 3: Everyday kindness helps calmly; if a safety worry arises, never keep it secret — tell a trusted adult calmly."},{"code":"Hinge","text":"What three parts must EVERY strong Healthy-Relationship Rule Demonstration Card include?","clue":"Check all three craft steps from rule statement to safety route.","choices":["1 · A colourful border, a catchy rhyming slogan, and ten emojis","2 · Only a list of unfair behaviours with no calm examples shown","3 · Plain rule, clear third-person action, and trusted-adult route"],"ok_idx":2,"why_ok":"A plain rule, clear made-up words/actions, and a clear repair + trusted-adult route make the card genuinely usable.","why_no":"Slogans or lists of bad behaviour alone do not demonstrate how to act respectfully or get help."}],"chkScans":[{"label":"Scan Option 1","svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Study Bench C vague poster audit check\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#1a6354\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · STUDY BENCH C POSTER<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect every detail against the source before voting 1, 2 or 3<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8c5812\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#8c5812\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">POSTER ON WALL<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;Be nice!&#x27;<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(No plain rule detail,<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">no clear scene,<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">no trusted-adult route.)<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1a6354\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#1a6354\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CARD CHECK<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Why does &#x27;Be nice!&#x27; fail<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">our 3-part rule card<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"800\" fill=\"#16222d\">check?<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Test all three verdicts against our 3-part spec before voting 1, 2 or 3.<\/text><rect x=\"18\" y=\"256\" width=\"604\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#24478f\" stroke-width=\"1.8\"/><text x=\"320\" y=\"281\" font-size=\"10.4\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1b365d\">Inspecting Option 1: check every detail against the source before voting 1, 2 or 3.<\/text><\/g><\/svg>","note":"Inspecting Option 1: check every detail against the source before voting 1, 2 or 3."},{"label":"Scan Option 2","svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Study Bench C vague poster audit check\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#1a6354\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · STUDY BENCH C POSTER<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect every detail against the source before voting 1, 2 or 3<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8c5812\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#8c5812\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">POSTER ON WALL<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;Be nice!&#x27;<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(No plain rule detail,<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">no clear scene,<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">no trusted-adult route.)<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1a6354\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#1a6354\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CARD CHECK<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Why does &#x27;Be nice!&#x27; fail<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">our 3-part rule card<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"800\" fill=\"#16222d\">check?<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Test all three verdicts against our 3-part spec before voting 1, 2 or 3.<\/text><rect x=\"18\" y=\"256\" width=\"604\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#24478f\" stroke-width=\"1.8\"/><text x=\"320\" y=\"281\" font-size=\"10.4\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1b365d\">Inspecting Option 2: check every detail against the source before voting 1, 2 or 3.<\/text><\/g><\/svg>","note":"Inspecting Option 2: check every detail against the source before voting 1, 2 or 3."},{"label":"Scan Option 3","svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Study Bench C vague poster audit check\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#1a6354\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · STUDY BENCH C POSTER<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect every detail against the source before voting 1, 2 or 3<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8c5812\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#8c5812\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">POSTER ON WALL<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;Be nice!&#x27;<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(No plain rule detail,<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">no clear scene,<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">no trusted-adult route.)<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1a6354\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#1a6354\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CARD CHECK<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Why does &#x27;Be nice!&#x27; fail<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">our 3-part rule card<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"800\" fill=\"#16222d\">check?<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Test all three verdicts against our 3-part spec before voting 1, 2 or 3.<\/text><rect x=\"18\" y=\"256\" width=\"604\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#24478f\" stroke-width=\"1.8\"/><text x=\"320\" y=\"281\" font-size=\"10.4\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1b365d\">Inspecting Option 3: check every detail against the source before voting 1, 2 or 3.<\/text><\/g><\/svg>","note":"Inspecting Option 3: check every detail against the source before voting 1, 2 or 3."}],"deskRef":{"words":[["show in action","Show a rule through clear words and kind actions, not just a short title."],["visible action","Words or actions that another person can clearly see or hear."],["put things right","A calm step to repeat a boundary or ask a trusted adult for help."],["trusted adult","A safe school adult (or backup adult) ready to listen and help."]],"sources":["Four unit rules (R1–R4) from this unit + 3-part noticeboard card guide.","I do uses Craft Bench A; We do uses Reading Room B; Check uses Study Bench C; Exit uses Larkfen Music Corner."],"analogy":"Like a clear recipe photo beside the ingredients: 'Make good food!' tells nobody what to do, while exact steps and a safety check let anyone follow it cleanly."},"nextStep":{"feedback":[{"label":"Replace vague slogans with an exact rule","look":"Part 1 says 'Be kind!' or 'Stay safe!' without naming a clear rule.","next":"Pick one exact unit rule (R1–R4) and state it in plain calm words.","edit":"Rewrite Part 1 naming the exact boundary or behaviour.","fresh":"Rewrite 'Be nice!' as a plain exact rule.","expected":"Respect a calm 'no' without sulking or pushing."},{"label":"Show clear words and actions in Part 2","look":"Part 2 only repeats the rule instead of showing a third-person scene.","next":"Write exact spoken words and visible actions for fictional Member A and Member B.","edit":"Add a short quote and visible action to Part 2.","fresh":"Give one clear action proving someone listens.","expected":"Pausing calmly until a partner finishes speaking."},{"label":"Complete Part 3 with repair + trusted adult","look":"Card ends after Part 2 with no help route if the rule is broken.","next":"Add one calm boundary line plus primary and backup trusted-adult routes.","edit":"Complete Part 3 naming talk, written help card, and backup adult.","fresh":"Why does every rule card need Part 3?","expected":"So readers know what to do calmly if a boundary is crossed."},{"label":"Go deeper · Followed vs Broken + tailored card","look":"All three spec parts clear, third-person, and practical.","next":"Add a calm Rule Broken contrast and a 12-word tailored two-part help card.","edit":"Add both short extensions beneath Part 3.","fresh":"How does a contrast pair help readers?","expected":"It makes the boundary between respect and pressure unmistakable."}],"plus":{"before":"Draft A: 'Rule: Be nice! Action: Always be friendly to everyone. The end.'","after":"Draft B: 'Part 1: Respect a calm no. Part 2: Member A asks to swap seats; Member B says Not today, thanks; Member A smiles, says Okay no problem, and takes another seat calmly. Part 3: If pushing continues, say Please stop, step away, and tell a trusted adult (or Backup Adult 2 via a short written help card).'","question":"Name three upgrades in Draft B over Draft A.","expected":"1. Replaces a vague line with a plain rule; 2. Shows clear made-up words and actions; 3. Adds a calm way to put things right and a backup trusted adult."}}}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"RSHE_BUILD_S1_W06","title":"Showing a Healthy-Relationship Rule","world":"Healthy Rules Showcase","subject":"RSHE","pathway":"BASE","slot":"Date: ____ · Next","lo":"Show a healthy-relationship rule clearly using plain words, a made-up scene of what people say and do, and a calm trusted-adult step.","sc":["I can give a simple rule and show it in words and actions.","I can show how to put it right and who can help."],"rule":"Show real actions, not vague lines: write the plain rule, show what people say and do, and name a trusted adult.","ruleActive":{"0":[0],"1":[0,2],"2":[0,1,2,3,4],"3":[1,2],"4":[1,2,4],"5":[0,1,2,3,4],"6":[4],"7":[2,4]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Slategrove plain rule card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#1a6354\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 1 · WORKED SPEC (CRAFT BENCH A)<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Part 1: State the healthy-relationship rule in plain words<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8c5812\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#8c5812\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">VAGUE SLOGAN<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;Be nice to everyone!&#x27;<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(Too vague — does not show<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">what to say or do.)<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1a6354\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#1a6354\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">PLAIN RULE<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;Listen while a partner<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">speaks and take fair turns<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">with shared tools.&#x27;<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Third-person craft model keeps the 4 unit rules open for My task.<\/text><\/g><\/svg>","title":"1 · Plain Rule","caption":"Inputs only: Craft Bench A rule statement (use Show working).","rsteps":[0,1]},{"svg":"<svg viewbox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Slategrove clear action card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"><\/rect><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#1a6354\"><\/rect><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 2 · CLEAR ACTION (SLATEGROVE)<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Part 2: Show exact words and actions that prove the rule<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1a6354\" stroke-width=\"2\"><\/rect><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#1a6354\"><\/rect><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">THIRD-PERSON SCENE<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Member A waits until B<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">finishes speaking, asks<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"800\" fill=\"#16222d\">for the glue next,<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">and returns it fairly.<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"><\/rect><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"><\/rect><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">SPEC CHECK<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Clear words: YES<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Clear action: YES<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Third-person only: YES<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"><\/rect><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Good demonstrations show real clear habits, not just abstract labels.<\/text><\/g><\/svg>","title":"2 · In Action","caption":"Inputs only: showing the rule in clear action at Craft Bench A (use Show working).","rsteps":[2]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Slategrove repair and adult card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#1a6354\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 3 · REPAIR &amp; TRUSTED ADULT (SLATEGROVE)<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Part 3: State calm repair + trusted-adult route if broken<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CALM BOUNDARY<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;Please wait until I finish<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">this line.&#x27;<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8c5812\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#8c5812\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">IF BROKEN<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Step back calmly and tell<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">a trusted adult (talk, card,<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">or backup adult).<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Every complete demonstration card covers: 1. Plain rule · 2. Action · 3. Repair &amp; Adult.<\/text><\/g><\/svg>","title":"3 · Repair & Adult","caption":"Inputs only: Part 3 putting things right calmly and trusted-adult step (use Show working).","rsteps":[3]},{"svg":"<svg viewBox=\"0 0 984 228\" role=\"img\" aria-label=\"Worked example · The three moves\"><rect width=\"100%\" height=\"100%\" fill=\"#f4f8fa\"/><path d=\"M0 0H984V55H0Z\" fill=\"#123b4d\"/><text x=\"492\" y=\"37\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"27\" font-weight=\"700\" fill=\"#ffffff\">Worked example · The three moves<\/text><rect x=\"16\" y=\"70\" width=\"306\" height=\"143\" rx=\"13\" fill=\"#ffffff\" stroke=\"#aac7ca\" stroke-width=\"1.4\"/><text x=\"169\" y=\"99\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0a675d\">1<\/text><text x=\"169\" y=\"145\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">Plain Rule<\/text><rect x=\"338\" y=\"70\" width=\"306\" height=\"143\" rx=\"13\" fill=\"#ffffff\" stroke=\"#aac7ca\" stroke-width=\"1.4\"/><text x=\"491\" y=\"99\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0a675d\">2<\/text><text x=\"491\" y=\"145\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">In Action<\/text><rect x=\"660\" y=\"70\" width=\"306\" height=\"143\" rx=\"13\" fill=\"#ffffff\" stroke=\"#aac7ca\" stroke-width=\"1.4\"/><text x=\"813\" y=\"99\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0a675d\">3<\/text><text x=\"813\" y=\"145\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">Repair &amp; Adult<\/text><\/svg>","title":"Applying the method","caption":"Follow the three moves in order. Watch how I check the result.","rsteps":[0,1,2,3]}],"deskRef":{"words":[["show in action","Show a rule through clear words and kind actions, not just a short title."],["visible action","Words or actions that another person can clearly see or hear."],["put things right","A calm step to repeat a boundary or ask a trusted adult for help."],["trusted adult","A safe school adult (or backup adult) ready to listen and help."]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"Like a clear recipe photo beside the ingredients: 'Make good food!' tells nobody what to do, while exact steps and a safety check let anyone follow it cleanly."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["Write your chosen rule","Show it in action","Add help if broken"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -1027,7 +830,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1093,48 +896,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1164,39 +925,11 @@ document.addEventListener('click', e => {
   }
 });
 
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
-
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -1223,77 +956,8 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
-});
-
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
 });
 
 // ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
@@ -1364,96 +1028,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Respond in the same colour, on the same page, or in your usual mode.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1466,71 +1098,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function(){
-  const mapCode = {"Card X": "1", "Card Y": "2", "Card Z": "3"};
-  const stampText = {"Card X": "✓ DRAFT B WINS", "Card Y": "✓ NO SILENCE", "Card Z": "✓ MOVE & TELL"};
-  const stampCol = {"Card X": "#1a6354", "Card Y": "#8c5812", "Card Z": "#243b55"};
-  const fillBg = {"Card X": "#e6f4f0", "Card Y": "#fdf4e6", "Card Z": "#e8eef5"};
-  window.__aaaOnWeDoSolve = function(g, idx, optIdx, item){
-    if (g === 'wd1'){
-      const k = mapCode[item.code];
-      const st = document.getElementById('rs6-st-' + k);
-      const bx = document.getElementById('rs6-box-' + k);
-      if (st){ st.textContent = stampText[item.code]; st.setAttribute('fill', stampCol[item.code]); }
-      if (bx){ bx.setAttribute('fill', fillBg[item.code]); bx.setAttribute('stroke', stampCol[item.code]); }
-    }
-    if (g === 'wd2'){
-      const r = document.getElementById('rs6-rep-' + idx);
-      const t = document.getElementById('rs6-rep-txt-' + idx);
-      if (r){ r.setAttribute('fill', '#e6f5ed'); r.setAttribute('stroke', '#1b6e49'); }
-      if (t && item.fixed_line){ t.textContent = '✓ ' + item.fixed_line; t.setAttribute('fill', '#135236'); }
-      else if (t && idx === 2){ t.textContent = "✓ Every strong demonstration card unites a plain rule, clear made-up actions, and a trusted-adult safety route."; t.setAttribute('fill', '#135236'); }
-    }
-  };
-  window.__aaaOnFix = function(g, idx, item){
-    if (g === 'wd2'){
-      const r = document.getElementById('rs6-rep-' + idx);
-      const t = document.getElementById('rs6-rep-txt-' + idx);
-      if (r){ r.setAttribute('fill', '#e6f5ed'); r.setAttribute('stroke', '#1b6e49'); }
-      if (t && item.fixed_line){ t.textContent = '✓ ' + item.fixed_line; t.setAttribute('fill', '#135236'); }
-    }
-  };
-  window.__aaaOnReset = function(){
-    ["1", "2", "3"].forEach(k => {
-      const st = document.getElementById('rs6-st-' + k);
-      const bx = document.getElementById('rs6-box-' + k);
-      if (st){ st.textContent = 'Pending check…'; st.setAttribute('fill', '#485866'); }
-      if (bx){ bx.setAttribute('fill', '#ffffff'); bx.setAttribute('stroke', '#8a96a3'); }
-    });
-    const orig = [["#fdeceb", "#a5352e", "Thin Card 1: 'Rule: Respect feelings. Action: Always know what everyone feels.'"], ["#fef4e2", "#8c5812", "Thin Card 2: 'Rule: Kind friends help. Action: Pick up dropped books.' (No Part 3!)"], ["#e6f4f0", "#1a6354", "Hinge: What three parts must EVERY strong rule demonstration card include?"]];
-    orig.forEach((o, i) => {
-      const r = document.getElementById('rs6-rep-' + i);
-      const t = document.getElementById('rs6-rep-txt-' + i);
-      if (r){ r.setAttribute('fill', o[0]); r.setAttribute('stroke', o[1]); }
-      if (t){ t.textContent = o[2]; t.setAttribute('fill', '#16222d'); }
-    });
-  };
-})();
-</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1565,7 +1136,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1682,185 +1253,4 @@ setInterval(pace, 15000);
 stageChanged();
 window.addEventListener('load', function(){ later(); });
 })();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
-})();
-
-(function(){
- const $=k=>document.getElementById(k);
- const all=s=>Array.from(document.querySelectorAll(s));
- const startArt=$('chkSvg').innerHTML,startNote=$('chkScanNote').textContent;
- $('useMore').addEventListener('click',()=>{
-   if(!$('extraHinge').hidden)$('extraHinge').scrollIntoView({block:'start'});
- });
- function mirror(cb,n){
-   let top=document.querySelector('#loDrawer [data-sc="'+n+'"]');
-   if(top.checked!==cb.checked){top.checked=cb.checked;top.dispatchEvent(new Event('change'));}
-   all('.privateTick[data-tick="'+n+'"]').forEach(x=>{x.checked=cb.checked});
- }
- all('.privateTick').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.tick)));
- all('#loDrawer [data-sc]').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.sc)));
- $('clearAll').addEventListener('click',()=>{
-   $('chkSvg').innerHTML=startArt;$('chkScanNote').textContent=startNote;
-   all('.chk-scan-btn, .wd-clue-btn, #arrClueBtn, #arrPlusBtn, #idoAnalogyBtn, #idoPenBtn, #wd1PenBtn, #parToggleBtn').forEach(x=>x.classList.remove('on'));
-   all('details').forEach(d=>d.open=false);
-   all('.catch-card').forEach(c=>{const b=c.querySelector('.tkaf-open');if(b){b.textContent='Open';c.classList.add('tkaf-shut')}});
-   $('parRevBtn').textContent='Reveal parallel check';
-   $('useMore').setAttribute('aria-expanded','false');
-   all('.source,.card').forEach(n=>n.scrollTop=0);
- });
-})();
-</script><dialog class="noprint" id="minute" aria-labelledby="mqask" data-mode="a" data-detail="Show with two symbols how a character could follow the rule.">
-<div class="mqback"><strong><small>First minute</small><span>Showing a Healthy-Relationship Rule</span></strong><button type="button" id="mqclose">Open board →</button></div>
-<div class="mqbody">
-<div class="mqleft"><svg viewBox="0 0 230 164" aria-hidden="true" stroke="#153c4b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="114" cy="146" rx="94" ry="9" fill="#bddccd" stroke="none"/><path fill="#fffdf3" d="M48 23h105q16 0 16 15v43q0 15-15 15H90l-30 22 3-22H48q-17 0-17-16V39q0-16 17-16z"/><path fill="#ffcb69" d="M119 75h64q17 0 17 16v28q0 14-15 14h-8l3 18-28-18h-29q-18 0-18-16V91q0-16 14-16z"/><path d="M54 48h87M54 65h38M126 97h52M126 113h31" fill="none"/></svg><small>RSHE · Week 6</small><strong>Keep it fictional</strong><p>Use the example. You can pass or work quietly.</p></div>
-<div class="mqwork"><div class="mqkind">Choose one</div><h2 tabindex="-1" autofocus id="mqask">A club needs a rule people can act on. Which sign is clearer?</h2>
-<div class="mqoptions"><button type="button" class="mqoption" data-slot="a" aria-pressed="false"><span class="mqletter" aria-hidden="true">A</span><span>Ask before borrowing. Wait for a reply.</span></button><button type="button" class="mqoption" data-slot="b" aria-pressed="false"><span class="mqletter" aria-hidden="true">B</span><span>Be a nice person.</span></button></div>
-<p hidden class="mqhint" id="mqhint">A useful rule describes something you can see or hear.</p><p role="status" aria-live="polite" class="mqfeed" id="mqfeed" hidden></p>
-<div class="mqcontrols"><button type="button" id="mqclue" aria-expanded="false" aria-controls="mqhint">Clue</button><button type="button" id="mqundo" hidden>Undo</button><button type="button" id="mqagain" hidden>Start again</button><button type="button" class="mqnext" id="mqnext">Open board →</button></div>
-</div></div></dialog>
-<script>(function () {
-'use strict';
-const el = id => document.getElementById(id);
-const dialog = el('minute');
-if (!dialog || typeof dialog.showModal !== 'function') {
-  el('mstart').hidden=true;
-  el('mtools').hidden=true;
-  el('mqbar').classList.remove('mcollapsed');
-  return;
-}
-const mode = dialog.dataset.mode;
-const buttons = Array.from(dialog.querySelectorAll('.mqoption'));
-const feed = el('mqfeed'), hint = el('mqhint'), clue=el('mqclue'), undo=el('mqundo'), next=el('mqnext');
-const again=el('mqagain');
-const selected=[];
-const label = b => b.querySelector('.mqletter');
-const done = dialog.dataset.detail;
-const mark = (b,on) => b.setAttribute('aria-pressed',String(on));
-function reveal(node) {
- if (node.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom-10) node.scrollIntoView({block:'nearest'});
-}
-function say(text, retry){
- feed.hidden=!text;
- feed.dataset.ask=retry?'yes':'no';
- feed.textContent=text;
- if(text)reveal(feed);
-}
-function sequence(){
- buttons.forEach((b)=>{
-   const i=selected.indexOf(b);
-   label(b).textContent= i===-1?'·':String(i+1);
-   mark(b,i!==-1);
-   b.setAttribute('aria-label',(i===-1?'Choose ':('Step '+(i+1)+'. '))+b.lastElementChild.textContent);
- });
- undo.disabled=selected.length===0;
- if(selected.length===buttons.length){
-   const correct=selected.every((b,i)=>Number(b.dataset.slot)===i);
-   if(correct){
-    const focused=document.activeElement;
-    selected.forEach(b=>b.parentElement.append(b));
-    if(buttons.includes(focused))focused.focus({preventScroll:true});
-    say(done);
-   }
-   else {
-    const same = selected.findIndex((b,i)=>Number(b.dataset.slot)!==i);
-    say((same>0?'Keep the first step. Check what comes next. ':'Look again at which step comes first. ')+hint.textContent+' Undo a step or start again.',true);
-   }
- } else { say(''); }
-}
-function toggleClue(on) {
- hint.hidden=!on; clue.setAttribute('aria-expanded',String(on));
- clue.textContent=on?'Hide clue':'Clue';
- if(on)reveal(hint);
-}
-function clear() {
- selected.length=0;
- toggleClue(false);
- if(mode==='order'){buttons.forEach(b=>b.parentElement.append(b));sequence();}
- else { buttons.forEach(b=>mark(b,false)); say(''); }
- if(mode==='do')next.textContent='Check my idea';
-}
-function open(){
- if(dialog.open)return;
- clear();dialog.showModal();dialog.scrollTop=0;
-}
-el('mstart').onclick=open;
-el('mqclose').onclick=()=>dialog.close();
-dialog.addEventListener('close',()=>{clear();});
-dialog.addEventListener('keydown',e=>e.stopPropagation());
-clue.onclick=()=>toggleClue(hint.hidden);
-buttons.forEach(b=>{
- b.onclick=function(){
-   if(mode==='order'){
-    if(selected.includes(b))selected.splice(selected.indexOf(b));
-    else selected.push(b);
-    sequence();
-   } else {
-    buttons.forEach(x=>mark(x,x===b));
-    if(mode==='both' || b.dataset.slot===mode)say(done);
-    else {toggleClue(false);say(hint.textContent+' Take another look.',true);}
-   }
- };
-});
-undo.onclick=()=>{selected.pop();sequence();};
-again.onclick=()=>{clear();buttons[0]?.focus({preventScroll:true});dialog.scrollTop=0;};
-next.onclick=()=>{
- if(mode==='do' && feed.hidden) {say(done);next.textContent='Open board →';reveal(next);return;}
- dialog.close();
-};
-el('mtools').onclick=()=>{
- const off=el('mqbar').classList.toggle('mcollapsed');
- el('mtools').setAttribute('aria-expanded',String(!off));
- el('mtools').textContent=off?'Tools':'Hide tools';
-};
-el('clearAll')?.addEventListener('click',clear);
-if(location.hash==='#first-minute')open();
-})();</script>
-</body></html>
+</script></body></html>

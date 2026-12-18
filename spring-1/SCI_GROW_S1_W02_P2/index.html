@@ -589,7 +589,40 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 }
 @media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
 @media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
-@media print{#minute,.mtools,.mstart{display:none!important}}</style></head>
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -599,18 +632,16 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <span class="ttl">Getting the solid back</span>
     <span class="meta">Science · TRACK · Spring 1 · Week 2</span>
   </div>
-  <button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
   <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
   <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Temporary typing pad visible on this screen">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Public lesson setup and where to find the full notes privately">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -647,10 +678,10 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <button><span>7 · Check</span><small>33–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
-<div id="goalline"><b>Goal</b>Predict and investigate solid recovery from solution using gram mass records, conservation reasoning, and experimental limits.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>Predict and investigate solid recovery from solution using gram mass records, conservation reasoning, and experimental limits.</span></label><label><input type="checkbox" data-sc="1"><span>I chose the right pair of masses for each subtraction.</span></label><label><input type="checkbox" data-sc="2"><span>I tracked both substances and gave one limit.</span></label></div></div>
+<div id="goalline"><b>Goal</b>Predict and investigate solid recovery from solution using gram mass records, conservation reasoning, and experimental limits.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>I can choose the right pair of masses for each subtraction.</span></label><label><input type="checkbox" data-sc="2"><span>I tracked both substances and gave one limit.</span></label></div></div>
 <div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board">
   <span class="rr-tag">Board Rule</span>
   <div class="rr-steps"><span class="rr-step" data-rstep="0">Read the source </span> → <span class="rr-step" data-rstep="1"> Use the evidence </span> → <span class="rr-step" data-rstep="2"> Check your work</span></div>
@@ -658,182 +689,24 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 
 <main class="deck">
 
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive: Recall clear solutions, grams &amp; cool handling</h1>
-      <span class="pill">0–5 min · silent · on your own</span>
-      <span class="pill muted">📄 Your card · Arrival</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">◆ Clues &amp; bridge</button>
-      <button class="mini-btn gold" id="arrPlusBtn">★+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all (4 min)</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Calm start:</b> Recall this week&#x27;s dissolving rule: a clear liquid can still hold dissolved solid particles.</span>
-    <span class="pill ok">Fictional cases · volunteers only</span>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Salt-Pan Recovery Lab · Clear Solution &amp; Gram Balance</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg viewBox="0 0 620 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Clear salt solution beaker next to an empty evaporating dish on a digital gram balance">
-  <rect width="620" height="260" rx="12" fill="#f4f8fb"/>
-  <rect x="16" y="16" width="588" height="228" rx="10" fill="#ffffff" stroke="#c7d7e6" stroke-width="2"/>
-  <text x="32" y="42" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#184e77">SALT-PAN RECOVERY LAB · CLEAR SOLUTION &amp; MASS BENCH</text>
-  <g transform="translate(36,60)">
-    <rect width="256" height="162" rx="8" fill="#f0f7fc" stroke="#8ab3d1" stroke-width="1.8"/>
-    <text x="16" y="24" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#184e77">Known Salt Solution</text>
-    <rect x="86" y="44" width="84" height="86" rx="6" fill="#d9eef9" stroke="#2c6e9b" stroke-width="2"/>
-    <line x1="86" y1="64" x2="170" y2="64" stroke="#2c6e9b" stroke-width="2"/>
-    <text x="128" y="102" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#184e77">Looks clear</text>
-    <text x="128" y="148" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#2f4858">Clear liquid ≠ pure water</text>
-  </g>
-  <g transform="translate(324,60)">
-    <rect width="260" height="162" rx="8" fill="#f7f9fb" stroke="#9aaec0" stroke-width="1.8"/>
-    <text x="16" y="24" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#184e77">Digital Balance (grams, g)</text>
-    <path d="M82 88 Q130 112 178 88 Z" fill="#ffffff" stroke="#52677a" stroke-width="2.2"/>
-    <rect x="66" y="104" width="128" height="28" rx="5" fill="#293845"/>
-    <rect x="98" y="110" width="64" height="16" rx="3" fill="#cbe8ba"/>
-    <text x="130" y="122" text-anchor="middle" font-family="monospace" font-size="12" font-weight="800" fill="#1d3812">00.0 g</text>
-    <text x="130" y="148" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#2f4858">Same dish weighed cool at each stage</text>
-  </g>
-</svg></div>
-        <div class="canvas-bar"><span>Answer the 3 Arrival recalls quietly; never touch hot equipment or taste solutions.</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top">
-            <h3>Missed last lesson?</h3>
-            <button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button>
-          </div>
-          <ul><li>Ask an adult for your short-sequence card.</li></ul>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Sit down calmly and open your book or allocated card (or Type pad).</li><li class="dim">Answer the 3 recall questions on your own.</li><li class="dim">Try the Lead-in. Missed last session? Use your short-sequence card.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">When salt dissolves completely in water so the liquid looks clear, has the salt vanished?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Think about dissolved salt particles spread through water — invisible is not gone.</div><div class="ans">✓ No — clear does not mean empty; the salt stays dissolved in the water.</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">What unit do we use on the lab balance today when recording dish masses?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Look at the balance display on screen: single letter unit for mass.</div><div class="ans">✓ Grams (g).</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">Why must pupils never touch an evaporating dish straight after water removal?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Hot porcelain looks identical to cold porcelain and causes burns.</div><div class="ans">✓ To prevent burns and allow a safe, stable mass reading once cooled.</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">How can weighing the same dish empty, with solution, and cooled dry prove dissolved solid was hiding in clear liquid?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Method bridge:</b> Compare the empty dish mass before adding liquid against the cooled dry dish mass at the end.</div><div class="ans">✓ If the cooled dry dish weighs more than the empty dish, the extra grams prove dissolved solid remained after water left.</div></div>
-      <div class="book-frame"><b>✎ In your book (frame only)</b>1) Dissolved salt has not ___. 2) Mass unit: ___. 3) Wait until the dish ___ before touching or weighing.</div>
-      <div class="stretch-box" id="arrPlusBox"><b>★+ Next Step+ early-finisher challenge:</b> If 35 g of salt solution holds 4 g of dissolved salt, how many grams of water can escape as vapour?</div>
-      <div class="late-tip">↪ <b>Arrived late?</b> Ask an adult for your short-sequence card.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter: Estimate Dish M-1 then check the mass rule</h1>
-      <span class="pill">5–8 min · on your own · estimate then check</span>
-      <span class="pill gold">⚖ Estimate then check · Dish M-1</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare all 3</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Why this matters:</b> Keep your first estimate visible before testing it against mass conservation.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Dish M-1 Starting Quantities &amp; Three Estimates</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg viewBox="0 0 620 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Estimate-then-check setup showing Dish M-1 at 40 g empty plus 30 g salt solution">
-  <rect width="620" height="260" rx="12" fill="#f4f8fb"/>
-  <text x="22" y="34" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#184e77">ESTIMATE THEN CHECK · DISH M-1 RECOVERY PREDICTION</text>
-  <rect x="20" y="48" width="580" height="58" rx="8" fill="#e6f2fa" stroke="#184e77" stroke-width="2"/>
-  <text x="36" y="72" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#103754">Starting facts: Empty Dish M-1 = 40 g · Known salt solution added = 30 g (holds 2 g dissolved salt).</text>
-  <text x="36" y="94" font-family="system-ui,sans-serif" font-size="12.5" fill="#20445e">Dish + solution before heating = 70 g. Adult removes all water as vapour with zero splashes, then cools dish.</text>
-  <g transform="translate(20,120)">
-    <rect width="180" height="120" rx="8" fill="#ffffff" stroke="#9ab4c9" stroke-width="2"/>
-    <text x="14" y="26" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#184e77">Estimate A</text>
-    <text x="14" y="52" font-family="system-ui,sans-serif" font-size="12" fill="#243442">Cooled dish = 40 g</text>
-    <text x="14" y="74" font-family="system-ui,sans-serif" font-size="11.5" fill="#526575">Nothing left inside;</text>
-    <text x="14" y="92" font-family="system-ui,sans-serif" font-size="11.5" fill="#526575">salt leaves as vapour.</text>
-  </g>
-  <g transform="translate(220,120)">
-    <rect width="180" height="120" rx="8" fill="#ffffff" stroke="#9ab4c9" stroke-width="2"/>
-    <text x="14" y="26" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#184e77">Estimate B</text>
-    <text x="14" y="52" font-family="system-ui,sans-serif" font-size="12" fill="#243442">Cooled dish ≈ 42 g</text>
-    <text x="14" y="74" font-family="system-ui,sans-serif" font-size="11.5" fill="#526575">White solid residue</text>
-    <text x="14" y="92" font-family="system-ui,sans-serif" font-size="11.5" fill="#526575">remains in dish.</text>
-  </g>
-  <g transform="translate(420,120)">
-    <rect width="180" height="120" rx="8" fill="#ffffff" stroke="#9ab4c9" stroke-width="2"/>
-    <text x="14" y="26" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#184e77">Estimate C</text>
-    <text x="14" y="52" font-family="system-ui,sans-serif" font-size="12" fill="#243442">Cooled dish = 72 g</text>
-    <text x="14" y="74" font-family="system-ui,sans-serif" font-size="11.5" fill="#526575">Heating adds 2 g on</text>
-    <text x="14" y="92" font-family="system-ui,sans-serif" font-size="11.5" fill="#526575">top of all water.</text>
-  </g>
-</svg></div>
-      <div class="canvas-bar"><span>40 g dish + 30 g solution (with 2 g salt) → predict what stays after cooling.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">Know first · key terms on screen</h3></div>
-        <ul><li><b>Residue:</b> Solid material remaining in the cooled dish after water leaves.</li><li><b>Vapour:</b> Water in the gas state escaping from an open dish into the air.</li><li><b>Prediction vs Evidence:</b> Keep your first prediction separate from measured gram observations.</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Inspect the starting quantities and read the three estimates silently.</li><li class="dim">On your own: write A, B or C for your estimate and how to check it.</li><li class="dim">Show your letter (or pass) when asked — then compare all 3.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Estimate then check: Empty Dish M-1 weighs 40 g. We add 30 g of clear salt solution holding 2 g of dissolved salt (total 70 g). After an adult evaporates all water cleanly and cools the dish, what is the best estimate?</p>
-      <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>A ·</b> Estimate A: Cooled dish weighs 40 g with nothing inside because dissolved salt evaporates as gas. <span class="wd-trap">Ignores nonvolatile salt</span></div><div class="opt-why">✗ Water evaporates as vapour, whereas dissolved salt is nonvolatile and remains in the dish.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>B ·</b> Estimate B: Cooled dish weighs about 42 g with a dry white solid residue left in the bottom.</div><div class="opt-why">✓ Best estimate: ~28 g of water leaves as vapour while ~2 g of white solid stays in the 40 g dish (~42 g cooled).</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C ·</b> Estimate C: Cooled dish weighs 72 g because heating adds 2 g of heat mass on top of all the water. <span class="wd-trap">Creates mass from heat</span></div><div class="opt-why">✗ Heat is energy transfer, not extra gram matter added on top of 30 g of water.</div></button></div>
-      <div class="tally-bar noprint">
-        <b>Silent tally:</b>
-
-
-
-
-      </div>
-      <div class="book-frame">
-        <b>✎ In your book (board frames)</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">◆ Gap frame</button>
-          <button data-tier="ind">▲ Sentence starter</button>
-          <button data-tier="asp">★ Open prompt</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">My first estimate is Option ___ because water leaves as ___ while solid stays in the 40 g dish.</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>I estimate Option ___ because ___; I would check this by ___.</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Justify your gram estimate using conservation of matter and state one real-test flaw that could alter the final reading.</div>
-      </div>
-      <div class="late-tip">↪ <b>Joining now?</b> Write the title, choose A, B or C on your own, and circle the deciding word.</div>
-
-    </div>
-  </div>
-</section>
-
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do: Model safe sequence &amp; Practice Record M-2</h1>
       <span class="pill">8–13 min · teacher models → fade to you</span>
-      <span class="pill muted">📄 Pens down first</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal step boxes</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
   <div class="bridge-bar">
-    <span><b>Faded model:</b> Follow the safe 4-step adult-controlled sequence and subtract empty dish mass on Model M-2.</span>
+    <span><b>Teacher model ·</b> Follow the safe 4-step adult-controlled sequence and subtract empty dish mass on Model M-2.</span>
   </div>
   <div class="grid2">
     <div class="card">
@@ -841,215 +714,33 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
         <h2 id="idoVisTitle">Step 1 · Safe 4-step recovery sequence</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Worked mass model M-2 for recovering dissolved solid from solution">
-  <rect width="620" height="250" rx="12" fill="#f4f8fb"/>
+      <div class="stage-canvas" id="idoSvg"><svg viewbox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Worked mass model M-2 for recovering dissolved solid from solution">
+  <rect width="620" height="250" rx="12" fill="#f4f8fb"></rect>
   <text x="22" y="34" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#184e77">WORKED MODEL M-2 · SAFE SEQUENCE &amp; MASS CHECK (STEP 1 OF 4)</text>
-  <rect x="20" y="54" width="136" height="84" rx="8" fill="#e6f2fa" stroke="#184e77" stroke-width="2.5"/><text x="30" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#103754">1 · Safe Sequence</text><text x="30" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#3b5266">Empty → Solution → Cool</text><rect x="166" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#bfd0de" stroke-width="2.5"/><text x="176" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#103754">2 · Model M-2 Data</text><text x="176" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#3b5266">42 g → 78 g → 45 g</text><rect x="312" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#bfd0de" stroke-width="2.5"/><text x="322" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#103754">3 · Subtract Masses</text><text x="322" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#3b5266">Solid 3 g · Vapour 33 g</text><rect x="458" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#bfd0de" stroke-width="2.5"/><text x="468" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#103754">4 · Limits & Safety</text><text x="468" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#3b5266">No spills · dry · cool</text>
-  <rect x="20" y="156" width="580" height="74" rx="9" fill="#ffffff" stroke="#184e77" stroke-width="2"/>
+  <rect x="20" y="54" width="136" height="84" rx="8" fill="#e6f2fa" stroke="#184e77" stroke-width="2.5"></rect><text x="30" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#103754">1 · Safe Sequence</text><text x="30" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#3b5266">Empty → Solution → Cool</text><rect x="166" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#bfd0de" stroke-width="2.5"></rect><text x="176" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#103754">2 · Model M-2 Data</text><text x="176" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#3b5266">42 g → 78 g → 45 g</text><rect x="312" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#bfd0de" stroke-width="2.5"></rect><text x="322" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#103754">3 · Subtract Masses</text><text x="322" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#3b5266">Solid 3 g · Vapour 33 g</text><rect x="458" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#bfd0de" stroke-width="2.5"></rect><text x="468" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#103754">4 · Limits &amp; Safety</text><text x="468" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#3b5266">No spills · dry · cool</text>
+  <rect x="20" y="156" width="580" height="74" rx="9" fill="#ffffff" stroke="#184e77" stroke-width="2"></rect>
   <text x="36" y="183" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#184e77">Model M-2 step:</text>
-  <text x="36" y="208" font-family="system-ui,sans-serif" font-size="12.6" fill="#1b2a36">Safe 4-step sequence: 1) Weigh empty dish → 2) Add solution & weigh → 3) Adult evaporates water → 4) Cool completely & weigh.</text>
+  <text x="36" y="208" font-family="system-ui,sans-serif" font-size="12.6" fill="#1b2a36">Safe 4-step sequence: 1) Weigh empty dish → 2) Add solution &amp; weigh → 3) Adult evaporates water → 4) Cool completely &amp; weigh.</text>
 </svg></div>
       <div class="canvas-bar"><span id="idoVisCap">Adult controls heating; never touch a hot dish or taste solutions.</span></div>
       <div class="analogy-box" id="idoAnalogy"><b>📖 Everyday analogy:</b> Weighing salt inside an evaporating dish is like weighing apples inside a basket: you always subtract the empty basket first to find the fruit mass.</div>
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Watch the worked steps — spot the deciding clue on screen.</li><li class="dim">Tell your partner the faded box before it is revealed.</li><li class="dim">Try the final faded check privately before tapping reveal.</li></ol>
-      </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Safe sequence</button><button class="tab-btn" data-idotab="1">2 · Record M-2</button><button class="tab-btn" data-idotab="2">3 · Subtractions</button><button class="tab-btn" data-idotab="3">4 · Limits</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 1 · Follow the 4-step adult-controlled sequence</p><p style="margin:0 0 7px;">Pupils never heat solutions, touch hot dishes, or taste chemicals. Every mass is taken cool on the same balance.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>1) Weigh empty dish (g). 2) Add known solution &amp; weigh (g).</li><li>3) Adult controls water removal. 4) Cool dish completely, inspect residue, and weigh (g).</li></ul><div class="wo"><span class="wl">Final weighing rule:</span><span class="wp">Tap or write with pen…</span><span class="wa">Cool the dish completely before placing on the same balance.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> If no live test runs, mark practice data PRACTICE and leave real data MISSING.</div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 2 · Inspect worked practice record M-2</p><p style="margin:0 0 7px;">M-2 is an explicit teaching dataset (not a fabricated class practical).</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Empty dish = 42 g · Dish + salt solution = 78 g.</li><li>Cooled dish + dry white solid = 45 g.</li></ul><div class="wo"><span class="wl">Initial solution mass:</span><span class="wp">Tap or write with pen…</span><span class="wa">78 g − 42 g = 36 g of clear salt solution.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Notice every reading uses the same dish and the unit g.</div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 3 · Subtract to isolate recovered solid and escaped vapour</p><p style="margin:0 0 7px;">Never report the dish mass as salt, and never say lost water ceased to exist.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Solid residue recovered = 45 g − 42 g = 3 g.</li><li>Mass lost from open dish = 78 g − 45 g = 33 g (water escaping as vapour, assuming zero spills).</li></ul><div class="wo"><span class="wl">Solid vs vapour:</span><span class="wp">Tap or write with pen…</span><span class="wa">3 g solid residue left + 33 g water vapour escaped = 36 g solution.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> 3 g + 33 g matches the 36 g starting solution — matter is conserved.</div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 4 · Check real-world limits before concluding</p><p style="margin:0 0 7px;">A mass calculation is only as reliable as the physical conditions of the dish.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Still damp? Leftover water makes residue mass look too high.</li><li>Spitting/splashing? Lost droplets make residue mass look too low. White colour alone ≠ proof of chemical purity.</li></ul><div class="wo"><span class="wl">Two key checks:</span><span class="wp">Tap or write with pen…</span><span class="wa">Residue must be cool &amp; dry, with zero spitting over the rim.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Can you state where the 3 g solid was while the liquid looked clear?</div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 1 · Follow the 4-step adult-controlled sequence</p><p style="margin:0 0 7px;">Pupils never heat solutions, touch hot dishes, or taste chemicals. Every mass is taken cool on the same balance.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>1) Weigh empty dish (g). 2) Add known solution &amp; weigh (g).</li><li>3) Adult controls water removal. 4) Cool dish completely, inspect residue, and weigh (g).</li></ul><div class="wo"><span class="wl">Final weighing rule:</span><span class="wp">Teacher model</span><span class="wa">Cool the dish completely before placing on the same balance.</span></div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 2 · Inspect worked practice record M-2</p><p style="margin:0 0 7px;">M-2 is an explicit teaching dataset (not a fabricated class practical).</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Empty dish = 42 g · Dish + salt solution = 78 g.</li><li>Cooled dish + dry white solid = 45 g.</li></ul><div class="wo"><span class="wl">Initial solution mass:</span><span class="wp">Teacher model</span><span class="wa">78 g − 42 g = 36 g of clear salt solution.</span></div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 3 · Subtract to isolate recovered solid and escaped vapour</p><p style="margin:0 0 7px;">Never report the dish mass as salt, and never say lost water ceased to exist.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Solid residue recovered = 45 g − 42 g = 3 g.</li><li>Mass lost from open dish = 78 g − 45 g = 33 g (water escaping as vapour, assuming zero spills).</li></ul><div class="wo"><span class="wl">Solid vs vapour:</span><span class="wp">Teacher model</span><span class="wa">3 g solid residue left + 33 g water vapour escaped = 36 g solution.</span></div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 4 · Check real-world limits before concluding</p><p style="margin:0 0 7px;">A mass calculation is only as reliable as the physical conditions of the dish.</p><div class="wo"><span class="wl">Two key checks:</span><span class="wp">Teacher model</span><span class="wa">Residue must be cool &amp; dry, with zero spitting over the rim.</span></div></div></div>
 
     </div>
   </div>
 </section>
 
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do: Complete the recovery sequence &amp; Record M-3</h1>
-      <span class="pill">13–17 min · together · complete the sequence</span>
-      <span class="pill gold">🔢 Complete the sequence &amp; M-3</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Practice together:</b> Complete Step 4 safely and finish Record M-3 without borrowing numbers from a different dish.</span>
-    <span class="pill ok" id="wd1Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Incomplete Sequence &amp; Record M-3 Board</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg viewBox="0 0 620 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three incomplete recovery sequence cards A, B and C on Record M-3">
-  <rect width="620" height="260" rx="12" fill="#f4f8fb"/>
-  <text x="22" y="34" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#184e77">WE DO · COMPLETE THE RECOVERY SEQUENCE &amp; RECORD M-3</text>
-  <g transform="translate(20,50)">
-    <rect id="sol2-box-A" width="180" height="186" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/>
-    <text x="14" y="26" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#103754">Step Gap A · Cooling</text>
-    <text x="14" y="52" font-family="system-ui,sans-serif" font-size="12" fill="#243442">1. Weigh empty dish</text>
-    <text x="14" y="72" font-family="system-ui,sans-serif" font-size="12" fill="#243442">2. Weigh with solution</text>
-    <text x="14" y="92" font-family="system-ui,sans-serif" font-size="12" fill="#243442">3. Adult removes water</text>
-    <text x="14" y="114" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#8b2e16">4. [ Complete step 4 ]</text>
-    <text id="sol2-st-A" x="14" y="160" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#485866">Pending verdict…</text>
-  </g>
-  <g transform="translate(220,50)">
-    <rect id="sol2-box-B" width="180" height="186" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/>
-    <text x="14" y="26" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#103754">Record M-3 · Residue</text>
-    <text x="14" y="52" font-family="system-ui,sans-serif" font-size="12" fill="#243442">Empty dish = 50 g</text>
-    <text x="14" y="74" font-family="system-ui,sans-serif" font-size="12" fill="#243442">Cooled dish + solid = 54 g</text>
-    <text x="14" y="98" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#8b2e16">[ Complete solid mass ]</text>
-    <text id="sol2-st-B" x="14" y="160" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#485866">Pending verdict…</text>
-  </g>
-  <g transform="translate(420,50)">
-    <rect id="sol2-box-C" width="180" height="186" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/>
-    <text x="14" y="26" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#103754">Record M-3 · Vapour</text>
-    <text x="14" y="52" font-family="system-ui,sans-serif" font-size="12" fill="#243442">Dish + solution mass:</text>
-    <text x="14" y="74" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#8b2e16">NOT RECORDED</text>
-    <text x="14" y="98" font-family="system-ui,sans-serif" font-size="12" fill="#243442">[ Complete water-loss</text>
-    <text x="14" y="116" font-family="system-ui,sans-serif" font-size="12" fill="#243442">  entry honestly ]</text>
-    <text id="sol2-st-C" x="14" y="160" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#485866">Pending verdict…</text>
-  </g>
-</svg></div>
-      <div class="canvas-bar"><span id="wd1Cap">Vote 1, 2 or 3 to complete Step 4 and both M-3 mass lines.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Take 10 seconds to check what comes before and after, then complete each step.</li><li class="dim">Show 1, 2 or 3 fingers (or pass) — watch the live board update.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">Step Gap A</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">Complete Step 4 of the safe sequence: 1) Weigh empty dish → 2) Add solution &amp; weigh → 3) Adult removes water → 4) ___.</div><div class="wd-clue" id="clue-wd1-0"><b>Spot the clue:</b> Check both burn safety and balance accuracy before taking the final mass.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">1 · Weigh the hot dish straight away before any air moisture settles on the crystals</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">2 · Pour fresh tap water back in before putting the hot dish on the balance</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">3 · Let the dish cool completely, inspect the dry residue, and weigh in grams</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Record M-3</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">Complete the residue calculation for Practice Record M-3: Empty dish = 50 g; Cooled dish with dry solid = 54 g.</div><div class="wd-clue" id="clue-wd1-1"><b>Spot the clue:</b> Subtract the empty dish mass from the cooled dish-plus-solid mass and include the unit.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">1 · 54 g minus 50 g = 4 g of recovered dry solid residue</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">2 · 54 g plus 50 g = 104 g of recovered dry solid residue</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">3 · All 54 g is recovered salt because the dish mass disappears</button></div><div class="wd-fb" id="fb-wd1-1"></div></div><div class="wd-item" id="wdi-wd1-2"><div class="wd-head"><span class="wd-code">Vapour M-3</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-2">Deciding clue</button></div><div class="wd-text">In Record M-3 (50 g empty; 54 g cooled dry), no dish-plus-solution mass was recorded before heating. How do you complete the water-loss entry?</div><div class="wd-clue" id="clue-wd1-2"><b>Spot the clue:</b> Check whether you have the starting solution mass for M-3 — never borrow numbers from M-2.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="0">1 · Borrow 78 g from Model M-2 and write 78 g − 54 g = 24 g water lost</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="1">2 · Record water loss as MISSING because M-3 has no initial dish-and-solution mass</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="2">3 · Write 0 g water lost because clear solutions contain zero liquid water</button></div><div class="wd-fb" id="fb-wd1-2"></div></div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="" >Start again</button><button type="button" id="useMore" class="" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>An empty dish is 30 g. With solution it is 52 g. Cooled and dry it is 33 g. Someone calls 19 g the mass of solid. Which pair should they use?</h2><p class="">Cover the reading you can spare when finding the dry solid.</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="">Use 33 g and 30 g. The solid is 3 g. If only water escaped, 52 g minus 33 g gives 19 g of water.</p></div><div class="hingeStep" hidden><p class="">One drop of solution spilled. Does the full change in mass still tell us how much water evaporated?</p></div><div class="hingeStep" hidden><p class="">No. The spill also removed mass, including dissolved solid. Flag the reading and repeat without the spill.</p></div></div><button type="button" id="hingeBack" class="" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>5 · We do 2: Repair mass errors &amp; pass the spitting hinge</h1>
-      <span class="pill">17–20 min · hinge &amp; fade · paired check</span>
-      <span class="pill gold">🎯 Hinge: what spitting does to mass</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Parallel recheck (no menu)</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Faded hinge check:</b> Fix the two classic mass traps (counting the dish as salt; thinking vapour vanished) and pass the Hinge.</span>
-    <span class="pill ok" id="wd2Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Model M-2 Mass Traps &amp; Spitting Hinge</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two flawed mass interpretations on Model M-2 and a conservation hinge check">
-  <rect width="620" height="250" rx="12" fill="#f4f8fb"/>
-  <text x="22" y="32" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#184e77">WE DO 2 · MASS REPAIRS &amp; CONSERVATION HINGE</text>
-  <rect id="sol2-rep-0" x="20" y="48" width="580" height="54" rx="8" fill="#fff7ed" stroke="#c9823b" stroke-width="2"/>
-  <text id="sol2-rep-txt-0" x="34" y="80" font-family="system-ui,sans-serif" font-size="12.4" font-weight="700" fill="#16222d">Error 1 (on M-2: 42 g empty → 45 g cooled): 'All 45 g in the cooled dish is recovered salt.'</text>
-  <rect id="sol2-rep-1" x="20" y="114" width="580" height="54" rx="8" fill="#fff7ed" stroke="#c9823b" stroke-width="2"/>
-  <text id="sol2-rep-txt-1" x="34" y="146" font-family="system-ui,sans-serif" font-size="12.4" font-weight="700" fill="#16222d">Error 2 (on M-2: 78 g down to 45 g): 'The missing 33 g of matter ceased to exist when heated.'</text>
-  <rect id="sol2-rep-2" x="20" y="180" width="580" height="54" rx="8" fill="#eef4f8" stroke="#637d92" stroke-width="2"/>
-  <text id="sol2-rep-txt-2" x="34" y="212" font-family="system-ui,sans-serif" font-size="12.4" font-weight="700" fill="#16222d">Hinge: If some white crystals spit out of the dish during heating, how does that affect your residue mass?</text>
-</svg></div>
-      <div class="canvas-bar"><span id="wd2Cap">Repair Errors 1 &amp; 2, then settle what spitting droplets do to residue mass.</span></div>
-      <div class="parallel-box" id="parallelBox">
-        <h4>🔄 Adaptive Parallel Recheck (No Menu)</h4>
-        <p style="margin:0 0 6px;font-weight:650;">Practice Dish M-6 weighs 36 g empty and 40 g when cooled with dry crystals after evaporation (starting dish + solution was 66 g). Give both mass differences with units.</p>
-        <p style="margin:0 0 7px;font-size:13.5px;color:var(--soft);">Apply the method cleanly and give the deciding reason before revealing.</p>
-        <button class="mini-btn" id="parRevBtn">Reveal parallel check</button>
-        <div class="wd-fb ok" id="parAns" style="margin-top:7px;">Recovered solid = 40 g − 36 g = 4 g; water lost from the open dish as vapour = 66 g − 40 g = 26 g.</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Tell your partner the exact clue that settles each item before tapping.</li><li class="dim">How did the We do feel? Circle 1, 2 or 3 on your card — an adult will read it as you start Box 1.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Error 1</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">In Model M-2 (42 g empty; 78 g with solution; 45 g cooled with dry solid), a draft states: &#x27;All 45 g in the cooled dish is salt.&#x27;</div><div class="wd-clue" id="clue-wd2-0"><b>Spot the clue:</b> Check how much the empty dish weighed before anything went into it.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">1 · Keep 45 g of salt because 45 g is the direct final reading on the balance</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">2 · Subtract the 42 g dish: 45 g − 42 g = 3 g of solid residue inside the 42 g dish</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">3 · Add 78 g and 45 g to claim 123 g of salt remained on the bench</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Error 2</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">In Model M-2 (78 g dish + solution down to 45 g cooled dish + solid), a draft states: &#x27;The missing 33 g ceased to exist.&#x27;</div><div class="wd-clue" id="clue-wd2-1"><b>Spot the clue:</b> Think about an open dish during evaporation: where does liquid water go?</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">1 · 33 g of water left the open dish into the surrounding air as water vapour</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">2 · 33 g of dissolved salt evaporated into the air while pure water stayed in the dish</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">3 · Matter is destroyed whenever a clear solution is warmed by an adult</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div><div class="wd-item" id="wdi-wd2-2"><div class="wd-head"><span class="wd-code">Hinge</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-2">Deciding clue</button></div><div class="wd-text">During adult-controlled heating, several drops spit out over the rim of the dish before drying finishes. How does that affect your final dry residue calculation?</div><div class="wd-clue" id="clue-wd2-2"><b>Spot the clue:</b> Ask whether the escaped drops took some dissolved salt out of the dish with them.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="0">1 · It makes the measured residue mass higher because lost drops add weight</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="1">2 · It has zero effect because spitting drops only carry empty space</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="2">3 · It makes the measured residue mass lower than the true dissolved solid</button></div><div class="wd-fb" id="fb-wd2-2"></div></div>
-      <div class="self-check">
-        <b>Quiet readiness check (circle 1, 2 or 3 on your card — an adult will read it)</b>
-        <div class="sc-routes">
-          <div><b>1 · Need another go</b><br>Check the worked step with an adult</div>
-          <div><b>2 · Nearly there</b><br>Use the prompts on your card</div>
-          <div><b>3 · Secure</b><br>Start Box 1 on your card straight away</div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</div></section>
-
-
-<section class="screen" id="scr-solo"><div class="newunit"><div class="newbar"><span class="eyebrow">My task   /   One step at a time</span><div><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary" >Next step →</button></div></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source rows" tabindex="0"><p>Practice M-4 · Adult actions in a muddle · Cool fully and weigh dry dish with residue.</p><p>Weigh empty dish.</p><p>Allow water to evaporate.</p><p>Add solution and weigh.</p><p>Readings · Empty 44 g.</p><p>With clear salt solution 84 g.</p><p>Cooled with dry white crystals 49 g.</p><p>No spill observed.</p><p>Paper record only.</p></div></div><div class="newtile alt"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Start from the record</h2><p class="">Predict what remains. Order the four adult actions before checking the figures.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Use the evidence</h2><p class="">Use M-4 to calculate solid recovered and water lost in grams. Show both subtractions.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Complete the task</h2><p class="">Explain where the solid and water went. Give one reason an estimate might be wrong.</p></div><p class="cue">Use the format marked on your card. Keep your first attempt.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I chose the right pair of masses for each subtraction.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I tracked both substances and gave one limit.</span></label><details><summary>Test the same work</summary><p class="">Cover the empty dish mass. Which of your two calculations can still be checked? Explain using your record.</p></details></div></div></div></section><section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately • two things to look for</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I chose the right pair of masses for each subtraction.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I tracked both substances and gave one limit.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check: Check fresh mass record M-5</h1>
-      <span class="pill">33–36 min · everyone answers · 1 / 2 / 3 or pass</span>
-      <span class="pill gold">Fresh M-5 gram calculation</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare all 3</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Hinge check:</b> Apply both subtractions to fresh Record M-5 (38 g → 68 g → 41 g).</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Fresh Check · Practice Record M-5</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fresh check table for Dish M-5 showing 38 g empty, 68 g with solution, and 41 g cooled dry">
-  <rect width="620" height="250" rx="12" fill="#f4f8fb"/>
-  <text x="22" y="34" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#184e77">FRESH CHECK · BENCH RECORD M-5</text>
-  <rect x="24" y="52" width="572" height="176" rx="9" fill="#ffffff" stroke="#9ab4c9" stroke-width="2"/>
-  <text x="44" y="84" font-family="system-ui,sans-serif" font-size="14" font-weight="800" fill="#103754">Practice Record M-5 (same dish, cooled before final weighing)</text>
-  <line x1="44" y1="98" x2="576" y2="98" stroke="#d0dfe9" stroke-width="2"/>
-  <text x="44" y="128" font-family="system-ui,sans-serif" font-size="13.5" fill="#243442">• Empty evaporating dish: <tspan font-weight="800">38 g</tspan></text>
-  <text x="44" y="158" font-family="system-ui,sans-serif" font-size="13.5" fill="#243442">• Dish + clear salt solution before heating: <tspan font-weight="800">68 g</tspan></text>
-  <text x="44" y="188" font-family="system-ui,sans-serif" font-size="13.5" fill="#243442">• Cooled dish + dry white residue after heating: <tspan font-weight="800">41 g</tspan></text>
-</svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Use the scan buttons after deciding to verify both M-5 subtractions.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Check solid left</button><button class="mini-btn chk-scan-btn" data-scan="1">Check vapour loss</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the fresh check question silently — watch for the trap option.</li><li class="dim">Show 1, 2 or 3 fingers (or pass) together on 3-2-1.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Fresh check — Record M-5: Empty dish = 38 g; Dish + clear salt solution = 68 g; Cooled dish + dry white solid = 41 g (zero spills). Which statement fits Record M-5?</p>
-      <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1 ·</b> All 41 g is recovered salt, and 27 g of matter ceased to exist during heating. <span class="wd-trap">Counts dish + destroys matter</span></div><div class="opt-why">✗ 41 g includes the 38 g dish, and the 27 g mass drop escaped as water vapour rather than ceasing to exist.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>2 ·</b> 30 g of solid salt was recovered in the dish, and only 3 g of water left as vapour. <span class="wd-trap">Swaps solution &amp; residue</span></div><div class="opt-why">✗ 30 g (68 − 38) was the whole starting salt solution, not the dry salt residue.</div></button><button class="opt-btn" data-ok="1" data-idx="2"><div><b>3 ·</b> 3 g of solid residue remains in the 38 g dish, and 27 g left the open dish as water vapour.</div><div class="opt-why">✓ Correct: 41 g − 38 g = 3 g solid residue recovered, and 68 g − 41 g = 27 g water left as vapour.</div></button></div>
-      <div class="book-frame"><b>Method depth check:</b> How do 3 g of recovered solid plus 27 g of escaped water vapour confirm conservation against the 30 g starting solution?</div>
-      <div class="late-tip">↪ Everyone joins this hinge check together, whichever box you reached in My task.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-signoff"><div class="newunit"><div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit" class="" >Cover the follow-up</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p class="">A basin weighs 46 g empty and 51 g with damp crystals. Its mass with solution was never recorded. Find the apparent residue mass. Where was the solid before?</p><button type="button" id="showB" class="primary" >Show part B →</button></div><div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p class="">How could dampness affect your answer? Can you work out the water lost from these readings?</p><button type="button" id="respond" class="primary" >After feedback →</button></div></div><div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Make your change in the same colour, on the same page, or in your usual way. Show an adult what you changed and why.</div><p class="cue">Optional private check • Tell an adult which step still feels hard. You can say red, amber or green, point to your card, or pass. Agree what will help and check it together.</p></div></div></section></main>
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · Use your card · 13–17 min</div><h1>Place the next safe step after the adult removes the water.</h1><div class="source-panel" data-source="0"><svg viewbox="0 0 984 267" role="img" aria-label="The dish · A lab record"><rect width="100%" height="100%" fill="#f4f8fa"></rect><path d="M0 0H984V55H0Z" fill="#123b4d"></path><text x="492" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#ffffff">The dish · A lab record</text><rect x="16" y="70" width="226" height="182" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="129" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">Step 1</text><text x="129" y="165" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">Empty dish</text><text x="129" y="206" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">weighed</text><rect x="258" y="70" width="226" height="182" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="371" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">Step 2</text><text x="371" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">Solution</text><text x="371" y="186" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">added and</text><text x="371" y="227" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">weighed</text><rect x="500" y="70" width="226" height="182" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="613" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">Step 3</text><text x="613" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">Adult</text><text x="613" y="186" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">removes</text><text x="613" y="227" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">water</text><rect x="742" y="70" width="226" height="182" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="855" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">Step 4</text><text x="855" y="186" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">…</text></svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Try the new case on your card</h1><div class="source-panel" data-source="0"><p>An empty dish is 30 g. With solution it is 52 g. Cooled and dry it is 33 g. Someone calls 19 g the mass of solid.</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main>
 
 <dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
@@ -1063,8 +754,8 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"SCI_GROW_S1_W02_P2","title":"Getting the solid back","world":"Salt-Pan Recovery Lab","subject":"Science","pathway":"TRACK","slot":"Date: ____ · Next","lo":"Predict and investigate solid recovery from solution using gram mass records, conservation reasoning, and experimental limits.","sc":["Predict and investigate solid recovery from solution using gram mass records, conservation reasoning, and experimental limits.","I chose the right pair of masses for each subtraction.","I tracked both substances and gave one limit."],"rule":"Read the source → Use the evidence → Check your work","ruleActive":{"0":[0],"1":[0,1],"2":[0,1,2,3],"3":[1,2],"4":[2,3],"5":[0,1,2,3],"6":[2],"7":[2,3]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked mass model M-2 for recovering dissolved solid from solution\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f4f8fb\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#184e77\">WORKED MODEL M-2 · SAFE SEQUENCE &amp; MASS CHECK (STEP 1 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#e6f2fa\" stroke=\"#184e77\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">1 · Safe Sequence<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">Empty → Solution → Cool<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">2 · Model M-2 Data<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">42 g → 78 g → 45 g<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">3 · Subtract Masses<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">Solid 3 g · Vapour 33 g<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">4 · Limits & Safety<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">No spills · dry · cool<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#184e77\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#184e77\">Model M-2 step:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.6\" fill=\"#1b2a36\">Safe 4-step sequence: 1) Weigh empty dish → 2) Add solution & weigh → 3) Adult evaporates water → 4) Cool completely & weigh.<\/text>\n<\/svg>","title":"Step 1 · Safe 4-step recovery sequence","caption":"Adult controls heating; never touch a hot dish or taste solutions.","rsteps":[0]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked mass model M-2 for recovering dissolved solid from solution\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f4f8fb\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#184e77\">WORKED MODEL M-2 · SAFE SEQUENCE &amp; MASS CHECK (STEP 2 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">1 · Safe Sequence<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">Empty → Solution → Cool<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#e6f2fa\" stroke=\"#184e77\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">2 · Model M-2 Data<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">42 g → 78 g → 45 g<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">3 · Subtract Masses<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">Solid 3 g · Vapour 33 g<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">4 · Limits & Safety<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">No spills · dry · cool<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#184e77\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#184e77\">Model M-2 step:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.6\" fill=\"#1b2a36\">Practice record M-2: Empty dish = 42 g; Dish + solution = 78 g; Cooled dish + dry white residue = 45 g.<\/text>\n<\/svg>","title":"Step 2 · Read worked practice record M-2","caption":"Empty dish 42 g → Dish + solution 78 g → Cooled dish + solid 45 g.","rsteps":[1]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked mass model M-2 for recovering dissolved solid from solution\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f4f8fb\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#184e77\">WORKED MODEL M-2 · SAFE SEQUENCE &amp; MASS CHECK (STEP 3 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">1 · Safe Sequence<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">Empty → Solution → Cool<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">2 · Model M-2 Data<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">42 g → 78 g → 45 g<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#e6f2fa\" stroke=\"#184e77\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">3 · Subtract Masses<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">Solid 3 g · Vapour 33 g<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">4 · Limits & Safety<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">No spills · dry · cool<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#184e77\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#184e77\">Model M-2 step:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.6\" fill=\"#1b2a36\">Mass checks: Solid left = 45 g − 42 g = 3 g (not 45 g!). Water leaving open dish as vapour = 78 g − 45 g = 33 g.<\/text>\n<\/svg>","title":"Step 3 · Subtract in grams (g)","caption":"Solid left = 45 − 42 = 3 g; water lost as vapour = 78 − 45 = 33 g.","rsteps":[2]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked mass model M-2 for recovering dissolved solid from solution\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f4f8fb\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#184e77\">WORKED MODEL M-2 · SAFE SEQUENCE &amp; MASS CHECK (STEP 4 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">1 · Safe Sequence<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">Empty → Solution → Cool<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">2 · Model M-2 Data<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">42 g → 78 g → 45 g<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">3 · Subtract Masses<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">Solid 3 g · Vapour 33 g<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#e6f2fa\" stroke=\"#184e77\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">4 · Limits & Safety<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">No spills · dry · cool<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#184e77\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#184e77\">Model M-2 step:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.6\" fill=\"#1b2a36\">Limits: Damp crystals inflate solid mass; spitting loses solid; colour alone does not prove purity; pupils never touch hot kit.<\/text>\n<\/svg>","title":"Step 4 · Keep experimental limits explicit","caption":"Check cooling, dryness, spills, and mark practice vs real data.","rsteps":[3]}],"wd1":[{"code":"Step Gap A","text":"Complete Step 4 of the safe sequence: 1) Weigh empty dish → 2) Add solution & weigh → 3) Adult removes water → 4) ___.","clue":"Check both burn safety and balance accuracy before taking the final mass.","choices":["1 · Weigh the hot dish straight away before any air moisture settles on the crystals","2 · Pour fresh tap water back in before putting the hot dish on the balance","3 · Let the dish cool completely, inspect the dry residue, and weigh in grams"],"ok_idx":2,"why_ok":"Letting the dish cool protects everyone from burns and gives a stable final gram reading on the same balance.","why_no":"Weighing a hot dish is unsafe and disturbs balance readings, and adding water ruins the dry residue mass."},{"code":"Record M-3","text":"Complete the residue calculation for Practice Record M-3: Empty dish = 50 g; Cooled dish with dry solid = 54 g.","clue":"Subtract the empty dish mass from the cooled dish-plus-solid mass and include the unit.","choices":["1 · 54 g minus 50 g = 4 g of recovered dry solid residue","2 · 54 g plus 50 g = 104 g of recovered dry solid residue","3 · All 54 g is recovered salt because the dish mass disappears"],"ok_idx":0,"why_ok":"54 g includes the 50 g dish, so subtracting 54 g − 50 g gives 4 g of dry solid left behind.","why_no":"Adding counts the dish twice, and 54 g still includes the 50 g evaporating dish."},{"code":"Vapour M-3","text":"In Record M-3 (50 g empty; 54 g cooled dry), no dish-plus-solution mass was recorded before heating. How do you complete the water-loss entry?","clue":"Check whether you have the starting solution mass for M-3 — never borrow numbers from M-2.","choices":["1 · Borrow 78 g from Model M-2 and write 78 g − 54 g = 24 g water lost","2 · Record water loss as MISSING because M-3 has no initial dish-and-solution mass","3 · Write 0 g water lost because clear solutions contain zero liquid water"],"ok_idx":1,"why_ok":"Without M-3's own initial dish-and-solution mass, water loss cannot be calculated and must stay marked MISSING.","why_no":"Borrowing 78 g from a different dish fabricates data, and water clearly left during evaporation."}],"wd2":[{"code":"Error 1","text":"In Model M-2 (42 g empty; 78 g with solution; 45 g cooled with dry solid), a draft states: 'All 45 g in the cooled dish is salt.'","clue":"Check how much the empty dish weighed before anything went into it.","choices":["1 · Keep 45 g of salt because 45 g is the direct final reading on the balance","2 · Subtract the 42 g dish: 45 g − 42 g = 3 g of solid residue inside the 42 g dish","3 · Add 78 g and 45 g to claim 123 g of salt remained on the bench"],"ok_idx":1,"why_ok":"45 g is dish plus residue; subtracting the 42 g empty dish isolates the 3 g of recovered solid.","why_no":"45 g includes the 42 g porcelain dish still sitting on the balance, and adding masses double-counts the container.","fixed_line":"45 g includes the 42 g dish, so 45 g − 42 g = 3 g of solid residue remains."},{"code":"Error 2","text":"In Model M-2 (78 g dish + solution down to 45 g cooled dish + solid), a draft states: 'The missing 33 g ceased to exist.'","clue":"Think about an open dish during evaporation: where does liquid water go?","choices":["1 · 33 g of water left the open dish into the surrounding air as water vapour","2 · 33 g of dissolved salt evaporated into the air while pure water stayed in the dish","3 · Matter is destroyed whenever a clear solution is warmed by an adult"],"ok_idx":0,"why_ok":"Matter is conserved: in an open dish without spills, the 33 g mass drop is water leaving into the air as vapour.","why_no":"Water evaporates as invisible vapour leaving dissolved salt behind, and heating never destroys matter.","fixed_line":"Matter did not vanish: 78 g − 45 g = 33 g of water escaped into the air as vapour."},{"code":"Hinge","text":"During adult-controlled heating, several drops spit out over the rim of the dish before drying finishes. How does that affect your final dry residue calculation?","clue":"Ask whether the escaped drops took some dissolved salt out of the dish with them.","choices":["1 · It makes the measured residue mass higher because lost drops add weight","2 · It has zero effect because spitting drops only carry empty space","3 · It makes the measured residue mass lower than the true dissolved solid"],"ok_idx":2,"why_ok":"Spitting droplets carry dissolved salt out of the dish, so less solid remains to be weighed at the end.","why_no":"Losing salt-bearing droplets cannot increase or preserve the mass of solid left inside the dish."}],"chkScans":[{"label":"Check solid left","note":"Cooled dish + solid (41 g) minus empty dish (38 g) = 3 g of solid residue.","svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check table for Dish M-5 showing 38 g empty, 68 g with solution, and 41 g cooled dry\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f4f8fb\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#184e77\">FRESH CHECK · BENCH RECORD M-5<\/text>\n  <rect x=\"24\" y=\"52\" width=\"572\" height=\"176\" rx=\"9\" fill=\"#ffffff\" stroke=\"#9ab4c9\" stroke-width=\"2\"/>\n  <text x=\"44\" y=\"84\" font-family=\"system-ui,sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#103754\">Practice Record M-5 (same dish, cooled before final weighing)<\/text>\n  <line x1=\"44\" y1=\"98\" x2=\"576\" y2=\"98\" stroke=\"#d0dfe9\" stroke-width=\"2\"/>\n  <text x=\"44\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"13.5\" fill=\"#243442\">• Empty evaporating dish: <tspan font-weight=\"800\">38 g<\/tspan><\/text>\n  <text x=\"44\" y=\"158\" font-family=\"system-ui,sans-serif\" font-size=\"13.5\" fill=\"#243442\">• Dish + clear salt solution before heating: <tspan font-weight=\"800\">68 g<\/tspan><\/text>\n  <text x=\"44\" y=\"188\" font-family=\"system-ui,sans-serif\" font-size=\"13.5\" fill=\"#243442\">• Cooled dish + dry white residue after heating: <tspan font-weight=\"800\">41 g<\/tspan><\/text>\n<\/svg>"},{"label":"Check vapour loss","note":"Dish + solution (68 g) minus cooled dish + solid (41 g) = 27 g left the open dish as water vapour.","svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check table for Dish M-5 showing 38 g empty, 68 g with solution, and 41 g cooled dry\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f4f8fb\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#184e77\">FRESH CHECK · BENCH RECORD M-5<\/text>\n  <rect x=\"24\" y=\"52\" width=\"572\" height=\"176\" rx=\"9\" fill=\"#ffffff\" stroke=\"#9ab4c9\" stroke-width=\"2\"/>\n  <text x=\"44\" y=\"84\" font-family=\"system-ui,sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#103754\">Practice Record M-5 (same dish, cooled before final weighing)<\/text>\n  <line x1=\"44\" y1=\"98\" x2=\"576\" y2=\"98\" stroke=\"#d0dfe9\" stroke-width=\"2\"/>\n  <text x=\"44\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"13.5\" fill=\"#243442\">• Empty evaporating dish: <tspan font-weight=\"800\">38 g<\/tspan><\/text>\n  <text x=\"44\" y=\"158\" font-family=\"system-ui,sans-serif\" font-size=\"13.5\" fill=\"#243442\">• Dish + clear salt solution before heating: <tspan font-weight=\"800\">68 g<\/tspan><\/text>\n  <text x=\"44\" y=\"188\" font-family=\"system-ui,sans-serif\" font-size=\"13.5\" fill=\"#243442\">• Cooled dish + dry white residue after heating: <tspan font-weight=\"800\">41 g<\/tspan><\/text>\n<\/svg>"}],"deskRef":{"words":[["Prediction","What you expect to happen before seeing the test evidence — kept separate from results."],["Mass (g)","Amount of matter measured on a balance in grams (g)."],["Residue","The solid material remaining in the cooled dish after liquid water leaves."],["Vapour","Water in the gas state escaping from the open dish into surrounding air."],["Limit","A factor such as spitting, leftover moisture, or missing starting mass that restricts your claim."]],"sources":["Practice M-4 · Adult actions in a muddle · Cool fully and weigh dry dish with residue. Weigh empty dish. Allow water to evaporate. Add solution and weigh. Readings · Empty 44 g. With clear salt solution 84 g. Cooled with dry white crystals 49 g. No spill observed. Paper record only."],"analogy":"Weighing salt inside an evaporating dish is like weighing apples inside a basket: you always subtract the empty basket first to find the fruit mass."},"nextStep":{"feedback":[{"label":"Gave total cooled dish mass (49 g) as the salt mass","look":"First response shows: gave total cooled dish mass (49 g) as the salt mass.","next":"Subtract the empty dish mass (44 g) from 49 g so you report only the 5 g solid residue.","edit":"Keep your first draft visible and upgrade one line: Subtract the empty dish mass (44 g) from 49 g so you report only the 5 g solid residue.","fresh":"Why does a clear salt solution leave a solid behind when pure water does not?","expected":"Clear does not mean empty: dissolved salt particles stay spread through the water and remain when water evaporates."},{"label":"Wrote numbers (5 and 35) with no gram unit","look":"First response shows: wrote numbers (5 and 35) with no gram unit.","next":"Add the unit g after every mass reading and answer (5 g solid; 35 g water vapour).","edit":"Keep your first draft visible and upgrade one line: Add the unit g after every mass reading and answer (5 g solid; 35 g water vapour).","fresh":"In Record M-4 (44 g empty, 84 g full, 49 g cooled), how much solution was added at the start?","expected":"84 g − 44 g = 40 g of salt solution (which split into 5 g solid residue and 35 g water vapour)."},{"label":"Wrote that lost mass 'disappeared into nothing'","look":"First response shows: wrote that lost mass 'disappeared into nothing'.","next":"Replace 'disappeared' with 'escaped from the open dish into the surrounding air as water vapour'.","edit":"Keep your first draft visible and upgrade one line: Replace 'disappeared' with 'escaped from the open dish into the surrounding air as water vapour'.","fresh":"What happens to your calculated residue mass if you weigh the crystals while they are still damp?","expected":"Leftover water adds extra grams, making the apparent solid mass higher than the true dry solid."},{"label":"Stated the 5 g answer without any experimental check","look":"First response shows: stated the 5 g answer without any experimental check.","next":"Add one reliability limit: crystals must be cool and completely dry, with zero spitting over the rim.","edit":"Keep your first draft visible and upgrade one line: Add one reliability limit: crystals must be cool and completely dry, with zero spitting over the rim.","fresh":"Does seeing a white residue prove the solid is 100% pure table salt?","expected":"No — many dissolved solids leave white crystals, so white colour alone does not prove identity or purity."}],"plus":{"before":"Baseline setup keeps controls matched: Same dish mass (44 g), same starting salt solution mass (40 g), same balance, zero spitting..","after":"Comparison setup varies ONE factor: Drying completeness before final weighing (slightly damp cooled crystals vs fully dry cooled crystals)..","question":"What should you observe and compare? (Compare calculated apparent residue mass (cooled mass minus 44 g) across both dishes.)","expected":"The damp dish gives an artificially high residue mass and an artificially low vapour-loss value because trapped liquid water is counted as solid."}}}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"SCI_GROW_S1_W02_P2","title":"Getting the solid back","world":"Salt-Pan Recovery Lab","subject":"Science","pathway":"TRACK","slot":"Date: ____ · Next","lo":"Predict and investigate solid recovery from solution using gram mass records, conservation reasoning, and experimental limits.","sc":["I can choose the right pair of masses for each subtraction.","I tracked both substances and gave one limit."],"rule":"Read the source → Use the evidence → Check your work","ruleActive":{"0":[0],"1":[0,1],"2":[0,1,2,3],"3":[1,2],"4":[2,3],"5":[0,1,2,3],"6":[2],"7":[2,3]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked mass model M-2 for recovering dissolved solid from solution\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f4f8fb\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#184e77\">WORKED MODEL M-2 · SAFE SEQUENCE &amp; MASS CHECK (STEP 1 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#e6f2fa\" stroke=\"#184e77\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">1 · Safe Sequence<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">Empty → Solution → Cool<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">2 · Model M-2 Data<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">42 g → 78 g → 45 g<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">3 · Subtract Masses<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">Solid 3 g · Vapour 33 g<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">4 · Limits & Safety<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">No spills · dry · cool<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#184e77\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#184e77\">Model M-2 step:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.6\" fill=\"#1b2a36\">Safe 4-step sequence: 1) Weigh empty dish → 2) Add solution & weigh → 3) Adult evaporates water → 4) Cool completely & weigh.<\/text>\n<\/svg>","title":"Step 1 · Safe 4-step recovery sequence","caption":"Adult controls heating; never touch a hot dish or taste solutions.","rsteps":[0]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked mass model M-2 for recovering dissolved solid from solution\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f4f8fb\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#184e77\">WORKED MODEL M-2 · SAFE SEQUENCE &amp; MASS CHECK (STEP 2 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">1 · Safe Sequence<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">Empty → Solution → Cool<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#e6f2fa\" stroke=\"#184e77\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">2 · Model M-2 Data<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">42 g → 78 g → 45 g<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">3 · Subtract Masses<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">Solid 3 g · Vapour 33 g<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">4 · Limits & Safety<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">No spills · dry · cool<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#184e77\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#184e77\">Model M-2 step:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.6\" fill=\"#1b2a36\">Practice record M-2: Empty dish = 42 g; Dish + solution = 78 g; Cooled dish + dry white residue = 45 g.<\/text>\n<\/svg>","title":"Step 2 · Read worked practice record M-2","caption":"Empty dish 42 g → Dish + solution 78 g → Cooled dish + solid 45 g.","rsteps":[1]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked mass model M-2 for recovering dissolved solid from solution\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f4f8fb\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#184e77\">WORKED MODEL M-2 · SAFE SEQUENCE &amp; MASS CHECK (STEP 3 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">1 · Safe Sequence<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">Empty → Solution → Cool<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">2 · Model M-2 Data<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">42 g → 78 g → 45 g<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#e6f2fa\" stroke=\"#184e77\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">3 · Subtract Masses<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">Solid 3 g · Vapour 33 g<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">4 · Limits & Safety<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">No spills · dry · cool<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#184e77\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#184e77\">Model M-2 step:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.6\" fill=\"#1b2a36\">Mass checks: Solid left = 45 g − 42 g = 3 g (not 45 g!). Water leaving open dish as vapour = 78 g − 45 g = 33 g.<\/text>\n<\/svg>","title":"Step 3 · Subtract in grams (g)","caption":"Solid left = 45 − 42 = 3 g; water lost as vapour = 78 − 45 = 33 g.","rsteps":[2]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked mass model M-2 for recovering dissolved solid from solution\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f4f8fb\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#184e77\">WORKED MODEL M-2 · SAFE SEQUENCE &amp; MASS CHECK (STEP 4 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">1 · Safe Sequence<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">Empty → Solution → Cool<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">2 · Model M-2 Data<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">42 g → 78 g → 45 g<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#bfd0de\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">3 · Subtract Masses<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">Solid 3 g · Vapour 33 g<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#e6f2fa\" stroke=\"#184e77\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#103754\">4 · Limits & Safety<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#3b5266\">No spills · dry · cool<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#184e77\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#184e77\">Model M-2 step:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.6\" fill=\"#1b2a36\">Limits: Damp crystals inflate solid mass; spitting loses solid; colour alone does not prove purity; pupils never touch hot kit.<\/text>\n<\/svg>","title":"Step 4 · Keep experimental limits explicit","caption":"Check cooling, dryness, spills, and mark practice vs real data.","rsteps":[3]}],"deskRef":{"words":[["Prediction","What you expect to happen before seeing the test evidence — kept separate from results."],["Mass (g)","Amount of matter measured on a balance in grams (g)."],["Residue","The solid material remaining in the cooled dish after liquid water leaves."],["Vapour","Water in the gas state escaping from the open dish into surrounding air."],["Limit","A factor such as spitting, leftover moisture, or missing starting mass that restricts your claim."]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"Weighing salt inside an evaporating dish is like weighing apples inside a basket: you always subtract the empty basket first to find the fruit mass."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["Start from the record","Use the evidence","Complete the task"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -1131,7 +822,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1197,48 +888,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all (4 min)' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1268,39 +917,11 @@ document.addEventListener('click', e => {
   }
 });
 
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
-
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -1327,77 +948,8 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
-});
-
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
 });
 
 // ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
@@ -1468,96 +1020,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Make ONE edit on the same page in your usual way.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all (4 min)';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1570,71 +1090,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function(){
-  const mapCode = {"Step Gap A": "A", "Record M-3": "B", "Vapour M-3": "C"};
-  const stampText = {"Step Gap A": "✓ Cool dish, then weigh (g)", "Record M-3": "✓ 54 g − 50 g = 4 g solid", "Vapour M-3": "✓ Leave water loss MISSING"};
-  const stampCol = {"Step Gap A": "#1b6e49", "Record M-3": "#1b6e49", "Vapour M-3": "#1b6e49"};
-  const stampBg = {"Step Gap A": "#e6f5ed", "Record M-3": "#e6f5ed", "Vapour M-3": "#e6f5ed"};
-  window.__aaaOnWeDoSolve = function(g, idx, optIdx, item){
-    if (g === 'wd1'){
-      const k = mapCode[item.code];
-      const st = document.getElementById('sol2-st-' + k);
-      const bx = document.getElementById('sol2-box-' + k);
-      if (st){ st.textContent = stampText[item.code]; st.setAttribute('fill', stampCol[item.code]); }
-      if (bx){ bx.setAttribute('fill', stampBg[item.code]); bx.setAttribute('stroke', stampCol[item.code]); }
-    }
-    if (g === 'wd2'){
-      const r = document.getElementById('sol2-rep-' + idx);
-      const t = document.getElementById('sol2-rep-txt-' + idx);
-      if (r){ r.setAttribute('fill', '#e6f5ed'); r.setAttribute('stroke', '#1b6e49'); }
-      if (t && item.fixed_line){ t.textContent = '✓ ' + item.fixed_line; t.setAttribute('fill', '#135236'); }
-      else if (t && idx === 2){ t.textContent = "✓ Hinge solved: Spitting loses solid from the dish, making measured residue mass lower than true dissolved salt."; t.setAttribute('fill', '#135236'); }
-    }
-  };
-  window.__aaaOnFix = function(g, idx, item){
-    if (g === 'wd2'){
-      const r = document.getElementById('sol2-rep-' + idx);
-      const t = document.getElementById('sol2-rep-txt-' + idx);
-      if (r){ r.setAttribute('fill', '#e6f5ed'); r.setAttribute('stroke', '#1b6e49'); }
-      if (t && item.fixed_line){ t.textContent = '✓ ' + item.fixed_line; t.setAttribute('fill', '#135236'); }
-    }
-  };
-  window.__aaaOnReset = function(){
-    ["A", "B", "C"].forEach(function(k){
-      const st = document.getElementById('sol2-st-' + k);
-      const bx = document.getElementById('sol2-box-' + k);
-      if (st){ st.textContent = 'Pending verdict…'; st.setAttribute('fill', '#485866'); }
-      if (bx){ bx.setAttribute('fill', '#ffffff'); bx.setAttribute('stroke', '#8a96a3'); }
-    });
-    const orig = [["#fff7ed", "#c9823b", "Error 1 (on M-2: 42 g empty → 45 g cooled): 'All 45 g in the cooled dish is recovered salt.'"], ["#fff7ed", "#c9823b", "Error 2 (on M-2: 78 g down to 45 g): 'The missing 33 g of matter ceased to exist when heated.'"], ["#eef4f8", "#637d92", "Hinge: If some white crystals spit out of the dish during heating, how does that affect your residue mass?"]];
-    orig.forEach(function(o, i){
-      const r = document.getElementById('sol2-rep-' + i);
-      const t = document.getElementById('sol2-rep-txt-' + i);
-      if (r){ r.setAttribute('fill', o[0]); r.setAttribute('stroke', o[1]); }
-      if (t){ t.textContent = o[2]; t.setAttribute('fill', '#16222d'); }
-    });
-  };
-})();
-</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1669,7 +1128,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1786,160 +1245,4 @@ setInterval(pace, 15000);
 stageChanged();
 window.addEventListener('load', function(){ later(); });
 })();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
-})();
-</script><dialog class="noprint" id="minute" aria-labelledby="mqask" data-mode="b" data-detail="Show the two destinations with arrows on paper.">
-<div class="mqback"><strong><small>First minute</small><span>Getting the solid back</span></strong><button type="button" id="mqclose">Open board →</button></div>
-<div class="mqbody">
-<div class="mqleft"><svg viewBox="0 0 230 164" aria-hidden="true" stroke="#153c4b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="114" cy="146" rx="94" ry="9" fill="#bddccd" stroke="none"/><path d="M67 32h54v13h-7v35l30 48q5 14-8 15H53q-15 0-9-14l31-49V45h-8z" fill="#fffdf3"/><path d="M63 103q18-11 35 0t28 0l17 26q5 13-7 14H53q-15 0-9-14z" fill="#4cae97"/><path d="M76 45h38m-15 15h14m-14 12h14M76 118h10" fill="none"/><circle cx="147" cy="70" r="38" fill="#9fc5ec"/><path d="M174 98l29 30q6 12-6 12l-32-35" fill="#153c4b"/><circle cx="147" cy="70" r="28" fill="#fffdf3"/><circle cx="140" cy="75" r="9" fill="#ffcb69"/><circle cx="158" cy="61" r="5" fill="#ed9876"/></svg><small>Science · Week 2</small><strong>Start small</strong><p>Point, tap or sketch. You can work quietly.</p></div>
-<div class="mqwork"><div class="mqkind">Choose one</div><h2 tabindex="-1" autofocus id="mqask">A solid has dissolved in water. Which observation would support recovery of the solid?</h2>
-<div class="mqoptions"><button type="button" class="mqoption" data-slot="a" aria-pressed="false"><span class="mqletter" aria-hidden="true">A</span><span>The liquid went through a filter.</span></button><button type="button" class="mqoption" data-slot="b" aria-pressed="false"><span class="mqletter" aria-hidden="true">B</span><span>Crystals remained after evaporation.</span></button></div>
-<p hidden class="mqhint" id="mqhint">Think about what leaves the container and what can stay behind.</p><p role="status" aria-live="polite" class="mqfeed" id="mqfeed" hidden></p>
-<div class="mqcontrols"><button type="button" id="mqclue" aria-expanded="false" aria-controls="mqhint">Clue</button><button type="button" id="mqundo" hidden>Undo</button><button type="button" id="mqagain" hidden>Start again</button><button type="button" class="mqnext" id="mqnext">Open board →</button></div>
-</div></div></dialog>
-<script>(function () {
-'use strict';
-const el = id => document.getElementById(id);
-const dialog = el('minute');
-if (!dialog || typeof dialog.showModal !== 'function') {
-  el('mstart').hidden=true;
-  el('mtools').hidden=true;
-  el('mqbar').classList.remove('mcollapsed');
-  return;
-}
-const mode = dialog.dataset.mode;
-const buttons = Array.from(dialog.querySelectorAll('.mqoption'));
-const feed = el('mqfeed'), hint = el('mqhint'), clue=el('mqclue'), undo=el('mqundo'), next=el('mqnext');
-const again=el('mqagain');
-const selected=[];
-const label = b => b.querySelector('.mqletter');
-const done = dialog.dataset.detail;
-const mark = (b,on) => b.setAttribute('aria-pressed',String(on));
-function reveal(node) {
- if (node.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom-10) node.scrollIntoView({block:'nearest'});
-}
-function say(text, retry){
- feed.hidden=!text;
- feed.dataset.ask=retry?'yes':'no';
- feed.textContent=text;
- if(text)reveal(feed);
-}
-function sequence(){
- buttons.forEach((b)=>{
-   const i=selected.indexOf(b);
-   label(b).textContent= i===-1?'·':String(i+1);
-   mark(b,i!==-1);
-   b.setAttribute('aria-label',(i===-1?'Choose ':('Step '+(i+1)+'. '))+b.lastElementChild.textContent);
- });
- undo.disabled=selected.length===0;
- if(selected.length===buttons.length){
-   const correct=selected.every((b,i)=>Number(b.dataset.slot)===i);
-   if(correct){
-    const focused=document.activeElement;
-    selected.forEach(b=>b.parentElement.append(b));
-    if(buttons.includes(focused))focused.focus({preventScroll:true});
-    say(done);
-   }
-   else {
-    const same = selected.findIndex((b,i)=>Number(b.dataset.slot)!==i);
-    say((same>0?'Keep the first step. Check what comes next. ':'Look again at which step comes first. ')+hint.textContent+' Undo a step or start again.',true);
-   }
- } else { say(''); }
-}
-function toggleClue(on) {
- hint.hidden=!on; clue.setAttribute('aria-expanded',String(on));
- clue.textContent=on?'Hide clue':'Clue';
- if(on)reveal(hint);
-}
-function clear() {
- selected.length=0;
- toggleClue(false);
- if(mode==='order'){buttons.forEach(b=>b.parentElement.append(b));sequence();}
- else { buttons.forEach(b=>mark(b,false)); say(''); }
- if(mode==='do')next.textContent='Check my idea';
-}
-function open(){
- if(dialog.open)return;
- clear();dialog.showModal();dialog.scrollTop=0;
-}
-el('mstart').onclick=open;
-el('mqclose').onclick=()=>dialog.close();
-dialog.addEventListener('close',()=>{clear();});
-dialog.addEventListener('keydown',e=>e.stopPropagation());
-clue.onclick=()=>toggleClue(hint.hidden);
-buttons.forEach(b=>{
- b.onclick=function(){
-   if(mode==='order'){
-    if(selected.includes(b))selected.splice(selected.indexOf(b));
-    else selected.push(b);
-    sequence();
-   } else {
-    buttons.forEach(x=>mark(x,x===b));
-    if(mode==='both' || b.dataset.slot===mode)say(done);
-    else {toggleClue(false);say(hint.textContent+' Take another look.',true);}
-   }
- };
-});
-undo.onclick=()=>{selected.pop();sequence();};
-again.onclick=()=>{clear();buttons[0]?.focus({preventScroll:true});dialog.scrollTop=0;};
-next.onclick=()=>{
- if(mode==='do' && feed.hidden) {say(done);next.textContent='Open board →';reveal(next);return;}
- dialog.close();
-};
-el('mtools').onclick=()=>{
- const off=el('mqbar').classList.toggle('mcollapsed');
- el('mtools').setAttribute('aria-expanded',String(!off));
- el('mtools').textContent=off?'Tools':'Hide tools';
-};
-el('clearAll')?.addEventListener('click',clear);
-if(location.hash==='#first-minute')open();
-})();</script>
-</body></html>
+</script></body></html>

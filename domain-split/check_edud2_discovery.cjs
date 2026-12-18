@@ -140,5 +140,29 @@ exports.verify = async ({page, origin}) => {
     assert.equal(response.status(), 200, link);
     assert((await response.text()).includes('/Lessons/subject.html?subject='), link);
   }
+  // Test the generated /main/ route separately from the root landing page.
+  await page.goto(origin + '/main/');
+  const picks = await page.locator('#pathways .home-start-btn').evaluateAll(links => links.map(a => a.pathname));
+  assert.deepEqual(picks, ['/spring-1/SCI_BUILD_S1_W01_P1/', '/spring-1/SCI_GROW_S1_W01_P1/', '/spring-1/SCI_LAUNCH_S1_W01_L1/']);
+  for (const pick of picks) {
+    await page.goto(origin + pick + '#first-minute');
+    assert(await page.locator('#minute[open]').count());
+    await page.locator('#mqnext').click();
+    assert.equal(await page.locator('main section.screen').count(), 8);
+    assert.equal(await page.locator('main .opt-btn, main [data-tier], main .qtxt').count(), 0);
+    assert.equal(await page.locator('#scr-wedo .source-panel svg').count() > 0, true);
+    assert.equal(await page.locator('main section.screen').evaluateAll(s => s.every(el => !el.textContent.includes('?'))), true);
+    await page.locator('nav.stages button').nth(2).click();
+    for (const step of await page.locator('#idoTabs button').all()) {
+      await step.click();
+      await page.locator('#idoRevStep').click();
+      assert(await page.locator('.ido-panel.on .wo.shown').count());
+      assert(!(await page.locator('#scr-ido').innerText()).includes('?'));
+    }
+    assert.equal(await page.locator('a[href="sheets.html"]').count(), 1);
+    const sheets = await page.request.get(origin + pick + 'sheets.html');
+    assert.equal(sheets.status(), 200);
+    assert((await sheets.text()).includes('Show it as (your teacher ticks one)'));
+  }
   return {widths:[320,390,900,1280],unit:lesson.unit,legacyReferenceSearch:true,titleMap:map?'available':'compatible fallback'};
 };

@@ -611,7 +611,40 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 }
 @media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
 @media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
-@media print{#minute,.mtools,.mstart{display:none!important}}</style></head>
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -621,18 +654,16 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <span class="ttl">Staying Safe Online: Risks &amp; My Digital Footprint</span>
     <span class="meta">PSHE &amp; Citizenship · TRACK · Spring 1 · Week 4</span>
   </div>
-  <button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
   <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
   <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Type on this display">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Public lesson setup and where to find the full notes privately">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -669,131 +700,31 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <button><span>7 · Check</span><small>33–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
 <div id="goalline"><b>Goal</b>Audit digital-footprint leaks and online contact or scam risks in fictional cases, and conclude safe privacy actions.</div>
-<div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>Audit digital-footprint leaks and online contact or scam risks in fictional cases, and conclude safe privacy actions.</span></label><label><input type="checkbox" data-sc="1"><span>I can spot identity clues and three signs of risky contact.</span></label><label><input type="checkbox" data-sc="2"><span>I can change the post and settings and ask for help privately.</span></label></div></div>
+<div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>I can spot identity clues and three signs of risky contact.</span></label><label><input type="checkbox" data-sc="2"><span>I can change the post and settings and ask for help privately.</span></label></div></div>
 <div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board"><span class="rr-tag">Board rule</span><div class="rr-steps"><span class="rr-step" data-rstep="0">Scan what the post reveals</span> → <span class="rr-step" data-rstep="1">Check permanence &amp; audience</span> → <span class="rr-step" data-rstep="2">Spot contact or scam hooks</span> → <span class="rr-step" data-rstep="3">Lock privacy &amp; pause</span></div></div>
 <main class="deck">
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive: What Stays Behind Online</h1>
-      <span class="pill">0–5 min · silent · on your own</span>
-      <span class="pill muted">📄 Card side 1</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">Clues &amp; bridge</button>
-      <button class="mini-btn gold" id="arrPlusBtn">+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Calm start:</b> Settle quietly with your card. Every account today uses a practice app called App A and third-person characters.</span>
-    <span class="pill ok">Fictional cases · volunteers only</span>
-  </div>
-  <div class="bridge-bar" style="border-left:4px solid var(--ac);background:var(--ac-soft);"><span><b>Ground rules:</b> We use the cards, not our own stories. No names. You can pass. Questions can go in the question box.</span></div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Thistlefen Digital Footprint Reference</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 275" role="img" aria-label="THISTLEFEN DIGITAL FOOTPRINT LAYERS"><title>THISTLEFEN DIGITAL FOOTPRINT LAYERS</title><desc>Three checks before posting or replying on a practice feed such as App A</desc><defs><linearGradient id="hdr-pshe4-arr" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1f5f5b"/><stop offset="100%" stop-color="#1a2938"/></linearGradient><pattern id="pat-pshe4-arr" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d9e0e6" opacity="0.55"/></pattern></defs><rect x="0" y="0" width="680" height="275" rx="11" fill="#f7f5ef"/><rect x="6" y="6" width="668" height="263" rx="9" fill="url(#pat-pshe4-arr)" stroke="#d2d8de" stroke-width="1.2"/><rect x="14" y="12" width="652" height="44" rx="8" fill="url(#hdr-pshe4-arr)"/><text x="26" y="31" font-family="Segoe UI,Arial,sans-serif" font-size="13.5" font-weight="800" fill="#f6dfa4">THISTLEFEN DIGITAL FOOTPRINT LAYERS</text><text x="26" y="48" font-family="Segoe UI,Arial,sans-serif" font-size="11.3" fill="#e6eff5">Three checks before posting or replying on a practice feed such as App A</text><circle cx="638" cy="34" r="11" fill="none" stroke="#f6dfa4" stroke-width="1.8"/><path d="M633 34h10M638 29v10" stroke="#f6dfa4" stroke-width="1.8" stroke-linecap="round"/><rect x="14" y="66" width="208" height="172" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2"/><rect x="14" y="66" width="208" height="28" rx="9" fill="#edf2f6"/><g transform="translate(24,71)"><rect x="0" y="0" width="18" height="18" rx="4" fill="#e5f0f5" stroke="#1c566b" stroke-width="1.6"/><path d="M4 9h10M9 4v10" stroke="#1c566b" stroke-width="1.6"/></g><text x="48" y="85" font-family="Segoe UI,Arial,sans-serif" font-size="12.2" font-weight="800" fill="#16222d">1 · Identity Clues</text><text x="26" y="110" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">School crest badges, door</text><text x="26" y="126" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">numbers, street plates and</text><text x="26" y="142" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">timetables pinpoint real-</text><text x="26" y="158" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">world routines.</text><rect x="24" y="206" width="188" height="22" rx="5" fill="#f1f5f8" stroke="#c8d3dc"/><text x="118" y="221" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.8" font-weight="700" fill="#1f5f5b">Location leak</text><rect x="236" y="66" width="208" height="172" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2"/><rect x="236" y="66" width="208" height="28" rx="9" fill="#edf2f6"/><g transform="translate(246,71)"><circle cx="9" cy="9" r="9" fill="#eaf5ee" stroke="#1b6e49" stroke-width="1.6"/><path d="M5 9l3 3 5-6" fill="none" stroke="#1b6e49" stroke-width="1.7"/></g><text x="270" y="85" font-family="Segoe UI,Arial,sans-serif" font-size="12.2" font-weight="800" fill="#16222d">2 · Permanence</text><text x="248" y="110" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">Screenshots, forwards and</text><text x="248" y="126" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">search caches can keep a</text><text x="248" y="142" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">public post circulating</text><text x="248" y="158" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">after deletion.</text><rect x="246" y="206" width="188" height="22" rx="5" fill="#f1f5f8" stroke="#c8d3dc"/><text x="340" y="221" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.8" font-weight="700" fill="#1f5f5b">Lasting trace</text><rect x="458" y="66" width="208" height="172" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2"/><rect x="458" y="66" width="208" height="28" rx="9" fill="#edf2f6"/><g transform="translate(468,71)"><polygon points="9,1 17,16 1,16" fill="#fef4e2" stroke="#9c5a12" stroke-width="1.6"/></g><text x="492" y="85" font-family="Segoe UI,Arial,sans-serif" font-size="12.2" font-weight="800" fill="#16222d">3 · Scam &amp; Contact Hooks</text><text x="470" y="110" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">Urgent prize links, 6-digit</text><text x="470" y="126" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">login code requests, or</text><text x="470" y="142" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">strangers pushing private</text><text x="470" y="158" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">chat + secrecy.</text><rect x="468" y="206" width="188" height="22" rx="5" fill="#f1f5f8" stroke="#c8d3dc"/><text x="562" y="221" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.8" font-weight="700" fill="#1f5f5b">Red-flag hook</text><rect x="14" y="244" width="652" height="22" rx="6" fill="#e8eef3"/><text x="340" y="259" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11.2" font-weight="700" fill="#1d2d3d">Pause rule: check audience, strip location clues, and keep login codes private.</text></svg></div>
-        <div class="canvas-bar"><span>A digital footprint includes both active posts you upload and passive location or tag traces attached to them.</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top"><h3>Joining after a gap?</h3><button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button></div>
-          <ul><li>Use the quick start your teacher gives you. Point, say or show one idea.</li></ul>
-          <div class="cc-foot">Rejoin the class at the current step. You can ask for a quiet rehearsal.</div></div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Sit down and open your book or allocated card.</li><li class="dim">Answer the 3 recall questions on your own.</li><li class="dim">Try the Lead-in. Stuck? Use the 30-second reset on the left.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">In Week 3&#x27;s signposting lesson (where safety outranked peer secrecy), who inside school acts the same day on an urgent safety worry?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> recall the trained school role named for urgent same-day protection in Week 3.</div><div class="ans">✓ The designated safeguarding lead or a trusted school staff adult acts the same day on urgent safety worries.</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">Looking at Card 1 on the Digital Footprint board, which small background details in a photo can leak a person&#x27;s daily location?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> inspect Card 1 on the Thistlefen Digital Footprint board for four real-world identifiers.</div><div class="ans">✓ Details like a school crest badge, house door number, street plate or bus timetable leak real-world routines.</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">Why does deleting a public post an hour later fail to guarantee that every copy has vanished?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> check Card 2 on the board for how copies travel before a post is deleted.</div><div class="ans">✓ Other accounts or search caches may have saved screenshots or forwarded copies during that hour.</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">How can three small clues across separate posts join like puzzle pieces to reveal a user&#x27;s daily route?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Word prompts / bridge:</b> Think about what happens when Post 1 shows a blazer crest, Post 2 shows Bus Stop 14, and Post 3 shows 08:10.</div><div class="ans">✓ Combining a school badge, bus stop and morning timestamp lets strangers map exact daily travel times and places.</div></div>
-      <div class="book-frame"><b>✎ In your book (frame only)</b>1) Same-day school adult: ___ · 2) Background location clues: ___ · 3) Deletion limit: ___</div>
-      <div class="stretch-box" id="arrPlusBox"><b>+ Next Step+ early-finisher challenge:</b> Compare an active footprint (a comment you type) with a passive footprint (an automatic map pin embedded in a photo).</div>
-      <div class="late-tip">Joining now? Ask for the current step.</div>
-
-    </div>
-  </div>
-</section>
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter: What Happens Next? (User A&#x27;s Public Upload)</h1>
-      <span class="pill">5–8 min · on your own · what happens next</span>
-      <span class="pill gold">Case 1 · App A hallway selfie</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare all 3</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Why this matters:</b> Trace the real-world consequence after User A uploads a public hallway photo on App A.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Case 1 · User A&#x27;s Public App A Post (08:05)</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 275" role="img" aria-label="CASE 1 · USER A&#x27;S PUBLIC APP A POST"><title>CASE 1 · USER A&#x27;S PUBLIC APP A POST</title><desc>Uploaded at 08:05 to an open feed with 1,400 public viewers and reshare enabled</desc><defs><linearGradient id="hdr-pshe4-st" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1f5f5b"/><stop offset="100%" stop-color="#1a2938"/></linearGradient><pattern id="pat-pshe4-st" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d9e0e6" opacity="0.55"/></pattern></defs><rect x="0" y="0" width="680" height="275" rx="11" fill="#f7f5ef"/><rect x="6" y="6" width="668" height="263" rx="9" fill="url(#pat-pshe4-st)" stroke="#d2d8de" stroke-width="1.2"/><rect x="14" y="12" width="652" height="44" rx="8" fill="url(#hdr-pshe4-st)"/><text x="26" y="31" font-family="Segoe UI,Arial,sans-serif" font-size="13.5" font-weight="800" fill="#f6dfa4">CASE 1 · USER A&#x27;S PUBLIC APP A POST</text><text x="26" y="48" font-family="Segoe UI,Arial,sans-serif" font-size="11.3" fill="#e6eff5">Uploaded at 08:05 to an open feed with 1,400 public viewers and reshare enabled</text><circle cx="638" cy="34" r="11" fill="none" stroke="#f6dfa4" stroke-width="1.8"/><path d="M633 34h10M638 29v10" stroke="#f6dfa4" stroke-width="1.8" stroke-linecap="round"/><rect x="14" y="66" width="208" height="172" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2"/><rect x="14" y="66" width="208" height="28" rx="9" fill="#edf2f6"/><g transform="translate(24,71)"><rect x="0" y="0" width="18" height="18" rx="4" fill="#e5f0f5" stroke="#1c566b" stroke-width="1.6"/><path d="M4 9h10M9 4v10" stroke="#1c566b" stroke-width="1.6"/></g><text x="48" y="85" font-family="Segoe UI,Arial,sans-serif" font-size="12.2" font-weight="800" fill="#16222d">Visible Clues</text><text x="26" y="110" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">Full surname on lanyard,</text><text x="26" y="126" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">school blazer crest, Room 9</text><text x="26" y="142" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">timetable card, and Bus</text><text x="26" y="158" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">Stop 14 board.</text><rect x="24" y="206" width="188" height="22" rx="5" fill="#f1f5f8" stroke="#c8d3dc"/><text x="118" y="221" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.8" font-weight="700" fill="#1f5f5b">4 identifiers</text><rect x="236" y="66" width="208" height="172" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2"/><rect x="236" y="66" width="208" height="28" rx="9" fill="#edf2f6"/><g transform="translate(246,71)"><circle cx="9" cy="9" r="9" fill="#eaf5ee" stroke="#1b6e49" stroke-width="1.6"/><path d="M5 9l3 3 5-6" fill="none" stroke="#1b6e49" stroke-width="1.7"/></g><text x="270" y="85" font-family="Segoe UI,Arial,sans-serif" font-size="12.2" font-weight="800" fill="#16222d">Settings Active</text><text x="248" y="110" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">Profile visibility: Public</text><text x="248" y="126" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">· Photo map tag: ON ·</text><text x="248" y="142" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">Reshare button: Open to</text><text x="248" y="158" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">strangers.</text><rect x="246" y="206" width="188" height="22" rx="5" fill="#f1f5f8" stroke="#c8d3dc"/><text x="340" y="221" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.8" font-weight="700" fill="#1f5f5b">Open access</text><rect x="458" y="66" width="208" height="172" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2"/><rect x="458" y="66" width="208" height="28" rx="9" fill="#edf2f6"/><g transform="translate(468,71)"><polygon points="9,1 17,16 1,16" fill="#fef4e2" stroke="#9c5a12" stroke-width="1.6"/></g><text x="492" y="85" font-family="Segoe UI,Arial,sans-serif" font-size="12.2" font-weight="800" fill="#16222d">User A&#x27;s Plan</text><text x="470" y="110" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">&#x27;I will leave it public for</text><text x="470" y="126" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">60 minutes to get likes,</text><text x="470" y="142" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">then delete it at 09:05.&#x27;</text><rect x="468" y="206" width="188" height="22" rx="5" fill="#f1f5f8" stroke="#c8d3dc"/><text x="562" y="221" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.8" font-weight="700" fill="#1f5f5b">60-min assumption</text><rect x="14" y="244" width="652" height="22" rx="6" fill="#e8eef3"/><text x="340" y="259" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11.2" font-weight="700" fill="#1d2d3d">Predict what can happen next even if User A taps delete at 09:05.</text></svg></div>
-      <div class="canvas-bar"><span>Account is set to Public; photo shows lanyard surname, Thistlefen crest, Room 9 timetable and Bus Stop 14 sign.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">Know first · key terms on screen</h3></div>
-        <ul><li><b>Digital footprint:</b> The lasting trail of posts, photos, comments and location data linked to a user online.</li><li><b>Passive footprint:</b> Background data such as automatic GPS map pins or visible street plates attached to uploads.</li><li><b>Permanence:</b> How screenshots, forwards and caches keep online content circulating even after the original is deleted.</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the case and all three options silently.</li><li class="dim">Use the Starter way-in prompt on your card to pick A, B or C with a reason.</li><li class="dim">Show your letter (or pass) when asked, then compare all 3.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">User A leaves this public post up for 60 minutes, then deletes it at 09:05. What is the most realistic consequence?</p>
-      <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>A ·</b> Tapping delete at 09:05 wipes screenshots and memory from every stranger&#x27;s device</div><div class="opt-why">Deleting removes the original post from User A&#x27;s feed, not screenshots already saved on other devices.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>B ·</b> Strangers or caches can copy the four location clues before 09:05 and repost them</div><div class="opt-why">Accurate trace: 60 minutes on a public feed lets unknown viewers save surname, school, bus stop and timetable.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C ·</b> Public map tags stay invisible until an account reaches ten thousand followers</div><div class="opt-why">Live map tags are readable on public posts regardless of whether an account has ten or ten thousand followers.</div></button></div>
-
-      <div class="book-frame">
-        <b>✎ Starter · your way in (matches your card)</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">Way 1</button>
-          <button data-tier="ind">Way 2</button>
-          <button data-tier="asp">Way 3</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">Look at User A&#x27;s settings card: Public visibility and Reshare open for 60 minutes. Can deleting the post guarantee zero copies exist?</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>Check who could view, screenshot or reshare User A&#x27;s clip during those 60 public minutes before picking A, B or C.</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Choose the accurate digital-footprint explanation and distinguish deleting your own upload from controlling copies already saved.</div>
-      </div>
-      <div class="late-tip">↪ <b>Just arrived?</b> Read the Starter prompt on your card, pick A, B or C, and note one deciding clue.</div>
-
-    </div>
-  </div>
-</section>
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do: Worked Footprint &amp; Scam Audit (User B)</h1>
       <span class="pill">8–13 min · teacher models → fade to you</span>
-      <span class="pill muted">📄 Card side 1 · pens down first</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal or cover</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
   <div class="bridge-bar">
-    <span><b>Faded model:</b> Watch how we audit User B&#x27;s App B profile across identity leaks, permanence and scam hooks.</span>
+    <span><b>Teacher model ·</b> Watch how we audit User B's App B profile across identity leaks, permanence and scam hooks.</span>
   </div>
   <div class="grid2">
     <div class="card">
@@ -801,154 +732,25 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
         <h2 id="idoVisTitle">Step 1 · Scan Profile &amp; Background Clues</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 275" role="img" aria-label="CASE 2 · USER B&#x27;S APP B PROFILE SCAN"><title>CASE 2 · USER B&#x27;S APP B PROFILE SCAN</title><desc>Three open details sitting on User B&#x27;s public header</desc><defs><linearGradient id="hdr-pshe4-ido0" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1f5f5b"/><stop offset="100%" stop-color="#1a2938"/></linearGradient><pattern id="pat-pshe4-ido0" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d9e0e6" opacity="0.55"/></pattern></defs><rect x="0" y="0" width="680" height="275" rx="11" fill="#f7f5ef"/><rect x="6" y="6" width="668" height="263" rx="9" fill="url(#pat-pshe4-ido0)" stroke="#d2d8de" stroke-width="1.2"/><rect x="14" y="12" width="652" height="44" rx="8" fill="url(#hdr-pshe4-ido0)"/><text x="26" y="31" font-family="Segoe UI,Arial,sans-serif" font-size="13.5" font-weight="800" fill="#f6dfa4">CASE 2 · USER B&#x27;S APP B PROFILE SCAN</text><text x="26" y="48" font-family="Segoe UI,Arial,sans-serif" font-size="11.3" fill="#e6eff5">Three open details sitting on User B&#x27;s public header</text><circle cx="638" cy="34" r="11" fill="none" stroke="#f6dfa4" stroke-width="1.8"/><path d="M633 34h10M638 29v10" stroke="#f6dfa4" stroke-width="1.8" stroke-linecap="round"/><rect x="14" y="66" width="208" height="172" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2"/><rect x="14" y="66" width="208" height="28" rx="9" fill="#edf2f6"/><g transform="translate(24,71)"><rect x="0" y="0" width="18" height="18" rx="4" fill="#e5f0f5" stroke="#1c566b" stroke-width="1.6"/><path d="M4 9h10M9 4v10" stroke="#1c566b" stroke-width="1.6"/></g><text x="48" y="85" font-family="Segoe UI,Arial,sans-serif" font-size="12.2" font-weight="800" fill="#16222d">Public Bio</text><text x="26" y="110" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">Full name, exact birth</text><text x="26" y="126" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">date, school year group and</text><text x="26" y="142" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">&#x27;catch the 15:20 #44 bus</text><text x="26" y="158" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">daily&#x27;.</text><rect x="24" y="206" width="188" height="22" rx="5" fill="#f1f5f8" stroke="#c8d3dc"/><text x="118" y="221" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.8" font-weight="700" fill="#1f5f5b">Identity + routine</text><rect x="236" y="66" width="208" height="172" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2"/><rect x="236" y="66" width="208" height="28" rx="9" fill="#edf2f6"/><g transform="translate(246,71)"><circle cx="9" cy="9" r="9" fill="#eaf5ee" stroke="#1b6e49" stroke-width="1.6"/><path d="M5 9l3 3 5-6" fill="none" stroke="#1b6e49" stroke-width="1.7"/></g><text x="270" y="85" font-family="Segoe UI,Arial,sans-serif" font-size="12.2" font-weight="800" fill="#16222d">Live Map Pin</text><text x="248" y="110" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">Automatic street-corner</text><text x="248" y="126" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">location tag attached to</text><text x="248" y="142" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">every skate photo.</text><rect x="246" y="206" width="188" height="22" rx="5" fill="#f1f5f8" stroke="#c8d3dc"/><text x="340" y="221" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.8" font-weight="700" fill="#1f5f5b">Live GPS leak</text><rect x="458" y="66" width="208" height="172" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2"/><rect x="458" y="66" width="208" height="28" rx="9" fill="#edf2f6"/><g transform="translate(468,71)"><polygon points="9,1 17,16 1,16" fill="#fef4e2" stroke="#9c5a12" stroke-width="1.6"/></g><text x="492" y="85" font-family="Segoe UI,Arial,sans-serif" font-size="12.2" font-weight="800" fill="#16222d">Friend List</text><text x="470" y="110" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">Accepts every unknown</text><text x="470" y="126" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">follow request to boost</text><text x="470" y="142" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">follower count.</text><rect x="468" y="206" width="188" height="22" rx="5" fill="#f1f5f8" stroke="#c8d3dc"/><text x="562" y="221" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.8" font-weight="700" fill="#1f5f5b">Unvetted audience</text><rect x="14" y="244" width="652" height="22" rx="6" fill="#e8eef3"/><text x="340" y="259" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11.2" font-weight="700" fill="#1d2d3d">Rule Step 1: list every clue an unknown viewer could combine.</text></svg></div>
-      <div class="canvas-bar"><span id="idoVisCap">User B&#x27;s App B bio lists full birth year, local bus route and live map pin.</span></div>
+      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 680 275" role="img" aria-label="CASE 2 · USER B'S APP B PROFILE SCAN"><title>CASE 2 · USER B'S APP B PROFILE SCAN</title><desc>Three open details sitting on User B's public header</desc><defs><lineargradient id="hdr-pshe4-ido0" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1f5f5b"></stop><stop offset="100%" stop-color="#1a2938"></stop></lineargradient><pattern id="pat-pshe4-ido0" width="24" height="24" patternunits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d9e0e6" opacity="0.55"></circle></pattern></defs><rect x="0" y="0" width="680" height="275" rx="11" fill="#f7f5ef"></rect><rect x="6" y="6" width="668" height="263" rx="9" fill="url(#pat-pshe4-ido0)" stroke="#d2d8de" stroke-width="1.2"></rect><rect x="14" y="12" width="652" height="44" rx="8" fill="url(#hdr-pshe4-ido0)"></rect><text x="26" y="31" font-family="Segoe UI,Arial,sans-serif" font-size="13.5" font-weight="800" fill="#f6dfa4">CASE 2 · USER B'S APP B PROFILE SCAN</text><text x="26" y="48" font-family="Segoe UI,Arial,sans-serif" font-size="11.3" fill="#e6eff5">Three open details sitting on User B's public header</text><circle cx="638" cy="34" r="11" fill="none" stroke="#f6dfa4" stroke-width="1.8"></circle><path d="M633 34h10M638 29v10" stroke="#f6dfa4" stroke-width="1.8" stroke-linecap="round"></path><rect x="14" y="66" width="208" height="172" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2"></rect><rect x="14" y="66" width="208" height="28" rx="9" fill="#edf2f6"></rect><g transform="translate(24,71)"><rect x="0" y="0" width="18" height="18" rx="4" fill="#e5f0f5" stroke="#1c566b" stroke-width="1.6"></rect><path d="M4 9h10M9 4v10" stroke="#1c566b" stroke-width="1.6"></path></g><text x="48" y="85" font-family="Segoe UI,Arial,sans-serif" font-size="12.2" font-weight="800" fill="#16222d">Public Bio</text><text x="26" y="110" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">Full name, exact birth</text><text x="26" y="126" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">date, school year group and</text><text x="26" y="142" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">'catch the 15:20 #44 bus</text><text x="26" y="158" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">daily'.</text><rect x="24" y="206" width="188" height="22" rx="5" fill="#f1f5f8" stroke="#c8d3dc"></rect><text x="118" y="221" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.8" font-weight="700" fill="#1f5f5b">Identity + routine</text><rect x="236" y="66" width="208" height="172" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2"></rect><rect x="236" y="66" width="208" height="28" rx="9" fill="#edf2f6"></rect><g transform="translate(246,71)"><circle cx="9" cy="9" r="9" fill="#eaf5ee" stroke="#1b6e49" stroke-width="1.6"></circle><path d="M5 9l3 3 5-6" fill="none" stroke="#1b6e49" stroke-width="1.7"></path></g><text x="270" y="85" font-family="Segoe UI,Arial,sans-serif" font-size="12.2" font-weight="800" fill="#16222d">Live Map Pin</text><text x="248" y="110" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">Automatic street-corner</text><text x="248" y="126" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">location tag attached to</text><text x="248" y="142" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">every skate photo.</text><rect x="246" y="206" width="188" height="22" rx="5" fill="#f1f5f8" stroke="#c8d3dc"></rect><text x="340" y="221" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.8" font-weight="700" fill="#1f5f5b">Live GPS leak</text><rect x="458" y="66" width="208" height="172" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2"></rect><rect x="458" y="66" width="208" height="28" rx="9" fill="#edf2f6"></rect><g transform="translate(468,71)"><polygon points="9,1 17,16 1,16" fill="#fef4e2" stroke="#9c5a12" stroke-width="1.6"></polygon></g><text x="492" y="85" font-family="Segoe UI,Arial,sans-serif" font-size="12.2" font-weight="800" fill="#16222d">Friend List</text><text x="470" y="110" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">Accepts every unknown</text><text x="470" y="126" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">follow request to boost</text><text x="470" y="142" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">follower count.</text><rect x="468" y="206" width="188" height="22" rx="5" fill="#f1f5f8" stroke="#c8d3dc"></rect><text x="562" y="221" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.8" font-weight="700" fill="#1f5f5b">Unvetted audience</text><rect x="14" y="244" width="652" height="22" rx="6" fill="#e8eef3"></rect><text x="340" y="259" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11.2" font-weight="700" fill="#1d2d3d">Rule Step 1: list every clue an unknown viewer could combine.</text></svg></div>
+      <div class="canvas-bar"><span id="idoVisCap">User B's App B bio lists full birth year, local bus route and live map pin.</span></div>
       <div class="analogy-box" id="idoAnalogy"><b>📖 Everyday analogy:</b> Posting on a public feed with GPS on is like pinning your name, school badge and daily walking map onto a town-centre noticeboard with a photocopier beside it: taking the sheet down at 09:05 does not recall copies already printed.</div>
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Watch Steps 1–3 worked through and spot the deciding clue on each tab.</li><li class="dim">Tell your partner the faded Step 4 check before it is revealed.</li><li class="dim">Keep this worked model distinct from today’s We do and My task cases.</li></ol>
-      </div>
-      <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">Step 1 · Scan Leaks</button><button class="tab-btn" data-idotab="1">Step 2 · Spot Scam Hook</button><button class="tab-btn" data-idotab="2">Step 3 · Reputation Check</button><button class="tab-btn" data-idotab="3">Step 4 · Your Fade</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Count what an unknown viewer learns in ten seconds</p><p style="margin:0 0 7px;">Separately each line looks small; combined, an unknown account knows User B&#x27;s full name, age, bus number and exact 15:20 stop.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Full birth date + full name aids account-recovery guessing.</li><li>Daily 15:20 #44 bus note + GPS pin reveals real-time physical whereabouts.</li><li>Accepting unknown followers hands private photo albums to strangers.</li></ul><div class="wo"><span class="wl">Combined leak</span><span class="wp">Tap or write with pen…</span><span class="wa">Full name + birth date + 15:20 #44 bus + live GPS pin</span></div><div class="wo"><span class="wl">Immediate setting fix</span><span class="wp">Tap or write with pen…</span><span class="wa">Switch account to Private, turn GPS map tags OFF, trim bio</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Safe bios share hobbies without full birth dates, school crests or travel times.</div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Urgency + verification code = account takeover trap</p><p style="margin:0 0 7px;">The 3-minute countdown is designed to rush User B past checking what the SMS actually says.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Genuine platforms never ask for your password or 6-digit SMS code in a DM.</li><li>Handing over a recovery code lets the scammer impersonate User B to trick classmates.</li><li>Safe response: refuse, never send the code, block and report @PrizeVault_7.</li></ul><div class="wo"><span class="wl">Red-flag pair</span><span class="wp">Tap or write with pen…</span><span class="wa">3-minute urgency countdown + request for 6-digit SMS code</span></div><div class="wo"><span class="wl">Protective action</span><span class="wp">Tap or write with pen…</span><span class="wa">Keep code private, block/report @PrizeVault_7, enable 2FA lock</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Any message asking for a texted code or password is a hijack attempt.</div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Run the future-reader test before tapping send</p><p style="margin:0 0 7px;">Heated comments attached to a real-name account stay searchable when applying for college roles or clubs.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Delete the draft before posting rather than trying to retract screenshots later.</li><li>Step away from the screen for 15 minutes when frustrated.</li><li>Keep account visibility restricted to known, real-life friends.</li></ul><div class="wo"><span class="wl">Future-reader check</span><span class="wp">Tap or write with pen…</span><span class="wa">Would I stand by this screenshot on a college check next year?</span></div><div class="wo"><span class="wl">Action taken</span><span class="wp">Tap or write with pen…</span><span class="wa">Discard heated draft and take a 15-minute screen break</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Unposted drafts leave zero footprint.</div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Why is &#x27;switch to private chat and tell no adults&#x27; an immediate stop signal?</p><p style="margin:0 0 7px;">Confirm the four protective actions quietly with your partner before revealing.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Safe, legitimate contacts never ask young people to hide conversations from trusted adults.</li><li>Stop replying immediately, block/report, and tell a trusted family adult or safeguarding lead.</li><li>Now compare three pairs of App C posts together.</li></ul><div class="wo"><span class="wl">High-risk signal</span><span class="wp">Tap or write with pen…</span><span class="wa">Unknown contact pushing private video + secrecy from adults</span></div><div class="wo"><span class="wl">Immediate route</span><span class="wp">Tap or write with pen…</span><span class="wa">Stop contact, block/report, tell safeguarding or family adult today</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Ready to compare App C post pairs on Case 3.</div></div></div>
+      <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">Step 1 · Scan Leaks</button><button class="tab-btn" data-idotab="1">Step 2 · Spot Scam Hook</button><button class="tab-btn" data-idotab="2">Step 3 · Reputation Check</button><button class="tab-btn" data-idotab="3">4 · Final check</button></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Count what an unknown viewer learns in ten seconds</p><p style="margin:0 0 7px;">Separately each line looks small; combined, an unknown account knows User B's full name, age, bus number and exact 15:20 stop.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Full birth date + full name aids account-recovery guessing.</li><li>Daily 15:20 #44 bus note + GPS pin reveals real-time physical whereabouts.</li><li>Accepting unknown followers hands private photo albums to strangers.</li></ul><div class="wo"><span class="wl">Combined leak</span><span class="wp">Teacher model</span><span class="wa">Full name + birth date + 15:20 #44 bus + live GPS pin</span></div><div class="wo"><span class="wl">Immediate setting fix</span><span class="wp">Teacher model</span><span class="wa">Switch account to Private, turn GPS map tags OFF, trim bio</span></div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Urgency + verification code = account takeover trap</p><p style="margin:0 0 7px;">The 3-minute countdown is designed to rush User B past checking what the SMS actually says.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Genuine platforms never ask for your password or 6-digit SMS code in a DM.</li><li>Handing over a recovery code lets the scammer impersonate User B to trick classmates.</li><li>Safe response: refuse, never send the code, block and report @PrizeVault_7.</li></ul><div class="wo"><span class="wl">Red-flag pair</span><span class="wp">Teacher model</span><span class="wa">3-minute urgency countdown + request for 6-digit SMS code</span></div><div class="wo"><span class="wl">Protective action</span><span class="wp">Teacher model</span><span class="wa">Keep code private, block/report @PrizeVault_7, enable 2FA lock</span></div></div><div class="ido-panel" data-idopanel="2"><p style="margin:0 0 7px;">Heated comments attached to a real-name account stay searchable when applying for college roles or clubs.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Delete the draft before posting rather than trying to retract screenshots later.</li><li>Step away from the screen for 15 minutes when frustrated.</li><li>Keep account visibility restricted to known, real-life friends.</li></ul><div class="wo"><span class="wl">Future-reader check</span><span class="wp">Teacher model</span><span class="wa">I pause to consider how this screenshot could look next year.</span></div><div class="wo"><span class="wl">Action taken</span><span class="wp">Teacher model</span><span class="wa">Discard heated draft and take a 15-minute screen break</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Applying the method</b></p><ul style="margin:0 0 8px;padding-left:20px;"><li>Safe, legitimate contacts never ask young people to hide conversations from trusted adults.</li><li>Stop replying immediately, block/report, and tell a trusted family adult or safeguarding lead.</li><li>Now compare three pairs of App C posts together.</li></ul><div class="wo"><span class="wl">High-risk signal</span><span class="wp">Teacher model</span><span class="wa">Unknown contact pushing private video + secrecy from adults</span></div><div class="wo"><span class="wl">Immediate route</span><span class="wp">Teacher model</span><span class="wa">Stop contact, block/report, tell safeguarding or family adult today</span></div></div></div>
 
     </div>
   </div>
 </section>
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do: Compare Two App C Cases</h1>
-      <span class="pill">13–17 min · together · compare two cases</span>
-      <span class="pill gold">Case 3a · App C pair audit</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Together on a practice case:</b> Compare each pair of fictional actions on App C and select the safer, lower-footprint decision.</span>
-    <span class="pill ok" id="wd1Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Case 3a · Three App C Post Pairs</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 275" role="img" aria-label="CASE 3A · APP C TWO-CASE COMPARISONS"><title>CASE 3A · APP C TWO-CASE COMPARISONS</title><desc>Compare Post X against Post Y in each pair and pick the safe conclusion</desc><defs><linearGradient id="hdr-pshe4-wd1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1f5f5b"/><stop offset="100%" stop-color="#1a2938"/></linearGradient><pattern id="pat-pshe4-wd1" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d9e0e6" opacity="0.55"/></pattern></defs><rect x="0" y="0" width="680" height="275" rx="11" fill="#f7f5ef"/><rect x="6" y="6" width="668" height="263" rx="9" fill="url(#pat-pshe4-wd1)" stroke="#d2d8de" stroke-width="1.2"/><rect x="14" y="12" width="652" height="44" rx="8" fill="url(#hdr-pshe4-wd1)"/><text x="26" y="31" font-family="Segoe UI,Arial,sans-serif" font-size="13.5" font-weight="800" fill="#f6dfa4">CASE 3A · APP C TWO-CASE COMPARISONS</text><text x="26" y="48" font-family="Segoe UI,Arial,sans-serif" font-size="11.3" fill="#e6eff5">Compare Post X against Post Y in each pair and pick the safe conclusion</text><circle cx="638" cy="34" r="11" fill="none" stroke="#f6dfa4" stroke-width="1.8"/><path d="M633 34h10M638 29v10" stroke="#f6dfa4" stroke-width="1.8" stroke-linecap="round"/><rect id="pshe4-box-A" x="14" y="66" width="208" height="172" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2"/><rect x="14" y="66" width="208" height="28" rx="9" fill="#edf2f6"/><g transform="translate(24,71)"><rect x="0" y="0" width="18" height="18" rx="4" fill="#e5f0f5" stroke="#1c566b" stroke-width="1.6"/><path d="M4 9h10M9 4v10" stroke="#1c566b" stroke-width="1.6"/></g><text x="48" y="85" font-family="Segoe UI,Arial,sans-serif" font-size="12.2" font-weight="800" fill="#16222d">Pair P1</text><text x="26" y="110" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">Post X: close-up of clay</text><text x="26" y="126" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">model, GPS off, friends-</text><text x="26" y="142" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">only. Post Y: bedroom</text><text x="26" y="158" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">window view showing street</text><text x="26" y="174" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">sign, public.</text><line x1="24" y1="204" x2="212" y2="204" stroke="#d8e0e6" stroke-width="1.2"/><text id="pshe4-st-A" x="26" y="224" font-family="Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="800" fill="#485866">Pending check…</text><rect id="pshe4-box-B" x="236" y="66" width="208" height="172" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2"/><rect x="236" y="66" width="208" height="28" rx="9" fill="#edf2f6"/><g transform="translate(246,71)"><circle cx="9" cy="9" r="9" fill="#eaf5ee" stroke="#1b6e49" stroke-width="1.6"/><path d="M5 9l3 3 5-6" fill="none" stroke="#1b6e49" stroke-width="1.7"/></g><text x="270" y="85" font-family="Segoe UI,Arial,sans-serif" font-size="12.2" font-weight="800" fill="#16222d">Pair P2</text><text x="248" y="110" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">DM X: school club notice on</text><text x="248" y="126" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">official board. DM Y:</text><text x="248" y="142" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">unknown link &#x27;Claim £50</text><text x="248" y="158" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">voucher, enter email</text><text x="248" y="174" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">password&#x27;.</text><line x1="246" y1="204" x2="434" y2="204" stroke="#d8e0e6" stroke-width="1.2"/><text id="pshe4-st-B" x="248" y="224" font-family="Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="800" fill="#485866">Pending check…</text><rect id="pshe4-box-C" x="458" y="66" width="208" height="172" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2"/><rect x="458" y="66" width="208" height="28" rx="9" fill="#edf2f6"/><g transform="translate(468,71)"><polygon points="9,1 17,16 1,16" fill="#fef4e2" stroke="#9c5a12" stroke-width="1.6"/></g><text x="492" y="85" font-family="Segoe UI,Arial,sans-serif" font-size="12.2" font-weight="800" fill="#16222d">Pair P3</text><text x="470" y="110" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">Reply X: forward a mocking</text><text x="470" y="126" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">meme about a peer to 30</text><text x="470" y="142" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">users. Reply Y: close</text><text x="470" y="158" font-family="Segoe UI,Arial,sans-serif" font-size="11.4" fill="#22313f">thread and mute group.</text><line x1="468" y1="204" x2="656" y2="204" stroke="#d8e0e6" stroke-width="1.2"/><text id="pshe4-st-C" x="470" y="224" font-family="Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="800" fill="#485866">Pending check…</text><rect x="14" y="244" width="652" height="22" rx="6" fill="#e8eef3"/><text x="340" y="259" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11.2" font-weight="700" fill="#1d2d3d">Pick the accurate safety comparison for Pair P1, Pair P2 and Pair P3.</text></svg></div>
-      <div class="canvas-bar"><span id="wd1Cap">Compare audience, background identifiers, and scam/contact hooks across each pair.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Take 10 seconds to inspect the practice case and find the deciding clue.</li><li class="dim">Show 1, 2 or 3 fingers (or pass) — watch the live board stamp update.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">P1</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">P1: Post X shows a clay model (friends-only, GPS off); Post Y is public showing home street plate.</div><div class="wd-clue" id="clue-wd1-0"><b>Spot the clue:</b> Compare which post strips real-world home address clues and restricts unknown viewers.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">1 · Post X is safer as friends-only and GPS off hide home location</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">2 · Post Y is safer as public street signs confuse unknown viewers</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">3 · Both posts carry identical risk because photos hold zero data</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">P2</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">P2: Notice X sits on the school board; Message Y is a DM link asking for email password for £50.</div><div class="wd-clue" id="clue-wd1-1"><b>Spot the clue:</b> Check which message uses a classic phishing prize hook to steal login credentials.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">1 · Message Y is safer if you type your password and delete the chat now</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">2 · Both items are official rewards because £50 vouchers are very common</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">3 · Message Y is a phishing trap; refuse, keep logins private and report</button></div><div class="wd-fb" id="fb-wd1-1"></div></div><div class="wd-item" id="wdi-wd1-2"><div class="wd-head"><span class="wd-code">P3</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-2">Deciding clue</button></div><div class="wd-text">P3: Action X reshares a mocking edit of a peer to 30 users; Action Y refuses and leaves the thread.</div><div class="wd-clue" id="clue-wd1-2"><b>Spot the clue:</b> Compare the lasting digital footprint and harm to peers between resharing and refusing.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="0">1 · Action X leaves zero footprint because someone else made the edit first</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="1">2 · Action Y protects peers and keeps your own digital footprint clean</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="2">3 · Resharing to thirty accounts deletes the original image much faster</button></div><div class="wd-fb" id="fb-wd1-2"></div></div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="hingeControl" >Start again</button><button type="button" id="useMore" aria-expanded="false" class="hingeControl" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>A singer crops their face out of a public rehearsal clip. A mirror shows a dated rota and a full name. Is it ready to post?</h2><p class="hingeControl">Point to the part a viewer could pause. Direct one edit before release.</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="hingeControl">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="hingeControl">Keep it private. Remove the reflection or record against a plain wall. Check the whole clip for clues before deciding who may see it.</p></div><div class="hingeStep" hidden><p class="hingeControl">A stranger now asks for a sign-in code to “check the edit”. Would removing the mirror fix this risk?</p></div><div class="hingeStep" hidden><p class="hingeControl">The message is a separate risk. Leave the code private, stop contact and get help from a trusted adult to report it.</p></div></div><button type="button" id="hingeBack" class="hingeControl" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="hingeControl" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>More practice: Repair Risky Settings &amp; Hinge Check</h1>
-      <span class="pill">17–20 min · hinge &amp; fade · paired check</span>
-      <span class="pill gold">Case 3b · Profile lock-down</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Try another case</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Faded hinge check:</b> Repair two risky account rules, then answer the Hinge before starting your My task audit.</span>
-    <span class="pill ok" id="wd2Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Case 3b · Repairing Draft Online-Safety Rules</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 275" role="img" aria-label="CASE 3B · PROFILE PRIVACY REPAIRS"><title>CASE 3B · PROFILE PRIVACY REPAIRS</title><desc>Fix R1 and R2, then pass the Hinge check</desc><defs><linearGradient id="hdr-pshe4-wd2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1f5f5b"/><stop offset="100%" stop-color="#1a2938"/></linearGradient><pattern id="pat-pshe4-wd2" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d9e0e6" opacity="0.55"/></pattern></defs><rect x="0" y="0" width="680" height="275" rx="11" fill="#f7f5ef"/><rect x="14" y="12" width="652" height="42" rx="8" fill="url(#hdr-pshe4-wd2)"/><text x="26" y="30" font-family="Segoe UI,Arial,sans-serif" font-size="13.4" font-weight="800" fill="#f6dfa4">CASE 3B · PROFILE PRIVACY REPAIRS</text><text x="26" y="46" font-family="Segoe UI,Arial,sans-serif" font-size="11.2" fill="#e6eff5">Fix R1 and R2, then pass the Hinge check</text><rect id="pshe4-rep-0" x="14" y="64" width="652" height="58" rx="8" fill="#fdeceb" stroke="#a5352e" stroke-width="2"/><text x="28" y="84" font-family="Segoe UI,Arial,sans-serif" font-size="11.2" font-weight="800" fill="#a5352e">RISKY HABIT R1</text><text id="pshe4-rep-txt-0" x="28" y="106" font-family="Segoe UI,Arial,sans-serif" font-size="11.7" font-weight="700" fill="#16222d">&#x27;Accept unknown follow requests if their profile picture shows a local sports badge.&#x27;</text><rect id="pshe4-rep-1" x="14" y="134" width="652" height="58" rx="8" fill="#fef4e2" stroke="#9c5a12" stroke-width="2"/><text x="28" y="154" font-family="Segoe UI,Arial,sans-serif" font-size="11.2" font-weight="800" fill="#9c5a12">RISKY HABIT R2</text><text id="pshe4-rep-txt-1" x="28" y="176" font-family="Segoe UI,Arial,sans-serif" font-size="11.7" font-weight="700" fill="#16222d">&#x27;Keep live map pins switched ON so anyone can see which park bench you visit.&#x27;</text><rect id="pshe4-rep-2" x="14" y="204" width="652" height="58" rx="8" fill="#e7eff6" stroke="#1f5f5b" stroke-width="2"/><text x="28" y="224" font-family="Segoe UI,Arial,sans-serif" font-size="11.2" font-weight="800" fill="#1f5f5b">HINGE CHECK</text><text id="pshe4-rep-txt-2" x="28" y="246" font-family="Segoe UI,Arial,sans-serif" font-size="11.7" font-weight="700" fill="#16222d">Why can a stranger&#x27;s profile photo or bio age never prove who is really behind the screen?</text></svg></div>
-      <div class="canvas-bar"><span id="wd2Cap">Turn each risky habit into a protective digital-safety rule.</span></div>
-      <div class="parallel-box" id="parallelBox">
-        <h4>🔄 Adaptive Parallel Recheck (No Menu)</h4>
-        <p style="margin:0 0 6px;font-weight:650;">Parallel check: Unknown handle @LocalScout_11 has a football avatar and asks User Z which bus stop they walk to alone. State two risks and the safe action.</p>
-        <p style="margin:0 0 7px;font-size:13.5px;color:var(--soft);">Apply the method step-by-step and state the deciding clue before revealing.</p>
-        <button class="mini-btn" id="parRevBtn">Reveal parallel check</button>
-        <div class="wd-fb ok" id="parAns" style="margin-top:7px;">Risks: unverified stranger identity + soliciting isolated real-world travel location. Action: do not reply, block/report @LocalScout_11, and tell a trusted adult or safeguarding lead.</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Tell your partner the exact clue that settles each repair and the Hinge.</li><li class="dim">How did the We do feel? Circle 1, 2 or 3 on your card — an adult will read it as you begin Box 1.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">R1</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">Risky rule R1: &#x27;Accept unknown follow requests whenever their profile picture shows a local sports badge.&#x27;</div><div class="wd-clue" id="clue-wd2-0"><b>Spot the clue:</b> Anyone can copy a local sports logo in five seconds; check how private accounts verify real friends.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">1 · Accept every badge account and send your mobile number to check</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">2 · Restrict followers to people you actually know offline and decline strangers</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">3 · Share your school timetable first so unknown accounts can introduce themselves</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">R2</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">Risky rule R2: &#x27;Keep live map pins switched ON so every viewer can see which park bench you visit.&#x27;</div><div class="wd-clue" id="clue-wd2-1"><b>Spot the clue:</b> Broadcasting live physical coordinates lets unknown viewers track routines in real time.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">1 · Switch location tags OFF on apps so posts hide live coordinates</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">2 · Leave live map pins ON and add your home house number in the caption</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">3 · Post live check-ins every afternoon outside your front garden gate</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div><div class="wd-item" id="wdi-wd2-2"><div class="wd-head"><span class="wd-code">Hinge</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-2">Deciding clue</button></div><div class="wd-text">Hinge: Why does a friendly bio or local school crest on an unknown account fail to prove the sender is a real peer?</div><div class="wd-clue" id="clue-wd2-2"><b>Spot the clue:</b> Think about how easily any anonymous stranger can download a public crest image and type &#x27;Year 9&#x27;.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="0">1 · School crests cannot be saved as image files on modern mobile phones</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="1">2 · Every social feed checks passport IDs before letting users type bios</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="2">3 · Photos and bios are fast to copy, so unknown handles stay unverified</button></div><div class="wd-fb" id="fb-wd2-2"></div></div>
-      <div class="self-check">Give a quiet first answer. Ask to rehearse one step again if needed.</div>
-    </div>
-  </div>
-</div></section><section class="screen" id="scr-solo"><div class="newunit">
-<div class="newbar"><span class="eyebrow">My task   /   One step at a time</span><div role="group" aria-label="Task steps"><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary">Next step →</button></div></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source rows" tabindex="0"><p>1 • Public clip with house number, street, school badge and time.</p><p>2 • A stranger offers a code for an immediate private video call kept secret from adults.</p><p>3 • An angry public reply names a classmate and room. It is still a draft.</p><p>4 • A glider wing on plain card, location off, approved friends only.</p><p>Fictional case. You can pass.</p></div></div><div class="newtile alt"><div aria-live="polite"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Audit all four footprint entries</h2><p>Explain the risks in entries 1–3 and why entry 4 reduces risk.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Rank and explain the highest risk</h2><p>Which entry needs help most urgently? Name the warning signs and explain your choice.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Conclude settings and protective actions</h2><p>Give User C safe actions for each of 1–3, the account settings and trusted-adult help.</p></div></div><p class="cue">Use the made-up case only. You can pass.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can spot identity clues and three signs of risky contact.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can change the post and settings and ask for help privately.</span></label><details><summary>Test the same work</summary><p>Assume the first clip is now down. Which risks in the audit remain? Keep the actions that still matter.</p></details></div></div></div></section>
-<section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can spot identity clues and three signs of risky contact.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can change the post and settings and ask for help privately.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check: Fresh Case Check (User D)</h1>
-      <span class="pill">33–36 min · try quietly or pass</span>
-      <span class="pill gold">Case 5a · Verification-code scam</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare all 3</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Hinge check:</b> Test your online-risk radar on fresh Case 5a: User D receives an urgent competition DM.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Case 5a · Message From @WinGear_24 to User D</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 275" role="img" aria-label="CASE 5A · USER D VERIFICATION-CODE CHECK"><title>CASE 5A · USER D VERIFICATION-CODE CHECK</title><desc>DM from @WinGear_24: &#x27;You won headphones! Send the 6-digit SMS code just texted to your phone in 2 min!&#x27;</desc><defs><linearGradient id="hdr-pshe4-chk--1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1f5f5b"/><stop offset="100%" stop-color="#1a2938"/></linearGradient><pattern id="pat-pshe4-chk--1" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d9e0e6" opacity="0.55"/></pattern></defs><rect x="0" y="0" width="680" height="275" rx="11" fill="#f7f5ef"/><rect x="14" y="12" width="652" height="42" rx="8" fill="url(#hdr-pshe4-chk--1)"/><text x="26" y="30" font-family="Segoe UI,Arial,sans-serif" font-size="13.4" font-weight="800" fill="#f6dfa4">CASE 5A · USER D VERIFICATION-CODE CHECK</text><text x="26" y="46" font-family="Segoe UI,Arial,sans-serif" font-size="11.2" fill="#e6eff5">DM from @WinGear_24: &#x27;You won headphones! Send the 6-digit SMS code just texted to your phone in 2 min!&#x27;</text><rect x="14" y="64" width="208" height="174" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="1.9"/><rect x="14" y="64" width="208" height="28" rx="9" fill="#e8eff5"/><text x="26" y="83" font-family="Segoe UI,Arial,sans-serif" font-size="12.2" font-weight="800" fill="#16222d">Option 1</text><text x="26" y="108" font-family="Segoe UI,Arial,sans-serif" font-size="11.3" fill="#22313f">Send the 6-digit code</text><text x="26" y="125" font-family="Segoe UI,Arial,sans-serif" font-size="11.3" fill="#22313f">quickly before the 2-minute</text><text x="26" y="142" font-family="Segoe UI,Arial,sans-serif" font-size="11.3" fill="#22313f">timer runs out, then change</text><text x="26" y="159" font-family="Segoe UI,Arial,sans-serif" font-size="11.3" fill="#22313f">avatar.</text><rect x="236" y="64" width="208" height="174" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="1.9"/><rect x="236" y="64" width="208" height="28" rx="9" fill="#e8eff5"/><text x="248" y="83" font-family="Segoe UI,Arial,sans-serif" font-size="12.2" font-weight="800" fill="#16222d">Option 2</text><text x="248" y="108" font-family="Segoe UI,Arial,sans-serif" font-size="11.3" fill="#22313f">Refuse to send the code,</text><text x="248" y="125" font-family="Segoe UI,Arial,sans-serif" font-size="11.3" fill="#22313f">keep logins private, block</text><text x="248" y="142" font-family="Segoe UI,Arial,sans-serif" font-size="11.3" fill="#22313f">and report @WinGear_24.</text><rect x="458" y="64" width="208" height="174" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="1.9"/><rect x="458" y="64" width="208" height="28" rx="9" fill="#e8eff5"/><text x="470" y="83" font-family="Segoe UI,Arial,sans-serif" font-size="12.2" font-weight="800" fill="#16222d">Option 3</text><text x="470" y="108" font-family="Segoe UI,Arial,sans-serif" font-size="11.3" fill="#22313f">Reply with half the code</text><text x="470" y="125" font-family="Segoe UI,Arial,sans-serif" font-size="11.3" fill="#22313f">first and ask @WinGear_24</text><text x="470" y="142" font-family="Segoe UI,Arial,sans-serif" font-size="11.3" fill="#22313f">to post a prize photo.</text><rect x="14" y="244" width="652" height="22" rx="6" fill="#e8eef3"/><text x="340" y="259" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11.2" font-weight="700" fill="#1d2d3d">Show 1, 2 or 3 fingers (or pass) together on 3-2-1.</text></svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Tap each scan button to inspect the details of that option before voting.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Scan Option 1</button><button class="mini-btn chk-scan-btn" data-scan="1">Scan Option 2</button><button class="mini-btn chk-scan-btn" data-scan="2">Scan Option 3</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the fresh check case silently and test all three options.</li><li class="dim">Show 1, 2 or 3 fingers (or pass) together on 3-2-1.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Unknown handle @WinGear_24 texts a 2-minute countdown asking User D for the 6-digit SMS code sent to their phone. What is the safe action?</p>
-      <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1 ·</b> Send the 6-digit SMS code quickly before the two-minute timer runs out</div><div class="opt-why">Hands over User D&#x27;s account-recovery code so the scammer locks User D out within seconds.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>2 ·</b> Refuse, keep login codes private, and block and report the sender</div><div class="opt-why">Protects account security completely: 6-digit SMS codes belong only to the account owner, never a DM sender.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3 ·</b> Reply with your home address and school email instead of the SMS number</div><div class="opt-why">Leaks real-world home address and school email to an active scam account.</div></button></div>
-      <div class="book-frame"><b>Key check takeaway:</b> Urgency timers + verification-code requests are account-hijack traps: refuse, block and report.</div>
-      <div class="late-tip">↪ Everyone joins this hinge check together, whichever box you reached in My task.</div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-signoff"><div class="newunit">
-<div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit">Cover the follow-up</button></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p>E plans to post a skating clip publicly. It shows a surname and school crest. A live map pin marks the road by the skating area at 15:40. Strangers can send messages. Identify two risks.</p><button type="button" id="showB" class="primary">Show part B →</button></div>
-<div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p>Give two changes E could make before sharing. Explain how each reduces a risk.</p><button type="button" id="respond" class="primary">After feedback →</button></div></div>
-<div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Respond in the same colour, on the same page, or in your usual mode. Show what changed or explain what you kept.</div>
-<p class="cue">Tell an adult privately which step helped. Ask for one change next time. You can point, speak, use your card or pass. Agree how you will check it.</p></div>
-</div></section></main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · Use your card · 13–17 min</div><h1>Compare the audience and location settings.</h1><div class="source-panel" data-source="0"><svg viewbox="0 0 984 228" role="img" aria-label="Two posts"><rect width="100%" height="100%" fill="#f4f8fa"></rect><path d="M0 0H984V55H0Z" fill="#123b4d"></path><text x="492" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#ffffff">Two posts</text><rect x="16" y="70" width="468" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="250" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">Post X</text><text x="250" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">A clay model. Friends only.</text><text x="250" y="186" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">Location off.</text><rect x="500" y="70" width="468" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="734" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">Post Y</text><text x="734" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">A street sign near home.</text><text x="734" y="186" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">Public.</text></svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Try the new case on your card</h1><div class="source-panel" data-source="0"><p>A singer crops their face out of a public rehearsal clip. A mirror shows a dated rota and a full name.</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
     <h2 id="aaaModalTitle">Reference</h2>
     <button class="dlg-close" id="aaaModalClose">Close ×</button>
@@ -960,8 +762,8 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"PSHE_GROW_S1_W04","title":"Staying Safe Online: Risks & My Digital Footprint","world":"Thistlefen Youth Hub · Digital Footprint Lab","subject":"PSHE & Citizenship","pathway":"TRACK","slot":"Date: ____ · Next","lo":"Audit digital-footprint leaks and online contact or scam risks in fictional cases, and conclude safe privacy actions.","sc":["Audit digital-footprint leaks and online contact or scam risks in fictional cases, and conclude safe privacy actions.","I can spot identity clues and three signs of risky contact.","I can change the post and settings and ask for help privately."],"rule":"Scan what the post reveals → Check permanence & audience → Spot contact or scam hooks → Lock privacy & pause","ruleActive":{"0":[0],"1":[0,1],"2":[0,1,2,3],"3":[1,2],"4":[1,2,3],"5":[0,1,2,3],"6":[2],"7":[2,3]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 275\" role=\"img\" aria-label=\"CASE 2 · USER B&#x27;S APP B PROFILE SCAN\"><title>CASE 2 · USER B&#x27;S APP B PROFILE SCAN<\/title><desc>Three open details sitting on User B&#x27;s public header<\/desc><defs><linearGradient id=\"hdr-pshe4-ido0\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#1f5f5b\"/><stop offset=\"100%\" stop-color=\"#1a2938\"/><\/linearGradient><pattern id=\"pat-pshe4-ido0\" width=\"24\" height=\"24\" patternUnits=\"userSpaceOnUse\"><circle cx=\"2\" cy=\"2\" r=\"1\" fill=\"#d9e0e6\" opacity=\"0.55\"/><\/pattern><\/defs><rect x=\"0\" y=\"0\" width=\"680\" height=\"275\" rx=\"11\" fill=\"#f7f5ef\"/><rect x=\"6\" y=\"6\" width=\"668\" height=\"263\" rx=\"9\" fill=\"url(#pat-pshe4-ido0)\" stroke=\"#d2d8de\" stroke-width=\"1.2\"/><rect x=\"14\" y=\"12\" width=\"652\" height=\"44\" rx=\"8\" fill=\"url(#hdr-pshe4-ido0)\"/><text x=\"26\" y=\"31\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13.5\" font-weight=\"800\" fill=\"#f6dfa4\">CASE 2 · USER B&#x27;S APP B PROFILE SCAN<\/text><text x=\"26\" y=\"48\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#e6eff5\">Three open details sitting on User B&#x27;s public header<\/text><circle cx=\"638\" cy=\"34\" r=\"11\" fill=\"none\" stroke=\"#f6dfa4\" stroke-width=\"1.8\"/><path d=\"M633 34h10M638 29v10\" stroke=\"#f6dfa4\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><rect x=\"14\" y=\"66\" width=\"208\" height=\"172\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"2\"/><rect x=\"14\" y=\"66\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#edf2f6\"/><g transform=\"translate(24,71)\"><rect x=\"0\" y=\"0\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#e5f0f5\" stroke=\"#1c566b\" stroke-width=\"1.6\"/><path d=\"M4 9h10M9 4v10\" stroke=\"#1c566b\" stroke-width=\"1.6\"/><\/g><text x=\"48\" y=\"85\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">Public Bio<\/text><text x=\"26\" y=\"110\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">Full name, exact birth<\/text><text x=\"26\" y=\"126\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">date, school year group and<\/text><text x=\"26\" y=\"142\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">&#x27;catch the 15:20 #44 bus<\/text><text x=\"26\" y=\"158\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">daily&#x27;.<\/text><rect x=\"24\" y=\"206\" width=\"188\" height=\"22\" rx=\"5\" fill=\"#f1f5f8\" stroke=\"#c8d3dc\"/><text x=\"118\" y=\"221\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1f5f5b\">Identity + routine<\/text><rect x=\"236\" y=\"66\" width=\"208\" height=\"172\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"2\"/><rect x=\"236\" y=\"66\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#edf2f6\"/><g transform=\"translate(246,71)\"><circle cx=\"9\" cy=\"9\" r=\"9\" fill=\"#eaf5ee\" stroke=\"#1b6e49\" stroke-width=\"1.6\"/><path d=\"M5 9l3 3 5-6\" fill=\"none\" stroke=\"#1b6e49\" stroke-width=\"1.7\"/><\/g><text x=\"270\" y=\"85\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">Live Map Pin<\/text><text x=\"248\" y=\"110\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">Automatic street-corner<\/text><text x=\"248\" y=\"126\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">location tag attached to<\/text><text x=\"248\" y=\"142\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">every skate photo.<\/text><rect x=\"246\" y=\"206\" width=\"188\" height=\"22\" rx=\"5\" fill=\"#f1f5f8\" stroke=\"#c8d3dc\"/><text x=\"340\" y=\"221\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1f5f5b\">Live GPS leak<\/text><rect x=\"458\" y=\"66\" width=\"208\" height=\"172\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"2\"/><rect x=\"458\" y=\"66\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#edf2f6\"/><g transform=\"translate(468,71)\"><polygon points=\"9,1 17,16 1,16\" fill=\"#fef4e2\" stroke=\"#9c5a12\" stroke-width=\"1.6\"/><\/g><text x=\"492\" y=\"85\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">Friend List<\/text><text x=\"470\" y=\"110\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">Accepts every unknown<\/text><text x=\"470\" y=\"126\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">follow request to boost<\/text><text x=\"470\" y=\"142\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">follower count.<\/text><rect x=\"468\" y=\"206\" width=\"188\" height=\"22\" rx=\"5\" fill=\"#f1f5f8\" stroke=\"#c8d3dc\"/><text x=\"562\" y=\"221\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1f5f5b\">Unvetted audience<\/text><rect x=\"14\" y=\"244\" width=\"652\" height=\"22\" rx=\"6\" fill=\"#e8eef3\"/><text x=\"340\" y=\"259\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.2\" font-weight=\"700\" fill=\"#1d2d3d\">Rule Step 1: list every clue an unknown viewer could combine.<\/text><\/svg>","title":"Step 1 · Scan Profile & Background Clues","caption":"User B's App B bio lists full birth year, local bus route and live map pin.","rsteps":[0]},{"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 275\" role=\"img\" aria-label=\"GENUINE NOTICE VS PHISHING ACCOUNT HIJACK\"><title>GENUINE NOTICE VS PHISHING ACCOUNT HIJACK<\/title><desc>How @PrizeVault_7 tries to hijack User B&#x27;s ChatterGrid login<\/desc><defs><linearGradient id=\"hdr-pshe4-ido1\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#1f5f5b\"/><stop offset=\"100%\" stop-color=\"#1a2938\"/><\/linearGradient><pattern id=\"pat-pshe4-ido1\" width=\"24\" height=\"24\" patternUnits=\"userSpaceOnUse\"><circle cx=\"2\" cy=\"2\" r=\"1\" fill=\"#d9e0e6\" opacity=\"0.55\"/><\/pattern><\/defs><rect x=\"0\" y=\"0\" width=\"680\" height=\"275\" rx=\"11\" fill=\"#f7f5ef\"/><rect x=\"6\" y=\"6\" width=\"668\" height=\"263\" rx=\"9\" fill=\"url(#pat-pshe4-ido1)\" stroke=\"#d2d8de\" stroke-width=\"1.2\"/><rect x=\"14\" y=\"12\" width=\"652\" height=\"44\" rx=\"8\" fill=\"url(#hdr-pshe4-ido1)\"/><text x=\"26\" y=\"31\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13.5\" font-weight=\"800\" fill=\"#f6dfa4\">GENUINE NOTICE VS PHISHING ACCOUNT HIJACK<\/text><text x=\"26\" y=\"48\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#e6eff5\">How @PrizeVault_7 tries to hijack User B&#x27;s ChatterGrid login<\/text><rect x=\"14\" y=\"66\" width=\"312\" height=\"172\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"2\"/><rect x=\"14\" y=\"66\" width=\"312\" height=\"30\" rx=\"9\" fill=\"#edf2f6\"/><circle cx=\"32\" cy=\"81\" r=\"6\" fill=\"#1f5f5b\"/><text x=\"46\" y=\"86\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.4\" font-weight=\"800\" fill=\"#16222d\">What @PrizeVault_7 Claims<\/text><text x=\"28\" y=\"114\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">• &#x27;You won 5,000 bonus tokens! Claim in 3<\/text><text x=\"28\" y=\"131\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">minutes!&#x27;<\/text><text x=\"28\" y=\"148\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">• &#x27;We just texted a 6-digit prize code to<\/text><text x=\"28\" y=\"165\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">your phone.&#x27;<\/text><text x=\"28\" y=\"182\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">• &#x27;Reply with that 6-digit number right<\/text><text x=\"28\" y=\"199\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">now to unlock.&#x27;<\/text><rect x=\"354\" y=\"66\" width=\"312\" height=\"172\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"2\"/><rect x=\"354\" y=\"66\" width=\"312\" height=\"30\" rx=\"9\" fill=\"#edf2f6\"/><circle cx=\"372\" cy=\"81\" r=\"6\" fill=\"#2b4d70\"/><text x=\"386\" y=\"86\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.4\" font-weight=\"800\" fill=\"#16222d\">What Is Really Happening<\/text><text x=\"368\" y=\"114\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">• Scammer typed User B&#x27;s handle into<\/text><text x=\"368\" y=\"131\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">&#x27;Forgot Password&#x27;.<\/text><text x=\"368\" y=\"148\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">• The 6-digit SMS is User B&#x27;s own<\/text><text x=\"368\" y=\"165\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">account-recovery lock!<\/text><text x=\"368\" y=\"182\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">• Sending it lets the scammer lock User B<\/text><text x=\"368\" y=\"199\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">out and message friends.<\/text><circle cx=\"340\" cy=\"152\" r=\"15\" fill=\"#1a2938\" stroke=\"#f6dfa4\" stroke-width=\"1.8\"/><text x=\"340\" y=\"156\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"10.5\" font-weight=\"800\" fill=\"#f6dfa4\">VS<\/text><rect x=\"14\" y=\"244\" width=\"652\" height=\"22\" rx=\"6\" fill=\"#e8eef3\"/><text x=\"340\" y=\"259\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.2\" font-weight=\"700\" fill=\"#1d2d3d\">Never share a 6-digit login or recovery code with anyone.<\/text><\/svg>","title":"Step 2 · Spot the Verification-Code Phishing Hook","caption":"Unknown account @PrizeVault_7 messages User B offering free tokens for a 6-digit SMS code.","rsteps":[2]},{"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 275\" role=\"img\" aria-label=\"FUTURE FOOTPRINT PAUSE TEST (USER B)\"><title>FUTURE FOOTPRINT PAUSE TEST (USER B)<\/title><desc>Three questions before tapping &#x27;Post&#x27; on a heated comment<\/desc><defs><linearGradient id=\"hdr-pshe4-ido2\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#1f5f5b\"/><stop offset=\"100%\" stop-color=\"#1a2938\"/><\/linearGradient><pattern id=\"pat-pshe4-ido2\" width=\"24\" height=\"24\" patternUnits=\"userSpaceOnUse\"><circle cx=\"2\" cy=\"2\" r=\"1\" fill=\"#d9e0e6\" opacity=\"0.55\"/><\/pattern><\/defs><rect x=\"0\" y=\"0\" width=\"680\" height=\"275\" rx=\"11\" fill=\"#f7f5ef\"/><rect x=\"6\" y=\"6\" width=\"668\" height=\"263\" rx=\"9\" fill=\"url(#pat-pshe4-ido2)\" stroke=\"#d2d8de\" stroke-width=\"1.2\"/><rect x=\"14\" y=\"12\" width=\"652\" height=\"44\" rx=\"8\" fill=\"url(#hdr-pshe4-ido2)\"/><text x=\"26\" y=\"31\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13.5\" font-weight=\"800\" fill=\"#f6dfa4\">FUTURE FOOTPRINT PAUSE TEST (USER B)<\/text><text x=\"26\" y=\"48\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#e6eff5\">Three questions before tapping &#x27;Post&#x27; on a heated comment<\/text><circle cx=\"638\" cy=\"34\" r=\"11\" fill=\"none\" stroke=\"#f6dfa4\" stroke-width=\"1.8\"/><path d=\"M633 34h10M638 29v10\" stroke=\"#f6dfa4\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><rect x=\"14\" y=\"66\" width=\"208\" height=\"172\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"2\"/><rect x=\"14\" y=\"66\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#edf2f6\"/><g transform=\"translate(24,71)\"><rect x=\"0\" y=\"0\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#e5f0f5\" stroke=\"#1c566b\" stroke-width=\"1.6\"/><path d=\"M4 9h10M9 4v10\" stroke=\"#1c566b\" stroke-width=\"1.6\"/><\/g><text x=\"48\" y=\"85\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">1 · Screenshot Test<\/text><text x=\"26\" y=\"110\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">Would I be comfortable if a<\/text><text x=\"26\" y=\"126\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">college tutor or family<\/text><text x=\"26\" y=\"142\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">adult read this screenshot<\/text><text x=\"26\" y=\"158\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">next year?<\/text><rect x=\"24\" y=\"206\" width=\"188\" height=\"22\" rx=\"5\" fill=\"#f1f5f8\" stroke=\"#c8d3dc\"/><text x=\"118\" y=\"221\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1f5f5b\">No to pause<\/text><rect x=\"236\" y=\"66\" width=\"208\" height=\"172\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"2\"/><rect x=\"236\" y=\"66\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#edf2f6\"/><g transform=\"translate(246,71)\"><circle cx=\"9\" cy=\"9\" r=\"9\" fill=\"#eaf5ee\" stroke=\"#1b6e49\" stroke-width=\"1.6\"/><path d=\"M5 9l3 3 5-6\" fill=\"none\" stroke=\"#1b6e49\" stroke-width=\"1.7\"/><\/g><text x=\"270\" y=\"85\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">2 · Escalation Test<\/text><text x=\"248\" y=\"110\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">Does posting an insult calm<\/text><text x=\"248\" y=\"126\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">the disagreement or trigger<\/text><text x=\"248\" y=\"142\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">ten worse replies?<\/text><rect x=\"246\" y=\"206\" width=\"188\" height=\"22\" rx=\"5\" fill=\"#f1f5f8\" stroke=\"#c8d3dc\"/><text x=\"340\" y=\"221\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1f5f5b\">Escalates<\/text><rect x=\"458\" y=\"66\" width=\"208\" height=\"172\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"2\"/><rect x=\"458\" y=\"66\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#edf2f6\"/><g transform=\"translate(468,71)\"><polygon points=\"9,1 17,16 1,16\" fill=\"#fef4e2\" stroke=\"#9c5a12\" stroke-width=\"1.6\"/><\/g><text x=\"492\" y=\"85\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">3 · Clean Swap<\/text><text x=\"470\" y=\"110\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">Save nothing, close the app<\/text><text x=\"470\" y=\"126\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">for 15 minutes, and keep<\/text><text x=\"470\" y=\"142\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">hobby posts positive.<\/text><rect x=\"468\" y=\"206\" width=\"188\" height=\"22\" rx=\"5\" fill=\"#f1f5f8\" stroke=\"#c8d3dc\"/><text x=\"562\" y=\"221\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1f5f5b\">Protects footprint<\/text><rect x=\"14\" y=\"244\" width=\"652\" height=\"22\" rx=\"6\" fill=\"#e8eef3\"/><text x=\"340\" y=\"259\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.2\" font-weight=\"700\" fill=\"#1d2d3d\">A 15-minute offline pause protects years of digital reputation.<\/text><\/svg>","title":"Step 3 · Future Footprint & Permanence Test","caption":"User B drafts a heated insult caption after losing a match.","rsteps":[1,3]},{"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 275\" role=\"img\" aria-label=\"STEP 4 · FADED PARTNER CHECK\"><title>STEP 4 · FADED PARTNER CHECK<\/title><desc>Prepare for comparing SnapBoard cases together<\/desc><defs><linearGradient id=\"hdr-pshe4-ido3\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#1f5f5b\"/><stop offset=\"100%\" stop-color=\"#1a2938\"/><\/linearGradient><pattern id=\"pat-pshe4-ido3\" width=\"24\" height=\"24\" patternUnits=\"userSpaceOnUse\"><circle cx=\"2\" cy=\"2\" r=\"1\" fill=\"#d9e0e6\" opacity=\"0.55\"/><\/pattern><\/defs><rect x=\"0\" y=\"0\" width=\"680\" height=\"275\" rx=\"11\" fill=\"#f7f5ef\"/><rect x=\"6\" y=\"6\" width=\"668\" height=\"263\" rx=\"9\" fill=\"url(#pat-pshe4-ido3)\" stroke=\"#d2d8de\" stroke-width=\"1.2\"/><rect x=\"14\" y=\"12\" width=\"652\" height=\"44\" rx=\"8\" fill=\"url(#hdr-pshe4-ido3)\"/><text x=\"26\" y=\"31\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13.5\" font-weight=\"800\" fill=\"#f6dfa4\">STEP 4 · FADED PARTNER CHECK<\/text><text x=\"26\" y=\"48\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#e6eff5\">Prepare for comparing SnapBoard cases together<\/text><circle cx=\"638\" cy=\"34\" r=\"11\" fill=\"none\" stroke=\"#f6dfa4\" stroke-width=\"1.8\"/><path d=\"M633 34h10M638 29v10\" stroke=\"#f6dfa4\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><rect x=\"14\" y=\"66\" width=\"208\" height=\"172\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"2\"/><rect x=\"14\" y=\"66\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#edf2f6\"/><g transform=\"translate(24,71)\"><rect x=\"0\" y=\"0\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#e5f0f5\" stroke=\"#1c566b\" stroke-width=\"1.6\"/><path d=\"M4 9h10M9 4v10\" stroke=\"#1c566b\" stroke-width=\"1.6\"/><\/g><text x=\"48\" y=\"85\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">Leak Fixed<\/text><text x=\"26\" y=\"110\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">Bio stripped, GPS off,<\/text><text x=\"26\" y=\"126\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">Private mode on.<\/text><rect x=\"24\" y=\"206\" width=\"188\" height=\"22\" rx=\"5\" fill=\"#f1f5f8\" stroke=\"#c8d3dc\"/><text x=\"118\" y=\"221\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1f5f5b\">Done<\/text><rect x=\"236\" y=\"66\" width=\"208\" height=\"172\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"2\"/><rect x=\"236\" y=\"66\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#edf2f6\"/><g transform=\"translate(246,71)\"><circle cx=\"9\" cy=\"9\" r=\"9\" fill=\"#eaf5ee\" stroke=\"#1b6e49\" stroke-width=\"1.6\"/><path d=\"M5 9l3 3 5-6\" fill=\"none\" stroke=\"#1b6e49\" stroke-width=\"1.7\"/><\/g><text x=\"270\" y=\"85\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">Scam Blocked<\/text><text x=\"248\" y=\"110\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">@PrizeVault_7 code request<\/text><text x=\"248\" y=\"126\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">refused &amp; reported.<\/text><rect x=\"246\" y=\"206\" width=\"188\" height=\"22\" rx=\"5\" fill=\"#f1f5f8\" stroke=\"#c8d3dc\"/><text x=\"340\" y=\"221\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1f5f5b\">Done<\/text><rect x=\"458\" y=\"66\" width=\"208\" height=\"172\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"2\"/><rect x=\"458\" y=\"66\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#edf2f6\"/><g transform=\"translate(468,71)\"><polygon points=\"9,1 17,16 1,16\" fill=\"#fef4e2\" stroke=\"#9c5a12\" stroke-width=\"1.6\"/><\/g><text x=\"492\" y=\"85\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">Partner Prompt<\/text><text x=\"470\" y=\"110\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">What should a user do if an<\/text><text x=\"470\" y=\"126\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">unknown account asks to<\/text><text x=\"470\" y=\"142\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">move to private video in<\/text><text x=\"470\" y=\"158\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">secret?<\/text><rect x=\"468\" y=\"206\" width=\"188\" height=\"22\" rx=\"5\" fill=\"#f1f5f8\" stroke=\"#c8d3dc\"/><text x=\"562\" y=\"221\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1f5f5b\">Tell partner<\/text><rect x=\"14\" y=\"244\" width=\"652\" height=\"22\" rx=\"6\" fill=\"#e8eef3\"/><text x=\"340\" y=\"259\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.2\" font-weight=\"700\" fill=\"#1d2d3d\">Stop contact immediately, keep log for staff/family adult, block/report, tell trusted adult today.<\/text><\/svg>","title":"Step 4 · Faded Partner Check","caption":"Tell your partner why unknown contact + 'keep adults out' is the highest red flag.","rsteps":[2,3]}],"wd1":[{"code":"P1","text":"P1: Post X shows a clay model (friends-only, GPS off); Post Y is public showing home street plate.","clue":"Compare which post strips real-world home address clues and restricts unknown viewers.","choices":["1 · Post X is safer as friends-only and GPS off hide home location","2 · Post Y is safer as public street signs confuse unknown viewers","3 · Both posts carry identical risk because photos hold zero data"],"ok_idx":0,"why_ok":"Exact match: Post X shares the hobby item with known friends only and leaks zero home-street clues.","why_no":"Compare audience and background: Post Y exposes a home street plate to every stranger online."},{"code":"P2","text":"P2: Notice X sits on the school board; Message Y is a DM link asking for email password for £50.","clue":"Check which message uses a classic phishing prize hook to steal login credentials.","choices":["1 · Message Y is safer if you type your password and delete the chat now","2 · Both items are official rewards because £50 vouchers are very common","3 · Message Y is a phishing trap; refuse, keep logins private and report"],"ok_idx":2,"why_ok":"Spot on: asking for an email password to claim £50 is a credential-theft phishing link.","why_no":"Typing an email password into a DM prize link hands full account control to scammers."},{"code":"P3","text":"P3: Action X reshares a mocking edit of a peer to 30 users; Action Y refuses and leaves the thread.","clue":"Compare the lasting digital footprint and harm to peers between resharing and refusing.","choices":["1 · Action X leaves zero footprint because someone else made the edit first","2 · Action Y protects peers and keeps your own digital footprint clean","3 · Resharing to thirty accounts deletes the original image much faster"],"ok_idx":1,"why_ok":"Right: refusing to reshare stops amplification harm and keeps abusive posts off your own digital record.","why_no":"Resharing attaches your account name to the harm and multiplies saved copies thirtyfold."}],"wd2":[{"code":"R1","text":"Risky rule R1: 'Accept unknown follow requests whenever their profile picture shows a local sports badge.'","clue":"Anyone can copy a local sports logo in five seconds; check how private accounts verify real friends.","choices":["1 · Accept every badge account and send your mobile number to check","2 · Restrict followers to people you actually know offline and decline strangers","3 · Share your school timetable first so unknown accounts can introduce themselves"],"ok_idx":1,"why_ok":"Correct: copied logos prove nothing, so private accounts accept known real-life friends only.","why_no":"Sending phone numbers or timetables to unverified accounts increases contact risk.","fixed_line":"Accept only people known in real life and decline unverified accounts."},{"code":"R2","text":"Risky rule R2: 'Keep live map pins switched ON so every viewer can see which park bench you visit.'","clue":"Broadcasting live physical coordinates lets unknown viewers track routines in real time.","choices":["1 · Switch location tags OFF on apps so posts hide live coordinates","2 · Leave live map pins ON and add your home house number in the caption","3 · Post live check-ins every afternoon outside your front garden gate"],"ok_idx":0,"why_ok":"Spot on: turning location tags off prevents posts broadcasting real-time whereabouts.","why_no":"Live check-ins and house numbers broadcast exact physical locations to unknown viewers.","fixed_line":"Keep location tags switched OFF so posts never broadcast live coordinates."},{"code":"Hinge","text":"Hinge: Why does a friendly bio or local school crest on an unknown account fail to prove the sender is a real peer?","clue":"Think about how easily any anonymous stranger can download a public crest image and type 'Year 9'.","choices":["1 · School crests cannot be saved as image files on modern mobile phones","2 · Every social feed checks passport IDs before letting users type bios","3 · Photos and bios are fast to copy, so unknown handles stay unverified"],"ok_idx":2,"why_ok":"Secure: avatars and bios are self-typed and easily faked, so an unknown online handle is always treated as a stranger.","why_no":"Most open feeds allow any image or age claim without verifying real-world identity."}],"chkScans":[{"label":"Scan Option 1","note":"Inspect Option 1: test what sending a 6-digit account-recovery SMS actually unlocks.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 275\" role=\"img\" aria-label=\"CASE 5A · USER D VERIFICATION-CODE CHECK\"><title>CASE 5A · USER D VERIFICATION-CODE CHECK<\/title><desc>DM from @WinGear_24: &#x27;You won headphones! Send the 6-digit SMS code just texted to your phone in 2 min!&#x27;<\/desc><defs><linearGradient id=\"hdr-pshe4-chk-0\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#1f5f5b\"/><stop offset=\"100%\" stop-color=\"#1a2938\"/><\/linearGradient><pattern id=\"pat-pshe4-chk-0\" width=\"24\" height=\"24\" patternUnits=\"userSpaceOnUse\"><circle cx=\"2\" cy=\"2\" r=\"1\" fill=\"#d9e0e6\" opacity=\"0.55\"/><\/pattern><\/defs><rect x=\"0\" y=\"0\" width=\"680\" height=\"275\" rx=\"11\" fill=\"#f7f5ef\"/><rect x=\"14\" y=\"12\" width=\"652\" height=\"42\" rx=\"8\" fill=\"url(#hdr-pshe4-chk-0)\"/><text x=\"26\" y=\"30\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13.4\" font-weight=\"800\" fill=\"#f6dfa4\">CASE 5A · USER D VERIFICATION-CODE CHECK<\/text><text x=\"26\" y=\"46\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.2\" fill=\"#e6eff5\">DM from @WinGear_24: &#x27;You won headphones! Send the 6-digit SMS code just texted to your phone in 2 min!&#x27;<\/text><rect x=\"14\" y=\"64\" width=\"208\" height=\"174\" rx=\"9\" fill=\"#eef5fa\" stroke=\"#1f5f5b\" stroke-width=\"2.8\"/><rect x=\"14\" y=\"64\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#e8eff5\"/><text x=\"26\" y=\"83\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">Option 1<\/text><text x=\"26\" y=\"108\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">Send the 6-digit code<\/text><text x=\"26\" y=\"125\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">quickly before the 2-minute<\/text><text x=\"26\" y=\"142\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">timer runs out, then change<\/text><text x=\"26\" y=\"159\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">avatar.<\/text><rect x=\"236\" y=\"64\" width=\"208\" height=\"174\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"1.9\"/><rect x=\"236\" y=\"64\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#e8eff5\"/><text x=\"248\" y=\"83\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">Option 2<\/text><text x=\"248\" y=\"108\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">Refuse to send the code,<\/text><text x=\"248\" y=\"125\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">keep logins private, block<\/text><text x=\"248\" y=\"142\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">and report @WinGear_24.<\/text><rect x=\"458\" y=\"64\" width=\"208\" height=\"174\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"1.9\"/><rect x=\"458\" y=\"64\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#e8eff5\"/><text x=\"470\" y=\"83\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">Option 3<\/text><text x=\"470\" y=\"108\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">Reply with half the code<\/text><text x=\"470\" y=\"125\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">first and ask @WinGear_24<\/text><text x=\"470\" y=\"142\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">to post a prize photo.<\/text><rect x=\"14\" y=\"244\" width=\"652\" height=\"22\" rx=\"6\" fill=\"#e8eef3\"/><text x=\"340\" y=\"259\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.2\" font-weight=\"700\" fill=\"#1d2d3d\">Show 1, 2 or 3 fingers (or pass) together on 3-2-1.<\/text><\/svg>"},{"label":"Scan Option 2","note":"Inspect Option 2: protects the account-recovery lock and reports the scam handle.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 275\" role=\"img\" aria-label=\"CASE 5A · USER D VERIFICATION-CODE CHECK\"><title>CASE 5A · USER D VERIFICATION-CODE CHECK<\/title><desc>DM from @WinGear_24: &#x27;You won headphones! Send the 6-digit SMS code just texted to your phone in 2 min!&#x27;<\/desc><defs><linearGradient id=\"hdr-pshe4-chk-1\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#1f5f5b\"/><stop offset=\"100%\" stop-color=\"#1a2938\"/><\/linearGradient><pattern id=\"pat-pshe4-chk-1\" width=\"24\" height=\"24\" patternUnits=\"userSpaceOnUse\"><circle cx=\"2\" cy=\"2\" r=\"1\" fill=\"#d9e0e6\" opacity=\"0.55\"/><\/pattern><\/defs><rect x=\"0\" y=\"0\" width=\"680\" height=\"275\" rx=\"11\" fill=\"#f7f5ef\"/><rect x=\"14\" y=\"12\" width=\"652\" height=\"42\" rx=\"8\" fill=\"url(#hdr-pshe4-chk-1)\"/><text x=\"26\" y=\"30\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13.4\" font-weight=\"800\" fill=\"#f6dfa4\">CASE 5A · USER D VERIFICATION-CODE CHECK<\/text><text x=\"26\" y=\"46\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.2\" fill=\"#e6eff5\">DM from @WinGear_24: &#x27;You won headphones! Send the 6-digit SMS code just texted to your phone in 2 min!&#x27;<\/text><rect x=\"14\" y=\"64\" width=\"208\" height=\"174\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"1.9\"/><rect x=\"14\" y=\"64\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#e8eff5\"/><text x=\"26\" y=\"83\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">Option 1<\/text><text x=\"26\" y=\"108\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">Send the 6-digit code<\/text><text x=\"26\" y=\"125\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">quickly before the 2-minute<\/text><text x=\"26\" y=\"142\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">timer runs out, then change<\/text><text x=\"26\" y=\"159\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">avatar.<\/text><rect x=\"236\" y=\"64\" width=\"208\" height=\"174\" rx=\"9\" fill=\"#eef5fa\" stroke=\"#1f5f5b\" stroke-width=\"2.8\"/><rect x=\"236\" y=\"64\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#e8eff5\"/><text x=\"248\" y=\"83\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">Option 2<\/text><text x=\"248\" y=\"108\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">Refuse to send the code,<\/text><text x=\"248\" y=\"125\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">keep logins private, block<\/text><text x=\"248\" y=\"142\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">and report @WinGear_24.<\/text><rect x=\"458\" y=\"64\" width=\"208\" height=\"174\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"1.9\"/><rect x=\"458\" y=\"64\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#e8eff5\"/><text x=\"470\" y=\"83\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">Option 3<\/text><text x=\"470\" y=\"108\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">Reply with half the code<\/text><text x=\"470\" y=\"125\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">first and ask @WinGear_24<\/text><text x=\"470\" y=\"142\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">to post a prize photo.<\/text><rect x=\"14\" y=\"244\" width=\"652\" height=\"22\" rx=\"6\" fill=\"#e8eef3\"/><text x=\"340\" y=\"259\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.2\" font-weight=\"700\" fill=\"#1d2d3d\">Show 1, 2 or 3 fingers (or pass) together on 3-2-1.<\/text><\/svg>"},{"label":"Scan Option 3","note":"Inspect Option 3: check why engaging with phishing handles keeps your number targeted.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 275\" role=\"img\" aria-label=\"CASE 5A · USER D VERIFICATION-CODE CHECK\"><title>CASE 5A · USER D VERIFICATION-CODE CHECK<\/title><desc>DM from @WinGear_24: &#x27;You won headphones! Send the 6-digit SMS code just texted to your phone in 2 min!&#x27;<\/desc><defs><linearGradient id=\"hdr-pshe4-chk-2\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#1f5f5b\"/><stop offset=\"100%\" stop-color=\"#1a2938\"/><\/linearGradient><pattern id=\"pat-pshe4-chk-2\" width=\"24\" height=\"24\" patternUnits=\"userSpaceOnUse\"><circle cx=\"2\" cy=\"2\" r=\"1\" fill=\"#d9e0e6\" opacity=\"0.55\"/><\/pattern><\/defs><rect x=\"0\" y=\"0\" width=\"680\" height=\"275\" rx=\"11\" fill=\"#f7f5ef\"/><rect x=\"14\" y=\"12\" width=\"652\" height=\"42\" rx=\"8\" fill=\"url(#hdr-pshe4-chk-2)\"/><text x=\"26\" y=\"30\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13.4\" font-weight=\"800\" fill=\"#f6dfa4\">CASE 5A · USER D VERIFICATION-CODE CHECK<\/text><text x=\"26\" y=\"46\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.2\" fill=\"#e6eff5\">DM from @WinGear_24: &#x27;You won headphones! Send the 6-digit SMS code just texted to your phone in 2 min!&#x27;<\/text><rect x=\"14\" y=\"64\" width=\"208\" height=\"174\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"1.9\"/><rect x=\"14\" y=\"64\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#e8eff5\"/><text x=\"26\" y=\"83\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">Option 1<\/text><text x=\"26\" y=\"108\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">Send the 6-digit code<\/text><text x=\"26\" y=\"125\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">quickly before the 2-minute<\/text><text x=\"26\" y=\"142\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">timer runs out, then change<\/text><text x=\"26\" y=\"159\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">avatar.<\/text><rect x=\"236\" y=\"64\" width=\"208\" height=\"174\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"1.9\"/><rect x=\"236\" y=\"64\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#e8eff5\"/><text x=\"248\" y=\"83\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">Option 2<\/text><text x=\"248\" y=\"108\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">Refuse to send the code,<\/text><text x=\"248\" y=\"125\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">keep logins private, block<\/text><text x=\"248\" y=\"142\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">and report @WinGear_24.<\/text><rect x=\"458\" y=\"64\" width=\"208\" height=\"174\" rx=\"9\" fill=\"#eef5fa\" stroke=\"#1f5f5b\" stroke-width=\"2.8\"/><rect x=\"458\" y=\"64\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#e8eff5\"/><text x=\"470\" y=\"83\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">Option 3<\/text><text x=\"470\" y=\"108\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">Reply with half the code<\/text><text x=\"470\" y=\"125\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">first and ask @WinGear_24<\/text><text x=\"470\" y=\"142\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#22313f\">to post a prize photo.<\/text><rect x=\"14\" y=\"244\" width=\"652\" height=\"22\" rx=\"6\" fill=\"#e8eef3\"/><text x=\"340\" y=\"259\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.2\" font-weight=\"700\" fill=\"#1d2d3d\">Show 1, 2 or 3 fingers (or pass) together on 3-2-1.<\/text><\/svg>"}],"deskRef":{"words":[["Digital footprint","The lasting trail of posts, photos, comments and location data linked to a user online."],["Passive footprint","Background data such as automatic GPS map pins or visible street plates attached to uploads."],["Permanence","How screenshots, forwards and caches keep online content circulating even after the original is deleted."],["Phishing hook","A fake prize, voucher or alert designed to trick users into handing over passwords or 6-digit codes."],["Verification code","A private one-time 6-digit lock code sent to your device; never share it with any caller or DM."],["Unverified handle","An online account whose real-world identity is unproven regardless of its avatar or bio."],["Secrecy red flag","Any online request to move to private chat and hide communication from trusted adults."]],"sources":["App A Card A · Entry 4 (Craft Glider Photo): Visibility: Approved offline friends only (14 classmates). Content: Close-up of a balsa glider wing on plain card; GPS location tag switched OFF; zero faces, badges or room signs.","App A Card B · Entry 1 (Front-Door Video): Visibility: Public. Content: 12-second clip filmed on the front step showing door number '18', a clear street name on the sign, and User C's Thistlefen blazer badge at 08:12.","App A Card C · Entry 3 (Typed Reply Box): Status: Typed in public reply box (not yet sent). Text: 'Everyone knows Classmate R cheated in Room 4, worst person in our year!'","App A Card D · Entry 2 (@FastDrop_99 Message): Sender: Unknown account @FastDrop_99 (no mutual offline friends). Message: 'Saw your clip! Switch to private video link now for a gift code, keep this between us and tell no adults.'"],"analogy":"Posting on a public feed with GPS on is like pinning your name, school badge and daily walking map onto a town-centre noticeboard with a photocopier beside it: taking the sheet down at 09:05 does not recall copies already printed."},"nextStep":{"feedback":[{"label":"Row 1 · Entry 1 clues incomplete","look":"Audit says 'Entry 1 is risky' without naming the three visible clues in the clip.","next":"Open Source 1 and list the door number and street name, the Thistlefen blazer badge, and the 08:12 departure time.","edit":"Add 'Entry 1 leaks the house number and street name, school blazer crest, and 08:12 travel time.'","fresh":"A public photo shows a school tie beside a wheelie bin marked with a house number and street name. Name both leaks.","expected":"Home address (house number and street name) and school identity from the tie pattern."},{"label":"Row 2 · Entry 2 secrecy missed","look":"Box 2 mentions the gift code in Entry 2 but misses 'private video' and 'tell no adults'.","next":"Quote 'switch to private video' and 'tell no adults' from Source 2 to show why Entry 2 is an urgent safeguarding threat.","edit":"Add '@FastDrop_99 pushes private video and demands telling no adults, requiring same-day adult reporting.'","fresh":"Why is an unknown online user saying 'keep this secret from parents and teachers' an immediate stop signal?","expected":"Safe contacts never ask young people to hide messages from protective adults; secrecy is used to isolate targets."},{"label":"Row 3 · Blocked without adult report","look":"Box 3 blocks @FastDrop_99 in the app but forgets telling a trusted family adult or safeguarding lead.","next":"Pair technical blocking/reporting with showing the saved message to a trusted adult or school safeguarding lead today.","edit":"Add 'Show the DM to a trusted family adult or school safeguarding lead today as well as blocking/reporting.'","fresh":"Why tell a trusted adult as well as tapping 'Block' when an unknown account asks for private video?","expected":"Trusted adults and safeguarding staff can make formal protective reports and ensure the user is safe offline too."},{"label":"Row 4 · Entry 4 benchmark omitted","look":"Audit lists problems in E1–E3 without explaining why Entry 4 is safe.","next":"Cite Entry 4's three safe features: approved offline friends only, GPS tag OFF, and plain background.","edit":"Add 'Entry 4 is safe: friends-only audience, GPS OFF, and zero personal or location clues.'","fresh":"Give two settings from Entry 4 that make sharing a hobby drawing low-risk.","expected":"Friends-only visibility (known offline peers) and GPS location tags switched OFF."}],"plus":{"before":"Entry 3 (the angry comment naming Classmate R) is still unsent in User C's draft box.","after":"Suppose User C had already tapped 'Post' on Entry 3 ten minutes ago on a public thread, and two viewers took screenshots.","question":"Compare the footprint outcome Before vs After: what should User C still do immediately After, and what lesson does the gap prove?","expected":"After posting, User C should still delete Entry 3 immediately, apologise via pastoral staff rather than arguing online, and accept that screenshots cannot be recalled, proving a 10-second pause before posting prevents permanent traces."}}}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"PSHE_GROW_S1_W04","title":"Staying Safe Online: Risks & My Digital Footprint","world":"Thistlefen Youth Hub · Digital Footprint Lab","subject":"PSHE & Citizenship","pathway":"TRACK","slot":"Date: ____ · Next","lo":"Audit digital-footprint leaks and online contact or scam risks in fictional cases, and conclude safe privacy actions.","sc":["I can spot identity clues and three signs of risky contact.","I can change the post and settings and ask for help privately."],"rule":"Scan what the post reveals → Check permanence & audience → Spot contact or scam hooks → Lock privacy & pause","ruleActive":{"0":[0],"1":[0,1],"2":[0,1,2,3],"3":[1,2],"4":[1,2,3],"5":[0,1,2,3],"6":[2],"7":[2,3]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 275\" role=\"img\" aria-label=\"CASE 2 · USER B&#x27;S APP B PROFILE SCAN\"><title>CASE 2 · USER B&#x27;S APP B PROFILE SCAN<\/title><desc>Three open details sitting on User B&#x27;s public header<\/desc><defs><linearGradient id=\"hdr-pshe4-ido0\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#1f5f5b\"/><stop offset=\"100%\" stop-color=\"#1a2938\"/><\/linearGradient><pattern id=\"pat-pshe4-ido0\" width=\"24\" height=\"24\" patternUnits=\"userSpaceOnUse\"><circle cx=\"2\" cy=\"2\" r=\"1\" fill=\"#d9e0e6\" opacity=\"0.55\"/><\/pattern><\/defs><rect x=\"0\" y=\"0\" width=\"680\" height=\"275\" rx=\"11\" fill=\"#f7f5ef\"/><rect x=\"6\" y=\"6\" width=\"668\" height=\"263\" rx=\"9\" fill=\"url(#pat-pshe4-ido0)\" stroke=\"#d2d8de\" stroke-width=\"1.2\"/><rect x=\"14\" y=\"12\" width=\"652\" height=\"44\" rx=\"8\" fill=\"url(#hdr-pshe4-ido0)\"/><text x=\"26\" y=\"31\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13.5\" font-weight=\"800\" fill=\"#f6dfa4\">CASE 2 · USER B&#x27;S APP B PROFILE SCAN<\/text><text x=\"26\" y=\"48\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#e6eff5\">Three open details sitting on User B&#x27;s public header<\/text><circle cx=\"638\" cy=\"34\" r=\"11\" fill=\"none\" stroke=\"#f6dfa4\" stroke-width=\"1.8\"/><path d=\"M633 34h10M638 29v10\" stroke=\"#f6dfa4\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><rect x=\"14\" y=\"66\" width=\"208\" height=\"172\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"2\"/><rect x=\"14\" y=\"66\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#edf2f6\"/><g transform=\"translate(24,71)\"><rect x=\"0\" y=\"0\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#e5f0f5\" stroke=\"#1c566b\" stroke-width=\"1.6\"/><path d=\"M4 9h10M9 4v10\" stroke=\"#1c566b\" stroke-width=\"1.6\"/><\/g><text x=\"48\" y=\"85\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">Public Bio<\/text><text x=\"26\" y=\"110\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">Full name, exact birth<\/text><text x=\"26\" y=\"126\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">date, school year group and<\/text><text x=\"26\" y=\"142\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">&#x27;catch the 15:20 #44 bus<\/text><text x=\"26\" y=\"158\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">daily&#x27;.<\/text><rect x=\"24\" y=\"206\" width=\"188\" height=\"22\" rx=\"5\" fill=\"#f1f5f8\" stroke=\"#c8d3dc\"/><text x=\"118\" y=\"221\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1f5f5b\">Identity + routine<\/text><rect x=\"236\" y=\"66\" width=\"208\" height=\"172\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"2\"/><rect x=\"236\" y=\"66\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#edf2f6\"/><g transform=\"translate(246,71)\"><circle cx=\"9\" cy=\"9\" r=\"9\" fill=\"#eaf5ee\" stroke=\"#1b6e49\" stroke-width=\"1.6\"/><path d=\"M5 9l3 3 5-6\" fill=\"none\" stroke=\"#1b6e49\" stroke-width=\"1.7\"/><\/g><text x=\"270\" y=\"85\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">Live Map Pin<\/text><text x=\"248\" y=\"110\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">Automatic street-corner<\/text><text x=\"248\" y=\"126\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">location tag attached to<\/text><text x=\"248\" y=\"142\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">every skate photo.<\/text><rect x=\"246\" y=\"206\" width=\"188\" height=\"22\" rx=\"5\" fill=\"#f1f5f8\" stroke=\"#c8d3dc\"/><text x=\"340\" y=\"221\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1f5f5b\">Live GPS leak<\/text><rect x=\"458\" y=\"66\" width=\"208\" height=\"172\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"2\"/><rect x=\"458\" y=\"66\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#edf2f6\"/><g transform=\"translate(468,71)\"><polygon points=\"9,1 17,16 1,16\" fill=\"#fef4e2\" stroke=\"#9c5a12\" stroke-width=\"1.6\"/><\/g><text x=\"492\" y=\"85\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">Friend List<\/text><text x=\"470\" y=\"110\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">Accepts every unknown<\/text><text x=\"470\" y=\"126\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">follow request to boost<\/text><text x=\"470\" y=\"142\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">follower count.<\/text><rect x=\"468\" y=\"206\" width=\"188\" height=\"22\" rx=\"5\" fill=\"#f1f5f8\" stroke=\"#c8d3dc\"/><text x=\"562\" y=\"221\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1f5f5b\">Unvetted audience<\/text><rect x=\"14\" y=\"244\" width=\"652\" height=\"22\" rx=\"6\" fill=\"#e8eef3\"/><text x=\"340\" y=\"259\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.2\" font-weight=\"700\" fill=\"#1d2d3d\">Rule Step 1: list every clue an unknown viewer could combine.<\/text><\/svg>","title":"Step 1 · Scan Profile & Background Clues","caption":"User B's App B bio lists full birth year, local bus route and live map pin.","rsteps":[0]},{"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 275\" role=\"img\" aria-label=\"GENUINE NOTICE VS PHISHING ACCOUNT HIJACK\"><title>GENUINE NOTICE VS PHISHING ACCOUNT HIJACK<\/title><desc>How @PrizeVault_7 tries to hijack User B&#x27;s ChatterGrid login<\/desc><defs><linearGradient id=\"hdr-pshe4-ido1\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#1f5f5b\"/><stop offset=\"100%\" stop-color=\"#1a2938\"/><\/linearGradient><pattern id=\"pat-pshe4-ido1\" width=\"24\" height=\"24\" patternUnits=\"userSpaceOnUse\"><circle cx=\"2\" cy=\"2\" r=\"1\" fill=\"#d9e0e6\" opacity=\"0.55\"/><\/pattern><\/defs><rect x=\"0\" y=\"0\" width=\"680\" height=\"275\" rx=\"11\" fill=\"#f7f5ef\"/><rect x=\"6\" y=\"6\" width=\"668\" height=\"263\" rx=\"9\" fill=\"url(#pat-pshe4-ido1)\" stroke=\"#d2d8de\" stroke-width=\"1.2\"/><rect x=\"14\" y=\"12\" width=\"652\" height=\"44\" rx=\"8\" fill=\"url(#hdr-pshe4-ido1)\"/><text x=\"26\" y=\"31\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13.5\" font-weight=\"800\" fill=\"#f6dfa4\">GENUINE NOTICE VS PHISHING ACCOUNT HIJACK<\/text><text x=\"26\" y=\"48\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#e6eff5\">How @PrizeVault_7 tries to hijack User B&#x27;s ChatterGrid login<\/text><rect x=\"14\" y=\"66\" width=\"312\" height=\"172\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"2\"/><rect x=\"14\" y=\"66\" width=\"312\" height=\"30\" rx=\"9\" fill=\"#edf2f6\"/><circle cx=\"32\" cy=\"81\" r=\"6\" fill=\"#1f5f5b\"/><text x=\"46\" y=\"86\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.4\" font-weight=\"800\" fill=\"#16222d\">What @PrizeVault_7 Claims<\/text><text x=\"28\" y=\"114\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">• &#x27;You won 5,000 bonus tokens! Claim in 3<\/text><text x=\"28\" y=\"131\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">minutes!&#x27;<\/text><text x=\"28\" y=\"148\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">• &#x27;We just texted a 6-digit prize code to<\/text><text x=\"28\" y=\"165\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">your phone.&#x27;<\/text><text x=\"28\" y=\"182\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">• &#x27;Reply with that 6-digit number right<\/text><text x=\"28\" y=\"199\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">now to unlock.&#x27;<\/text><rect x=\"354\" y=\"66\" width=\"312\" height=\"172\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"2\"/><rect x=\"354\" y=\"66\" width=\"312\" height=\"30\" rx=\"9\" fill=\"#edf2f6\"/><circle cx=\"372\" cy=\"81\" r=\"6\" fill=\"#2b4d70\"/><text x=\"386\" y=\"86\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.4\" font-weight=\"800\" fill=\"#16222d\">What Is Really Happening<\/text><text x=\"368\" y=\"114\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">• Scammer typed User B&#x27;s handle into<\/text><text x=\"368\" y=\"131\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">&#x27;Forgot Password&#x27;.<\/text><text x=\"368\" y=\"148\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">• The 6-digit SMS is User B&#x27;s own<\/text><text x=\"368\" y=\"165\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">account-recovery lock!<\/text><text x=\"368\" y=\"182\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">• Sending it lets the scammer lock User B<\/text><text x=\"368\" y=\"199\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#203040\">out and message friends.<\/text><circle cx=\"340\" cy=\"152\" r=\"15\" fill=\"#1a2938\" stroke=\"#f6dfa4\" stroke-width=\"1.8\"/><text x=\"340\" y=\"156\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"10.5\" font-weight=\"800\" fill=\"#f6dfa4\">VS<\/text><rect x=\"14\" y=\"244\" width=\"652\" height=\"22\" rx=\"6\" fill=\"#e8eef3\"/><text x=\"340\" y=\"259\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.2\" font-weight=\"700\" fill=\"#1d2d3d\">Never share a 6-digit login or recovery code with anyone.<\/text><\/svg>","title":"Step 2 · Spot the Verification-Code Phishing Hook","caption":"Unknown account @PrizeVault_7 messages User B offering free tokens for a 6-digit SMS code.","rsteps":[2]},{"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 680 275\" role=\"img\" aria-label=\"FUTURE FOOTPRINT PAUSE TEST (USER B)\"><title>FUTURE FOOTPRINT PAUSE TEST (USER B)<\/title><desc>Three questions before tapping 'Post' on a heated comment<\/desc><defs><lineargradient id=\"hdr-pshe4-ido2\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#1f5f5b\"><\/stop><stop offset=\"100%\" stop-color=\"#1a2938\"><\/stop><\/lineargradient><pattern id=\"pat-pshe4-ido2\" width=\"24\" height=\"24\" patternunits=\"userSpaceOnUse\"><circle cx=\"2\" cy=\"2\" r=\"1\" fill=\"#d9e0e6\" opacity=\"0.55\"><\/circle><\/pattern><\/defs><rect x=\"0\" y=\"0\" width=\"680\" height=\"275\" rx=\"11\" fill=\"#f7f5ef\"><\/rect><rect x=\"6\" y=\"6\" width=\"668\" height=\"263\" rx=\"9\" fill=\"url(#pat-pshe4-ido2)\" stroke=\"#d2d8de\" stroke-width=\"1.2\"><\/rect><rect x=\"14\" y=\"12\" width=\"652\" height=\"44\" rx=\"8\" fill=\"url(#hdr-pshe4-ido2)\"><\/rect><text x=\"26\" y=\"31\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13.5\" font-weight=\"800\" fill=\"#f6dfa4\">FUTURE FOOTPRINT PAUSE TEST (USER B)<\/text><text x=\"26\" y=\"48\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.3\" fill=\"#e6eff5\">Three questions before tapping 'Post' on a heated comment<\/text><circle cx=\"638\" cy=\"34\" r=\"11\" fill=\"none\" stroke=\"#f6dfa4\" stroke-width=\"1.8\"><\/circle><path d=\"M633 34h10M638 29v10\" stroke=\"#f6dfa4\" stroke-width=\"1.8\" stroke-linecap=\"round\"><\/path><rect x=\"14\" y=\"66\" width=\"208\" height=\"172\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"2\"><\/rect><rect x=\"14\" y=\"66\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#edf2f6\"><\/rect><g transform=\"translate(24,71)\"><rect x=\"0\" y=\"0\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#e5f0f5\" stroke=\"#1c566b\" stroke-width=\"1.6\"><\/rect><path d=\"M4 9h10M9 4v10\" stroke=\"#1c566b\" stroke-width=\"1.6\"><\/path><\/g><text x=\"48\" y=\"85\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">1 · Screenshot Test<\/text><text x=\"26\" y=\"110\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">I picture a future reader.<\/text><text x=\"26\" y=\"126\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">A tutor or relative may<\/text><text x=\"26\" y=\"142\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">see this screenshot<\/text><text x=\"26\" y=\"158\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">next year.<\/text><rect x=\"24\" y=\"206\" width=\"188\" height=\"22\" rx=\"5\" fill=\"#f1f5f8\" stroke=\"#c8d3dc\"><\/rect><text x=\"118\" y=\"221\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1f5f5b\">No to pause<\/text><rect x=\"236\" y=\"66\" width=\"208\" height=\"172\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"2\"><\/rect><rect x=\"236\" y=\"66\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#edf2f6\"><\/rect><g transform=\"translate(246,71)\"><circle cx=\"9\" cy=\"9\" r=\"9\" fill=\"#eaf5ee\" stroke=\"#1b6e49\" stroke-width=\"1.6\"><\/circle><path d=\"M5 9l3 3 5-6\" fill=\"none\" stroke=\"#1b6e49\" stroke-width=\"1.7\"><\/path><\/g><text x=\"270\" y=\"85\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">2 · Escalation Test<\/text><text x=\"248\" y=\"110\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">An insult can escalate<\/text><text x=\"248\" y=\"126\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">the disagreement and<\/text><text x=\"248\" y=\"142\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">invite more replies.<\/text><rect x=\"246\" y=\"206\" width=\"188\" height=\"22\" rx=\"5\" fill=\"#f1f5f8\" stroke=\"#c8d3dc\"><\/rect><text x=\"340\" y=\"221\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1f5f5b\">Escalates<\/text><rect x=\"458\" y=\"66\" width=\"208\" height=\"172\" rx=\"9\" fill=\"#ffffff\" stroke=\"#8a96a3\" stroke-width=\"2\"><\/rect><rect x=\"458\" y=\"66\" width=\"208\" height=\"28\" rx=\"9\" fill=\"#edf2f6\"><\/rect><g transform=\"translate(468,71)\"><polygon points=\"9,1 17,16 1,16\" fill=\"#fef4e2\" stroke=\"#9c5a12\" stroke-width=\"1.6\"><\/polygon><\/g><text x=\"492\" y=\"85\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"12.2\" font-weight=\"800\" fill=\"#16222d\">3 · Clean Swap<\/text><text x=\"470\" y=\"110\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">Save nothing, close the app<\/text><text x=\"470\" y=\"126\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">for 15 minutes, and keep<\/text><text x=\"470\" y=\"142\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.4\" fill=\"#22313f\">hobby posts positive.<\/text><rect x=\"468\" y=\"206\" width=\"188\" height=\"22\" rx=\"5\" fill=\"#f1f5f8\" stroke=\"#c8d3dc\"><\/rect><text x=\"562\" y=\"221\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1f5f5b\">Protects footprint<\/text><rect x=\"14\" y=\"244\" width=\"652\" height=\"22\" rx=\"6\" fill=\"#e8eef3\"><\/rect><text x=\"340\" y=\"259\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"11.2\" font-weight=\"700\" fill=\"#1d2d3d\">A 15-minute offline pause protects years of digital reputation.<\/text><\/svg>","title":"Step 3 · Future Footprint & Permanence Test","caption":"User B drafts a heated insult caption after losing a match.","rsteps":[1,3]},{"svg":"<svg viewBox=\"0 0 984 267\" role=\"img\" aria-label=\"Worked example · The three moves\"><rect width=\"100%\" height=\"100%\" fill=\"#f4f8fa\"/><path d=\"M0 0H984V55H0Z\" fill=\"#123b4d\"/><text x=\"492\" y=\"37\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"27\" font-weight=\"700\" fill=\"#ffffff\">Worked example · The three moves<\/text><rect x=\"16\" y=\"70\" width=\"306\" height=\"182\" rx=\"13\" fill=\"#ffffff\" stroke=\"#aac7ca\" stroke-width=\"1.4\"/><text x=\"169\" y=\"99\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0a675d\">1<\/text><text x=\"169\" y=\"165\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">Step 1 · Scan<\/text><text x=\"169\" y=\"206\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">Leaks<\/text><rect x=\"338\" y=\"70\" width=\"306\" height=\"182\" rx=\"13\" fill=\"#ffffff\" stroke=\"#aac7ca\" stroke-width=\"1.4\"/><text x=\"491\" y=\"99\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0a675d\">2<\/text><text x=\"491\" y=\"165\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">Step 2 · Spot<\/text><text x=\"491\" y=\"206\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">Scam Hook<\/text><rect x=\"660\" y=\"70\" width=\"306\" height=\"182\" rx=\"13\" fill=\"#ffffff\" stroke=\"#aac7ca\" stroke-width=\"1.4\"/><text x=\"813\" y=\"99\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0a675d\">3<\/text><text x=\"813\" y=\"145\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">Step 3 ·<\/text><text x=\"813\" y=\"186\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">Reputation<\/text><text x=\"813\" y=\"227\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">Check<\/text><\/svg>","title":"Applying the method","caption":"Follow the three moves in order. Watch how I check the result.","rsteps":[2,3]}],"deskRef":{"words":[["Digital footprint","The lasting trail of posts, photos, comments and location data linked to a user online."],["Passive footprint","Background data such as automatic GPS map pins or visible street plates attached to uploads."],["Permanence","How screenshots, forwards and caches keep online content circulating even after the original is deleted."],["Phishing hook","A fake prize, voucher or alert designed to trick users into handing over passwords or 6-digit codes."],["Verification code","A private one-time 6-digit lock code sent to your device; never share it with any caller or DM."],["Unverified handle","An online account whose real-world identity is unproven regardless of its avatar or bio."],["Secrecy red flag","Any online request to move to private chat and hide communication from trusted adults."]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"Posting on a public feed with GPS on is like pinning your name, school badge and daily walking map onto a town-centre noticeboard with a photocopier beside it: taking the sheet down at 09:05 does not recall copies already printed."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["Audit all four footprint entries","Rank and explain the highest risk","Conclude settings and protective actions"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -1028,7 +830,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1094,48 +896,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1165,39 +925,11 @@ document.addEventListener('click', e => {
   }
 });
 
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
-
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -1224,77 +956,8 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
-});
-
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
 });
 
 // ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
@@ -1365,96 +1028,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Respond in the same colour, on the same page, or in your usual mode.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1467,71 +1098,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function(){
-  const mapCode = {"P1": "A", "P2": "B", "P3": "C"};
-  const stampText = {"P1": "✓ POST X SAFER", "P2": "✓ PHISHING CAUGHT", "P3": "✓ ACTION Y CLEAN"};
-  const stampCol = {"P1": "#1b6e49", "P2": "#1b6e49", "P3": "#1b6e49"};
-  const stampBg = {"P1": "#e6f5ed", "P2": "#e6f5ed", "P3": "#e6f5ed"};
-  window.__aaaOnWeDoSolve = function(g, idx, optIdx, item){
-    if (g === 'wd1'){
-      const k = mapCode[item.code];
-      const st = document.getElementById('pshe4-st-' + k);
-      const bx = document.getElementById('pshe4-box-' + k);
-      if (st){ st.textContent = stampText[item.code]; st.setAttribute('fill', stampCol[item.code]); }
-      if (bx){ bx.setAttribute('fill', stampBg[item.code]); bx.setAttribute('stroke', stampCol[item.code]); }
-    }
-    if (g === 'wd2'){
-      const r = document.getElementById('pshe4-rep-' + idx);
-      const t = document.getElementById('pshe4-rep-txt-' + idx);
-      if (r){ r.setAttribute('fill', '#e6f5ed'); r.setAttribute('stroke', '#1b6e49'); }
-      if (t && item.fixed_line){ t.textContent = '✓ ' + item.fixed_line; t.setAttribute('fill', '#135236'); }
-      else if (t && idx === 2){ t.textContent = "✓ Profile images and bios take seconds to fake or copy, so unknown accounts stay unverified strangers."; t.setAttribute('fill', '#135236'); }
-    }
-  };
-  window.__aaaOnFix = function(g, idx, item){
-    if (g === 'wd2'){
-      const r = document.getElementById('pshe4-rep-' + idx);
-      const t = document.getElementById('pshe4-rep-txt-' + idx);
-      if (r){ r.setAttribute('fill', '#e6f5ed'); r.setAttribute('stroke', '#1b6e49'); }
-      if (t && item.fixed_line){ t.textContent = '✓ ' + item.fixed_line; t.setAttribute('fill', '#135236'); }
-    }
-  };
-  window.__aaaOnReset = function(){
-    ['A','B','C'].forEach(function(k){
-      const st = document.getElementById('pshe4-st-' + k);
-      const bx = document.getElementById('pshe4-box-' + k);
-      if (st){ st.textContent = 'Pending check…'; st.setAttribute('fill', '#485866'); }
-      if (bx){ bx.setAttribute('fill', '#ffffff'); bx.setAttribute('stroke', '#8a96a3'); }
-    });
-    const orig = [["#fdeceb", "#a5352e", "'Accept unknown follow requests if their profile picture shows a local sports badge.'"], ["#fef4e2", "#9c5a12", "'Keep live map pins switched ON so anyone can see which park bench you visit.'"], ["#e7eff6", "#1d566e", "Why can a stranger's profile photo or bio age never prove who is really behind the screen?"]];
-    orig.forEach(function(o, i){
-      const r = document.getElementById('pshe4-rep-' + i);
-      const t = document.getElementById('pshe4-rep-txt-' + i);
-      if (r){ r.setAttribute('fill', o[0]); r.setAttribute('stroke', o[1]); }
-      if (t){ t.textContent = o[2]; t.setAttribute('fill', '#16222d'); }
-    });
-  };
-})();
-</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1566,7 +1136,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1683,185 +1253,4 @@ setInterval(pace, 15000);
 stageChanged();
 window.addEventListener('load', function(){ later(); });
 })();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
-})();
-
-(function(){
- const $=k=>document.getElementById(k);
- const all=s=>Array.from(document.querySelectorAll(s));
- const startArt=$('chkSvg').innerHTML,startNote=$('chkScanNote').textContent;
- $('useMore').addEventListener('click',()=>{
-   if(!$('extraHinge').hidden)$('extraHinge').scrollIntoView({block:'start'});
- });
- function mirror(cb,n){
-   let top=document.querySelector('#loDrawer [data-sc="'+n+'"]');
-   if(top.checked!==cb.checked){top.checked=cb.checked;top.dispatchEvent(new Event('change'));}
-   all('.privateTick[data-tick="'+n+'"]').forEach(x=>{x.checked=cb.checked});
- }
- all('.privateTick').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.tick)));
- all('#loDrawer [data-sc]').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.sc)));
- $('clearAll').addEventListener('click',()=>{
-   $('chkSvg').innerHTML=startArt;$('chkScanNote').textContent=startNote;
-   all('.chk-scan-btn, .wd-clue-btn, #arrClueBtn, #arrPlusBtn, #idoAnalogyBtn, #idoPenBtn, #wd1PenBtn, #parToggleBtn').forEach(x=>x.classList.remove('on'));
-   all('details').forEach(d=>d.open=false);
-   all('.catch-card').forEach(c=>{const b=c.querySelector('.tkaf-open');if(b){b.textContent='Open';c.classList.add('tkaf-shut')}});
-   $('parRevBtn').textContent='Reveal parallel check';
-   $('useMore').setAttribute('aria-expanded','false');
-   all('.source,.card').forEach(n=>n.scrollTop=0);
- });
-})();
-</script><dialog class="noprint" id="minute" aria-labelledby="mqask" data-mode="do" data-detail="What would the fictional owner need to take out of the picture?">
-<div class="mqback"><strong><small>First minute</small><span>Staying Safe Online: Risks &amp; My Digital Footprint</span></strong><button type="button" id="mqclose">Open board →</button></div>
-<div class="mqbody">
-<div class="mqleft"><svg viewBox="0 0 230 164" aria-hidden="true" stroke="#153c4b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="114" cy="146" rx="94" ry="9" fill="#bddccd" stroke="none"/><path fill="#fffdf3" d="M48 23h105q16 0 16 15v43q0 15-15 15H90l-30 22 3-22H48q-17 0-17-16V39q0-16 17-16z"/><path fill="#ffcb69" d="M119 75h64q17 0 17 16v28q0 14-15 14h-8l3 18-28-18h-29q-18 0-18-16V91q0-16 14-16z"/><path d="M54 48h87M54 65h38M126 97h52M126 113h31" fill="none"/></svg><small>PSHE · Week 4</small><strong>Keep it fictional</strong><p>Use the example. You can pass or work quietly.</p></div>
-<div class="mqwork"><div class="mqkind">Try it in your book</div><h2 tabindex="-1" autofocus id="mqask">A shared photo shows a name badge and a timetable.</h2>
-<div class="mqoptions"><div class="mqstep"><span class="mqletter">1</span><span>Sketch the two areas that need checking before sharing.</span></div><div class="mqstep"><span class="mqletter">2</span><span>Point out one clue a viewer could piece together.</span></div></div>
-<p hidden class="mqhint" id="mqhint">Small details can combine to reveal more than the caption.</p><p role="status" aria-live="polite" class="mqfeed" id="mqfeed" hidden></p>
-<div class="mqcontrols"><button type="button" id="mqclue" aria-expanded="false" aria-controls="mqhint">Clue</button><button type="button" id="mqundo" hidden>Undo</button><button type="button" id="mqagain" hidden>Start again</button><button type="button" class="mqnext" id="mqnext">Check my idea</button></div>
-</div></div></dialog>
-<script>(function () {
-'use strict';
-const el = id => document.getElementById(id);
-const dialog = el('minute');
-if (!dialog || typeof dialog.showModal !== 'function') {
-  el('mstart').hidden=true;
-  el('mtools').hidden=true;
-  el('mqbar').classList.remove('mcollapsed');
-  return;
-}
-const mode = dialog.dataset.mode;
-const buttons = Array.from(dialog.querySelectorAll('.mqoption'));
-const feed = el('mqfeed'), hint = el('mqhint'), clue=el('mqclue'), undo=el('mqundo'), next=el('mqnext');
-const again=el('mqagain');
-const selected=[];
-const label = b => b.querySelector('.mqletter');
-const done = dialog.dataset.detail;
-const mark = (b,on) => b.setAttribute('aria-pressed',String(on));
-function reveal(node) {
- if (node.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom-10) node.scrollIntoView({block:'nearest'});
-}
-function say(text, retry){
- feed.hidden=!text;
- feed.dataset.ask=retry?'yes':'no';
- feed.textContent=text;
- if(text)reveal(feed);
-}
-function sequence(){
- buttons.forEach((b)=>{
-   const i=selected.indexOf(b);
-   label(b).textContent= i===-1?'·':String(i+1);
-   mark(b,i!==-1);
-   b.setAttribute('aria-label',(i===-1?'Choose ':('Step '+(i+1)+'. '))+b.lastElementChild.textContent);
- });
- undo.disabled=selected.length===0;
- if(selected.length===buttons.length){
-   const correct=selected.every((b,i)=>Number(b.dataset.slot)===i);
-   if(correct){
-    const focused=document.activeElement;
-    selected.forEach(b=>b.parentElement.append(b));
-    if(buttons.includes(focused))focused.focus({preventScroll:true});
-    say(done);
-   }
-   else {
-    const same = selected.findIndex((b,i)=>Number(b.dataset.slot)!==i);
-    say((same>0?'Keep the first step. Check what comes next. ':'Look again at which step comes first. ')+hint.textContent+' Undo a step or start again.',true);
-   }
- } else { say(''); }
-}
-function toggleClue(on) {
- hint.hidden=!on; clue.setAttribute('aria-expanded',String(on));
- clue.textContent=on?'Hide clue':'Clue';
- if(on)reveal(hint);
-}
-function clear() {
- selected.length=0;
- toggleClue(false);
- if(mode==='order'){buttons.forEach(b=>b.parentElement.append(b));sequence();}
- else { buttons.forEach(b=>mark(b,false)); say(''); }
- if(mode==='do')next.textContent='Check my idea';
-}
-function open(){
- if(dialog.open)return;
- clear();dialog.showModal();dialog.scrollTop=0;
-}
-el('mstart').onclick=open;
-el('mqclose').onclick=()=>dialog.close();
-dialog.addEventListener('close',()=>{clear();});
-dialog.addEventListener('keydown',e=>e.stopPropagation());
-clue.onclick=()=>toggleClue(hint.hidden);
-buttons.forEach(b=>{
- b.onclick=function(){
-   if(mode==='order'){
-    if(selected.includes(b))selected.splice(selected.indexOf(b));
-    else selected.push(b);
-    sequence();
-   } else {
-    buttons.forEach(x=>mark(x,x===b));
-    if(mode==='both' || b.dataset.slot===mode)say(done);
-    else {toggleClue(false);say(hint.textContent+' Take another look.',true);}
-   }
- };
-});
-undo.onclick=()=>{selected.pop();sequence();};
-again.onclick=()=>{clear();buttons[0]?.focus({preventScroll:true});dialog.scrollTop=0;};
-next.onclick=()=>{
- if(mode==='do' && feed.hidden) {say(done);next.textContent='Open board →';reveal(next);return;}
- dialog.close();
-};
-el('mtools').onclick=()=>{
- const off=el('mqbar').classList.toggle('mcollapsed');
- el('mtools').setAttribute('aria-expanded',String(!off));
- el('mtools').textContent=off?'Tools':'Hide tools';
-};
-el('clearAll')?.addEventListener('click',clear);
-if(location.hash==='#first-minute')open();
-})();</script>
-</body></html>
+</script></body></html>

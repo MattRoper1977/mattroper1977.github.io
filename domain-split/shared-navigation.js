@@ -139,6 +139,46 @@
 
   window.MBM_EDU_SEARCH = Object.freeze({ SYNONYMS, fuzzyWordMatch, tokensMatch });
 
+  // On the main teaching page, feature the opening science lesson from each pathway.
+  if (['/main/', '/main/index.html'].includes(location.pathname)) {
+    const section = document.getElementById('pathways');
+    const picks = [
+      ['BUILD', 'SCI_BUILD_S1_W01_P1', 'How fossils form',
+        'Put the stages of fossil formation in order and explain how erosion can uncover a fossil.'],
+      ['GROW', 'SCI_GROW_S1_W01_P1', 'Hardness and conductivity',
+        'Compare scratch marks and lamp readings to find the right material for two different jobs.'],
+      ['LAUNCH', 'SCI_LAUNCH_S1_W01_L1', 'Variation and natural selection',
+        'Use a beetle population to explain how an inherited trait can spread over generations.']
+    ];
+    const cards = picks.map(([key]) => section?.querySelector('[data-pathway-card="' + key + '"]'));
+    if (section && cards.every(Boolean)) {
+      const stamp = 'Spring 1 · Week 1';
+      section.querySelector('.home-flagship-head p span:last-child').textContent = stamp;
+      section.querySelector('#pathways-heading').textContent = 'Spring 1 science';
+      picks.forEach(([, code, title, goal], index) => {
+        const card = cards[index];
+        const path = '/spring-1/' + code + '/';
+        card.querySelector('.home-pathway-week').textContent = stamp;
+        card.querySelector('.home-unit-title').textContent = title;
+        card.querySelector('.home-unit-outcome').textContent = goal;
+        card.querySelector('.home-start-btn').href = path;
+        card.querySelector('.home-pack-label').textContent = 'Lesson materials';
+        const list = card.querySelector('.home-pack-badges');
+        list.replaceChildren();
+        for (const [label, href] of [['Board', path], ['Print cards', path + 'sheets.html'], ['All Spring 1', '/spring-1/']]) {
+          const item = document.createElement('li');
+          item.className = 'home-pack-badge home-format-html';
+          const link = document.createElement('a');
+          link.href = href;
+          link.textContent = label;
+          link.setAttribute('data-sample', 'none');
+          item.append(link);
+          list.append(item);
+        }
+      });
+    }
+  }
+
   // The Lessons hub and subject pages link to the same Site-owned boards.
   if (document.body.classList.contains('mbm-hub-lessons') &&
       ['/Lessons/', '/Lessons/index.html', '/Lessons/subject.html'].includes(location.pathname)) {

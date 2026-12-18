@@ -611,7 +611,40 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 }
 @media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
 @media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
-@media print{#minute,.mtools,.mstart{display:none!important}}</style></head>
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -621,18 +654,16 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <span class="ttl">Carry out our contribution</span>
     <span class="meta">Community project · TRACK · Spring 1 · Week 6</span>
   </div>
-  <button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
   <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
   <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Type on this display">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Public lesson setup and where to find the full notes privately">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -669,166 +700,31 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <button><span>7 · Check</span><small>33–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
 <div id="goalline"><b>Goal</b>Deliver an agreed service or product contribution by confirming who our work helps, carrying out our role safely, checking and improving quality, and keeping prepared work distinct from completed handover.</div>
-<div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>Deliver an agreed service or product contribution by confirming who our work helps, carrying out our role safely, checking and improving quality, and keeping prepared work distinct from completed handover.</span></label><label><input type="checkbox" data-sc="1"><span>I can show my part, the help I used and the check I made.</span></label><label><input type="checkbox" data-sc="2"><span>I can check my fix again and show what still needs handing over.</span></label></div></div>
-<div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board"><span class="rr-tag">Board rule</span><div class="rr-steps"><span class="rr-step" data-rstep="0">Name users (by role) &amp; confirm start</span> → <span class="rr-step" data-rstep="1">Carry out MY part</span> → <span class="rr-step" data-rstep="2">Check quality, redo &amp; re-check</span> → <span class="rr-step" data-rstep="3">Log &#x27;ready for handover&#x27; (not delivered)</span></div></div>
+<div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>I can show my part, the help I used and the check I made.</span></label><label><input type="checkbox" data-sc="2"><span>I can check my fix again and show what still needs handing over.</span></label></div></div>
+<div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board"><span class="rr-tag">Board rule</span><div class="rr-steps"><span class="rr-step" data-rstep="0">Name users (by role) &amp; confirm start</span> → <span class="rr-step" data-rstep="1">Carry out MY part</span> → <span class="rr-step" data-rstep="2">Check quality, redo &amp; re-check</span> → <span class="rr-step" data-rstep="3">Log 'ready for handover' (not delivered)</span></div></div>
 <main class="deck">
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive: Bring our plan &amp; safe routine into Week 6 work</h1>
-      <span class="pill">0–5 min · silent · on your own</span>
-      <span class="pill muted">📄 Your card · Arrival</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">Clues &amp; bridge</button>
-      <button class="mini-btn gold" id="arrPlusBtn">+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Calm start:</b> Calm start: retrieve our plan, skill notes, and safe-work checks, and confirm who our contribution helps.</span>
-    <span class="pill ok">Fictional cases · volunteers only</span>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Shared Space Project Desk · Weeks 3–5 Into Contribution</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg viewBox="0 0 620 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shared Space Project Desk linking Weeks 3 to 5 preparation into Week 6 Part 1 carrying out and quality-checking our contribution">
-  <rect width="620" height="260" rx="12" fill="#f7f4ef"/>
-  <rect x="16" y="16" width="588" height="228" rx="10" fill="#ffffff" stroke="#d3c5b0" stroke-width="2"/>
-  <text x="32" y="42" font-family="system-ui,sans-serif" font-size="14.8" font-weight="800" fill="#6b3e16">SHARED SPACE PROJECT DESK · CARRY OUT &amp; QUALITY-CHECK OUR PART</text>
-  <g transform="translate(30,56)">
-    <rect width="268" height="168" rx="8" fill="#fcfaf6" stroke="#bfa786" stroke-width="1.8"/>
-    <text x="14" y="24" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#6b3e16">Ready Chain Into Week 6</text>
-    <text x="14" y="50" font-family="system-ui,sans-serif" font-size="11.5" fill="#2c2219">• Week 3: Task steps &amp; team roles</text>
-    <text x="14" y="74" font-family="system-ui,sans-serif" font-size="11.5" fill="#2c2219">• Week 4: Practised tag clarity</text>
-    <text x="14" y="98" font-family="system-ui,sans-serif" font-size="11.5" fill="#2c2219">• Week 5: Checked kit &amp; safe routine</text>
-    <rect x="12" y="114" width="244" height="42" rx="6" fill="#f5eadc" stroke="#6b3e16" stroke-width="1.5"/>
-    <text x="20" y="133" font-family="system-ui,sans-serif" font-size="11.4" font-weight="800" fill="#6b3e16">Today (Week 6, Part 1):</text>
-    <text x="20" y="149" font-family="system-ui,sans-serif" font-size="11.1" fill="#6b3e16">Do my role + check quality vs need</text>
-  </g>
-  <g transform="translate(314,56)">
-    <rect width="274" height="168" rx="8" fill="#f3f7f4" stroke="#92b49e" stroke-width="1.8"/>
-    <text x="14" y="24" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#1e5631">Contribution Check Flow</text>
-    <text x="14" y="52" font-family="system-ui,sans-serif" font-size="11.5" fill="#1d2c22">1. Name intended users (by generic role)</text>
-    <text x="14" y="76" font-family="system-ui,sans-serif" font-size="11.5" fill="#1d2c22">2. Confirm adult start &amp; do MY part</text>
-    <text x="14" y="100" font-family="system-ui,sans-serif" font-size="11.5" fill="#1d2c22">3. Run quality check → redo if needed</text>
-    <text x="14" y="124" font-family="system-ui,sans-serif" font-size="11.5" fill="#1d2c22">4. Separate prepared vs delivered</text>
-    <text x="14" y="152" font-family="system-ui,sans-serif" font-size="11.0" font-weight="700" fill="#6b3e16">Handover happens in our final session!</text>
-  </g>
-</svg></div>
-        <div class="canvas-bar"><span>Trace Weeks 3–5 into today&#x27;s 4-step contribution check flow.</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top">
-            <h3>Missed last lesson?</h3>
-            <button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button>
-          </div>
-          <ul><li>Ask an adult for your short-sequence card.</li></ul>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Sit down calmly and open your book or allocated card (or Type pad).</li><li class="dim">Answer the 3 recall questions on your own.</li><li class="dim">Try the Lead-in. Missed last session? Use your short-sequence card.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">In Week 5&#x27;s safe routine, what three things went into a clear problem report?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Think back to the three numbered lines on last lesson&#x27;s pause-and-report card.</div><div class="ans">✓ What changed, where it happened, and what help or adult check is needed (then waiting for adult direction).</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">Why do we re-confirm adult readiness today instead of relying on last week&#x27;s check?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Compare yesterday&#x27;s room setup with checking the bench right before today&#x27;s session.</div><div class="ans">✓ Earlier checks do not replace confirming today&#x27;s present workspace, equipment, supervision, and adult go-ahead.</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">How should our project sheet describe the community people our work is meant to help?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Look at step 1 on the right-hand green card of the Arrival diagram.</div><div class="ans">✓ Describe intended users by a plain generic role (such as shared-space visitors), keeping personal details separate.</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">If you finish making three marked pots on our classroom bench today, what is the difference between work that is PREPARED and work that is DELIVERED?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Method bridge:</b> Picture finished pots sitting on a classroom table versus those pots reaching the people who will use them.</div><div class="ans">✓ Prepared means made and quality-checked on our bench (&#x27;ready for handover&#x27;); delivered means passed on to and confirmed with the intended users.</div></div>
-      <div class="book-frame"><b>✎ In your book (frame only)</b>1) Report = what, where, and ___. 2) Confirm present ___ with the adult today. 3) Name users by generic ___, not private names.</div>
-      <div class="stretch-box" id="arrPlusBox"><b>+ Next Step+ early-finisher challenge:</b> Why is checking readability from arm&#x27;s length a better quality check for pot tags than simply counting three tags?</div>
-      <div class="late-tip">Joining now? Ask for the current step.</div>
-
-    </div>
-  </div>
-</section>
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter: True or false: does bench prep prove delivery?</h1>
-      <span class="pill">5–8 min · on your own · true or false with a reason</span>
-      <span class="pill gold">⚖️ True or false with a reason · prepared vs delivered</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare all 3</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Why this matters:</b> Separate &#x27;checked on our bench&#x27; from &#x27;received by community users&#x27; right from the start.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>True or False With a Reason · Bench Check vs Delivery</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg viewBox="0 0 620 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="True or false with a reason starter testing whether bench-prepared pots count as already delivered to community users">
-  <rect width="620" height="260" rx="12" fill="#f7f4ef"/>
-  <text x="22" y="34" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#6b3e16">TRUE OR FALSE WITH A REASON · PREPARED VS DELIVERED</text>
-  <rect x="22" y="50" width="576" height="130" rx="9" fill="#ffffff" stroke="#bfa786" stroke-width="2"/>
-  <text x="38" y="80" font-family="system-ui,sans-serif" font-size="13.2" font-weight="800" fill="#6b3e16">Claim on the Project Desk</text>
-  <text x="38" y="108" font-family="system-ui,sans-serif" font-size="12.5" fill="#2c2219">'As soon as our three shared-space pots pass the quality check on our classroom</text>
-  <text x="38" y="130" font-family="system-ui,sans-serif" font-size="12.5" fill="#2c2219">work bench, we can write DELIVERED TO USERS on our evidence sheet today.'</text>
-  <text x="38" y="162" font-family="system-ui,sans-serif" font-size="11.6" fill="#5e4b3a">Ask yourself: have the intended community users actually received the pots yet?</text>
-  <rect x="22" y="192" width="576" height="50" rx="8" fill="#f5eadc" stroke="#6b3e16" stroke-width="1.6"/>
-  <text x="38" y="222" font-family="system-ui,sans-serif" font-size="12.3" font-weight="700" fill="#4f2d0f">Pick A, B or C for the accurate True/False verdict and the reason that holds up.</text>
-</svg></div>
-      <div class="canvas-bar"><span>Judge whether passing a bench check proves community users have received the pots.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">Know first · key terms on screen</h3></div>
-        <ul><li><b>Service &amp; product:</b> Service = work that helps people; Product = an item made and checked for people to use.</li><li><b>Role &amp; quality:</b> Role = the agreed part I do; Quality = how well the result meets the users&#x27; real need.</li><li><b>Ready vs handover:</b> Ready for handover = passed bench check; Handover = passing work to the agreed users via an adult route.</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the claim and all three true/false reason options silently.</li><li class="dim">On your own: write A, B or C for the verdict whose reason holds up.</li><li class="dim">Show your letter (or pass) when asked — then compare all 3.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">True or False with a reason: &#x27;As soon as our three shared-space pots pass the quality check on our classroom work bench, we can write DELIVERED TO USERS on our evidence sheet today.&#x27;</p>
-      <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>A ·</b> True — passing a classroom quality check proves the community users have already received and used the pots.</div><div class="opt-why">✗ Bench quality checks confirm the pots are ready to pass on, not that community users have received them.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>B ·</b> False — passing the quality check means &#x27;ready for handover&#x27;, while delivery stays pending until handover happens.</div><div class="opt-why">✓ Correct: False — passing the bench check means &#x27;ready for handover&#x27;, while delivery stays pending until handover occurs.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C ·</b> False — no classroom work can ever be checked for quality until after community users take it home.</div><div class="opt-why">✗ We always check quality BEFORE passing work on so community users receive clear, usable items.</div></button></div>
-
-      <div class="book-frame">
-        <b>✎ In your book (board frames)</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">Gap frame</button>
-          <button data-tier="ind">Sentence starter</button>
-          <button data-tier="asp">Open prompt</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">I think the claim is ___ . One detail that supports my view is ___.</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>I chose Option ___ because community delivery can only be recorded after ___.</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Decide whether the claim follows from what happened at the bench. Give your evidence.</div>
-      </div>
-      <div class="late-tip">↪ <b>Joining now?</b> Write the title, choose A, B or C on your own, and circle the deciding word.</div>
-
-    </div>
-  </div>
-</section>
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do: Model the 3-pot tag check, redo &amp; pending handover</h1>
       <span class="pill">8–13 min · teacher models → fade to you</span>
-      <span class="pill muted">📄 Pens down first</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal or cover</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
   <div class="bridge-bar">
-    <span><b>Faded model:</b> Watch how checking against user need catches one faint pot tag, triggers a redo + re-check, and keeps handover pending.</span>
+    <span><b>Teacher model ·</b> Watch how checking against user need catches one faint pot tag, triggers a redo + re-check, and keeps handover pending.</span>
   </div>
   <div class="grid2">
     <div class="card">
@@ -836,235 +732,32 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
         <h2 id="idoVisTitle">Step 1 · Confirm community need &amp; my role</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-step worked model for adding three pot tags, redoing a faint tag, re-checking readability, and logging ready for handover">
-  <rect width="620" height="250" rx="12" fill="#f7f4ef"/>
+      <div class="stage-canvas" id="idoSvg"><svg viewbox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-step worked model for adding three pot tags, redoing a faint tag, re-checking readability, and logging ready for handover">
+  <rect width="620" height="250" rx="12" fill="#f7f4ef"></rect>
   <text x="22" y="34" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#6b3e16">WORKED MODEL · THREE-POT QUALITY CHECK &amp; REDO (STEP 1 OF 4)</text>
-  <rect x="20" y="54" width="136" height="84" rx="8" fill="#f5eadc" stroke="#6b3e16" stroke-width="2.5"/><text x="30" y="80" font-family="system-ui,sans-serif" font-size="12.3" font-weight="800" fill="#4f2d0f">1 · Need & Role</text><text x="30" y="104" font-family="system-ui,sans-serif" font-size="10.9" fill="#594736">Shared-space pots</text><rect x="166" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#cfc3b4" stroke-width="2.5"/><text x="176" y="80" font-family="system-ui,sans-serif" font-size="12.3" font-weight="800" fill="#4f2d0f">2 · Quality Check</text><text x="176" y="104" font-family="system-ui,sans-serif" font-size="10.9" fill="#594736">1 of 3 tags faint</text><rect x="312" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#cfc3b4" stroke-width="2.5"/><text x="322" y="80" font-family="system-ui,sans-serif" font-size="12.3" font-weight="800" fill="#4f2d0f">3 · Redo & Recheck</text><text x="322" y="104" font-family="system-ui,sans-serif" font-size="10.9" fill="#594736">Rewrite + test again</text><rect x="458" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#cfc3b4" stroke-width="2.5"/><text x="468" y="80" font-family="system-ui,sans-serif" font-size="12.3" font-weight="800" fill="#4f2d0f">4 · Honest Status</text><text x="468" y="104" font-family="system-ui,sans-serif" font-size="10.9" fill="#594736">Ready · handover next</text>
-  <rect x="20" y="156" width="580" height="74" rx="9" fill="#ffffff" stroke="#6b3e16" stroke-width="2"/>
+  <rect x="20" y="54" width="136" height="84" rx="8" fill="#f5eadc" stroke="#6b3e16" stroke-width="2.5"></rect><text x="30" y="80" font-family="system-ui,sans-serif" font-size="12.3" font-weight="800" fill="#4f2d0f">1 · Need &amp; Role</text><text x="30" y="104" font-family="system-ui,sans-serif" font-size="10.9" fill="#594736">Shared-space pots</text><rect x="166" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#cfc3b4" stroke-width="2.5"></rect><text x="176" y="80" font-family="system-ui,sans-serif" font-size="12.3" font-weight="800" fill="#4f2d0f">2 · Quality Check</text><text x="176" y="104" font-family="system-ui,sans-serif" font-size="10.9" fill="#594736">1 of 3 tags faint</text><rect x="312" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#cfc3b4" stroke-width="2.5"></rect><text x="322" y="80" font-family="system-ui,sans-serif" font-size="12.3" font-weight="800" fill="#4f2d0f">3 · Redo &amp; Recheck</text><text x="322" y="104" font-family="system-ui,sans-serif" font-size="10.9" fill="#594736">Rewrite + test again</text><rect x="458" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#cfc3b4" stroke-width="2.5"></rect><text x="468" y="80" font-family="system-ui,sans-serif" font-size="12.3" font-weight="800" fill="#4f2d0f">4 · Honest Status</text><text x="468" y="104" font-family="system-ui,sans-serif" font-size="10.9" fill="#594736">Ready · handover next</text>
+  <rect x="20" y="156" width="580" height="74" rx="9" fill="#ffffff" stroke="#6b3e16" stroke-width="2"></rect>
   <text x="36" y="183" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#6b3e16">Contribution step 1:</text>
   <text x="36" y="208" font-family="system-ui,sans-serif" font-size="11.9" fill="#24190f">Worked model (example only): Group prepares 3 pots for shared-space users; learner's role is adding 3 clear pot tags.</text>
 </svg></div>
       <div class="canvas-bar"><span id="idoVisCap">Example only: Group prepares pots for shared-space users; role = add 3 clear pot tags.</span></div>
-      <div class="analogy-box" id="idoAnalogy"><b>📖 Everyday analogy:</b> Preparing a contribution is like packing and checking an online parcel at a dispatch bench: sealing a neat box makes it &#x27;ready for dispatch&#x27;, yet it is only &#x27;delivered&#x27; once it reaches the recipient.</div>
+      <div class="analogy-box" id="idoAnalogy"><b>📖 Everyday analogy:</b> Preparing a contribution is like packing and checking an online parcel at a dispatch bench: sealing a neat box makes it 'ready for dispatch', yet it is only 'delivered' once it reaches the recipient.</div>
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Watch the worked steps — spot the deciding clue on screen.</li><li class="dim">Tell your partner the faded box before it is revealed.</li><li class="dim">Try the final faded check privately before tapping reveal.</li></ol>
-      </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Need &amp; role</button><button class="tab-btn" data-idotab="1">2 · Quality check</button><button class="tab-btn" data-idotab="2">3 · Redo &amp; recheck</button><button class="tab-btn" data-idotab="3">4 · Honest status</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 1 · Confirm who our work helps and my role</p><p style="margin:0 0 7px;">Example only: our group prepares three herb pots for shared-space users.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Describe intended users by generic role (e.g. shared-space visitors), keeping personal details separate.</li><li>My agreed role in this example is adding three clear pot tags after adult confirmation to start.</li></ul><div class="wo"><span class="wl">User need &amp; role:</span><span class="wp">Tap or write with pen…</span><span class="wa">Shared-space users need readable plant names -&gt; I add 3 clear pot tags.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> If unsure of your step, ask the adult to confirm and show step 1 first.</div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 2 · Check the work against the user need</p><p style="margin:0 0 7px;">Counting three tags is not enough — check whether each tag actually works for the user.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Tags 1 and 2 are bold and readable at arm&#x27;s length.</li><li>Tag 3 is too faint to read clearly.</li></ul><div class="wo"><span class="wl">Quality finding:</span><span class="wp">Tap or write with pen…</span><span class="wa">2 tags clear, 1 tag too faint -&gt; does not meet user need yet.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Never hide a weak item or call unfinished quality &#x27;complete&#x27;.</div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 3 · Redo the weak part and repeat the check</p><p style="margin:0 0 7px;">Use the quality check to make a real correction, then test the correction.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Rewrite Tag 3 clearly (recording any prompt or guide used).</li><li>Run the arm&#x27;s-length readability check AGAIN so all 3 tags are confirmed clear.</li></ul><div class="wo"><span class="wl">Correction rule:</span><span class="wp">Tap or write with pen…</span><span class="wa">Redo faint Tag 3 + repeat readability check -&gt; 3/3 tags clear.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Steps done with help count fairly when your action and help used are both logged.</div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 4 · Your turn (faded): Ready vs delivered</p><p style="margin:0 0 7px;">Tell your partner what status we record today before revealing the faded boxes.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Record your own part separately from teammates and keep the work or adult observation reference.</li><li>Because the pots have not reached the shared-space users yet, handover stays pending.</li></ul><div class="wo"><span class="wl">Today&#x27;s status:</span><span class="wp">Tap or write with pen…</span><span class="wa">Ready for handover (prepared &amp; quality-checked).</span></div><div class="wo"><span class="wl">Still pending:</span><span class="wp">Tap or write with pen…</span><span class="wa">Agreed handover to users in our final session (not yet delivered).</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Never prefill delivery, completion, or banking early.</div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 1 · Confirm who our work helps and my role</p><p style="margin:0 0 7px;">Example only: our group prepares three herb pots for shared-space users.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Describe intended users by generic role (e.g. shared-space visitors), keeping personal details separate.</li><li>My agreed role in this example is adding three clear pot tags after adult confirmation to start.</li></ul><div class="wo"><span class="wl">User need &amp; role:</span><span class="wp">Teacher model</span><span class="wa">Shared-space users need readable plant names -&gt; I add 3 clear pot tags.</span></div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 2 · Check the work against the user need</p><p style="margin:0 0 7px;">Counting three tags is not enough — check whether each tag actually works for the user.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Tags 1 and 2 are bold and readable at arm's length.</li><li>Tag 3 is too faint to read clearly.</li></ul><div class="wo"><span class="wl">Quality finding:</span><span class="wp">Teacher model</span><span class="wa">2 tags clear, 1 tag too faint -&gt; does not meet user need yet.</span></div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 3 · Redo the weak part and repeat the check</p><p style="margin:0 0 7px;">Use the quality check to make a real correction, then test the correction.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Rewrite Tag 3 clearly (recording any prompt or guide used).</li><li>Run the arm's-length readability check AGAIN so all 3 tags are confirmed clear.</li></ul><div class="wo"><span class="wl">Correction rule:</span><span class="wp">Teacher model</span><span class="wa">Redo faint Tag 3 + repeat readability check -&gt; 3/3 tags clear.</span></div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 4 · Final model: Ready vs delivered</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Record your own part separately from teammates and keep the work or adult observation reference.</li><li>Because the pots have not reached the shared-space users yet, handover stays pending.</li></ul><div class="wo"><span class="wl">Today's status:</span><span class="wp">Teacher model</span><span class="wa">Ready for handover (prepared &amp; quality-checked).</span></div><div class="wo"><span class="wl">Still pending:</span><span class="wp">Teacher model</span><span class="wa">Agreed handover to users in our final session (not yet delivered).</span></div></div></div>
 
     </div>
   </div>
 </section>
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do: Fix Broken Drafts A, B &amp; C together</h1>
-      <span class="pill">13–17 min · together · fix a broken example</span>
-      <span class="pill gold">🛠 Fix a broken example · role, support &amp; teammates</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Practice together:</b> Repair three common logging faults: guessing roles, discounting work done with help, and claiming a teammate&#x27;s step.</span>
-    <span class="pill ok" id="wd1Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Fix a Broken Example · Role, Help Credit &amp; Teammates</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg viewBox="0 0 620 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fix three broken contribution examples covering unsure role start, guided work credit, and teammate boundaries">
-  <rect width="620" height="260" rx="12" fill="#f7f4ef"/>
-  <text x="22" y="34" font-family="system-ui,sans-serif" font-size="14.8" font-weight="800" fill="#6b3e16">WE DO · FIX A BROKEN EXAMPLE: ROLE, SUPPORT &amp; OWN PART</text>
-  <g transform="translate(20,50)">
-    <rect id="w61-box-A" width="180" height="186" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/>
-    <text x="14" y="26" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#4f2d0f">Broken Draft A</text>
-    <text x="14" y="54" font-family="system-ui,sans-serif" font-size="11.8" fill="#2c2219">'Unsure of my role,</text>
-    <text x="14" y="74" font-family="system-ui,sans-serif" font-size="11.8" fill="#8b2e16">so I guessed and took</text>
-    <text x="14" y="94" font-family="system-ui,sans-serif" font-size="11.8" fill="#8b2e16">over a partner's job.'</text>
-    <text id="w61-st-A" x="14" y="160" font-family="system-ui,sans-serif" font-size="12.3" font-weight="800" fill="#485866">Pending repair…</text>
-  </g>
-  <g transform="translate(220,50)">
-    <rect id="w61-box-B" width="180" height="186" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/>
-    <text x="14" y="26" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#4f2d0f">Broken Draft B</text>
-    <text x="14" y="54" font-family="system-ui,sans-serif" font-size="11.8" fill="#2c2219">'I used 1 adult prompt</text>
-    <text x="14" y="74" font-family="system-ui,sans-serif" font-size="11.8" fill="#8b2e16">on my step, so my</text>
-    <text x="14" y="94" font-family="system-ui,sans-serif" font-size="11.8" fill="#8b2e16">work cannot count.'</text>
-    <text id="w61-st-B" x="14" y="160" font-family="system-ui,sans-serif" font-size="12.3" font-weight="800" fill="#485866">Pending repair…</text>
-  </g>
-  <g transform="translate(420,50)">
-    <rect id="w61-box-C" width="180" height="186" rx="9" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/>
-    <text x="14" y="26" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#4f2d0f">Broken Draft C</text>
-    <text x="14" y="54" font-family="system-ui,sans-serif" font-size="11.8" fill="#2c2219">'My teammate did the</text>
-    <text x="14" y="74" font-family="system-ui,sans-serif" font-size="11.8" fill="#8b2e16">final step, so I wrote</text>
-    <text x="14" y="94" font-family="system-ui,sans-serif" font-size="11.8" fill="#8b2e16">that I did it all.'</text>
-    <text id="w61-st-C" x="14" y="160" font-family="system-ui,sans-serif" font-size="12.3" font-weight="800" fill="#485866">Pending repair…</text>
-  </g>
-</svg></div>
-      <div class="canvas-bar"><span id="wd1Cap">Vote 1, 2 or 3 to fix Broken Drafts A, B, and C cleanly.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Take 10 seconds to spot what is broken in each example and pick the clean repair.</li><li class="dim">Show 1, 2 or 3 fingers (or pass) — watch the live board update.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">Draft A</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">Fix Broken Draft A: The task is ready to start, yet the learner feels unsure of their exact role and writes, &#x27;I guessed and took over my partner&#x27;s pot-filling step.&#x27; Which repair is right?</div><div class="wd-clue" id="clue-wd1-0"><b>Spot the clue:</b> Check who confirms roles and shows the first step before anyone starts.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">1 · Carry on doing both roles silently so nobody notices you felt unsure at the start</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">2 · Ask the responsible adult to confirm your role and show or explain step 1 before starting</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">3 · Sit out the whole practical block without asking so no mistakes happen on the bench</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Draft B</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">Fix Broken Draft B: A learner completed their pot-tag step using one adult spacing prompt, then wrote, &#x27;Cross my work out — using help means I made zero contribution.&#x27; Which repair is right?</div><div class="wd-clue" id="clue-wd1-1"><b>Spot the clue:</b> Ask how honest support records let practical steps done with help count fairly.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">1 · Record the exact step you completed and the spacing prompt used — work with help counts fairly</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">2 · Erase the prompt note and claim you completed every pot tag with zero adult help</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">3 · Discard the finished pot tags because only unaided work can enter a project folder</button></div><div class="wd-fb" id="fb-wd1-1"></div></div><div class="wd-item" id="wdi-wd1-2"><div class="wd-head"><span class="wd-code">Draft C</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-2">Deciding clue</button></div><div class="wd-text">Fix Broken Draft C: A teammate completed the final tray-wrapping step, yet the learner&#x27;s draft claims, &#x27;I completed all pot tags AND wrapped the final tray myself.&#x27; Which repair is right?</div><div class="wd-clue" id="clue-wd1-2"><b>Spot the clue:</b> Separate your own actions from a teammate&#x27;s part in every individual record.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="0">1 · Keep the draft unchanged because every member of a group owns every single action equally</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="1">2 · Leave your contribution sheet blank whenever a teammate touches the same shared tray</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="2">3 · Describe your own pot-tag work and record the teammate&#x27;s final wrapping step separately</button></div><div class="wd-fb" id="fb-wd1-2"></div></div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="hingeControl" >Start again</button><button type="button" id="useMore" aria-expanded="false" class="hingeControl" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>A team makes four large-print menus for a club. One price is faint. The maker fixes it. Nobody has checked the repair and the menus are still in the room. Ready?</h2><p class="hingeControl">Move a marker between three stages. Made, checked, received. Stop at the last stage with proof.</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="hingeControl">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="hingeControl">Stop at made. Recheck the corrected price against the agreed list and ask a reader to read it. Receipt still needs a reply from the club.</p></div><div class="hingeStep" hidden><p class="hingeControl">The four prices now pass the check. A partner seals the envelope. The club has yet to reply. What can the checker claim for their own part?</p></div><div class="hingeStep" hidden><p class="hingeControl">Record checking the four prices and any help. Credit the packing to the partner. Mark the menus ready for handover. Receipt is still pending.</p></div></div><button type="button" id="hingeBack" class="hingeControl" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="hingeControl" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>More practice: Repair waiting/status records &amp; faint-tag Hinge</h1>
-      <span class="pill">17–20 min · hinge &amp; fade · paired check</span>
-      <span class="pill gold">🎯 Hinge: one pot tag is too faint to read</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Try another case</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Faded hinge check:</b> Keep missing checks visible, separate ready-for-handover from delivered, and pass the faint-tag Hinge.</span>
-    <span class="pill ok" id="wd2Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Waiting-Check &amp; Status Repairs + Faint-Tag Hinge</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two contribution status repairs covering waiting checks and pending handover plus the faint-tag hinge">
-  <rect width="620" height="250" rx="12" fill="#f7f4ef"/>
-  <text x="22" y="32" font-family="system-ui,sans-serif" font-size="14.8" font-weight="800" fill="#6b3e16">WE DO 2 · WAITING-CHECK &amp; STATUS REPAIRS + FAINT-TAG HINGE</text>
-  <rect id="w61-rep-0" x="20" y="48" width="580" height="54" rx="8" fill="#fff7ed" stroke="#c9823b" stroke-width="2"/>
-  <text id="w61-rep-txt-0" x="34" y="80" font-family="system-ui,sans-serif" font-size="12.1" font-weight="700" fill="#2c2219">Card E: 'One adult check is still missing, so skip today completely and leave a blank sheet.'</text>
-  <rect id="w61-rep-1" x="20" y="114" width="580" height="54" rx="8" fill="#fff7ed" stroke="#c9823b" stroke-width="2"/>
-  <text id="w61-rep-txt-1" x="34" y="146" font-family="system-ui,sans-serif" font-size="12.1" font-weight="700" fill="#2c2219">Card D: 'Pots are ready on our desk, though users have not received them — log DELIVERED.'</text>
-  <rect id="w61-rep-2" x="20" y="180" width="580" height="54" rx="8" fill="#eef4f8" stroke="#637d92" stroke-width="2"/>
-  <text id="w61-rep-txt-2" x="34" y="212" font-family="system-ui,sans-serif" font-size="12.1" font-weight="700" fill="#2c2219">Hinge: One of the three shared-space pot tags is too faint to read. What must happen next?</text>
-</svg></div>
-      <div class="canvas-bar"><span id="wd2Cap">Repair Cards E &amp; D, then settle the faint-tag quality Hinge.</span></div>
-      <div class="parallel-box" id="parallelBox">
-        <h4>🔄 Adaptive Parallel Recheck (No Menu)</h4>
-        <p style="margin:0 0 6px;font-weight:650;">A learner finishes wiping and checking four community noticeboard frames with one adult prompt, while a partner clips on the backing boards. Can the learner record &#x27;I delivered all four frames unaided today&#x27;? Fix both errors.</p>
-        <p style="margin:0 0 7px;font-size:13.5px;color:var(--soft);">Apply the method cleanly and give the deciding reason before revealing.</p>
-        <button class="mini-btn" id="parRevBtn">Reveal parallel check</button>
-        <div class="wd-fb ok" id="parAns" style="margin-top:7px;">No: (1) log wiping and checking the four frames with one adult prompt (noting the partner clipped backing boards separately), and (2) mark &#x27;ready for handover&#x27; rather than &#x27;delivered&#x27;.</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Tell your partner the exact clue that settles each item before tapping.</li><li class="dim">How did the We do feel? Circle 1, 2 or 3 on your card — an adult will read it as you start Box 1.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Card E</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">Repair Card E: &#x27;The responsible adult says one readiness check is still missing before live potting can run, so leave today&#x27;s record completely blank.&#x27;</div><div class="wd-clue" id="clue-wd2-0"><b>Spot the clue:</b> Check what useful preparation or rehearsal can run when live readiness must wait.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">1 · Start live potting anyway while the adult is busy checking the missing item</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">2 · Follow the adult&#x27;s direction for a marked rehearsal or prep step and keep the missing check visible</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">3 · Write down that live potting and community handover both happened today without gaps</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Card D</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">Repair Card D: &#x27;All three marked pots passed the quality check on our classroom table, though they have not reached the users yet — write DELIVERED.&#x27;</div><div class="wd-clue" id="clue-wd2-1"><b>Spot the clue:</b> Separate &#x27;work prepared and ready for handover&#x27; from &#x27;work delivered to users&#x27;.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">1 · Record &#x27;ready for handover&#x27; and keep delivery pending until the agreed handover happens</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">2 · Record &#x27;delivered today&#x27; because finishing the product is the hardest part of the project</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">3 · Invent a thank-you comment from the shared-space users in advance to close the log</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div><div class="wd-item" id="wdi-wd2-2"><div class="wd-head"><span class="wd-code">Hinge</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-2">Deciding clue</button></div><div class="wd-text">Quality-check hinge: Three clear pot tags are needed for the shared-space pots, and your check shows one tag is too faint to read. What next?</div><div class="wd-clue" id="clue-wd2-2"><b>Spot the clue:</b> Find the user need and compare each item with it. Which part of the record needs another look?</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="0">1 · Pass all three pots as finished because two out of three readable tags is close enough</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="1">2 · Redo the faint pot tag and run the readability check again to confirm all three read clearly</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="2">3 · Turn the faint tag backward against the pot wall so nobody notices the pale ink</button></div><div class="wd-fb" id="fb-wd2-2"></div></div>
-      <div class="self-check">Give a quiet first answer. Ask to rehearse one step again if needed.</div>
-    </div>
-  </div>
-</div></section><section class="screen" id="scr-solo"><div class="newunit">
-<div class="newbar"><span class="eyebrow">My task   /   One step at a time</span><div role="group" aria-label="Task steps"><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary">Next step →</button></div></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source" tabindex="0"><p><b>Approved project materials &amp; checked kit</b>  Confirmed ready by the responsible adult using Week 3–5 plans and safety rules.</p><p><b>Agreed quality check guide</b>  Tests whether the work meets the users&#x27; real need (e.g. readability, count, neatness).</p><p><b>Contribution record &amp; pens</b>  Records generic user role, own part, help used, quality check, and separate edit.</p><details><summary>See the picture</summary><div id="soloSvg"><svg viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-box design to a spec contribution guide covering User Need and My Role, Quality Check and Redo, and Own Record plus Pending Handover">
-  <rect width="560" height="250" rx="12" fill="#f7f4ef"/>
-  <text x="20" y="30" font-family="system-ui,sans-serif" font-size="13.8" font-weight="800" fill="#6b3e16">Design to a Spec · 3-Box Community Contribution &amp; Quality Check</text>
-  <rect x="20" y="44" width="166" height="188" rx="9" fill="#ffffff" stroke="#6b3e16" stroke-width="2"/>
-  <text x="32" y="70" font-family="system-ui,sans-serif" font-size="12.4" font-weight="800" fill="#6b3e16">Box 1 · Need &amp; Role</text>
-  <text x="32" y="96" font-family="system-ui,sans-serif" font-size="11.2" fill="#2c2219">Name users by role</text>
-  <text x="32" y="114" font-family="system-ui,sans-serif" font-size="11.2" fill="#2c2219">(no personal names)</text>
-  <text x="32" y="138" font-family="system-ui,sans-serif" font-size="11.2" fill="#2c2219">Do MY agreed part</text>
-  <text x="32" y="156" font-family="system-ui,sans-serif" font-size="11.2" fill="#2c2219">(or marked rehearsal)</text>
-  <rect x="32" y="174" width="142" height="42" rx="6" fill="#f5eadc"/>
-  <text x="103" y="199" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.9" font-weight="700" fill="#6b3e16">Confirm adult start</text>
-
-  <rect x="197" y="44" width="166" height="188" rx="9" fill="#ffffff" stroke="#6b3e16" stroke-width="2"/>
-  <text x="209" y="70" font-family="system-ui,sans-serif" font-size="12.4" font-weight="800" fill="#6b3e16">Box 2 · Spec Check</text>
-  <text x="209" y="96" font-family="system-ui,sans-serif" font-size="11.2" fill="#2c2219">Test result against</text>
-  <text x="209" y="114" font-family="system-ui,sans-serif" font-size="11.2" fill="#2c2219">agreed user-need spec</text>
-  <text x="209" y="138" font-family="system-ui,sans-serif" font-size="11.2" fill="#2c2219">Redo/fix any weak bit</text>
-  <text x="209" y="156" font-family="system-ui,sans-serif" font-size="11.2" fill="#2c2219">&amp; repeat the check</text>
-  <rect x="209" y="174" width="142" height="42" rx="6" fill="#f5eadc"/>
-  <text x="280" y="199" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.9" font-weight="700" fill="#6b3e16">Keep work / obs ref</text>
-
-  <rect x="374" y="44" width="166" height="188" rx="9" fill="#ffffff" stroke="#6b3e16" stroke-width="2"/>
-  <text x="386" y="70" font-family="system-ui,sans-serif" font-size="12.4" font-weight="800" fill="#6b3e16">Box 3 · Status &amp; Next</text>
-  <text x="386" y="96" font-family="system-ui,sans-serif" font-size="11.2" fill="#2c2219">Log own part, help,</text>
-  <text x="386" y="114" font-family="system-ui,sans-serif" font-size="11.2" fill="#2c2219">&amp; separate edit</text>
-  <text x="386" y="138" font-family="system-ui,sans-serif" font-size="11.2" fill="#2c2219">Status: ready to pass</text>
-  <text x="386" y="156" font-family="system-ui,sans-serif" font-size="11.2" fill="#2c2219">on · handover pending</text>
-  <rect x="386" y="174" width="142" height="42" rx="6" fill="#f5eadc"/>
-  <text x="457" y="199" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.9" font-weight="700" fill="#6b3e16">Prepared ≠ delivered</text>
-</svg></div><button class="enlarge-btn" data-enlarge="soloSvg">Enlarge picture</button></details></div></div><div class="newtile alt"><div aria-live="polite"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Confirm need and carry out role</h2><p>Name intended users by generic role, confirm adult start, and do your agreed part (or marked rehearsal).</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Check quality against the spec</h2><p>Test your result against the agreed check, redo any weak item, re-check, and log a work/observation ref.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Log own part and pending handover</h2><p>Keep your part separate from teammates, add your follow-up edit, and mark handover pending.</p></div></div><p class="cue">Use the format marked on your card. Keep your first attempt.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can show my part, the help I used and the check I made.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can check my fix again and show what still needs handing over.</span></label><details><summary>Test the same work</summary><p>Cover the word “ready” in the record. Which specific check proves it? Which claim still needs the recipient?</p></details></div></div></div></section>
-<section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can show my part, the help I used and the check I made.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can check my fix again and show what still needs handing over.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check: Check ownership, support &amp; shelf status on C-3</h1>
-      <span class="pill">33–36 min · try quietly or pass</span>
-      <span class="pill gold">Fresh C-3 contribution &amp; status check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare all 3</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Hinge check:</b> Test fair credit for work done with help and honest shelf status on Herb-Care Card C-3.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Fresh Check · Herb-Care Card Contribution C-3</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fresh check Case C-3 testing honest recording of an assisted care-card contribution awaiting handover">
-  <rect width="620" height="250" rx="12" fill="#f7f4ef"/>
-  <text x="22" y="34" font-family="system-ui,sans-serif" font-size="14.8" font-weight="800" fill="#6b3e16">FRESH CHECK · HERB-CARE CARD CONTRIBUTION C-3</text>
-  <rect x="24" y="52" width="572" height="176" rx="9" fill="#ffffff" stroke="#bfa786" stroke-width="2"/>
-  <text x="44" y="82" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#4f2d0f">Fictional Contribution Record C-3</text>
-  <text x="44" y="110" font-family="system-ui,sans-serif" font-size="12.5" fill="#2c2219">• Worker 1 wrote two clear watering cards for shared-space visitors using a word-mat prompt,</text>
-  <text x="44" y="132" font-family="system-ui,sans-serif" font-size="12.5" fill="#2c2219">  and rewrote one smudged word so both cards passed the readability check.</text>
-  <text x="44" y="158" font-family="system-ui,sans-serif" font-size="12.5" fill="#8b2e16">• Teammate 2 tied the bundle cord; the pack sits on the classroom shelf for next session.</text>
-  <text x="44" y="194" font-family="system-ui,sans-serif" font-size="12.1" font-weight="700" fill="#6b3e16">Which entry records Worker 1's contribution and delivery status accurately?</text>
-</svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Use the scan buttons after voting to verify C-3&#x27;s own-part credit and shelf status.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Check own vs teammate part</button><button class="mini-btn chk-scan-btn" data-scan="1">Check shelf status</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the fresh check question silently — watch for the trap option.</li><li class="dim">Show 1, 2 or 3 fingers (or pass) together on 3-2-1.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Look at Contribution Record C-3 (Worker 1 wrote two watering cards with a word-mat prompt and fixed one smudged word; Teammate 2 tied the cord; bundle sits on the shelf for next session). Which record is accurate?</p>
-      <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="1" data-idx="0"><div><b>1 ·</b> Two cards by Worker 1 with a word mat. Cord by Teammate 2. Ready for handover.</div><div class="opt-why">✓ Correct: credits Worker 1&#x27;s two checked cards and word-mat prompt honestly, separates Teammate 2&#x27;s cord step, and marks &#x27;ready for handover&#x27; (pending).</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>2 ·</b> Two cards by Worker 1 with a word mat. Cord by Teammate 2. Handed to visitors.</div><div class="opt-why">✗ The bundle is still on the shelf. The record can show preparation only.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3 ·</b> Two cards and cord by Worker 1 with a word mat. Ready for handover.</div><div class="opt-why">✗ Check who tied the cord before attributing that part of the work.</div></button></div>
-      <div class="book-frame"><b>Method depth check:</b> In Case C-3, why was it essential that Worker 1 re-checked readability AFTER rewriting the smudged word?</div>
-      <div class="late-tip">↪ Everyone joins this hinge check together, whichever box you reached in My task.</div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-signoff"><div class="newunit">
-<div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit">Cover the follow-up</button></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p>Unseen Brief C-6 (Garden Seed-Tray Markers): Intended users are community garden volunteers. Your role is writing 4 waterproof tray tags. Quality check shows Tags 1, 2, 4 read clearly, Tag 3 has cramped unreadable letters, and handover to volunteers is planned next session. Write (1) your quality action and repeat check for Tag 3, and (2) the honest status on your record today.</p><button type="button" id="showB" class="primary">Show part B →</button></div>
-<div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p>If you used an adult spacing guide while rewriting Tag 3 and a teammate packed the tags into the box, how should your individual record show both facts?</p><button type="button" id="respond" class="primary">After feedback →</button></div></div>
-<div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Respond in the same colour, on the same page, or in your usual mode. Show what changed or explain what you kept.</div>
-<p class="cue">Tell an adult privately which step helped. Ask for one change next time. You can point, speak, use your card or pass. Agree how you will check it.</p></div>
-</div></section></main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · Use your card · 13–17 min</div><h1>Give each team member a clear job.</h1><div class="source-panel" data-source="0"><svg viewbox="0 0 984 228" role="img" aria-label="Team record A"><rect width="100%" height="100%" fill="#f4f8fa"></rect><path d="M0 0H984V55H0Z" fill="#123b4d"></path><text x="492" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#ffffff">Team record A</text><rect x="16" y="70" width="468" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="250" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">Before the job</text><text x="250" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">One person is unsure of</text><text x="250" y="186" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">their role.</text><rect x="500" y="70" width="468" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="734" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">In the log</text><text x="734" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">“I guessed and took over</text><text x="734" y="186" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">my partner’s pot-filling step.”</text></svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Try the new case on your card</h1><div class="source-panel" data-source="0"><p>A team makes four large-print menus for a club. One price is faint. The maker fixes it. Nobody has checked the repair and the menus are still in the room.</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
     <h2 id="aaaModalTitle">Reference</h2>
     <button class="dlg-close" id="aaaModalClose">Close ×</button>
@@ -1076,8 +769,8 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"COMMUNITY_GROW_S1_W06_L1","title":"Carry out our contribution","world":"Shared Space Project Desk","subject":"Community Project","pathway":"TRACK","slot":"Date: ____ · Next","lo":"Deliver an agreed service or product contribution by confirming who our work helps, carrying out our role safely, checking and improving quality, and keeping prepared work distinct from completed handover.","sc":["Deliver an agreed service or product contribution by confirming who our work helps, carrying out our role safely, checking and improving quality, and keeping prepared work distinct from completed handover.","I can show my part, the help I used and the check I made.","I can check my fix again and show what still needs handing over."],"rule":"Name users (by role) & confirm start → Carry out MY part → Check quality, redo & re-check → Log 'ready for handover' (not delivered)","ruleActive":{"0":[0],"1":[2,3],"2":[0,1,2,3],"3":[0,1,3],"4":[1,2,3],"5":[0,1,2,3],"6":[1,3],"7":[0,1,2,3]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step worked model for adding three pot tags, redoing a faint tag, re-checking readability, and logging ready for handover\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f7f4ef\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#6b3e16\">WORKED MODEL · THREE-POT QUALITY CHECK &amp; REDO (STEP 1 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#f5eadc\" stroke=\"#6b3e16\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">1 · Need & Role<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">Shared-space pots<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc3b4\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">2 · Quality Check<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">1 of 3 tags faint<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc3b4\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">3 · Redo & Recheck<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">Rewrite + test again<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc3b4\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">4 · Honest Status<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">Ready · handover next<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#6b3e16\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#6b3e16\">Contribution step 1:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"11.9\" fill=\"#24190f\">Worked model (example only): Group prepares 3 pots for shared-space users; learner's role is adding 3 clear pot tags.<\/text>\n<\/svg>","title":"Step 1 · Confirm community need & my role","caption":"Example only: Group prepares pots for shared-space users; role = add 3 clear pot tags.","rsteps":[0]},{"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 220\" role=\"img\" aria-label=\"Three sample pot tags viewed from the same distance. The third mark has much less contrast against the tag.\"><rect width=\"720\" height=\"220\" rx=\"14\" fill=\"#f6f3ea\"/><g font-family=\"sans-serif\" fill=\"#18354a\"><text x=\"25\" y=\"32\" font-size=\"23\">Bench sample • read all three from the same place<\/text><g fill=\"#fff\" stroke=\"#315267\" stroke-width=\"3\"><path d=\"M32 63h180v86l-90 30-90-30z\"/><path d=\"M265 63h180v86l-90 30-90-30z\"/><path d=\"M498 63h180v86l-90 30-90-30z\"/><\/g><g font-size=\"19\" text-anchor=\"middle\"><text x=\"122\" y=\"91\">Tag 1<\/text><text x=\"355\" y=\"91\">Tag 2<\/text><text x=\"588\" y=\"91\">Tag 3<\/text><\/g><g font-size=\"33\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"122\" y=\"136\">POT<\/text><text x=\"355\" y=\"136\">POT<\/text><text x=\"588\" y=\"136\" fill=\"#bdc0bf\">POT<\/text><\/g><text x=\"29\" y=\"207\" font-size=\"18\">Compare the marks. Which tag would be hardest for a visitor to read?<\/text><\/g><\/svg>","title":"Step 2 · Check quality against the need","caption":"Check each pot tag: two read clearly, yet one tag is too faint to read.","rsteps":[1]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step worked model for adding three pot tags, redoing a faint tag, re-checking readability, and logging ready for handover\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f7f4ef\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#6b3e16\">WORKED MODEL · THREE-POT QUALITY CHECK &amp; REDO (STEP 3 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc3b4\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">1 · Need & Role<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">Shared-space pots<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc3b4\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">2 · Quality Check<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">1 of 3 tags faint<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#f5eadc\" stroke=\"#6b3e16\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">3 · Redo & Recheck<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">Rewrite + test again<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc3b4\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">4 · Honest Status<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">Ready · handover next<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#6b3e16\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#6b3e16\">Contribution step 3:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"11.9\" fill=\"#24190f\">Correction + repeat check: Redo the faint tag AND check readability again (never assume a second try passes unchecked!).<\/text>\n<\/svg>","title":"Step 3 · Redo the weak tag & re-check","caption":"Rewrite the faint tag AND repeat the readability check to confirm all 3 pass.","rsteps":[2]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step worked model for adding three pot tags, redoing a faint tag, re-checking readability, and logging ready for handover\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f7f4ef\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#6b3e16\">WORKED MODEL · THREE-POT QUALITY CHECK &amp; REDO (STEP 4 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc3b4\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">1 · Need & Role<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">Shared-space pots<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc3b4\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">2 · Quality Check<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">1 of 3 tags faint<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc3b4\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">3 · Redo & Recheck<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">Rewrite + test again<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#f5eadc\" stroke=\"#6b3e16\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">4 · Honest Status<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">Ready · handover next<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#6b3e16\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#6b3e16\">Contribution step 4:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"11.9\" fill=\"#24190f\">Faded status boundary: All 3 tags now pass -> record 'ready for handover' (delivery stays pending until passed on!).<\/text>\n<\/svg>","title":"Step 4 · Mark ready — handover still pending","caption":"Log own part, support, and 'ready to pass on' (delivery waits for actual handover).","rsteps":[3]}],"wd1":[{"code":"Draft A","text":"Fix Broken Draft A: The task is ready to start, yet the learner feels unsure of their exact role and writes, 'I guessed and took over my partner's pot-filling step.' Which repair is right?","clue":"Check who confirms roles and shows the first step before anyone starts.","choices":["1 · Carry on doing both roles silently so nobody notices you felt unsure at the start","2 · Ask the responsible adult to confirm your role and show or explain step 1 before starting","3 · Sit out the whole practical block without asking so no mistakes happen on the bench"],"ok_idx":1,"why_ok":"Asking the adult to confirm your role and first step checks understanding cleanly and protects everyone's agreed part.","why_no":"Taking over a partner's role muddles team contributions, and sitting out silently misses your agreed turn."},{"code":"Draft B","text":"Fix Broken Draft B: A learner completed their pot-tag step using one adult spacing prompt, then wrote, 'Cross my work out — using help means I made zero contribution.' Which repair is right?","clue":"Ask how honest support records let practical steps done with help count fairly.","choices":["1 · Record the exact step you completed and the spacing prompt used — work with help counts fairly","2 · Erase the prompt note and claim you completed every pot tag with zero adult help","3 · Discard the finished pot tags because only unaided work can enter a project folder"],"ok_idx":0,"why_ok":"Work done with help shows a real individual contribution when both your actual step and the help used are recorded honestly.","why_no":"Hiding support falsifies the record, and discarding assisted work throws away genuine project progress."},{"code":"Draft C","text":"Fix Broken Draft C: A teammate completed the final tray-wrapping step, yet the learner's draft claims, 'I completed all pot tags AND wrapped the final tray myself.' Which repair is right?","clue":"Separate your own actions from a teammate's part in every individual record.","choices":["1 · Keep the draft unchanged because every member of a group owns every single action equally","2 · Leave your contribution sheet blank whenever a teammate touches the same shared tray","3 · Describe your own pot-tag work and record the teammate's final wrapping step separately"],"ok_idx":2,"why_ok":"Individual evidence records the exact part YOU did while noting a teammate's step separately without claiming it as yours.","why_no":"Never claim another person's work as individual evidence or leave your own real part unrecorded."}],"wd2":[{"code":"Card E","text":"Repair Card E: 'The responsible adult says one readiness check is still missing before live potting can run, so leave today's record completely blank.'","clue":"Check what useful preparation or rehearsal can run when live readiness must wait.","choices":["1 · Start live potting anyway while the adult is busy checking the missing item","2 · Follow the adult's direction for a marked rehearsal or prep step and keep the missing check visible","3 · Write down that live potting and community handover both happened today without gaps"],"ok_idx":1,"why_ok":"When a check is missing, follow adult direction for preparation or a clearly marked rehearsal and retain the gap honestly.","why_no":"Never start unconfirmed practical work or fabricate live completion when readiness is unresolved.","fixed_line":"Complete an adult-directed prep step or marked rehearsal and keep the missing check visible."},{"code":"Card D","text":"Repair Card D: 'All three marked pots passed the quality check on our classroom table, though they have not reached the users yet — write DELIVERED.'","clue":"Separate 'work prepared and ready for handover' from 'work delivered to users'.","choices":["1 · Record 'ready for handover' and keep delivery pending until the agreed handover happens","2 · Record 'delivered today' because finishing the product is the hardest part of the project","3 · Invent a thank-you comment from the shared-space users in advance to close the log"],"ok_idx":0,"why_ok":"Prepared bench work is not delivery — record 'ready for handover' and wait for actual handover evidence.","why_no":"Claiming delivery early or inventing recipient feedback fabricates project outcomes.","fixed_line":"Record 'ready for handover' and retain the pending handover step for the next session."},{"code":"Hinge","text":"Quality-check hinge: Three clear pot tags are needed for the shared-space pots, and your check shows one tag is too faint to read. What next?","clue":"Find the user need and compare each item with it. Which part of the record needs another look?","choices":["1 · Pass all three pots as finished because two out of three readable tags is close enough","2 · Redo the faint pot tag and run the readability check again to confirm all three read clearly","3 · Turn the faint tag backward against the pot wall so nobody notices the pale ink"],"ok_idx":1,"why_ok":"Redo the faint tag and repeat the readability check — quality checks must match the users' real need.","why_no":"Passing or hiding an unreadable tag leaves the product failing its agreed purpose for community users."}],"chkScans":[{"label":"Check own vs teammate part","note":"Worker 1 logs writing two care cards + rewriting one smudged word (with word-mat support), keeping Teammate 2's cord-tying separate.","svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check Case C-3 testing honest recording of an assisted care-card contribution awaiting handover\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f7f4ef\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"14.8\" font-weight=\"800\" fill=\"#6b3e16\">FRESH CHECK · HERB-CARE CARD CONTRIBUTION C-3<\/text>\n  <rect x=\"24\" y=\"52\" width=\"572\" height=\"176\" rx=\"9\" fill=\"#ffffff\" stroke=\"#bfa786\" stroke-width=\"2\"/>\n  <text x=\"44\" y=\"82\" font-family=\"system-ui,sans-serif\" font-size=\"13.5\" font-weight=\"800\" fill=\"#4f2d0f\">Fictional Contribution Record C-3<\/text>\n  <text x=\"44\" y=\"110\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" fill=\"#2c2219\">• Worker 1 wrote two clear watering cards for shared-space visitors using a word-mat prompt,<\/text>\n  <text x=\"44\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" fill=\"#2c2219\">  and rewrote one smudged word so both cards passed the readability check.<\/text>\n  <text x=\"44\" y=\"158\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" fill=\"#8b2e16\">• Teammate 2 tied the bundle cord; the pack sits on the classroom shelf for next session.<\/text>\n  <text x=\"44\" y=\"194\" font-family=\"system-ui,sans-serif\" font-size=\"12.1\" font-weight=\"700\" fill=\"#6b3e16\">Which entry records Worker 1's contribution and delivery status accurately?<\/text>\n<\/svg>"},{"label":"Check shelf status","note":"Because the bundle sits on the classroom shelf for next session, status is 'ready for handover' (delivery pending), NOT delivered.","svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check Case C-3 testing honest recording of an assisted care-card contribution awaiting handover\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f7f4ef\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"14.8\" font-weight=\"800\" fill=\"#6b3e16\">FRESH CHECK · HERB-CARE CARD CONTRIBUTION C-3<\/text>\n  <rect x=\"24\" y=\"52\" width=\"572\" height=\"176\" rx=\"9\" fill=\"#ffffff\" stroke=\"#bfa786\" stroke-width=\"2\"/>\n  <text x=\"44\" y=\"82\" font-family=\"system-ui,sans-serif\" font-size=\"13.5\" font-weight=\"800\" fill=\"#4f2d0f\">Fictional Contribution Record C-3<\/text>\n  <text x=\"44\" y=\"110\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" fill=\"#2c2219\">• Worker 1 wrote two clear watering cards for shared-space visitors using a word-mat prompt,<\/text>\n  <text x=\"44\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" fill=\"#2c2219\">  and rewrote one smudged word so both cards passed the readability check.<\/text>\n  <text x=\"44\" y=\"158\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" fill=\"#8b2e16\">• Teammate 2 tied the bundle cord; the pack sits on the classroom shelf for next session.<\/text>\n  <text x=\"44\" y=\"194\" font-family=\"system-ui,sans-serif\" font-size=\"12.1\" font-weight=\"700\" fill=\"#6b3e16\">Which entry records Worker 1's contribution and delivery status accurately?<\/text>\n<\/svg>"}],"deskRef":{"words":[["service","Agreed practical work carried out to help other people."],["product","Something made and checked for community users to use (e.g. marked herb pots)."],["community","People who share a place or need — recorded by generic role, never personal details."],["role","The specific agreed part of the team contribution that I carry out."],["quality","How well our work meets the agreed user need (checked and re-checked after any fix)."],["handover","Passing checked work to the agreed person or group via an adult-arranged route."]],"sources":["Sample Contribution Table: Need: Shared-space pots · My role: Add 3 clear pot tags · Work done: 3 tags added · Quality check: 1 tag faint -> Redo & re-check · Status: Ready to pass on (handover pending).","Ownership & Privacy Rule: Describe users by generic role only; log your own part and support separately from teammates; mark rehearsal if readiness waits.","Six-Row Contribution & Quality Sample: Need: Shared-space pots · My role: Add 3 clear pot tags · Work done: 3 tags added · Quality check: 1 tag faint · Action: Redo and re-check readability · Status: Ready to pass on (handover pending).","How to Log Support, Teammates, and Rehearsal: 1) Steps done with help count: log what YOU did and the help used. 2) Teammates: note a partner's step separately — never claim it as yours. 3) Waiting readiness: if an adult check is still pending, complete a marked rehearsal or prep step and retain the gap."],"analogy":"Preparing a contribution is like packing and checking an online parcel at a dispatch bench: sealing a neat box makes it 'ready for dispatch', yet it is only 'delivered' once it reaches the recipient."},"nextStep":{"feedback":[{"label":"Users not named by role","look":"First response shows: users not named by role.","next":"Name who the work helps using a plain generic role (e.g. shared-space visitors).","edit":"Keep your first draft visible and upgrade one line: Name who the work helps using a plain generic role (e.g. shared-space visitors).","fresh":"Why do we describe community users by generic role (e.g. 'reading-corner visitors') instead of writing personal names?","expected":"To protect privacy and keep personal contact details inside separate approved staff records."},{"label":"Quality check left vague","look":"First response shows: quality check left vague.","next":"State the exact check you ran and confirm you re-checked after any redo.","edit":"Keep your first draft visible and upgrade one line: State the exact check you ran and confirm you re-checked after any redo.","fresh":"If you redo a smudged pot tag, why must you run the readability check a second time?","expected":"To verify the replacement actually meets the user-need standard rather than assuming it passed."},{"label":"Teammate's part merged","look":"First response shows: teammate's part merged.","next":"Separate the exact step YOU did (and help used) from your teammate's step.","edit":"Keep your first draft visible and upgrade one line: Separate the exact step YOU did (and help used) from your teammate's step.","fresh":"Can a step completed with an adult prompt card still count on your contribution sheet?","expected":"Yes — log your step and the prompt card used honestly; work done with help shows a real individual contribution."},{"label":"Prepared called 'delivered'","look":"First response shows: prepared called 'delivered'.","next":"Change status to 'ready for handover' and state what step remains pending.","edit":"Keep your first draft visible and upgrade one line: Change status to 'ready for handover' and state what step remains pending.","fresh":"Why must we not mark 'delivered' just because today is Week 6?","expected":"Reaching Week 6 or finishing bench prep never proves users received the work — handover needs its own record."}],"plus":{"before":"Baseline setup keeps controls matched: Same agreed community product/service role and honest support logging.","after":"Comparison setup varies ONE factor: Testing your finished work against a specific user-need quality check (e.g. arm's-length readability) vs raw item count.","question":"What should you observe and compare? (What defect a user-need check catches that a raw count misses, and how status stays bounded before handover)","expected":"Counting '3 tags' misses a faint unreadable tag; checking readability triggers a redo + re-check, leaving the pots 'ready for handover' (delivery still pending)."}}}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"COMMUNITY_GROW_S1_W06_L1","title":"Carry out our contribution","world":"Shared Space Project Desk","subject":"Community Project","pathway":"TRACK","slot":"Date: ____ · Next","lo":"Deliver an agreed service or product contribution by confirming who our work helps, carrying out our role safely, checking and improving quality, and keeping prepared work distinct from completed handover.","sc":["I can show my part, the help I used and the check I made.","I can check my fix again and show what still needs handing over."],"rule":"Name users (by role) & confirm start → Carry out MY part → Check quality, redo & re-check → Log 'ready for handover' (not delivered)","ruleActive":{"0":[0],"1":[2,3],"2":[0,1,2,3],"3":[0,1,3],"4":[1,2,3],"5":[0,1,2,3],"6":[1,3],"7":[0,1,2,3]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step worked model for adding three pot tags, redoing a faint tag, re-checking readability, and logging ready for handover\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f7f4ef\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#6b3e16\">WORKED MODEL · THREE-POT QUALITY CHECK &amp; REDO (STEP 1 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#f5eadc\" stroke=\"#6b3e16\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">1 · Need & Role<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">Shared-space pots<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc3b4\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">2 · Quality Check<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">1 of 3 tags faint<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc3b4\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">3 · Redo & Recheck<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">Rewrite + test again<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc3b4\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">4 · Honest Status<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">Ready · handover next<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#6b3e16\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#6b3e16\">Contribution step 1:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"11.9\" fill=\"#24190f\">Worked model (example only): Group prepares 3 pots for shared-space users; learner's role is adding 3 clear pot tags.<\/text>\n<\/svg>","title":"Step 1 · Confirm community need & my role","caption":"Example only: Group prepares pots for shared-space users; role = add 3 clear pot tags.","rsteps":[0]},{"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 720 220\" role=\"img\" aria-label=\"Three sample pot tags viewed from the same distance. The third mark has much less contrast against the tag.\"><rect width=\"720\" height=\"220\" rx=\"14\" fill=\"#f6f3ea\"><\/rect><g font-family=\"sans-serif\" fill=\"#18354a\"><text x=\"25\" y=\"32\" font-size=\"23\">Bench sample • read all three from the same place<\/text><g fill=\"#fff\" stroke=\"#315267\" stroke-width=\"3\"><path d=\"M32 63h180v86l-90 30-90-30z\"><\/path><path d=\"M265 63h180v86l-90 30-90-30z\"><\/path><path d=\"M498 63h180v86l-90 30-90-30z\"><\/path><\/g><g font-size=\"19\" text-anchor=\"middle\"><text x=\"122\" y=\"91\">Tag 1<\/text><text x=\"355\" y=\"91\">Tag 2<\/text><text x=\"588\" y=\"91\">Tag 3<\/text><\/g><g font-size=\"33\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"122\" y=\"136\">POT<\/text><text x=\"355\" y=\"136\">POT<\/text><text x=\"588\" y=\"136\" fill=\"#bdc0bf\">POT<\/text><\/g><text x=\"29\" y=\"207\" font-size=\"18\">I compare how clearly each tag can be read from the same spot.<\/text><\/g><\/svg>","title":"Step 2 · Check quality against the need","caption":"Check each pot tag: two read clearly, yet one tag is too faint to read.","rsteps":[1]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step worked model for adding three pot tags, redoing a faint tag, re-checking readability, and logging ready for handover\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f7f4ef\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#6b3e16\">WORKED MODEL · THREE-POT QUALITY CHECK &amp; REDO (STEP 3 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc3b4\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">1 · Need & Role<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">Shared-space pots<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc3b4\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">2 · Quality Check<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">1 of 3 tags faint<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#f5eadc\" stroke=\"#6b3e16\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">3 · Redo & Recheck<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">Rewrite + test again<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc3b4\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">4 · Honest Status<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">Ready · handover next<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#6b3e16\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#6b3e16\">Contribution step 3:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"11.9\" fill=\"#24190f\">Correction + repeat check: Redo the faint tag AND check readability again (never assume a second try passes unchecked!).<\/text>\n<\/svg>","title":"Step 3 · Redo the weak tag & re-check","caption":"Rewrite the faint tag AND repeat the readability check to confirm all 3 pass.","rsteps":[2]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step worked model for adding three pot tags, redoing a faint tag, re-checking readability, and logging ready for handover\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f7f4ef\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#6b3e16\">WORKED MODEL · THREE-POT QUALITY CHECK &amp; REDO (STEP 4 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc3b4\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">1 · Need & Role<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">Shared-space pots<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc3b4\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">2 · Quality Check<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">1 of 3 tags faint<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cfc3b4\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">3 · Redo & Recheck<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">Rewrite + test again<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#f5eadc\" stroke=\"#6b3e16\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.3\" font-weight=\"800\" fill=\"#4f2d0f\">4 · Honest Status<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"10.9\" fill=\"#594736\">Ready · handover next<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#6b3e16\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#6b3e16\">Contribution step 4:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"11.9\" fill=\"#24190f\">Faded status boundary: All 3 tags now pass -> record 'ready for handover' (delivery stays pending until passed on!).<\/text>\n<\/svg>","title":"Step 4 · Mark ready — handover still pending","caption":"Log own part, support, and 'ready to pass on' (delivery waits for actual handover).","rsteps":[3]}],"deskRef":{"words":[["service","Agreed practical work carried out to help other people."],["product","Something made and checked for community users to use (e.g. marked herb pots)."],["community","People who share a place or need — recorded by generic role, never personal details."],["role","The specific agreed part of the team contribution that I carry out."],["quality","How well our work meets the agreed user need (checked and re-checked after any fix)."],["handover","Passing checked work to the agreed person or group via an adult-arranged route."]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"Preparing a contribution is like packing and checking an online parcel at a dispatch bench: sealing a neat box makes it 'ready for dispatch', yet it is only 'delivered' once it reaches the recipient."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["Confirm need and carry out role","Check quality against the spec","Log own part and pending handover"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -1144,7 +837,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1210,48 +903,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1281,39 +932,11 @@ document.addEventListener('click', e => {
   }
 });
 
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
-
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -1340,77 +963,8 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
-});
-
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
 });
 
 // ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
@@ -1481,96 +1035,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Respond in the same colour, on the same page, or in your usual mode.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1583,71 +1105,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function(){
-  const mapCode = {"Draft A": "A", "Draft B": "B", "Draft C": "C"};
-  const stampText = {"Draft A": "✓ Ask adult to confirm role & step 1", "Draft B": "✓ Step with help counts — log help", "Draft C": "✓ Log own & teammate parts apart"};
-  const stampCol = {"Draft A": "#1b6e49", "Draft B": "#1b6e49", "Draft C": "#8b2e16"};
-  const stampBg = {"Draft A": "#e6f5ed", "Draft B": "#e6f5ed", "Draft C": "#fdeee9"};
-  window.__aaaOnWeDoSolve = function(g, idx, optIdx, item){
-    if (g === 'wd1'){
-      const k = mapCode[item.code];
-      const st = document.getElementById('w61-st-' + k);
-      const bx = document.getElementById('w61-box-' + k);
-      if (st){ st.textContent = stampText[item.code]; st.setAttribute('fill', stampCol[item.code]); }
-      if (bx){ bx.setAttribute('fill', stampBg[item.code]); bx.setAttribute('stroke', stampCol[item.code]); }
-    }
-    if (g === 'wd2'){
-      const r = document.getElementById('w61-rep-' + idx);
-      const t = document.getElementById('w61-rep-txt-' + idx);
-      if (r){ r.setAttribute('fill', '#e6f5ed'); r.setAttribute('stroke', '#1b6e49'); }
-      if (t && item.fixed_line){ t.textContent = '✓ ' + item.fixed_line; t.setAttribute('fill', '#135236'); }
-      else if (t && idx === 2){ t.textContent = "✓ Hinge solved: Redo the faint tag, repeat the readability check, and keep handover pending."; t.setAttribute('fill', '#135236'); }
-    }
-  };
-  window.__aaaOnFix = function(g, idx, item){
-    if (g === 'wd2'){
-      const r = document.getElementById('w61-rep-' + idx);
-      const t = document.getElementById('w61-rep-txt-' + idx);
-      if (r){ r.setAttribute('fill', '#e6f5ed'); r.setAttribute('stroke', '#1b6e49'); }
-      if (t && item.fixed_line){ t.textContent = '✓ ' + item.fixed_line; t.setAttribute('fill', '#135236'); }
-    }
-  };
-  window.__aaaOnReset = function(){
-    ["A", "B", "C"].forEach(function(k){
-      const st = document.getElementById('w61-st-' + k);
-      const bx = document.getElementById('w61-box-' + k);
-      if (st){ st.textContent = 'Pending verdict…'; st.setAttribute('fill', '#485866'); }
-      if (bx){ bx.setAttribute('fill', '#ffffff'); bx.setAttribute('stroke', '#8a96a3'); }
-    });
-    const orig = [["#fff7ed", "#c9823b", "Card E: 'One adult check is still missing, so skip today completely and leave a blank sheet.'"], ["#fff7ed", "#c9823b", "Card D: 'Pots are ready on our desk, though users have not received them — log DELIVERED.'"], ["#eef4f8", "#637d92", "Hinge: One of the three shared-space pot tags is too faint to read. What must happen next?"]];
-    orig.forEach(function(o, i){
-      const r = document.getElementById('w61-rep-' + i);
-      const t = document.getElementById('w61-rep-txt-' + i);
-      if (r){ r.setAttribute('fill', o[0]); r.setAttribute('stroke', o[1]); }
-      if (t){ t.textContent = o[2]; t.setAttribute('fill', '#16222d'); }
-    });
-  };
-})();
-</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1682,7 +1143,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1799,185 +1260,4 @@ setInterval(pace, 15000);
 stageChanged();
 window.addEventListener('load', function(){ later(); });
 })();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
-})();
-
-(function(){
- const $=k=>document.getElementById(k);
- const all=s=>Array.from(document.querySelectorAll(s));
- const startArt=$('chkSvg').innerHTML,startNote=$('chkScanNote').textContent;
- $('useMore').addEventListener('click',()=>{
-   if(!$('extraHinge').hidden)$('extraHinge').scrollIntoView({block:'start'});
- });
- function mirror(cb,n){
-   let top=document.querySelector('#loDrawer [data-sc="'+n+'"]');
-   if(top.checked!==cb.checked){top.checked=cb.checked;top.dispatchEvent(new Event('change'));}
-   all('.privateTick[data-tick="'+n+'"]').forEach(x=>{x.checked=cb.checked});
- }
- all('.privateTick').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.tick)));
- all('#loDrawer [data-sc]').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.sc)));
- $('clearAll').addEventListener('click',()=>{
-   $('chkSvg').innerHTML=startArt;$('chkScanNote').textContent=startNote;
-   all('.chk-scan-btn, .wd-clue-btn, #arrClueBtn, #arrPlusBtn, #idoAnalogyBtn, #idoPenBtn, #wd1PenBtn, #parToggleBtn').forEach(x=>x.classList.remove('on'));
-   all('details').forEach(d=>d.open=false);
-   all('.catch-card').forEach(c=>{const b=c.querySelector('.tkaf-open');if(b){b.textContent='Open';c.classList.add('tkaf-shut')}});
-   $('parRevBtn').textContent='Reveal parallel check';
-   $('useMore').setAttribute('aria-expanded','false');
-   all('.source,.card').forEach(n=>n.scrollTop=0);
- });
-})();
-</script><dialog class="noprint" id="minute" aria-labelledby="mqask" data-mode="do" data-detail="Check the change against the original need.">
-<div class="mqback"><strong><small>First minute</small><span>Carry out our contribution</span></strong><button type="button" id="mqclose">Open board →</button></div>
-<div class="mqbody">
-<div class="mqleft"><svg viewBox="0 0 230 164" aria-hidden="true" stroke="#153c4b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="114" cy="146" rx="94" ry="9" fill="#bddccd" stroke="none"/><path d="M30 142V80l40-35 39 35v62z" fill="#fffdf3"/><path d="M51 141V99h25v42" fill="#4cae97"/><path d="M104 142V56l43-33 43 33v86" fill="#ffcb69"/><path d="M134 142v-36h26v36M120 67h16v17h-16zM159 67h16v17h-16z" fill="#fffdf3"/><circle cx="191" cy="94" r="21" fill="#4cae97"/><path d="M191 95v47M18 142h196"/></svg><small>Community · Week 6</small><strong>A quiet start</strong><p>A few marks are enough. Keep your first try.</p></div>
-<div class="mqwork"><div class="mqkind">Try it in your book</div><h2 tabindex="-1" autofocus id="mqask">The team is handing over a small batch of labels.</h2>
-<div class="mqoptions"><div class="mqstep"><span class="mqletter">1</span><span>Show one change you made or draw it from an example.</span></div><div class="mqstep"><span class="mqletter">2</span><span>Add a phrase saying who it helps.</span></div></div>
-<p hidden class="mqhint" id="mqhint">Use “I changed ___ so the reader could ___.”</p><p role="status" aria-live="polite" class="mqfeed" id="mqfeed" hidden></p>
-<div class="mqcontrols"><button type="button" id="mqclue" aria-expanded="false" aria-controls="mqhint">Clue</button><button type="button" id="mqundo" hidden>Undo</button><button type="button" id="mqagain" hidden>Start again</button><button type="button" class="mqnext" id="mqnext">Check my idea</button></div>
-</div></div></dialog>
-<script>(function () {
-'use strict';
-const el = id => document.getElementById(id);
-const dialog = el('minute');
-if (!dialog || typeof dialog.showModal !== 'function') {
-  el('mstart').hidden=true;
-  el('mtools').hidden=true;
-  el('mqbar').classList.remove('mcollapsed');
-  return;
-}
-const mode = dialog.dataset.mode;
-const buttons = Array.from(dialog.querySelectorAll('.mqoption'));
-const feed = el('mqfeed'), hint = el('mqhint'), clue=el('mqclue'), undo=el('mqundo'), next=el('mqnext');
-const again=el('mqagain');
-const selected=[];
-const label = b => b.querySelector('.mqletter');
-const done = dialog.dataset.detail;
-const mark = (b,on) => b.setAttribute('aria-pressed',String(on));
-function reveal(node) {
- if (node.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom-10) node.scrollIntoView({block:'nearest'});
-}
-function say(text, retry){
- feed.hidden=!text;
- feed.dataset.ask=retry?'yes':'no';
- feed.textContent=text;
- if(text)reveal(feed);
-}
-function sequence(){
- buttons.forEach((b)=>{
-   const i=selected.indexOf(b);
-   label(b).textContent= i===-1?'·':String(i+1);
-   mark(b,i!==-1);
-   b.setAttribute('aria-label',(i===-1?'Choose ':('Step '+(i+1)+'. '))+b.lastElementChild.textContent);
- });
- undo.disabled=selected.length===0;
- if(selected.length===buttons.length){
-   const correct=selected.every((b,i)=>Number(b.dataset.slot)===i);
-   if(correct){
-    const focused=document.activeElement;
-    selected.forEach(b=>b.parentElement.append(b));
-    if(buttons.includes(focused))focused.focus({preventScroll:true});
-    say(done);
-   }
-   else {
-    const same = selected.findIndex((b,i)=>Number(b.dataset.slot)!==i);
-    say((same>0?'Keep the first step. Check what comes next. ':'Look again at which step comes first. ')+hint.textContent+' Undo a step or start again.',true);
-   }
- } else { say(''); }
-}
-function toggleClue(on) {
- hint.hidden=!on; clue.setAttribute('aria-expanded',String(on));
- clue.textContent=on?'Hide clue':'Clue';
- if(on)reveal(hint);
-}
-function clear() {
- selected.length=0;
- toggleClue(false);
- if(mode==='order'){buttons.forEach(b=>b.parentElement.append(b));sequence();}
- else { buttons.forEach(b=>mark(b,false)); say(''); }
- if(mode==='do')next.textContent='Check my idea';
-}
-function open(){
- if(dialog.open)return;
- clear();dialog.showModal();dialog.scrollTop=0;
-}
-el('mstart').onclick=open;
-el('mqclose').onclick=()=>dialog.close();
-dialog.addEventListener('close',()=>{clear();});
-dialog.addEventListener('keydown',e=>e.stopPropagation());
-clue.onclick=()=>toggleClue(hint.hidden);
-buttons.forEach(b=>{
- b.onclick=function(){
-   if(mode==='order'){
-    if(selected.includes(b))selected.splice(selected.indexOf(b));
-    else selected.push(b);
-    sequence();
-   } else {
-    buttons.forEach(x=>mark(x,x===b));
-    if(mode==='both' || b.dataset.slot===mode)say(done);
-    else {toggleClue(false);say(hint.textContent+' Take another look.',true);}
-   }
- };
-});
-undo.onclick=()=>{selected.pop();sequence();};
-again.onclick=()=>{clear();buttons[0]?.focus({preventScroll:true});dialog.scrollTop=0;};
-next.onclick=()=>{
- if(mode==='do' && feed.hidden) {say(done);next.textContent='Open board →';reveal(next);return;}
- dialog.close();
-};
-el('mtools').onclick=()=>{
- const off=el('mqbar').classList.toggle('mcollapsed');
- el('mtools').setAttribute('aria-expanded',String(!off));
- el('mtools').textContent=off?'Tools':'Hide tools';
-};
-el('clearAll')?.addEventListener('click',clear);
-if(location.hash==='#first-minute')open();
-})();</script>
-</body></html>
+</script></body></html>

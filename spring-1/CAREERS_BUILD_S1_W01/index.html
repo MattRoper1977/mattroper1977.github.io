@@ -589,7 +589,40 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 }
 @media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
 @media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
-@media print{#minute,.mtools,.mstart{display:none!important}}</style></head>
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -599,18 +632,16 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <span class="ttl">Keep a spending diary</span>
     <span class="meta">Careers · BASE · Spring 1 · Week 1</span>
   </div>
-  <button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
   <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
   <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Temporary typing pad visible on this screen">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Public lesson setup and where to find the full notes privately">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -647,10 +678,10 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <button><span>7 · Check</span><small>33–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
-<div id="goalline"><b>Goal</b>I can track what went out and what stayed in a purse.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>I can track what went out and what stayed in a purse.</span></label><label><input type="checkbox" data-sc="1"><span>I put each slip on a day and gave a reason for a label.</span></label><label><input type="checkbox" data-sc="2"><span>My paid, saved and loose money adds up to the start.</span></label></div></div>
+<div id="goalline"><b>Goal</b>I can track what went out and what stayed in a purse.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>I can put each slip on a day and gave a reason for a label.</span></label><label><input type="checkbox" data-sc="2"><span>My paid, saved and loose money adds up to the start.</span></label></div></div>
 <div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board">
   <span class="rr-tag">Board Rule</span>
   <div class="rr-steps"><span class="rr-step" data-rstep="0">Lay out the week </span> → <span class="rr-step" data-rstep="1"> Sort the money </span> → <span class="rr-step" data-rstep="2"> Check the purse</span></div>
@@ -658,129 +689,19 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 
 <main class="deck">
 
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive · Practice purse</h1>
-      <span class="pill">0–5 min · silent · on your own</span>
-      <span class="pill muted">Your card</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">Recall clues</button>
-      <button class="mini-btn gold" id="arrPlusBtn">★+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all (4 min)</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Open your book. Start with what you remember.</span>
-    <span class="pill ok">Quiet thinking time</span>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Look closely</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 96" role="img" aria-label="Practice purse"><title>Practice purse</title><rect x="1" y="1" width="648" height="94" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Practice purse</text><rect x="10" y="36" width="630" height="51" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Today’s materials</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">Practice coins worth £14, four loose slips and an envelope.</text></svg></div>
-        <div class="canvas-bar"><span>Practice purse</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top">
-            <h3>Joining now?</h3>
-            <button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button>
-          </div>
-          <ul><li>Use your short-sequence card.</li></ul>
-          <div class="cc-foot">Return to the current stage when ready.</div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Open your book or use the type pad.</li><li class="dim">Try each recall question.</li><li class="dim">Think about the lead-in.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">What does a receipt tell a diary writer?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Look for a finished payment.</div><div class="ans">What was paid</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">Why might the same item be a need for one worker?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Read what the worker must do.</div><div class="ans">Their job needs it</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">Where is money when someone sets it aside?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Trace who still owns the coins.</div><div class="ans">Still theirs for later</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">Which slip would show that money has already moved?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Point to the material or record that led you to that decision.</div><div class="ans">A receipt or transfer slip for a move that happened.</div></div><div class="book-frame">In your book · Look for a finished payment. / Read what the worker must do. / Trace who still owns the coins.</div>
-      <div class="stretch-box" id="arrPlusBox">Which mark shows where an entry belongs?</div>
-      <div class="late-tip">Use your short-sequence card.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter · strongest evidence</h1>
-      <span class="pill">5–8 min · on your own · write then show</span>
-      <span class="pill gold">First response</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare choices</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Work on your own first. Save the detail that decided it.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Strongest evidence</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 116" role="img" aria-label="Ticket stubs · source records"><title>Ticket stubs · source records</title><rect x="1" y="1" width="648" height="114" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Ticket stubs · source records</text><rect x="10" y="36" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Ticket wallet</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">Day 2 has an actual £3 bus ticket. A loose price card offers a £4</text><text x="24" y="97" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">ticket for a later trip. No one has bought it.</text></svg></div>
-      <div class="canvas-bar"><span>Make a first choice.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">How to inspect the case</h3></div>
-        <ul><li>Find the record of a payment that happened.</li><li>Point to one feature before you compare answers.</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the case.</li><li class="dim">Record your choice and reason.</li><li class="dim">Show it quietly or pass.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Which amount goes in the diary for Day 2?</p>
-      <details><summary>Read the slip in words</summary><p>Which amount goes in the diary for Day 2? Ticket wallet: Day 2 has an actual £3 bus ticket. A loose price card offers a £4 ticket for a later trip. No one has bought it.</p></details><div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>A ·</b> £4 paid</div><div class="opt-why">£4 is a price for a possible later trip.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>B ·</b> £3 paid</div><div class="opt-why">The £3 ticket records the bus payment on Day 2.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C ·</b> £7 paid</div><div class="opt-why">£7 would add the possible trip to the actual payment.</div></button></div>
-      <div class="tally-bar noprint">
-        <b>Silent tally:</b>
-
-
-
-
-      </div>
-      <div class="book-frame">
-        <b>In your book · one response</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">Frame</button>
-          <button data-tier="ind">Starter</button>
-          <button data-tier="asp">Own words</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">I chose ___ because ___.</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>The detail that matters is…</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Give your choice and the reason.</div>
-      </div>
-      <div class="late-tip">Start with one choice. Tell an adult quietly if you prefer.</div>
-
-    </div>
-  </div>
-</section>
-
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do · Watch the model</h1>
       <span class="pill">8–13 min · teacher models → fade to you</span>
-      <span class="pill muted">Watch, then try</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal step boxes</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
@@ -793,148 +714,26 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
         <h2 id="idoVisTitle">Open the purse</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 159" role="img" aria-label="The locker purse · Open the purse"><title>The locker purse · Open the purse</title><rect x="1" y="1" width="648" height="157" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="23" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#19383e">The locker purse</text><text x="12" y="48" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#19383e">Loose</text><rect x="68" y="34" width="50" height="13" rx="3" fill="#6caba0" stroke="#304953" stroke-width="2"></rect><text x="146" y="48" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#19383e">£10</text><text x="12" y="73" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#19383e">Paid</text><rect x="68" y="59" width="2" height="13" rx="3" fill="#6caba0" stroke="#304953" stroke-width="2"></rect><text x="146" y="73" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#19383e">£0</text><text x="12" y="98" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#19383e">Saved</text><rect x="68" y="84" width="2" height="13" rx="3" fill="#6caba0" stroke="#304953" stroke-width="2"></rect><text x="146" y="98" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#19383e">£0</text><text x="202" y="55" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#19383e">Open the purse</text><text x="202" y="86" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#19383e">Start £10 / paid out ___ / saved ___</text></svg></div>
+      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 650 159" role="img" aria-label="The locker purse · Open the purse"><title>The locker purse · Open the purse</title><rect x="1" y="1" width="648" height="157" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="23" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#19383e">The locker purse</text><text x="12" y="48" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#19383e">Loose</text><rect x="68" y="34" width="50" height="13" rx="3" fill="#6caba0" stroke="#304953" stroke-width="2"></rect><text x="146" y="48" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#19383e">£10</text><text x="12" y="73" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#19383e">Paid</text><rect x="68" y="59" width="2" height="13" rx="3" fill="#6caba0" stroke="#304953" stroke-width="2"></rect><text x="146" y="73" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#19383e">£0</text><text x="12" y="98" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#19383e">Saved</text><rect x="68" y="84" width="2" height="13" rx="3" fill="#6caba0" stroke="#304953" stroke-width="2"></rect><text x="146" y="98" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#19383e">£0</text><text x="202" y="55" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#19383e">Open the purse</text><text x="202" y="86" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#19383e">Start £10 / paid out ___ / saved ___</text></svg></div>
       <div class="canvas-bar"><span id="idoVisCap">I put £10 on the mat. I leave three empty spaces for paid out, saved and loose so the same coin cannot go in two places.</span></div>
       <div class="analogy-box" id="idoAnalogy">I move each coin once because a saved coin still belongs to the worker. I count the three spaces back to £10 to check that none has gone missing.</div>
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Watch the first example.</li><li class="dim">Anticipate the next move.</li><li class="dim">Try the last step before the reveal.</li></ol>
-      </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Open the purse</button><button class="tab-btn" data-idotab="1">2 · Place the fare</button><button class="tab-btn" data-idotab="2">3 · Keep the saving</button><button class="tab-btn" data-idotab="3">4 · Read back the week</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Open the purse</b></p><p>I put £10 on the mat. I leave three empty spaces for paid out, saved and loose so the same coin cannot go in two places.</p><div class="wo"><span class="wl">Why use three spaces?</span><span class="wp">Think, then reveal</span><span class="wa">They keep money paid to a shop apart from saved and loose money.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Place the fare</b></p><p>The fare slip says £2. I move £2 to paid out. Eight pounds stay in the purse because the ride was paid for.</p><div class="wo"><span class="wl">How much stays after the fare?</span><span class="wp">Think, then reveal</span><span class="wa">£8 stays. £10 less £2 is £8.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Keep the saving</b></p><p>I move £3 from the purse into the locker tin. The worker still owns it. I mark it as saved and count £5 loose.</p><div class="wo"><span class="wl">Who still owns the £3?</span><span class="wp">Think, then reveal</span><span class="wa">The worker does. Moving coins into the tin is saving.</span></div></div><div class="ido-panel" data-idopanel="3" data-pause="A new treat slip appears. Consider what happens to paid out and loose."><p><b>Try the last move · Read back the week</b></p><p>A new treat slip appears. Consider what happens to paid out and loose.</p><p data-worked-last="" hidden="">A treat costs £1. Now £3 was paid out, £3 was saved and £4 is loose. I count £3 + £3 + £4 to check the £10 start.</p><div class="wo"><span class="wl">Which total checks the starting purse?</span><span class="wp">Think, then reveal</span><span class="wa">£3 paid out plus £3 saved plus £4 loose makes £10.</span></div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Open the purse</b></p><p>I put £10 on the mat. I leave three empty spaces for paid out, saved and loose so the same coin cannot go in two places.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">They keep money paid to a shop apart from saved and loose money.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Place the fare</b></p><p>The fare slip says £2. I move £2 to paid out. Eight pounds stay in the purse because the ride was paid for.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">£8 stays. £10 less £2 is £8.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Keep the saving</b></p><p>I move £3 from the purse into the locker tin. The worker still owns it. I mark it as saved and count £5 loose.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">The worker does. Moving coins into the tin is saving.</span></div></div><div class="ido-panel" data-idopanel="3" data-pause="A new treat slip appears. Consider what happens to paid out and loose."><p><b>Worked example · Read back the week</b></p><p>A new treat slip appears. Consider what happens to paid out and loose.</p><p data-worked-last="" hidden="">A treat costs £1. Now £3 was paid out, £3 was saved and £4 is loose. I count £3 + £3 + £4 to check the £10 start.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">£3 paid out plus £3 saved plus £4 loose makes £10.</span></div></div></div>
 
     </div>
   </div>
 </section>
 
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do · sort into two groups</h1>
-      <span class="pill">13–17 min · together · decide privately or pass</span>
-      <span class="pill gold">Think together</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Think, compare with a partner, then volunteer a reason.</span>
-    <span class="pill ok" id="wd1Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Sort into two groups</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 116" role="img" aria-label="Canteen counter · source records"><title>Canteen counter · source records</title><rect x="1" y="1" width="648" height="114" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Canteen counter · source records</text><rect x="10" y="36" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Two slips</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">A worker pays £4 for a meal needed on shift and £1 for an extra</text><text x="24" y="97" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">cake. Both coins go to the seller.</text></svg></div>
-      <div class="canvas-bar"><span id="wd1Cap">Use the evidence before hearing another reason.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Look for the deciding detail.</li><li class="dim">Compare your reasons.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">Canteen counter</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">Which pair fits this worker’s record?</div><div class="w3-source"><button type="button" class="btn small" data-w3-record="wd1-0">View Canteen counter drawing</button><dl style="margin:.4rem 0"><dt><b>Two slips</b></dt><dd style="margin:0 0 .3rem">A worker pays £4 for a meal needed on shift and £1 for an extra cake. Both coins go to the seller.</dd></dl></div><div class="wd-clue" id="clue-wd1-0">Ask what each purchase was for and where the coin went.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">Meal want, cake need</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">Meal need, cake saved</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">Meal need, cake want</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Dry pen</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">Which entry belongs in the diary?</div><div class="w3-source"><button type="button" class="btn small" data-w3-record="wd1-1">View Dry pen drawing</button><dl style="margin:.4rem 0"><dt><b>Stock note</b></dt><dd style="margin:0 0 .3rem">A worker’s only pen runs dry. A plain refill costs £2. A glitter pen sleeve costs £3. The worker buys only the refill.</dd></dl></div><div class="wd-clue" id="clue-wd1-1">Trace the words that tell you what left the shop.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">Refill, £2 paid</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">Sleeve, £3 paid</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">Both items, £5 paid</button></div><div class="wd-fb" id="fb-wd1-1"></div></div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="" >Start again</button><button type="button" id="useMore" class="" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>A worker has £8. They put £2 in a pot to save. A mate says, “You only own £6 now.” Is that right?</h2><p class="">Draw eight dots. Ring the saved coins. Point to all the money the worker owns.</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="">All £8 still belongs to the worker. £2 is in the pot and £6 is loose.</p></div><div class="hingeStep" hidden><p class="">Now the worker pays £2 from the pot for a ticket. Show what they still own.</p></div><div class="hingeStep" hidden><p class="">Cross out the £2 paid. There is £6 loose and nothing left in the pot. £6 + £2 paid makes £8.</p></div></div><button type="button" id="hingeBack" class="" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>5 · We do 2 · Test the decision</h1>
-      <span class="pill">17–20 min · hinge and retry</span>
-      <span class="pill gold">Decision and reason</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Parallel recheck (no menu)</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Keep your first decision. Check it against a second case.</span>
-    <span class="pill ok" id="wd2Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Test the decision</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 116" role="img" aria-label="Tool tin · source records"><title>Tool tin · source records</title><rect x="1" y="1" width="648" height="114" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Tool tin · source records</text><rect x="10" y="36" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">End count</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">A fitter has £9 loose. They put £3 into their own tool tin. They</text><text x="24" y="97" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">do not buy anything.</text></svg></div>
-      <div class="canvas-bar"><span id="wd2Cap">Use the evidence before hearing another reason.</span></div>
-      <div class="parallel-box" id="parallelBox"><h4>Parallel check</h4><p>A locker slip lists a £2 key price. A receipt shows the key cost £1 in a sale. Which figure goes in the diary?</p><button class="mini-btn" id="parRevBtn">Reveal after your try</button><div class="wd-fb ok" id="parAns">£1. The receipt shows the payment. £2 was a listed price.</div></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Try each case.</li><li class="dim">Keep your first answer before checking.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Tool tin</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">How much is still the fitter’s money?</div><div class="w3-source"><button type="button" class="btn small" data-w3-record="wd2-0">View Tool tin drawing</button><dl style="margin:.4rem 0"><dt><b>End count</b></dt><dd style="margin:0 0 .3rem">A fitter has £9 loose. They put £3 into their own tool tin. They do not buy anything.</dd></dl></div><div class="wd-clue" id="clue-wd2-0">Count both places once.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">£6 in all</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">£9 in all</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">£12 in all</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Copied receipt</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">What should the checker do?</div><div class="w3-source"><button type="button" class="btn small" data-w3-record="wd2-1">View Copied receipt drawing</button><dl style="margin:.4rem 0"><dt><b>Two diary lines</b></dt><dd style="margin:0 0 .3rem">A draft lists a £2 fare twice. There is one ticket, one journey and one payment.</dd></dl></div><div class="wd-clue" id="clue-wd2-1">Match the number of payments with the number of records.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">Keep both fares</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">Remove both fares</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">Keep one fare</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div>
-      <div class="self-check"><b>Quiet check-in</b> Point to the detail you used. Show an adult if you want to revisit it.</div>
-
-    </div>
-  </div>
-</div></section>
-
-
-<section class="screen" id="scr-solo"><div class="newunit"><div class="newbar"><span class="eyebrow">My task   /   One step at a time</span><div><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary" >Next step →</button></div></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source" tabindex="0"><p><b>Start card</b> · The worker starts Day 1 with £14 in the purse. The save envelope is empty. The worker needs the bus for work and soap for washing.</p><p><b>Loose slips</b> · Day 4: put £4 in the save envelope. Day 2: bought a treat for £2. Day 5: bought soap for £2. Day 1: paid £3 for the bus.</p><p><b>End card</b> · No money moved on Days 3, 6 or 7. At the end, count the loose coins and the envelope apart.</p></div><details ><summary>See the source picture</summary><div class="ref"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 155" role="img" aria-label="Practice purse"><title>Practice purse</title><rect x="1" y="1" width="648" height="153" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"/><text x="14" y="22" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#19383e">Diary · put a slip on its day</text><rect x="12" y="38" width="83" height="72" rx="3" fill="#fcf1da" stroke="#304953" stroke-width="2"/><text x="21" y="62" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Day 1</text><path d="M19 91 L85 91" fill="none" stroke="#83908b" stroke-width="1" stroke-linecap="round"/><rect x="102" y="38" width="83" height="72" rx="3" fill="#fcf1da" stroke="#304953" stroke-width="2"/><text x="111" y="62" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Day 2</text><path d="M109 91 L175 91" fill="none" stroke="#83908b" stroke-width="1" stroke-linecap="round"/><rect x="192" y="38" width="83" height="72" rx="3" fill="#fcf1da" stroke="#304953" stroke-width="2"/><text x="201" y="62" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Day 3</text><path d="M199 91 L265 91" fill="none" stroke="#83908b" stroke-width="1" stroke-linecap="round"/><rect x="282" y="38" width="83" height="72" rx="3" fill="#fcf1da" stroke="#304953" stroke-width="2"/><text x="291" y="62" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Day 4</text><path d="M289 91 L355 91" fill="none" stroke="#83908b" stroke-width="1" stroke-linecap="round"/><rect x="372" y="38" width="83" height="72" rx="3" fill="#fcf1da" stroke="#304953" stroke-width="2"/><text x="381" y="62" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Day 5</text><path d="M379 91 L445 91" fill="none" stroke="#83908b" stroke-width="1" stroke-linecap="round"/><rect x="462" y="38" width="83" height="72" rx="3" fill="#fcf1da" stroke="#304953" stroke-width="2"/><text x="471" y="62" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Day 6</text><path d="M469 91 L535 91" fill="none" stroke="#83908b" stroke-width="1" stroke-linecap="round"/><rect x="552" y="38" width="83" height="72" rx="3" fill="#fcf1da" stroke="#304953" stroke-width="2"/><text x="561" y="62" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Day 7</text><path d="M559 91 L625 91" fill="none" stroke="#83908b" stroke-width="1" stroke-linecap="round"/><text x="15" y="139" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">Paid out £___        Saved £___        Loose £___</text></svg></div></details></div><div class="newtile alt"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Lay out the week</h2><p class="">Place the slips by day. Mark the days when nothing moved.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Sort the money</h2><p class="">Point to need, want or save for each move. Give one reason.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Check the purse</h2><p class="">Move the practice coins. Record paid out, saved and loose. Count back to the start.</p></div><p class="cue">Use the format marked on your card. Keep your first attempt.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I put each slip on a day and gave a reason for a label.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>My paid, saved and loose money adds up to the start.</span></label><details><summary>Test the same work</summary><p class="">Slide £1 from loose cash to savings on the same diary. What changes? What stays the same?</p></details></div></div></div></section><section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately • two things to look for</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I put each slip on a day and gave a reason for a label.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>My paid, saved and loose money adds up to the start.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check · A fresh case</h1>
-      <span class="pill">33–36 min · everyone answers · 1 / 2 / 3 or pass</span>
-      <span class="pill gold">Evidence check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare choices</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Use the new evidence to make your own decision.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Inspect the choices</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 116" role="img" aria-label="Market purse · source records"><title>Market purse · source records</title><rect x="1" y="1" width="648" height="114" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Market purse · source records</text><rect x="10" y="36" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Closing count</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">A stall helper starts with £12. They pay £5 at a shop and put £2</text><text x="24" y="97" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">in their own saving pot.</text></svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Read the three possibilities.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Start</button><button class="mini-btn chk-scan-btn" data-scan="1">Shop</button><button class="mini-btn chk-scan-btn" data-scan="2">Pot</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Decide on your own.</li><li class="dim">Point to your evidence.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">What is loose in the purse now?</p>
-      <details><summary>Read the slip in words</summary><p>What is loose in the purse now? Closing count: A stall helper starts with £12. They pay £5 at a shop and put £2 in their own saving pot.</p></details><div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="1" data-idx="0"><div><b>1 ·</b> £5 loose</div><div class="opt-why">£12 less £5 paid and £2 saved leaves £5 loose.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>2 ·</b> £7 loose</div><div class="opt-why">£7 still includes the two coins in the pot.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3 ·</b> £10 loose</div><div class="opt-why">£10 removes the saving but ignores the shop payment.</div></button></div>
-      <div class="book-frame">My deciding detail was ___.</div>
-      <div class="late-tip">Join this case wherever you got to on your card.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-signoff"><div class="newunit"><div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit" class="" >Cover the follow-up</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p class="">A repair runner starts with £11 and pays £4 for work gloves. They put £3 of the rest in their own tin. A note calls the whole £7 spending. Is that right?</p><button type="button" id="showB" class="primary" >Show part B →</button></div><div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p class="">Show what was paid, what was saved and what is loose. How can someone check the start?</p><button type="button" id="respond" class="primary" >After feedback →</button></div></div><div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Make your change in the same colour, on the same page, or in your usual way. Show an adult what you changed and why.</div><p class="cue">Optional private check • Tell an adult which step still feels hard. You can say red, amber or green, point to your card, or pass. Agree what will help and check it together.</p></div></div></section></main>
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · Use your card · 13–17 min</div><h1>Sort the payments into needs and wants.</h1><div class="source-panel" data-source="0"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 650 116" role="img" aria-label="Canteen counter · source records"><title>Canteen counter · source records</title><rect x="1" y="1" width="648" height="114" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Canteen counter · source records</text><rect x="10" y="36" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Two slips</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">A worker pays £4 for a meal needed on shift and £1 for an extra</text><text x="24" y="97" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">cake. Both coins go to the seller.</text></svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Try the new case on your card</h1><div class="source-panel" data-source="0"><p>A worker has £8. They put £2 in a pot to save.</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main>
 
 <dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
@@ -948,8 +747,8 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"CAREERS_BUILD_S1_W01","title":"Keep a spending diary","world":"Practice purse","subject":"Careers","pathway":"BASE","slot":"Date: ____ · Next","lo":"I can track what went out and what stayed in a purse.","sc":["I can track what went out and what stayed in a purse.","I put each slip on a day and gave a reason for a label.","My paid, saved and loose money adds up to the start."],"rule":"Lay out the week → Sort the money → Check the purse","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[1,2],"7":[2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"Open the purse","caption":"I put £10 on the mat. I leave three empty spaces for paid out, saved and loose so the same coin cannot go in two places.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 159\" role=\"img\" aria-label=\"The locker purse · Open the purse\"><title>The locker purse · Open the purse<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"157\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"23\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#19383e\">The locker purse<\/text><text x=\"12\" y=\"48\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Loose<\/text><rect x=\"68\" y=\"34\" width=\"50\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"48\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£10<\/text><text x=\"12\" y=\"73\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Paid<\/text><rect x=\"68\" y=\"59\" width=\"2\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"73\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£0<\/text><text x=\"12\" y=\"98\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Saved<\/text><rect x=\"68\" y=\"84\" width=\"2\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"98\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£0<\/text><text x=\"202\" y=\"55\" font-family=\"Arial,sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#19383e\">Open the purse<\/text><text x=\"202\" y=\"86\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"400\" fill=\"#19383e\">Start £10 / paid out ___ / saved ___<\/text><\/svg>","rsteps":[0]},{"title":"Place the fare","caption":"The fare slip says £2. I move £2 to paid out. Eight pounds stay in the purse because the ride was paid for.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 159\" role=\"img\" aria-label=\"The locker purse · Place the fare\"><title>The locker purse · Place the fare<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"157\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"23\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#19383e\">The locker purse<\/text><text x=\"12\" y=\"48\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Loose<\/text><rect x=\"68\" y=\"34\" width=\"40\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"48\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£8<\/text><text x=\"12\" y=\"73\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Paid<\/text><rect x=\"68\" y=\"59\" width=\"10\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"73\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£2<\/text><text x=\"12\" y=\"98\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Saved<\/text><rect x=\"68\" y=\"84\" width=\"2\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"98\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£0<\/text><text x=\"202\" y=\"55\" font-family=\"Arial,sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#19383e\">Place the fare<\/text><text x=\"202\" y=\"86\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"400\" fill=\"#19383e\">Fare £2 / purse £8<\/text><\/svg>","rsteps":[1]},{"title":"Keep the saving","caption":"I move £3 from the purse into the locker tin. The worker still owns it. I mark it as saved and count £5 loose.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 159\" role=\"img\" aria-label=\"The locker purse · Keep the saving\"><title>The locker purse · Keep the saving<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"157\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"23\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#19383e\">The locker purse<\/text><text x=\"12\" y=\"48\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Loose<\/text><rect x=\"68\" y=\"34\" width=\"25\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"48\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£5<\/text><text x=\"12\" y=\"73\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Paid<\/text><rect x=\"68\" y=\"59\" width=\"10\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"73\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£2<\/text><text x=\"12\" y=\"98\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Saved<\/text><rect x=\"68\" y=\"84\" width=\"15\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"98\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£3<\/text><text x=\"202\" y=\"55\" font-family=\"Arial,sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#19383e\">Keep the saving<\/text><text x=\"202\" y=\"86\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"400\" fill=\"#19383e\">Tin £3 / purse £5<\/text><\/svg>","rsteps":[2]},{"title":"Read back the week","caption":"A treat costs £1. Now £3 was paid out, £3 was saved and £4 is loose. I count £3 + £3 + £4 to check the £10 start.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 159\" role=\"img\" aria-label=\"The locker purse · Read back the week\"><title>The locker purse · Read back the week<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"157\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"23\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#19383e\">The locker purse<\/text><text x=\"12\" y=\"48\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Loose<\/text><rect x=\"68\" y=\"34\" width=\"20\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"48\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£4<\/text><text x=\"12\" y=\"73\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Paid<\/text><rect x=\"68\" y=\"59\" width=\"15\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"73\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£3<\/text><text x=\"12\" y=\"98\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Saved<\/text><rect x=\"68\" y=\"84\" width=\"15\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"98\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£3<\/text><text x=\"202\" y=\"55\" font-family=\"Arial,sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#19383e\">Read back the week<\/text><text x=\"202\" y=\"86\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"400\" fill=\"#19383e\">Paid £3 / saved £3 / loose £4<\/text><\/svg>","rsteps":[2]}],"wd1":[{"name":"Canteen counter","goal":"Which pair fits this worker’s record?","text":"Which pair fits this worker’s record? Two slips: A worker pays £4 for a meal needed on shift and £1 for an extra cake. Both coins go to the seller.","clue":"Ask what each purchase was for and where the coin went.","choices":["Meal want, cake need","Meal need, cake saved","Meal need, cake want"],"answer":"Meal need, cake want","ok_idx":2,"why_ok":"The meal was needed on shift. The extra cake was chosen for pleasure.","why_no":"The slip says the meal was needed and the cake was extra. The cake coin went to the seller. It did not stay with the worker.","optionNotes":["The slip says the meal was needed and the cake was extra.","The cake coin went to the seller. It did not stay with the worker.","The meal was needed on shift. The extra cake was chosen for pleasure."],"source":[["Two slips","A worker pays £4 for a meal needed on shift and £1 for an extra cake. Both coins go to the seller.","t"]],"code":"Canteen counter","sourceRows":[["Two slips","A worker pays £4 for a meal needed on shift and £1 for an extra cake. Both coins go to the seller.","t"]],"picture":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 116\" role=\"img\" aria-label=\"Canteen counter · source records\"><title>Canteen counter · source records<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"114\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Canteen counter · source records<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Two slips<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">A worker pays £4 for a meal needed on shift and £1 for an extra<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">cake. Both coins go to the seller.<\/text><\/svg>"},{"name":"Dry pen","goal":"Which entry belongs in the diary?","text":"Which entry belongs in the diary? Stock note: A worker’s only pen runs dry. A plain refill costs £2. A glitter pen sleeve costs £3. The worker buys only the refill.","clue":"Trace the words that tell you what left the shop.","choices":["Refill, £2 paid","Sleeve, £3 paid","Both items, £5 paid"],"answer":"Refill, £2 paid","ok_idx":0,"why_ok":"Only the refill was bought, so the diary records £2.","why_no":"The sleeve had a price tag but stayed in the shop. £5 counts a sleeve the worker did not buy.","optionNotes":["Only the refill was bought, so the diary records £2.","The sleeve had a price tag but stayed in the shop.","£5 counts a sleeve the worker did not buy."],"source":[["Stock note","A worker’s only pen runs dry. A plain refill costs £2. A glitter pen sleeve costs £3. The worker buys only the refill.","t"]],"code":"Dry pen","sourceRows":[["Stock note","A worker’s only pen runs dry. A plain refill costs £2. A glitter pen sleeve costs £3. The worker buys only the refill.","t"]],"picture":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 116\" role=\"img\" aria-label=\"Dry pen · source records\"><title>Dry pen · source records<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"114\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Dry pen · source records<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Stock note<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">A worker’s only pen runs dry. A plain refill costs £2. A glitter<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">pen sleeve costs £3. The worker buys only the refill.<\/text><\/svg>"}],"wd2":[{"name":"Tool tin","goal":"How much is still the fitter’s money?","text":"How much is still the fitter’s money? End count: A fitter has £9 loose. They put £3 into their own tool tin. They do not buy anything.","clue":"Count both places once.","choices":["£6 in all","£9 in all","£12 in all"],"answer":"£9 in all","ok_idx":1,"why_ok":"£6 loose and £3 in the tin still belong to the fitter.","why_no":"£6 counts only the loose coins. £12 adds the tin to the original £9 a second time.","optionNotes":["£6 counts only the loose coins.","£6 loose and £3 in the tin still belong to the fitter.","£12 adds the tin to the original £9 a second time."],"source":[["End count","A fitter has £9 loose. They put £3 into their own tool tin. They do not buy anything.","t"]],"code":"Tool tin","sourceRows":[["End count","A fitter has £9 loose. They put £3 into their own tool tin. They do not buy anything.","t"]],"fixed_line":"£6 loose and £3 in the tin still belong to the fitter.","picture":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 116\" role=\"img\" aria-label=\"Tool tin · source records\"><title>Tool tin · source records<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"114\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Tool tin · source records<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">End count<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">A fitter has £9 loose. They put £3 into their own tool tin. They<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">do not buy anything.<\/text><\/svg>"},{"name":"Copied receipt","goal":"What should the checker do?","text":"What should the checker do? Two diary lines: A draft lists a £2 fare twice. There is one ticket, one journey and one payment.","clue":"Match the number of payments with the number of records.","choices":["Keep both fares","Remove both fares","Keep one fare"],"answer":"Keep one fare","ok_idx":2,"why_ok":"One payment needs one entry. Mark the other line as a copy.","why_no":"Two lines would count a single journey twice. Removing both would hide the fare that was paid.","optionNotes":["Two lines would count a single journey twice.","Removing both would hide the fare that was paid.","One payment needs one entry. Mark the other line as a copy."],"source":[["Two diary lines","A draft lists a £2 fare twice. There is one ticket, one journey and one payment.","t"]],"code":"Copied receipt","sourceRows":[["Two diary lines","A draft lists a £2 fare twice. There is one ticket, one journey and one payment.","t"]],"fixed_line":"One payment needs one entry. Mark the other line as a copy.","picture":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 116\" role=\"img\" aria-label=\"Copied receipt · source records\"><title>Copied receipt · source records<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"114\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Copied receipt · source records<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Two diary lines<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">A draft lists a £2 fare twice. There is one ticket, one journey<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">and one payment.<\/text><\/svg>"}],"chkScans":[{"label":"Start","note":"The stall helper begins with £12.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 96\" role=\"img\" aria-label=\"Start\"><title>Start<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"94\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Start<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"51\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Start<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The stall helper begins with £12.<\/text><\/svg>"},{"label":"Shop","note":"The shop takes £5.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 96\" role=\"img\" aria-label=\"Shop\"><title>Shop<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"94\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Shop<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"51\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Shop<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The shop takes £5.<\/text><\/svg>"},{"label":"Pot","note":"The helper puts £2 in their own pot.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 96\" role=\"img\" aria-label=\"Pot\"><title>Pot<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"94\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Pot<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"51\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Pot<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The helper puts £2 in their own pot.<\/text><\/svg>"}],"deskRef":{"words":[["receipt","a record of a payment"],["need","something the person needs in this case"],["saving","money kept for later"]],"sources":["Start card · The worker starts Day 1 with £14 in the purse. The save envelope is empty. The worker needs the bus for work and soap for washing.","Loose slips · Day 4: put £4 in the save envelope. Day 2: bought a treat for £2. Day 5: bought soap for £2. Day 1: paid £3 for the bus.","End card · No money moved on Days 3, 6 or 7. At the end, count the loose coins and the envelope apart."],"analogy":"I move each coin once because a saved coin still belongs to the worker. I count the three spaces back to £10 to check that none has gone missing."},"nextStep":{"feedback":[{"label":"Open the purse","look":"I put £10 on the mat. I leave three empty spaces for paid out, saved and loose so the same coin cannot go in two places.","next":"Why use three spaces?","edit":"Use the worked slip to check your answer.","fresh":"A new receipt has a day and price. Which mark shows the shop was paid?","expected":"The word “paid” or a payment record shows money went to the shop."},{"label":"Place the fare","look":"The fare slip says £2. I move £2 to paid out. Eight pounds stay in the purse because the ride was paid for.","next":"How much stays after the fare?","edit":"Use the worked slip to check your answer.","fresh":"A driver labels £2 left in their own pouch as money spent. Who still owns it?","expected":"The driver owns the £2. It belongs under saved or loose according to the pouch."},{"label":"Keep the saving","look":"I move £3 from the purse into the locker tin. The worker still owns it. I mark it as saved and count £5 loose.","next":"Who still owns the £3?","edit":"Use the worked slip to check your answer.","fresh":"A worker has two stubs with the same receipt number for one ride. How many payments count?","expected":"One payment. A second stub for the same ride would count it twice."},{"label":"Read back the week","look":"A treat costs £1. Now £3 was paid out, £3 was saved and £4 is loose. I count £3 + £3 + £4 to check the £10 start.","next":"Which total checks the starting purse?","edit":"Use the worked slip to check your answer.","fresh":"A £16 tray ends with £6 paid and £4 saved. How many coins’ worth should still be loose?","expected":"£6 loose. £6 + £4 + £6 = £16."}],"plus":{"before":"A £9 purse has £4 loose after £5 is paid.","after":"Instead, £2 of the £5 was saved and £3 was paid. The loose count is still £4.","question":"Did the worker keep the same amount in all? Show where the coins are.","expected":"No. The worker now owns £6, with £2 saved and £4 loose. Before, the worker owned £4."}}}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"CAREERS_BUILD_S1_W01","title":"Keep a spending diary","world":"Practice purse","subject":"Careers","pathway":"BASE","slot":"Date: ____ · Next","lo":"I can track what went out and what stayed in a purse.","sc":["I can put each slip on a day and gave a reason for a label.","My paid, saved and loose money adds up to the start."],"rule":"Lay out the week → Sort the money → Check the purse","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[1,2],"7":[2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"Open the purse","caption":"I put £10 on the mat. I leave three empty spaces for paid out, saved and loose so the same coin cannot go in two places.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 159\" role=\"img\" aria-label=\"The locker purse · Open the purse\"><title>The locker purse · Open the purse<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"157\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"23\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#19383e\">The locker purse<\/text><text x=\"12\" y=\"48\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Loose<\/text><rect x=\"68\" y=\"34\" width=\"50\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"48\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£10<\/text><text x=\"12\" y=\"73\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Paid<\/text><rect x=\"68\" y=\"59\" width=\"2\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"73\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£0<\/text><text x=\"12\" y=\"98\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Saved<\/text><rect x=\"68\" y=\"84\" width=\"2\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"98\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£0<\/text><text x=\"202\" y=\"55\" font-family=\"Arial,sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#19383e\">Open the purse<\/text><text x=\"202\" y=\"86\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"400\" fill=\"#19383e\">Start £10 / paid out ___ / saved ___<\/text><\/svg>","rsteps":[0]},{"title":"Place the fare","caption":"The fare slip says £2. I move £2 to paid out. Eight pounds stay in the purse because the ride was paid for.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 159\" role=\"img\" aria-label=\"The locker purse · Place the fare\"><title>The locker purse · Place the fare<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"157\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"23\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#19383e\">The locker purse<\/text><text x=\"12\" y=\"48\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Loose<\/text><rect x=\"68\" y=\"34\" width=\"40\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"48\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£8<\/text><text x=\"12\" y=\"73\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Paid<\/text><rect x=\"68\" y=\"59\" width=\"10\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"73\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£2<\/text><text x=\"12\" y=\"98\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Saved<\/text><rect x=\"68\" y=\"84\" width=\"2\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"98\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£0<\/text><text x=\"202\" y=\"55\" font-family=\"Arial,sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#19383e\">Place the fare<\/text><text x=\"202\" y=\"86\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"400\" fill=\"#19383e\">Fare £2 / purse £8<\/text><\/svg>","rsteps":[1]},{"title":"Keep the saving","caption":"I move £3 from the purse into the locker tin. The worker still owns it. I mark it as saved and count £5 loose.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 159\" role=\"img\" aria-label=\"The locker purse · Keep the saving\"><title>The locker purse · Keep the saving<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"157\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"23\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#19383e\">The locker purse<\/text><text x=\"12\" y=\"48\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Loose<\/text><rect x=\"68\" y=\"34\" width=\"25\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"48\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£5<\/text><text x=\"12\" y=\"73\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Paid<\/text><rect x=\"68\" y=\"59\" width=\"10\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"73\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£2<\/text><text x=\"12\" y=\"98\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Saved<\/text><rect x=\"68\" y=\"84\" width=\"15\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"98\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£3<\/text><text x=\"202\" y=\"55\" font-family=\"Arial,sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#19383e\">Keep the saving<\/text><text x=\"202\" y=\"86\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"400\" fill=\"#19383e\">Tin £3 / purse £5<\/text><\/svg>","rsteps":[2]},{"title":"Read back the week","caption":"A treat costs £1. Now £3 was paid out, £3 was saved and £4 is loose. I count £3 + £3 + £4 to check the £10 start.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 159\" role=\"img\" aria-label=\"The locker purse · Read back the week\"><title>The locker purse · Read back the week<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"157\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"23\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#19383e\">The locker purse<\/text><text x=\"12\" y=\"48\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Loose<\/text><rect x=\"68\" y=\"34\" width=\"20\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"48\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£4<\/text><text x=\"12\" y=\"73\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Paid<\/text><rect x=\"68\" y=\"59\" width=\"15\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"73\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£3<\/text><text x=\"12\" y=\"98\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">Saved<\/text><rect x=\"68\" y=\"84\" width=\"15\" height=\"13\" rx=\"3\" fill=\"#6caba0\" stroke=\"#304953\" stroke-width=\"2\"/><text x=\"146\" y=\"98\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#19383e\">£3<\/text><text x=\"202\" y=\"55\" font-family=\"Arial,sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#19383e\">Read back the week<\/text><text x=\"202\" y=\"86\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"400\" fill=\"#19383e\">Paid £3 / saved £3 / loose £4<\/text><\/svg>","rsteps":[2]}],"deskRef":{"words":[["receipt","a record of a payment"],["need","something the person needs in this case"],["saving","money kept for later"]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"I move each coin once because a saved coin still belongs to the worker. I count the three spaces back to £10 to check that none has gone missing."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["Lay out the week","Sort the money","Check the purse"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -1016,7 +815,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1082,48 +881,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all (4 min)' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1153,39 +910,11 @@ document.addEventListener('click', e => {
   }
 });
 
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
-
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -1212,77 +941,8 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
-});
-
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
 });
 
 // ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
@@ -1353,96 +1013,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Make ONE edit on the same page in your usual way.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all (4 min)';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1455,81 +1083,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function(){
- const d=JSON.parse(document.getElementById('aaa-cfg').textContent);
- function show(g,i){const box=document.getElementById(g+'Svg');if(box&&d[g][i])box.innerHTML=d[g][i].picture;}
- window.__aaaOnWeDoSolve=function(g,i){show(g,Number(i));};
- window.__aaaOnFix=function(g,i){show(g,Number(i));};
- window.__aaaOnReset=function(){show('wd1',0);show('wd2',0);};
- document.addEventListener('click',function(event){
- const record=event.target.closest('[data-w3-record]');
- if(record){const v=record.dataset.w3Record.split('-');show(v[0],Number(v[1]));}
- const b=event.target.closest('button[data-wdg][data-wdi][data-wdo]');
- if(!b)return;
- const g=b.dataset.wdg,i=Number(b.dataset.wdi),j=Number(b.dataset.wdo),p=d[g][i],f=document.getElementById('fb-'+g+'-'+i);
- show(g,i);if(j!==p.ok_idx&&f)f.textContent=p.optionNotes[j];
- });
- window.addEventListener('beforeprint',function(){document.querySelectorAll('.ld-sheet').forEach(function(s){let top=s.querySelector('.ld-topline');if(top)top.textContent=d.title;let hdr=s.querySelector('h1');if(hdr&&s.classList.contains('ld-taskpage'))hdr.textContent='My task';});});
-})();
-
-(function(){
- const cfg=JSON.parse(document.getElementById('aaa-cfg').textContent);
-
- function clean(root){
-   if(!root)return;
-   const rx=/\b(Supported|Guided|Independent|Aspire)\b/g;
-   const changes={Supported:'◆',Guided:'▲',Independent:'▲',Aspire:'★'};
-   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
-   while(walker.nextNode())nodes.push(walker.currentNode);
-   nodes.forEach(n=>{
-     if(n.parentElement.closest('script,style,.staff-only'))return;
-     let v=n.nodeValue;
-     v=v.replace(/2 · Independent starter/g,'2 · Starter').replace(/\[  \] I \(Independent\)    \[  \] Hint    \[  \] WS \(Worked with support\)/g,'[  ] On my own    [  ] With help    [  ] I chose    |    [  ] This is my own work').replace(rx,m=>changes[m]).replace(/CAREERS_BUILD_S1_W[0-9]+/g,cfg.title).replace(/\bBUILD\b/g,'').replace(/✓ Repaired wording:/g,'Reason:');
-     if(v!==n.nodeValue)n.nodeValue=v;
-   });
- }
- const holder=document.getElementById('ldPrint');
- for(const holderId of ['ldPrint','ldProfileNote','ldPackSummary']){
-    const node=document.getElementById(holderId);
-    if(node)new MutationObserver(()=>clean(node)).observe(node,{childList:true,subtree:true});
- }
- window.addEventListener('beforeprint',()=>clean(holder));
- const last=document.querySelector('[data-idopanel="3"]'),step=cfg.idoSteps[3];
- function update(){
-   if(!last.classList.contains('on'))return;
-   const yes=last.querySelector('.wo').classList.contains('shown');
-   last.querySelector('[data-worked-last]').hidden=!yes;
-   document.getElementById('idoVisCap').textContent=yes?step.caption:last.dataset.pause;
-   const fig=document.getElementById('idoSvg');
-   fig.innerHTML=yes?step.svg:cfg.idoSteps[2].svg;
-   document.getElementById('idoVisTitle').textContent=yes?step.title:'Use the previous step';
- }
- document.querySelectorAll('[data-idotab]').forEach(b=>b.addEventListener('click',update));
- new MutationObserver(update).observe(last.querySelector('.wo'),{attributes:true,attributeFilter:['class']});
- document.addEventListener('click',function(e){
-    const b=e.target.closest('.wd-fix-btn');if(b){const box=document.getElementById('fix-'+b.dataset.wdg+'-'+b.dataset.wdi);if(box)box.textContent='Reason: '+cfg[b.dataset.wdg][Number(b.dataset.wdi)].fixed_line;}
- });
-})();
-</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1564,7 +1121,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1681,160 +1238,4 @@ setInterval(pace, 15000);
 stageChanged();
 window.addEventListener('load', function(){ later(); });
 })();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
-})();
-</script><dialog class="noprint" id="minute" aria-labelledby="mqask" data-mode="a" data-detail="Check that the payment and the amount left make the starting total.">
-<div class="mqback"><strong><small>First minute</small><span>Keep a spending diary</span></strong><button type="button" id="mqclose">Open board →</button></div>
-<div class="mqbody">
-<div class="mqleft"><svg viewBox="0 0 230 164" aria-hidden="true" stroke="#153c4b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="114" cy="146" rx="94" ry="9" fill="#bddccd" stroke="none"/><rect x="83" y="30" width="56" height="54" rx="10" fill="none" stroke-width="10"/><rect x="33" y="55" width="161" height="86" rx="12" fill="#4cae97"/><path d="M34 90l76 16 85-16V61q-1-9-12-9H45q-12 0-11 12z" fill="#fffdf3"/><rect x="101" y="92" rx="4" width="22" height="24" fill="#ffcb69"/><circle cx="179" cy="54" r="26" fill="#ffcb69"/><path d="M165 55l10 9 17-21" fill="none" stroke-width="5"/></svg><small>Careers · Week 1</small><strong>Start small</strong><p>Point, tap or sketch. You can work quietly.</p></div>
-<div class="mqwork"><div class="mqkind">Choose one</div><h2 tabindex="-1" autofocus id="mqask">A purse starts with £5. A ticket costs £2. What goes in the money-out column?</h2>
-<div class="mqoptions"><button type="button" class="mqoption" data-slot="a" aria-pressed="false"><span class="mqletter" aria-hidden="true">A</span><span>£2</span></button><button type="button" class="mqoption" data-slot="b" aria-pressed="false"><span class="mqletter" aria-hidden="true">B</span><span>£3</span></button></div>
-<p hidden class="mqhint" id="mqhint">Money out is the amount paid. Money left is what stays in the purse.</p><p role="status" aria-live="polite" class="mqfeed" id="mqfeed" hidden></p>
-<div class="mqcontrols"><button type="button" id="mqclue" aria-expanded="false" aria-controls="mqhint">Clue</button><button type="button" id="mqundo" hidden>Undo</button><button type="button" id="mqagain" hidden>Start again</button><button type="button" class="mqnext" id="mqnext">Open board →</button></div>
-</div></div></dialog>
-<script>(function () {
-'use strict';
-const el = id => document.getElementById(id);
-const dialog = el('minute');
-if (!dialog || typeof dialog.showModal !== 'function') {
-  el('mstart').hidden=true;
-  el('mtools').hidden=true;
-  el('mqbar').classList.remove('mcollapsed');
-  return;
-}
-const mode = dialog.dataset.mode;
-const buttons = Array.from(dialog.querySelectorAll('.mqoption'));
-const feed = el('mqfeed'), hint = el('mqhint'), clue=el('mqclue'), undo=el('mqundo'), next=el('mqnext');
-const again=el('mqagain');
-const selected=[];
-const label = b => b.querySelector('.mqletter');
-const done = dialog.dataset.detail;
-const mark = (b,on) => b.setAttribute('aria-pressed',String(on));
-function reveal(node) {
- if (node.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom-10) node.scrollIntoView({block:'nearest'});
-}
-function say(text, retry){
- feed.hidden=!text;
- feed.dataset.ask=retry?'yes':'no';
- feed.textContent=text;
- if(text)reveal(feed);
-}
-function sequence(){
- buttons.forEach((b)=>{
-   const i=selected.indexOf(b);
-   label(b).textContent= i===-1?'·':String(i+1);
-   mark(b,i!==-1);
-   b.setAttribute('aria-label',(i===-1?'Choose ':('Step '+(i+1)+'. '))+b.lastElementChild.textContent);
- });
- undo.disabled=selected.length===0;
- if(selected.length===buttons.length){
-   const correct=selected.every((b,i)=>Number(b.dataset.slot)===i);
-   if(correct){
-    const focused=document.activeElement;
-    selected.forEach(b=>b.parentElement.append(b));
-    if(buttons.includes(focused))focused.focus({preventScroll:true});
-    say(done);
-   }
-   else {
-    const same = selected.findIndex((b,i)=>Number(b.dataset.slot)!==i);
-    say((same>0?'Keep the first step. Check what comes next. ':'Look again at which step comes first. ')+hint.textContent+' Undo a step or start again.',true);
-   }
- } else { say(''); }
-}
-function toggleClue(on) {
- hint.hidden=!on; clue.setAttribute('aria-expanded',String(on));
- clue.textContent=on?'Hide clue':'Clue';
- if(on)reveal(hint);
-}
-function clear() {
- selected.length=0;
- toggleClue(false);
- if(mode==='order'){buttons.forEach(b=>b.parentElement.append(b));sequence();}
- else { buttons.forEach(b=>mark(b,false)); say(''); }
- if(mode==='do')next.textContent='Check my idea';
-}
-function open(){
- if(dialog.open)return;
- clear();dialog.showModal();dialog.scrollTop=0;
-}
-el('mstart').onclick=open;
-el('mqclose').onclick=()=>dialog.close();
-dialog.addEventListener('close',()=>{clear();});
-dialog.addEventListener('keydown',e=>e.stopPropagation());
-clue.onclick=()=>toggleClue(hint.hidden);
-buttons.forEach(b=>{
- b.onclick=function(){
-   if(mode==='order'){
-    if(selected.includes(b))selected.splice(selected.indexOf(b));
-    else selected.push(b);
-    sequence();
-   } else {
-    buttons.forEach(x=>mark(x,x===b));
-    if(mode==='both' || b.dataset.slot===mode)say(done);
-    else {toggleClue(false);say(hint.textContent+' Take another look.',true);}
-   }
- };
-});
-undo.onclick=()=>{selected.pop();sequence();};
-again.onclick=()=>{clear();buttons[0]?.focus({preventScroll:true});dialog.scrollTop=0;};
-next.onclick=()=>{
- if(mode==='do' && feed.hidden) {say(done);next.textContent='Open board →';reveal(next);return;}
- dialog.close();
-};
-el('mtools').onclick=()=>{
- const off=el('mqbar').classList.toggle('mcollapsed');
- el('mtools').setAttribute('aria-expanded',String(!off));
- el('mtools').textContent=off?'Tools':'Hide tools';
-};
-el('clearAll')?.addEventListener('click',clear);
-if(location.hash==='#first-minute')open();
-})();</script>
-</body></html>
+</script></body></html>

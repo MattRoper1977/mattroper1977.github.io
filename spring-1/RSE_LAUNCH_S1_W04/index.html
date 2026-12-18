@@ -611,7 +611,40 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 }
 @media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
 @media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
-@media print{#minute,.mtools,.mstart{display:none!important}}</style></head>
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -621,18 +654,16 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <span class="ttl">Consent and a changed choice</span>
     <span class="meta">PSHE, RSHE &amp; Citizenship · SUMMIT · Spring 1 · Week 4</span>
   </div>
-  <button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
   <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
   <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Type on this display">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Public lesson setup and where to find the full notes privately">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -669,125 +700,26 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <button><span>7 · Check</span><small>33–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
 <div id="goalline"><b>Goal</b>Use a story clue to explain free consent, a respectful response and a safe route for help.</div>
-<div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>Use a story clue to explain free consent, a respectful response and a safe route for help.</span></label><label><input type="checkbox" data-sc="1"><span>I can use a story clue to explain what is freely agreed now.</span></label><label><input type="checkbox" data-sc="2"><span>I can give a respectful reply and two private ways to get help.</span></label></div></div>
+<div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>I can use a story clue to explain what is freely agreed now.</span></label><label><input type="checkbox" data-sc="2"><span>I can give a respectful reply and two private ways to get help.</span></label></div></div>
 <div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board"><span class="rr-tag">Board rule</span><div class="rr-steps"><span class="rr-step" data-rstep="0">Read the choice</span> → <span class="rr-step" data-rstep="1">Respect the boundary</span> → <span class="rr-step" data-rstep="2">Private help</span></div></div>
 <main class="deck">
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive · The adult story cards</h1>
-      <span class="pill">0–5 min · silent · on your own</span>
-      <span class="pill muted">Your card</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">Recall clues</button>
-      <button class="mini-btn gold" id="arrPlusBtn">+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Open your book. Start with what you remember.</span>
-    <span class="pill ok">Quiet thinking time</span>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Look closely</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 308" role="img" aria-label="Words and reasons"><title>Words and reasons</title><rect x="1" y="1" width="638" height="306" rx="12" fill="#f6f4ec" stroke="#9faeaa" stroke-width="1.8"/><path d="M15 46h610" fill="none" stroke="#b7c5c0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="20" y="32" font-family="Arial,sans-serif" font-size="21" font-weight="750" fill="#213442" text-anchor="start">Words and reasons</text><rect x="14" y="56" width="302" height="235" rx="8" fill="#fffdf7" stroke="#acbcb6" stroke-width="1.5"/><g transform="translate(54 72) scale(1.85)"><path d="M8 9h58v27H38L22 49l3-13H8z" fill="#c7dcda" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 28h48v24H90l5 12-17-12H62z" fill="#ead1b8" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 19h39m-39 8h24m50 10h22m-22 6h16" fill="none" stroke="#627580" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g><text x="165" y="207" font-family="Arial,sans-serif" font-size="17" font-weight="740" fill="#213442" text-anchor="middle">A demand</text><text x="165" y="240" font-family="Arial,sans-serif" font-size="14" font-weight="500" fill="#213442" text-anchor="middle">Prove you care</text><rect x="324" y="56" width="302" height="235" rx="8" fill="#f0f4ef" stroke="#acbcb6" stroke-width="1.5"/><g transform="translate(364 72) scale(1.85)"><path d="M8 9h58v27H38L22 49l3-13H8z" fill="#c7dcda" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 28h48v24H90l5 12-17-12H62z" fill="#ead1b8" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 19h39m-39 8h24m50 10h22m-22 6h16" fill="none" stroke="#627580" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g><text x="475" y="207" font-family="Arial,sans-serif" font-size="17" font-weight="740" fill="#213442" text-anchor="middle">Reason for yes</text><text x="475" y="240" font-family="Arial,sans-serif" font-size="14" font-weight="500" fill="#213442" text-anchor="middle">To end the demands</text></svg></div>
-        <div class="canvas-bar"><span>The adult story cards</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top"><h3>Joining after a gap?</h3><button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button></div>
-          <ul><li>Use the quick start your teacher gives you. Point, say or show one idea.</li></ul>
-          <div class="cc-foot">Rejoin the class at the current step. You can ask for a quiet rehearsal.</div></div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Open your book or use the type pad.</li><li class="dim">Try each recall question.</li><li class="dim">Think about the lead-in.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">Who decides whether to continue personal contact?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Focus on each person's current choice.</div><div class="ans">each person for themselves</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">Can agreement to one activity cover a different activity automatically?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Identify the particular contact in the story.</div><div class="ans">No, each choice is specific</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">Which detail can undermine a choice?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Look for the reason the person agreed.</div><div class="ans">fear of repeated demands</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">If a story gives a past yes but no clear choice now, what must the reader check?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Read what the adult chose on the earlier occasion. Which words or actions tell you what they want now?</div><div class="ans">Look for current, free agreement to this particular contact.</div></div>
-      <div class="book-frame"><b>In your book</b>Keep your first idea. Point out the detail you used.</div>
-      <div class="stretch-box" id="arrPlusBox">How could pressure change the meaning of a spoken yes?</div>
-      <div class="late-tip">Joining now? Ask for the current step.</div>
-
-    </div>
-  </div>
-</section>
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter · strongest evidence</h1>
-      <span class="pill">5–8 min · on your own · try then show</span>
-      <span class="pill gold">First response</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare choices</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Work on your own first. Save the detail that decided it.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>strongest evidence</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 308" role="img" aria-label="Words and reasons"><title>Words and reasons</title><rect x="1" y="1" width="638" height="306" rx="12" fill="#f6f4ec" stroke="#9faeaa" stroke-width="1.8"/><path d="M15 46h610" fill="none" stroke="#b7c5c0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="20" y="32" font-family="Arial,sans-serif" font-size="21" font-weight="750" fill="#213442" text-anchor="start">Words and reasons</text><rect x="14" y="56" width="302" height="235" rx="8" fill="#fffdf7" stroke="#acbcb6" stroke-width="1.5"/><g transform="translate(54 72) scale(1.85)"><path d="M8 9h58v27H38L22 49l3-13H8z" fill="#c7dcda" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 28h48v24H90l5 12-17-12H62z" fill="#ead1b8" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 19h39m-39 8h24m50 10h22m-22 6h16" fill="none" stroke="#627580" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g><text x="165" y="207" font-family="Arial,sans-serif" font-size="17" font-weight="740" fill="#213442" text-anchor="middle">A demand</text><text x="165" y="240" font-family="Arial,sans-serif" font-size="14" font-weight="500" fill="#213442" text-anchor="middle">Prove you care</text><rect x="324" y="56" width="302" height="235" rx="8" fill="#f0f4ef" stroke="#acbcb6" stroke-width="1.5"/><g transform="translate(364 72) scale(1.85)"><path d="M8 9h58v27H38L22 49l3-13H8z" fill="#c7dcda" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 28h48v24H90l5 12-17-12H62z" fill="#ead1b8" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 19h39m-39 8h24m50 10h22m-22 6h16" fill="none" stroke="#627580" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g><text x="475" y="207" font-family="Arial,sans-serif" font-size="17" font-weight="740" fill="#213442" text-anchor="middle">Reason for yes</text><text x="475" y="240" font-family="Arial,sans-serif" font-size="14" font-weight="500" fill="#213442" text-anchor="middle">To end the demands</text></svg></div>
-      <div class="canvas-bar"><span>Make a first choice.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">How to inspect the case</h3></div>
-        <ul><li>Find the reason the character gives for agreeing.</li><li>Could the character refuse without being asked again?</li><li>Choose the detail that tells you about their freedom to decide.</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the case.</li><li class="dim">Record your choice and reason.</li><li class="dim">Show it quietly or pass.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Which story detail gives the strongest evidence that the choice was pressured?</p>
-      <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>A ·</b> They had agreed before</div><div class="opt-why">? An earlier yes belongs to an earlier occasion. What was happening when the character answered this time?</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>B ·</b> They spent time together</div><div class="opt-why">? How long the adults spend together tells you little about this decision. Which words describe the demands?</div></button><button class="opt-btn" data-ok="1" data-idx="2"><div><b>C ·</b> They agreed to end demands</div><div class="opt-why">✓ The stated reason shows how the demands affected freedom to choose.</div></button></div>
-
-      <div class="book-frame">
-        <b>In your book · one response</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">Frame</button>
-          <button data-tier="ind">Starter</button>
-          <button data-tier="asp">Own words</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">I chose ___ because ___.</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>The detail that matters is…</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Give your choice and the reason.</div>
-      </div>
-      <div class="late-tip">Start with one choice. Tell an adult quietly if you prefer.</div>
-
-    </div>
-  </div>
-</section>
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do · Watch the model</h1>
       <span class="pill">8–13 min · teacher models → fade to you</span>
-      <span class="pill muted">Watch, then try</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal or cover</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
@@ -800,154 +732,25 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
         <h2 id="idoVisTitle">1 · One choice at a time</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 308" role="img" aria-label="A yes has limits"><title>A yes has limits</title><rect x="1" y="1" width="638" height="306" rx="12" fill="#f6f4ec" stroke="#9faeaa" stroke-width="1.8"/><path d="M15 46h610" fill="none" stroke="#b7c5c0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="20" y="32" font-family="Arial,sans-serif" font-size="21" font-weight="750" fill="#213442" text-anchor="start">A yes has limits</text><rect x="14" y="56" width="198.66666666666666" height="235" rx="8" fill="#fffdf7" stroke="#acbcb6" stroke-width="1.5"/><g transform="translate(24 72) scale(1.4888888888888887)"><path d="M8 9h58v27H38L22 49l3-13H8z" fill="#c7dcda" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 28h48v24H90l5 12-17-12H62z" fill="#ead1b8" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 19h39m-39 8h24m50 10h22m-22 6h16" fill="none" stroke="#627580" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g><text x="113.33333333333333" y="207" font-family="Arial,sans-serif" font-size="17" font-weight="740" fill="#213442" text-anchor="middle">First choice</text><text x="113.33333333333333" y="240" font-family="Arial,sans-serif" font-size="14" font-weight="500" fill="#213442" text-anchor="middle">Hold hands</text><path d="M205.66666666666666 133L223.66666666666666 133m-7.898243057013355 4.314829847437827L223.66666666666666 133l-7.898243057013355 -4.314829847437827" fill="none" stroke="#247476" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="220.66666666666666" y="56" width="198.66666666666666" height="235" rx="8" fill="#f0f4ef" stroke="#acbcb6" stroke-width="1.5"/><g transform="translate(230.66666666666666 72) scale(1.4888888888888887)"><path d="M8 9h58v27H38L22 49l3-13H8z" fill="#c7dcda" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 28h48v24H90l5 12-17-12H62z" fill="#ead1b8" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 19h39m-39 8h24m50 10h22m-22 6h16" fill="none" stroke="#627580" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g><text x="320" y="207" font-family="Arial,sans-serif" font-size="17" font-weight="740" fill="#213442" text-anchor="middle">Different contact</text><text x="320" y="240" font-family="Arial,sans-serif" font-size="14" font-weight="500" fill="#213442" text-anchor="middle">A says no</text><path d="M412.3333333333333 133L430.3333333333333 133m-7.898243057013355 4.314829847437827L430.3333333333333 133l-7.898243057013355 -4.314829847437827" fill="none" stroke="#247476" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="427.3333333333333" y="56" width="198.66666666666666" height="235" rx="8" fill="#f7f1e8" stroke="#acbcb6" stroke-width="1.5"/><g transform="translate(437.3333333333333 72) scale(1.4888888888888887)"><circle cx="30" cy="22" r="7" fill="#d2bb9c" stroke="#496374" stroke-width="2"/><path d="M18 52q0-21 12-21t12 21z" fill="#86a8b5" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="22" r="7" fill="#d2bb9c" stroke="#496374" stroke-width="2"/><path d="M46 52q0-21 12-21t12 21z" fill="#9aafa0" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="86" cy="22" r="7" fill="#d2bb9c" stroke="#496374" stroke-width="2"/><path d="M74 52q0-21 12-21t12 21z" fill="#d0ac85" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="526.6666666666666" y="207" font-family="Arial,sans-serif" font-size="17" font-weight="740" fill="#213442" text-anchor="middle">Response</text><text x="526.6666666666666" y="240" font-family="Arial,sans-serif" font-size="14" font-weight="500" fill="#213442" text-anchor="middle">B accepts the limit</text></svg></div>
-      <div class="canvas-bar"><span id="idoVisCap">What detail tells you the limit of A's agreement?</span></div>
+      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 640 308" role="img" aria-label="A yes has limits"><title>A yes has limits</title><rect x="1" y="1" width="638" height="306" rx="12" fill="#f6f4ec" stroke="#9faeaa" stroke-width="1.8"></rect><path d="M15 46h610" fill="none" stroke="#b7c5c0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path><text x="20" y="32" font-family="Arial,sans-serif" font-size="21" font-weight="750" fill="#213442" text-anchor="start">A yes has limits</text><rect x="14" y="56" width="198.66666666666666" height="235" rx="8" fill="#fffdf7" stroke="#acbcb6" stroke-width="1.5"></rect><g transform="translate(24 72) scale(1.4888888888888887)"><path d="M8 9h58v27H38L22 49l3-13H8z" fill="#c7dcda" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M62 28h48v24H90l5 12-17-12H62z" fill="#ead1b8" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M17 19h39m-39 8h24m50 10h22m-22 6h16" fill="none" stroke="#627580" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></g><text x="113.33333333333333" y="207" font-family="Arial,sans-serif" font-size="17" font-weight="740" fill="#213442" text-anchor="middle">First choice</text><text x="113.33333333333333" y="240" font-family="Arial,sans-serif" font-size="14" font-weight="500" fill="#213442" text-anchor="middle">Hold hands</text><path d="M205.66666666666666 133L223.66666666666666 133m-7.898243057013355 4.314829847437827L223.66666666666666 133l-7.898243057013355 -4.314829847437827" fill="none" stroke="#247476" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><rect x="220.66666666666666" y="56" width="198.66666666666666" height="235" rx="8" fill="#f0f4ef" stroke="#acbcb6" stroke-width="1.5"></rect><g transform="translate(230.66666666666666 72) scale(1.4888888888888887)"><path d="M8 9h58v27H38L22 49l3-13H8z" fill="#c7dcda" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M62 28h48v24H90l5 12-17-12H62z" fill="#ead1b8" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M17 19h39m-39 8h24m50 10h22m-22 6h16" fill="none" stroke="#627580" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></g><text x="320" y="207" font-family="Arial,sans-serif" font-size="17" font-weight="740" fill="#213442" text-anchor="middle">Different contact</text><text x="320" y="240" font-family="Arial,sans-serif" font-size="14" font-weight="500" fill="#213442" text-anchor="middle">A says no</text><path d="M412.3333333333333 133L430.3333333333333 133m-7.898243057013355 4.314829847437827L430.3333333333333 133l-7.898243057013355 -4.314829847437827" fill="none" stroke="#247476" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><rect x="427.3333333333333" y="56" width="198.66666666666666" height="235" rx="8" fill="#f7f1e8" stroke="#acbcb6" stroke-width="1.5"></rect><g transform="translate(437.3333333333333 72) scale(1.4888888888888887)"><circle cx="30" cy="22" r="7" fill="#d2bb9c" stroke="#496374" stroke-width="2"></circle><path d="M18 52q0-21 12-21t12 21z" fill="#86a8b5" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="58" cy="22" r="7" fill="#d2bb9c" stroke="#496374" stroke-width="2"></circle><path d="M46 52q0-21 12-21t12 21z" fill="#9aafa0" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="86" cy="22" r="7" fill="#d2bb9c" stroke="#496374" stroke-width="2"></circle><path d="M74 52q0-21 12-21t12 21z" fill="#d0ac85" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></g><text x="526.6666666666666" y="207" font-family="Arial,sans-serif" font-size="17" font-weight="740" fill="#213442" text-anchor="middle">Response</text><text x="526.6666666666666" y="240" font-family="Arial,sans-serif" font-size="14" font-weight="500" fill="#213442" text-anchor="middle">B accepts the limit</text></svg></div>
+      <div class="canvas-bar"><span id="idoVisCap">I find the detail I need.</span></div>
       <div class="analogy-box" id="idoAnalogy">In a story an adult declines a hug. I use the words to say exactly what is declined.</div>
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Watch the first example.</li><li class="dim">Anticipate the next move.</li><li class="dim">Try the last step before the reveal.</li></ol>
-      </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · One choice at a time</button><button class="tab-btn" data-idotab="1">2 · When a choice changes</button><button class="tab-btn" data-idotab="2">3 · Recognise pressure</button><button class="tab-btn" data-idotab="3">4 · Pause and seek help</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-weight:750;color:var(--ac-dark)">Worked model · One choice at a time</p><p>Read an invented adult story privately or follow the words on screen. An intimate relationship is a close romantic or sexual relationship. Each person chooses their own boundaries. In the story A freely agrees to hold hands. B assumes this covers a kiss. A says they do not want that. B stops and accepts the limit. The original choice covered holding hands only.</p><div class="wo"><span class="wl">What detail tells you the limit of A's agreement?</span><span class="wp">Think, point or say it before revealing.</span><span class="wa">A agreed to a particular activity. Dating does not extend that choice.</span></div><details><summary>Words for this model</summary><p>Intimate relationship · A close romantic or sexual relationship in which each person keeps their boundaries.<br>Consent · A free, informed choice to agree to a specific activity, made by someone able to understand and choose.<br>Boundary · A limit a person sets.<br>Pressure · Demands, guilt, fear or threats used to obtain agreement.<br>Withdraw · Take back a choice made earlier.</p></details></div><div class="ido-panel" data-idopanel="1"><p style="font-weight:750;color:var(--ac-dark)">Worked model · When a choice changes</p><p>In the worked story A freely agrees to a kiss. During it A asks to stop. B stops at once, gives space and accepts the change without argument. To withdraw is to take back agreement, even after an activity begins. Someone might speak, sign or move away. When agreement is uncertain, stop. Nobody owes an explanation.</p><div class="wo"><span class="wl">What makes B's response respectful even if B feels disappointed?</span><span class="wp">Think, point or say it before revealing.</span><span class="wa">B accepts what A wants now and does not try to persuade A.</span></div><details><summary>Words for this model</summary><p>Intimate relationship · A close romantic or sexual relationship in which each person keeps their boundaries.<br>Consent · A free, informed choice to agree to a specific activity, made by someone able to understand and choose.<br>Boundary · A limit a person sets.<br>Pressure · Demands, guilt, fear or threats used to obtain agreement.<br>Withdraw · Take back a choice made earlier.</p></details></div><div class="ido-panel" data-idopanel="2"><p style="font-weight:750;color:var(--ac-dark)">Worked model · Recognise pressure</p><p>In a second adult story A says B must agree to intimate contact to prove they care. B says yes to end the demands. A cites an earlier yes. Compare B's reason for speaking with a free choice. Guilt and repeated demands remove the freedom to decide. The person ignoring a boundary is responsible. Freezing or staying quiet never makes someone to blame.</p><div class="wo"><span class="wl">What can you infer from B's reason for saying yes?</span><span class="wp">Think, point or say it before revealing.</span><span class="wa">B wants the demands to end. A past choice cannot supply free agreement now.</span></div><details><summary>Words for this model</summary><p>Intimate relationship · A close romantic or sexual relationship in which each person keeps their boundaries.<br>Consent · A free, informed choice to agree to a specific activity, made by someone able to understand and choose.<br>Boundary · A limit a person sets.<br>Pressure · Demands, guilt, fear or threats used to obtain agreement.<br>Withdraw · Take back a choice made earlier.</p></details></div><div class="ido-panel" data-idopanel="3"><p style="font-weight:750;color:var(--ac-dark)">Model fades · Pause and seek help</p><p>In the third story B becomes quiet and unsure. A pauses and gives space. B later wants private advice. The first trusted adult is unavailable. B can ask another trusted adult or the safeguarding lead. For danger now, get staff help at once. Use fictional adults only. Read, point, pass or respond privately. No touching, enactment or personal account is needed.</p><div class="wo"><span class="wl">Which part of the help route still works if the first adult is away?</span><span class="wp">Think, point or say it before revealing.</span><span class="wa">Use the back-up adult or safeguarding lead. A person can ask for help without confronting anyone.</span></div><details><summary>Words for this model</summary><p>Intimate relationship · A close romantic or sexual relationship in which each person keeps their boundaries.<br>Consent · A free, informed choice to agree to a specific activity, made by someone able to understand and choose.<br>Boundary · A limit a person sets.<br>Pressure · Demands, guilt, fear or threats used to obtain agreement.<br>Withdraw · Take back a choice made earlier.</p></details></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-weight:750;color:var(--ac-dark)">Worked model · One choice at a time</p><p>Read an invented adult story privately or follow the words on screen. An intimate relationship is a close romantic or sexual relationship. Each person chooses their own boundaries. In the story A freely agrees to hold hands. B assumes this covers a kiss. A says they do not want that. B stops and accepts the limit. The original choice covered holding hands only.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">A agreed to a particular activity. Dating does not extend that choice.</span></div><details><summary>Words for this model</summary><p>Intimate relationship · A close romantic or sexual relationship in which each person keeps their boundaries.<br>Consent · A free, informed choice to agree to a specific activity, made by someone able to understand and choose.<br>Boundary · A limit a person sets.<br>Pressure · Demands, guilt, fear or threats used to obtain agreement.<br>Withdraw · Take back a choice made earlier.</p></details></div><div class="ido-panel" data-idopanel="1"><p style="font-weight:750;color:var(--ac-dark)">Worked model · When a choice changes</p><p>In the worked story A freely agrees to a kiss. During it A asks to stop. B stops at once, gives space and accepts the change without argument. To withdraw is to take back agreement, even after an activity begins. Someone might speak, sign or move away. When agreement is uncertain, stop. Nobody owes an explanation.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">B accepts what A wants now and does not try to persuade A.</span></div><details><summary>Words for this model</summary><p>Intimate relationship · A close romantic or sexual relationship in which each person keeps their boundaries.<br>Consent · A free, informed choice to agree to a specific activity, made by someone able to understand and choose.<br>Boundary · A limit a person sets.<br>Pressure · Demands, guilt, fear or threats used to obtain agreement.<br>Withdraw · Take back a choice made earlier.</p></details></div><div class="ido-panel" data-idopanel="2"><p style="font-weight:750;color:var(--ac-dark)">Worked model · Recognise pressure</p><p>In a second adult story A says B must agree to intimate contact to prove they care. B says yes to end the demands. A cites an earlier yes. Compare B's reason for speaking with a free choice. Guilt and repeated demands remove the freedom to decide. The person ignoring a boundary is responsible. Freezing or staying quiet never makes someone to blame.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">B wants the demands to end. A past choice cannot supply free agreement now.</span></div><details><summary>Words for this model</summary><p>Intimate relationship · A close romantic or sexual relationship in which each person keeps their boundaries.<br>Consent · A free, informed choice to agree to a specific activity, made by someone able to understand and choose.<br>Boundary · A limit a person sets.<br>Pressure · Demands, guilt, fear or threats used to obtain agreement.<br>Withdraw · Take back a choice made earlier.</p></details></div><div class="ido-panel" data-idopanel="3"><p style="font-weight:750;color:var(--ac-dark)">Model fades · Pause and seek help</p><p>In the third story B becomes quiet and unsure. A pauses and gives space. B later wants private advice. The first trusted adult is unavailable. B can ask another trusted adult or the safeguarding lead. For danger now, get staff help at once. Use fictional adults only. Read, point, pass or respond privately. No touching, enactment or personal account is needed.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Use the back-up adult or safeguarding lead. A person can ask for help without confronting anyone.</span></div><details><summary>Words for this model</summary><p>Intimate relationship · A close romantic or sexual relationship in which each person keeps their boundaries.<br>Consent · A free, informed choice to agree to a specific activity, made by someone able to understand and choose.<br>Boundary · A limit a person sets.<br>Pressure · Demands, guilt, fear or threats used to obtain agreement.<br>Withdraw · Take back a choice made earlier.</p></details></div></div>
 
     </div>
   </div>
 </section>
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do · compare two cases</h1>
-      <span class="pill">13–17 min · think first · you can pass</span>
-      <span class="pill gold">Think together</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Think, compare with a partner, then volunteer a reason.</span>
-    <span class="pill ok" id="wd1Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>compare two cases</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 308" role="img" aria-label="Three invented adult stories"><title>Three invented adult stories</title><rect x="1" y="1" width="638" height="306" rx="12" fill="#f6f4ec" stroke="#9faeaa" stroke-width="1.8"/><path d="M15 46h610" fill="none" stroke="#b7c5c0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="20" y="32" font-family="Arial,sans-serif" font-size="21" font-weight="750" fill="#213442" text-anchor="start">Three invented adult stories</text><rect x="19" y="59" width="301" height="48" rx="1" fill="#d4e4de" stroke="#bdcac4" stroke-width="1"/><text x="27" y="84" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#213442" text-anchor="start">Card</text><rect x="320" y="59" width="301" height="48" rx="1" fill="#d4e4de" stroke="#bdcac4" stroke-width="1"/><text x="328" y="84" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#213442" text-anchor="start">What happens</text><rect x="19" y="107" width="301" height="48" rx="1" fill="#fffdf7" stroke="#bdcac4" stroke-width="1"/><text x="27" y="132" font-family="Arial,sans-serif" font-size="15" font-weight="500" fill="#213442" text-anchor="start">A</text><rect x="320" y="107" width="301" height="48" rx="1" fill="#fffdf7" stroke="#bdcac4" stroke-width="1"/><text x="328" y="132" font-family="Arial,sans-serif" font-size="15" font-weight="500" fill="#213442" text-anchor="start">Holding hands, then a different</text><text x="328" y="151" font-family="Arial,sans-serif" font-size="15" font-weight="500" fill="#213442" text-anchor="start">request</text><rect x="19" y="155" width="301" height="48" rx="1" fill="#ecf1e9" stroke="#bdcac4" stroke-width="1"/><text x="27" y="180" font-family="Arial,sans-serif" font-size="15" font-weight="500" fill="#213442" text-anchor="start">B</text><rect x="320" y="155" width="301" height="48" rx="1" fill="#ecf1e9" stroke="#bdcac4" stroke-width="1"/><text x="328" y="180" font-family="Arial,sans-serif" font-size="15" font-weight="500" fill="#213442" text-anchor="start">A demand to prove care</text><rect x="19" y="203" width="301" height="48" rx="1" fill="#fffdf7" stroke="#bdcac4" stroke-width="1"/><text x="27" y="228" font-family="Arial,sans-serif" font-size="15" font-weight="500" fill="#213442" text-anchor="start">C</text><rect x="320" y="203" width="301" height="48" rx="1" fill="#fffdf7" stroke="#bdcac4" stroke-width="1"/><text x="328" y="228" font-family="Arial,sans-serif" font-size="15" font-weight="500" fill="#213442" text-anchor="start">Quiet response and a first adult</text><text x="328" y="247" font-family="Arial,sans-serif" font-size="15" font-weight="500" fill="#213442" text-anchor="start">away</text><text x="22" y="280" font-family="Arial,sans-serif" font-size="15" font-weight="500" fill="#213442" text-anchor="start">Read the full stories beside this card.</text></svg><details><summary>Open the source records for these questions</summary><div class="ref-inspector"><b>Source records · The adult story cards</b><div class="tbox"><div class="tb-title">A yes has limits</div><p>Two invented adults, Character A and Character B, are dating. A freely agrees to hold hands. B assumes this also means A agrees to a kiss. A says they do not want that. B stops and accepts the limit.</p></div><div class="tbox"><div class="tb-title">A demand is not a free choice</div><p>Two invented adults are in a relationship. Character A says that Character B must agree to intimate contact to prove they care. B feels worried and says yes just to end the demands. A says a past yes means B must agree again.</p></div><div class="tbox"><div class="tb-title">Silence and uncertainty</div><p>In an invented adult relationship, Character A asks about intimate contact. Character B becomes quiet and seems unsure. A pauses rather than guessing. B later wants private advice about the worry. The first trusted adult is unavailable.</p></div><div class="tbox"><div class="tb-title">Private participation</div><p>Use the invented adults only. No touching, role-play or personal disclosure. Pass or respond privately. Staff follow the agreed safeguarding procedure.</p></div></div></details><div class="canvas-bar"><span id="stamp-3-0">Case 1</span><span id="stamp-3-1">Case 2</span></div></div>
-      <div class="canvas-bar"><span id="wd1Cap">Two cases to examine.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Look for the deciding detail.</li><li class="dim">Compare your reasons.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">Case 1</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">A reader compares two adults who nod freely with two adults where one freezes. Which case gives clear current agreement?</div><div class="wd-clue" id="clue-wd1-0"><b>Look again</b> Look for a clear, voluntary response to the specific activity now.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">The case with a free nod</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">The case with a freeze</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">Both cases equally</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Case 2</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">Compare ‘I want to’ with ‘I must prove I care’. Which clue signals pressure?</div><div class="wd-clue" id="clue-wd1-1"><b>Look again</b> Listen for a demand that makes affection depend on agreeing.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">An earlier conversation</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">A demand to prove affection</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">Time spent in a relationship</button></div><div class="wd-fb" id="fb-wd1-1"></div></div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="hingeControl" >Start again</button><button type="button" id="useMore" aria-expanded="false" class="hingeControl" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>One fictional adult says “Only if we can stop when I ask.” The other replies “Once we start, you can’t change your mind.” What needs to happen?</h2><p class="hingeControl">Pause the story. Mark the words that take away a choice. Passing is fine.</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="hingeControl">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="hingeControl">Do not go ahead. “You can’t change your mind” denies a free choice. Either person can stop at any time.</p></div><div class="hingeStep" hidden><p class="hingeControl">The second adult apologises. The first says nothing. Is there now a clear agreement to continue?</p></div><div class="hingeStep" hidden><p class="hingeControl">An apology says nothing about the other person’s choice. Stop, give space and respect their decision without pressure.</p></div></div><button type="button" id="hingeBack" class="hingeControl" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="hingeControl" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>More practice · Test the decision</h1>
-      <span class="pill">17–20 min · hinge &amp; fade → try again</span>
-      <span class="pill gold">Decision and reason</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Try another case</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Keep your first decision. Check it against a second case.</span>
-    <span class="pill ok" id="wd2Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Hinge</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 308" role="img" aria-label="Three invented adult stories"><title>Three invented adult stories</title><rect x="1" y="1" width="638" height="306" rx="12" fill="#f6f4ec" stroke="#9faeaa" stroke-width="1.8"/><path d="M15 46h610" fill="none" stroke="#b7c5c0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="20" y="32" font-family="Arial,sans-serif" font-size="21" font-weight="750" fill="#213442" text-anchor="start">Three invented adult stories</text><rect x="19" y="59" width="301" height="48" rx="1" fill="#d4e4de" stroke="#bdcac4" stroke-width="1"/><text x="27" y="84" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#213442" text-anchor="start">Card</text><rect x="320" y="59" width="301" height="48" rx="1" fill="#d4e4de" stroke="#bdcac4" stroke-width="1"/><text x="328" y="84" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#213442" text-anchor="start">What happens</text><rect x="19" y="107" width="301" height="48" rx="1" fill="#fffdf7" stroke="#bdcac4" stroke-width="1"/><text x="27" y="132" font-family="Arial,sans-serif" font-size="15" font-weight="500" fill="#213442" text-anchor="start">A</text><rect x="320" y="107" width="301" height="48" rx="1" fill="#fffdf7" stroke="#bdcac4" stroke-width="1"/><text x="328" y="132" font-family="Arial,sans-serif" font-size="15" font-weight="500" fill="#213442" text-anchor="start">Holding hands, then a different</text><text x="328" y="151" font-family="Arial,sans-serif" font-size="15" font-weight="500" fill="#213442" text-anchor="start">request</text><rect x="19" y="155" width="301" height="48" rx="1" fill="#ecf1e9" stroke="#bdcac4" stroke-width="1"/><text x="27" y="180" font-family="Arial,sans-serif" font-size="15" font-weight="500" fill="#213442" text-anchor="start">B</text><rect x="320" y="155" width="301" height="48" rx="1" fill="#ecf1e9" stroke="#bdcac4" stroke-width="1"/><text x="328" y="180" font-family="Arial,sans-serif" font-size="15" font-weight="500" fill="#213442" text-anchor="start">A demand to prove care</text><rect x="19" y="203" width="301" height="48" rx="1" fill="#fffdf7" stroke="#bdcac4" stroke-width="1"/><text x="27" y="228" font-family="Arial,sans-serif" font-size="15" font-weight="500" fill="#213442" text-anchor="start">C</text><rect x="320" y="203" width="301" height="48" rx="1" fill="#fffdf7" stroke="#bdcac4" stroke-width="1"/><text x="328" y="228" font-family="Arial,sans-serif" font-size="15" font-weight="500" fill="#213442" text-anchor="start">Quiet response and a first adult</text><text x="328" y="247" font-family="Arial,sans-serif" font-size="15" font-weight="500" fill="#213442" text-anchor="start">away</text><text x="22" y="280" font-family="Arial,sans-serif" font-size="15" font-weight="500" fill="#213442" text-anchor="start">Read the full stories beside this card.</text></svg><details><summary>Open the source records for these questions</summary><div class="ref-inspector"><b>Source records · The adult story cards</b><div class="tbox"><div class="tb-title">A yes has limits</div><p>Two invented adults, Character A and Character B, are dating. A freely agrees to hold hands. B assumes this also means A agrees to a kiss. A says they do not want that. B stops and accepts the limit.</p></div><div class="tbox"><div class="tb-title">A demand is not a free choice</div><p>Two invented adults are in a relationship. Character A says that Character B must agree to intimate contact to prove they care. B feels worried and says yes just to end the demands. A says a past yes means B must agree again.</p></div><div class="tbox"><div class="tb-title">Silence and uncertainty</div><p>In an invented adult relationship, Character A asks about intimate contact. Character B becomes quiet and seems unsure. A pauses rather than guessing. B later wants private advice about the worry. The first trusted adult is unavailable.</p></div><div class="tbox"><div class="tb-title">Private participation</div><p>Use the invented adults only. No touching, role-play or personal disclosure. Pass or respond privately. Staff follow the agreed safeguarding procedure.</p></div></div></details><div class="canvas-bar"><span id="stamp-4-0">Case 1</span><span id="stamp-4-1">Case 2</span></div></div>
-      <div class="canvas-bar"><span id="wd2Cap">Keep your first answer.</span></div>
-      <div class="parallel-box" id="parallelBox">
-        <h4>Parallel check</h4>
-        <p style="margin:0 0 6px;font-weight:650;">Someone goes quiet after repeated requests. Does a past yes make this a free choice now?</p>
-        <p style="margin:0 0 7px;font-size:13.5px;color:var(--soft);">Try it aloud or in your book.</p>
-        <button class="mini-btn" id="parRevBtn">Reveal parallel check</button>
-        <div class="wd-fb ok" id="parAns" style="margin-top:7px;">No. Stop and give space. Pressure and uncertainty make it unsafe to assume free agreement.</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Try each case.</li><li class="dim">Keep your first answer before checking.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Rehearse</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">Someone agreed to a kiss and now says stop. Which response respects this?</div><div class="wd-clue" id="clue-wd2-0"><b>Look again</b> Track the later choice and what the other person does immediately afterwards.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">Ask for a better reason</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">Wait for a second refusal</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">Stop and give space</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0" style="margin-top:6px;">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Hinge</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">One adult is asleep. Why must contact stop?</div><div class="wd-clue" id="clue-wd2-1"><b>Look again</b> Consider whether the sleeping person can understand and communicate a choice now.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">They cannot choose now</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">The earlier answer expired</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">Their partner is unsure why</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1" style="margin-top:6px;">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div>
-      <div class="self-check">Give a quiet first answer. Ask to rehearse one step again if needed.</div>
-    </div>
-  </div>
-</div></section><section class="screen" id="scr-solo"><div class="newunit">
-<div class="newbar"><span class="eyebrow">My task   /   One step at a time</span><div role="group" aria-label="Task steps"><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary">Next step →</button></div></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source rows" tabindex="0"><p>Fictional adults only.</p><p>1 • A agrees to hold hands but declines a kiss. B stops.</p><p>2 • One adult demands proof of love. The other agrees just to stop the pressure.</p><p>3 • One person goes quiet and seems unsure. Their first trusted adult is away.</p><p>No role-play, touch or personal stories. You can pass.</p></div></div><div class="newtile alt"><div aria-live="polite"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Read the choice</h2><p>Pick one story. Explain what is freely agreed now or why it is unclear.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Respect the boundary</h2><p>Give the other adult a respectful next step and a reason.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Private help</h2><p>Give a safe help route and a back-up if the first person is unavailable.</p></div></div><p class="cue">Use the made-up case only. You can pass.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can use a story clue to explain what is freely agreed now.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can give a respectful reply and two private ways to get help.</span></label><details><summary>Test the same work</summary><p>Remove one sentence from the chosen story. If the choice becomes unclear, what should stay the same in the advice?</p></details></div></div></div></section>
-<section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can use a story clue to explain what is freely agreed now.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can give a respectful reply and two private ways to get help.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check · A fresh case</h1>
-      <span class="pill">33–36 min · try quietly or pass</span>
-      <span class="pill gold">Evidence check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare choices</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Use the new evidence to make your own decision.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Inspect the choices</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 308" role="img" aria-label="The latest response"><title>The latest response</title><rect x="1" y="1" width="638" height="306" rx="12" fill="#f6f4ec" stroke="#9faeaa" stroke-width="1.8"/><path d="M15 46h610" fill="none" stroke="#b7c5c0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="20" y="32" font-family="Arial,sans-serif" font-size="21" font-weight="750" fill="#213442" text-anchor="start">The latest response</text><rect x="14" y="56" width="302" height="235" rx="8" fill="#fffdf7" stroke="#acbcb6" stroke-width="1.5"/><g transform="translate(54 72) scale(1.85)"><path d="M8 9h58v27H38L22 49l3-13H8z" fill="#c7dcda" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 28h48v24H90l5 12-17-12H62z" fill="#ead1b8" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 19h39m-39 8h24m50 10h22m-22 6h16" fill="none" stroke="#627580" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g><text x="165" y="207" font-family="Arial,sans-serif" font-size="17" font-weight="740" fill="#213442" text-anchor="middle">Words</text><text x="165" y="240" font-family="Arial,sans-serif" font-size="14" font-weight="500" fill="#213442" text-anchor="middle">Maybe some other time</text><rect x="324" y="56" width="302" height="235" rx="8" fill="#f0f4ef" stroke="#acbcb6" stroke-width="1.5"/><g transform="translate(364 72) scale(1.85)"><circle cx="30" cy="22" r="7" fill="#d2bb9c" stroke="#496374" stroke-width="2"/><path d="M18 52q0-21 12-21t12 21z" fill="#86a8b5" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="22" r="7" fill="#d2bb9c" stroke="#496374" stroke-width="2"/><path d="M46 52q0-21 12-21t12 21z" fill="#9aafa0" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="86" cy="22" r="7" fill="#d2bb9c" stroke="#496374" stroke-width="2"/><path d="M74 52q0-21 12-21t12 21z" fill="#d0ac85" stroke="#496374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="475" y="207" font-family="Arial,sans-serif" font-size="17" font-weight="740" fill="#213442" text-anchor="middle">Action</text><text x="475" y="240" font-family="Arial,sans-serif" font-size="14" font-weight="500" fill="#213442" text-anchor="middle">Turns away</text></svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Read the three possibilities.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Inspect 1</button><button class="mini-btn chk-scan-btn" data-scan="1">Inspect 2</button><button class="mini-btn chk-scan-btn" data-scan="2">Inspect 3</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Decide on your own.</li><li class="dim">Point to your evidence.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">An adult turns away and says ‘maybe some other time’. What should the other person do now?</p>
-      <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1 ·</b> Ask again until it is clear</div><div class="opt-why">? Imagine how another request would feel just after someone turns away. Has their hesitation been respected?</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>2 ·</b> Pause and accept the limit</div><div class="opt-why">✓ There is no current agreement. The person owes no contact or explanation.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3 ·</b> Treat it as a timed promise</div><div class="opt-why">? Read the phrase again. Has the person committed to a later time or activity?</div></button></div>
-      <div class="book-frame">My deciding detail was ___.</div>
-      <div class="late-tip">Join this case wherever you got to on your card.</div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-signoff"><div class="newunit">
-<div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit">Cover the follow-up</button></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p>An adult earlier agreed to hold hands. Now they move away, and their partner says they owe it. Advise a respectful response and a private help route.</p><button type="button" id="showB" class="primary">Show part B →</button></div>
-<div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p>Which detail in the case supports your answer?</p><button type="button" id="respond" class="primary">After feedback →</button></div></div>
-<div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Respond in the same colour, on the same page, or in your usual mode. Show what changed or explain what you kept.</div>
-<p class="cue">Tell an adult privately which step helped. Ask for one change next time. You can point, speak, use your card or pass. Agree how you will check it.</p></div>
-</div></section></main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · Use your card · 13–17 min</div><h1>Separate a free choice from a pressured one.</h1><div class="source-panel" data-source="0"><svg viewbox="0 0 984 228" role="img" aria-label="Two fictional situations · Adults"><rect width="100%" height="100%" fill="#f4f8fa"></rect><path d="M0 0H984V55H0Z" fill="#123b4d"></path><text x="492" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#ffffff">Two fictional situations · Adults</text><rect x="16" y="70" width="468" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="250" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">First situation</text><text x="250" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">Both adults nod freely.</text><rect x="500" y="70" width="468" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="734" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">Second situation</text><text x="734" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">One adult freezes.</text></svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Try the new case on your card</h1><div class="source-panel" data-source="0"><p>One fictional adult says “Only if we can stop when I ask.”</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
     <h2 id="aaaModalTitle">Reference</h2>
     <button class="dlg-close" id="aaaModalClose">Close ×</button>
@@ -959,8 +762,8 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"RSE_LAUNCH_S1_W04","title":"Consent and a changed choice","world":"The adult story cards","subject":"Relationships education","pathway":"SUMMIT","slot":"Date: ____ · Next","lo":"Use a story clue to explain free consent, a respectful response and a safe route for help.","sc":["Use a story clue to explain free consent, a respectful response and a safe route for help.","I can use a story clue to explain what is freely agreed now.","I can give a respectful reply and two private ways to get help."],"rule":"Read the choice → Respect the boundary → Private help","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[2],"7":[1,2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"1 · One choice at a time","caption":"What detail tells you the limit of A's agreement?","rsteps":[0],"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 308\" role=\"img\" aria-label=\"A yes has limits\"><title>A yes has limits<\/title><rect x=\"1\" y=\"1\" width=\"638\" height=\"306\" rx=\"12\" fill=\"#f6f4ec\" stroke=\"#9faeaa\" stroke-width=\"1.8\"/><path d=\"M15 46h610\" fill=\"none\" stroke=\"#b7c5c0\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"20\" y=\"32\" font-family=\"Arial,sans-serif\" font-size=\"21\" font-weight=\"750\" fill=\"#213442\" text-anchor=\"start\">A yes has limits<\/text><rect x=\"14\" y=\"56\" width=\"198.66666666666666\" height=\"235\" rx=\"8\" fill=\"#fffdf7\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(24 72) scale(1.4888888888888887)\"><path d=\"M8 9h58v27H38L22 49l3-13H8z\" fill=\"#c7dcda\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 28h48v24H90l5 12-17-12H62z\" fill=\"#ead1b8\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M17 19h39m-39 8h24m50 10h22m-22 6h16\" fill=\"none\" stroke=\"#627580\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><text x=\"113.33333333333333\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">First choice<\/text><text x=\"113.33333333333333\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">Hold hands<\/text><path d=\"M205.66666666666666 133L223.66666666666666 133m-7.898243057013355 4.314829847437827L223.66666666666666 133l-7.898243057013355 -4.314829847437827\" fill=\"none\" stroke=\"#247476\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"220.66666666666666\" y=\"56\" width=\"198.66666666666666\" height=\"235\" rx=\"8\" fill=\"#f0f4ef\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(230.66666666666666 72) scale(1.4888888888888887)\"><path d=\"M8 9h58v27H38L22 49l3-13H8z\" fill=\"#c7dcda\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 28h48v24H90l5 12-17-12H62z\" fill=\"#ead1b8\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M17 19h39m-39 8h24m50 10h22m-22 6h16\" fill=\"none\" stroke=\"#627580\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><text x=\"320\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">Different contact<\/text><text x=\"320\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">A says no<\/text><path d=\"M412.3333333333333 133L430.3333333333333 133m-7.898243057013355 4.314829847437827L430.3333333333333 133l-7.898243057013355 -4.314829847437827\" fill=\"none\" stroke=\"#247476\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"427.3333333333333\" y=\"56\" width=\"198.66666666666666\" height=\"235\" rx=\"8\" fill=\"#f7f1e8\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(437.3333333333333 72) scale(1.4888888888888887)\"><circle cx=\"30\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M18 52q0-21 12-21t12 21z\" fill=\"#86a8b5\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"58\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M46 52q0-21 12-21t12 21z\" fill=\"#9aafa0\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"86\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M74 52q0-21 12-21t12 21z\" fill=\"#d0ac85\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><text x=\"526.6666666666666\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">Response<\/text><text x=\"526.6666666666666\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">B accepts the limit<\/text><\/svg>"},{"title":"2 · When a choice changes","caption":"What makes B's response respectful even if B feels disappointed?","rsteps":[1],"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 308\" role=\"img\" aria-label=\"A changed choice\"><title>A changed choice<\/title><rect x=\"1\" y=\"1\" width=\"638\" height=\"306\" rx=\"12\" fill=\"#f6f4ec\" stroke=\"#9faeaa\" stroke-width=\"1.8\"/><path d=\"M15 46h610\" fill=\"none\" stroke=\"#b7c5c0\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"20\" y=\"32\" font-family=\"Arial,sans-serif\" font-size=\"21\" font-weight=\"750\" fill=\"#213442\" text-anchor=\"start\">A changed choice<\/text><rect x=\"14\" y=\"56\" width=\"198.66666666666666\" height=\"235\" rx=\"8\" fill=\"#fffdf7\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(24 72) scale(1.4888888888888887)\"><path d=\"M8 9h58v27H38L22 49l3-13H8z\" fill=\"#c7dcda\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 28h48v24H90l5 12-17-12H62z\" fill=\"#ead1b8\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M17 19h39m-39 8h24m50 10h22m-22 6h16\" fill=\"none\" stroke=\"#627580\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><text x=\"113.33333333333333\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">Earlier<\/text><text x=\"113.33333333333333\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">A agrees<\/text><path d=\"M205.66666666666666 133L223.66666666666666 133m-7.898243057013355 4.314829847437827L223.66666666666666 133l-7.898243057013355 -4.314829847437827\" fill=\"none\" stroke=\"#247476\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"220.66666666666666\" y=\"56\" width=\"198.66666666666666\" height=\"235\" rx=\"8\" fill=\"#f0f4ef\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(230.66666666666666 72) scale(1.4888888888888887)\"><path d=\"M8 9h58v27H38L22 49l3-13H8z\" fill=\"#c7dcda\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 28h48v24H90l5 12-17-12H62z\" fill=\"#ead1b8\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M17 19h39m-39 8h24m50 10h22m-22 6h16\" fill=\"none\" stroke=\"#627580\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><text x=\"320\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">During<\/text><text x=\"320\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">A asks to stop<\/text><path d=\"M412.3333333333333 133L430.3333333333333 133m-7.898243057013355 4.314829847437827L430.3333333333333 133l-7.898243057013355 -4.314829847437827\" fill=\"none\" stroke=\"#247476\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"427.3333333333333\" y=\"56\" width=\"198.66666666666666\" height=\"235\" rx=\"8\" fill=\"#f7f1e8\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(437.3333333333333 72) scale(1.4888888888888887)\"><circle cx=\"30\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M18 52q0-21 12-21t12 21z\" fill=\"#86a8b5\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"58\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M46 52q0-21 12-21t12 21z\" fill=\"#9aafa0\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"86\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M74 52q0-21 12-21t12 21z\" fill=\"#d0ac85\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><text x=\"526.6666666666666\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">Next<\/text><text x=\"526.6666666666666\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">B gives space<\/text><\/svg>"},{"title":"3 · Recognise pressure","caption":"What can you infer from B's reason for saying yes?","rsteps":[2],"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 308\" role=\"img\" aria-label=\"Two pieces of the story\"><title>Two pieces of the story<\/title><rect x=\"1\" y=\"1\" width=\"638\" height=\"306\" rx=\"12\" fill=\"#f6f4ec\" stroke=\"#9faeaa\" stroke-width=\"1.8\"/><path d=\"M15 46h610\" fill=\"none\" stroke=\"#b7c5c0\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"20\" y=\"32\" font-family=\"Arial,sans-serif\" font-size=\"21\" font-weight=\"750\" fill=\"#213442\" text-anchor=\"start\">Two pieces of the story<\/text><rect x=\"19\" y=\"59\" width=\"301\" height=\"48\" rx=\"1\" fill=\"#d4e4de\" stroke=\"#bdcac4\" stroke-width=\"1\"/><text x=\"27\" y=\"84\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#213442\" text-anchor=\"start\">Story detail<\/text><rect x=\"320\" y=\"59\" width=\"301\" height=\"48\" rx=\"1\" fill=\"#d4e4de\" stroke=\"#bdcac4\" stroke-width=\"1\"/><text x=\"328\" y=\"84\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#213442\" text-anchor=\"start\">What the reader knows<\/text><rect x=\"19\" y=\"107\" width=\"301\" height=\"48\" rx=\"1\" fill=\"#fffdf7\" stroke=\"#bdcac4\" stroke-width=\"1\"/><text x=\"27\" y=\"132\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"start\">Demand<\/text><rect x=\"320\" y=\"107\" width=\"301\" height=\"48\" rx=\"1\" fill=\"#fffdf7\" stroke=\"#bdcac4\" stroke-width=\"1\"/><text x=\"328\" y=\"132\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"start\">Prove you care<\/text><rect x=\"19\" y=\"155\" width=\"301\" height=\"48\" rx=\"1\" fill=\"#ecf1e9\" stroke=\"#bdcac4\" stroke-width=\"1\"/><text x=\"27\" y=\"180\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"start\">Why B says yes<\/text><rect x=\"320\" y=\"155\" width=\"301\" height=\"48\" rx=\"1\" fill=\"#ecf1e9\" stroke=\"#bdcac4\" stroke-width=\"1\"/><text x=\"328\" y=\"180\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"start\">To end the demands<\/text><rect x=\"19\" y=\"203\" width=\"301\" height=\"48\" rx=\"1\" fill=\"#fffdf7\" stroke=\"#bdcac4\" stroke-width=\"1\"/><text x=\"27\" y=\"228\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"start\">Earlier agreement<\/text><rect x=\"320\" y=\"203\" width=\"301\" height=\"48\" rx=\"1\" fill=\"#fffdf7\" stroke=\"#bdcac4\" stroke-width=\"1\"/><text x=\"328\" y=\"228\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"start\">A different occasion<\/text><text x=\"22\" y=\"280\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"start\">Look for freedom to decide in this situation.<\/text><\/svg>"},{"title":"4 · Pause and seek help","caption":"Which part of the help route still works if the first adult is away?","rsteps":[2],"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 308\" role=\"img\" aria-label=\"Private routes\"><title>Private routes<\/title><rect x=\"1\" y=\"1\" width=\"638\" height=\"306\" rx=\"12\" fill=\"#f6f4ec\" stroke=\"#9faeaa\" stroke-width=\"1.8\"/><path d=\"M15 46h610\" fill=\"none\" stroke=\"#b7c5c0\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"20\" y=\"32\" font-family=\"Arial,sans-serif\" font-size=\"21\" font-weight=\"750\" fill=\"#213442\" text-anchor=\"start\">Private routes<\/text><rect x=\"14\" y=\"56\" width=\"198.66666666666666\" height=\"235\" rx=\"8\" fill=\"#fffdf7\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(24 72) scale(1.4888888888888887)\"><path d=\"M8 9h58v27H38L22 49l3-13H8z\" fill=\"#c7dcda\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 28h48v24H90l5 12-17-12H62z\" fill=\"#ead1b8\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M17 19h39m-39 8h24m50 10h22m-22 6h16\" fill=\"none\" stroke=\"#627580\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><text x=\"113.33333333333333\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">Quiet or unsure<\/text><text x=\"113.33333333333333\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">Pause and give space<\/text><rect x=\"220.66666666666666\" y=\"56\" width=\"198.66666666666666\" height=\"235\" rx=\"8\" fill=\"#f0f4ef\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(230.66666666666666 72) scale(1.4888888888888887)\"><circle cx=\"30\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M18 52q0-21 12-21t12 21z\" fill=\"#86a8b5\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"58\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M46 52q0-21 12-21t12 21z\" fill=\"#9aafa0\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"86\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M74 52q0-21 12-21t12 21z\" fill=\"#d0ac85\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><text x=\"320\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">Private help<\/text><text x=\"320\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">Trusted adult or<\/text><text x=\"320\" y=\"258\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">safeguarding lead<\/text><rect x=\"427.3333333333333\" y=\"56\" width=\"198.66666666666666\" height=\"235\" rx=\"8\" fill=\"#f7f1e8\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(437.3333333333333 72) scale(1.4888888888888887)\"><rect x=\"20\" y=\"9\" width=\"82\" height=\"52\" rx=\"3\" fill=\"#faf1d8\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M29 23h55m-55 10h65m-65 10h50\" fill=\"none\" stroke=\"#ab9e82\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"62\" y=\"56\" font-family=\"Arial,sans-serif\" font-size=\"10\" font-weight=\"700\" fill=\"#213442\" text-anchor=\"middle\">NOW<\/text><\/g><text x=\"526.6666666666666\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">Danger now<\/text><text x=\"526.6666666666666\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">Get staff help at once<\/text><\/svg>"}],"wd1":[{"code":"Case 1","text":"A reader compares two adults who nod freely with two adults where one freezes. Which case gives clear current agreement?","clue":"Look for a clear, voluntary response to the specific activity now.","choices":["The case with a free nod","The case with a freeze","Both cases equally"],"ok_idx":0,"why_ok":"Agreement can be communicated in different ways. Freezing does not communicate clear agreement.","why_no":"Look for a clear, voluntary response to the specific activity now. Read the three choices again."},{"code":"Case 2","text":"Compare ‘I want to’ with ‘I must prove I care’. Which clue signals pressure?","clue":"Listen for a demand that makes affection depend on agreeing.","choices":["An earlier conversation","A demand to prove affection","Time spent in a relationship"],"ok_idx":1,"why_ok":"Making contact a test of care can remove the freedom to refuse.","why_no":"Listen for a demand that makes affection depend on agreeing. Read the three choices again."}],"wd2":[{"code":"Rehearse","text":"Someone agreed to a kiss and now says stop. Which response respects this?","clue":"Track the later choice and what the other person does immediately afterwards.","choices":["Ask for a better reason","Wait for a second refusal","Stop and give space"],"ok_idx":2,"why_ok":"A person can change their mind at any point.","why_no":"Track the later choice and what the other person does immediately afterwards. Read the three choices again.","fixed_line":"A person can change their mind at any point."},{"code":"Hinge","text":"One adult is asleep. Why must contact stop?","clue":"Consider whether the sleeping person can understand and communicate a choice now.","choices":["They cannot choose now","The earlier answer expired","Their partner is unsure why"],"ok_idx":0,"why_ok":"Someone who is asleep cannot make or communicate a current choice.","why_no":"Consider whether the sleeping person can understand and communicate a choice now. Read the three choices again.","fixed_line":"Someone who is asleep cannot make or communicate a current choice."}],"chkScans":[{"label":"Inspect 1","note":"1 · Ask again until it is clear · Compare this claim with the evidence in the picture.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 308\" role=\"img\" aria-label=\"The latest response\"><title>The latest response<\/title><rect x=\"1\" y=\"1\" width=\"638\" height=\"306\" rx=\"12\" fill=\"#f6f4ec\" stroke=\"#9faeaa\" stroke-width=\"1.8\"/><path d=\"M15 46h610\" fill=\"none\" stroke=\"#b7c5c0\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"20\" y=\"32\" font-family=\"Arial,sans-serif\" font-size=\"21\" font-weight=\"750\" fill=\"#213442\" text-anchor=\"start\">The latest response<\/text><rect x=\"14\" y=\"56\" width=\"302\" height=\"235\" rx=\"8\" fill=\"#fffdf7\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(54 72) scale(1.85)\"><path d=\"M8 9h58v27H38L22 49l3-13H8z\" fill=\"#c7dcda\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 28h48v24H90l5 12-17-12H62z\" fill=\"#ead1b8\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M17 19h39m-39 8h24m50 10h22m-22 6h16\" fill=\"none\" stroke=\"#627580\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><text x=\"165\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">Words<\/text><text x=\"165\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">Maybe some other time<\/text><rect x=\"324\" y=\"56\" width=\"302\" height=\"235\" rx=\"8\" fill=\"#f0f4ef\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(364 72) scale(1.85)\"><circle cx=\"30\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M18 52q0-21 12-21t12 21z\" fill=\"#86a8b5\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"58\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M46 52q0-21 12-21t12 21z\" fill=\"#9aafa0\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"86\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M74 52q0-21 12-21t12 21z\" fill=\"#d0ac85\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><text x=\"475\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">Action<\/text><text x=\"475\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">Turns away<\/text><\/svg>"},{"label":"Inspect 2","note":"2 · Pause and accept the limit · Compare this claim with the evidence in the picture.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 308\" role=\"img\" aria-label=\"The latest response\"><title>The latest response<\/title><rect x=\"1\" y=\"1\" width=\"638\" height=\"306\" rx=\"12\" fill=\"#f6f4ec\" stroke=\"#9faeaa\" stroke-width=\"1.8\"/><path d=\"M15 46h610\" fill=\"none\" stroke=\"#b7c5c0\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"20\" y=\"32\" font-family=\"Arial,sans-serif\" font-size=\"21\" font-weight=\"750\" fill=\"#213442\" text-anchor=\"start\">The latest response<\/text><rect x=\"14\" y=\"56\" width=\"302\" height=\"235\" rx=\"8\" fill=\"#fffdf7\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(54 72) scale(1.85)\"><path d=\"M8 9h58v27H38L22 49l3-13H8z\" fill=\"#c7dcda\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 28h48v24H90l5 12-17-12H62z\" fill=\"#ead1b8\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M17 19h39m-39 8h24m50 10h22m-22 6h16\" fill=\"none\" stroke=\"#627580\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><text x=\"165\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">Words<\/text><text x=\"165\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">Maybe some other time<\/text><rect x=\"324\" y=\"56\" width=\"302\" height=\"235\" rx=\"8\" fill=\"#f0f4ef\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(364 72) scale(1.85)\"><circle cx=\"30\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M18 52q0-21 12-21t12 21z\" fill=\"#86a8b5\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"58\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M46 52q0-21 12-21t12 21z\" fill=\"#9aafa0\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"86\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M74 52q0-21 12-21t12 21z\" fill=\"#d0ac85\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><text x=\"475\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">Action<\/text><text x=\"475\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">Turns away<\/text><\/svg>"},{"label":"Inspect 3","note":"3 · Treat it as a timed promise · Compare this claim with the evidence in the picture.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 308\" role=\"img\" aria-label=\"The latest response\"><title>The latest response<\/title><rect x=\"1\" y=\"1\" width=\"638\" height=\"306\" rx=\"12\" fill=\"#f6f4ec\" stroke=\"#9faeaa\" stroke-width=\"1.8\"/><path d=\"M15 46h610\" fill=\"none\" stroke=\"#b7c5c0\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"20\" y=\"32\" font-family=\"Arial,sans-serif\" font-size=\"21\" font-weight=\"750\" fill=\"#213442\" text-anchor=\"start\">The latest response<\/text><rect x=\"14\" y=\"56\" width=\"302\" height=\"235\" rx=\"8\" fill=\"#fffdf7\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(54 72) scale(1.85)\"><path d=\"M8 9h58v27H38L22 49l3-13H8z\" fill=\"#c7dcda\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 28h48v24H90l5 12-17-12H62z\" fill=\"#ead1b8\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M17 19h39m-39 8h24m50 10h22m-22 6h16\" fill=\"none\" stroke=\"#627580\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><text x=\"165\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">Words<\/text><text x=\"165\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">Maybe some other time<\/text><rect x=\"324\" y=\"56\" width=\"302\" height=\"235\" rx=\"8\" fill=\"#f0f4ef\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(364 72) scale(1.85)\"><circle cx=\"30\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M18 52q0-21 12-21t12 21z\" fill=\"#86a8b5\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"58\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M46 52q0-21 12-21t12 21z\" fill=\"#9aafa0\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"86\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M74 52q0-21 12-21t12 21z\" fill=\"#d0ac85\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><text x=\"475\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">Action<\/text><text x=\"475\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">Turns away<\/text><\/svg>"}],"deskRef":{"words":[["Intimate relationship","A close romantic or sexual relationship in which each person keeps their boundaries."],["Consent","A free, informed choice to agree to a specific activity, made by someone able to understand and choose."],["Boundary","A limit a person sets."],["Pressure","Demands, guilt, fear or threats used to obtain agreement."],["Withdraw","Take back a choice made earlier."]],"sources":["A yes has limits · Two invented adults, Character A and Character B, are dating. A freely agrees to hold hands. B assumes this also means A agrees to a kiss. A says they do not want that. B stops and accepts the limit.","A demand is not a free choice · Two invented adults are in a relationship. Character A says that Character B must agree to intimate contact to prove they care. B feels worried and says yes just to end the demands. A says a past yes means B must agree again.","Silence and uncertainty · In an invented adult relationship, Character A asks about intimate contact. Character B becomes quiet and seems unsure. A pauses rather than guessing. B later wants private advice about the worry. The first trusted adult is unavailable.","Private participation · Use the invented adults only. No touching, role-play or personal disclosure. Pass or respond privately. Staff follow the agreed safeguarding procedure."],"analogy":"In a story an adult declines a hug. I use the words to say exactly what is declined."},"nextStep":{"feedback":[{"label":"Read the choice","look":"The explanation uses a precise clue and the current activity.","next":"Pick one story. Explain what the person has freely agreed to now, or why that is unclear.","edit":"Show the detail for read the choice on the same page.","fresh":"In a story, two adults are dating. One says, ‘I need space now.’ Which detail should you keep?","expected":"The current words set a boundary. Give space without bargaining or assuming prior agreement."},{"label":"Respect the boundary","look":"The advice accepts a changed, uncertain or absent choice.","next":"Advise the other adult how to respect the person's choice. Give a reason.","edit":"Show the detail for respect the boundary on the same page.","fresh":"In a story, two adults are dating. One says, ‘I need space now.’ What would you conclude or do?","expected":"The current words set a boundary. Give space without bargaining or assuming prior agreement."},{"label":"Private help","look":"Help can be sought without proving harm or confronting anyone.","next":"Name a safe help route and a back-up if the first person is unavailable.","edit":"Show the detail for private help on the same page.","fresh":"In a story, two adults are dating. One says, ‘I need space now.’ The other adult asks them to prove that they care. What now needs revising?","expected":"That is pressure. Accept the boundary and support a private route to help if wanted."},{"label":"Go deeper","look":"A response has a reason. Check whether it fits the case.","next":"How could someone seek private help without confronting the other person?","edit":"Add the condition your judgement depends on.","fresh":"In a story, two adults are dating. One says, ‘I need space now.’ The other adult asks them to prove that they care. How does this change your reasoning?","expected":"That is pressure. Accept the boundary and support a private route to help if wanted."}],"plus":{"before":"In a story, two adults are dating. One says, ‘I need space now.’","after":"The other adult asks them to prove that they care.","question":"Which part of your original decision can you keep, and what needs changing?","expected":"That is pressure. Accept the boundary and support a private route to help if wanted."}}}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"RSE_LAUNCH_S1_W04","title":"Consent and a changed choice","world":"The adult story cards","subject":"Relationships education","pathway":"SUMMIT","slot":"Date: ____ · Next","lo":"Use a story clue to explain free consent, a respectful response and a safe route for help.","sc":["I can use a story clue to explain what is freely agreed now.","I can give a respectful reply and two private ways to get help."],"rule":"Read the choice → Respect the boundary → Private help","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[2],"7":[1,2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"1 · One choice at a time","caption":"I find the detail I need.","rsteps":[0],"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 308\" role=\"img\" aria-label=\"A yes has limits\"><title>A yes has limits<\/title><rect x=\"1\" y=\"1\" width=\"638\" height=\"306\" rx=\"12\" fill=\"#f6f4ec\" stroke=\"#9faeaa\" stroke-width=\"1.8\"/><path d=\"M15 46h610\" fill=\"none\" stroke=\"#b7c5c0\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"20\" y=\"32\" font-family=\"Arial,sans-serif\" font-size=\"21\" font-weight=\"750\" fill=\"#213442\" text-anchor=\"start\">A yes has limits<\/text><rect x=\"14\" y=\"56\" width=\"198.66666666666666\" height=\"235\" rx=\"8\" fill=\"#fffdf7\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(24 72) scale(1.4888888888888887)\"><path d=\"M8 9h58v27H38L22 49l3-13H8z\" fill=\"#c7dcda\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 28h48v24H90l5 12-17-12H62z\" fill=\"#ead1b8\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M17 19h39m-39 8h24m50 10h22m-22 6h16\" fill=\"none\" stroke=\"#627580\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><text x=\"113.33333333333333\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">First choice<\/text><text x=\"113.33333333333333\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">Hold hands<\/text><path d=\"M205.66666666666666 133L223.66666666666666 133m-7.898243057013355 4.314829847437827L223.66666666666666 133l-7.898243057013355 -4.314829847437827\" fill=\"none\" stroke=\"#247476\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"220.66666666666666\" y=\"56\" width=\"198.66666666666666\" height=\"235\" rx=\"8\" fill=\"#f0f4ef\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(230.66666666666666 72) scale(1.4888888888888887)\"><path d=\"M8 9h58v27H38L22 49l3-13H8z\" fill=\"#c7dcda\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 28h48v24H90l5 12-17-12H62z\" fill=\"#ead1b8\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M17 19h39m-39 8h24m50 10h22m-22 6h16\" fill=\"none\" stroke=\"#627580\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><text x=\"320\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">Different contact<\/text><text x=\"320\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">A says no<\/text><path d=\"M412.3333333333333 133L430.3333333333333 133m-7.898243057013355 4.314829847437827L430.3333333333333 133l-7.898243057013355 -4.314829847437827\" fill=\"none\" stroke=\"#247476\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"427.3333333333333\" y=\"56\" width=\"198.66666666666666\" height=\"235\" rx=\"8\" fill=\"#f7f1e8\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(437.3333333333333 72) scale(1.4888888888888887)\"><circle cx=\"30\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M18 52q0-21 12-21t12 21z\" fill=\"#86a8b5\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"58\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M46 52q0-21 12-21t12 21z\" fill=\"#9aafa0\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"86\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M74 52q0-21 12-21t12 21z\" fill=\"#d0ac85\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><text x=\"526.6666666666666\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">Response<\/text><text x=\"526.6666666666666\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">B accepts the limit<\/text><\/svg>"},{"title":"2 · When a choice changes","caption":"I use the detail to choose my next move.","rsteps":[1],"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 308\" role=\"img\" aria-label=\"A changed choice\"><title>A changed choice<\/title><rect x=\"1\" y=\"1\" width=\"638\" height=\"306\" rx=\"12\" fill=\"#f6f4ec\" stroke=\"#9faeaa\" stroke-width=\"1.8\"/><path d=\"M15 46h610\" fill=\"none\" stroke=\"#b7c5c0\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"20\" y=\"32\" font-family=\"Arial,sans-serif\" font-size=\"21\" font-weight=\"750\" fill=\"#213442\" text-anchor=\"start\">A changed choice<\/text><rect x=\"14\" y=\"56\" width=\"198.66666666666666\" height=\"235\" rx=\"8\" fill=\"#fffdf7\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(24 72) scale(1.4888888888888887)\"><path d=\"M8 9h58v27H38L22 49l3-13H8z\" fill=\"#c7dcda\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 28h48v24H90l5 12-17-12H62z\" fill=\"#ead1b8\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M17 19h39m-39 8h24m50 10h22m-22 6h16\" fill=\"none\" stroke=\"#627580\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><text x=\"113.33333333333333\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">Earlier<\/text><text x=\"113.33333333333333\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">A agrees<\/text><path d=\"M205.66666666666666 133L223.66666666666666 133m-7.898243057013355 4.314829847437827L223.66666666666666 133l-7.898243057013355 -4.314829847437827\" fill=\"none\" stroke=\"#247476\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"220.66666666666666\" y=\"56\" width=\"198.66666666666666\" height=\"235\" rx=\"8\" fill=\"#f0f4ef\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(230.66666666666666 72) scale(1.4888888888888887)\"><path d=\"M8 9h58v27H38L22 49l3-13H8z\" fill=\"#c7dcda\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 28h48v24H90l5 12-17-12H62z\" fill=\"#ead1b8\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M17 19h39m-39 8h24m50 10h22m-22 6h16\" fill=\"none\" stroke=\"#627580\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><text x=\"320\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">During<\/text><text x=\"320\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">A asks to stop<\/text><path d=\"M412.3333333333333 133L430.3333333333333 133m-7.898243057013355 4.314829847437827L430.3333333333333 133l-7.898243057013355 -4.314829847437827\" fill=\"none\" stroke=\"#247476\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"427.3333333333333\" y=\"56\" width=\"198.66666666666666\" height=\"235\" rx=\"8\" fill=\"#f7f1e8\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(437.3333333333333 72) scale(1.4888888888888887)\"><circle cx=\"30\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M18 52q0-21 12-21t12 21z\" fill=\"#86a8b5\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"58\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M46 52q0-21 12-21t12 21z\" fill=\"#9aafa0\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"86\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M74 52q0-21 12-21t12 21z\" fill=\"#d0ac85\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><text x=\"526.6666666666666\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">Next<\/text><text x=\"526.6666666666666\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">B gives space<\/text><\/svg>"},{"title":"3 · Recognise pressure","caption":"I check what changed.","rsteps":[2],"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 308\" role=\"img\" aria-label=\"Two pieces of the story\"><title>Two pieces of the story<\/title><rect x=\"1\" y=\"1\" width=\"638\" height=\"306\" rx=\"12\" fill=\"#f6f4ec\" stroke=\"#9faeaa\" stroke-width=\"1.8\"/><path d=\"M15 46h610\" fill=\"none\" stroke=\"#b7c5c0\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"20\" y=\"32\" font-family=\"Arial,sans-serif\" font-size=\"21\" font-weight=\"750\" fill=\"#213442\" text-anchor=\"start\">Two pieces of the story<\/text><rect x=\"19\" y=\"59\" width=\"301\" height=\"48\" rx=\"1\" fill=\"#d4e4de\" stroke=\"#bdcac4\" stroke-width=\"1\"/><text x=\"27\" y=\"84\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#213442\" text-anchor=\"start\">Story detail<\/text><rect x=\"320\" y=\"59\" width=\"301\" height=\"48\" rx=\"1\" fill=\"#d4e4de\" stroke=\"#bdcac4\" stroke-width=\"1\"/><text x=\"328\" y=\"84\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#213442\" text-anchor=\"start\">What the reader knows<\/text><rect x=\"19\" y=\"107\" width=\"301\" height=\"48\" rx=\"1\" fill=\"#fffdf7\" stroke=\"#bdcac4\" stroke-width=\"1\"/><text x=\"27\" y=\"132\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"start\">Demand<\/text><rect x=\"320\" y=\"107\" width=\"301\" height=\"48\" rx=\"1\" fill=\"#fffdf7\" stroke=\"#bdcac4\" stroke-width=\"1\"/><text x=\"328\" y=\"132\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"start\">Prove you care<\/text><rect x=\"19\" y=\"155\" width=\"301\" height=\"48\" rx=\"1\" fill=\"#ecf1e9\" stroke=\"#bdcac4\" stroke-width=\"1\"/><text x=\"27\" y=\"180\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"start\">Why B says yes<\/text><rect x=\"320\" y=\"155\" width=\"301\" height=\"48\" rx=\"1\" fill=\"#ecf1e9\" stroke=\"#bdcac4\" stroke-width=\"1\"/><text x=\"328\" y=\"180\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"start\">To end the demands<\/text><rect x=\"19\" y=\"203\" width=\"301\" height=\"48\" rx=\"1\" fill=\"#fffdf7\" stroke=\"#bdcac4\" stroke-width=\"1\"/><text x=\"27\" y=\"228\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"start\">Earlier agreement<\/text><rect x=\"320\" y=\"203\" width=\"301\" height=\"48\" rx=\"1\" fill=\"#fffdf7\" stroke=\"#bdcac4\" stroke-width=\"1\"/><text x=\"328\" y=\"228\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"start\">A different occasion<\/text><text x=\"22\" y=\"280\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"start\">Look for freedom to decide in this situation.<\/text><\/svg>"},{"title":"4 · Pause and seek help","caption":"I check the result against the example.","rsteps":[2],"svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 308\" role=\"img\" aria-label=\"Private routes\"><title>Private routes<\/title><rect x=\"1\" y=\"1\" width=\"638\" height=\"306\" rx=\"12\" fill=\"#f6f4ec\" stroke=\"#9faeaa\" stroke-width=\"1.8\"/><path d=\"M15 46h610\" fill=\"none\" stroke=\"#b7c5c0\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"20\" y=\"32\" font-family=\"Arial,sans-serif\" font-size=\"21\" font-weight=\"750\" fill=\"#213442\" text-anchor=\"start\">Private routes<\/text><rect x=\"14\" y=\"56\" width=\"198.66666666666666\" height=\"235\" rx=\"8\" fill=\"#fffdf7\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(24 72) scale(1.4888888888888887)\"><path d=\"M8 9h58v27H38L22 49l3-13H8z\" fill=\"#c7dcda\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 28h48v24H90l5 12-17-12H62z\" fill=\"#ead1b8\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M17 19h39m-39 8h24m50 10h22m-22 6h16\" fill=\"none\" stroke=\"#627580\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><text x=\"113.33333333333333\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">Quiet or unsure<\/text><text x=\"113.33333333333333\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">Pause and give space<\/text><rect x=\"220.66666666666666\" y=\"56\" width=\"198.66666666666666\" height=\"235\" rx=\"8\" fill=\"#f0f4ef\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(230.66666666666666 72) scale(1.4888888888888887)\"><circle cx=\"30\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M18 52q0-21 12-21t12 21z\" fill=\"#86a8b5\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"58\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M46 52q0-21 12-21t12 21z\" fill=\"#9aafa0\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"86\" cy=\"22\" r=\"7\" fill=\"#d2bb9c\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M74 52q0-21 12-21t12 21z\" fill=\"#d0ac85\" stroke=\"#496374\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><text x=\"320\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">Private help<\/text><text x=\"320\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">Trusted adult or<\/text><text x=\"320\" y=\"258\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">safeguarding lead<\/text><rect x=\"427.3333333333333\" y=\"56\" width=\"198.66666666666666\" height=\"235\" rx=\"8\" fill=\"#f7f1e8\" stroke=\"#acbcb6\" stroke-width=\"1.5\"/><g transform=\"translate(437.3333333333333 72) scale(1.4888888888888887)\"><rect x=\"20\" y=\"9\" width=\"82\" height=\"52\" rx=\"3\" fill=\"#faf1d8\" stroke=\"#496374\" stroke-width=\"2\"/><path d=\"M29 23h55m-55 10h65m-65 10h50\" fill=\"none\" stroke=\"#ab9e82\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"62\" y=\"56\" font-family=\"Arial,sans-serif\" font-size=\"10\" font-weight=\"700\" fill=\"#213442\" text-anchor=\"middle\">NOW<\/text><\/g><text x=\"526.6666666666666\" y=\"207\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"740\" fill=\"#213442\" text-anchor=\"middle\">Danger now<\/text><text x=\"526.6666666666666\" y=\"240\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#213442\" text-anchor=\"middle\">Get staff help at once<\/text><\/svg>"}],"deskRef":{"words":[["Intimate relationship","A close romantic or sexual relationship in which each person keeps their boundaries."],["Consent","A free, informed choice to agree to a specific activity, made by someone able to understand and choose."],["Boundary","A limit a person sets."],["Pressure","Demands, guilt, fear or threats used to obtain agreement."],["Withdraw","Take back a choice made earlier."]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"In a story an adult declines a hug. I use the words to say exactly what is declined."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["Read the choice","Respect the boundary","Private help"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -1027,7 +830,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1093,48 +896,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1164,39 +925,11 @@ document.addEventListener('click', e => {
   }
 });
 
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
-
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -1223,77 +956,8 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
-});
-
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
 });
 
 // ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
@@ -1364,96 +1028,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Respond in the same colour, on the same page, or in your usual mode.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1466,36 +1098,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function(){
-  function mark(group,index,done){
-    const stage=group==='wd1'?3:4;
-    const item=document.getElementById('stamp-'+stage+'-'+index);
-    if(item){item.textContent=done?'Checked':'Case '+(index+1);item.setAttribute('fill',done?'#24684c':'#48334e');}
-  }
-  window.__aaaOnWeDoSolve=function(group,index){mark(group,index,true);};
-  window.__aaaOnFix=function(group,index){mark(group,index,true);};
-  window.__aaaOnReset=function(){['wd1','wd2'].forEach(function(g){[0,1].forEach(function(i){mark(g,i,false);});});};
-})();
-</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1530,7 +1136,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1647,185 +1253,4 @@ setInterval(pace, 15000);
 stageChanged();
 window.addEventListener('load', function(){ later(); });
 })();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
-})();
-
-(function(){
- const $=k=>document.getElementById(k);
- const all=s=>Array.from(document.querySelectorAll(s));
- const startArt=$('chkSvg').innerHTML,startNote=$('chkScanNote').textContent;
- $('useMore').addEventListener('click',()=>{
-   if(!$('extraHinge').hidden)$('extraHinge').scrollIntoView({block:'start'});
- });
- function mirror(cb,n){
-   let top=document.querySelector('#loDrawer [data-sc="'+n+'"]');
-   if(top.checked!==cb.checked){top.checked=cb.checked;top.dispatchEvent(new Event('change'));}
-   all('.privateTick[data-tick="'+n+'"]').forEach(x=>{x.checked=cb.checked});
- }
- all('.privateTick').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.tick)));
- all('#loDrawer [data-sc]').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.sc)));
- $('clearAll').addEventListener('click',()=>{
-   $('chkSvg').innerHTML=startArt;$('chkScanNote').textContent=startNote;
-   all('.chk-scan-btn, .wd-clue-btn, #arrClueBtn, #arrPlusBtn, #idoAnalogyBtn, #idoPenBtn, #wd1PenBtn, #parToggleBtn').forEach(x=>x.classList.remove('on'));
-   all('details').forEach(d=>d.open=false);
-   all('.catch-card').forEach(c=>{const b=c.querySelector('.tkaf-open');if(b){b.textContent='Open';c.classList.add('tkaf-shut')}});
-   $('parRevBtn').textContent='Reveal parallel check';
-   $('useMore').setAttribute('aria-expanded','false');
-   all('.source,.card').forEach(n=>n.scrollTop=0);
- });
-})();
-</script><dialog class="noprint" id="minute" aria-labelledby="mqask" data-mode="a" data-detail="Draft a short reply that accepts the change without asking for a reason.">
-<div class="mqback"><strong><small>First minute</small><span>Consent and a changed choice</span></strong><button type="button" id="mqclose">Open board →</button></div>
-<div class="mqbody">
-<div class="mqleft"><svg viewBox="0 0 230 164" aria-hidden="true" stroke="#153c4b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="114" cy="146" rx="94" ry="9" fill="#bddccd" stroke="none"/><path fill="#fffdf3" d="M48 23h105q16 0 16 15v43q0 15-15 15H90l-30 22 3-22H48q-17 0-17-16V39q0-16 17-16z"/><path fill="#ffcb69" d="M119 75h64q17 0 17 16v28q0 14-15 14h-8l3 18-28-18h-29q-18 0-18-16V91q0-16 14-16z"/><path d="M54 48h87M54 65h38M126 97h52M126 113h31" fill="none"/></svg><small>RSE · Week 4</small><strong>Keep it fictional</strong><p>Use the example. You can pass or work quietly.</p></div>
-<div class="mqwork"><div class="mqkind">Choose one</div><h2 tabindex="-1" autofocus id="mqask">In a fictional scene, a person changes their mind about sharing a photo. What respects that decision?</h2>
-<div class="mqoptions"><button type="button" class="mqoption" data-slot="a" aria-pressed="false"><span class="mqletter" aria-hidden="true">A</span><span>Pause and leave the photo unshared.</span></button><button type="button" class="mqoption" data-slot="b" aria-pressed="false"><span class="mqletter" aria-hidden="true">B</span><span>Rely on the earlier yes.</span></button></div>
-<p hidden class="mqhint" id="mqhint">A person can change a choice they made earlier.</p><p role="status" aria-live="polite" class="mqfeed" id="mqfeed" hidden></p>
-<div class="mqcontrols"><button type="button" id="mqclue" aria-expanded="false" aria-controls="mqhint">Clue</button><button type="button" id="mqundo" hidden>Undo</button><button type="button" id="mqagain" hidden>Start again</button><button type="button" class="mqnext" id="mqnext">Open board →</button></div>
-</div></div></dialog>
-<script>(function () {
-'use strict';
-const el = id => document.getElementById(id);
-const dialog = el('minute');
-if (!dialog || typeof dialog.showModal !== 'function') {
-  el('mstart').hidden=true;
-  el('mtools').hidden=true;
-  el('mqbar').classList.remove('mcollapsed');
-  return;
-}
-const mode = dialog.dataset.mode;
-const buttons = Array.from(dialog.querySelectorAll('.mqoption'));
-const feed = el('mqfeed'), hint = el('mqhint'), clue=el('mqclue'), undo=el('mqundo'), next=el('mqnext');
-const again=el('mqagain');
-const selected=[];
-const label = b => b.querySelector('.mqletter');
-const done = dialog.dataset.detail;
-const mark = (b,on) => b.setAttribute('aria-pressed',String(on));
-function reveal(node) {
- if (node.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom-10) node.scrollIntoView({block:'nearest'});
-}
-function say(text, retry){
- feed.hidden=!text;
- feed.dataset.ask=retry?'yes':'no';
- feed.textContent=text;
- if(text)reveal(feed);
-}
-function sequence(){
- buttons.forEach((b)=>{
-   const i=selected.indexOf(b);
-   label(b).textContent= i===-1?'·':String(i+1);
-   mark(b,i!==-1);
-   b.setAttribute('aria-label',(i===-1?'Choose ':('Step '+(i+1)+'. '))+b.lastElementChild.textContent);
- });
- undo.disabled=selected.length===0;
- if(selected.length===buttons.length){
-   const correct=selected.every((b,i)=>Number(b.dataset.slot)===i);
-   if(correct){
-    const focused=document.activeElement;
-    selected.forEach(b=>b.parentElement.append(b));
-    if(buttons.includes(focused))focused.focus({preventScroll:true});
-    say(done);
-   }
-   else {
-    const same = selected.findIndex((b,i)=>Number(b.dataset.slot)!==i);
-    say((same>0?'Keep the first step. Check what comes next. ':'Look again at which step comes first. ')+hint.textContent+' Undo a step or start again.',true);
-   }
- } else { say(''); }
-}
-function toggleClue(on) {
- hint.hidden=!on; clue.setAttribute('aria-expanded',String(on));
- clue.textContent=on?'Hide clue':'Clue';
- if(on)reveal(hint);
-}
-function clear() {
- selected.length=0;
- toggleClue(false);
- if(mode==='order'){buttons.forEach(b=>b.parentElement.append(b));sequence();}
- else { buttons.forEach(b=>mark(b,false)); say(''); }
- if(mode==='do')next.textContent='Check my idea';
-}
-function open(){
- if(dialog.open)return;
- clear();dialog.showModal();dialog.scrollTop=0;
-}
-el('mstart').onclick=open;
-el('mqclose').onclick=()=>dialog.close();
-dialog.addEventListener('close',()=>{clear();});
-dialog.addEventListener('keydown',e=>e.stopPropagation());
-clue.onclick=()=>toggleClue(hint.hidden);
-buttons.forEach(b=>{
- b.onclick=function(){
-   if(mode==='order'){
-    if(selected.includes(b))selected.splice(selected.indexOf(b));
-    else selected.push(b);
-    sequence();
-   } else {
-    buttons.forEach(x=>mark(x,x===b));
-    if(mode==='both' || b.dataset.slot===mode)say(done);
-    else {toggleClue(false);say(hint.textContent+' Take another look.',true);}
-   }
- };
-});
-undo.onclick=()=>{selected.pop();sequence();};
-again.onclick=()=>{clear();buttons[0]?.focus({preventScroll:true});dialog.scrollTop=0;};
-next.onclick=()=>{
- if(mode==='do' && feed.hidden) {say(done);next.textContent='Open board →';reveal(next);return;}
- dialog.close();
-};
-el('mtools').onclick=()=>{
- const off=el('mqbar').classList.toggle('mcollapsed');
- el('mtools').setAttribute('aria-expanded',String(!off));
- el('mtools').textContent=off?'Tools':'Hide tools';
-};
-el('clearAll')?.addEventListener('click',clear);
-if(location.hash==='#first-minute')open();
-})();</script>
-</body></html>
+</script></body></html>

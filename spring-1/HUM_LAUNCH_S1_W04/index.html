@@ -611,7 +611,40 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 }
 @media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
 @media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
-@media print{#minute,.mtools,.mstart{display:none!important}}</style></head>
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -621,18 +654,16 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <span class="ttl">Significance of Remembrance</span>
     <span class="meta">Humanities · SUMMIT · Spring 1 · Week 4</span>
   </div>
-  <button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
   <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
   <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Type on this display">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Public lesson setup and where to find the full notes privately">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -669,130 +700,31 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
     <button><span>7 · Check</span><small>33–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
 <div id="goalline"><b>Goal</b>Evaluate why societies remember 20th-century conflict and the Holocaust using historical-significance criteria.</div>
-<div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>Evaluate why societies remember 20th-century conflict and the Holocaust using historical-significance criteria.</span></label><label><input type="checkbox" data-sc="1"><span>I can judge the importance of remembrance using two tests.</span></label><label><input type="checkbox" data-sc="2"><span>I can use evidence to weigh a strength and limit of each form.</span></label></div></div>
+<div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>I can judge the importance of remembrance using two tests.</span></label><label><input type="checkbox" data-sc="2"><span>I can use evidence to weigh a strength and limit of each form.</span></label></div></div>
 <div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board"><span class="rr-tag">Board rule</span><div class="rr-steps"><span class="rr-step" data-rstep="0">Judge significance by impact, lasting change, and what history reveals — never by age alone.</span></div></div>
 <main class="deck">
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive: Significance of Remembrance</h1>
-      <span class="pill">0–5 min · silent · on your own</span>
-      <span class="pill muted">📄 Card side 1</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">Clues &amp; bridge</button>
-      <button class="mini-btn gold" id="arrPlusBtn">+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Calm start:</b> Sensitive history note: we reflect calmly on why remembrance matters, with zero graphic images and zero simulations. Quiet Pass and a neutral coal-mining heritage-trail task are open without asking.</span>
-    <span class="pill ok">Real history, checked facts · volunteers only</span>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Significance of Remembrance · Verified Historical Cards</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three cards on lasting significance, national remembrance days, and local permanent markers"><rect width="640" height="310" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#243b55"/><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">SIGNIFICANCE OF REMEMBRANCE · VERIFIED HISTORICAL CARDS</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Read the verified cards calmly before answering</text><rect x="20" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#243b55" stroke-width="2"/><rect x="20" y="62" width="192" height="26" rx="10" fill="#243b55"/><text x="116" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">CARD 1 · LASTING SIGNIFICANCE</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">Scale: millions of lives lost</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">in 20th-century conflict and</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">the Holocaust (1933–1945).</text><text x="30" y="171" font-size="9.5" font-weight="700" fill="#16222d">1948: Universal Declaration of</text><text x="30" y="192" font-size="9.5" font-weight="700" fill="#16222d">Human Rights &amp; UN Genocide</text><text x="30" y="213" font-size="9.5" font-weight="700" fill="#16222d">Convention enacted.</text><rect x="224" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#1a6354" stroke-width="2"/><rect x="224" y="62" width="192" height="26" rx="10" fill="#1a6354"/><text x="320" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">CARD A · NATIONAL DAYS</text><text x="234" y="108" font-size="9.5" font-weight="700" fill="#16222d">Annual shared reflection:</text><text x="234" y="129" font-size="9.5" font-weight="700" fill="#16222d">Holocaust Memorial Day (27 Jan)</text><text x="234" y="150" font-size="9.5" font-weight="700" fill="#16222d">&amp; Remembrance Sunday (Nov).</text><text x="234" y="171" font-size="9.5" font-weight="700" fill="#16222d">Unites schools, civic bodies,</text><text x="234" y="192" font-size="9.5" font-weight="700" fill="#16222d">and broadcasters nationwide.</text><text x="234" y="213" font-size="9.5" font-weight="800" fill="#8c5812">Strength &amp; limit: ____</text><rect x="428" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#7a3e1d" stroke-width="2"/><rect x="428" y="62" width="192" height="26" rx="10" fill="#7a3e1d"/><text x="524" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">CARD B · LOCAL MARKERS</text><text x="438" y="108" font-size="9.5" font-weight="700" fill="#16222d">Permanent street-side memory:</text><text x="438" y="129" font-size="9.5" font-weight="700" fill="#16222d">remembrance stones (such as</text><text x="438" y="150" font-size="9.5" font-weight="700" fill="#16222d">Stolpersteine), local plaques,</text><text x="438" y="171" font-size="9.5" font-weight="700" fill="#16222d">and curated museum archives.</text><text x="438" y="192" font-size="9.5" font-weight="700" fill="#16222d">Visible every day on real streets.</text><text x="438" y="213" font-size="9.5" font-weight="800" fill="#8c5812">Strength &amp; limit: ____</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"/><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Real history only · Quiet Pass and neutral local-heritage alternative always open.</text></g></svg></div>
-        <div class="canvas-bar"><span>Inspect the cards calmly before trying the three recalls.</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top"><h3>Joining after a gap?</h3><button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button></div>
-          <ul><li>Use the quick start your teacher gives you. Point, say or show one idea.</li></ul>
-          <div class="cc-foot">Rejoin the class at the current step. You can ask for a quiet rehearsal.</div></div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Sit down and open your book (or use Type pad).</li><li class="dim">Answer the 3 recall questions on your own using your card.</li><li class="dim">Try the Lead-in. Missed last lesson? Ask for your short-sequence card.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">What does historical significance mean when historians judge an event or tradition?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Check impact, lasting change, and what it reveals.</div><div class="ans">✓ Historical significance measures why an event mattered deeply: its scale of human impact, lasting changes, and what it reveals.</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">Why do communities keep public remembrance days long after an event has ended?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Think across generations.</div><div class="ans">✓ Public remembrance days honour real lives lost and keep civic awareness of human rights alive across generations.</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">How can studying past persecution help citizens recognise prejudice today?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Link history to human dignity.</div><div class="ans">✓ Studying how prejudice and state power escalated helps citizens recognise exclusion early and defend human dignity.</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">Why do societies invest in both national remembrance days and permanent local markers rather than relying on just one?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Word prompts / bridge:</b> Compare wide annual unity with everyday street-side visibility.</div><div class="ans">✓ National days unite wide communities once a year while local markers and archives keep individual stories visible daily.</div></div>
-      <div class="book-frame"><b>✎ In your book (frame only)</b>Societies keep both national days and local markers because ___ while ___.</div>
-      <div class="stretch-box" id="arrPlusBox"><b>+ Next Step+ early-finisher challenge:</b> Why did international agreements in 1948 become lasting evidence of historical significance?</div>
-      <div class="late-tip">Joining now? Ask for the current step.</div>
-
-    </div>
-  </div>
-</section>
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter: Odd One Out · What Makes Remembrance Meaningful?</h1>
-      <span class="pill">5–8 min · on your own · try then show</span>
-      <span class="pill gold">Odd One Out</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare all 3</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Why this matters:</b> Read three statements about public remembrance and spot which one misunderstands why societies remember.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Three Statements on Public Remembrance</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three statements about public remembrance for odd one out starter"><rect width="640" height="310" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#243b55"/><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">THREE STATEMENTS ON PUBLIC REMEMBRANCE</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Read three statements on public remembrance and spot which one misses why societies remember.</text><rect x="20" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#243b55" stroke-width="2"/><rect x="20" y="62" width="192" height="26" rx="10" fill="#243b55"/><text x="116" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">STATEMENT A</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">Remembrance honours real</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">people affected by conflict</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">and persecution through</text><text x="30" y="171" font-size="9.5" font-weight="700" fill="#16222d">verified history.</text><rect x="224" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#8c5812" stroke-width="2"/><rect x="224" y="62" width="192" height="26" rx="10" fill="#8c5812"/><text x="320" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">STATEMENT B</text><text x="234" y="108" font-size="9.5" font-weight="700" fill="#16222d">Remembrance exists only to</text><text x="234" y="129" font-size="9.5" font-weight="700" fill="#16222d">memorise lists of battle</text><text x="234" y="150" font-size="9.5" font-weight="700" fill="#16222d">dates for a quick quiz</text><text x="234" y="171" font-size="9.5" font-weight="700" fill="#16222d">with no wider reflection.</text><rect x="428" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#1a6354" stroke-width="2"/><rect x="428" y="62" width="192" height="26" rx="10" fill="#1a6354"/><text x="524" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">STATEMENT C</text><text x="438" y="108" font-size="9.5" font-weight="700" fill="#16222d">Remembrance prompts quiet</text><text x="438" y="129" font-size="9.5" font-weight="700" fill="#16222d">reflection on prejudice,</text><text x="438" y="150" font-size="9.5" font-weight="700" fill="#16222d">human rights, and civic</text><text x="438" y="171" font-size="9.5" font-weight="700" fill="#16222d">responsibility today.</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"/><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Identify which statement breaks the shared purpose of respectful remembrance before choosing A, B or C.</text></g></svg></div>
-      <div class="canvas-bar"><span>Read every detail on the cards before choosing A, B or C.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">Know first · method terms on screen</h3></div>
-        <ul><li><b>Significance:</b> Why an event matters historically: human impact, lasting change, and what it reveals.</li><li><b>Commemoration:</b> A respectful public ceremony or marker honouring real people and events.</li><li><b>Legacy:</b> Lasting consequences — such as the 1948 human-rights agreements — passed down after an event.</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the case and all three options silently.</li><li class="dim">On your own: write A, B or C and your deciding reason in your book.</li><li class="dim">Show your letter (or pass) when asked — then compare all 3.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Odd one out: Two of these statements capture why societies hold respectful remembrance, and one misses the purpose. Which is the odd one out?</p>
-      <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>A</b> Statement A — honouring real people through verified history. <span class="wd-trap">Core purpose.</span></div><div class="opt-why">✗ Honouring real people truthfully is central to remembrance.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>B</b> Statement B — reducing remembrance to memorising dates for a quiz. <span class="wd-trap">Odd one out.</span></div><div class="opt-why">✓ Remembrance honours real lives and fosters civic reflection, never mere date-memorising.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C</b> Statement C — reflecting on prejudice, rights, and civic responsibility. <span class="wd-trap">Core purpose.</span></div><div class="opt-why">✗ Reflecting on rights and responsibility is a core reason societies remember.</div></button></div>
-
-      <div class="book-frame">
-        <b>✎ In your book (frames only — use your card)</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">Frame A</button>
-          <button data-tier="ind">Frame B</button>
-          <button data-tier="asp">Frame C</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">Check which two statements mention real people or civic reflection, then pick the remaining statement that treats remembrance as just a quiz.</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>Pick the odd one out among A, B, and C and explain what vital part of remembrance it leaves out.</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Identify the odd one out and contrast shallow date-memorising with meaningful historical remembrance.</div>
-      </div>
-      <div class="late-tip">↪ <b>Just arrived?</b> Write the title, pick A, B or C on your own, and circle the deciding word.</div>
-
-    </div>
-  </div>
-</section>
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do: Model Applying Historical-Significance Criteria (Whitehall Cenotaph, 1920)</h1>
       <span class="pill">8–13 min · teacher models → fade to you</span>
-      <span class="pill muted">📄 Card side 1 · pens down first</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal or cover</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
   <div class="bridge-bar">
-    <span><b>Faded model:</b> Watch how a historian applies significance criteria to a DIFFERENT memorial (the 1920 Whitehall Cenotaph) so national HMD vs local markers stays open for My task.</span>
+    <span><b>Teacher model ·</b> Watch how a historian applies significance criteria to a DIFFERENT memorial (the 1920 Whitehall Cenotaph) so national HMD vs local markers stays open for My task.</span>
   </div>
   <div class="grid2">
     <div class="card">
@@ -800,154 +732,25 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
         <h2 id="idoVisTitle">1 · Significance Lens</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cenotaph 1920 significance card"><rect width="640" height="310" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#243b55"/><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">STEP 1 · SEPARATE WORKED MODEL (CENOTAPH, 1920)</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Apply historical-significance criteria to a separate public memorial</text><rect x="20" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#243b55" stroke-width="2"/><rect x="20" y="62" width="294" height="26" rx="10" fill="#243b55"/><text x="167" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">VERIFIED FACTS</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">Unveiled in Whitehall, 1920</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">Empty tomb for war dead</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">Marked each November</text><text x="30" y="171" font-size="9.5" font-weight="700" fill="#16222d">Silent two-minute pause</text><rect x="326" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#1a6354" stroke-width="2"/><rect x="326" y="62" width="294" height="26" rx="10" fill="#1a6354"/><text x="473" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">SIGNIFICANCE LENS</text><text x="336" y="108" font-size="9.5" font-weight="700" fill="#16222d">Scale of human impact</text><text x="336" y="129" font-size="9.5" font-weight="700" fill="#16222d">Lasting civic tradition</text><text x="336" y="150" font-size="9.5" font-weight="700" fill="#16222d">Reveals shared loss</text><text x="336" y="171" font-size="9.5" font-weight="800" fill="#8c5812">Verdict: ____</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"/><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Worked model uses the 1920 Cenotaph so national HMD vs local markers stays open for My task.</text></g></svg></div>
-      <div class="canvas-bar"><span id="idoVisCap">Inputs only: Whitehall Cenotaph 1920 significance check (tap Reveal).</span></div>
+      <div class="stage-canvas" id="idoSvg"><svg viewbox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cenotaph 1920 significance card"><rect width="640" height="310" fill="#f7f5ef"></rect><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#243b55"></rect><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">STEP 1 · SEPARATE WORKED MODEL (CENOTAPH, 1920)</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Apply historical-significance criteria to a separate public memorial</text><rect x="20" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#243b55" stroke-width="2"></rect><rect x="20" y="62" width="294" height="26" rx="10" fill="#243b55"></rect><text x="167" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">VERIFIED FACTS</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">Unveiled in Whitehall, 1920</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">Empty tomb for war dead</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">Marked each November</text><text x="30" y="171" font-size="9.5" font-weight="700" fill="#16222d">Silent two-minute pause</text><rect x="326" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#1a6354" stroke-width="2"></rect><rect x="326" y="62" width="294" height="26" rx="10" fill="#1a6354"></rect><text x="473" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">SIGNIFICANCE LENS</text><text x="336" y="108" font-size="9.5" font-weight="700" fill="#16222d">Scale of human impact</text><text x="336" y="129" font-size="9.5" font-weight="700" fill="#16222d">Lasting civic tradition</text><text x="336" y="150" font-size="9.5" font-weight="700" fill="#16222d">Reveals shared loss</text><text x="336" y="171" font-size="9.5" font-weight="800" fill="#8c5812">Verdict: ____</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"></rect><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Worked model uses the 1920 Cenotaph so national HMD vs local markers stays open for My task.</text></g></svg></div>
+      <div class="canvas-bar"><span id="idoVisCap">Inputs only: Whitehall Cenotaph 1920 significance check (use Show working).</span></div>
       <div class="analogy-box" id="idoAnalogy"><b>📖 Everyday analogy:</b> Like keeping lighthouses maintained long after earlier shipwrecks: they honour lives lost and still warn ships away from real rocks today.</div>
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Inspect each 1920 Cenotaph card before tapping Reveal.</li><li class="dim">Notice how criteria (impact, lasting change, revealing) beat &#x27;because it is old&#x27;.</li><li class="dim">Try Step 4 before evaluating Site B&#x27;s 1953 memorial plaque together.</li></ol>
-      </div>
-      <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Significance Lens</button><button class="tab-btn" data-idotab="1">2 · Strengths &amp; Limits</button><button class="tab-btn" data-idotab="2">3 · Upgrade Claim</button><button class="tab-btn" data-idotab="3">4 · Model Fades</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Apply Significance Criteria to the Whitehall Cenotaph (1920)</p><p style="margin:0 0 8px;">Worked-model inputs (separate public memorial from My task): The permanent Cenotaph in Whitehall was unveiled in 1920 as an empty tomb honouring British and Commonwealth dead of the First World War and later conflicts.</p><div class="wo"><span class="wl">Reveal worked move</span><span class="wp">Tap or write with pen…</span><span class="wa">Remarkable &amp; Remembered: Marked nationally every November for over a century, honouring hundreds of thousands of people whose graves lay abroad.<br>Resulting &amp; Revealing: Shaped national traditions of silent reflection and revealed how grief affected whole communities.<br>Reason: Naming concrete significance criteria turns &#x27;it is important&#x27; into verifiable historical reasoning.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Tap Reveal to see how criteria turn a general claim into historical reasoning.</div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Compare Strengths &amp; Limits of One Memorial Form</p><p style="margin:0 0 8px;">Worked-model inputs: A single national monument in London draws national attention on one day a year, yet many distant towns also built local parish war memorials naming neighbours.</p><div class="wo"><span class="wl">Reveal worked move</span><span class="wp">Tap or write with pen…</span><span class="wa">Strength of national focus: Unites millions in a shared moment of quiet reflection.<br>Limit: One distant capital monument cannot name every local individual, which is why local parish plaques also mattered.<br>Reason: Weighing both strengths and limits shows why remembrance often uses more than one form.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Tap Reveal to compare national reach with local personal naming.</div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Build a Balanced Significance Judgement</p><p style="margin:0 0 8px;">Draft line to test: &#x27;The Cenotaph matters because it is very old.&#x27;</p><div class="wo"><span class="wl">Reveal worked move</span><span class="wp">Tap or write with pen…</span><span class="wa">Upgraded judgement: &#x27;The Cenotaph holds lasting significance not merely because of its age, but because it created a century-long civic tradition honouring lives lost and prompting public reflection on conflict.&#x27;<br>Reason: Age alone never proves significance; lasting human impact, civic change, and reflection do.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Tap Reveal to see why age alone is a weak significance claim.</div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Your go (faded): Test the Significance Method</p><p style="margin:0 0 7px;">Cover Steps 1 to 3 and test each step before moving to We do.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Why is 'because it happened long ago' a weak significance claim?</li><li>What three criteria make a significance explanation strong?</li><li>Why compare both strengths and limits of a memorial form?</li></ul><div class="wo"><span class="wl">Criteria over age</span><span class="wp">Tap or write with pen…</span><span class="wa">Age alone explains nothing; name human impact, lasting change in laws or habits, and what the event reveals.</span></div><div class="wo"><span class="wl">Balanced comparison</span><span class="wp">Tap or write with pen…</span><span class="wa">Weighing reach, depth, and daily visibility shows how different remembrance forms complement each other.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Ready to test the separate We do case together.</div></div></div>
+      <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Significance Lens</button><button class="tab-btn" data-idotab="1">2 · Strengths &amp; Limits</button><button class="tab-btn" data-idotab="2">3 · Upgrade Claim</button><button class="tab-btn" data-idotab="3">4 · Final check</button></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Apply Significance Criteria to the Whitehall Cenotaph (1920)</p><p style="margin:0 0 8px;">Worked-model inputs (separate public memorial from My task): The permanent Cenotaph in Whitehall was unveiled in 1920 as an empty tomb honouring British and Commonwealth dead of the First World War and later conflicts.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Remarkable &amp; Remembered: Marked nationally every November for over a century, honouring hundreds of thousands of people whose graves lay abroad.<br>Resulting &amp; Revealing: Shaped national traditions of silent reflection and revealed how grief affected whole communities.<br>Reason: Naming concrete significance criteria turns 'it is important' into verifiable historical reasoning.</span></div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Compare Strengths &amp; Limits of One Memorial Form</p><p style="margin:0 0 8px;">Worked-model inputs: A single national monument in London draws national attention on one day a year, yet many distant towns also built local parish war memorials naming neighbours.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Strength of national focus: Unites millions in a shared moment of quiet reflection.<br>Limit: One distant capital monument cannot name every local individual, which is why local parish plaques also mattered.<br>Reason: Weighing both strengths and limits shows why remembrance often uses more than one form.</span></div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Build a Balanced Significance Judgement</p><p style="margin:0 0 8px;">Draft line to test: 'The Cenotaph matters because it is very old.'</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Upgraded judgement: 'The Cenotaph holds lasting significance not merely because of its age, but because it created a century-long civic tradition honouring lives lost and prompting public reflection on conflict.'<br>Reason: Age alone never proves significance; lasting human impact, civic change, and reflection do.</span></div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Final model: Test the Significance Method</p><p style="margin:0 0 7px;">Cover Steps 1 to 3 and test each step before moving to We do.</p><div class="wo"><span class="wl">Criteria over age</span><span class="wp">Teacher model</span><span class="wa">Age alone explains nothing; name human impact, lasting change in laws or habits, and what the event reveals.</span></div><div class="wo"><span class="wl">Balanced comparison</span><span class="wp">Teacher model</span><span class="wa">Weighing reach, depth, and daily visibility shows how different remembrance forms complement each other.</span></div></div></div>
 
     </div>
   </div>
 </section>
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do: Rank and Justify · Site B 1953 Flood Memorial Panel</h1>
-      <span class="pill">13–17 min · think first · you can pass</span>
-      <span class="pill gold">Rank and Justify</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Practice together:</b> Judge three civic remembrance arguments for Site B Town Hall&#x27;s 1953 coastal flood plaque (separate from My task).</span>
-    <span class="pill ok" id="wd1Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Site B Town Hall · 1953 Flood Plaque</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg viewBox="0 0 640 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SITE B TOWN HALL · 1953 FLOOD PLAQUE"><rect width="640" height="315" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="16" y="12" width="608" height="46" rx="10" fill="#243b55"/><text x="30" y="31" font-size="12.0" font-weight="850" fill="#f4d892">SITE B TOWN HALL · 1953 FLOOD PLAQUE</text><text x="30" y="49" font-size="11.8" font-weight="700" fill="#ffffff">Separate practice case — decide each item before checking</text><rect id="hl4-box-1" x="16" y="72" width="194" height="196" rx="10" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/><rect x="16" y="72" width="194" height="30" rx="10" fill="#e8eef5"/><text x="113" y="92" font-size="13.0" font-weight="850" text-anchor="middle" fill="#162638">REASON 1</text><text x="28" y="124" font-size="12.5" font-weight="700" fill="#16222d">Plaque colour vs</text><text x="28" y="144" font-size="12.5" font-weight="700" fill="#16222d">safety &amp; memory</text><text id="hl4-st-1" x="113" y="252" font-size="11.2" font-weight="850" text-anchor="middle" fill="#485866">Pending check…</text><rect id="hl4-box-2" x="223" y="72" width="194" height="196" rx="10" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/><rect x="223" y="72" width="194" height="30" rx="10" fill="#e8eef5"/><text x="320" y="92" font-size="13.0" font-weight="850" text-anchor="middle" fill="#162638">REASON 2</text><text x="235" y="124" font-size="12.5" font-weight="700" fill="#16222d">Tide height alone vs</text><text x="235" y="144" font-size="12.5" font-weight="700" fill="#16222d">defence reforms</text><text id="hl4-st-2" x="320" y="252" font-size="11.2" font-weight="850" text-anchor="middle" fill="#485866">Pending check…</text><rect id="hl4-box-3" x="430" y="72" width="194" height="196" rx="10" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/><rect x="430" y="72" width="194" height="30" rx="10" fill="#e8eef5"/><text x="527" y="92" font-size="13.0" font-weight="850" text-anchor="middle" fill="#162638">REASON 3</text><text x="442" y="124" font-size="12.5" font-weight="700" fill="#16222d">Does 70 years erase</text><text x="442" y="144" font-size="12.5" font-weight="700" fill="#16222d">meaning?</text><text id="hl4-st-3" x="527" y="252" font-size="11.2" font-weight="850" text-anchor="middle" fill="#485866">Pending check…</text><rect x="16" y="278" width="608" height="26" rx="8" fill="#e8eef5"/><text x="320" y="295" font-size="12.0" font-weight="800" text-anchor="middle" fill="#162638">Vote 1, 2 or 3 (or Pass) on each item to lock the guided bench checks.</text></g></svg></div>
-      <div class="canvas-bar"><span id="wd1Cap">Vote 1, 2 or 3 (or Pass) on each item to test the separate practice case.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the practice case carefully before deciding.</li><li class="dim">Show 1, 2 or 3 fingers (or Pass) together on 3-2-1.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">Reason 1</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">Site B Town Hall reviews three reasons to keep a 1953 coastal flood memorial plaque visible on the harbour wall. Which reason best reflects civic remembrance significance?</div><div class="wd-clue" id="clue-wd1-0"><b>Spot the clue:</b> Look for a reason linking human memory to ongoing community responsibility.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">1 · The polished brass plaque matches the paint colour of nearby harbour lamp posts</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">2 · It honours lives lost and reminds residents why sea defences matter</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">3 · Leaving the plaque up saves the cost of removing four bolts</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Reason 2</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">Site B Town Hall compares two ways to explain the 1953 flood plaque to visitors: Card 1 lists only the tide height; Card 2 pairs the verified 1953 facts with the flood-barrier reforms that followed. Which card explains significance better?</div><div class="wd-clue" id="clue-wd1-1"><b>Spot the clue:</b> Check which card shows lasting resulting change as well as the event itself.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">1 · Card 1 because shorter cards never need historical consequences</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">2 · Neither because civic plaques cannot mention later safety reforms</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">3 · Card 2 because it links the 1953 event to lasting protective change</button></div><div class="wd-fb" id="fb-wd1-1"></div></div><div class="wd-item" id="wdi-wd1-2"><div class="wd-head"><span class="wd-code">Reason 3</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-2">Deciding clue</button></div><div class="wd-text">A town speaker at Site B argues: &#x27;Because the 1953 flood happened over seventy years ago, the plaque no longer has any meaning.&#x27; Which counter-argument is strongest?</div><div class="wd-clue" id="clue-wd1-2"><b>Spot the clue:</b> Test whether passing decades erase human impact or civic lessons.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="0">1 · Remembering real harm keeps lessons about protecting people alive across generations</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="1">2 · Any plaque older than fifty years automatically becomes more important by age alone</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="2">3 · Historical significance only applies to events that happened within the last five years</button></div><div class="wd-fb" id="fb-wd1-2"></div></div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="hingeControl" >Start again</button><button type="button" id="useMore" aria-expanded="false" class="hingeControl" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>A town holds a reading each January about its closed mill. An outdoor plaque gives the closure year and an archive reference. What can a July visitor learn?</h2><p class="hingeControl">Mark one strength of each form. What else would you need to know about access?</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="hingeControl">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="hingeControl">The plaque gives a date and a lead to follow if the visitor can reach and read it. A reading could offer more detail on the day.</p></div><div class="hingeStep" hidden><p class="hingeControl">The reading is now available as a transcript all year. How does that affect the comparison?</p></div><div class="hingeStep" hidden><p class="hingeControl">The date matters less for readers with access to the transcript. Check its sources, where it is kept and who can use it.</p></div></div><button type="button" id="hingeBack" class="hingeControl" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="hingeControl" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>More practice: Repair Shallow Site B Notes + Significance Hinge</h1>
-      <span class="pill">17–20 min · hinge &amp; fade → ready for task</span>
-      <span class="pill gold">Live Repair &amp; Parallel Check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Try another case</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Faded hinge check:</b> Strengthen two weak Site B notes and lock the criteria historians use to evaluate remembrance.</span>
-    <span class="pill ok" id="wd2Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Repair Bench · Site B Civic Notes</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg viewBox="0 0 640 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="REPAIR BENCH · SITE B CIVIC NOTES"><rect width="640" height="315" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="16" y="12" width="608" height="34" rx="9" fill="#243b55"/><text x="320" y="34" font-size="13.0" font-weight="850" text-anchor="middle" fill="#ffffff">REPAIR BENCH · SITE B CIVIC NOTES</text><rect id="hl4-rep-0" x="16" y="58" width="608" height="74" rx="10" fill="#fdeceb" stroke="#a5352e" stroke-width="2"/><text x="30" y="80" font-size="11.5" font-weight="850" fill="#a5352e">REPAIR 1 · PRACTICE CASE</text><text id="hl4-rep-txt-0" x="30" y="107" font-size="12.2" font-weight="750" fill="#16222d">Draft 1: &#x27;The 1953 flood memorial is important because it happened a long time ago.&#x27;</text><rect id="hl4-rep-1" x="16" y="144" width="608" height="74" rx="10" fill="#fef4e2" stroke="#8c5812" stroke-width="2"/><text x="30" y="166" font-size="11.5" font-weight="850" fill="#8c5812">REPAIR 2 · PRACTICE CASE</text><text id="hl4-rep-txt-1" x="30" y="193" font-size="12.2" font-weight="750" fill="#16222d">Draft 2: &#x27;One annual harbour talk is enough; street markers add nothing.&#x27;</text><rect id="hl4-rep-2" x="16" y="230" width="608" height="72" rx="10" fill="#e8eef5" stroke="#243b55" stroke-width="2"/><text x="30" y="252" font-size="11.5" font-weight="850" fill="#162638">HINGE · KEY RULE</text><text id="hl4-rep-txt-2" x="30" y="279" font-size="12.2" font-weight="750" fill="#16222d">Hinge: Which criteria best explain why societies remember major harms?</text></g></svg></div>
-      <div class="canvas-bar"><span id="wd2Cap">Resolve each repair on the practice case before starting My task.</span></div>
-      <div class="parallel-box" id="parallelBox">
-        <h4>🔄 Adaptive Parallel Recheck (No Menu) — Parallel Check · Testing an &#x27;Old = Important&#x27; Claim</h4>
-        <p style="margin:0 0 6px;font-weight:650;">A note says: &#x27;A 1925 civic fountain is automatically more historically significant than a 1948 human-rights treaty because 1925 is older.&#x27; How do you correct that reasoning?</p>
-        <p style="margin:0 0 7px;font-size:13.5px;color:var(--soft);">A note says: &#x27;A 1925 civic fountain is automatically more historically significant than a 1948 human-rights treaty because 1925 is older.&#x27; How do you correct that reasoning?</p>
-        <button class="mini-btn" id="parRevBtn">Reveal parallel check</button>
-        <div class="wd-fb ok" id="parAns" style="margin-top:7px;">Age alone never decides significance: the 1948 human-rights treaty reshaped international standards and affected millions of lives worldwide.</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Tell your partner the exact clue that settles each hinge item.</li><li class="dim">If the group wobbles, run the Parallel Recheck; then circle 1, 2 or 3 on your card.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Repair 1</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">Repair this shallow Site B Town Hall note: &#x27;The 1953 flood memorial is important because it happened a long time ago.&#x27;</div><div class="wd-clue" id="clue-wd2-0"><b>Spot the clue:</b> Replace age alone with real human impact and lasting protective change.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">1 · The memorial matters only because brass lasts longer than timber signs</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">2 · The memorial matters simply because every pre-1960 structure in Site B is old</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">3 · The memorial honours real lives lost in 1953 and recalls lasting sea-defence reforms</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Repair 2</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">Repair this one-sided Site B proposal: &#x27;One annual harbour talk is all we need, so local street markers add nothing.&#x27;</div><div class="wd-clue" id="clue-wd2-1"><b>Spot the clue:</b> Recognise what a permanent local marker contributes throughout the rest of the year.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">1 · Cancel the annual talk completely because spoken events have no lasting value</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">2 · Annual gatherings unite people once a year while local markers keep memory visible daily</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">3 · Place identical flood plaques along every inland road regardless of where water reached</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div><div class="wd-item" id="wdi-wd2-2"><div class="wd-head"><span class="wd-code">Hinge</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-2">Deciding clue</button></div><div class="wd-text">Which pair of criteria best helps historians explain why societies remember major 20th-century harms?</div><div class="wd-clue" id="clue-wd2-2"><b>Spot the clue:</b> Look for lasting human/legal impact paired with what remembrance reveals for citizens today.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="0">1 · Scale of human impact and lasting change in laws, rights, and civic vigilance</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="1">2 · Number of speeches written and brightness of decorative street banners</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="2">3 · Distance from capital cities and total number of dates memorised</button></div><div class="wd-fb" id="fb-wd2-2"></div></div>
-      <div class="self-check">Give a quiet first answer. Ask to rehearse one step again if needed.</div>
-    </div>
-  </div>
-</div></section><section class="screen" id="scr-solo"><div class="newunit">
-<div class="newbar"><span class="eyebrow">My task   /   One step at a time</span><div role="group" aria-label="Task steps"><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary">Next step →</button></div></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source" tabindex="0"><div class="benchArt"><div id="soloSvg"><svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cards on lasting significance, national remembrance days, and local permanent markers"><rect width="640" height="310" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#243b55"/><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">PUBLIC MEMORY DESK · SIGNIFICANCE &amp; TWO REMEMBRANCE FORMS</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Read every detail carefully · keep working boxes blank until you decide</text><rect x="20" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#243b55" stroke-width="2"/><rect x="20" y="62" width="192" height="26" rx="10" fill="#243b55"/><text x="116" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">CARD 1 · LASTING SIGNIFICANCE</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">Scale: millions of lives lost</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">in 20th-century conflict and</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">the Holocaust (1933–1945).</text><text x="30" y="171" font-size="9.5" font-weight="700" fill="#16222d">1948: Universal Declaration of</text><text x="30" y="192" font-size="9.5" font-weight="700" fill="#16222d">Human Rights &amp; UN Genocide</text><text x="30" y="213" font-size="9.5" font-weight="700" fill="#16222d">Convention enacted.</text><rect x="224" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#1a6354" stroke-width="2"/><rect x="224" y="62" width="192" height="26" rx="10" fill="#1a6354"/><text x="320" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">CARD A · NATIONAL DAYS</text><text x="234" y="108" font-size="9.5" font-weight="700" fill="#16222d">Annual shared reflection:</text><text x="234" y="129" font-size="9.5" font-weight="700" fill="#16222d">Holocaust Memorial Day (27 Jan)</text><text x="234" y="150" font-size="9.5" font-weight="700" fill="#16222d">&amp; Remembrance Sunday (Nov).</text><text x="234" y="171" font-size="9.5" font-weight="700" fill="#16222d">Unites schools, civic bodies,</text><text x="234" y="192" font-size="9.5" font-weight="700" fill="#16222d">and broadcasters nationwide.</text><text x="234" y="213" font-size="9.5" font-weight="800" fill="#8c5812">Strength &amp; limit: ____</text><rect x="428" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#7a3e1d" stroke-width="2"/><rect x="428" y="62" width="192" height="26" rx="10" fill="#7a3e1d"/><text x="524" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">CARD B · LOCAL MARKERS</text><text x="438" y="108" font-size="9.5" font-weight="700" fill="#16222d">Permanent street-side memory:</text><text x="438" y="129" font-size="9.5" font-weight="700" fill="#16222d">remembrance stones (such as</text><text x="438" y="150" font-size="9.5" font-weight="700" fill="#16222d">Stolpersteine), local plaques,</text><text x="438" y="171" font-size="9.5" font-weight="700" fill="#16222d">and curated museum archives.</text><text x="438" y="192" font-size="9.5" font-weight="700" fill="#16222d">Visible every day on real streets.</text><text x="438" y="213" font-size="9.5" font-weight="800" fill="#8c5812">Strength &amp; limit: ____</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"/><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Accurate real history · Quiet Pass and neutral coal-mining heritage alternative open at any time.</text></g></svg></div><button class="enlarge-btn" data-enlarge="soloSvg">Enlarge picture</button></div><details><summary>Read the notes</summary><p>Card 1 • Widespread loss and persecution. The 1948 Universal Declaration of Human Rights sets out rights. The 1948 Genocide Convention concerns prevention and punishment. A • Holocaust Memorial Day on 27 January and Remembrance Sunday share dates for reflection. B • Local plaques, stones and museum records can be revisited. You can pause or use the quiet heritage task.</p></details></div></div><div class="newtile alt"><div aria-live="polite"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Apply significance criteria</h2><p>Use Card 1 to explain the lasting significance of conflict and the Holocaust. Link loss, prejudice and the two 1948 measures.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Compare two forms</h2><p>Compare the reach and limits of annual national events and permanent local markers.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Reach a balanced verdict</h2><p>Judge how best to sustain respectful remembrance across generations. Defend your choice.</p></div></div><p class="cue">Use the format marked on your card. Keep your first attempt.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can judge the importance of remembrance using two tests.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can use evidence to weigh a strength and limit of each form.</span></label><details><summary>Test the same work</summary><p>Test your verdict for someone who cannot attend on the day. Which part of your evidence still supports the same choice?</p></details></div></div></div></section>
-<section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can judge the importance of remembrance using two tests.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can use evidence to weigh a strength and limit of each form.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check: Why the 1948 UN Agreements Show Lasting Historical Significance</h1>
-      <span class="pill">33–36 min · try quietly or pass</span>
-      <span class="pill gold">Significance Check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare all 3</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Hinge check:</b> Test your understanding of resulting change on the 1948 Universal Declaration of Human Rights and Genocide Convention.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Fresh Check · 1948 United Nations Agreements</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="1948 UN Genocide Convention and Universal Declaration of Human Rights check card"><rect width="640" height="310" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#243b55"/><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">FRESH CHECK · 1948 UNITED NATIONS AGREEMENTS</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Inspect every detail against the source before voting 1, 2 or 3</text><rect x="20" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#243b55" stroke-width="2"/><rect x="20" y="62" width="294" height="26" rx="10" fill="#243b55"/><text x="167" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">VERIFIED RECORD (1948)</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">United Nations adopted the</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">Genocide Convention and the</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">Universal Declaration of</text><text x="30" y="171" font-size="9.5" font-weight="700" fill="#16222d">Human Rights in December 1948.</text><rect x="326" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#1a6354" stroke-width="2"/><rect x="326" y="62" width="294" height="26" rx="10" fill="#1a6354"/><text x="473" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">QUESTION TO TEST</text><text x="336" y="108" font-size="9.5" font-weight="700" fill="#16222d">Why do historians cite these</text><text x="336" y="129" font-size="9.5" font-weight="700" fill="#16222d">1948 agreements as evidence</text><text x="336" y="150" font-size="9.5" font-weight="700" fill="#16222d">of lasting historical</text><text x="336" y="171" font-size="9.5" font-weight="800" fill="#16222d">significance?</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"/><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Compare all three answers against historical-significance criteria before voting 1, 2 or 3.</text></g></svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Vote 1, 2 or 3 first — then tap each scan button to test every option.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Scan Option 1</button><button class="mini-btn chk-scan-btn" data-scan="1">Scan Option 2</button><button class="mini-btn chk-scan-btn" data-scan="2">Scan Option 3</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the fresh check silently and test all three options against the evidence.</li><li class="dim">Show 1, 2 or 3 fingers (or Pass) together on 3-2-1.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">In 1948 the United Nations adopted both the Genocide Convention and the Universal Declaration of Human Rights. Why do historians cite these agreements as evidence of lasting historical significance?</p>
-      <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1</b> They prove that once international agreements exist, historical archives and memorials are no longer needed. <span class="wd-trap">Overclaim</span></div><div class="opt-why">✗ International agreements set vital standards without replacing historical education or archives.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>2</b> They show how the horrors of 1939–1945 led directly to lasting international standards and law. <span class="wd-trap">Resulting change</span></div><div class="opt-why">✓ Direct legal reform affecting nations worldwide is clear evidence of lasting historical significance.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3</b> They matter historically only because December 1948 is now more than seventy-five years in the past. <span class="wd-trap">Age trap</span></div><div class="opt-why">✗ Mere age never proves significance; lasting international legal impact does.</div></button></div>
-      <div class="book-frame"><b>Depth check:</b> Lasting international law in 1948 demonstrates significance through resulting change, never mere age.</div>
-      <div class="late-tip">↪ Everyone joins this hinge check, whichever box you reached in My task.</div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-signoff"><div class="newunit">
-<div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit">Cover the follow-up</button></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p>Unseen Case: During a local council debate, a speaker says: &#x27;Once living witnesses of 1945 are no longer here, annual remembrance events should stop.&#x27; Write a calm, balanced historical reply using at least two significance criteria (such as lasting impact/1948 rights legacy and what remembrance reveals for future generations).</p><button type="button" id="showB" class="primary">Show part B →</button></div>
-<div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p>Name one way local archives or permanent markers can help keep remembrance accurate when eyewitnesses are no longer present.</p><button type="button" id="respond" class="primary">After feedback →</button></div></div>
-<div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Respond in the same colour, on the same page, or in your usual mode. Show what changed or explain what you kept.</div>
-<p class="cue">Tell an adult privately which step helped. Ask for one change next time. You can point, speak, use your card or pass. Agree how you will check it.</p></div>
-</div></section></main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · Use your card · 13–17 min</div><h1>Rank the reasons by their lasting effect on people.</h1><div class="source-panel" data-source="0"><svg viewbox="0 0 984 228" role="img" aria-label="Coastal flood memorial"><rect width="100%" height="100%" fill="#f4f8fa"></rect><path d="M0 0H984V55H0Z" fill="#123b4d"></path><text x="492" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#ffffff">Coastal flood memorial</text><rect x="16" y="70" width="468" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="250" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">1953</text><text x="250" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">A flood strikes a coastal</text><text x="250" y="186" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">town.</text><rect x="500" y="70" width="468" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="734" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">Today</text><text x="734" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">The council reviews the</text><text x="734" y="186" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">plaque on the harbour wall.</text></svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Try the new case on your card</h1><div class="source-panel" data-source="0"><p>A town holds a reading each January about its closed mill. An outdoor plaque gives the closure year and an archive reference.</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
     <h2 id="aaaModalTitle">Reference</h2>
     <button class="dlg-close" id="aaaModalClose">Close ×</button>
@@ -959,8 +762,8 @@ header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"HUM_LAUNCH_S1_W04","title":"Significance of Remembrance","world":"Public Memory Desk","subject":"Humanities","pathway":"SUMMIT","slot":"Date: ____ · Next","lo":"Evaluate why societies remember 20th-century conflict and the Holocaust using historical-significance criteria.","sc":["Evaluate why societies remember 20th-century conflict and the Holocaust using historical-significance criteria.","I can judge the importance of remembrance using two tests.","I can use evidence to weigh a strength and limit of each form."],"rule":"Judge significance by impact, lasting change, and what history reveals — never by age alone.","ruleActive":{"0":[0],"1":[0,2],"2":[0,1,2,3,4],"3":[1,2],"4":[1,2,4],"5":[0,1,2,3,4],"6":[4],"7":[2,4]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Cenotaph 1920 significance card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#243b55\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 1 · SEPARATE WORKED MODEL (CENOTAPH, 1920)<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Apply historical-significance criteria to a separate public memorial<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">VERIFIED FACTS<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Unveiled in Whitehall, 1920<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Empty tomb for war dead<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Marked each November<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Silent two-minute pause<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1a6354\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#1a6354\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">SIGNIFICANCE LENS<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Scale of human impact<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Lasting civic tradition<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Reveals shared loss<\/text><text x=\"336\" y=\"171\" font-size=\"9.5\" font-weight=\"800\" fill=\"#8c5812\">Verdict: ____<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Worked model uses the 1920 Cenotaph so national HMD vs local markers stays open for My task.<\/text><\/g><\/svg>","title":"1 · Significance Lens","caption":"Inputs only: Whitehall Cenotaph 1920 significance check (tap Reveal).","rsteps":[0,1]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"National vs local comparison\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#243b55\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 2 · STRENGTHS &amp; LIMITS (MODEL)<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Weigh what a single national ceremony reaches and what local plaques add<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">NATIONAL CEREMONY<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Shared national focus<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Broad public awareness<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Limit: distant from local streets<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a3e1d\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#7a3e1d\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">LOCAL PLAQUES<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Names real neighbours<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Visible in daily streets<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Limit: smaller single audience<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Evaluating significance means weighing strengths and limits fairly.<\/text><\/g><\/svg>","title":"2 · Strengths & Limits","caption":"Inputs only: national monument vs local plaques (tap Reveal).","rsteps":[2]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Significance claim upgrade card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#243b55\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 3 · UPGRADING A SIGNIFICANCE CLAIM<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Replace &#x27;because it is old&#x27; with criteria-backed reasoning<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8c5812\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#8c5812\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">WEAK CLAIM<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;It matters because<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">it is very old.&#x27;<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Missing: impact &amp; meaning<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1a6354\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#1a6354\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">STRONG CLAIM<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Names lasting civic habit,<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">scale of human loss, and<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">ongoing public reflection.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Use significance criteria: scale of impact, lasting change, and what it reveals.<\/text><\/g><\/svg>","title":"3 · Upgrade Claim","caption":"Inputs only: upgrading a weak 'it is old' claim (tap Reveal).","rsteps":[3]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Model fades recap card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#243b55\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 4 · MODEL FADES (TEST THE METHOD)<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Cover Steps 1 to 3 and state each check before revealing<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CRITERION 1<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Human impact &amp;<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">lasting legal/civic change<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1a6354\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#1a6354\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">CRITERION 2<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">What it reveals for<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">citizens today<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Next: rank and justify remembrance arguments for Site B&#x27;s 1953 flood plaque.<\/text><\/g><\/svg>","title":"4 · Model Fades","caption":"Cover Steps 1 to 3 and test each check before We do.","rsteps":[0,1,2,3]}],"wd1":[{"code":"Reason 1","text":"Site B Town Hall reviews three reasons to keep a 1953 coastal flood memorial plaque visible on the harbour wall. Which reason best reflects civic remembrance significance?","clue":"Look for a reason linking human memory to ongoing community responsibility.","choices":["1 · The polished brass plaque matches the paint colour of nearby harbour lamp posts","2 · It honours lives lost and reminds residents why sea defences matter","3 · Leaving the plaque up saves the cost of removing four bolts"],"ok_idx":1,"why_ok":"Honouring real people affected while reminding the community of lasting safety lessons captures real civic significance.","why_no":"Matching lamp posts or saving removal cost ignores both human memory and practical civic lessons."},{"code":"Reason 2","text":"Site B Town Hall compares two ways to explain the 1953 flood plaque to visitors: Card 1 lists only the tide height; Card 2 pairs the verified 1953 facts with the flood-barrier reforms that followed. Which card explains significance better?","clue":"Check which card shows lasting resulting change as well as the event itself.","choices":["1 · Card 1 because shorter cards never need historical consequences","2 · Neither because civic plaques cannot mention later safety reforms","3 · Card 2 because it links the 1953 event to lasting protective change"],"ok_idx":2,"why_ok":"Linking an event to lasting protective reforms demonstrates historical significance through resulting change.","why_no":"Listing tide height alone records a measurement without explaining lasting community consequences."},{"code":"Reason 3","text":"A town speaker at Site B argues: 'Because the 1953 flood happened over seventy years ago, the plaque no longer has any meaning.' Which counter-argument is strongest?","clue":"Test whether passing decades erase human impact or civic lessons.","choices":["1 · Remembering real harm keeps lessons about protecting people alive across generations","2 · Any plaque older than fifty years automatically becomes more important by age alone","3 · Historical significance only applies to events that happened within the last five years"],"ok_idx":0,"why_ok":"Remembrance preserves respect for lives affected and carries vital civic lessons to newer generations.","why_no":"Neither age alone nor recency alone decides significance; lasting impact and lessons do."}],"wd2":[{"code":"Repair 1","text":"Repair this shallow Site B Town Hall note: 'The 1953 flood memorial is important because it happened a long time ago.'","clue":"Replace age alone with real human impact and lasting protective change.","choices":["1 · The memorial matters only because brass lasts longer than timber signs","2 · The memorial matters simply because every pre-1960 structure in Site B is old","3 · The memorial honours real lives lost in 1953 and recalls lasting sea-defence reforms"],"ok_idx":2,"why_ok":"Naming human loss and resulting sea-defence reforms grounds significance in real evidence.","why_no":"Material durability or mere age does not explain why a community remembers an event.","fixed_line":"The 1953 memorial honours real lives affected and recalls the lasting coastal-defence reforms that followed."},{"code":"Repair 2","text":"Repair this one-sided Site B proposal: 'One annual harbour talk is all we need, so local street markers add nothing.'","clue":"Recognise what a permanent local marker contributes throughout the rest of the year.","choices":["1 · Cancel the annual talk completely because spoken events have no lasting value","2 · Annual gatherings unite people once a year while local markers keep memory visible daily","3 · Place identical flood plaques along every inland road regardless of where water reached"],"ok_idx":1,"why_ok":"Annual gatherings and permanent local markers serve complementary roles in public remembrance.","why_no":"Cancelling ceremonies or placing inaccurate markers misses how both forms work together.","fixed_line":"Annual gatherings unite the community on the anniversary while accurate local markers keep memory visible daily."},{"code":"Hinge","text":"Which pair of criteria best helps historians explain why societies remember major 20th-century harms?","clue":"Look for lasting human/legal impact paired with what remembrance reveals for citizens today.","choices":["1 · Scale of human impact and lasting change in laws, rights, and civic vigilance","2 · Number of speeches written and brightness of decorative street banners","3 · Distance from capital cities and total number of dates memorised"],"ok_idx":0,"why_ok":"Historians weigh scale of human impact, resulting change in rights and law, and what events reveal about prejudice and responsibility.","why_no":"Decorative banners or raw date counts do not measure historical significance."}],"chkScans":[{"label":"Scan Option 1","svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"1948 UN Genocide Convention and Universal Declaration of Human Rights check card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#243b55\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · 1948 UNITED NATIONS AGREEMENTS<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect every detail against the source before voting 1, 2 or 3<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">VERIFIED RECORD (1948)<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">United Nations adopted the<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Genocide Convention and the<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Universal Declaration of<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Human Rights in December 1948.<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1a6354\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#1a6354\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">QUESTION TO TEST<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Why do historians cite these<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1948 agreements as evidence<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">of lasting historical<\/text><text x=\"336\" y=\"171\" font-size=\"9.5\" font-weight=\"800\" fill=\"#16222d\">significance?<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Compare all three answers against historical-significance criteria before voting 1, 2 or 3.<\/text><rect x=\"18\" y=\"256\" width=\"604\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#24478f\" stroke-width=\"1.8\"/><text x=\"320\" y=\"281\" font-size=\"10.4\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1b365d\">Inspecting Option 1: check every detail against the source before voting 1, 2 or 3.<\/text><\/g><\/svg>","note":"Inspecting Option 1: check every detail against the source before voting 1, 2 or 3."},{"label":"Scan Option 2","svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"1948 UN Genocide Convention and Universal Declaration of Human Rights check card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#243b55\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · 1948 UNITED NATIONS AGREEMENTS<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect every detail against the source before voting 1, 2 or 3<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">VERIFIED RECORD (1948)<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">United Nations adopted the<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Genocide Convention and the<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Universal Declaration of<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Human Rights in December 1948.<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1a6354\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#1a6354\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">QUESTION TO TEST<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Why do historians cite these<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1948 agreements as evidence<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">of lasting historical<\/text><text x=\"336\" y=\"171\" font-size=\"9.5\" font-weight=\"800\" fill=\"#16222d\">significance?<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Compare all three answers against historical-significance criteria before voting 1, 2 or 3.<\/text><rect x=\"18\" y=\"256\" width=\"604\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#24478f\" stroke-width=\"1.8\"/><text x=\"320\" y=\"281\" font-size=\"10.4\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1b365d\">Inspecting Option 2: check every detail against the source before voting 1, 2 or 3.<\/text><\/g><\/svg>","note":"Inspecting Option 2: check every detail against the source before voting 1, 2 or 3."},{"label":"Scan Option 3","svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"1948 UN Genocide Convention and Universal Declaration of Human Rights check card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#243b55\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · 1948 UNITED NATIONS AGREEMENTS<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect every detail against the source before voting 1, 2 or 3<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">VERIFIED RECORD (1948)<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">United Nations adopted the<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Genocide Convention and the<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Universal Declaration of<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Human Rights in December 1948.<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1a6354\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#1a6354\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">QUESTION TO TEST<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Why do historians cite these<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">1948 agreements as evidence<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">of lasting historical<\/text><text x=\"336\" y=\"171\" font-size=\"9.5\" font-weight=\"800\" fill=\"#16222d\">significance?<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Compare all three answers against historical-significance criteria before voting 1, 2 or 3.<\/text><rect x=\"18\" y=\"256\" width=\"604\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#24478f\" stroke-width=\"1.8\"/><text x=\"320\" y=\"281\" font-size=\"10.4\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1b365d\">Inspecting Option 3: check every detail against the source before voting 1, 2 or 3.<\/text><\/g><\/svg>","note":"Inspecting Option 3: check every detail against the source before voting 1, 2 or 3."}],"deskRef":{"words":[["significance","Why an event matters historically: scale of impact, lasting change, and what it reveals."],["commemoration","A respectful public gathering or marker honouring real people and events."],["legacy","Lasting consequences passed forward, such as the 1948 UN Declaration and Genocide Convention."],["Stolpersteine","Small brass street-side remembrance stones marking the last freely chosen homes of Holocaust victims."]],"sources":["Verified Cards 1, A, and B (1948 UN agreements, HMD/Remembrance Sunday, local markers/archives).","I do uses 1920 Cenotaph; We do uses Site B 1953 flood plaque; Check uses 1948 UN agreements; Exit answers a local council debate."],"analogy":"Like keeping lighthouses maintained long after earlier shipwrecks: they honour lives lost and still warn ships away from real rocks today."},"nextStep":{"feedback":[{"label":"Use significance criteria, not age","look":"Writes 'it matters because it happened long ago'.","next":"Replace age with scale of impact, 1948 legal legacy, or civic lessons on prejudice.","edit":"Swap 'old/long ago' for two concrete significance criteria from Card 1.","fresh":"Why is age alone a weak test of historical significance?","expected":"Many old objects had tiny impact; significance rests on human impact and lasting change."},{"label":"Compare both Card A and Card B fairly","look":"Lists only strengths of one form and ignores the other.","next":"Name one strength and one limit for BOTH national ceremonies and local markers.","edit":"Add the missing strength or limit so both forms are weighed evenly.","fresh":"What is one daily advantage of a local street marker?","expected":"It keeps individual names visible in everyday life year-round."},{"label":"Justify the final verdict clearly","look":"States 'both' without explaining why.","next":"Explain how national reach and daily local visibility reinforce one another.","edit":"Add a 'because' sentence linking both forms to lasting public memory.","fresh":"What would be lost if only national ceremonies existed?","expected":"Everyday local connection to named individuals and streets."},{"label":"Go deeper · guarding future accuracy","look":"All three boxes balanced, criteria-led, and accurate.","next":"Address how archives protect truthful memory after eyewitnesses pass.","edit":"Add two sentences on how curated archives guard against distortion.","fresh":"Why do curated archives matter more as decades pass?","expected":"They preserve verified first-hand records and dates for future generations."}],"plus":{"before":"Draft A: 'We remember because it happened in 1945 and national days are better than local plaques.'","after":"Draft B: 'Remembrance holds lasting significance because of the vast human loss, the 1948 Universal Declaration of Human Rights and Genocide Convention, and what history reveals about prejudice. National commemorations unite wide audiences once a year while local markers and archives preserve named lives every day, so both together keep memory truthful.'","question":"Name three upgrades in Draft B over Draft A.","expected":"1. Uses concrete significance criteria including 1948 legal change; 2. Weighs both national ceremonies and local markers; 3. Explains why both reinforce truthful memory."}}}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"HUM_LAUNCH_S1_W04","title":"Significance of Remembrance","world":"Public Memory Desk","subject":"Humanities","pathway":"SUMMIT","slot":"Date: ____ · Next","lo":"Evaluate why societies remember 20th-century conflict and the Holocaust using historical-significance criteria.","sc":["I can judge the importance of remembrance using two tests.","I can use evidence to weigh a strength and limit of each form."],"rule":"Judge significance by impact, lasting change, and what history reveals — never by age alone.","ruleActive":{"0":[0],"1":[0,2],"2":[0,1,2,3,4],"3":[1,2],"4":[1,2,4],"5":[0,1,2,3,4],"6":[4],"7":[2,4]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Cenotaph 1920 significance card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#243b55\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 1 · SEPARATE WORKED MODEL (CENOTAPH, 1920)<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Apply historical-significance criteria to a separate public memorial<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">VERIFIED FACTS<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Unveiled in Whitehall, 1920<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Empty tomb for war dead<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Marked each November<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Silent two-minute pause<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1a6354\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#1a6354\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">SIGNIFICANCE LENS<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Scale of human impact<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Lasting civic tradition<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Reveals shared loss<\/text><text x=\"336\" y=\"171\" font-size=\"9.5\" font-weight=\"800\" fill=\"#8c5812\">Verdict: ____<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Worked model uses the 1920 Cenotaph so national HMD vs local markers stays open for My task.<\/text><\/g><\/svg>","title":"1 · Significance Lens","caption":"Inputs only: Whitehall Cenotaph 1920 significance check (use Show working).","rsteps":[0,1]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"National vs local comparison\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#243b55\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 2 · STRENGTHS &amp; LIMITS (MODEL)<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Weigh what a single national ceremony reaches and what local plaques add<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">NATIONAL CEREMONY<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Shared national focus<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Broad public awareness<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Limit: distant from local streets<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7a3e1d\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#7a3e1d\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">LOCAL PLAQUES<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Names real neighbours<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Visible in daily streets<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Limit: smaller single audience<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Evaluating significance means weighing strengths and limits fairly.<\/text><\/g><\/svg>","title":"2 · Strengths & Limits","caption":"Inputs only: national monument vs local plaques (use Show working).","rsteps":[2]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Significance claim upgrade card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#243b55\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 3 · UPGRADING A SIGNIFICANCE CLAIM<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Replace &#x27;because it is old&#x27; with criteria-backed reasoning<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8c5812\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#8c5812\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">WEAK CLAIM<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;It matters because<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">it is very old.&#x27;<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Missing: impact &amp; meaning<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1a6354\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#1a6354\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">STRONG CLAIM<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Names lasting civic habit,<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">scale of human loss, and<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">ongoing public reflection.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Use significance criteria: scale of impact, lasting change, and what it reveals.<\/text><\/g><\/svg>","title":"3 · Upgrade Claim","caption":"Inputs only: upgrading a weak 'it is old' claim (use Show working).","rsteps":[3]},{"svg":"<svg viewBox=\"0 0 984 228\" role=\"img\" aria-label=\"Worked example · The three moves\"><rect width=\"100%\" height=\"100%\" fill=\"#f4f8fa\"/><path d=\"M0 0H984V55H0Z\" fill=\"#123b4d\"/><text x=\"492\" y=\"37\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"27\" font-weight=\"700\" fill=\"#ffffff\">Worked example · The three moves<\/text><rect x=\"16\" y=\"70\" width=\"306\" height=\"143\" rx=\"13\" fill=\"#ffffff\" stroke=\"#aac7ca\" stroke-width=\"1.4\"/><text x=\"169\" y=\"99\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0a675d\">1<\/text><text x=\"169\" y=\"145\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">Significance<\/text><text x=\"169\" y=\"186\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">Lens<\/text><rect x=\"338\" y=\"70\" width=\"306\" height=\"143\" rx=\"13\" fill=\"#ffffff\" stroke=\"#aac7ca\" stroke-width=\"1.4\"/><text x=\"491\" y=\"99\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0a675d\">2<\/text><text x=\"491\" y=\"145\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">Strengths &amp;<\/text><text x=\"491\" y=\"186\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">Limits<\/text><rect x=\"660\" y=\"70\" width=\"306\" height=\"143\" rx=\"13\" fill=\"#ffffff\" stroke=\"#aac7ca\" stroke-width=\"1.4\"/><text x=\"813\" y=\"99\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0a675d\">3<\/text><text x=\"813\" y=\"165\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">Upgrade Claim<\/text><\/svg>","title":"Applying the method","caption":"Follow the three moves in order. Watch how I check the result.","rsteps":[0,1,2,3]}],"deskRef":{"words":[["significance","Why an event matters historically: scale of impact, lasting change, and what it reveals."],["commemoration","A respectful public gathering or marker honouring real people and events."],["legacy","Lasting consequences passed forward, such as the 1948 UN Declaration and Genocide Convention."],["Stolpersteine","Small brass street-side remembrance stones marking the last freely chosen homes of Holocaust victims."]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"Like keeping lighthouses maintained long after earlier shipwrecks: they honour lives lost and still warn ships away from real rocks today."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["Apply significance criteria","Compare two forms","Reach a balanced verdict"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -1027,7 +830,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1093,48 +896,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1164,39 +925,11 @@ document.addEventListener('click', e => {
   }
 });
 
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
-
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -1223,77 +956,8 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
-});
-
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
 });
 
 // ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
@@ -1364,96 +1028,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Respond in the same colour, on the same page, or in your usual mode.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1466,71 +1098,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function(){
-  const mapCode = {"Reason 1": "1", "Reason 2": "2", "Reason 3": "3"};
-  const stampText = {"Reason 1": "✓ MEMORY & LESSONS", "Reason 2": "✓ LASTING REFORM", "Reason 3": "✓ GENERATIONAL VALUE"};
-  const stampCol = {"Reason 1": "#243b55", "Reason 2": "#1a6354", "Reason 3": "#7a3e1d"};
-  const fillBg = {"Reason 1": "#e8eef5", "Reason 2": "#e6f4f0", "Reason 3": "#fdf4e6"};
-  window.__aaaOnWeDoSolve = function(g, idx, optIdx, item){
-    if (g === 'wd1'){
-      const k = mapCode[item.code];
-      const st = document.getElementById('hl4-st-' + k);
-      const bx = document.getElementById('hl4-box-' + k);
-      if (st){ st.textContent = stampText[item.code]; st.setAttribute('fill', stampCol[item.code]); }
-      if (bx){ bx.setAttribute('fill', fillBg[item.code]); bx.setAttribute('stroke', stampCol[item.code]); }
-    }
-    if (g === 'wd2'){
-      const r = document.getElementById('hl4-rep-' + idx);
-      const t = document.getElementById('hl4-rep-txt-' + idx);
-      if (r){ r.setAttribute('fill', '#e6f5ed'); r.setAttribute('stroke', '#1b6e49'); }
-      if (t && item.fixed_line){ t.textContent = '✓ ' + item.fixed_line; t.setAttribute('fill', '#135236'); }
-      else if (t && idx === 2){ t.textContent = "✓ Scale of human impact, lasting protective change, and daily + annual memory sustain remembrance."; t.setAttribute('fill', '#135236'); }
-    }
-  };
-  window.__aaaOnFix = function(g, idx, item){
-    if (g === 'wd2'){
-      const r = document.getElementById('hl4-rep-' + idx);
-      const t = document.getElementById('hl4-rep-txt-' + idx);
-      if (r){ r.setAttribute('fill', '#e6f5ed'); r.setAttribute('stroke', '#1b6e49'); }
-      if (t && item.fixed_line){ t.textContent = '✓ ' + item.fixed_line; t.setAttribute('fill', '#135236'); }
-    }
-  };
-  window.__aaaOnReset = function(){
-    ["1", "2", "3"].forEach(k => {
-      const st = document.getElementById('hl4-st-' + k);
-      const bx = document.getElementById('hl4-box-' + k);
-      if (st){ st.textContent = 'Pending check…'; st.setAttribute('fill', '#485866'); }
-      if (bx){ bx.setAttribute('fill', '#ffffff'); bx.setAttribute('stroke', '#8a96a3'); }
-    });
-    const orig = [["#fdeceb", "#a5352e", "Draft 1: 'The 1953 flood memorial is important because it happened a long time ago.'"], ["#fef4e2", "#8c5812", "Draft 2: 'One annual harbour talk is enough; street markers add nothing.'"], ["#e8eef5", "#243b55", "Hinge: Which criteria best explain why societies remember major harms?"]];
-    orig.forEach((o, i) => {
-      const r = document.getElementById('hl4-rep-' + i);
-      const t = document.getElementById('hl4-rep-txt-' + i);
-      if (r){ r.setAttribute('fill', o[0]); r.setAttribute('stroke', o[1]); }
-      if (t){ t.textContent = o[2]; t.setAttribute('fill', '#16222d'); }
-    });
-  };
-})();
-</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1565,7 +1136,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1682,185 +1253,4 @@ setInterval(pace, 15000);
 stageChanged();
 window.addEventListener('load', function(){ later(); });
 })();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
-})();
-
-(function(){
- const $=k=>document.getElementById(k);
- const all=s=>Array.from(document.querySelectorAll(s));
- const startArt=$('chkSvg').innerHTML,startNote=$('chkScanNote').textContent;
- $('useMore').addEventListener('click',()=>{
-   if(!$('extraHinge').hidden)$('extraHinge').scrollIntoView({block:'start'});
- });
- function mirror(cb,n){
-   let top=document.querySelector('#loDrawer [data-sc="'+n+'"]');
-   if(top.checked!==cb.checked){top.checked=cb.checked;top.dispatchEvent(new Event('change'));}
-   all('.privateTick[data-tick="'+n+'"]').forEach(x=>{x.checked=cb.checked});
- }
- all('.privateTick').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.tick)));
- all('#loDrawer [data-sc]').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.sc)));
- $('clearAll').addEventListener('click',()=>{
-   $('chkSvg').innerHTML=startArt;$('chkScanNote').textContent=startNote;
-   all('.chk-scan-btn, .wd-clue-btn, #arrClueBtn, #arrPlusBtn, #idoAnalogyBtn, #idoPenBtn, #wd1PenBtn, #parToggleBtn').forEach(x=>x.classList.remove('on'));
-   all('details').forEach(d=>d.open=false);
-   all('.catch-card').forEach(c=>{const b=c.querySelector('.tkaf-open');if(b){b.textContent='Open';c.classList.add('tkaf-shut')}});
-   $('parRevBtn').textContent='Reveal parallel check';
-   $('useMore').setAttribute('aria-expanded','false');
-   all('.source,.card').forEach(n=>n.scrollTop=0);
- });
-})();
-</script><dialog class="noprint" id="minute" aria-labelledby="mqask" data-mode="both" data-detail="Give one possible purpose without assuming every visitor feels the same.">
-<div class="mqback"><strong><small>First minute</small><span>Significance of Remembrance</span></strong><button type="button" id="mqclose">Open board →</button></div>
-<div class="mqbody">
-<div class="mqleft"><svg viewBox="0 0 230 164" aria-hidden="true" stroke="#153c4b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="114" cy="146" rx="94" ry="9" fill="#bddccd" stroke="none"/><g transform="rotate(-11 107 83)"><path fill="#fffdf3" d="M33 37l48-9 49 13 48-8v103l-48 9-49-15-48 10z"/><path fill="#9fc5ec" d="M81 28v102l49 15V41z"/><path d="M42 112q24-5 35-29t40-10 44-24" fill="none" stroke-dasharray="4 9"/><path d="M51 62h15M49 72h9"/></g><circle cx="164" cy="98" r="41" fill="#ffcb69"/><circle cx="164" cy="98" r="32" fill="#fffdf3"/><path d="M175 74l-4 27-18 21 4-28z" fill="#ed9876"/><path d="M157 94l14 7-18 21z" fill="#153c4b"/></svg><small>Humanities · Week 4</small><strong>Start small</strong><p>Point, tap or sketch. You can work quietly.</p></div>
-<div class="mqwork"><div class="mqkind">Two possible answers</div><h2 tabindex="-1" autofocus id="mqask">A memorial has a dated inscription and a place for visitors to pause. Which feature would you study first?</h2>
-<div class="mqoptions"><button type="button" class="mqoption" data-slot="a" aria-pressed="false"><span class="mqletter" aria-hidden="true">A</span><span>The inscription</span></button><button type="button" class="mqoption" data-slot="b" aria-pressed="false"><span class="mqletter" aria-hidden="true">B</span><span>The space to pause</span></button></div>
-<p hidden class="mqhint" id="mqhint">Describe the feature before explaining its purpose.</p><p role="status" aria-live="polite" class="mqfeed" id="mqfeed" hidden></p>
-<div class="mqcontrols"><button type="button" id="mqclue" aria-expanded="false" aria-controls="mqhint">Clue</button><button type="button" id="mqundo" hidden>Undo</button><button type="button" id="mqagain" hidden>Start again</button><button type="button" class="mqnext" id="mqnext">Open board →</button></div>
-</div></div></dialog>
-<script>(function () {
-'use strict';
-const el = id => document.getElementById(id);
-const dialog = el('minute');
-if (!dialog || typeof dialog.showModal !== 'function') {
-  el('mstart').hidden=true;
-  el('mtools').hidden=true;
-  el('mqbar').classList.remove('mcollapsed');
-  return;
-}
-const mode = dialog.dataset.mode;
-const buttons = Array.from(dialog.querySelectorAll('.mqoption'));
-const feed = el('mqfeed'), hint = el('mqhint'), clue=el('mqclue'), undo=el('mqundo'), next=el('mqnext');
-const again=el('mqagain');
-const selected=[];
-const label = b => b.querySelector('.mqletter');
-const done = dialog.dataset.detail;
-const mark = (b,on) => b.setAttribute('aria-pressed',String(on));
-function reveal(node) {
- if (node.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom-10) node.scrollIntoView({block:'nearest'});
-}
-function say(text, retry){
- feed.hidden=!text;
- feed.dataset.ask=retry?'yes':'no';
- feed.textContent=text;
- if(text)reveal(feed);
-}
-function sequence(){
- buttons.forEach((b)=>{
-   const i=selected.indexOf(b);
-   label(b).textContent= i===-1?'·':String(i+1);
-   mark(b,i!==-1);
-   b.setAttribute('aria-label',(i===-1?'Choose ':('Step '+(i+1)+'. '))+b.lastElementChild.textContent);
- });
- undo.disabled=selected.length===0;
- if(selected.length===buttons.length){
-   const correct=selected.every((b,i)=>Number(b.dataset.slot)===i);
-   if(correct){
-    const focused=document.activeElement;
-    selected.forEach(b=>b.parentElement.append(b));
-    if(buttons.includes(focused))focused.focus({preventScroll:true});
-    say(done);
-   }
-   else {
-    const same = selected.findIndex((b,i)=>Number(b.dataset.slot)!==i);
-    say((same>0?'Keep the first step. Check what comes next. ':'Look again at which step comes first. ')+hint.textContent+' Undo a step or start again.',true);
-   }
- } else { say(''); }
-}
-function toggleClue(on) {
- hint.hidden=!on; clue.setAttribute('aria-expanded',String(on));
- clue.textContent=on?'Hide clue':'Clue';
- if(on)reveal(hint);
-}
-function clear() {
- selected.length=0;
- toggleClue(false);
- if(mode==='order'){buttons.forEach(b=>b.parentElement.append(b));sequence();}
- else { buttons.forEach(b=>mark(b,false)); say(''); }
- if(mode==='do')next.textContent='Check my idea';
-}
-function open(){
- if(dialog.open)return;
- clear();dialog.showModal();dialog.scrollTop=0;
-}
-el('mstart').onclick=open;
-el('mqclose').onclick=()=>dialog.close();
-dialog.addEventListener('close',()=>{clear();});
-dialog.addEventListener('keydown',e=>e.stopPropagation());
-clue.onclick=()=>toggleClue(hint.hidden);
-buttons.forEach(b=>{
- b.onclick=function(){
-   if(mode==='order'){
-    if(selected.includes(b))selected.splice(selected.indexOf(b));
-    else selected.push(b);
-    sequence();
-   } else {
-    buttons.forEach(x=>mark(x,x===b));
-    if(mode==='both' || b.dataset.slot===mode)say(done);
-    else {toggleClue(false);say(hint.textContent+' Take another look.',true);}
-   }
- };
-});
-undo.onclick=()=>{selected.pop();sequence();};
-again.onclick=()=>{clear();buttons[0]?.focus({preventScroll:true});dialog.scrollTop=0;};
-next.onclick=()=>{
- if(mode==='do' && feed.hidden) {say(done);next.textContent='Open board →';reveal(next);return;}
- dialog.close();
-};
-el('mtools').onclick=()=>{
- const off=el('mqbar').classList.toggle('mcollapsed');
- el('mtools').setAttribute('aria-expanded',String(!off));
- el('mtools').textContent=off?'Tools':'Hide tools';
-};
-el('clearAll')?.addEventListener('click',clear);
-if(location.hash==='#first-minute')open();
-})();</script>
-</body></html>
+</script></body></html>
