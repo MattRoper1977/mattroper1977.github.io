@@ -139,19 +139,23 @@
 
   window.MBM_EDU_SEARCH = Object.freeze({ SYNONYMS, fuzzyWordMatch, tokensMatch });
 
-  // On the main teaching page, feature the opening science lesson from each pathway.
-  if (['/main/', '/main/index.html'].includes(location.pathname)) {
+  // On the home page and the main teaching page, feature the opening science lesson from each pathway.
+  // The titles are the Spring 1 board titles (spring-1/subject-boards.js); the front-door check holds them to it.
+  // Follow-up before Mon 11 Jan 2027: these picks are Week 1; move them on with the teaching week.
+  if (['/', '/index.html', '/main/', '/main/index.html'].includes(location.pathname)) {
     const section = document.getElementById('pathways');
     const picks = [
-      ['BUILD', 'SCI_BUILD_S1_W01_P1', 'How fossils form',
+      ['BUILD', 'SCI_BUILD_S1_W01_P1', 'How Fossils Form and a Collector\'s Fieldwork',
         'Put the stages of fossil formation in order and explain how erosion can uncover a fossil.'],
-      ['GROW', 'SCI_GROW_S1_W01_P1', 'Hardness and conductivity',
+      ['GROW', 'SCI_GROW_S1_W01_P1', 'Compare materials: hardness and conductivity',
         'Compare scratch marks and lamp readings to find the right material for two different jobs.'],
       ['LAUNCH', 'SCI_LAUNCH_S1_W01_L1', 'Variation and natural selection',
         'Use a beetle population to explain how an inherited trait can spread over generations.']
     ];
     const cards = picks.map(([key]) => section?.querySelector('[data-pathway-card="' + key + '"]'));
     if (section && cards.every(Boolean)) {
+      // Feature mode is explicit, so the front-door check knows which contract the cards are held to.
+      section.setAttribute('data-feature', 'spring-1');
       const stamp = 'Spring 1 · Week 1';
       section.querySelector('.home-flagship-head p span:last-child').textContent = stamp;
       section.querySelector('#pathways-heading').textContent = 'Spring 1 science';
