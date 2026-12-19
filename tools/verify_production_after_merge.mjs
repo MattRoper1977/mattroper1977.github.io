@@ -113,7 +113,7 @@ try {
     check(!!heading, `/games/ on the play origin serves a heading`, JSON.stringify(heading));
     await page.close();
   }
-  /* ---- the education origin: stubs at the old addresses, pupil page links to play ---- */
+  /* ---- the education origin: stubs at the old addresses, learning links on the pupil page ---- */
   {
     for (const route of NEW_ROUTES) {
       const r = await fetch(EDU + route, { redirect: 'follow' });
@@ -128,15 +128,22 @@ try {
         `HTTP ${r.status}, ${body.length} B${canon ? '' : ', no canonical'}${link.length === 1 ? '' : ', link count ' + link.length}`);
     }
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-    await page.goto(EDU + '/for/pupils/', { waitUntil: 'networkidle', timeout: 60000 });
+    const response = await page.goto(EDU + '/for/pupils/', { waitUntil: 'networkidle', timeout: 60000 });
     await page.waitForTimeout(800);
+    // The learning-only pupil footer and menu have excluded Play since 23 November.
+    // Require the working lesson entrances too, so an empty response cannot pass.
     const pupil = await page.evaluate((hosts) => {
-      const anchors = [...document.querySelectorAll('a[href]')];
-      const host = (u) => { try { return new URL(u, location.href).hostname; } catch (_) { return ''; } };
-      return { play: anchors.filter(a => hosts.includes(host(a.href))).length,
-               games: anchors.filter(a => ['/apexcurl/', '/apexvelodrome/'].includes(a.getAttribute('href'))).length };
+      const urls = [...document.querySelectorAll('a[href]')].map(a => new URL(a.href, location.href));
+      const learning = ['/Lessons/', '/Lessons/primary/', '/resources/'];
+      return {
+        play: urls.filter(u => hosts.includes(u.hostname)).length,
+        games: urls.filter(u => /^\/(?:apexcurl|apexvelodrome|games|Lessons\/Games)(?:\/|$)/i.test(u.pathname)).length,
+        missing: learning.filter(path => !urls.some(u => u.origin === location.origin && u.pathname === path))
+      };
     }, PLAY_HOSTS);
-    check(pupil.play >= 1 && pupil.games === 0, `/for/pupils/ links to the games origin and lists no game route`, JSON.stringify(pupil));
+    check(response?.ok() && new URL(page.url()).origin === new URL(EDU).origin &&
+      new URL(page.url()).pathname === '/for/pupils/' && !pupil.missing.length && pupil.play === 0 && pupil.games === 0,
+      '/for/pupils/ offers lessons, primary lessons and resources without linking to Play or game routes', JSON.stringify(pupil));
     await page.close();
   }
   /* ---- the play catalogue carries both, and the education index carries neither ---- */
