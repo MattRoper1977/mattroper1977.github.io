@@ -139,24 +139,52 @@
 
   window.MBM_EDU_SEARCH = Object.freeze({ SYNONYMS, fuzzyWordMatch, tokensMatch });
 
-  // On the home page and the main teaching page, feature the opening science lesson from each pathway.
-  // The titles are the Spring 1 board titles (spring-1/subject-boards.js); the front-door check holds them to it.
-  // Follow-up before Mon 11 Jan 2027: these picks are Week 1; move them on with the teaching week.
+  // One first Science board per pathway and teaching week. Use the exact
+  // published IDs (Week 2 BASE has no P1 suffix). The cards need no fetch.
   if (['/', '/index.html', '/main/', '/main/index.html'].includes(location.pathname)) {
     const section = document.getElementById('pathways');
-    const picks = [
-      ['BUILD', 'SCI_BUILD_S1_W01_P1', 'How Fossils Form and a Collector\'s Fieldwork',
-        'Put the stages of fossil formation in order and explain how erosion can uncover a fossil.'],
-      ['GROW', 'SCI_GROW_S1_W01_P1', 'Compare materials: hardness and conductivity',
-        'Compare scratch marks and lamp readings to find the right material for two different jobs.'],
-      ['LAUNCH', 'SCI_LAUNCH_S1_W01_L1', 'Variation and natural selection',
-        'Use a beetle population to explain how an inherited trait can spread over generations.']
+    const scienceWeeks = [
+      [
+        ["BUILD", "SCI_BUILD_S1_W01_P1", "How Fossils Form and a Collector's Fieldwork", "Put the stages of fossil formation in order and explain how erosion can uncover a fossil."],
+        ["GROW", "SCI_GROW_S1_W01_P1", "Compare materials: hardness and conductivity", "Compare scratch marks and lamp readings to find the right material for two different jobs."],
+        ["LAUNCH", "SCI_LAUNCH_S1_W01_L1", "Variation and natural selection", "Use a beetle population to explain how an inherited trait can spread over generations."]
+      ],
+      [
+        ["BUILD", "SCI_BUILD_S1_W02", "Fossil clues and evidence", "Use a fossil record to sort what you can see, what you can infer and what is still unknown."],
+        ["GROW", "SCI_GROW_S1_W02_P1", "Dissolving and getting a solid back", "Compare three tests and work out how to recover a dissolved solid safely."],
+        ["LAUNCH", "SCI_LAUNCH_S1_W02_L1", "Reading evolution evidence", "Use graph values to describe a trend and decide what the evidence can show."]
+      ],
+      [
+        ["BUILD", "SCI_BUILD_S1_W03_P1", "What soil is made of", "Use two records to identify the parts of soil and explain how to improve a dry patch."],
+        ["GROW", "SCI_GROW_S1_W03_P1", "Heat moving through materials", "Compare temperature rises to choose a material for a job and explain the limits of the test."],
+        ["LAUNCH", "SCI_LAUNCH_S1_W03_L1", "Selective breeding over generations", "Explain how choosing parents changes inherited features and weigh up the risks."]
+      ],
+      [
+        ["BUILD", "SCI_BUILD_S1_W04_P1", "Water through soil", "Use the volume of water collected to compare how quickly different soils drain."],
+        ["GROW", "SCI_GROW_S1_W04_P1", "Plan a fair materials test", "Plan a fair comparison of three materials and design a table for the results."],
+        ["LAUNCH", "SCI_LAUNCH_S1_W04_L1", "Evaluating a changed crop", "Weigh up benefits, risks and missing evidence before recommending a changed crop."]
+      ],
+      [
+        ["BUILD", "SCI_BUILD_S1_W05_P1", "Which soil keeps more water?", "Calculate how much water each soil holds and check whether a repeat would be fair."],
+        ["GROW", "SCI_GROW_S1_W05_P1", "How the digestive system works", "Trace the journey of food and explain how nutrients reach the blood."],
+        ["LAUNCH", "SCI_LAUNCH_S1_W05_L1", "Variation and selection evidence check", "Use evidence to explain how inherited differences can change a population over generations."]
+      ],
+      [
+        ["BUILD", "SCI_BUILD_S1_W06_P1", "Light helps us see", "Trace light from a source to an object and back to the eye. Explain what changes in the dark."],
+        ["GROW", "SCI_GROW_S1_W06_P1", "The heart as a double pump", "Follow the route of blood through the heart, lungs and body and explain the work of the valves."],
+        ["LAUNCH", "SCI_LAUNCH_S1_W06_L1", "Two broad groups of disease", "Use clues to sort diseases by how they spread and explain why a symptom alone is not enough."]
+      ]
     ];
+    // As on the subject hub, preview Week 1 before Tuesday 5 January.
+    // Week 2 starts Monday 11 January. Keep the last available week at half-term.
+    const elapsed = Math.floor((Date.now() - Date.UTC(2027, 0, 4)) / 604800000);
+    const week = Math.max(1, Math.min(scienceWeeks.length, elapsed + 1));
+    const picks = scienceWeeks[week - 1];
     const cards = picks.map(([key]) => section?.querySelector('[data-pathway-card="' + key + '"]'));
     if (section && cards.every(Boolean)) {
       // Feature mode is explicit, so the front-door check knows which contract the cards are held to.
       section.setAttribute('data-feature', 'spring-1');
-      const stamp = 'Spring 1 · Week 1';
+      const stamp = 'Spring 1 · Week ' + week;
       section.querySelector('.home-flagship-head p span:last-child').textContent = stamp;
       section.querySelector('#pathways-heading').textContent = 'Spring 1 science';
       picks.forEach(([, code, title, goal], index) => {

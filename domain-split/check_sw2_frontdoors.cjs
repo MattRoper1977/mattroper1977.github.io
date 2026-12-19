@@ -41,7 +41,7 @@ function springFeatureErrors(view, boards, served) {
     if (c.key !== PATHWAYS[i]) errors.push('card ' + i + ' is not ' + PATHWAYS[i] + ': ' + c.key);
     const code = (/^\/spring-1\/([A-Z0-9_]+)\/$/.exec(c.start || '') || [])[1];
     const row = code && boards.find(r => r[0] === code);
-    if (!row || row[3] !== PATHWAYS[i]) { errors.push(PATHWAYS[i] + ' Start is not a Spring 1 board of that pathway: ' + c.start); return; }
+    if (!row || !row[1].includes('science') || row[3] !== PATHWAYS[i] || row[4] !== 1 || row[7]) { errors.push(PATHWAYS[i] + ' Start is not a Spring 1 board of that pathway: ' + c.start); return; }
     if (c.title !== row[5]) errors.push(code + ' title is not its board row title: ' + c.title);
     const want = [['Board', c.start], ['Print cards', c.start + 'sheets.html'], ['All Spring 1', '/spring-1/']];
     if (JSON.stringify(c.badges.map(b => [b.text, b.href])) !== JSON.stringify(want)) errors.push(code + ' badges are not Board, Print cards, All Spring 1: ' + JSON.stringify(c.badges));
@@ -78,14 +78,17 @@ async function springFeatureCheck(page, registryPage, origin, served, boards) {
   // Red proofs (ruling 19 Dec (c)): each broken copy must fail the contract.
   const copy = () => JSON.parse(JSON.stringify(view));
   const wrongCode = copy(); wrongCode.cards[0].start = '/spring-1/SCI_BUILD_S1_W99_P9/';
+  const wrongWeek = copy(); wrongWeek.cards[1].week = 'Spring 1 · Week 9';
   const wrongTitle = copy(); wrongTitle.cards[1].title += ' (changed)';
   const missingPrint = {...served, [view.cards[2].start + 'sheets.html']: 404};
   for (const [name, v, s] of [['a wrong code', wrongCode, served], ['a missing print page', view, missingPrint],
-    ['a title mismatch', wrongTitle, served], ['the marker over registry cards and badges', registryView, served]])
+    ['a wrong week', wrongWeek, served], ['a title mismatch', wrongTitle, served], ['the marker over registry cards and badges', registryView, served]])
     assert(springFeatureErrors(v, boards, s).length > 0, 'RED PROOF did not go red: ' + name);
   return view;
 }
 exports.springFeatureErrors = springFeatureErrors;
+exports.springFeatureCheck = springFeatureCheck;
+exports.springBoards = springBoards;
 exports.verify = async ({page, origin, rules, record}) => {
   const rows = await (await page.request.get(origin+'/Lessons/resources.json')).json();
   const response = await page.request.get(origin+'/Lessons/assets/catalogue/display-titles.json');
@@ -100,6 +103,18 @@ exports.verify = async ({page, origin, rules, record}) => {
   if (featureMode) await registryPage.goto(origin+'/');
   const springServed = {}, boards = featureMode ? await springBoards(page, origin) : null;
   report.springFeature = featureMode;
+  if (featureMode) {
+    // Exercise all six sets of IDs against the actual served files, independently of the runner date.
+    const weekly = await page.context().browser().newPage({viewport:{width:390,height:844}});
+    try {
+      for (let i = 0; i < 6; i++) {
+        await weekly.clock.setFixedTime(new Date(Date.UTC(2027, 0, i === 0 ? 5 : 4 + 7 * i, 9)));
+        await weekly.goto(origin + (i % 2 ? '/main/' : '/'));
+        const view = await springFeatureCheck(weekly, registryPage, origin, springServed, boards);
+        assert.equal(view.kicker, 'Spring 1 · Week ' + (i + 1), 'Correct Science week on the teaching date');
+      }
+    } finally { await weekly.close(); }
+  }
   const draft = await page.evaluate(([tpl, header]) => {
     const d = new DOMParser().parseFromString(tpl, 'text/html'), t = e => e ? e.textContent.replace(/\s+/g, ' ').trim() : null;
     const s = header.indexOf('<!-- MBM-CHROME-FRAGMENT: published-education -->'), e = header.indexOf('<!-- /MBM-CHROME-FRAGMENT: published-education -->');
