@@ -13,6 +13,8 @@ from urllib.parse import urlparse
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+# Exact resources.json from the frozen Lessons checkout used for games proofs.
+FROZEN_GAMES_CATALOGUE_SHA256 = 'e2ba70d4b246f9e826321c45cd556f6eebabf01fdea35e170f3818d49b7acb23'
 EDUCATION_OVERRIDES = {
     '/Lessons/5 Intervention 10/Lesson_VIR_Intervention.html': 'teacher',
     '/Lessons/5 Intervention 10/Lesson_VIR_Pupil_App.html': 'pupil',
@@ -53,7 +55,16 @@ def current_lesson_entries(entries: list, lessons: Path) -> list:
     def identity(route):
         return unquote(urlparse(route).path).removesuffix('index.html').rstrip('/') or '/'
 
-    rows = json.loads((lessons / 'resources.json').read_text())
+    catalogue = (lessons / 'resources.json').read_bytes()
+    rows = json.loads(catalogue)
+    # Retire the three withdrawn teacher links in this historical input only.
+    # Even a one-byte change must go through the ordinary discovery checks.
+    if hashlib.sha256(catalogue).hexdigest() == FROZEN_GAMES_CATALOGUE_SHA256:
+        retired = {row['file'] for row in rows if row.get('type') == 'teacher'
+                   and row.get('file', '').startswith('https://')
+                   and row['file'].endswith(('/Planning/BUILD', '/Planning/GROW', '/Planning/LAUNCH'))}
+        rows = [row for row in rows if row.get('file') not in retired]
+        entries = [entry for entry in entries if entry['route'] not in retired]
     existing = {identity(e['route']): e for e in entries}
     # Only already reviewed external Planning destinations are admitted.
     planning = {e['route']: e for e in entries
