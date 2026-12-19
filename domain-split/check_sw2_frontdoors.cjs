@@ -28,6 +28,64 @@ const sha256 = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 // G1 (gates review F1): the flagship of record and its spec fallback, pinned in the fixture (never taken from the page).
 const FLAGSHIP_OF_RECORD = JSON.parse(fs.readFileSync(path.join(__dirname, 'ux2/appendix-a-site.json'), 'utf8')).homeFlagship;
 const squash = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+// Ruling 19 Dec 2026 (Spring 1 feature on /): when shared-navigation.js swaps the flagship cards for the Spring 1
+// boards it marks #pathways data-feature="spring-1". The registry assertions then run on the no-script render (the
+// static HTML is unchanged), and the scripted cards are held to this strict contract instead. No marker: every
+// assertion runs on the scripted page exactly as before. Pure, so it is red-proved on every run below.
+const SPRING_STAMP = /^Spring 1 · Week (\d+)$/;
+function springFeatureErrors(view, boards, served) {
+  const errors = [];
+  if (view.cards.length !== 3) errors.push('exactly three cards: ' + view.cards.length);
+  const weeks = new Set();
+  view.cards.forEach((c, i) => {
+    if (c.key !== PATHWAYS[i]) errors.push('card ' + i + ' is not ' + PATHWAYS[i] + ': ' + c.key);
+    const code = (/^\/spring-1\/([A-Z0-9_]+)\/$/.exec(c.start || '') || [])[1];
+    const row = code && boards.find(r => r[0] === code);
+    if (!row || row[3] !== PATHWAYS[i]) { errors.push(PATHWAYS[i] + ' Start is not a Spring 1 board of that pathway: ' + c.start); return; }
+    if (c.title !== row[5]) errors.push(code + ' title is not its board row title: ' + c.title);
+    const want = [['Board', c.start], ['Print cards', c.start + 'sheets.html'], ['All Spring 1', '/spring-1/']];
+    if (JSON.stringify(c.badges.map(b => [b.text, b.href])) !== JSON.stringify(want)) errors.push(code + ' badges are not Board, Print cards, All Spring 1: ' + JSON.stringify(c.badges));
+    for (const [, href] of want) if (served[href] !== 200) errors.push(code + ' link is not served 200: ' + href);
+    const m = SPRING_STAMP.exec(c.week || '');
+    if (!m || Number(m[1]) !== row[9]) errors.push(code + ' stamp is not its board week: ' + c.week);
+    weeks.add(c.week);
+  });
+  if (weeks.size !== 1) errors.push('the three cards are not one week');
+  if (view.kicker !== [...weeks][0]) errors.push('the strip stamp is not the cards\' week: ' + view.kicker);
+  return errors;
+}
+const springView = section => ({kicker: section.querySelector('.home-flagship-head p span:last-child')?.textContent.replace(/\s+/g, ' ').trim() ?? null,
+  cards: [...section.querySelectorAll('article.home-pathway-card[data-pathway-card]')].map(e => ({key: e.getAttribute('data-pathway-card'),
+    week: e.querySelector('.home-pathway-week')?.textContent.replace(/\s+/g, ' ').trim() ?? null,
+    title: e.querySelector('.home-unit-title')?.textContent.replace(/\s+/g, ' ').trim() ?? null,
+    start: e.querySelector('a.home-start-btn')?.getAttribute('href') ?? null,
+    badges: [...e.querySelectorAll('ul.home-pack-badges > li')].map(li => ({text: li.textContent.replace(/\s+/g, ' ').trim(), href: li.querySelector('a')?.getAttribute('href') ?? null}))}))});
+// The Spring 1 board rows, read from the served data file (never retyped here).
+async function springBoards(page, origin) {
+  const src = await (await page.request.get(origin + '/spring-1/subject-boards.js')).text();
+  const start = src.indexOf('const boards = [');
+  const rows = start < 0 ? [] : src.slice(start, src.indexOf('];', start)).split('\n').map(l => l.trim())
+    .filter(l => l.startsWith('["')).map(l => JSON.parse(l.replace(/,$/, '')));
+  assert(rows.length >= 100 && rows.every(r => r.length === 10), 'MEASUREMENT INVALID: the Spring 1 board rows could not be read');
+  return rows;
+}
+async function springFeatureCheck(page, registryPage, origin, served, boards) {
+  const view = await page.locator('main #pathways').evaluate(springView);
+  const registryView = await registryPage.locator('main #pathways').evaluate(springView);
+  for (const href of new Set(view.cards.flatMap(c => [c.start, c.start && c.start + 'sheets.html', ...c.badges.map(b => b.href)]).filter(Boolean)))
+    if (!(href in served)) served[href] = (await page.request.get(origin + href)).status();
+  assert.deepEqual(springFeatureErrors(view, boards, served), [], 'The Spring 1 feature on / meets its contract');
+  // Red proofs (ruling 19 Dec (c)): each broken copy must fail the contract.
+  const copy = () => JSON.parse(JSON.stringify(view));
+  const wrongCode = copy(); wrongCode.cards[0].start = '/spring-1/SCI_BUILD_S1_W99_P9/';
+  const wrongTitle = copy(); wrongTitle.cards[1].title += ' (changed)';
+  const missingPrint = {...served, [view.cards[2].start + 'sheets.html']: 404};
+  for (const [name, v, s] of [['a wrong code', wrongCode, served], ['a missing print page', view, missingPrint],
+    ['a title mismatch', wrongTitle, served], ['the marker over registry cards and badges', registryView, served]])
+    assert(springFeatureErrors(v, boards, s).length > 0, 'RED PROOF did not go red: ' + name);
+  return view;
+}
+exports.springFeatureErrors = springFeatureErrors;
 exports.verify = async ({page, origin, rules, record}) => {
   const rows = await (await page.request.get(origin+'/Lessons/resources.json')).json();
   const response = await page.request.get(origin+'/Lessons/assets/catalogue/display-titles.json');
@@ -36,6 +94,12 @@ exports.verify = async ({page, origin, rules, record}) => {
   const report = {cases:[], previews:0, brokenImages:0, otherAudienceBodies:'checked separately by exact output comparison'};
   // J93: the draft's typed owner words (masthead, door and pathway bylines, credit), parsed by the browser.
   await page.goto(origin+'/'); await page.waitForLoadState('networkidle');
+  const featureMode = (await page.locator('main #pathways[data-feature="spring-1"]').count()) === 1;
+  const bareContext = await page.context().browser().newContext({javaScriptEnabled:false,viewport:{width:1280,height:900}});
+  const registryPage = featureMode ? await bareContext.newPage() : page;
+  if (featureMode) await registryPage.goto(origin+'/');
+  const springServed = {}, boards = featureMode ? await springBoards(page, origin) : null;
+  report.springFeature = featureMode;
   const draft = await page.evaluate(([tpl, header]) => {
     const d = new DOMParser().parseFromString(tpl, 'text/html'), t = e => e ? e.textContent.replace(/\s+/g, ' ').trim() : null;
     const s = header.indexOf('<!-- MBM-CHROME-FRAGMENT: published-education -->'), e = header.indexOf('<!-- /MBM-CHROME-FRAGMENT: published-education -->');
@@ -45,7 +109,7 @@ exports.verify = async ({page, origin, rules, record}) => {
   }, [HOME_DRAFT, CHROME_HEADER]);
   assert(draft.masthead && draft.credit && draft.doorBylines.length === 4 && draft.pathwayBylines.length === 3, 'MEASUREMENT INVALID: the J93 draft or the chrome credit could not be read');
   // J93: what the homepage's flagship strip must show, from the Lessons hub's own rules (hub.js, as home_hub_counts.cjs runs it).
-  const flagshipView = await page.locator('main article.home-pathway-card[data-pathway-card]').evaluateAll(es => es.map(e => ({
+  const flagshipView = await registryPage.locator('main article.home-pathway-card[data-pathway-card]').evaluateAll(es => es.map(e => ({
     week: e.querySelector('.home-pathway-week')?.textContent.trim(), link: e.querySelector('a.home-card-link')?.getAttribute('href')})));
   const weekLabel = flagshipView[0]?.week, flagshipSlug = (flagshipView[0]?.link || '').split('subject=')[1];
   assert(weekLabel && flagshipSlug, 'J93 flagship cards are present (week label and subject hub link)');
@@ -142,7 +206,7 @@ exports.verify = async ({page, origin, rules, record}) => {
       assert.deepEqual(doorsClear,[true,true,true,true],'Nothing overlaps a door card');
       for(const d of doors) assert((await page.request.get(origin+d.href)).ok(),'Door route is served: '+d.href);
       // J93 (data-try-slide / data-featured-lesson -> the three flagship cards).
-      const cards=await page.locator('main #pathways article.home-pathway-card[data-pathway-card]').evaluateAll(es=>es.map(e=>{const t=s=>{const n=e.querySelector(s);return n?n.textContent.replace(/\s+/g,' ').trim():null;};
+      const cards=await registryPage.locator('main #pathways article.home-pathway-card[data-pathway-card]').evaluateAll(es=>es.map(e=>{const t=s=>{const n=e.querySelector(s);return n?n.textContent.replace(/\s+/g,' ').trim():null;};
         return {key:e.getAttribute('data-pathway-card'),chip:t('.home-pathway-badge'),week:t('.home-pathway-week'),byline:t('.home-pathway-byline'),title:t('h3.home-unit-title'),outcome:t('.home-unit-outcome'),
           link:e.querySelector('a.home-card-link')?.getAttribute('href'),start:e.querySelector('a.home-start-btn')?.getAttribute('href')||null,linkName:t('a.home-card-link [data-slot="flagship.subject.name"]'),
           badges:[...e.querySelectorAll('ul.home-pack-badges > li')].map(li=>({cls:li.className,fixed:li.getAttribute('data-fixed'),href:li.querySelector('a')?.getAttribute('href')||null,title:li.querySelector('a')?.getAttribute('title')||null,ext:li.querySelector('[data-derive="ext"]')?.textContent.trim(),label:li.querySelector('[data-derive="label"]')?.textContent.trim()}))};}));
@@ -152,7 +216,7 @@ exports.verify = async ({page, origin, rules, record}) => {
       assert.ok(!RECORD_WORD.test(await page.locator('main #pathways').innerText()),'No record pathway name is visible in the flagship strip');
       assert.deepEqual(await page.locator('main #pathways ul.home-pack-badges').evaluateAll(n=>n.map(e=>e.getAttribute('aria-label'))),PUBLIC_PATHWAYS.map(p=>'Pack files for '+p),'Each pack list is labelled by its public display name');
       assert.deepEqual(cards.map(c=>c.byline),draft.pathwayBylines,'The pathway bylines are the owner words of the draft of record');
-      const kicker=await page.locator('main #pathways .home-kicker').evaluate(e=>({name:e.querySelector('[data-slot="flagship.subject.name"]')?.textContent.trim(),week:e.querySelector('[data-slot="flagship.flagshipWeek"]')?.textContent.trim()}));
+      const kicker=await registryPage.locator('main #pathways .home-kicker').evaluate(e=>({name:e.querySelector('[data-slot="flagship.subject.name"]')?.textContent.trim(),week:e.querySelector('[data-slot="flagship.flagshipWeek"]')?.textContent.trim()}));
       const hubRoute='/Lessons/subject.html?subject='+flagshipSlug;
       const tileName=await page.locator('main a.home-subject-tile[href="'+hubRoute+'"] h3').textContent();
       assert.deepEqual(kicker,{name:tileName.trim(),week:weekLabel},'The flagship kicker names the flagship subject hub and its week');
@@ -192,6 +256,8 @@ exports.verify = async ({page, origin, rules, record}) => {
           const n=(await res.body()).length,kb=Math.max(1,Math.floor((n+512)/1024));
           assert.equal(m.title,kb<1024?kb+' KB':(n/1048576).toFixed(1)+' MB','The badge title is the served file size, half-up to whole KB: '+c.key+' '+k);}
         assert((await page.request.get(origin+lessonHref)).ok(),'Flagship lesson link resolves: '+c.key);}
+      // Ruling 19 Dec: the registry cards above are the no-script render; the scripted cards meet the Spring 1 contract.
+      if(featureMode) await springFeatureCheck(page,registryPage,origin,springServed,boards);
       // The pathway switch (replaces the rotation controls): revealed by the script, 44px, filters without motion or announcements.
       const sw=page.locator('main #pathways [data-pathway-switch]');
       assert.equal(await sw.count(),1);assert(await sw.isVisible(),'The script reveals the pathway switch');
@@ -259,13 +325,21 @@ exports.verify = async ({page, origin, rules, record}) => {
   }
   // J93 (featured lesson -> its pack page): each flagship card's lesson badge opens its lesson, and the card link opens its hub.
   const hubRoute='/Lessons/subject.html?subject='+flagshipSlug;
+  // With the Spring 1 marker the registry lesson badge exists only in the no-script render, so it is clicked there.
+  const navPage=registryPage;
   for(let i=0;i<3;i++){const f=flagship[i],lessonHref=f.served?f.href:hubRoute;
-    await page.goto(origin+'/');await page.waitForLoadState('networkidle');
-    const card=page.locator('main article.home-pathway-card[data-pathway-card="'+PATHWAYS[i]+'"]');
-    const [lessonNav]=await Promise.all([page.waitForNavigation(),card.locator('li[data-fixed] a').click()]);
-    assert.equal(new URL(page.url()).pathname+new URL(page.url()).search,new URL(origin+lessonHref).pathname+new URL(origin+lessonHref).search,'The lesson badge opens the bound lesson: '+PATHWAYS[i]);
+    await navPage.goto(origin+'/');await navPage.waitForLoadState('networkidle');
+    const navCard=navPage.locator('main article.home-pathway-card[data-pathway-card="'+PATHWAYS[i]+'"]');
+    const [lessonNav]=await Promise.all([navPage.waitForNavigation(),navCard.locator('li[data-fixed] a').click()]);
+    assert.equal(new URL(navPage.url()).pathname+new URL(navPage.url()).search,new URL(origin+lessonHref).pathname+new URL(origin+lessonHref).search,'The lesson badge opens the bound lesson: '+PATHWAYS[i]);
     assert(lessonNav&&lessonNav.ok()&&/text\/html/.test(lessonNav.headers()['content-type']||''),'The bound lesson page is served: '+PATHWAYS[i]);
     await page.goto(origin+'/');await page.waitForLoadState('networkidle');
+    const card=page.locator('main article.home-pathway-card[data-pathway-card="'+PATHWAYS[i]+'"]');
+    if(featureMode){const start=await card.locator('a.home-start-btn').getAttribute('href');
+      const [boardNav]=await Promise.all([page.waitForNavigation(),card.locator('ul.home-pack-badges > li a',{hasText:'Board'}).click()]);
+      assert.equal(new URL(page.url()).pathname,start,'The Board badge opens the Spring 1 board: '+PATHWAYS[i]);
+      assert(boardNav&&boardNav.ok()&&/text\/html/.test(boardNav.headers()['content-type']||''),'The Spring 1 board is served: '+PATHWAYS[i]);
+      await page.goto(origin+'/');await page.waitForLoadState('networkidle');}
     const [hubNav]=await Promise.all([page.waitForNavigation(),card.locator('a.home-card-link').click()]);
     assert.equal(new URL(page.url()).pathname+new URL(page.url()).search,hubRoute,'The card link opens the flagship subject hub: '+PATHWAYS[i]);
     assert(hubNav&&hubNav.ok(),'The flagship subject hub is served');
@@ -287,7 +361,7 @@ exports.verify = async ({page, origin, rules, record}) => {
     const first=flagship[0].served?flagship[0].href:hubRoute;
     assert(staticNav&&staticNav.ok()&&new URL(staticPage.url()).pathname===new URL(origin+first).pathname,'The flagship lesson launches without JavaScript');
     report.cases.push({width:390,route:'/',javascript:false,status:'PASS'});
-  } finally {await staticContext.close();}
+  } finally {await staticContext.close();await bareContext.close();}
   report.home={doors:4,cards:PATHWAYS.length,badges:await page.locator('main article.home-pathway-card').evaluateAll(es=>es.map(e=>e.querySelectorAll('ul.home-pack-badges > li').length)),counts:Object.values(hub.counts),flagshipWeek:flagship[0].term+':'+flagship[0].week};
   await page.setViewportSize({width:390,height:844});return report;
 };
