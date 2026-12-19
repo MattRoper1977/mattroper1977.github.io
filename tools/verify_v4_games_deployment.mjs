@@ -319,6 +319,25 @@ function verifySitemapMatcher() {
   gate('sitemap matcher', `${cases.length} accept/refuse cases hold`);
 }
 
+// The published route-renames.json records two V4 moves. Each has a dedicated
+// zero-delay handoff in build_education.py. Pin that complete document and
+// destination. All other V4 routes must still declare a canonical Play URL.
+function verifyEducationHandoff(body, route) {
+  const destination = 'https://www.madebymatt-play.uk' + route;
+  if (route === '/housegames/' || route === '/worldstage/') {
+    const expected = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">' +
+      '<meta http-equiv="refresh" content="0; url=' + destination + '"><title>Page moved</title>' +
+      '<body data-game-moved><p>Made by Matt</p><p><a id="play-game" href="' + destination +
+      '">Open it on Made by Matt Play</a></p></body></html>';
+    assert.equal(body, expected, route + ' renamed handoff differs from its reviewed destination or markup');
+    return;
+  }
+  const canonical = [...body.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)"/g)].map(m => m[1]);
+  const links = [...body.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)].map(m => m[1]);
+  assert.deepEqual(canonical, [destination], route + ' canonical Play destination');
+  assert.deepEqual(links, [destination], route + ' must have one matching Play link');
+}
+
 function staticMain() {
   verifySitemapMatcher();
   verifyInputs();
@@ -409,12 +428,11 @@ async function verifyLivePublication() {
     for (const game of GAMES) {
       const r = await fetch(`${EDU_ORIGIN}${game.route}`, { redirect: 'follow', cache: 'no-store' });
       const body = await r.text();
-      const canon = body.match(/<link\s+rel="canonical"\s+href="([^"]+)"/);
       assert(r.status === 200 && body.length <= 2048 && body.includes('data-game-moved') && /content="noindex"/.test(body) && !/<canvas\b/i.test(body),
         `${game.id}: education origin does not serve a stub (HTTP ${r.status}, ${body.length} B)`);
-      assert(canon && /madebymatt-play\.uk$/.test(new URL(canon[1]).hostname), `${game.id}: education stub has no canonical to play`);
+      verifyEducationHandoff(body, game.route);
     }
-    gate('live-education-stubs', `${GAMES.length} old addresses serve stubs with canonical → play`);
+    gate('live-education-stubs', `${GAMES.length} education addresses have exact Play handoffs`);
   }
 }
 
