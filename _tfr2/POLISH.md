@@ -3,7 +3,7 @@
 Sources: `src/v5-music.js`, `src/v5-polish.js`, `src/v5-polish.css`; 10 anchored single-match patches
 (core: the `__MBM_TITAN_GEM_GRANT__` hook; V3: `music`/`coachSeen` fields, hint retired, toast forwarding,
 flag setter; V4: announcer hold; AAA: `__MBM_TITAN_BRACE_MS__` hook, prompt/trial forwarding).
-Gate `tools/p5_polish.mjs`: **24/24 PASS**. Screenshots in `_tfr2/shots/p5/`.
+Gate `tools/p5_polish.mjs`: **24/24 PASS**. Screenshots in [`_tfr2/shots/p5/`](https://github.com/MattRoper1977/mattroper1977.github.io/tree/a4a49b50b7330ecda670cfb746f0429373695500/_tfr2/shots/p5).
 
 | item | what shipped | gate evidence |
 |---|---|---|
