@@ -174,6 +174,13 @@ async function suite(browser, mutation, cases = report.cases) {
   const page = await context.newPage(); page.setDefaultTimeout(20000);
   page.on('pageerror', e => report.pageErrors.push({ url: page.url(), error: String(e) }));
   const requests = []; page.on('request', r => requests.push(r.url()));
+  // The static catalogue and the Spring feature have different lesson links.
+  // Exercise both versions, including the same planted defects on the fallback.
+  const bare = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce', viewport: page.viewportSize() });
+  await plant(bare, mutation);
+  const fallback = await bare.newPage();
+  await fallback.goto(origin + '/');
+  const springActive = async () => await page.locator('main #pathways[data-feature="spring-1"]').count() === 1;
   const rendered = {}; // route → anchors (closed), menu rows
 
   await check('reachability', async () => {
@@ -276,7 +283,15 @@ async function suite(browser, mutation, cases = report.cases) {
       const norm = s => s.replace(/\s+/g, ' ');
       const text1 = norm(text);
       const set = fixtures.appendix.routeStrings[route] || [];
-      const missing = set.filter(s => !text1.includes(norm(s)));
+      const spring = route === '/' && await springActive();
+      const staticLabels = ['One topic, three pathways', 'INSPECT THE BOX', 'Interactive Lesson'];
+      const staticCopy = spring ? norm(await fallback.locator('main #pathways').innerText()) : '';
+      const missing = set.filter(s => !(spring && staticLabels.includes(s) ? staticCopy : text1).includes(norm(s)));
+      if (spring) {
+        const visible = norm(await page.locator('main #pathways').innerText());
+        for (const label of ['Spring 1 science', 'LESSON MATERIALS', 'Board', 'Print cards', 'All Spring 1'])
+          assert(visible.includes(label), 'Missing Spring 1 label: ' + label);
+      }
       assert.deepEqual(missing, [], 'Appendix A strings missing on ' + route + ': ' + JSON.stringify(missing));
       // J93 (uz-6 (h)): the legacy h1 is replaced by the one J93 h1, the masthead of record.
       if (route === '/') assert.deepEqual(await page.locator('h1').evaluateAll(n => n.map(h => h.textContent.trim())), [fixtures.appendix.homeHeading], 'Exactly one h1 on /, and it is the J93 masthead of record');
@@ -349,7 +364,8 @@ async function suite(browser, mutation, cases = report.cases) {
   // instrument named anywhere in the strip.
   await check('pathways /', async () => {
     await goto(page, '/');
-    const cards = await page.locator('main article.home-pathway-card[data-pathway-card]').evaluateAll(nodes => nodes.map(n => {
+    const spring = await springActive();
+    const readCards = p => p.locator('main article.home-pathway-card[data-pathway-card]').evaluateAll(nodes => nodes.map(n => {
       const badge = n.querySelector('.home-pathway-badge'); const by = n.querySelector('.home-pathway-byline');
       const first = n.querySelector('.home-pack-badges > li:first-child'); const lesson = first ? first.querySelector('a[href]') : null;
       const link = n.querySelector('a.home-card-link');
@@ -361,6 +377,14 @@ async function suite(browser, mutation, cases = report.cases) {
         lesson: lesson ? lesson.getAttribute('href') : null, link: link ? link.getAttribute('href') : null,
         painted: box.width > 0 && box.height > 0 && bbox.width > 0 && bbox.height > 0, overflow: n.scrollWidth > n.clientWidth + 1 };
     }));
+    const cards = await readCards(spring ? fallback : page);
+    if (spring) {
+      const gate = require('./check_sw2_frontdoors.cjs');
+      await gate.springFeatureCheck(page, fallback, origin, {}, await gate.springBoards(page, origin));
+      const appearance = ({key, badge, byline, painted, overflow, link}) => ({key, badge, byline, painted, overflow, link});
+      assert.deepEqual((await readCards(page)).map(appearance), cards.map(appearance),
+        'Both versions show the same named pathways, bylines and Science hub links without clipping');
+    }
     const names = fixtures.pathways.pathways.map(p => p.name);
     const record = fixtures.appendix.homePathways;
     assert.deepEqual(record.map(r => r.key), names, 'MEASUREMENT INVALID: the byline record and pathway-definitions.json name the same pathways in the same order');
@@ -413,10 +437,11 @@ async function suite(browser, mutation, cases = report.cases) {
       subjects.add(rules.cardOf(row));
     }
     assert.ok(subjects.size <= 1 && new Set(cards.map(c => c.link)).size === 1, 'one topic, three pathways: the three cards are on one subject page');
-    const stripText = (await page.locator('main #pathways').innerText()).toLowerCase();
+    const stripText = ((spring ? await fallback.locator('main #pathways').innerText() + '\n' : '') +
+      await page.locator('main #pathways').innerText()).toLowerCase();
     const hits = fixtures.pathways.forbidden.filter(w => stripText.includes(String(w).toLowerCase()));
     assert.deepEqual(hits, [], 'forbidden terms in the flagship strip');
-    return { pathways: cards.length, badges: cards.map(c => c.badges), lessonOnHubPage: onHub };
+    return { pathways: cards.length, badges: cards.map(c => c.badges), lessonOnHubPage: onHub, springFeature: spring };
   });
 
   for (const route of ['/', ...PUPIL_ROUTES.filter(r => r !== '/')]) {
@@ -671,6 +696,7 @@ async function suite(browser, mutation, cases = report.cases) {
     return { sitemaps: files, locs: locs.length };
   });
 
+  await bare.close();
   await context.close();
 }
 
