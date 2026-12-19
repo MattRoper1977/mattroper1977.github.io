@@ -45,10 +45,30 @@ function members(actual, expected, label) {
   assert.equal(new Set(expected).size, expected.length, `${label}: duplicate independent expectation`);
   assert.deepEqual([...actual].sort(), [...expected].sort(), `${label}: missing or substituted route`);
 }
+// Match route_renames.py: only historical census rows move. Never translate
+// either live feed or a rendered link, even if it points at a retired name.
+const moves = JSON.parse(fs.readFileSync('domain-split/play/route-renames.json', 'utf8'));
+function canonicalCensusRoutes(rows) {
+  assert.equal(moves.schema, 1, 'Unknown route rename schema');
+  assert.equal(moves.renames.length, 6, 'Reviewed Play route rename count changed');
+  const projected = rows.map(r => route(r.normalizedDecodedRoute));
+  const applied = new Set();
+  for (const move of moves.renames) {
+    const i = rows.findIndex(r => r.source?.repository === move.repository && r.source.path === move.old);
+    assert(i >= 0 && !applied.has(i), 'Missing or duplicate census source for ' + move.old);
+    assert.equal(rows[i].normalizedDecodedRoute, move.old_route, 'Historical census route changed');
+    const prefix = move.repository === 'Lessons' ? '/Lessons/' : '/';
+    assert.equal(move.route, prefix + move.new.replace(/index\.html$/, ''), 'Renamed route differs from source path');
+    projected[i] = route(move.route);
+    applied.add(i);
+  }
+  return projected;
+}
 function catalogueContract(manifest, census, catalogue) {
   const expectedGames = manifest.games.map(g => route(g.href));
   assert.deepEqual(census.population, { canonicalShelfCount: 70, additionalCount: 7, totalCount: 77, uniqueNormalizedRouteCount: 77 }, 'The accepted 70 + 7 / 77 population contract changed');
-  const acceptedGames = census.rows.filter(r => r.populationClass === 'canonical-shelf').map(r => route(r.normalizedDecodedRoute));
+  assert.equal(census.rows.length, census.population.totalCount, 'Unexpected census population');
+  const acceptedGames = canonicalCensusRoutes(census.rows.filter(r => r.populationClass === 'canonical-shelf'));
   assert.equal(acceptedGames.length, census.population.canonicalShelfCount, 'The canonical census is incomplete');
   members(expectedGames, acceptedGames, 'Current manifest preserves every accepted canonical game');
   const additional = census.rows.filter(r => r.populationClass === 'w7-additional').map(r => route(r.normalizedDecodedRoute));
@@ -539,9 +559,23 @@ function controls() {
     ...games.map(g => ({ populationClass: 'canonical-shelf', normalizedDecodedRoute: g.href })),
     ...activities.map((g, n) => ({ populationClass: 'w7-additional', normalizedDecodedRoute: g.route, governingSelector: { value: `R${n + 1}` } })),
   ] };
+  moves.renames.forEach((move, n) => {
+    census.rows[n].source = { repository: move.repository, path: move.old };
+    census.rows[n].normalizedDecodedRoute = move.old_route;
+    games[n].href = move.route;
+  });
   const catalogue = { games: games.map((g, n) => ({ route: g.href, id: `game-${n}` })),
     activities: activities.filter((_, n) => n !== 3), staff: [{ ...activities[3], safeForPupils: false }] };
   catalogueContract({ games }, census, catalogue);
+  const wrongSource = structuredClone(census);
+  wrongSource.rows[0].source.path = 'unapproved/index.html';
+  assert.throws(() => catalogueContract({ games }, wrongSource, catalogue), /census source/);
+  const wrongRoute = structuredClone(census);
+  wrongRoute.rows[0].normalizedDecodedRoute = '/unapproved/';
+  assert.throws(() => catalogueContract({ games }, wrongRoute, catalogue), /Historical census route/);
+  const retired = structuredClone(catalogue);
+  retired.games[0].route = moves.renames[0].old_route;
+  assert.throws(() => catalogueContract({ games }, census, retired), /Canonical game catalogue/);
   const reducedManifest = { games: games.slice(1) };
   const reducedCatalogue = { ...catalogue, games: catalogue.games.slice(1) };
   assert.throws(() => catalogueContract(reducedManifest, census, reducedCatalogue), /preserves every accepted canonical game/, 'A paired deletion from both feeds escaped preservation coverage');
