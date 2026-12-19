@@ -8,7 +8,7 @@
   const cards = document.getElementById('scards');
   if (!hub || (!cards && (!rows || !tabs)) || document.getElementById('spring-boards')) return;
 
-  // Shown with no week filter: this teaching week of Spring 1 (term starts Mon 4 Jan 2027),
+  // Shown with no week filter: this teaching week of Spring 1 (teaching starts Tue 5 Jan 2027, Monday is staff training),
   // kept within the weeks that have boards.
   const weekLabel = n => 'Spring 1 · Week ' + n;
   // Code, subject routes, subject label, pathway, lesson number, title,
@@ -194,7 +194,9 @@
     keywords: ['Spring 1 · ' + subject, weekLabel(wk), 'Week ' + wk, 'Lesson ' + sequence, words, reserve ? 'Reserve' : '']
   }));
   const landed = Math.max(...boards.map(b => b.wk));
-  const today = Math.floor((Date.now() - Date.UTC(2027, 0, 4)) / 604800000) + 1;
+  // Keep the Monday week boundary. Only the first teaching day moves.
+  const preview = Date.now() < Date.UTC(2027, 0, 5);
+  const today = preview ? 1 : Math.floor((Date.now() - Date.UTC(2027, 0, 4)) / 604800000) + 1;
   const current = weekLabel(Math.min(Math.max(today, 1), landed));
   const make = (tag, text, cls) => {
     const el = document.createElement(tag);
@@ -1027,7 +1029,9 @@
       list.append(a);
     }
     panel.setAttribute('aria-labelledby', heading.id);
-    panel.append(heading, list);
+    panel.append(heading);
+    if (week === weekLabel(1)) panel.append(make('p', 'Monday 4 January is staff training. Teaching starts Tuesday 5 January 2027.'));
+    panel.append(list);
     if (shortcut && matches.some(b => b.week !== week)) {
       const jump = make('button', 'Browse Spring 1 weeks ↓', 'spring-browse');
       jump.type = 'button';
