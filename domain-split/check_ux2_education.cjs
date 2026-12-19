@@ -175,6 +175,17 @@ async function suite(browser, mutation, cases = report.cases) {
   page.on('pageerror', e => report.pageErrors.push({ url: page.url(), error: String(e) }));
   const requests = []; page.on('request', r => requests.push(r.url()));
   const rendered = {}; // route → anchors (closed), menu rows
+  // Ruling 19 Dec 2026 (Spring 1 feature on /): when shared-navigation.js swaps the flagship cards for the Spring 1
+  // boards it marks #pathways data-feature="spring-1". The flagship-strip assertions of record then run on the
+  // no-script render of / (its static HTML, planted mutations included, is unchanged), and SW2 H/U front doors holds
+  // the scripted cards to the strict Spring 1 contract. With no marker every assertion runs on the scripted page as before.
+  const springFeature = async () => (await page.locator('main #pathways[data-feature="spring-1"]').count()) === 1;
+  async function bareHome() {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', javaScriptEnabled: false });
+    await plant(ctx, mutation);
+    const bare = await ctx.newPage(); bare.setDefaultTimeout(20000); await goto(bare, '/');
+    return { ctx, page: bare };
+  }
 
   await check('reachability', async () => {
     // Depth 0: the homepage. One tap = a visible anchor on / or opening the menu.
@@ -276,7 +287,13 @@ async function suite(browser, mutation, cases = report.cases) {
       const norm = s => s.replace(/\s+/g, ' ');
       const text1 = norm(text);
       const set = fixtures.appendix.routeStrings[route] || [];
-      const missing = set.filter(s => !text1.includes(norm(s)));
+      let missing = set.filter(s => !text1.includes(norm(s)));
+      if (route === '/' && missing.length && await springFeature()) {
+        // Only strings the swap replaced may move: each must render inside the flagship strip of the no-script render.
+        const bare = await bareHome();
+        try { const strip = norm(await bare.page.locator('main #pathways').innerText()); missing = missing.filter(s => !strip.includes(norm(s))); }
+        finally { await bare.ctx.close(); }
+      }
       assert.deepEqual(missing, [], 'Appendix A strings missing on ' + route + ': ' + JSON.stringify(missing));
       // J93 (uz-6 (h)): the legacy h1 is replaced by the one J93 h1, the masthead of record.
       if (route === '/') assert.deepEqual(await page.locator('h1').evaluateAll(n => n.map(h => h.textContent.trim())), [fixtures.appendix.homeHeading], 'Exactly one h1 on /, and it is the J93 masthead of record');
@@ -349,7 +366,11 @@ async function suite(browser, mutation, cases = report.cases) {
   // instrument named anywhere in the strip.
   await check('pathways /', async () => {
     await goto(page, '/');
-    const cards = await page.locator('main article.home-pathway-card[data-pathway-card]').evaluateAll(nodes => nodes.map(n => {
+    const spring = await springFeature();
+    const bare = spring ? await bareHome() : null;
+    const view = spring ? bare.page : page;
+    try {
+    const cards = await view.locator('main article.home-pathway-card[data-pathway-card]').evaluateAll(nodes => nodes.map(n => {
       const badge = n.querySelector('.home-pathway-badge'); const by = n.querySelector('.home-pathway-byline');
       const first = n.querySelector('.home-pack-badges > li:first-child'); const lesson = first ? first.querySelector('a[href]') : null;
       const link = n.querySelector('a.home-card-link');
@@ -413,10 +434,11 @@ async function suite(browser, mutation, cases = report.cases) {
       subjects.add(rules.cardOf(row));
     }
     assert.ok(subjects.size <= 1 && new Set(cards.map(c => c.link)).size === 1, 'one topic, three pathways: the three cards are on one subject page');
-    const stripText = (await page.locator('main #pathways').innerText()).toLowerCase();
+    const stripText = ((await view.locator('main #pathways').innerText()) + '\n' + (await page.locator('main #pathways').innerText())).toLowerCase();
     const hits = fixtures.pathways.forbidden.filter(w => stripText.includes(String(w).toLowerCase()));
     assert.deepEqual(hits, [], 'forbidden terms in the flagship strip');
-    return { pathways: cards.length, badges: cards.map(c => c.badges), lessonOnHubPage: onHub };
+    return { pathways: cards.length, badges: cards.map(c => c.badges), lessonOnHubPage: onHub, springFeature: spring };
+    } finally { if (bare) await bare.ctx.close(); }
   });
 
   for (const route of ['/', ...PUPIL_ROUTES.filter(r => r !== '/')]) {
