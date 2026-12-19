@@ -5,6 +5,11 @@ on:
   workflow_dispatch:
   workflow_call:
     inputs:
+      download_revision:
+        description: Optional reviewed external Lessons store revision
+        type: string
+        required: false
+        default: ''
       builder_ref:
         description: Reviewed Site builder revision used by a project repository
         required: true
@@ -19,7 +24,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: ${{ inputs.download_revision && 60 || 30 }}
     outputs:
       ready: ${{ steps.pages.outputs.ready }}
     steps:
@@ -372,11 +377,44 @@ jobs:
       - name: Prove all-file admission before packaging any education tree
         run: |
           python .sources/Site/domain-split/check_education_publication_admission.py --output .sources/Site/domain-split/output --lessons .sources/Lessons --apps .sources/Apps --build-control
+      - name: Validate the optional store revision
+        if: inputs.download_revision != ''
+        env:
+          STORE: ${{ inputs.download_revision }}
+          KIND: ${{ steps.target.outputs.kind }}
+        run: |
+          test "$KIND" = lessons
+          # Pin the immutable Lessons store reviewed 2026-12-15 before checkout.
+          test "$STORE" = 74664dfeba8bc6017240bec394bf9afdd5fafaa8
+      - name: Read the reviewed download store
+        if: inputs.download_revision != ''
+        uses: actions/checkout@v4
+        with:
+          # The caller has already been checked as Lessons. This is a second
+          # checkout of its delivery revision, separate from the source pin.
+          ref: ${{ inputs.download_revision }}
+          path: .sources/Store
+          persist-credentials: false
+      - name: Require exact public download bytes before switching to the smaller package
+        if: inputs.download_revision != ''
+        run: |
+          node .sources/Store/build.mjs
+          python .sources/Site/tools/lesson-storage/store.py --store .sources/Store --full .sources/Site/domain-split/output/education-lessons --out "$RUNNER_TEMP/lessons-pages" --origin https://madebymatt.uk
+      - name: Select the same checked files for review and deployment
+        id: package
+        env:
+          KIND: ${{ steps.target.outputs.kind }}
+          STORE: ${{ inputs.download_revision }}
+        run: |
+          folder=".sources/Site/domain-split/output/education-$KIND"
+          if [ -n "$STORE" ]; then folder="$RUNNER_TEMP/lessons-pages"; fi
+          test -s "$folder/index.html"
+          echo "folder=$folder" >> "$GITHUB_OUTPUT"
       - name: Save the reviewed education output
         uses: actions/upload-artifact@v4
         with:
           name: education-${{ steps.target.outputs.kind }}-review
-          path: .sources/Site/domain-split/output/education-${{ steps.target.outputs.kind }}
+          path: ${{ steps.package.outputs.folder }}
           include-hidden-files: true
           retention-days: 30
       - name: Read Pages configuration without changing it
@@ -403,7 +441,7 @@ jobs:
         if: steps.pages.outputs.ready == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .sources/Site/domain-split/output/education-${{ steps.target.outputs.kind }}
+          path: ${{ steps.package.outputs.folder }}
   deploy:
     if: needs.build.outputs.ready == 'true'
     needs: build
