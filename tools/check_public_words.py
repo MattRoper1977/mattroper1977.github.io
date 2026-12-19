@@ -64,6 +64,7 @@ SITE_PAGES = [
     'for/pupils/index.html', 'for/teachers/index.html', 'for/parents-carers/index.html',
     'for/schools-semh/index.html', 'for/trusts/index.html', 'for/partners/index.html',
     'for/councils-organisations/index.html', 'for/governors-trustees/index.html',
+    'tools/index.html', 'uas/index.html', 'asdan/index.html', 'artsaward/index.html',
 ]
 # Lessons hub pages that render catalogue text.
 LESSONS_PAGES = ['index.html', 'subject.html', 'Science/index.html']
