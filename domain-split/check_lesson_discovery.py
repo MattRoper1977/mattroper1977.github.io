@@ -23,7 +23,8 @@ assert pupils(current)==pupils(old),'Audience eligibility changed while refreshi
 for route in EDUCATION_OVERRIDES:
     assert sum(identity(e['route'])==identity(route) for e in current)==1,'Duplicate education override'
 planning=[e for e in current if e['route'].startswith('https://github.com/mattroper1977/Lessons/tree/main/Planning/')]
-assert len(planning)==3 and all(e.get('safeForPupils') is not True for e in planning),'Planning boundary changed'
+# r1255 (19 Dec 2026): the Planning folder left the public tree, so no discovery row may point at it.
+assert len(planning)==0,'Planning boundary changed: the retired Planning folder is linked again'
 with tempfile.TemporaryDirectory() as directory:
     root=Path(directory)
     for route in ['https://example.com/lesson','../private.html','/absolute.html','folder\\lesson.html']:
