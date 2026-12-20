@@ -590,10 +590,7 @@ const mini = $('mini');
 const mctx = mini.getContext('2d');
 const lightCanvas = document.createElement('canvas');
 const lightCtx = lightCanvas.getContext('2d');
-const roofCanvas = document.createElement('canvas');
-const roofCtx = roofCanvas.getContext('2d');
-roofCanvas.width = 700;
-roofCanvas.height = 560;
+const roofCutaways = new WeakMap();
 const roofBaseCache=new Map();
 const roofMaskCache=new Map();
 const BAYER_8=[0,48,12,60,3,51,15,63,32,16,44,28,35,19,47,31,8,56,4,52,11,59,7,55,40,24,36,20,43,27,39,23,2,50,14,62,1,49,13,61,34,18,46,30,33,17,45,29,10,58,6,54,9,57,5,53,42,26,38,22,41,25,37,21];
@@ -2936,10 +2933,30 @@ function roofDitherMask(rw,rh,alpha,seed,focusX,focusY){
 }
 function drawRoofBuffer(main,x,y,w,h,alpha,seed,focusX,focusY,paint,cacheKey=`roof-${seed}`){
   const rw=Math.ceil(w),rh=Math.ceil(h),base=roofBaseCanvas(cacheKey,rw,rh,paint);
-  if(roofCanvas.width!==rw||roofCanvas.height!==rh){roofCanvas.width=rw;roofCanvas.height=rh}
-  roofCtx.setTransform(1,0,0,1,0,0);roofCtx.globalCompositeOperation='source-over';roofCtx.globalAlpha=1;roofCtx.clearRect(0,0,rw,rh);roofCtx.drawImage(base,0,0);
-  if(!state.reducedMotion&&alpha<.985){roofCtx.globalCompositeOperation='destination-out';roofCtx.drawImage(roofDitherMask(rw,rh,alpha,seed,focusX,focusY),0,0);roofCtx.globalCompositeOperation='source-over'}
-  main.save();main.globalAlpha=state.reducedMotion?alpha:clamp(.30+alpha*.72,.12,1);main.drawImage(roofCanvas,0,0,rw,rh,x,y,rw,rh);main.restore();
+  // An opaque roof needs no intermediate copy. Keep one cutaway per cached
+  // base so neighbouring buildings never resize each other's backing stores.
+  let image=base;
+  if(!state.reducedMotion&&alpha<.985){
+    const mask=roofDitherMask(rw,rh,alpha,seed,focusX,focusY);
+    let cutaway=roofCutaways.get(base);
+    if(!cutaway){
+      const layer=document.createElement('canvas');
+      layer.width=rw;layer.height=rh;
+      cutaway={layer,mask:null};
+      roofCutaways.set(base,cutaway);
+    }
+    if(cutaway.mask!==mask){
+      const c=cutaway.layer.getContext('2d');
+      c.clearRect(0,0,rw,rh);
+      c.drawImage(base,0,0);
+      c.globalCompositeOperation='destination-out';
+      c.drawImage(mask,0,0);
+      c.globalCompositeOperation='source-over';
+      cutaway.mask=mask;
+    }
+    image=cutaway.layer;
+  }
+  main.save();main.globalAlpha=state.reducedMotion?alpha:clamp(.30+alpha*.72,.12,1);main.drawImage(image,0,0,rw,rh,x,y,rw,rh);main.restore();
 }
 function drawKerbs(c){c.save();c.strokeStyle='rgba(225,232,238,.20)';c.lineWidth=7;for(const road of roads)c.strokeRect(road.x+3,road.y+3,road.w-6,road.h-6);c.strokeStyle='rgba(7,12,20,.38)';c.lineWidth=2;for(const road of roads)c.strokeRect(road.x+8,road.y+8,road.w-16,road.h-16);c.restore()}
 function drawWetRoads(c){if(WeatherSystem.type()!=='rain')return;c.save();for(const p of puddles){const g=c.createRadialGradient(p.x,p.y,2,p.x,p.y,p.rx);g.addColorStop(0,'rgba(105,145,170,.22)');g.addColorStop(1,'rgba(40,62,78,.02)');c.fillStyle=g;c.beginPath();c.ellipse(p.x,p.y,p.rx,p.ry,0,0,Math.PI*2);c.fill();c.strokeStyle='rgba(170,210,225,.14)';c.stroke()}c.restore()}
@@ -3441,7 +3458,7 @@ body.v6-town-calm #v6TownDirector{transition:none}
 (function(){
 'use strict';
 var GAME_ID='town-life',VERSION='6.0.0',PROFILE_KEY='mbm_v6_town_life_profile';
-var AUTHORITY_SHA='da6eadab34c701003194f6ffb4f405e19c1dcf3188640ca93ea53c2f56afcba9';
+var AUTHORITY_SHA='fd06cd07cf25cea31ca48a6e983241fd4696bd1490ae0d688cfe741395c31e7d';
 var LEGACY_KEYS=['mbm_town_life_v10','mbm_town_life_v09','mbm_town_life_v08','mbm_town_life_v07','mbm_town_life_v06','mbm_town_life_v05','mbm_town_life_v04','mbm_town_life_v03','mbm_town_life_v02','mbm_town_life_v01'];
 var migration={legacyUntouched:true,profileReady:false,sourcePresent:[]};
 function raw(key){try{return localStorage.getItem(key);}catch(e){return null;}}
