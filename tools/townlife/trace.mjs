@@ -310,8 +310,6 @@ async function sweepCombination(browser, origin, engine, viewport) {
     }
     await page.waitForFunction(({ key, value }) => JSON.parse(localStorage.getItem(key)).profile === value, { key: SAVE_KEY, value: renamed }, { timeout: 5000 });
 
-    await page.evaluate(()=>{setInterval(()=>console.info('sample '+JSON.stringify({rest:document.body.classList.contains('town-view-resting'),gameTime:window.MBMTownLifeQA.getState().time,dom:document.getElementsByTagName('*').length,canvas:document.querySelector('canvas').width})),30000)});
-    page.on('console',m=>{if(m.text().startsWith('sample '))console.log(m.text())});
     evidence.idleWallMs = await waitForIdle(page);
     assertIdleWall(evidence.idleWallMs);
     await assertHealthy(page, 'after idle');

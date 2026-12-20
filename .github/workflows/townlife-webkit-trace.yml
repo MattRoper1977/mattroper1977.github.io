@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        session: [desktop, sequential]
+        session: [sequential, desktop]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,6 +24,7 @@ jobs:
           npx playwright install --with-deps chromium webkit
       - name: Measure the idle session using a disposable profile
         env:
+          DEBUG: pw:browser
           SESSION: ${{ matrix.session }}
         run: |
           node tools/townlife/trace.mjs --engines=webkit
