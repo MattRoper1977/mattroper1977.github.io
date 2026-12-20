@@ -32,6 +32,7 @@ jobs:
                   assert newurl.startswith('https://madebymatt.uk/Lessons/')
                   return super().redirect_request(req,fp,code,msg,headers,newurl)
           client=urllib.request.build_opener(Direct)
+          client.addheaders=[('User-Agent','MadeByMatt-Publication-Check/1.0 (+https://madebymatt.uk/)')]
           matched=0
           for pos,(old,new,_,_,digest,size) in enumerate(rows):
               for k in dict.fromkeys([new,old]):
@@ -43,6 +44,9 @@ jobs:
                           assert r.status==200 and len(payload)==size and hashlib.sha256(payload).hexdigest()==digest
                       matched+=1
                   except Exception as exc:
+                      if isinstance(exc,urllib.error.HTTPError):
+                          print(exc.headers.get('server'),exc.headers.get('content-type'),exc.headers.get('cf-mitigated'))
+                          if exc.code==403: raise SystemExit('HTTP 403 from public download service')
                       print('Mismatch',pos+1,'old' if k!=new else 'current',type(exc).__name__,getattr(exc,'code',''))
           print(matched,'of 31 public downloads match approved SHA-256 and size')
           assert matched==31
