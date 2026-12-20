@@ -3,6 +3,9 @@
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
+import { sourceServer, observePublished, proveSurfaceControls } from './publication_surfaces.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -141,8 +144,8 @@ function assertRouteMarker(served, marker) {
   assert(served.bytes.includes(Buffer.from(marker)), `${served.route} is missing marker ${JSON.stringify(marker)}`);
 }
 
-function proveRouteMarkerControl(localRelative, marker) {
-  const local = fs.readFileSync(path.join(ROOT, localRelative));
+function proveRouteMarkerControl(localRelative, marker, root = ROOT) {
+  const local = fs.readFileSync(path.join(root, localRelative));
   assert(local.includes(Buffer.from(marker)), `${localRelative} does not contain its declared live marker`);
   const withoutMarker = Buffer.from(local.toString('utf8').replace(marker, 'data-live-marker-control-removed="true"'));
   assert.throws(
@@ -152,11 +155,11 @@ function proveRouteMarkerControl(localRelative, marker) {
   console.log(`LIVE MARKER NEGATIVE CONTROL RED — removed ${JSON.stringify(marker)} from ${localRelative}`);
 }
 
-function assertExactRoute(served, localRelative, marker) {
-  const local = fs.readFileSync(path.join(ROOT, localRelative));
+function assertExactRoute(served, localRelative, marker, root = ROOT) {
+  const local = fs.readFileSync(path.join(root, localRelative));
   assert.equal(served.status, 200, `${served.route} returned ${served.status}`);
   assertRouteMarker(served, marker);
-  assert.deepEqual(served.bytes, local, `${served.route} differs from committed ${localRelative}`);
+  assert.deepEqual(served.bytes, local, `${served.route} differs from ${localRelative}`);
   return { localRelative, bytes: local.length, sha256: sha256(local), match: true };
 }
 
@@ -167,13 +170,13 @@ function maxAge(cacheControl) {
   return Number(shared?.[1] ?? ordinary?.[1] ?? 0);
 }
 
-async function openShelf(page, route, townSelector, cardSelector) {
+async function openShelf(page, route, townSelector, cardSelector, origin) {
   const requests = [];
   const listener = request => {
     if (/\/games\.json(?:\?|$)/i.test(new URL(request.url()).pathname + new URL(request.url()).search)) requests.push(request.url());
   };
   page.on('request', listener);
-  const response = await page.goto(new URL(route, ESTATE.originFor(route)).href, { waitUntil: 'networkidle', timeout: 60_000 });
+  const response = await page.goto(new URL(route, origin).href, { waitUntil: 'networkidle', timeout: 60_000 });
   assert.equal(response?.status(), 200, `${route} browser navigation failed`);
   const town = page.locator(townSelector).first();
   await town.waitFor({ state: 'attached', timeout: 30_000 });
@@ -195,13 +198,7 @@ async function openShelf(page, route, townSelector, cardSelector) {
   return { requests: [...new Set(requests)], cardBox: box };
 }
 
-async function observeBrowser() {
-  const browser = await chromium.launch({ headless: true });
-  const context = await browser.newContext({ viewport: VIEWPORT, hasTouch: true, serviceWorkers: 'block', extraHTTPHeaders: { 'Cache-Control': 'no-cache' } });
-  const page = await context.newPage();
-  try {
-    let response = await page.goto(new URL('/townlife/', ESTATE.originFor('/townlife/')).href, { waitUntil: 'load', timeout: 60_000 });
-    assert.equal(response?.status(), 200);
+async function checkTown(page) {
     const heading = page.locator('h1');
     assert.equal(await heading.count(), 1, 'live Town Life must have exactly one h1');
     assert.equal((await heading.innerText()).trim(), 'Town Life');
@@ -213,9 +210,27 @@ async function observeBrowser() {
     assert(statusBox && statusBox.y >= 0 && statusBox.y + statusBox.height <= VIEWPORT.height,
       `live preview sentence is outside the initial 390×844 viewport: ${JSON.stringify(statusBox)}`);
 
-    const games = await openShelf(page, '/games/', 'a.gcard[href="/townlife/"]', 'a.gcard[href="/townlife/"]');
+    return { headingBox, statusBox };
+}
+
+async function checkSourceCache(page) {
+  const mode = await page.evaluate(() => window.MBM_STAMP('/Games/games.json').opts.cache);
+  assert.equal(mode, 'no-cache', 'The source must revalidate the cross-repository manifest');
+}
+
+async function observeBrowser(origin) {
+  const browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext({ viewport: VIEWPORT, hasTouch: true, serviceWorkers: 'block', extraHTTPHeaders: { 'Cache-Control': 'no-cache' } });
+  const page = await context.newPage();
+  try {
+    let response = await page.goto(new URL('/townlife/', origin).href, { waitUntil: 'load', timeout: 60_000 });
+    assert.equal(response?.status(), 200);
+    const { headingBox, statusBox } = await checkTown(page);
+
+    const games = await openShelf(page, '/games/', 'a.gcard[href="/townlife/"]', 'a.gcard[href="/townlife/"]', origin);
+    await checkSourceCache(page);
     const gamesCount = await page.locator('a.pick, a.gcard').count();
-    const pupils = await openShelf(page, '/for/pupils/', 'a[href="/townlife/"]', 'article.mf-pupil-game');
+    const pupils = await openShelf(page, '/for/pupils/', 'a[href="/townlife/"]', 'article.mf-pupil-game', origin);
     const pupilsCount = await page.locator('article.mf-pupil-game').count();
 
     const mainRequests = [];
@@ -223,8 +238,9 @@ async function observeBrowser() {
       if (new URL(request.url()).pathname.endsWith('/Games/games.json')) mainRequests.push(request.url());
     };
     page.on('request', mainListener);
-    response = await page.goto(new URL('/main/', ESTATE.originFor('/main/')).href, { waitUntil: 'networkidle', timeout: 60_000 });
+    response = await page.goto(new URL('/main/', origin).href, { waitUntil: 'networkidle', timeout: 60_000 });
     assert.equal(response?.status(), 200, '/main/ browser navigation failed');
+    await checkSourceCache(page);
     page.off('request', mainListener);
     return {
       headingBox,
@@ -243,36 +259,68 @@ async function observeBrowser() {
   }
 }
 
+// Source renderers and deployed pages have different owners. Exercise both sets.
+async function verifySource() {
+  const server = await sourceServer(ROOT);
+  try {
+    const source = {};
+    for (const [route, file, marker] of [
+      ['/townlife/', 'townlife/index.html', STATUS],
+      ['/games/', 'games/index.html', 'id="genreSections"'],
+      ['/for/pupils/', 'for/pupils/index.html', STATUS],
+      ['/main/', 'main/index.html', '/Games/games.json'],
+    ]) {
+      const response = await fetch(new URL(route, server.origin));
+      const bytes = Buffer.from(await response.arrayBuffer());
+      source[route] = assertExactRoute({ route, status: response.status, bytes }, file, marker);
+    }
+    return { source, browser: await observeBrowser(server.origin) };
+  } finally { server.close(); }
+}
+
+function verifyDeployed(root, routes, canonical) {
+  const binding = JSON.parse(fs.readFileSync(path.join(root, 'binding.json')));
+  const provenance = { ...binding };
+  for (const [key, member, marker] of [
+    ['townlife', 'games/townlife/index.html', STATUS],
+    ['games', 'games/games/index.html', 'id="game-grid"'],
+    ['pupils', 'site/for/pupils/index.html', 'id="pupil-search"'],
+    ['main', 'site/main/index.html', 'id="home-title"'],
+    ['siteMirror', 'games/data/source-manifests/games.json', STATUS],
+    ['manifest', 'games/games.json', STATUS],
+  ]) {
+    const route = routes[key];
+    proveRouteMarkerControl(member, marker, root);
+    provenance[key] = assertExactRoute(route, member, marker, root);
+    // Retain the marker but alter a byte. The equality check must still fire.
+    const altered = Buffer.concat([route.bytes, Buffer.from(' ')]);
+    assert.throws(() => assertExactRoute({ ...route, bytes: altered }, member, marker, root), /differs from/);
+  }
+  assertExactRoute(routes.siteMirror, 'data/source-manifests/games.json', STATUS);
+  assert(routes.manifest.bytes.equals(canonical.bytes), 'Live manifest differs from the canonical shelf');
+  return provenance;
+}
+
 const deployment = await waitForDeployment();
 const canonical = await waitForCanonicalTown();
 proveRouteMarkerControl('games/index.html', 'id="genreSections"');
 proveMovedRouteControl();
-const [gamesRoute, pupilsRoute, manifestRoute, mirrorRoute, townRoute] = await Promise.all([
-  fetchRoute('/games/'),
-  fetchRoute('/for/pupils/'),
-  fetchRoute('/Games/games.json'),
-  fetchRoute('/data/source-manifests/games.json'),
-  fetchRoute('/townlife/'),
-]);
-
-const provenance = {
-  townlife: assertExactRoute(townRoute, 'townlife/index.html', STATUS),
-  // LEFT AS IT IS, and annotated rather than repaired -- SW2-F W2, DECISIONS
-  // 2026-09-09. The origin fix above sends /games/ to Play, which is correct,
-  // and that is as far as this pass goes. The comparison target is still wrong,
-  // and measurably so: the Play /games/ page is GENERATED from
-  // domain-split/preview-template.html (build_publications.py:325), not copied
-  // from games/index.html. Built locally from main they are 76,105 and 53,680
-  // bytes, and the generated page does not contain id="genreSections" at all.
-  // Repairing it means deriving the expectation from the built Play tree, which
-  // is a different change from choosing an origin, and inventing an assertion
-  // for a shelf whose served shape is itself red today (#group is absent from
-  // the builder's own output) is exactly how BACKLOG 5a says the original drift
-  // got in. So it stays red and named, rather than weakened to reach green.
-  games: assertExactRoute(gamesRoute, 'games/index.html', 'id="genreSections"'),
-  pupils: assertExactRoute(pupilsRoute, 'for/pupils/index.html', STATUS),
-  siteMirror: assertExactRoute(mirrorRoute, 'data/source-manifests/games.json', STATUS),
-};
+proveSurfaceControls(canonical.document.games);
+const { source, browser } = await verifySource();
+const archiveRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'townlife-review-'));
+let provenance, gamesRoute, pupilsRoute, manifestRoute, mirrorRoute, townRoute, mainRoute;
+try {
+  execFileSync('python3', [path.join(ROOT, 'tools/townlife/publication_bytes.py'),
+    archiveRoot, expectedSha, canonical.sha], { stdio: 'inherit' });
+  [gamesRoute, pupilsRoute, manifestRoute, mirrorRoute, townRoute, mainRoute] = await Promise.all([
+    fetchRoute('/games/'), fetchRoute('/for/pupils/'), fetchRoute('/Games/games.json'),
+    fetchRoute('/data/source-manifests/games.json'), fetchRoute('/townlife/'), fetchRoute('/main/'),
+  ]);
+  provenance = verifyDeployed(archiveRoot, {
+    games: gamesRoute, pupils: pupilsRoute, manifest: manifestRoute, siteMirror: mirrorRoute,
+    townlife: townRoute, main: mainRoute,
+  }, canonical);
+} finally { fs.rmSync(archiveRoot, { recursive: true, force: true }); }
 assert.equal(manifestRoute.status, 200, '/Games/games.json did not return 200');
 assert.match(manifestRoute.contentType, /json/i, '/Games/games.json content type is not JSON');
 assert.deepEqual(manifestRoute.bytes, canonical.bytes, 'served canonical differs from Games/main');
@@ -280,9 +328,10 @@ assert.deepEqual(manifestRoute.bytes, fs.readFileSync(path.join(ROOT, 'data/sour
   'served canonical differs from the committed Site mirror');
 provenance.canonical = { gamesMergeSha: canonical.sha, bytes: canonical.bytes.length, sha256: sha256(canonical.bytes), match: true };
 
-const browser = await observeBrowser();
+const hashes = Object.fromEntries([gamesRoute, pupilsRoute, townRoute, mainRoute].map(r => [r.route, r.sha256]));
+const published = await observePublished(ESTATE, VIEWPORT, canonical.document.games, checkTown, hashes);
 const count = canonical.document.games.length;
-// Ruling ug-4: both Top Picks rails render from the featured flag, one card per featured game.
+// Ruling ug-4: both source Top Picks rails render from the featured flag, one card per featured game.
 const rail = canonical.document.games.filter(game => game.featured === true).length;
 assert(rail > 0, 'canonical manifest features no games, so the Top Picks rail would be empty');
 assert.equal(browser.games.count, count + rail, `/games/ expected ${count + rail} cards`);
@@ -296,22 +345,31 @@ const mainSource = fs.readFileSync(path.join(ROOT, 'main/index.html'), 'utf8');
 assert(gameSource.includes('opts:{cache:"no-cache"}') && gameSource.includes('/Games/games.json'));
 assert(mainSource.includes('opts:{cache:"no-cache"}') && mainSource.includes('/Games/games.json'));
 const headerSets = {
+  '/main/': mainRoute.headers,
   '/games/': gamesRoute.headers,
   '/for/pupils/': pupilsRoute.headers,
   '/Games/games.json': manifestRoute.headers,
+  '/data/source-manifests/games.json': mirrorRoute.headers,
   '/townlife/': townRoute.headers,
 };
+function assertCacheHeader(value) {
+  assert.match(value, /(?:^|,)[ ]*(?:(?:s-maxage|max-age)=[0-9]+|no-cache|no-store)(?:[ ]*,|$)/i,
+    'Missing explicit response cache policy');
+}
+assert.throws(() => assertCacheHeader('MISSING'), /Missing explicit/);
+for (const headers of Object.values(headerSets)) assertCacheHeader(headers['Cache-Control']);
 const cache = {
-  runtimeConsumers: browser.consumers,
+  sourceRuntimeConsumers: browser.consumers,
+  publishedRuntimeFetches: published.manifestRequests,
   renderer: 'tools/stamp-data.py emits MBM_STAMP; games/index.html and main/index.html own their fetch calls',
   manifestHeaderLifetimeSeconds: maxAge(manifestRoute.headers['Cache-Control']),
   gamesHtmlHeaderLifetimeSeconds: maxAge(gamesRoute.headers['Cache-Control']),
-  effectiveManifestLifetimeSeconds: 0,
-  reason: 'Both runtime consumers call MBM_STAMP for an unstamped cross-repository URL, which supplies fetch cache:"no-cache" and forces revalidation.',
+  sourceEffectiveManifestLifetimeSeconds: 0,
+  reason: 'Both source runtime consumers call MBM_STAMP for an unstamped cross-repository URL, which supplies fetch cache:"no-cache" and forces revalidation.',
   verdict: 'CACHE HEADERS OK',
 };
 
-const routes = Object.fromEntries([gamesRoute, pupilsRoute, manifestRoute, mirrorRoute, townRoute].map(item => [item.route, {
+const routes = Object.fromEntries([gamesRoute, pupilsRoute, manifestRoute, mirrorRoute, townRoute, mainRoute].map(item => [item.route, {
   finalUrl: item.finalUrl,
   status: item.status,
   contentType: item.contentType,
@@ -319,12 +377,12 @@ const routes = Object.fromEntries([gamesRoute, pupilsRoute, manifestRoute, mirro
   bytes: item.bytes.length,
   sha256: item.sha256,
 }]));
-const report = { expectedSha, deployment, routes, headerSets, provenance, browser, cache, counts: { canonical: count, rail, gamesCards: browser.games.count, pupilCards: browser.pupils.count } };
+const report = { expectedSha, deployment, routes, headerSets, provenance, source, browser, published, cache, counts: { canonical: count, rail, gamesCards: browser.games.count, pupilCards: browser.pupils.count } };
 fs.mkdirSync(path.join(ROOT, 'artifacts/townlife'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'artifacts/townlife/live.json'), JSON.stringify(report, null, 2) + '\n');
 console.log('LIVE_JSON ' + JSON.stringify(report));
 for (const [route, headers] of Object.entries(headerSets)) console.log(`HEADERS ${route} ${JSON.stringify(headers)}`);
-console.log(`B0 — /games/ and /main/ fetch /Games/games.json at runtime; /for/pupils/ does not; owner: ${cache.renderer}`);
-console.log(`B1 — manifest header lifetime ${cache.manifestHeaderLifetimeSeconds}s; /games/ HTML ${cache.gamesHtmlHeaderLifetimeSeconds}s; effective manifest lifetime ${cache.effectiveManifestLifetimeSeconds}s (${cache.reason})`);
+console.log(`B0 — source /games/ and /main/ fetch /Games/games.json at runtime; /for/pupils/ does not; owner: ${cache.renderer}`);
+console.log(`B1 — manifest header lifetime ${cache.manifestHeaderLifetimeSeconds}s; /games/ HTML ${cache.gamesHtmlHeaderLifetimeSeconds}s; source effective manifest lifetime ${cache.sourceEffectiveManifestLifetimeSeconds}s (${cache.reason})`);
 console.log(cache.verdict);
-console.log(`PUBLICATION GREEN — deployment ${deployment.deploymentId}; Site ${expectedSha}; Games ${canonical.sha}; ${count}+${rail}=${count + rail} cards on both shelves`);
+console.log(`PUBLICATION GREEN — deployment ${deployment.deploymentId}; Site ${expectedSha}; Games ${canonical.sha}; ${count}+${rail}=${count + rail} cards on both source shelves, ${published.games} on Play`);
