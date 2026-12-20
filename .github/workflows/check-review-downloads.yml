@@ -85,12 +85,14 @@ jobs:
              async function profile(label){
               const p=await browser.newPage({viewport:{width:1280,height:800},serviceWorkers:'block'});
               p.on("pageerror",e=>errors.push(e.message));
-              const response=await p.goto(url);assert.equal(response.status(),200);
+              const response=await p.goto(url.replace('qa=1&',''));assert.equal(response.status(),200);
               assert.equal(sha(await response.body()),sha(fs.readFileSync('site/townlife/index.html')));
-              await p.waitForFunction(()=>window.MBMTownLifeQA?.ready());
+              await p.waitForFunction(()=>window.__MBM_TOWN_LIFE_READY__);
               await p.locator('#profileName').fill(label);
               await p.locator('#startBtn').click();
               await p.waitForFunction(k=>localStorage.getItem(k)!==null,key);
+              await p.goto(url);
+              await p.waitForFunction(()=>window.MBMTownLifeQA?.ready());
               return p;
              }
              const src=await profile('Test-A');
