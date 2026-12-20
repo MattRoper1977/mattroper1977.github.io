@@ -254,9 +254,9 @@ jobs:
           # Lessons 18b9e996 keeps the verified Apps b7f1a86d pair and upgrades
           # My Tools to v4.0 (250-entry hot sync journal with IndexedDB vault
           # and v4.0 desk receipt bar). All three Lessons pins advance together.
-          # Lessons #1154 at 1066cd1e includes the five reviewed Community Projects titles,
-          # My Tools, and corrected exports. The three Lessons references stay together.
-          ref: 1066cd1e1a7faa22bbd7719f50cf41d74df81bca
+          # Use the reviewed classroom release with the Planning withdrawal.
+          # All three source references advance together.
+          ref: c14e1aee53182adfa391a64748c6192df1a15a2d
           path: .sources/Lessons
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -398,6 +398,7 @@ jobs:
       # checked byte; it only stops the education homepage binding (a newer Lessons contract) from running.
       - name: Prove every registered revision route and reject planted bytes
         run: |
+          python domain-split/test_retired_planning.py --lessons .sources/Previous-Lessons
           mkdir -p audit-output/source-revisions
           python domain-split/play/check_source_revision_controls.py --lessons .sources/Lessons --output domain-split/output > audit-output/source-revisions/current.json
           python domain-split/build_publications.py --lessons .sources/Previous-Lessons --output .previous-play-output --publication games

@@ -226,8 +226,12 @@ async function suite(browser, mutation, cases = report.cases) {
     for (const [route, hrefs] of Object.entries(fixtures.preOrder.routes)) for (const href of hrefs) {
       if (seen.has(href)) continue; seen.add(href);
       const k = key(href);
-      if (twoTap.has(k)) { if (relocated[href] || retired[href]) stale.push(href); continue; }
-      if (retired[href]) continue;
+      // Match the exact pre-order href before URL normalisation. Keep private URLs out of the ledger and reports.
+      const digest = 'sha256:' + sha256(href);
+      const retirement = retired[href] || retired[digest];
+      const reference = isExternal(href) ? digest : href;
+      if (twoTap.has(k)) { if (relocated[href] || retirement) stale.push(reference); continue; }
+      if (retirement) continue;
       const lesson = lessonByHref.get(decodeURIComponent(k));
       if (lesson) {
         const slug = fixtures.relocations.lessonRows.cardOf(lesson), tier = fixtures.relocations.lessonRows.tierOf(lesson);
@@ -241,7 +245,7 @@ async function suite(browser, mutation, cases = report.cases) {
       const download = archive.download(decodeURIComponent(new URL(href, origin).pathname));
       if (download && twoTap.has(download)) { viaDownload.push(href); continue; }
       const entry = relocated[href];
-      if (!entry) { problems.push(`${href} (on ${route}) is no longer within two taps of / and is not a recorded relocation or retirement`); continue; }
+      if (!entry) { problems.push(`${reference} (on ${route}) is no longer within two taps of / and is not a recorded relocation or retirement`); continue; }
       const dest = key(entry.to);
       if (!twoTap.has(dest)) { problems.push(`${href} → ${entry.to}: the recorded destination is not within two taps of /`); continue; }
       // ve-2: a relocation goes to "a page within two taps that really lists the link". For a relocated FILE (its
@@ -349,8 +353,8 @@ async function suite(browser, mutation, cases = report.cases) {
       const external = [...new Set(anchors.filter(a => new URL(a.abs).origin !== origin).map(a => a.abs))];
       const preOrderExternal = new Set(Object.values(fixtures.preOrder.routes).flat().filter(isExternal));
       const unexpected = external.filter(u => !u.startsWith(PLAY + '/') && !u.startsWith('mailto:') && !preOrderExternal.has(u.replace(/#.*$/, '')) && !archive.isDownload(u));
-      assert.deepEqual(unexpected, [], 'Off-origin hrefs that are neither Play nor a pre-order external destination on ' + route);
-      return { sameOrigin: same.length, external };
+      assert.deepEqual(unexpected.map(sha256), [], 'Off-origin hrefs that are neither Play nor a pre-order external destination on ' + route);
+      return { sameOrigin: same.length, external: external.length };
     });
   }
 
