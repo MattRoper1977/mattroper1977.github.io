@@ -39,7 +39,7 @@ LEGACY = {
     '/Lessons/5_6 Local Choice/Trekkers_Trail_Runner (2).html': '/Lessons/Games/Trekkers_Trail_Runner_Tees_Coast.html',
 }
 SKIP = {'tools', 'reports', 'docs', 'domain-split', 'node_modules', 'supabase', 'schema'}
-PUBLIC = {'.html', '.htm', '.css', '.js', '.mjs', '.json', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.ico', '.woff', '.woff2', '.ttf', '.mp4', '.webm', '.mp3', '.wav', '.ogg', '.pdf', '.zip', '.docx', '.pptx', '.xlsx', '.csv', '.txt', '.xml', '.webmanifest', '.wasm', '.bin', '.map', '.md'}
+PUBLIC = {'.html', '.htm', '.css', '.js', '.mjs', '.json', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.ico', '.woff', '.woff2', '.ttf', '.mp4', '.webm', '.mp3', '.wav', '.ogg', '.pdf', '.zip', '.docx', '.pptx', '.xlsx', '.sb3', '.csv', '.txt', '.xml', '.webmanifest', '.wasm', '.bin', '.map', '.md'}
 # Individually reviewed historical teacher guidance, 2026-09-06. These exact
 # original documents are already linked from public hubs; other authoring
 # directories remain excluded. Hashes bind preservation, not current approval
@@ -208,6 +208,26 @@ body>.wrap>.toprail button{min-width:44px;min-height:44px}
 body>.nav{position:relative!important;inset:auto!important;flex-wrap:wrap}
 }
 """ + '</style>'
+
+def public_lesson_notes(text):
+    """Keep internal readbacks and planning citations out of the published copy."""
+    if 'Claims readback</a>' in text:
+        text = re.sub(r'<a href="\.\./\.\./_[^"]+\.md">🛡 Claims readback</a>', '', text)
+    if 'Autumn scheme of work — Textiles Weeks 5–7</a>' in text:
+        # The two teacher guides and their source pages include the same note.
+        # Keep the teaching sequence and its limits. Leave the original citation
+        # in the repository without linking to an unpublished planning export.
+        anchor = r'<a href="[^"]+\.json">[^<]*Autumn scheme of work — Textiles Weeks 5–7</a>'
+        summary = ('Week 5 explores fabrics and joins. In week 6, pupils design an item. '
+                   'In week 7, they make and evaluate it. The final lesson was written for this pack. '
+                   'The adaptations draw on the shared materials for weeks 5 and 6. '
+                   'Check the sequence against your own planning.')
+        text = re.sub(r'<li>' + anchor + r' — Read reference/[^<]+</li>',
+                      '<li><strong>Textiles, weeks 5–7.</strong> ' + summary + '</li>', text)
+        text = re.sub(r'<h2>' + anchor + r'</h2>\s*<p>Read reference/[^<]+</p>',
+                      '<h2>Textiles, weeks 5–7</h2>\n<p>' + summary + '</p>', text)
+    return text
+
 
 def with_lesson_navigation(text, relative=None):
     """Inject into the real document, never an HTML string in a print script."""
@@ -498,7 +518,7 @@ def build(output, lessons, apps=None, allow_sparse=False):
             # offline archives remain unchanged.
             if name=='lessons' and p.suffix=='.html' and (lessons/'assets/catalogue/lesson-navigation.js').is_file():
                 text=target.read_text()
-                updated=with_lesson_navigation(text, relative)
+                updated=with_lesson_navigation(public_lesson_notes(text), relative)
                 if updated != text:
                     write(dest,relative,updated);changed.append(relative)
         moved_lessons=[]
