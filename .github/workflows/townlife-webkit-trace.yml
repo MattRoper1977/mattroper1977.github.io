@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        session: [sequential, desktop]
+        session: [desktop-1, desktop-2, desktop-3]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,4 +27,4 @@ jobs:
           DEBUG: pw:browser
           SESSION: ${{ matrix.session }}
         run: |
-          node tools/townlife/trace.mjs --engines=webkit
+          node tools/townlife/trace.mjs --engines=webkit --idle-ms=180000

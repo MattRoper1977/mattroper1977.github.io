@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const SAVE_KEY = 'mbm_town_life_v10';
 const STATUS = 'Gold Master v1.0 preview — verified in Chromium, Firefox and WebKit. Physical device checks (Chromebook, phone) are still pending.';
 const VIEWPORTS = [{ width: 390, height: 844 }, { width: 1280, height: 800 }];
-if (process.env.SESSION==='desktop') VIEWPORTS.shift();
+if (process.env.SESSION.startsWith('desktop')) VIEWPORTS.shift();
 const ENGINE_ARGUMENT = process.argv.find(value => value.startsWith('--engines='));
 const ENGINES = (ENGINE_ARGUMENT ? ENGINE_ARGUMENT.slice('--engines='.length) : 'chromium,firefox,webkit').split(',').filter(Boolean);
 assert(ENGINES.length > 0 && ENGINES.every(engine => ['chromium', 'firefox', 'webkit'].includes(engine)), '--engines contains an unsupported browser');
@@ -167,7 +167,7 @@ async function waitForIdle(page) {
   page.on('crash',()=>{console.log('WEBKIT CRASH',Date.now());sample()});
   page.on('close',()=>console.log('page closed',Date.now()));
   await sample();
-  const poll=setInterval(sample,20000);
+  const poll=setInterval(sample,5000);
   try{await page.waitForTimeout(IDLE_MS)}finally{clearInterval(poll);await sample()}
   let elapsed = performance.now() - started;
   while (elapsed < IDLE_MS) {
@@ -310,6 +310,8 @@ async function sweepCombination(browser, origin, engine, viewport) {
     }
     await page.waitForFunction(({ key, value }) => JSON.parse(localStorage.getItem(key)).profile === value, { key: SAVE_KEY, value: renamed }, { timeout: 5000 });
 
+    await page.evaluate(()=>{setInterval(()=>console.info('sample '+JSON.stringify({rest:document.body.classList.contains('town-view-resting'),gameTime:window.MBMTownLifeQA.getState().time,dom:document.getElementsByTagName('*').length,canvas:document.querySelector('canvas').width})),10000)});
+    page.on('console',m=>{if(m.text().startsWith('sample '))console.log(m.text())});
     evidence.idleWallMs = await waitForIdle(page);
     assertIdleWall(evidence.idleWallMs);
     await assertHealthy(page, 'after idle');
