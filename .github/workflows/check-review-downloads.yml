@@ -51,3 +51,72 @@ jobs:
           print(matched,'of 31 public downloads match approved SHA-256 and size')
           assert matched==31
           PY
+  transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6bce44ffec1b05301d275124a5d66f8cd1930c13
+          path: site
+          persist-credentials: false
+          sparse-checkout: |
+            townlife
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+      - name: Verify transfer and reset in disposable profiles
+        env:
+          GAME_URL: http://127.0.0.1:8787/townlife/
+        run: |
+          python -m http.server 8787 -b 127.0.0.1 -d site &
+          node <<'JS'
+          const pw=require('playwright'), assert=require('node:assert/strict'), fs=require('fs'), crypto=require('crypto');
+          const url=process.env.GAME_URL+'?qa=1&splash=skip', key="mbm_town_life_v10";
+          const sha=x=>crypto.createHash("sha256").update(x).digest("hex");
+          (async()=>{
+           for(const name of ["chromium","webkit"]){
+            const browser=await pw[name].launch();
+            try {
+             const errors=[];
+             async function profile(label){
+              const p=await browser.newPage({viewport:{width:1280,height:800},serviceWorkers:'block'});
+              p.on("pageerror",e=>errors.push(e.message));
+              const response=await p.goto(url);assert.equal(response.status(),200);
+              assert.equal(sha(await response.body()),sha(fs.readFileSync('site/townlife/index.html')));
+              await p.waitForFunction(()=>window.MBMTownLifeQA?.ready());
+              await p.locator('#profileName').fill(label);
+              await p.locator('#startBtn').click();
+              await p.waitForFunction(k=>localStorage.getItem(k)!==null,key);
+              return p;
+             }
+             const src=await profile('Test-A');
+             await src.evaluate(()=>{window.MBMTownLifeQA.claimPlot(1,'modern');window.MBMTownLifeQA.teleport(1400,1420)});
+             const file=src.waitForEvent('download');
+             await src.evaluate(()=>document.getElementById('exportBtn').click());
+             const payload=fs.readFileSync(await (await file).path()), snap=JSON.parse(payload);
+             assert.equal(snap.plots[1].house,'modern');assert.equal(snap.position.x,1400);
+             const dst=await profile('Test-B');
+             const read=()=>dst.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+             const upload=buffer=>dst.locator('#importFile').setInputFiles({name:'transfer.json',mimeType:'application/json',buffer});
+             await upload(Buffer.from('{"profile":"unrelated"}'));await dst.waitForTimeout(550);assert.equal((await read()).profile,'Test-B');
+             await Promise.all([dst.waitForEvent('load'),upload(payload)]);
+             await dst.waitForFunction(()=>window.MBMTownLifeQA?.ready());
+             await dst.waitForTimeout(1100);
+             const imported=await read();
+             assert.equal(imported.profile,snap.profile);assert.deepEqual(imported.plots[1],snap.plots[1]);assert.deepEqual(imported.position,snap.position);
+             const reset=()=>dst.evaluate(()=>document.getElementById('resetBtn').click());
+             dst.once('dialog',d=>d.dismiss());await reset();assert.equal((await read()).profile,'Test-A');
+             dst.once('dialog',d=>d.accept());await Promise.all([dst.waitForEvent('load'),reset()]);
+             await dst.waitForFunction(()=>window.MBMTownLifeQA?.ready());await dst.reload();await dst.waitForFunction(()=>window.MBMTownLifeQA?.ready());
+             assert.notEqual((await read()).profile,'Test-A');assert.ok(!(await read()).plots[1]?.house);
+             assert.equal((await src.evaluate(k=>JSON.parse(localStorage.getItem(k)),key)).profile,'Test-A');
+             assert.deepEqual(errors,[]);
+             console.log(name,'PASS exact game, separate profiles, export, unrelated file refused, home and location transfer, cancel, confirmed reset, reload, original preserved');
+            } finally {await browser.close()}
+           }
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
