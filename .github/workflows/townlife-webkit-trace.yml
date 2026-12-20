@@ -1,0 +1,29 @@
+name: Town Life WebKit diagnostics
+on:
+  push:
+    branches: [review/town-life-webkit-trace-20261220]
+permissions:
+  contents: read
+jobs:
+  trace:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        session: [desktop, sequential]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+      - name: Measure the idle session using a disposable profile
+        env:
+          SESSION: ${{ matrix.session }}
+        run: |
+          node tools/townlife/trace.mjs --engines=webkit
