@@ -15,7 +15,6 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const SAVE_KEY = 'mbm_town_life_v10';
 const STATUS = 'Gold Master v1.0 preview — verified in Chromium, Firefox and WebKit. Physical device checks (Chromebook, phone) are still pending.';
 const VIEWPORTS = [{ width: 390, height: 844 }, { width: 1280, height: 800 }];
-if (process.env.SESSION.startsWith('desktop')) VIEWPORTS.shift();
 const ENGINE_ARGUMENT = process.argv.find(value => value.startsWith('--engines='));
 const ENGINES = (ENGINE_ARGUMENT ? ENGINE_ARGUMENT.slice('--engines='.length) : 'chromium,firefox,webkit').split(',').filter(Boolean);
 assert(ENGINES.length > 0 && ENGINES.every(engine => ['chromium', 'firefox', 'webkit'].includes(engine)), '--engines contains an unsupported browser');
@@ -153,22 +152,7 @@ function assertIdleWall(elapsed) {
 
 async function waitForIdle(page) {
   const started = performance.now();
-  const sample = async () => {
-    let procs = [];
-    for (const pid of fs.readdirSync('/proc').filter(p=>/^\d+$/.test(p))){
-      try {
-        let st=fs.readFileSync('/proc/'+pid+'/status','utf8');
-        let name=st.match(/^Name:\s*(.*)$/m)?.[1];
-        if (/WebKit|MiniBrowser|Playwright|WebProcess|WPE|Xvfb|webkit/i.test(name))procs.push([name,pid,st.match(/^VmRSS:\s*(\d+)/m)?.[1],st.match(/^VmHWM:\s*(\d+)/m)?.[1]]);
-      } catch {}
-    }
-    console.log('RSS',Date.now(),JSON.stringify(procs),fs.readFileSync('/proc/meminfo','utf8').match(/MemAvailable:.*$/m)?.[0]);
-  };
-  page.on('crash',()=>{console.log('WEBKIT CRASH',Date.now());sample()});
-  page.on('close',()=>console.log('page closed',Date.now()));
-  await sample();
-  const poll=setInterval(sample,5000);
-  try{await page.waitForTimeout(IDLE_MS)}finally{clearInterval(poll);await sample()}
+  await page.waitForTimeout(IDLE_MS);
   let elapsed = performance.now() - started;
   while (elapsed < IDLE_MS) {
     await delay(Math.max(1, Math.ceil(IDLE_MS - elapsed)));
@@ -310,8 +294,6 @@ async function sweepCombination(browser, origin, engine, viewport) {
     }
     await page.waitForFunction(({ key, value }) => JSON.parse(localStorage.getItem(key)).profile === value, { key: SAVE_KEY, value: renamed }, { timeout: 5000 });
 
-    await page.evaluate(()=>{setInterval(()=>console.info('sample '+JSON.stringify({rest:document.body.classList.contains('town-view-resting'),gameTime:window.MBMTownLifeQA.getState().time,dom:document.getElementsByTagName('*').length,canvas:document.querySelector('canvas').width})),10000)});
-    page.on('console',m=>{if(m.text().startsWith('sample '))console.log(m.text())});
     evidence.idleWallMs = await waitForIdle(page);
     assertIdleWall(evidence.idleWallMs);
     await assertHealthy(page, 'after idle');
@@ -413,16 +395,23 @@ try {
   const controlBrowser = await playwright.chromium.launch(launchOptions('chromium'));
   try { report.controls = await positiveControls(controlBrowser, origin); }
   finally { await controlBrowser.close(); }
+  // Each viewport has always used a separate profile. Give it a separate
+  // process too, so an earlier profile cannot leak browser state into it.
+  // Keep the same serial order, controls, interactions and full idle duration.
   for (const engine of ENGINES) {
-    const browser = await playwright[engine].launch(launchOptions(engine));
-    try {
-      report.engineVersion = report.engineVersion || {};
-      report.engineVersion[engine] = browser.version();
-      for (const viewport of VIEWPORTS) report.combinations.push(await sweepCombination(browser, origin, engine, viewport));
-    } finally {
-      await browser.close();
+    for (const viewport of VIEWPORTS) {
+      const browser = await playwright[engine].launch(launchOptions(engine));
+      try {
+        report.engineVersion = report.engineVersion || {};
+        report.engineVersion[engine] ??= browser.version();
+        assert.equal(browser.version(), report.engineVersion[engine], 'browser build changed between viewports');
+        report.combinations.push(await sweepCombination(browser, origin, engine, viewport));
+      } finally {
+        await browser.close();
+      }
     }
   }
+  assert.equal(report.combinations.length, ENGINES.length * VIEWPORTS.length, 'incomplete serial sweep');
 } finally {
   await new Promise(resolveClose => server.close(resolveClose));
 }

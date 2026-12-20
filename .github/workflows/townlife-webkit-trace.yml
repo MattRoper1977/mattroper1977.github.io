@@ -7,11 +7,7 @@ permissions:
 jobs:
   trace:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
-    strategy:
-      fail-fast: false
-      matrix:
-        session: [desktop-1, desktop-2, desktop-3]
+    timeout-minutes: 115
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,10 +17,7 @@ jobs:
           node-version: '22'
       - run: |
           npm install --no-save --no-package-lock playwright@1.56.1
-          npx playwright install --with-deps chromium webkit
+          npx playwright install --with-deps chromium firefox webkit
       - name: Measure the idle session using a disposable profile
-        env:
-          DEBUG: pw:browser
-          SESSION: ${{ matrix.session }}
         run: |
-          node tools/townlife/trace.mjs --engines=webkit --idle-ms=180000
+          node tools/townlife/trace.mjs
