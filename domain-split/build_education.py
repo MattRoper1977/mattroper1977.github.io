@@ -23,6 +23,7 @@ from primary_discovery import refresh as refresh_primary
 from usage_discovery import refresh as refresh_usage
 from shared_navigation import refresh as refresh_navigation
 from education_support import refresh as refresh_support
+from art_publication import reviewed_art_copy
 from education_policy import PLAY, MIGRATIONS, classifier, excluded_asset, filter_catalogue
 
 HERE = Path(__file__).resolve().parent
@@ -518,7 +519,8 @@ def build(output, lessons, apps=None, allow_sparse=False):
             # offline archives remain unchanged.
             if name=='lessons' and p.suffix=='.html' and (lessons/'assets/catalogue/lesson-navigation.js').is_file():
                 text=target.read_text()
-                updated=with_lesson_navigation(public_lesson_notes(text), relative)
+                public_text=reviewed_art_copy(relative, p, text) if relative.startswith("Art/") else text
+                updated=with_lesson_navigation(public_lesson_notes(public_text), relative)
                 if updated != text:
                     write(dest,relative,updated);changed.append(relative)
         moved_lessons=[]
