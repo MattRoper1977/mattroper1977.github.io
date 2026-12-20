@@ -856,7 +856,7 @@ function migrateState(raw,sourceKey){
     policeCones:raw.policeCones !== false,
     weatherEffects:raw.weatherEffects !== false,
     weatherMode:['auto','clear','rain','fog'].includes(raw.weatherMode) ? raw.weatherMode : base.weatherMode,
-    claimedPlot:Number.isFinite(Number(raw.claimedPlot)) ? Number(raw.claimedPlot) : null,
+    claimedPlot:[1,2,3,4].includes(Number(raw.claimedPlot)) ? Number(raw.claimedPlot) : null,
     mission:raw.mission && typeof raw.mission === 'object' ? deepClone(raw.mission) : null,
     cargo:raw.cargo && typeof raw.cargo === 'object' ? deepClone(raw.cargo) : null,
     bankAlarm:Boolean(raw.bankAlarm),
@@ -944,15 +944,17 @@ function normaliseProgressState(){
 normaliseProgressState();
 let saveTimer = null;
 let saveDirty = false;
+let replacementPending = false;
 
 function updateSaveBadge(text){$('saveState').textContent = text}
 function saveNow(){
+  if(replacementPending)return false;
   state.schema = SCHEMA_VERSION;
   state.version = VERSION;
   state.position = {x:player?.x ?? state.position.x,y:player?.y ?? state.position.y};
   syncPlots();
   const ok = storage.set(SAVE_KEY,JSON.stringify(state));
-  saveDirty = false;
+  saveDirty = !ok;
   updateSaveBadge(ok ? (storage.mode === 'local' ? 'LOCAL SAVE READY' : storage.mode === 'session' ? 'SESSION-ONLY SAVE' : 'VOLATILE SAVE') : 'SAVE FAILED');
   return ok;
 }
@@ -3191,11 +3193,40 @@ function render(now){
   CCTVManager.update();if(RenderBudget.frameIndex%RenderBudget.profile().miniEvery===0)renderMini();if(PulseStabiliser.active)PulseStabiliser.render();
 }
 
+// A replacement already contains its own position and plots. The normal
+// autosave reads those from the running town, so keep it out of this write.
+function replaceProgress(snapshot){
+  if(replacementPending)return;
+  if(storage.mode==='volatile'||!storage.set(SAVE_KEY,JSON.stringify(snapshot))){
+    notify('Could not replace this save. Your current game is still open.','danger');
+    return;
+  }
+  replacementPending=true;
+  clearTimeout(saveTimer);
+  saveDirty=false;
+  location.reload();
+}
+
 function applyImportedState(data){
-  if(!data||typeof data!=='object')throw new Error('The selected file is not a Town Life save object.');
-  const imported=migrateState(data,'import');
-  if(!imported.profile||!imported.plots)throw new Error('Required save fields are missing.');
-  state=imported;saveNow();location.reload();
+  // Check the file before migration fills in missing fields. Older exports
+  // can predate the schema marker, plots or saved player coordinates.
+  const record=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+  const schema=typeof data?.schema==='string'&&/^[0-9]+$/.test(data.schema)?Number(data.schema):data?.schema;
+  if(!record(data)||typeof data.profile!=='string'||!data.profile.trim()||
+     (data.product!==undefined&&(typeof data.product!=='string'||!/town[ _-]*life/i.test(data.product)))||
+     (schema!==undefined&&(!Number.isInteger(schema)||schema<1||schema>SCHEMA_VERSION))){
+    throw new Error('Choose a supported Town Life save.');
+  }
+  const hasPosition=record(data.position)&&Number.isFinite(data.position.x)&&Number.isFinite(data.position.y);
+  const hasPlots=record(data.plots);
+  const hasProgress=typeof data.role==='string'&&data.role.trim()!==''&&
+    (Number.isFinite(data.cash)||(typeof data.cash==='string'&&data.cash.trim()!==''&&Number.isFinite(Number(data.cash))));
+  const legacyTown=hasProgress||(hasPlots&&hasPosition)||
+    (hasPlots&&Object.values(data.plots).some(plot=>record(plot)&&typeof plot.house==='string'&&plot.owner===data.profile));
+  if(schema===SCHEMA_VERSION?(!hasProgress||!hasPosition||!hasPlots):!legacyTown){
+    throw new Error('Required save fields are missing.');
+  }
+  replaceProgress(migrateState(data,'import'));
 }
 function exportState(){
   saveNow();const exportData={...state,exportedAt:new Date().toISOString(),product:'Made by Matt: Town Life — Gold Master v1.0'};const blob=new Blob([JSON.stringify(exportData,null,2)],{type:'application/json'});const anchor=document.createElement('a');anchor.href=URL.createObjectURL(blob);anchor.download=`MBM_Town_Life_GOLD_v1_0_${state.profile.replace(/[^a-z0-9_-]+/gi,'_')}.json`;anchor.click();setTimeout(()=>URL.revokeObjectURL(anchor.href),1000);
@@ -3245,8 +3276,13 @@ function wireInterface(){
   $('timeToggle').onchange=event=>{state.freezeTime=event.target.checked;saveSoon()};$('cameraToggle').onchange=event=>{state.cameraEffects=event.target.checked;if(!state.cameraEffects)Camera.snapTo(car.inCar?car:player);saveSoon()};$('telemetryToggle').onchange=event=>{state.telemetry=event.target.checked;updatePowertrainHUD(car.inCar?Math.hypot(car.vx,car.vy):0);saveSoon()};$('visionToggle').onchange=event=>{state.policeCones=event.target.checked;saveSoon()};$('weatherToggle').onchange=event=>{state.weatherEffects=event.target.checked;WeatherSystem.reset();saveSoon();updateUI(true)};$('weatherSelect').onchange=event=>{state.weatherMode=event.target.value;WeatherSystem.reset();saveSoon();updateUI(true)};
   $('exportBtn').onclick=exportState;
   $('importBtn').onclick=()=>$('importFile').click();
-  $('importFile').onchange=async event=>{const file=event.target.files?.[0];if(!file)return;try{applyImportedState(JSON.parse(await file.text()))}catch(error){notify(`Import failed: ${error.message}`,'danger')}};
-  $('resetBtn').onclick=()=>{if(!confirm('Reset Town Life v1.0 progress in this browser?'))return;storage.remove(SAVE_KEY);location.reload()};$('cctvPrevBtn').onclick=()=>CCTVManager.cycle(-1);$('cctvNextBtn').onclick=()=>CCTVManager.cycle(1);$('cctvCloseBtn').onclick=()=>CCTVManager.close();$('utilityOpenCCTVBtn').onclick=()=>CCTVManager.open('property');
+  $('importFile').onchange=async event=>{const file=event.target.files?.[0];if(!file)return;event.target.value='';try{applyImportedState(JSON.parse(await file.text()))}catch(error){notify(`Import failed: ${error.message}`,'danger')}};
+  $('resetBtn').onclick=()=>{
+    if(!confirm('Reset Town Life v1.0 progress in this browser?'))return;
+    // A fresh current save prevents startup from importing a legacy save again.
+    replaceProgress(defaultState());
+  };
+  $('cctvPrevBtn').onclick=()=>CCTVManager.cycle(-1);$('cctvNextBtn').onclick=()=>CCTVManager.cycle(1);$('cctvCloseBtn').onclick=()=>CCTVManager.close();$('utilityOpenCCTVBtn').onclick=()=>CCTVManager.open('property');
 }
 
 function calculateWorldPointer(event){const world=Camera.screenToWorld(event.clientX,event.clientY);mouse.x=world.x;mouse.y=world.y}
@@ -3539,7 +3575,7 @@ body.town-view-resting .actionPad button{-webkit-backdrop-filter:none;backdrop-f
 (function(){
 'use strict';
 var GAME_ID='town-life',VERSION='6.0.0',PROFILE_KEY='mbm_v6_town_life_profile';
-var AUTHORITY_SHA='9d7b01dc322e171df064dd78c93028aa5ab39face955232fdd9526baf4266ccd';
+var AUTHORITY_SHA='c0f2e7e323cbb2ca600ebbfe3bf9071dddbad6246baef8dc4196537421311602';
 var LEGACY_KEYS=['mbm_town_life_v10','mbm_town_life_v09','mbm_town_life_v08','mbm_town_life_v07','mbm_town_life_v06','mbm_town_life_v05','mbm_town_life_v04','mbm_town_life_v03','mbm_town_life_v02','mbm_town_life_v01'];
 var migration={legacyUntouched:true,profileReady:false,sourcePresent:[]};
 function raw(key){try{return localStorage.getItem(key);}catch(e){return null;}}
