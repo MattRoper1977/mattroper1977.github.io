@@ -8,12 +8,16 @@ import re
 # music lesson number (None for the six unit lessons). The output hash applies
 # before the normal navigation and usage scripts are added.
 REVIEW = {
+    # Music lesson downloads, reviewed 20 December 2026. Each pinned pair binds
+    # the curriculum source to its accessible links and three print choices.
     'ae3feece3dbe0304f5a31e82e11566b2a5084edd3c1255e7c30233f02d5c8ad1': (
         'ca1f0751e0468f4fdbb9b704d092a177a3d80301c91ae22169b412a21d5dd217',
         '10097ac37092259b7e410e77db712691681feade799e989b1220bb62fa0004a1', 1),
     '37b9196e50647b85b104c98dedcd17d6db66d29479bdbf158743a6c1475b169f': (
         '7682e8254eff47f426f74941f1de57e258796fb6308570fcf77200a3ffc60083',
         '75711ae9e42f64ad924878aa50f537b6d3684232a7d1d95e8c0570ac756e6cf7', 2),
+    # First three unit pages. The expected public bytes repair the catalogue
+    # links and titles while preserving the lesson configuration.
     '3251a0f5eab172ed7e39d5f1235339ba6341676a3d0e3530c9f43f72f4ab3e24': (
         '737cf7f50316007cb24c5cd06830739a0fe825a59e9bfdff2b1b22ab7f7786ab',
         '85b8b8ec242d3af3f668defe4c0375022921d9e43c4340e9c9ccf9a5d53e072d', None),
@@ -23,6 +27,8 @@ REVIEW = {
     'ee1e11073bb50216a168270ee04e45d1eeaa8a81b6813ac67d711dab4236e4b3': (
         '87b4dc295212b2b065d372867dad3856c1c47e4afed066665b31dcaf858ca1d8',
         '678a60f60f93821a51e49cdd3fadfdf08fb9e9ebc53c95f7d1e7e3f710b85a4d', None),
+    # Remaining three unit pages. Each pin guards a distinct source and its
+    # reviewed public rendering before navigation is added.
     'f2f9104b93118399a9e5d551c6891b4fc1b5aa67a75775a46c4762087e9164de': (
         'a85a887d80a851942284cdf72468df1c1ba8c4fb49b96eadc551d9a3b0d383cb',
         '0da7c8193a57730d408d01aacd98e91ac804528b0913dffa13350f04e5cd8dea', None),
