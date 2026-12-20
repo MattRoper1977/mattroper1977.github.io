@@ -204,6 +204,8 @@ async function suite(browser, mutation, cases = report.cases) {
     rendered.twoTap = twoTap;
     const relocated = fixtures.relocations.relocated, retired = fixtures.relocations.retired;
     const problems = [], stale = [];
+    const renamedPacks = fixtures.relocations.renamedPacks;
+    const verifiedRenames = new Set();
     const seen = new Set();
     // UX2 B4: lesson rows left /resources/ for the subject pages, which show one pathway at a
     // time. A lesson of a non-default pathway is therefore three taps from / (tile → pathway
@@ -229,8 +231,27 @@ async function suite(browser, mutation, cases = report.cases) {
       // Match the exact pre-order href before URL normalisation. Keep private URLs out of the ledger and reports.
       const digest = 'sha256:' + sha256(href);
       const retirement = retired[href] || retired[digest];
-      const reference = isExternal(href) ? digest : href;
-      if (twoTap.has(k)) { if (relocated[href] || retirement) stale.push(reference); continue; }
+      const replacement = renamedPacks[digest];
+      const reference = isExternal(href) || replacement ? digest : href;
+      if (twoTap.has(k)) { if (relocated[href] || retirement || replacement) stale.push(reference); continue; }
+      if (replacement) {
+        // A rename must carry the same pack ID, a reachable primary link and the approved bytes.
+        const row = catalogue.find(r => r.kind === 'pack' && r.id === replacement.id);
+        const to = replacement.to;
+        const member = row?.files?.find(f => f.role === 'lesson' && f.type === 'pptx' && f.path === row.file);
+        if (retirement || relocated[href] || !member || to !== '/Lessons/' + row.file ||
+            !to.startsWith('/Lessons/Humanities/Teaching_Packs/') || !twoTap.has(key(to))) {
+          problems.push(reference + ' needs its reviewed replacement within two taps');
+          continue;
+        }
+        const served = await page.request.get(origin + key(to), { maxRedirects: 0 });
+        if (served.status() !== 200 || sha256(await served.body()) !== replacement.sha256) {
+          problems.push(reference + ' replacement bytes do not match');
+          continue;
+        }
+        verifiedRenames.add(to);
+        continue;
+      }
       if (retirement) continue;
       const lesson = lessonByHref.get(decodeURIComponent(k));
       if (lesson) {
@@ -275,6 +296,8 @@ async function suite(browser, mutation, cases = report.cases) {
         }
       }
     }
+    assert.equal(Object.keys(renamedPacks).length, 2, 'Exactly two primary pack links were reviewed');
+    assert.equal(verifiedRenames.size, 2, 'Both distinct replacements must be reachable with exact bytes');
     assert.deepEqual(problems, [], 'Pre-order hrefs lost within two taps of /: '+JSON.stringify(problems));
     assert.deepEqual(stale, [], 'Recorded relocations/retirements that are in fact still reachable (stale ledger): '+JSON.stringify(stale));
     return { oneTap: oneTap.size, twoTap: twoTap.size, expandedPages: Object.keys(expanded).length, preOrder: seen.size, lessonsViaPathwaySegment: viaSegment.length, relocatedFilesLinked: linkedRelocations.length, archivedViaDownload: viaDownload.length };
