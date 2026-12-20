@@ -114,6 +114,31 @@ def public_file(path, public_tool_files=PUBLIC_TOOL_FILES):
             and (p.suffix.lower() in PUBLIC or p.name in {'CNAME', 'LICENSE'}))
 
 
+# Keep historical sources in version control. Exclude three identical copies
+# and four internal notes from the website. Use digests to keep private paths
+# out of new code and diagnostics. Changed sources need a fresh review.
+PLANNING_SOURCE_ONLY = {
+    "2a4e33f02363a0b67440241ae9d07f694ae6df91714566b266962e69499eb115": "68b3c5831db72014aee8acb2218da49ce7d20b92b7261345251da90748f4df44",
+    "cdef3fee1c1ef7b7ad4bb672153be3a8a92538a07415b7620b966fbd92a1bfdd": "b2e4979f17db2ac9dcf2ed8eeb3461ffbdba19ad8713a40b33388132c18381ce",
+    "5981b515c76d3e730603880a0f3696af97d2401ee5b4bfb1b252ca881f5b57df": "9c2c46c4ebfb56c1ae99c7c20ee2bb73a623a3525c8f3daedf718599b7e7cfc6",
+    "a1554824cc2b37797fa3a46fb0843167c355dd217daaaa8e7a6083d0298d4f0e": "84aa743004ececee3d3e9aedc295f0afc0f686124dd1b2f2f422b38c7b282a61",
+    "1dd78af3b4fe971493362866d95304d18d78c638aab2c5c1fab054f96aa192c1": "4539c31d5d3c04b858593fd1549c70f34c57fe8ae845e748baf5507efb1ea72a",
+    "f30fffa45ae2a4edbfdb7f67c957e12a65ed68cddb991bb9f9056298f16733d6": "89826a88bcf37e85e1a4dc8b6a92101192407ae84f6d3cec6ab534b346b4d609",
+    "70133927454f87bc47c6d278c0bb93f75ce7dcdd9c265e43a18e754bcc2b87f7": "6303a0b2ec2504fb3206800e941a9f42604fd89bad6a5bf2a5c2768fc0a7b7f5"
+}
+
+
+def planning_source_only(name, relative, path, reviewed=PLANNING_SOURCE_ONLY):
+    if name != 'lessons':
+        return False
+    expected = reviewed.get(hashlib.sha256(relative.encode('utf-8')).hexdigest())
+    if expected is None:
+        return False
+    if path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+        raise ValueError('Excluded Planning source changed. Review before publication.')
+    return True
+
+
 def self_test():
     """§0.4: the allowlist admits exactly what it names, and can be seen to refuse."""
     ok = True
@@ -144,6 +169,20 @@ def self_test():
         control('um-4 (a): a listed file whose bytes differ is refused', refused())
         record(hashlib.sha256(b'archived').hexdigest(), 'https://github.com/MattRoper1977/Lessons/raw/main/')
         control('um-4 (a): a download on a moving branch is refused', refused())
+
+        sample = root / 'a.pdf'
+        rule = {hashlib.sha256(b'a.pdf').hexdigest(): hashlib.sha256(b'archived').hexdigest()}
+        control('Planning copy stays in source', planning_source_only('lessons', 'a.pdf', sample, rule))
+        control('Other repositories and paths are unaffected',
+                not planning_source_only('apps', 'a.pdf', sample, rule)
+                and not planning_source_only('lessons', 'other.pdf', sample, rule))
+        sample.write_bytes(b'changed')
+        try:
+            planning_source_only('lessons', 'a.pdf', sample, rule)
+        except ValueError as exc:
+            control('A changed copy stops the build without naming it', 'a.pdf' not in str(exc))
+        else:
+            control('A changed copy stops the build', False)
     from subject_slots import self_test as subject_slots_self_test
     control('J91: the subject-page slots pass their own self-test', subject_slots_self_test())
     print('self-test', 'PASS' if ok else 'FAIL')
@@ -372,6 +411,7 @@ def build(output, lessons, apps=None, allow_sparse=False):
                 continue
             if relative in REVIEWED_ARCHIVE_DOCUMENTS:
                 assert name == 'lessons' and hashlib.sha256(p.read_bytes()).hexdigest() == REVIEWED_ARCHIVE_DOCUMENTS[relative], 'Historical guidance changed; review before publication: '+relative
+            if planning_source_only(name, relative, p): continue
             target=dest/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,target);copied.append(relative)
             if p.suffix in {'.json', '.webmanifest'} and relative != 'data/game-storage-allowlist.json':
                 try:data=json.loads(p.read_text())
