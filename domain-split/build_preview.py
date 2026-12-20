@@ -15,6 +15,13 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 # Exact resources.json from the frozen Lessons checkout used for games proofs.
 FROZEN_GAMES_CATALOGUE_SHA256 = 'e2ba70d4b246f9e826321c45cd556f6eebabf01fdea35e170f3818d49b7acb23'
+# The independent Play capture job and live Play publisher use different,
+# immutable Lessons inputs. Neither must restore an old Planning listing.
+FROZEN_PLAY_CATALOGUES = frozenset((
+    FROZEN_GAMES_CATALOGUE_SHA256,  # 357d841f, previous publication control
+    'ca25c55d3c6ed2b594ead3901c0510b6d394c370ee4bee6110244b43a35dd324',  # e82625ea, Play discovery
+    'fca91fb12a8ae291f0a9ace237eb58674e4a2f6d9a92c879a1094913501dee94',  # f717cc8c, Play publication
+))
 EDUCATION_OVERRIDES = {
     '/Lessons/5 Intervention 10/Lesson_VIR_Intervention.html': 'teacher',
     '/Lessons/5 Intervention 10/Lesson_VIR_Pupil_App.html': 'pupil',
@@ -52,17 +59,23 @@ def current_lesson_entries(entries: list, lessons: Path) -> list:
     """Refresh lesson discovery while retaining reviewed audience decisions."""
     from urllib.parse import quote, unquote
 
+    def reference(file):
+        # Diagnostics must not disclose a withdrawn name or resource address.
+        return hashlib.sha256(file.encode('utf-8')).hexdigest()[:12]
+
     def identity(route):
         return unquote(urlparse(route).path).removesuffix('index.html').rstrip('/') or '/'
 
     catalogue = (lessons / 'resources.json').read_bytes()
     rows = json.loads(catalogue)
-    # Retire the three withdrawn teacher links in this historical input only.
+    # Retire the three withdrawn teacher links only in these exact historical inputs.
     # Even a one-byte change must go through the ordinary discovery checks.
-    if hashlib.sha256(catalogue).hexdigest() == FROZEN_GAMES_CATALOGUE_SHA256:
+    if hashlib.sha256(catalogue).hexdigest() in FROZEN_PLAY_CATALOGUES:
         retired = {row['file'] for row in rows if row.get('type') == 'teacher'
                    and row.get('file', '').startswith('https://')
                    and row['file'].endswith(('/Planning/BUILD', '/Planning/GROW', '/Planning/LAUNCH'))}
+        if len(retired) != 3 or sum(row.get('file') in retired for row in rows) != 3:
+            raise ValueError('Unexpected number of archived Planning listings')
         rows = [row for row in rows if row.get('file') not in retired]
         entries = [entry for entry in entries if entry['route'] not in retired]
     existing = {identity(e['route']): e for e in entries}
@@ -79,19 +92,19 @@ def current_lesson_entries(entries: list, lessons: Path) -> list:
             continue
         if urlparse(file).scheme:
             if file not in planning or kind != 'teacher':
-                raise ValueError('Unreviewed external lesson discovery route: ' + file)
+                raise ValueError('Unreviewed external lesson discovery route: ' + reference(file))
             if file in seen:
-                raise ValueError('Duplicate lesson discovery route: ' + file)
+                raise ValueError('Duplicate lesson discovery route: ' + reference(file))
             seen.add(file)
             result = [{**e, 'safeForPupils': False} if e['route'] == file else e for e in result]
             continue
         path = Path(file)
         if path.is_absolute() or '..' in path.parts or '\\' in file:
-            raise ValueError('Invalid lesson discovery route: ' + file)
+            raise ValueError('Invalid lesson discovery route: ' + reference(file))
         route = '/Lessons/' + quote(file, safe='/')
         key = identity(route)
         if key in seen:
-            raise ValueError('Duplicate lesson discovery route: ' + file)
+            raise ValueError('Duplicate lesson discovery route: ' + reference(file))
         seen.add(key)
         old = existing.get(key, {})
         title = row.get('title', old.get('title', path.stem))
