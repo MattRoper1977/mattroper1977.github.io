@@ -23,4 +23,5 @@ jobs:
           persist-credentials: false
           path: lessons
       - run: python -m pip install pypdf==6.17.0
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-eng
       - run: python -u domain-split/review-lessons.py

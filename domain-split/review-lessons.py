@@ -20,9 +20,22 @@ def scan(p):
         allowed = tree.get(p,[])
         if p in tree and hashlib.sha256(data).hexdigest() not in (allowed if isinstance(allowed,list) else [allowed]):
             return ext,['different_bytes']
-        text = gate.pdf_text(data) if ext=='.pdf' else gate.office_read(data)[2]
+        text = gate.pdf_text(data) if ext.endswith('.pdf') else gate.office_read(data)[2]
         flags = set()
-        if not text.strip():flags.add('no_extractable_text')
+        if not text.strip():
+            flags.add('no_extractable_text')
+            if ext.endswith('.pdf') and p in tree:
+                import subprocess, tempfile, os
+                with tempfile.TemporaryDirectory() as tmp:
+                    subprocess.run(['pdftoppm','-scale-to','1500','-gray',str(f),tmp+'/sheet'],check=True,stderr=subprocess.DEVNULL,timeout=180)
+                    pages=sorted(Path(tmp).glob('*.pgm'))
+                    if not pages: flags.add('missing_raster')
+                    for page in pages:
+                        result=subprocess.run(['tesseract',str(page),'stdout','-l','eng'],check=True,stderr=subprocess.DEVNULL,stdout=subprocess.PIPE,env=dict(os.environ,OMP_THREAD_LIMIT='1'),timeout=75)
+                        text+='\n'+result.stdout.decode('utf8','replace')
+                    flags.add('ocr_attempted')
+                    if not text.strip():flags.add('no_ocr_words')
+
         if gate.staff_hits(text,rules['staff'],capital=True):
             flags.add('staff_key_candidate')
             family = 'cover' if gate.path_findings(p,rules,'item') else 'worksheet' if p.startswith('Science/Grow/resources/GS_W') else 'other'
