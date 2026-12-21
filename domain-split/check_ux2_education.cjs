@@ -76,6 +76,7 @@
 //                           no longer follows the calendar → Term dates from the calendar
 //   home-finder-loose-week  lets "week 3" match any lesson with a 3 in its details → Lesson finder
 //   home-finder-all-or-none hides the whole finder when one hub tile is unreadable → Lesson finder
+//   home-links-my-tools     puts the owner's class tool back in the finder's shortcuts → My tools is not linked
 //   drop-pupil-spring-card  points the pupils' Spring 1 card away from /spring-1/ → Pupils' route to Spring 1
 //
 // env: MBM_EDUCATION_ORIGIN (default http://127.0.0.1:4173), MBM_DISCOVERY_SITE (repo root),
@@ -171,6 +172,8 @@ const MUTATIONS = {
   // Ruling 21 Dec (22:10): the finder's week words and its one-bad-tile behaviour.
   'home-finder-loose-week': { target: 'Lesson finder', route: '/assets/home.js', contentType: 'text/javascript; charset=utf-8', apply: js => js.replace('(!asked || b.week===asked[1]) &&', '').replace("const q = asked ? typed.replace(asked[0],' ').replace(/ +/g,' ').trim() : typed;", 'const q = typed;') },
   'home-finder-all-or-none': { target: 'Lesson finder', route: '/assets/home.js', contentType: 'text/javascript; charset=utf-8', apply: js => js.replace("'/index.html') continue;", "'/index.html') return;") },
+  // Owner, 21 Dec 22:41: My tools is for him only, so no public page links it.
+  'home-links-my-tools': { target: 'My tools is not linked', route: '/assets/home.js', contentType: 'text/javascript; charset=utf-8', apply: js => js.replace('<a href="/resources/#rxSearch">Print packs</a>', '<a href="/resources/#rxSearch">Print packs</a><a href="/Lessons/kits/class_tools/My_tools.html">My Tools</a>') },
   // Ruling 21 Dec (evening (3)): the pupils' static Spring 1 card stops linking the boards.
   'drop-pupil-spring-card': { target: "Pupils' route to Spring 1", route: '/for/pupils/', apply: html => html.replace('<a class="fd-shortcut" href="/spring-1/">', '<a class="fd-shortcut" href="/spring-1-retired/">') },
   'drop-spring-board-links': { target: 'Spring 1 boards beside the hub search', route: '/assets/shared-navigation.js', contentType: 'text/javascript; charset=utf-8', apply: js => js.replace('&& /^\\/spring-1\\/[A-Z0-9_]+\\/$/.test(item.route)', '&& /^\\/spring-1-retired\\/$/.test(item.route)') },
@@ -891,6 +894,22 @@ async function suite(browser, mutation, cases = report.cases) {
       assert.equal(await count(''), tiles.length - 1, 'One unreadable tile leaves the rest');
       return { boards: tiles.length };
     } finally { await finder.close(); }
+  });
+
+  // Owner, 21 Dec 22:41: My tools is for him only. The main public pages carry no link to it, scripts included.
+  await check('My tools is not linked', async () => {
+    const open = await context.newPage(); open.setDefaultTimeout(20000);
+    const routes = ['/', '/main/', '/tools/', '/teach/', '/resources/', '/for/teachers/', '/for/pupils/', '/Lessons/', '/spring-1/'];
+    try {
+      for (const route of routes) {
+        await open.goto(origin + route);
+        if (route === '/' || route === '/main/') await open.locator('#board-picker .fb-cards a').first().waitFor();
+        await settle(open);
+        const links = await open.locator('a[href*="My_tools" i]').evaluateAll(es => es.map(e => e.getAttribute('href')));
+        assert.deepEqual(links, [], route + ' links My tools');
+      }
+    } finally { await open.close(); }
+    return { routes: routes.length };
   });
 
   // Ruling 21 Dec (evening (3)): pupil search leaves out the Spring 1 boards, so /for/pupils/ carries one
