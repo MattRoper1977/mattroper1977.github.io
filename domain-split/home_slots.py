@@ -931,21 +931,39 @@ def self_test(lessons_root=None):
             control('real: every lesson file exists and its badge links /Lessons/<file>',
                     all(c['lessonExists'] and c['lessonHref'] == '/Lessons/' + quote(c['file'], safe=URI_SAFE) for c in fl['cards']))
             real_badges = [len(c['badges']) for c in fl['cards']]
-            control('real: badges per card (9 or 13)', len(real_badges) == 3 and all(b in (9, 13) for b in real_badges), str(real_badges))
-            control('real: the regenerated badge lists match each card\'s 8- or 12-member pack (ext, label and order; slot values blanked)',
+            # Ruling 21 Dec 2026 (e): the flagship packs grew (two more tier packs, a classroom page),
+            # so the badge test no longer pins two exact pack shapes. It pins what must hold for
+            # any pack: every member is a badge, in file order; the five core members are there;
+            # every label is a known pack member (a stray file in the folder would show on the
+            # front page); and no card absorbs a sibling lesson's files (the prefix trap: a code
+            # with no lesson suffix matches every P1/P2 file in the folder).
+            core = {('DOCX', 'Editable Pack'), ('PDF', 'Knowledge Organiser'), ('PDF', 'Pupil Resources'),
+                    ('PDF', 'TA Brief'), ('PDF', 'Word Page')}
+            known = core | {('PPTX', 'Editable Slides'), ('PPTX', 'Slides'), ('PDF', 'Staff Answers'),
+                            ('DOCX', 'Teacher Notes'), ('PDF', 'Teacher Notes'),
+                            ('DOCX', 'Teacher and Cover Plan'), ('PDF', 'Teacher and Cover Plan'),
+                            ('HTML', 'Classroom')} | {('PDF', 'Tier Pack ' + t) for t in
+                                                      ('Standard', 'Stretch', 'Supported', 'Aspire', 'Independent')}
+            def on_disk(c):
+                folder = (lessons_root / c['file']).parent
+                return [derive(m, c['code']) for m in pack_members(folder, Path(c['file']).name)]
+            control('real: badges per card = the lesson + every pack member, 6 to 16 in all',
+                    len(real_badges) == 3 and all(6 <= b <= 16 and b == 1 + len(c['members'])
+                                                  for b, c in zip(real_badges, fl['cards'])), str(real_badges))
+            control('real: the regenerated badge lists match each card\'s pack (ext, label and order; slot values blanked)',
                     [neutral(m.group(3)).splitlines()[1:] for m in PACK_LIST.finditer(real_page)]
                     == [neutral('\n'.join(pack_list(m, real).splitlines()[1:-1]) + '\n').splitlines()[1:] for m in PACK_LIST.finditer(template)]
-                    and all(c['badges'][1:] in (
-                        [('DOCX', 'Editable Pack'), ('PPTX', 'Editable Slides'), ('PDF', 'Knowledge Organiser'), ('PDF', 'Pupil Resources'),
-                         ('PDF', 'TA Brief'), ('DOCX', 'Teacher Notes'), ('PDF', 'Teacher Notes'), ('PDF', 'Word Page')],
-                        [('DOCX', 'Editable Pack'), ('PDF', 'Knowledge Organiser'), ('PDF', 'Pupil Resources'), ('PPTX', 'Slides'),
-                         ('PDF', 'Staff Answers'), ('PDF', 'TA Brief'), ('DOCX', 'Teacher and Cover Plan'), ('PDF', 'Teacher and Cover Plan'),
-                         ('PDF', 'Tier Pack Standard'), ('PDF', 'Tier Pack Stretch'), ('PDF', 'Tier Pack Supported'), ('PDF', 'Word Page')],
-                    ) for c in fl['cards']))
+                    and all(c['badges'][1:] == on_disk(c) for c in fl['cards']))
+            control('real: every pack holds the five core members and only known pack members',
+                    all(core <= set(c['badges'][1:]) and set(c['badges'][1:]) <= known for c in fl['cards']),
+                    '; '.join(sorted({lab for c in fl['cards'] for _, lab in c['badges'][1:]} - {lab for _, lab in known}))[:120])
+            control('real: no card holds another lesson\'s files',
+                    all(not re.match(r'(?:[LP]\d|W\d)', lab) for c in fl['cards'] for _, lab in c['badges'][1:]))
             real_links = re.findall(r'packMembers\.\d+\.sizeLabel" href="([^"]+)" title="([^"]+)"', real_page)
             exists = [(lessons_root / unquote(h[len('/Lessons/'):])).is_file() for h, _ in real_links]
             control('real: the pack links resolve to files in the tree, each titled with its size',
-                    len(real_links) == sum(b - 1 for b in real_badges) and len(real_links) in (24, 32, 36) and all(exists),
+                    len(real_links) == sum(b - 1 for b in real_badges) and all(exists)
+                    and all(re.fullmatch(r'\d+(?:\.\d)? (?:KB|MB)', t) for _, t in real_links),
                     f'{sum(exists)}/{len(real_links)}')
             real_splits = re.findall(r'data-slot="subjects\.hubs\.\d\.pathwaySplit">([^<]*)<', real_page)
             control('real: four pathway lines from the hub counts', len(real_splits) == 4 and all(real_splits), ' | '.join(real_splits[:1]))
@@ -974,7 +992,11 @@ def self_test(lessons_root=None):
                 control('real plant: lesson files absent -> each lesson badge links the subject hub (vb-3 (a))',
                         [c['lessonHref'] for c in bare['flagship']['cards']] == [bare['flagship']['route']] * 3
                         and bind(template, bare).count('href="' + bare['flagship']['route'] + '"') >= 6)
-                keep = [r for r in rows if r.get('file') not in {c['file'] for c in fl['cards']}]
+                # A2-LIST weeks hold L2/L3 (P2) rows beside each flagship lesson, in the same week
+                # folder; removing only the three chosen rows promotes those, so the plant removes
+                # every registry row of the flagship week folders.
+                week_dirs = {c['file'].rsplit('/', 1)[0] + '/' for c in fl['cards']}
+                keep = [r for r in rows if not any(str(r.get('file') or '').startswith(d) for d in week_dirs)]
                 (plant / 'resources.json').write_text(json.dumps(keep), encoding='utf-8')
                 # A2-LIST (Lessons #828, 2026-11-08): the fallback week (Humanities/RE Autumn 2 Week 1)
                 # resolves today, so removing the flagship rows binds the fallback rather than refusing.
