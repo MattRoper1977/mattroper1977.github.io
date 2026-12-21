@@ -517,28 +517,131 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
 </style>
 
 <style id="mbm-public">#nsTopBtn,#packsTopBtn,#playbookBtn{display:none!important}#allLessons,.topbar a.pdfLink{color:inherit;text-decoration:none}.topbar a.pdfLink{display:inline-flex;align-items:center}</style>
-</head>
+<style>/* The first minute is part of Arrival. */
+.mstart,.mtools{background:#ffe09a;color:#162936;border:1px solid #ffe09a;border-radius:9px;min-height:36px;padding:6px 13px;font:700 15px/1.25 system-ui;cursor:pointer;white-space:nowrap}
+.mtools{display:none;background:#294652;border-color:#74909d;color:white}
+body:has(#minute[open]){overflow:hidden!important}
+#minute{--qm:#075d54;--qd:#102f3d;--ql:#dff0e7;--qs:#b2c8c4;box-sizing:border-box;position:fixed;inset:0;width:min(1120px,96vw);height:fit-content;max-height:94vh;max-height:94dvh;margin:auto;border:none;border-radius:24px;padding:0;background:var(--paper,#fffefa);color:var(--qd);font:500 clamp(17px,1.34vw,24px)/1.4 system-ui,sans-serif;text-align:left;box-shadow:0 22px 68px #00141f55;overflow:auto;overscroll-behavior:contain}
+#minute::backdrop{background:rgb(9 32 43 / .86)}
+#minute *{box-sizing:border-box}
+#minute [hidden]{display:none!important}
+#minute p,#minute h2{margin:0;text-transform:none;max-width:none;color:inherit}
+#minute button,.mstart,.mtools{touch-action:manipulation}
+#minute button{cursor:pointer;font:inherit;font-weight:700;line-height:1.27;text-transform:none;letter-spacing:normal;white-space:normal;border:1.5px solid var(--qs);padding:.7em 1em;border-radius:13px;color:var(--qd);background:var(--paper,#fffefa);box-shadow:none;min-height:46px;text-align:left}
+#minute button:hover{border-color:var(--qm);box-shadow:inset 0 0 0 1px var(--qm)}
+#minute button:focus-visible,header.topbar .mstart:focus-visible,header.topbar .mtools:focus-visible{outline:4px solid #de7b24;outline-offset:3px}
+#minute .mqback{position:sticky;top:0;z-index:3;padding:.72em 1.45em;display:flex;align-items:center;gap:1em;background:#112f3c;color:white;justify-content:space-between}
+#minute .mqback strong{font-size:.9em;display:flex;align-items:center;gap:.65em;min-width:0}
+#minute .mqback small{color:#ffdf98;white-space:nowrap;font-size:.92em;letter-spacing:.08em;text-transform:uppercase}
+#minute .mqback span{font-size:1em;font-weight:550;border-left:1px solid #98b2af;padding-left:.78em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#minute .mqback button{min-width:max-content;background:#214954;color:white;border-color:#769196;font-size:.91em;min-height:42px}
+#minute .mqbody{display:grid;grid-template-columns:30% 1fr}
+#minute .mqleft{display:flex;flex-direction:column;align-items:start;justify-content:center;background:var(--ql);padding:1.3em 1.5em;gap:.68em}
+#minute .mqleft>svg{width:100%;height:auto;max-height:230px;align-self:center}
+#minute .mqleft strong{font-size:1.1em;font-weight:800;line-height:1.18}
+#minute .mqleft p{font-size:.96em;line-height:1.42}
+#minute .mqleft small{font-size:.74em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--qm)}
+#minute .mqwork{padding:clamp(17px,2.5vw,37px);display:flex;min-width:0;flex-direction:column;align-items:stretch;gap:1.05em;justify-content:center}
+#minute .mqkind{font-size:.78em;letter-spacing:.12em;font-weight:800;text-transform:uppercase;color:var(--qm)}
+#minute h2{font-size:clamp(25px,2.35vw,39px);line-height:1.2;letter-spacing:-.028em;font-weight:760}
+#minute .mqoptions{display:flex;gap:.55em;flex-direction:column}
+#minute .mqoption{display:flex;align-items:center;gap:.76em;flex:1 1 auto;min-width:0;font-size:1.1em;padding:.56em .78em}
+#minute .mqletter{flex:0 0 1.88em;display:inline-grid;place-items:center;margin:0;height:1.88em;background:#e6efef;border-radius:9px;color:#143e49;font-weight:800;font-size:.9em}
+#minute .mqoption[aria-pressed=true]{background:#e6f3ec;color:#123d39;border-color:#107566;box-shadow:inset 0 0 0 1px #107566}
+#minute .mqoption[aria-pressed=true] .mqletter{background:#0c6057;color:white}
+#minute .mqhint,#minute .mqfeed{border-left:4px solid #128070;border-radius:4px 12px 12px 4px;padding:.65em .9em;background:#e4f3ef;line-height:1.4}
+#minute .mqhint,#minute .mqfeed[data-ask=yes]{border-color:#c07712;background:#fff3d8}
+#minute .mqstep{display:flex;align-items:baseline;gap:.7em;font-size:1.12em;padding:.7em .88em;border:1px solid #bacdc8;border-radius:14px;font-weight:600}
+#minute .mqcontrols{display:flex;align-items:center;gap:.45em;flex-wrap:wrap}
+#minute .mqcontrols button{font-size:.9em;padding:.68em .9em}
+#minute button.mqnext{background:var(--qm);color:#fff;border-color:var(--qm);margin-left:auto}
+#minute .mqcontrols button[aria-expanded=true]{color:#654315;background:#fff3d8;border-color:#c07712}
+#minute .mqcontrols button:disabled{opacity:.55;cursor:default}
+#minute .mqback button:hover{background:#345c66}
+#minute .mqcontrols .mqnext:hover{background:#16483f}
+#minute .mqcolour{width:2.3em;height:1.4em;flex-shrink:0;border-radius:6px;border:1px solid #132e3873;margin-left:auto}
+@media(min-width:1650px){#minute{width:min(1450px,93vw)}}
+@media(max-width:850px){
+#minute{width:96vw;max-height:96dvh;border-radius:17px;font-size:16px}
+#minute .mqback{padding:.7em .9em;gap:.6em}
+#minute .mqback strong{font-size:.8em}
+#minute .mqback span{display:none}
+#minute .mqback button{min-height:42px;font-size:.92em}
+#minute .mqbody{grid-template-columns:1fr}
+#minute .mqleft{display:grid;grid-template-columns:80px minmax(0,1fr);align-content:center;justify-content:start;padding:.6em 1em;column-gap:.95em;row-gap:.1em}
+#minute .mqleft>svg{grid-row:1/4;width:80px;max-height:80px}
+#minute .mqleft p{font-size:.88em}
+#minute .mqleft strong{font-size:1em}
+#minute .mqleft small{font-size:.68em}
+#minute .mqwork{gap:.78em}
+#minute .mqoption,#minute .mqstep{font-size:1.025em}
+#minute .mqcontrols button{font-size:.9em}
+}
+@media(max-width:760px){
+header.topbar .mtools{display:inline-flex;align-items:center;min-height:40px}
+header.topbar .top-tools.mcollapsed{display:none!important}
+header.topbar .mstart{margin-left:auto;min-height:40px}
+header.topbar .brand{display:none}
+header.topbar{gap:6px}
+header.topbar .ttl-wrap{order:3}
+header.topbar .top-tools{order:4}
+header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:14px;padding:6px 8px}
+}
+@media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
+@media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
   <a href="../index.html" id="allLessons">← All lessons</a>
   <span class="brand">Made by Matt</span>
   <div class="ttl-wrap">
-    <span class="ttl">Types of Fossils and a Collector&#x27;s Scientific Records</span>
+    <span class="ttl">Types of Fossils and a Collector's Scientific Records</span>
     <span class="meta">Science · BASE · Spring 1 · Week 1</span>
   </div>
-  <div class="top-tools">
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
+  <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Temporary typing pad visible on this screen">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
-    <button id="packsTopBtn" class="tbtn accent-btn" title="Choose a task card, adjust its layout and print">Print cards</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <button id="playbookBtn" class="tbtn" title="40-min plan, Prompt Ladder, Adaptive Playbook &amp; Run Sheet">Staff guide</button>
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Staff sheet: who gets which card, question chain, answers">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -575,10 +678,10 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
     <button><span>7 · Check</span><small>33–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
-<div id="goalline"><b>Goal</b>Distinguish body and trace fossils from mould and cast preservation forms accurately, and use field evidence to explain the collector&#x27;s scientific work.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>Distinguish body and trace fossils from mould and cast preservation forms accurately, and use field evidence to explain the collector&#x27;s scientific work.</span></label><label><input type="checkbox" data-sc="1"><span>I fixed three errors and used clues for four labels.</span></label><label><input type="checkbox" data-sc="2"><span>My caption uses a record to show what the finder did.</span></label></div></div>
+<div id="goalline"><b>Goal</b>Distinguish body and trace fossils from mould and cast preservation forms accurately, and use field evidence to explain the collector's scientific work.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>I fixed three errors and used clues for four labels.</span></label><label><input type="checkbox" data-sc="2"><span>My caption uses a record to show what the finder did.</span></label></div></div>
 <div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board">
   <span class="rr-tag">Board Rule</span>
   <div class="rr-steps"><span class="rr-step" data-rstep="0">Read the source </span> → <span class="rr-step" data-rstep="1"> Use the evidence </span> → <span class="rr-step" data-rstep="2"> Check your work</span></div>
@@ -586,135 +689,24 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
 
 <main class="deck">
 
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive: Types of Fossils and a Collector&#x27;s Scientific Records</h1>
-      <span class="pill">0–5 min · silent · on your own</span>
-      <span class="pill muted">📄 Card side 1</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">◆ Clues &amp; bridge</button>
-      <button class="mini-btn gold" id="arrPlusBtn">★+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all (4 min)</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Calm start:</b> Science briefing: today we audit a draft leaflet, classify four unclassified specimens from raw observations, and use field evidence to write a caption about the collector.</span>
-    <span class="pill ok">Checked science · volunteers only</span>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Coastal Field Archive · Draft Leaflet &amp; Unclassified S1–S4</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Draft museum fossil leaflet, four unclassified specimens, and the collector's evidence slip"><rect width="640" height="310" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#2b4c7e"/><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">COASTAL FIELD ARCHIVE · DRAFT LEAFLET &amp; UNCLASSIFIED S1–S4</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Read the verified cards calmly before answering</text><rect x="20" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#8c5812" stroke-width="2"/><rect x="20" y="62" width="192" height="26" rx="10" fill="#8c5812"/><text x="116" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">DRAFT LEAFLET TO AUDIT</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">1. &#x27;Jurassic fossils here</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">formed in 100 years.&#x27;</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">2. &#x27;Footprints are not fossils</text><text x="30" y="171" font-size="9.5" font-weight="700" fill="#16222d">because they have no bones.&#x27;</text><text x="30" y="192" font-size="9.5" font-weight="700" fill="#16222d">3. &#x27;A cast is a hollow dent;</text><text x="30" y="213" font-size="9.5" font-weight="700" fill="#16222d">a mould is filled solid.&#x27;</text><text x="30" y="234" font-size="9.5" font-weight="700" fill="#16222d">4. &#x27;The collector was just a</text><text x="30" y="255" font-size="9.5" font-weight="700" fill="#16222d">beach souvenir seller.&#x27;</text><rect x="224" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#2b4c7e" stroke-width="2"/><rect x="224" y="62" width="192" height="26" rx="10" fill="#2b4c7e"/><text x="320" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">UNCLASSIFIED SPECIMENS (S1–S4)</text><text x="234" y="108" font-size="9.5" font-weight="700" fill="#16222d">S1: Mineralised marine reptile</text><text x="234" y="129" font-size="9.5" font-weight="700" fill="#16222d">vertebra (hard bone shape).</text><text x="234" y="150" font-size="9.5" font-weight="700" fill="#16222d">S2: Empty shell-shaped hollow</text><text x="234" y="171" font-size="9.5" font-weight="700" fill="#16222d">pressed into grey mudstone.</text><text x="234" y="192" font-size="9.5" font-weight="700" fill="#16222d">S3: Hardened mineral fill</text><text x="234" y="213" font-size="9.5" font-weight="700" fill="#16222d">matching a dissolved shell.</text><text x="234" y="234" font-size="9.5" font-weight="700" fill="#16222d">S4: Line of three-toed prints</text><text x="234" y="255" font-size="9.5" font-weight="700" fill="#16222d">across rippled siltstone.</text><rect x="428" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#243b55" stroke-width="2"/><rect x="428" y="62" width="192" height="26" rx="10" fill="#243b55"/><text x="524" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">COLLECTOR’S EVIDENCE SLIP</text><text x="438" y="108" font-size="9.5" font-weight="700" fill="#16222d">Summary of coastal</text><text x="438" y="129" font-size="9.5" font-weight="700" fill="#16222d">evidence (1799–1847): measured</text><text x="438" y="150" font-size="9.5" font-weight="700" fill="#16222d">anatomical drawings of finds,</text><text x="438" y="171" font-size="9.5" font-weight="700" fill="#16222d">recorded plesiosaur &amp; ichthyosaur</text><text x="438" y="192" font-size="9.5" font-weight="700" fill="#16222d">excavations, coprolite notes;</text><text x="438" y="213" font-size="9.5" font-weight="700" fill="#16222d">barred from 1800s societies.</text><text x="438" y="234" font-size="9.5" font-weight="700" fill="#16222d">Task: audit, fill blank grid,</text><text x="438" y="255" font-size="9.5" font-weight="700" fill="#16222d">back the caption with facts.</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"/><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Draft leaflet and unclassified observations only · Keep fixes, grid, and caption blank until My task.</text></g></svg></div>
-        <div class="canvas-bar"><span>Inspect the cards calmly before trying the three recalls.</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top">
-            <h3>Missed last lesson? Use your short-sequence card</h3>
-            <button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button>
-          </div>
-          <ul><li>Ask an adult for your short-sequence card.</li></ul>
-          <div class="cc-foot">Your short-sequence card builds today’s key skill step by step before joining the main card.</div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Sit down and open your book (or use Type pad).</li><li class="dim">Answer the 3 recall questions on your own using your card.</li><li class="dim">Try the Lead-in. Missed last lesson? Ask for your short-sequence card.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">What is the difference between what a body fossil represents and what a trace fossil represents?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Separate activity from body parts.</div><div class="ans">✓ Body fossils preserve an organism or part of it; trace fossils record ancient activity such as footprints, trails, or burrows.</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">How does a hollow mould fossil differ from a solid cast fossil?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Separate hollow impression from fill.</div><div class="ans">✓ A mould is a hollow impression; a cast can form when sediment or minerals fill that hollow and harden.</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">Why were the collector&#x27;s anatomical drawings and recorded coastal finds valuable to science?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Cite verifiable field records.</div><div class="ans">✓ Her measured drawings, excavations, and recorded coastal finds gave other geologists verifiable anatomical and geological evidence.</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">Why are careful anatomical drawings and rock-layer records just as valuable to palaeontology as uncovering bones?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Word prompts / bridge:</b> Think about what happens to fragile context once rock is disturbed.</div><div class="ans">✓ Drawings and rock-layer notes preserve how fragile parts joined and which ancient bed they came from before erosion or removal breaks context.</div></div>
-      <div class="book-frame"><b>✎ In your book (frame only)</b>Measured drawings and rock-layer records are vital because they preserve ___ and ___ for other scientists to verify.</div>
-      <div class="stretch-box" id="arrPlusBox"><b>★+ Next Step+ early-finisher challenge:</b> Why is a hardened sandstone cast of a dinosaur footprint still classified as a trace fossil?</div>
-      <div class="late-tip">↪ <b>Arrived late?</b> Ask an adult for your short-sequence card.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter: Put in Order · Four Drawings of Mould-and-Cast Formation</h1>
-      <span class="pill">5–8 min · on your own · write then show</span>
-      <span class="pill gold">Put in Order</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare all 3</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Why this matters:</b> Examine four sequence drawings (W, X, Y, Z) showing a buried shell forming a hollow impression and later a hardened fill, and place them in order.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Four Sequence Drawings (Unordered W, X, Y, Z)</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four unordered drawings showing shell burial, hollow impression, solid fill, and erosion"><rect width="640" height="310" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#2b4c7e"/><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">FOUR SEQUENCE DRAWINGS (UNORDERED W, X, Y, Z)</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Examine four sequence drawings (W, X, Y, Z) showing a buried shell forming a hollow impression </text><rect x="20" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#2b4c7e" stroke-width="2"/><rect x="20" y="62" width="192" height="26" rx="10" fill="#2b4c7e"/><text x="116" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">DRAWING W</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">Sediment or minerals fill</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">the empty hollow solid</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">and harden inside rock.</text><rect x="224" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#243b55" stroke-width="2"/><rect x="224" y="62" width="192" height="26" rx="10" fill="#243b55"/><text x="320" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">DRAWING X</text><text x="234" y="108" font-size="9.5" font-weight="700" fill="#16222d">Original shell dissolves</text><text x="234" y="129" font-size="9.5" font-weight="700" fill="#16222d">inside the rock, leaving</text><text x="234" y="150" font-size="9.5" font-weight="700" fill="#16222d">a hollow impression.</text><rect x="428" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#8c5812" stroke-width="2"/><rect x="428" y="62" width="192" height="26" rx="10" fill="#8c5812"/><text x="524" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">DRAWINGS Y &amp; Z</text><text x="438" y="108" font-size="9.5" font-weight="700" fill="#16222d">Y: Shell sits buried inside</text><text x="438" y="129" font-size="9.5" font-weight="700" fill="#16222d">sediment that cements.</text><text x="438" y="150" font-size="9.5" font-weight="700" fill="#16222d">Z: Cliff erosion exposes</text><text x="438" y="171" font-size="9.5" font-weight="700" fill="#16222d">the hardened fill.</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"/><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Follow what changes from one drawing to the next before choosing A, B or C.</text></g></svg></div>
-      <div class="canvas-bar"><span>Read every detail on the cards before choosing A, B or C.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">Know first · method terms on screen</h3></div>
-        <ul><li><b>Body &amp; Trace:</b> Body = organism or part of it; Trace = preserved activity (footprint, trail, burrow).</li><li><b>Mould &amp; Cast:</b> Mould = hollow impression; Cast = sediment or minerals filling that hollow and hardening.</li><li><b>Observation:</b> A direct visible feature on a specimen (such as hollow ribs, mineral infill, or layered shell).</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the case and all three options silently.</li><li class="dim">On your own: write A, B or C and your deciding reason in your book.</li><li class="dim">Show your letter (or pass) when asked — then compare all 3.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Put drawings W (hollow filled solid), X (shell dissolves leaving hollow), Y (shell buried in cementing sediment), and Z (erosion exposes fill) in exact order.</p>
-      <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="1" data-idx="0"><div><b>A</b> Y -&gt; X -&gt; W -&gt; Z <span class="wd-trap">Exact sequence.</span></div><div class="opt-why">✓ A shell must sit buried in sediment first (Y), dissolve to leave a hollow impression (X), fill and harden (W), and later be exposed (Z).</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>B</b> W -&gt; Y -&gt; X -&gt; Z <span class="wd-trap">Fill too early.</span></div><div class="opt-why">✗ A hollow cannot fill and harden before the buried shell dissolves.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C</b> Y -&gt; W -&gt; Z -&gt; X <span class="wd-trap">Dissolved last.</span></div><div class="opt-why">✗ Dissolution must leave the hollow cavity BEFORE sediment or minerals can fill it.</div></button></div>
-      <div class="tally-bar noprint">
-        <b>Silent tally:</b>
-
-
-
-
-      </div>
-      <div class="book-frame">
-        <b>✎ In your book (frames only — use your card)</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">◆ Frame A</button>
-          <button data-tier="ind">▲ Frame B</button>
-          <button data-tier="asp">★ Frame C</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">Which drawing needs a shell already in the sediment? Follow what changes between the drawings, then choose A, B, or C.</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>Choose the matching order (A, B, or C) and explain why Drawing X must come before Drawing W.</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Select the correct order and explain how a filled replica differs from preserved original shell material.</div>
-      </div>
-      <div class="late-tip">↪ <b>Just arrived?</b> Write the title, pick A, B or C on your own, and circle the deciding word.</div>
-
-    </div>
-  </div>
-</section>
-
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do: Model Two-Dimension Classification &amp; Field Evidence (4 steps)</h1>
       <span class="pill">8–13 min · teacher models → fade to you</span>
-      <span class="pill muted">📄 Card side 1 · pens down first</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal step boxes</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
   <div class="bridge-bar">
-    <span><b>Faded model:</b> Watch how we separate body/trace from mould/cast and check field-recording standards on a separate bench so Specimens S1–S4 and the caption about the collector stay open for My task.</span>
+    <span><b>Teacher model ·</b> Watch how we separate body/trace from mould/cast and check field-recording standards on a separate bench so Specimens S1–S4 and the caption about the collector stay open for My task.</span>
   </div>
   <div class="grid2">
     <div class="card">
@@ -722,161 +714,26 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
         <h2 id="idoVisTitle">1 · Two Dimensions</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Body trace mould and cast two dimensions card"><rect width="640" height="310" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#2b4c7e"/><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">STEP 1 · WORKED BENCH (TWO DIMENSIONS)</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Body/Trace = what it represents · Mould/Cast = preservation form</text><rect x="20" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#2b4c7e" stroke-width="2"/><rect x="20" y="62" width="294" height="26" rx="10" fill="#2b4c7e"/><text x="167" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">WHAT IT REPRESENTS</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">Body: organism or part of it.</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">Trace: preserved activity</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">(burrow, trail, footprint).</text><rect x="326" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#243b55" stroke-width="2"/><rect x="326" y="62" width="294" height="26" rx="10" fill="#243b55"/><text x="473" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">PRESERVATION FORM</text><text x="336" y="108" font-size="9.5" font-weight="700" fill="#16222d">Mould: hollow impression.</text><text x="336" y="129" font-size="9.5" font-weight="700" fill="#16222d">Cast: sediment/minerals fill</text><text x="336" y="150" font-size="9.5" font-weight="700" fill="#16222d">hollow &amp; harden (can be trace!).</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"/><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Worked bench keeps Specimens 1–4 and the draft leaflet open for My task.</text></g></svg></div>
-      <div class="canvas-bar"><span id="idoVisCap">Inputs only: shark tooth, bivalve hollow/fill, and worm burrow (tap Reveal).</span></div>
-      <div class="analogy-box" id="idoAnalogy"><b>📖 Everyday analogy:</b> Two separate questions: &#x27;Was it a part or a footprint?&#x27; (body vs trace) and &#x27;Is it a hollow dent or a filled replica?&#x27; (mould vs cast).</div>
+      <div class="stage-canvas" id="idoSvg"><svg viewbox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Body trace mould and cast two dimensions card"><rect width="640" height="310" fill="#f7f5ef"></rect><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#2b4c7e"></rect><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">STEP 1 · WORKED BENCH (TWO DIMENSIONS)</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Body/Trace = what it represents · Mould/Cast = preservation form</text><rect x="20" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#2b4c7e" stroke-width="2"></rect><rect x="20" y="62" width="294" height="26" rx="10" fill="#2b4c7e"></rect><text x="167" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">WHAT IT REPRESENTS</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">Body: organism or part of it.</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">Trace: preserved activity</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">(burrow, trail, footprint).</text><rect x="326" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#243b55" stroke-width="2"></rect><rect x="326" y="62" width="294" height="26" rx="10" fill="#243b55"></rect><text x="473" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">PRESERVATION FORM</text><text x="336" y="108" font-size="9.5" font-weight="700" fill="#16222d">Mould: hollow impression.</text><text x="336" y="129" font-size="9.5" font-weight="700" fill="#16222d">Cast: sediment/minerals fill</text><text x="336" y="150" font-size="9.5" font-weight="700" fill="#16222d">hollow &amp; harden (can be trace!).</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"></rect><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Worked bench keeps Specimens 1–4 and the draft leaflet open for My task.</text></g></svg></div>
+      <div class="canvas-bar"><span id="idoVisCap">Inputs only: shark tooth, bivalve hollow/fill, and worm burrow (use Show working).</span></div>
+      <div class="analogy-box" id="idoAnalogy">I separate the kind of fossil from the way it formed. A footprint is a trace. The shape left behind can be a hollow or a filled cast.</div>
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Inspect each worked bench step silently before tapping Reveal.</li><li class="dim">Notice body/trace (what it represents) and mould/cast (preservation form) answer two distinct questions.</li><li class="dim">Try Step 4 before sorting three separate archive trays (feeding trail, footprint cast, fern stem).</li></ol>
-      </div>
-      <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Two Dimensions</button><button class="tab-btn" data-idotab="1">2 · Audit Draft</button><button class="tab-btn" data-idotab="2">3 · Field Evidence</button><button class="tab-btn" data-idotab="3">4 · Model Fades</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Separate What Evidence Represents (Body/Trace) From Preservation Form (Mould/Cast)</p><p style="margin:0 0 8px;">Worked-model bench (separate from My task): Three Jurassic items sit on the desk — (1) a shark tooth preserving hard anatomy; (2) a hollow shell imprint and a sediment-filled replica of a dissolved bivalve; (3) an ancient worm burrow in sandstone.</p><div class="wo"><span class="wl">Reveal worked move</span><span class="wp">Tap or write with pen…</span><span class="wa">What it represents (Body vs Trace): Body fossils preserve an organism or part of it (such as a tooth, bone, shell, or plant stem). Trace fossils record activity (such as burrows, footprints, feeding trails, or droppings).<br>Preservation form (Mould vs Cast): A mould is a hollow impression. A cast can form when sediment or minerals fill the hollow and harden. IMPORTANT: these two pairs are NOT mutually exclusive — a hardened sediment cast of a footprint is STILL a trace fossil!</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Tap Reveal to separate body/trace (what it represents) from mould/cast (how it is preserved).</div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Audit a Draft Display Card Against Exact Definitions</p><p style="margin:0 0 8px;">Worked-model audit: A draft museum note says — &#x27;A worm burrow is not a fossil because it has no bones. Also, a cast is an empty hole in rock.&#x27; Spot and fix both errors.</p><div class="wo"><span class="wl">Reveal worked move</span><span class="wp">Tap or write with pen…</span><span class="wa">Fix 1 (Trace definition): A worm burrow IS a trace fossil — trace fossils preserve ancient activity even when zero bones or shells are present.<br>Fix 2 (Mould vs Cast): An empty hollow impression is a MOULD; a CAST forms when sediment or minerals fill that hollow and harden.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Tap Reveal to check both scientific corrections on the draft card.</div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Reading Field Evidence of Scientific Method (Anatomical Drawing &amp; Layer Note)</p><p style="margin:0 0 8px;">Worked-model evidence check: What turns a cliff discovery into reliable scientific evidence for other geologists to test?</p><div class="wo"><span class="wl">Reveal worked move</span><span class="wp">Tap or write with pen…</span><span class="wa">Field recording: Measuring bones accurately, drawing clear anatomical diagrams showing how parts join, and noting the exact rock layer allow scientists far away to verify anatomy and geological age.<br>Separating rock age from process: the Jurassic cliff layers at this site are around 190–200 million years old — geologists state the age of the rock bed separately from the preservation steps that produced a mould, cast, body, or trace fossil.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Tap Reveal to see why anatomical sketches and layer records make specimens scientifically testable.</div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Your go (faded): Check Both Classification Dimensions</p><p style="margin:0 0 7px;">Cover Steps 1 to 3 and test each step before moving to We do.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>What is the difference between body/trace and mould/cast?</li><li>Can a single fossil be BOTH a cast and a trace fossil?</li><li>Why do anatomical drawings and rock-layer notes make a find scientifically stronger?</li></ul><div class="wo"><span class="wl">Two dimensions</span><span class="wp">Tap or write with pen…</span><span class="wa">Body/trace names what it represents (organism part vs activity); mould/cast names preservation form (hollow impression vs hardened fill). Yes — a footprint cast is both!</span></div><div class="wo"><span class="wl">Field records</span><span class="wp">Tap or write with pen…</span><span class="wa">Measured anatomical drawings and exact layer records let other scientists independently check anatomy and geological context.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Ready to test the separate We do case together.</div></div></div>
+      <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Two Dimensions</button><button class="tab-btn" data-idotab="1">2 · Audit Draft</button><button class="tab-btn" data-idotab="2">3 · Field Evidence</button><button class="tab-btn" data-idotab="3">4 · Final check</button></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Separate What Evidence Represents (Body/Trace) From Preservation Form (Mould/Cast)</p><p style="margin:0 0 8px;">Worked-model bench (separate from My task): Three Jurassic items sit on the desk — (1) a shark tooth preserving hard anatomy; (2) a hollow shell imprint and a sediment-filled replica of a dissolved bivalve; (3) an ancient worm burrow in sandstone.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">What it represents (Body vs Trace): Body fossils preserve an organism or part of it (such as a tooth, bone, shell, or plant stem). Trace fossils record activity (such as burrows, footprints, feeding trails, or droppings).<br>Preservation form (Mould vs Cast): A mould is a hollow impression. A cast can form when sediment or minerals fill the hollow and harden. IMPORTANT: these two pairs are NOT mutually exclusive — a hardened sediment cast of a footprint is STILL a trace fossil!</span></div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Audit a Draft Display Card Against Exact Definitions</p><p style="margin:0 0 8px;">Worked-model audit: A draft museum note says — 'A worm burrow is not a fossil because it has no bones. Also, a cast is an empty hole in rock.' Spot and fix both errors.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Fix 1 (Trace definition): A worm burrow IS a trace fossil — trace fossils preserve ancient activity even when zero bones or shells are present.<br>Fix 2 (Mould vs Cast): An empty hollow impression is a MOULD; a CAST forms when sediment or minerals fill that hollow and harden.</span></div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Reading Field Evidence of Scientific Method (Anatomical Drawing &amp; Layer Note)</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Field recording: Measuring bones accurately, drawing clear anatomical diagrams showing how parts join, and noting the exact rock layer allow scientists far away to verify anatomy and geological age.<br>Separating rock age from process: the Jurassic cliff layers at this site are around 190–200 million years old — geologists state the age of the rock bed separately from the preservation steps that produced a mould, cast, body, or trace fossil.</span></div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Final model: Check Both Classification Dimensions</p><p style="margin:0 0 7px;">Cover Steps 1 to 3 and test each step before moving to We do.</p><div class="wo"><span class="wl">Two dimensions</span><span class="wp">Teacher model</span><span class="wa">Body/trace names what it represents (organism part vs activity); mould/cast names preservation form (hollow impression vs hardened fill). Yes — a footprint cast is both!</span></div><div class="wo"><span class="wl">Field records</span><span class="wp">Teacher model</span><span class="wa">Measured anatomical drawings and exact layer records let other scientists independently check anatomy and geological context.</span></div></div></div>
 
     </div>
   </div>
 </section>
 
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do: Sort Into Two Groups · Archive Trays (Feeding Trail, Footprint Cast, Fern Stem)</h1>
-      <span class="pill">13–17 min · together · decide privately or pass</span>
-      <span class="pill gold">Sort Into Two Groups</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>We do 2:</b> Classify a feeding trail, a hardened footprint cast, and a preserved fern stem using exact definitions.</span>
-    <span class="pill ok" id="wd1Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Archive Trays · Separate Specimens</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg viewBox="0 0 640 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ARCHIVE TRAYS · SEPARATE SPECIMENS"><rect width="640" height="315" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="16" y="12" width="608" height="46" rx="10" fill="#243b55"/><text x="30" y="31" font-size="12.0" font-weight="850" fill="#f4d892">ARCHIVE TRAYS · SEPARATE SPECIMENS</text><text x="30" y="49" font-size="11.8" font-weight="700" fill="#ffffff">Separate practice case — decide each item before checking</text><rect id="sc2-box-1" x="16" y="72" width="194" height="196" rx="10" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/><rect x="16" y="72" width="194" height="30" rx="10" fill="#eaf0f8"/><text x="113" y="92" font-size="13.0" font-weight="850" text-anchor="middle" fill="#182e4f">TRAY A</text><text x="28" y="124" font-size="12.5" font-weight="700" fill="#16222d">Winding feeding trail</text><text x="28" y="144" font-size="12.5" font-weight="700" fill="#16222d">in siltstone</text><text id="sc2-st-1" x="113" y="252" font-size="11.2" font-weight="850" text-anchor="middle" fill="#485866">Pending check…</text><rect id="sc2-box-2" x="223" y="72" width="194" height="196" rx="10" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/><rect x="223" y="72" width="194" height="30" rx="10" fill="#eaf0f8"/><text x="320" y="92" font-size="13.0" font-weight="850" text-anchor="middle" fill="#182e4f">TRAY B</text><text x="235" y="124" font-size="12.5" font-weight="700" fill="#16222d">Hardened sandstone</text><text x="235" y="144" font-size="12.5" font-weight="700" fill="#16222d">cast of a footprint</text><text id="sc2-st-2" x="320" y="252" font-size="11.2" font-weight="850" text-anchor="middle" fill="#485866">Pending check…</text><rect id="sc2-box-3" x="430" y="72" width="194" height="196" rx="10" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/><rect x="430" y="72" width="194" height="30" rx="10" fill="#eaf0f8"/><text x="527" y="92" font-size="13.0" font-weight="850" text-anchor="middle" fill="#182e4f">TRAY C</text><text x="442" y="124" font-size="12.5" font-weight="700" fill="#16222d">Preserved Jurassic</text><text x="442" y="144" font-size="12.5" font-weight="700" fill="#16222d">fern stem</text><text id="sc2-st-3" x="527" y="252" font-size="11.2" font-weight="850" text-anchor="middle" fill="#485866">Pending check…</text><rect x="16" y="278" width="608" height="26" rx="8" fill="#eaf0f8"/><text x="320" y="295" font-size="12.0" font-weight="800" text-anchor="middle" fill="#182e4f">Vote 1, 2 or 3 (or Pass) on each item to lock the practice bench checks.</text></g></svg></div>
-      <div class="canvas-bar"><span id="wd1Cap">Vote 1, 2 or 3 (or Pass) on each item to test the separate practice case.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the practice case carefully before deciding.</li><li class="dim">Show 1, 2 or 3 fingers (or Pass) together on 3-2-1.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">Specimen A</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">Sorting three separate archive trays: Tray A shows a winding horizontal feeding trail pressed across ancient seafloor siltstone with zero bones or shells. Which description fits Tray A?</div><div class="wd-clue" id="clue-wd1-0"><b>Spot the clue:</b> Check whether a winding feeding trail preserves part of an organism&#x27;s body or a record of its activity.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">1 · Trace fossil because it records feeding movement across ancient sediment</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">2 · Body fossil because siltstone preserved the animal&#x27;s soft digestive organs</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">3 · Not a fossil because ancient mud trails disappear before rock hardens</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Specimen B</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">Tray B holds a hardened sandstone ridge formed when sand filled a three-toed footprint dent and later cemented solid. How should a palaeontologist describe Tray B?</div><div class="wd-clue" id="clue-wd1-1"><b>Spot the clue:</b> Use BOTH dimensions: what the evidence represents (body or trace) AND its preservation form (mould or cast).</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">1 · A body fossil because sandstone hardened inside a solid footprint shape</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">2 · A natural cast of a footprint, which is still a trace fossil recording movement</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">3 · Neither a cast nor a trace fossil because casts only form from sea shells</button></div><div class="wd-fb" id="fb-wd1-1"></div></div><div class="wd-item" id="wdi-wd1-2"><div class="wd-head"><span class="wd-code">Specimen C</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-2">Deciding clue</button></div><div class="wd-text">Tray C holds a preserved Jurassic fern stem showing original woody structure and cell patterns inside shale. Which category matches Tray C?</div><div class="wd-clue" id="clue-wd1-2"><b>Spot the clue:</b> Check whether the preserved specimen is part of the ancient organism itself.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="0">1 · Trace fossil because ancient plants left walking trails across mud</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="1">2 · Hollow mould only because plant stems never leave body parts behind</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="2">3 · Body fossil because it preserves actual part of the ancient plant</button></div><div class="wd-fb" id="fb-wd1-2"></div></div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="" >Start again</button><button type="button" id="useMore" class="" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>A bug left a winding trail in mud. Later the trail set hard. No part of the bug remains. Is this still a clue to life?</h2><p class="">Trace the trail. Show the part made by movement.</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="">Yes. The trail records what the bug did. It is a trace fossil.</p></div><div class="hingeStep" hidden><p class="">The trail left a hollow. New mud filled it and set hard. What do we call the hard fill?</p></div><div class="hingeStep" hidden><p class="">A cast. It still records an action. The hollow was the mould.</p></div></div><button type="button" id="hingeBack" class="" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>5 · We do 2: Repair Classification Myths + Two-Dimension Hinge</h1>
-      <span class="pill">17–20 min · hinge &amp; fade → ready for task</span>
-      <span class="pill gold">Live Repair &amp; Parallel Check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Parallel recheck (no menu)</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Faded hinge check:</b> Fix exclusive body/trace and cast/trace misconceptions, keeping the caption about the collector open for My task.</span>
-    <span class="pill ok" id="wd2Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Repair Bench · Origin vs Preservation Form</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg viewBox="0 0 640 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="REPAIR BENCH · ORIGIN VS PRESERVATION FORM"><rect width="640" height="315" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="16" y="12" width="608" height="34" rx="9" fill="#2b4c7e"/><text x="320" y="34" font-size="13.0" font-weight="850" text-anchor="middle" fill="#ffffff">REPAIR BENCH · ORIGIN VS PRESERVATION FORM</text><rect id="sc2-rep-0" x="16" y="58" width="608" height="74" rx="10" fill="#fdeceb" stroke="#a5352e" stroke-width="2"/><text x="30" y="80" font-size="11.5" font-weight="850" fill="#a5352e">REPAIR 1 · PRACTICE CASE</text><text id="sc2-rep-txt-0" x="30" y="107" font-size="12.2" font-weight="750" fill="#16222d">Flaw 1: &#x27;Only mineralised animal bones count as body fossils.&#x27;</text><rect id="sc2-rep-1" x="16" y="144" width="608" height="74" rx="10" fill="#fef4e2" stroke="#8c5812" stroke-width="2"/><text x="30" y="166" font-size="11.5" font-weight="850" fill="#8c5812">REPAIR 2 · PRACTICE CASE</text><text id="sc2-rep-txt-1" x="30" y="193" font-size="12.2" font-weight="750" fill="#16222d">Flaw 2: &#x27;A fossil can never be both a cast and a trace fossil.&#x27;</text><rect id="sc2-rep-2" x="16" y="230" width="608" height="72" rx="10" fill="#eaf0f8" stroke="#2b4c7e" stroke-width="2"/><text x="30" y="252" font-size="11.5" font-weight="850" fill="#182e4f">HINGE · KEY RULE</text><text id="sc2-rep-txt-2" x="30" y="279" font-size="12.2" font-weight="750" fill="#16222d">Hinge: Why separate what it represents from preservation form?</text></g></svg></div>
-      <div class="canvas-bar"><span id="wd2Cap">Resolve each repair on the practice case before starting My task.</span></div>
-      <div class="parallel-box" id="parallelBox">
-        <h4>🔄 Adaptive Parallel Recheck (No Menu) — Parallel Check · Coprolites as Trace Fossils</h4>
-        <p style="margin:0 0 6px;font-weight:650;">Fossilised ancient droppings (coprolites) contain tiny fish scales. Do coprolites represent a body part or ancient activity, and what can they show?</p>
-        <p style="margin:0 0 7px;font-size:13.5px;color:var(--soft);">Fossilised ancient droppings (coprolites) contain tiny fish scales. Do coprolites represent a body part or ancient activity, and what can they show?</p>
-        <button class="mini-btn" id="parRevBtn">Reveal parallel check</button>
-        <div class="wd-fb ok" id="parAns" style="margin-top:7px;">Trace fossils — coprolites record feeding activity and can provide direct evidence of what an ancient animal ate.</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Tell your partner the exact clue that settles each hinge item.</li><li class="dim">If the group wobbles, run the Parallel Recheck; then circle 1, 2 or 3 on your card.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Repair 1</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">Repair this wrong statement from the archive trays: &#x27;Only mineralised animal bones count as body fossils — plant parts and activity traces do not count.&#x27;</div><div class="wd-clue" id="clue-wd2-0"><b>Spot the clue:</b> State clearly what body fossils and trace fossils each cover.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">1 · Body fossils preserve animal or plant parts, and trace fossils record activity</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">2 · Only large vertebrate skulls count as scientifically valid fossils in museums</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">3 · Plant parts count as body fossils, yet feeding trails and burrows are not fossils</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Repair 2</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">Repair this false either/or rule: &#x27;Every fossil must be EITHER a trace fossil OR a cast fossil — it can never be both.&#x27;</div><div class="wd-clue" id="clue-wd2-1"><b>Spot the clue:</b> Separate what the fossil represents (body/trace) from its preservation form (mould/cast).</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">1 · A cast fossil is always made of living skin rather than sediment or minerals</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">2 · A cast of a footprint is still a trace fossil because form and origin are separate questions</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">3 · Trace fossils can only be hollow moulds and never fill with hardened sand</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div><div class="wd-item" id="wdi-wd2-2"><div class="wd-head"><span class="wd-code">Hinge</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-2">Deciding clue</button></div><div class="wd-text">Why does separating &#x27;what it represents&#x27; from &#x27;preservation form&#x27; prevent classification mistakes?</div><div class="wd-clue" id="clue-wd2-2"><b>Spot the clue:</b> Check how a footprint filled with hardened sand fits both questions without contradiction.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="0">1 · Because it lets museums group all rocks of the same grey colour together</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="1">2 · Because it proves every fossil forms in exactly 100 years</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="2">3 · Because body/trace names origin while mould/cast names hollow or filled form</button></div><div class="wd-fb" id="fb-wd2-2"></div></div>
-      <div class="self-check">
-        <b>Quiet readiness check (circle 1, 2 or 3 on your card — an adult will come and read it)</b>
-        <div class="sc-routes">
-          <div><b>1 · Ready</b><br>Ready to complete all three boxes using the source cards</div>
-          <div><b>2 · Nearly</b><br>Want one quick check on the worked model before starting Box 1</div>
-          <div><b>3 · Check in</b><br>Quiet pause, Pass, or alternative task is always respected</div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</div></section>
-
-
-<section class="screen" id="scr-solo"><div class="newunit"><div class="newbar"><span class="eyebrow">My task   /   One step at a time</span><div><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary" >Next step →</button></div></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source rows" tabindex="0"><div class="benchArt picBack"><div id="soloSvg"><svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Draft museum leaflet, four unclassified specimens S1 to S4, and the collector's evidence slip"><rect width="640" height="310" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#2b4c7e"/><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">COASTAL FIELD ARCHIVE · DRAFT LEAFLET &amp; UNCLASSIFIED S1–S4</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Read every detail carefully · keep working boxes blank until you decide</text><rect x="20" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#8c5812" stroke-width="2"/><rect x="20" y="62" width="192" height="26" rx="10" fill="#8c5812"/><text x="116" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">DRAFT LEAFLET TO AUDIT</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">1. &#x27;Jurassic fossils here</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">formed in 100 years.&#x27;</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">2. &#x27;Footprints are not fossils</text><text x="30" y="171" font-size="9.5" font-weight="700" fill="#16222d">because they have no bones.&#x27;</text><text x="30" y="192" font-size="9.5" font-weight="700" fill="#16222d">3. &#x27;A cast is a hollow dent;</text><text x="30" y="213" font-size="9.5" font-weight="700" fill="#16222d">a mould is filled solid.&#x27;</text><text x="30" y="234" font-size="9.5" font-weight="700" fill="#16222d">4. &#x27;The collector was just a</text><text x="30" y="255" font-size="9.5" font-weight="700" fill="#16222d">beach souvenir seller.&#x27;</text><rect x="224" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#2b4c7e" stroke-width="2"/><rect x="224" y="62" width="192" height="26" rx="10" fill="#2b4c7e"/><text x="320" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">UNCLASSIFIED SPECIMENS (S1–S4)</text><text x="234" y="108" font-size="9.5" font-weight="700" fill="#16222d">S1: Mineralised marine reptile</text><text x="234" y="129" font-size="9.5" font-weight="700" fill="#16222d">vertebra (hard bone shape).</text><text x="234" y="150" font-size="9.5" font-weight="700" fill="#16222d">S2: Empty shell-shaped hollow</text><text x="234" y="171" font-size="9.5" font-weight="700" fill="#16222d">pressed into grey mudstone.</text><text x="234" y="192" font-size="9.5" font-weight="700" fill="#16222d">S3: Hardened mineral fill</text><text x="234" y="213" font-size="9.5" font-weight="700" fill="#16222d">matching a dissolved shell.</text><text x="234" y="234" font-size="9.5" font-weight="700" fill="#16222d">S4: Line of three-toed prints</text><text x="234" y="255" font-size="9.5" font-weight="700" fill="#16222d">across rippled siltstone.</text><rect x="428" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#243b55" stroke-width="2"/><rect x="428" y="62" width="192" height="26" rx="10" fill="#243b55"/><text x="524" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">COLLECTOR’S EVIDENCE SLIP</text><text x="438" y="108" font-size="9.5" font-weight="700" fill="#16222d">Summary of coastal</text><text x="438" y="129" font-size="9.5" font-weight="700" fill="#16222d">evidence (1799–1847): measured</text><text x="438" y="150" font-size="9.5" font-weight="700" fill="#16222d">anatomical drawings of finds,</text><text x="438" y="171" font-size="9.5" font-weight="700" fill="#16222d">recorded plesiosaur &amp; ichthyosaur</text><text x="438" y="192" font-size="9.5" font-weight="700" fill="#16222d">excavations, coprolite notes;</text><text x="438" y="213" font-size="9.5" font-weight="700" fill="#16222d">barred from 1800s societies.</text><text x="438" y="234" font-size="9.5" font-weight="700" fill="#16222d">Task: audit, fill blank grid,</text><text x="438" y="255" font-size="9.5" font-weight="700" fill="#16222d">back the caption with facts.</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"/><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Draft leaflet and unclassified observations only · Keep fixes, blank grid, and caption about the collector blank until written.</text></g></svg></div><button class="enlarge-btn" data-enlarge="soloSvg">Enlarge picture</button></div><p>Sign ·</p><p>1. We know these Jurassic fossils formed in exactly 100 years.</p><p>2. Footprints cannot be fossils.</p><p>3. A cast is hollow and a mould is solid.</p><p>4. The collector only sold gifts. Finds · S1 a mineralised back bone. S2 a shell-shaped hollow. S3 a hard fill shaped like a lost shell. S4 a trail of three-toed prints. Note · The collector drew bones and recorded finds of sea reptiles.</p></div></div><div class="newtile alt"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Start from the record</h2><p class="">Fix the first three claims on the sign.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Use the evidence</h2><p class="">Sort S1 to S4 by what they record. Name a mould or cast where it fits. Give a clue.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Complete the task</h2><p class="">Replace claim 4 with a caption using the field note.</p></div><p class="cue">Use the format marked on your card. Keep your first attempt.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I fixed three errors and used clues for four labels.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>My caption uses a record to show what the finder did.</span></label><details><summary>Test the same work</summary><p class="">Pick one specimen. Give it one label for what it records and another for how the shape was kept, if the clues allow.</p></details></div></div></div></section><section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately • two things to look for</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I fixed three errors and used clues for four labels.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>My caption uses a record to show what the finder did.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check: Check · Distinguishing an Impression From Retained Original Shell Material</h1>
-      <span class="pill">33–36 min · everyone answers · 1 / 2 / 3 or pass</span>
-      <span class="pill gold">Observation Check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare all 3</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Hinge check:</b> Test distinguishing a bare rock impression from retained original shell material on two fresh specimens before the Exit.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Fresh Check · Hollow Ribbed Mark vs Raised Stone Replica</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hollow ribbed mark in mudstone compared with raised replica with thin carbonate layer"><rect width="640" height="310" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#2b4c7e"/><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">FRESH CHECK · HOLLOW RIBBED MARK VS RAISED STONE REPLICA</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Inspect every detail against the source before voting 1, 2 or 3</text><rect x="20" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#243b55" stroke-width="2"/><rect x="20" y="62" width="294" height="26" rx="10" fill="#243b55"/><text x="167" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">SPECIMEN X</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">Hollow ribbed shell mark</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">pressed into grey mudstone;</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">surface grains match the</text><text x="30" y="171" font-size="9.5" font-weight="700" fill="#16222d">surrounding rock exactly.</text><rect x="326" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#2b4c7e" stroke-width="2"/><rect x="326" y="62" width="294" height="26" rx="10" fill="#2b4c7e"/><text x="473" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">SPECIMEN Y</text><text x="336" y="108" font-size="9.5" font-weight="700" fill="#16222d">Raised ribbed replica with</text><text x="336" y="129" font-size="9.5" font-weight="700" fill="#16222d">a thin pearly carbonate layer</text><text x="336" y="150" font-size="9.5" font-weight="700" fill="#16222d">peeling slightly where the</text><text x="336" y="171" font-size="9.5" font-weight="700" fill="#16222d">outer edge is chipped.</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"/><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Decide which observation distinguishes an impression from retained shell material before voting 1, 2 or 3.</text></g></svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Vote 1, 2 or 3 first — then tap each scan button to test every option.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Scan Option 1</button><button class="mini-btn chk-scan-btn" data-scan="1">Scan Option 2</button><button class="mini-btn chk-scan-btn" data-scan="2">Scan Option 3</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the fresh check silently and test all three options against the evidence.</li><li class="dim">Show 1, 2 or 3 fingers (or Pass) together on 3-2-1.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">A geologist compares a hollow ribbed mark in mudstone (Specimen X) with an unrelated raised replica (Specimen Y). Which observation best distinguishes a bare rock impression from retained original shell material?</p>
-      <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1</b> Checking whether both specimens sit inside rock of the same grey colour. <span class="wd-trap">Rock colour</span></div><div class="opt-why">✗ Surrounding rock colour does not tell whether original shell material remains on the surface.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>2</b> Checking for a thin layered carbonate shell coating versus bare mudstone grains matching the matrix. <span class="wd-trap">Direct feature</span></div><div class="opt-why">✓ A distinct layered shell coating indicates retained original shell material, whereas bare mudstone grains matching the matrix indicate a rock impression.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3</b> Measuring which specimen weighs slightly more on a kitchen scale. <span class="wd-trap">Weight trap</span></div><div class="opt-why">✗ Total rock block weight depends on block size, not whether original shell material survives.</div></button></div>
-      <div class="book-frame"><b>Depth check:</b> Always rely on direct surface/structural observations rather than block size or rock colour to distinguish impressions from retained shell material.</div>
-      <div class="late-tip">↪ Everyone joins this hinge check, whichever box you reached in My task.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-signoff"><div class="newunit"><div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit" class="" >Cover the follow-up</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p class="">Unseen Specimen (Ancient Crab Burrows in Sandstone): Hardened sand-filled tunnels dug by ancient crabs survive in Jurassic sandstone with zero crab shells inside. (1) Identify what fossil category they represent (and note their filled preservation form) explaining why they count without shells; (2) State ONE reason the collector&#x27;s measured drawings and recorded layer notes mattered to palaeontology.</p><button type="button" id="showB" class="primary" >Show part B →</button></div><div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p class="">What can preserved crab burrows tell scientists about ancient shoreline life that a single loose crab claw cannot?</p><button type="button" id="respond" class="primary" >After feedback →</button></div></div><div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Make your change in the same colour, on the same page, or in your usual way. Show an adult what you changed and why.</div><p class="cue">Optional private check • Tell an adult which step still feels hard. You can say red, amber or green, point to your card, or pass. Agree what will help and check it together.</p></div></div></section></main>
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · Use your card · 13–17 min</div><h1>Sort the remains from the signs of activity.</h1><div class="source-panel" data-source="0"><svg viewbox="0 0 984 228" role="img" aria-label="Archive tray A · Ancient seabed"><rect width="100%" height="100%" fill="#f4f8fa"></rect><path d="M0 0H984V55H0Z" fill="#123b4d"></path><text x="492" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#ffffff">Archive tray A · Ancient seabed</text><rect x="16" y="70" width="468" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="250" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">The surface</text><text x="250" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">A winding horizontal trail in</text><text x="250" y="186" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">siltstone</text><rect x="500" y="70" width="468" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="734" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">The sample</text><text x="734" y="165" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">No bones or shells</text></svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Try the new case on your card</h1><div class="source-panel" data-source="0"><p>A bug left a winding trail in mud. Later the trail set hard. No part of the bug remains.</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main>
 
 <dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
@@ -886,12 +743,12 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
   <div class="dlg-body" id="aaaModalBody"></div>
 </dialog>
 
-<dialog id="privateTools"><button id="closePriv" class="newbtn" style="float:right">Close</button><div id="privContent"></div></dialog><dialog id="tkaPace" aria-labelledby="tkaPaceT"><h2 id="tkaPaceT">Pace by the clock</h2>
+<dialog id="tkaPace" aria-labelledby="tkaPaceT"><h2 id="tkaPaceT">Pace by the clock</h2>
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"SCI_BUILD_S1_W01_P2","title":"Types of Fossils and a Collector's Scientific Records","world":"Coastal Field Archive","subject":"Science","pathway":"BASE","slot":"Date: ____ · Next","lo":"Distinguish body and trace fossils from mould and cast preservation forms accurately, and use field evidence to explain the collector's scientific work.","sc":["Distinguish body and trace fossils from mould and cast preservation forms accurately, and use field evidence to explain the collector's scientific work.","I fixed three errors and used clues for four labels.","My caption uses a record to show what the finder did."],"rule":"Read the source → Use the evidence → Check your work","ruleActive":{"0":[0],"1":[0,2],"2":[0,1,2,3,4],"3":[1,2],"4":[1,2,4],"5":[0,1,2,3,4],"6":[4],"7":[2,4]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Body trace mould and cast two dimensions card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 1 · WORKED BENCH (TWO DIMENSIONS)<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Body/Trace = what it represents · Mould/Cast = preservation form<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b4c7e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">WHAT IT REPRESENTS<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Body: organism or part of it.<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Trace: preserved activity<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(burrow, trail, footprint).<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">PRESERVATION FORM<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Mould: hollow impression.<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Cast: sediment/minerals fill<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">hollow &amp; harden (can be trace!).<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Worked bench keeps Specimens 1–4 and the draft leaflet open for My task.<\/text><\/g><\/svg>","title":"1 · Two Dimensions","caption":"Inputs only: shark tooth, bivalve hollow/fill, and worm burrow (tap Reveal).","rsteps":[0,1]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Auditing draft fossil definitions card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 2 · AUDIT A DRAFT CAPTION<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Check activity traces and hollow-mould vs filled-cast wording<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8c5812\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#8c5812\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">DRAFT ERROR 1<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;No bones = not a fossil&#x27;<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">-&gt; False! Trace fossils<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">preserve real ancient activity.<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b4c7e\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">DRAFT ERROR 2<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Mould = hollow impression.<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Cast = sediment or mineral<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">fill hardened in the hollow.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Exact definitions catch draft caption errors cleanly.<\/text><\/g><\/svg>","title":"2 · Audit Draft","caption":"Inputs only: auditing two errors on a draft display note (tap Reveal).","rsteps":[2]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Field drawings and rock layer notes card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 3 · SCIENTIFIC FIELD EVIDENCE<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Accurate drawings &amp; layer notes let other scientists test a find<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b4c7e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TESTABLE RECORD<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Measured anatomical drawing<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">+ exact cliff rock-layer note<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">= verifiable scientific record.<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">ROCK AGE RULE<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">State the rock bed&#x27;s age<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">separately from how a mould,<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">cast, body, or trace formed.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Keep the collector&#x27;s full evidence caption open for My task.<\/text><\/g><\/svg>","title":"3 · Field Evidence","caption":"Inputs only: linking anatomical diagrams and rock-layer records to scientific proof (tap Reveal).","rsteps":[3]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Model fades recap card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 4 · MODEL FADES (TEST THE METHOD)<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Cover Steps 1 to 3 and state each check before revealing<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b4c7e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">ORIGIN vs FORM<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Body/Trace = origin<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Mould/Cast = form<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">FIELD PROOF<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Measured drawings +<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">rock-layer records<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Next: sort three separate archive trays (feeding trail, footprint cast, fern stem).<\/text><\/g><\/svg>","title":"4 · Model Fades","caption":"Cover Steps 1 to 3 and test each check before We do.","rsteps":[0,1,2,3]}],"wd1":[{"code":"Specimen A","text":"Sorting three separate archive trays: Tray A shows a winding horizontal feeding trail pressed across ancient seafloor siltstone with zero bones or shells. Which description fits Tray A?","clue":"Check whether a winding feeding trail preserves part of an organism's body or a record of its activity.","choices":["1 · Trace fossil because it records feeding movement across ancient sediment","2 · Body fossil because siltstone preserved the animal's soft digestive organs","3 · Not a fossil because ancient mud trails disappear before rock hardens"],"ok_idx":0,"why_ok":"A preserved feeding trail records an organism's movement and foraging behaviour, making it a trace fossil.","why_no":"Soft digestive organs are not preserved here, and solidified feeding trails in siltstone are genuine trace fossils."},{"code":"Specimen B","text":"Tray B holds a hardened sandstone ridge formed when sand filled a three-toed footprint dent and later cemented solid. How should a palaeontologist describe Tray B?","clue":"Use BOTH dimensions: what the evidence represents (body or trace) AND its preservation form (mould or cast).","choices":["1 · A body fossil because sandstone hardened inside a solid footprint shape","2 · A natural cast of a footprint, which is still a trace fossil recording movement","3 · Neither a cast nor a trace fossil because casts only form from sea shells"],"ok_idx":1,"why_ok":"Body/trace describes what it represents (movement = trace), while mould/cast describes how it is preserved (filled hollow = cast).","why_no":"A sediment fill of a footprint contains no body parts, and casts can preserve trace impressions as well as shells."},{"code":"Specimen C","text":"Tray C holds a preserved Jurassic fern stem showing original woody structure and cell patterns inside shale. Which category matches Tray C?","clue":"Check whether the preserved specimen is part of the ancient organism itself.","choices":["1 · Trace fossil because ancient plants left walking trails across mud","2 · Hollow mould only because plant stems never leave body parts behind","3 · Body fossil because it preserves actual part of the ancient plant"],"ok_idx":2,"why_ok":"Body fossils preserve an organism or part of it — including plants (stems, leaves, seeds) as well as animals.","why_no":"Body fossils include plant parts whenever actual organism structure is preserved."}],"wd2":[{"code":"Repair 1","text":"Repair this wrong statement from the archive trays: 'Only mineralised animal bones count as body fossils — plant parts and activity traces do not count.'","clue":"State clearly what body fossils and trace fossils each cover.","choices":["1 · Body fossils preserve animal or plant parts, and trace fossils record activity","2 · Only large vertebrate skulls count as scientifically valid fossils in museums","3 · Plant parts count as body fossils, yet feeding trails and burrows are not fossils"],"ok_idx":0,"why_ok":"Body fossils preserve an organism or part of it (animal or plant), while trace fossils record ancient activity such as trails, burrows, or footprints.","why_no":"Excluding plants or trace fossils removes huge sections of real fossil evidence.","fixed_line":"Body fossils preserve an organism or part of it (animal or plant), while trace fossils record ancient activity."},{"code":"Repair 2","text":"Repair this false either/or rule: 'Every fossil must be EITHER a trace fossil OR a cast fossil — it can never be both.'","clue":"Separate what the fossil represents (body/trace) from its preservation form (mould/cast).","choices":["1 · A cast fossil is always made of living skin rather than sediment or minerals","2 · A cast of a footprint is still a trace fossil because form and origin are separate questions","3 · Trace fossils can only be hollow moulds and never fill with hardened sand"],"ok_idx":1,"why_ok":"Body/trace asks what the evidence represents, whereas mould/cast asks whether it is a hollow impression or a hardened fill.","why_no":"Sediment filling a footprint hollow creates a natural cast that still records movement (a trace fossil).","fixed_line":"Body/trace describes what a fossil represents, while mould/cast describes preservation form — so a footprint cast is still a trace fossil."},{"code":"Hinge","text":"Why does separating 'what it represents' from 'preservation form' prevent classification mistakes?","clue":"Check how a footprint filled with hardened sand fits both questions without contradiction.","choices":["1 · Because it lets museums group all rocks of the same grey colour together","2 · Because it proves every fossil forms in exactly 100 years","3 · Because body/trace names origin while mould/cast names hollow or filled form"],"ok_idx":2,"why_ok":"Keeping origin (body vs trace) separate from preservation form (mould vs cast) classifies footprints, shell hollows, and mineral fills accurately.","why_no":"Rock colour does not classify fossil type, and geological rock age is assessed separately."}],"chkScans":[{"label":"Scan Option 1","svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Hollow ribbed mark in mudstone compared with raised replica with thin carbonate layer\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · HOLLOW RIBBED MARK VS RAISED STONE REPLICA<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect every detail against the source before voting 1, 2 or 3<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">SPECIMEN X<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Hollow ribbed shell mark<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">pressed into grey mudstone;<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">surface grains match the<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">surrounding rock exactly.<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b4c7e\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">SPECIMEN Y<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Raised ribbed replica with<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">a thin pearly carbonate layer<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">peeling slightly where the<\/text><text x=\"336\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">outer edge is chipped.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Decide which observation distinguishes an impression from retained shell material before voting 1, 2 or 3.<\/text><rect x=\"18\" y=\"256\" width=\"604\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#24478f\" stroke-width=\"1.8\"/><text x=\"320\" y=\"281\" font-size=\"10.4\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1b365d\">Inspecting Option 1: check every detail against the source before voting 1, 2 or 3.<\/text><\/g><\/svg>","note":"Inspecting Option 1: check every detail against the source before voting 1, 2 or 3."},{"label":"Scan Option 2","svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Hollow ribbed mark in mudstone compared with raised replica with thin carbonate layer\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · HOLLOW RIBBED MARK VS RAISED STONE REPLICA<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect every detail against the source before voting 1, 2 or 3<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">SPECIMEN X<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Hollow ribbed shell mark<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">pressed into grey mudstone;<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">surface grains match the<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">surrounding rock exactly.<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b4c7e\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">SPECIMEN Y<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Raised ribbed replica with<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">a thin pearly carbonate layer<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">peeling slightly where the<\/text><text x=\"336\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">outer edge is chipped.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Decide which observation distinguishes an impression from retained shell material before voting 1, 2 or 3.<\/text><rect x=\"18\" y=\"256\" width=\"604\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#24478f\" stroke-width=\"1.8\"/><text x=\"320\" y=\"281\" font-size=\"10.4\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1b365d\">Inspecting Option 2: check every detail against the source before voting 1, 2 or 3.<\/text><\/g><\/svg>","note":"Inspecting Option 2: check every detail against the source before voting 1, 2 or 3."},{"label":"Scan Option 3","svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Hollow ribbed mark in mudstone compared with raised replica with thin carbonate layer\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · HOLLOW RIBBED MARK VS RAISED STONE REPLICA<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect every detail against the source before voting 1, 2 or 3<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">SPECIMEN X<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Hollow ribbed shell mark<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">pressed into grey mudstone;<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">surface grains match the<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">surrounding rock exactly.<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b4c7e\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">SPECIMEN Y<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Raised ribbed replica with<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">a thin pearly carbonate layer<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">peeling slightly where the<\/text><text x=\"336\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">outer edge is chipped.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Decide which observation distinguishes an impression from retained shell material before voting 1, 2 or 3.<\/text><rect x=\"18\" y=\"256\" width=\"604\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#24478f\" stroke-width=\"1.8\"/><text x=\"320\" y=\"281\" font-size=\"10.4\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1b365d\">Inspecting Option 3: check every detail against the source before voting 1, 2 or 3.<\/text><\/g><\/svg>","note":"Inspecting Option 3: check every detail against the source before voting 1, 2 or 3."}],"deskRef":{"words":[["body fossil","Preserves an organism or part of it (animal or plant)."],["trace fossil","Records ancient activity (footprint, feeding trail, burrow, coprolite)."],["mould","A hollow impression left in sediment or rock."],["cast","Formed when sediment or minerals fill a hollow mould and harden."]],"sources":["Sign · 1. We know these Jurassic fossils formed in exactly 100 years. 2. Footprints cannot be fossils. 3. A cast is hollow and a mould is solid. 4. The collector only sold gifts. Finds · S1 a mineralised back bone. S2 a shell-shaped hollow. S3 a hard fill shaped like a lost shell. S4 a trail of three-toed prints. Note · The collector drew bones and recorded finds of sea reptiles."],"analogy":"Two separate questions: 'Was it a part or a footprint?' (body vs trace) and 'Is it a hollow dent or a filled replica?' (mould vs cast).","prompt_ladder":["Did Box 1 fix Claims 1–3 accurately (separating Jurassic rock age from process, trace fossils, and mould vs cast)?","Did Box 2 classify unclassified S1–S4 using observable features on the blank grid?","Did Box 3 cite concrete evidence from the collector’s slip rather than vague praise?"],"kit":["Draft leaflet card","Unclassified S1–S4 cards, blank grid & Collector’s Evidence Slip"],"safety":"Standard classroom science desk audit; observation cards and pen only.","timing":"0-5m Arrive · 5-8m Starter · 8-13m I do · 13-17m We do 1 · 17-20m We do 2 · 20-33m My task · 33-36m Check · 36-40m Exit"},"nextStep":{"feedback":[{"label":"Keep origin (body/trace) separate from form (mould/cast)","look":"Calls a footprint cast a body fossil or swaps S2 and S3.","next":"Ask two questions: (1) organism part or activity? (2) hollow impression or hardened fill?","edit":"Check S2 (hollow impression = mould) and S3 (hardened fill = cast) on your blank grid.","fresh":"Is a hardened sandstone cast of a footprint a body fossil or a trace fossil?","expected":"A trace fossil — it still records movement even though its preservation form is a cast."},{"label":"Separate rock age from formation process on Claim 1","look":"Writes 'every fossil takes exactly millions of years to form' without naming rock age.","next":"Explain that the Jurassic cliff layers at this site are ~190–200 million years old, while burial and rock formation occur over geological time rather than 100 years.","edit":"Tighten your Claim 1 audit correction cleanly.","fresh":"Why is Claim 1 ('Jurassic fossils here formed in 100 years') scientifically wrong?","expected":"Jurassic cliffs are around 190–200 million years old and rock formation takes geological time, not 100 years."},{"label":"Ground Box 3 in the Collector’s Evidence Slip","look":"Replaces Claim 4 with vague praise ('she was great') without citing her drawings or recorded finds.","next":"Cite her measured anatomical drawings, recorded excavations, coprolite notes, and 1800s barriers from the slip.","edit":"Add two concrete pieces of evidence from the collector’s slip into Box 3.","fresh":"What evidence on the slip disproves calling the collector 'just a souvenir seller'?","expected":"Her measured anatomical drawings, recorded marine reptile excavations, and coprolite diet studies."},{"label":"Go deeper · S1 vs S4 comparison","look":"All three boxes accurate, observation-led, and evidence-backed.","next":"Compare what S1 (vertebra) reveals about anatomy against what S4 (trackway) reveals about movement.","edit":"Add two concise comparison sentences beneath Box 3.","fresh":"What can S4 reveal that S1 cannot?","expected":"Movement, stride pattern, and behaviour across ancient silt."}],"plus":{"before":"Draft A (Leaf & Seed Audit): 'Leaf imprint has no wood so not a fossil. A filled seed hollow is a mould.'","after":"Draft B (Leaf & Seed Audit): 'A leaf imprint is a body-fossil impression (mould) preserving plant shape even after the original leaf is gone. When minerals fill a hollow seed cavity and harden, that solid replica is a cast.'","question":"Name two upgrades in Draft B over Draft A.","expected":"1. Correctly recognises a plant impression as a genuine fossil; 2. Keeps hollow mould and hardened-fill cast accurately distinct."}}}</script><script id="newData" type="application/json">{"e":{"wonder":"A bug left a winding trail in mud. Later the trail set hard. No part of the bug remains. Is this still a clue to life?","move":"Trace the trail. Show the part made by movement.","reveal":"Yes. The trail records what the bug did. It is a trace fossil.","twist":"The trail left a hollow. New mud filled it and set hard. What do we call the hard fill?","key":"A cast. It still records an action. The hollow was the mould.","cue":"Show a drawn dent and a solid plug. Ask separately what made the mark and how the shape was kept.","proof":"Check three leaflet repairs, four labels with visible clues and a caption based on a field record.","tick1":"I fixed three errors and used clues for four labels.","tick2":"My caption uses a record to show what the finder did.","deepen":"Pick one specimen. Give it one label for what it records and another for how the shape was kept, if the clues allow."},"pages":["<div class=\"pg r0 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>Types of Fossils and a Collector&#x27;s Scientific Records<\/h1><p class=\"lead\"><b>Goal<\/b>  Distinguish body and trace fossils from mould and cast preservation forms accurately, and use field evidence to explain the collector&#x27;s scientific work.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1. A preserved feeding trail or footprint with zero bones is a (trace fossil / body fossil).<\/p><p class=\"\">2. A hollow impression left in rock after a buried shell dissolves is a (cast fossil / mould fossil).<\/p><p class=\"\">3. The collector&#x27;s coastal work advanced palaeontology through (measured anatomical drawings, excavations, and recorded finds / collecting unrecorded beach stones).<\/p><p class=\"cue\">Why are careful anatomical drawings and rock-layer records just as valuable to palaeontology as uncovering bones?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">Put drawings W (hollow filled solid), X (shell dissolves leaving hollow), Y (shell buried in cementing sediment), and Z (erosion exposes fill) in exact order.<\/p><p class=\"options\">A · Y -&gt; X -&gt; W -&gt; Z   /   B · W -&gt; Y -&gt; X -&gt; Z   /   C · Y -&gt; W -&gt; Z -&gt; X<\/p><p class=\"cue\">Which drawing needs a shell already in the sediment? Follow what changes between the drawings, then choose A, B, or C.<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">Sorting three separate archive trays: Tray A shows a winding horizontal feeding trail pressed across ancient seafloor siltstone with zero bones or shells. Which description fits Tray A?<\/p><p class=\"options\">1 · Trace fossil because it records feeding movement across ancient sediment    /    2 · Body fossil because siltstone preserved the animal&#x27;s soft digestive organs    /    3 · Not a fossil because ancient mud trails disappear before rock hardens<\/p><p class=\"\">Tray B holds a hardened sandstone ridge formed when sand filled a three-toed footprint dent and later cemented solid. How should a palaeontologist describe Tray B?<\/p><p class=\"options\">1 · A body fossil because sandstone hardened inside a solid footprint shape    /    2 · A natural cast of a footprint, which is still a trace fossil recording movement    /    3 · Neither a cast nor a trace fossil because casts only form from sea shells<\/p><p class=\"\">Tray C holds a preserved Jurassic fern stem showing original woody structure and cell patterns inside shale. Which category matches Tray C?<\/p><p class=\"options\">1 · Trace fossil because ancient plants left walking trails across mud    /    2 · Hollow mould only because plant stems never leave body parts behind    /    3 · Body fossil because it preserves actual part of the ancient plant<\/p><\/div><div class=\"slab\"><h2>Source<\/h2><p class=\"source\">Sign · 1. We know these Jurassic fossils formed in exactly 100 years. 2. Footprints cannot be fossils. 3. A cast is hollow and a mould is solid. 4. The collector only sold gifts. Finds · S1 a mineralised back bone. S2 a shell-shaped hollow. S3 a hard fill shaped like a lost shell. S4 a trail of three-toed prints. Note · The collector drew bones and recorded finds of sea reptiles.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r0 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>Types of Fossils and a Collector&#x27;s Scientific Records<\/h1><p class=\"lead\"><b>Goal<\/b>  Distinguish body and trace fossils from mould and cast preservation forms accurately, and use field evidence to explain the collector&#x27;s scientific work.<\/p><div class=\"slab\"><h2>1   Start from the record<\/h2><p class=\"\">Fix the first three claims on the sign.<\/p><p class=\"cue\">A sign says a grey rock must be young. I cross out “must”. Colour cannot give its age.<\/p><\/div><div class=\"stripe\"><h2>2   Use the evidence<\/h2><p class=\"\">Sort S1 to S4 by what they record. Name a mould or cast where it fits. Give a clue.<\/p><p class=\"cue\">I would change claim ___ because ___.<\/p><\/div><div class=\"stripe\"><h2>3   Complete the task<\/h2><p class=\"\">Replace claim 4 with a caption using the field note.<\/p><p class=\"cue\">Check one detail against the original record.<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>model or demo with a caption<\/p><p><i class=\"flag\"><\/i>comparison chart<\/p><p><i class=\"flag\"><\/i>table<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I fixed three errors and used clues for four labels.<\/p><p><i class=\"flag\"><\/i>My caption uses a record to show what the finder did.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   Unseen Specimen (Ancient Crab Burrows in Sandstone): Hardened sand-filled tunnels dug by ancient crabs survive in Jurassic sandstone with zero crab shells inside. (1) Identify what fossil category they represent (and note their filled preservation form) explaining why they count without shells; (2) State ONE reason the collector&#x27;s measured drawings and recorded layer notes mattered to palaeontology.<\/p><p class=\"\">B   What can preserved crab burrows tell scientists about ancient shoreline life that a single loose crab claw cannot?<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r1 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>Types of Fossils and a Collector&#x27;s Scientific Records<\/h1><p class=\"lead\"><b>Goal<\/b>  Distinguish body and trace fossils from mould and cast preservation forms accurately, and use field evidence to explain the collector&#x27;s scientific work.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1.  What is the difference between what a body fossil represents and what a trace fossil represents?<\/p><p class=\"\">2.  How does a hollow mould fossil differ from a solid cast fossil?<\/p><p class=\"\">3.  Why were the collector&#x27;s anatomical drawings and recorded coastal finds valuable to science?<\/p><p class=\"cue\">Why are careful anatomical drawings and rock-layer records just as valuable to palaeontology as uncovering bones?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">Put drawings W (hollow filled solid), X (shell dissolves leaving hollow), Y (shell buried in cementing sediment), and Z (erosion exposes fill) in exact order.<\/p><p class=\"options\">A · Y -&gt; X -&gt; W -&gt; Z   /   B · W -&gt; Y -&gt; X -&gt; Z   /   C · Y -&gt; W -&gt; Z -&gt; X<\/p><p class=\"cue\">Choose the matching order (A, B, or C) and explain why Drawing X must come before Drawing W.<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">Sorting three separate archive trays: Tray A shows a winding horizontal feeding trail pressed across ancient seafloor siltstone with zero bones or shells. Which description fits Tray A?<\/p><p class=\"options\">1 · Trace fossil because it records feeding movement across ancient sediment    /    2 · Body fossil because siltstone preserved the animal&#x27;s soft digestive organs    /    3 · Not a fossil because ancient mud trails disappear before rock hardens<\/p><p class=\"\">Tray B holds a hardened sandstone ridge formed when sand filled a three-toed footprint dent and later cemented solid. How should a palaeontologist describe Tray B?<\/p><p class=\"options\">1 · A body fossil because sandstone hardened inside a solid footprint shape    /    2 · A natural cast of a footprint, which is still a trace fossil recording movement    /    3 · Neither a cast nor a trace fossil because casts only form from sea shells<\/p><p class=\"\">Tray C holds a preserved Jurassic fern stem showing original woody structure and cell patterns inside shale. Which category matches Tray C?<\/p><p class=\"options\">1 · Trace fossil because ancient plants left walking trails across mud    /    2 · Hollow mould only because plant stems never leave body parts behind    /    3 · Body fossil because it preserves actual part of the ancient plant<\/p><\/div><div class=\"slab\"><h2>Source<\/h2><p class=\"source\">Sign · 1. We know these Jurassic fossils formed in exactly 100 years. 2. Footprints cannot be fossils. 3. A cast is hollow and a mould is solid. 4. The collector only sold gifts. Finds · S1 a mineralised back bone. S2 a shell-shaped hollow. S3 a hard fill shaped like a lost shell. S4 a trail of three-toed prints. Note · The collector drew bones and recorded finds of sea reptiles.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r1 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>Types of Fossils and a Collector&#x27;s Scientific Records<\/h1><p class=\"lead\"><b>Goal<\/b>  Distinguish body and trace fossils from mould and cast preservation forms accurately, and use field evidence to explain the collector&#x27;s scientific work.<\/p><div class=\"slab\"><h2>1   Start from the record<\/h2><p class=\"\">Fix the first three claims on the sign.<\/p><p class=\"cue\">Which part of the source matters here?<\/p><\/div><div class=\"stripe\"><h2>2   Use the evidence<\/h2><p class=\"\">Sort S1 to S4 by what they record. Name a mould or cast where it fits. Give a clue.<\/p><p class=\"cue\">Which detail supports your idea?<\/p><\/div><div class=\"stripe\"><h2>3   Complete the task<\/h2><p class=\"\">Replace claim 4 with a caption using the field note.<\/p><p class=\"cue\">What should you check before you finish?<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>model or demo with a caption<\/p><p><i class=\"flag\"><\/i>comparison chart<\/p><p><i class=\"flag\"><\/i>table<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I fixed three errors and used clues for four labels.<\/p><p><i class=\"flag\"><\/i>My caption uses a record to show what the finder did.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   Unseen Specimen (Ancient Crab Burrows in Sandstone): Hardened sand-filled tunnels dug by ancient crabs survive in Jurassic sandstone with zero crab shells inside. (1) Identify what fossil category they represent (and note their filled preservation form) explaining why they count without shells; (2) State ONE reason the collector&#x27;s measured drawings and recorded layer notes mattered to palaeontology.<\/p><p class=\"\">B   What can preserved crab burrows tell scientists about ancient shoreline life that a single loose crab claw cannot?<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r2 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>Types of Fossils and a Collector&#x27;s Scientific Records<\/h1><p class=\"lead\"><b>Goal<\/b>  Distinguish body and trace fossils from mould and cast preservation forms accurately, and use field evidence to explain the collector&#x27;s scientific work.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1.  What is the difference between what a body fossil represents and what a trace fossil represents?<\/p><p class=\"\">2.  How does a hollow mould fossil differ from a solid cast fossil?<\/p><p class=\"\">3.  Why were the collector&#x27;s anatomical drawings and recorded coastal finds valuable to science?<\/p><p class=\"cue\">Why are careful anatomical drawings and rock-layer records just as valuable to palaeontology as uncovering bones?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">Put drawings W (hollow filled solid), X (shell dissolves leaving hollow), Y (shell buried in cementing sediment), and Z (erosion exposes fill) in exact order.<\/p><p class=\"options\">A · Y -&gt; X -&gt; W -&gt; Z   /   B · W -&gt; Y -&gt; X -&gt; Z   /   C · Y -&gt; W -&gt; Z -&gt; X<\/p><p class=\"cue\">Select the correct order and explain how a filled replica differs from preserved original shell material.<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">Sorting three separate archive trays: Tray A shows a winding horizontal feeding trail pressed across ancient seafloor siltstone with zero bones or shells. Which description fits Tray A?<\/p><p class=\"options\">1 · Trace fossil because it records feeding movement across ancient sediment    /    2 · Body fossil because siltstone preserved the animal&#x27;s soft digestive organs    /    3 · Not a fossil because ancient mud trails disappear before rock hardens<\/p><p class=\"\">Tray B holds a hardened sandstone ridge formed when sand filled a three-toed footprint dent and later cemented solid. How should a palaeontologist describe Tray B?<\/p><p class=\"options\">1 · A body fossil because sandstone hardened inside a solid footprint shape    /    2 · A natural cast of a footprint, which is still a trace fossil recording movement    /    3 · Neither a cast nor a trace fossil because casts only form from sea shells<\/p><p class=\"\">Tray C holds a preserved Jurassic fern stem showing original woody structure and cell patterns inside shale. Which category matches Tray C?<\/p><p class=\"options\">1 · Trace fossil because ancient plants left walking trails across mud    /    2 · Hollow mould only because plant stems never leave body parts behind    /    3 · Body fossil because it preserves actual part of the ancient plant<\/p><\/div><div class=\"slab\"><h2>Source<\/h2><p class=\"source\">Sign · 1. We know these Jurassic fossils formed in exactly 100 years. 2. Footprints cannot be fossils. 3. A cast is hollow and a mould is solid. 4. The collector only sold gifts. Finds · S1 a mineralised back bone. S2 a shell-shaped hollow. S3 a hard fill shaped like a lost shell. S4 a trail of three-toed prints. Note · The collector drew bones and recorded finds of sea reptiles.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r2 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>Types of Fossils and a Collector&#x27;s Scientific Records<\/h1><p class=\"lead\"><b>Goal<\/b>  Distinguish body and trace fossils from mould and cast preservation forms accurately, and use field evidence to explain the collector&#x27;s scientific work.<\/p><div class=\"slab\"><h2>1   Start from the record<\/h2><p class=\"\">Fix the first three claims on the sign.<\/p><\/div><div class=\"stripe\"><h2>2   Use the evidence<\/h2><p class=\"\">Sort S1 to S4 by what they record. Name a mould or cast where it fits. Give a clue.<\/p><\/div><div class=\"stripe\"><h2>3   Complete the task<\/h2><p class=\"\">Replace claim 4 with a caption using the field note.<\/p><\/div><div class=\"box\"><h2>Take it further<\/h2><p class=\"\">Pick one specimen. Give it one label for what it records and another for how the shape was kept, if the clues allow.<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>model or demo with a caption<\/p><p><i class=\"flag\"><\/i>comparison chart<\/p><p><i class=\"flag\"><\/i>table<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I fixed three errors and used clues for four labels.<\/p><p><i class=\"flag\"><\/i>My caption uses a record to show what the finder did.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   Unseen Specimen (Ancient Crab Burrows in Sandstone): Hardened sand-filled tunnels dug by ancient crabs survive in Jurassic sandstone with zero crab shells inside. (1) Identify what fossil category they represent (and note their filled preservation form) explaining why they count without shells; (2) State ONE reason the collector&#x27;s measured drawings and recorded layer notes mattered to palaeontology.<\/p><p class=\"\">B   What can preserved crab burrows tell scientists about ancient shoreline life that a single loose crab claw cannot?<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r3 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>One step at a time<span class=\"side\">Date  __________________<\/span><\/div><h1>Types of Fossils and a Collector&#x27;s Scientific Records<\/h1><p class=\"lead\"><b>Goal<\/b>  Distinguish body and trace fossils from mould and cast preservation forms accurately, and use field evidence to explain the collector&#x27;s scientific work.<\/p><div class=\"slab\"><h2>1   Watch<\/h2><p class=\"\">A fossil tooth records part of an animal. I label it a body fossil.<\/p><\/div><div class=\"stripe\"><h2>2   Together<\/h2><p class=\"\">A nest shows what a bird built. Is it part of its body or a sign of activity?<\/p><\/div><div class=\"stripe\"><h2>3   Your turn<\/h2><p class=\"\">A fossil bite mark survives on a twig. Which label fits the mark? Give a clue.<\/p><\/div><div class=\"box\"><h2>Build on your first try<\/h2><p class=\"\">1.  Point to the clue that records an action.<\/p><p class=\"\">2.  A hollow tooth shape fills with rock. Name the hollow and its fill.<\/p><p class=\"\">3.  Check the claims and all four finds. Use the notes to fix the last caption.<\/p><\/div><div class=\"slab\"><h2>Back to your task<\/h2><p class=\"\">Fix the first three claims on the sign.<\/p><p class=\"cue\">Keep your first try. Show the next step on the card your teacher gave you.<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I fixed three errors and used clues for four labels.<\/p><p><i class=\"flag\"><\/i>My caption uses a record to show what the finder did.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Use alongside your main card   •   Single side<\/strong><\/div><\/div>"],"sensitive":"","subjectCodes":["Science","Types of Fossils and a Collector's Scientific Records"],"plan":"Student adaptations • SCI_BUILD_S1_W01_P2\nCheck the current target and last evidence privately. Barrier observed: ______\nShow a drawn dent and a solid plug. Ask separately what made the mark and how the shape was kept.\nEvidence: Check three leaflet repairs, four labels with visible clues and a caption based on a field record.\nRecord book/folder or evidence reference, independent action, exact support and one next step. After the pupil responds, log action taken and check again.","css":"@page {size:A4 portrait;margin:0}\n*{box-sizing:border-box}\nbody{margin:0;background:#e0e7ec;font-family:Arial,\"Liberation Sans\",sans-serif;color:#172f43;print-color-adjust:exact;-webkit-print-color-adjust:exact}\n.pg{width:210mm;height:296.5mm;background:var(--paper,#fff);padding:10mm 12mm 10mm;position:relative;break-after:page;margin:0 auto 10px;font-size:18px;line-height:1.26;overflow-wrap:anywhere;--accent:#10639a}\n.pg:last-child{break-after:auto}.pg.r1{--accent:#a44c09}.pg.r2{--accent:#714591}.pg.r3{--accent:#106a58}\n.band{display:flex;gap:14px;align-items:center;border-bottom:3px solid var(--accent);padding-bottom:10px;font-size:14px;font-weight:700;letter-spacing:.09em;color:var(--accent);text-transform:uppercase}\n.band .side{margin-left:auto;color:#456075;font-size:13px}\n.mark{display:inline-block;width:21px;height:21px;background:var(--accent);flex-shrink:0}.r0 .mark{border-radius:50%}.r2 .mark{clip-path:polygon(33% 0%,67% 0%,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}.r3 .mark{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0% 50%)}\nh1,h2,p{margin:0}h1{font-size:1.46em;line-height:1.12;letter-spacing:-.026em;margin:.42em 0 .22em}h2{font-size:1.07em;color:var(--accent);margin-bottom:.26em}\np+p{margin-top:.28em}.lead{font-size:1.02em;color:#214b62}.lead b,.cap{color:var(--accent)}\n.cap{font-size:.8em;font-weight:bold;letter-spacing:.07em;text-transform:uppercase}.stripe,.slab,.box{margin-top:.7em;padding:.62em .75em;border-radius:7px;break-inside:avoid}\n.slab{border-left:4px solid var(--accent);background:rgba(15,94,119,.055);border-radius:0 8px 8px 0}\n.stripe{border:1px solid #c2d1da}.box{padding-left:0;padding-right:0;border-top:1px solid #b6c8d2;border-radius:0}\n.source{font-size:.96em;white-space:pre-line}.cue{color:#36546c;font-size:.95em}.options{font-size:.93em;line-height:1.22;color:#334e63}\n.split{display:grid;grid-template-columns:1fr 1fr;gap:.9em}.flag{display:inline-block;border:1.4px solid #465e70;width:.88em;height:.88em;vertical-align:baseline;margin-right:.45em;background:#fff}\n.ft{position:absolute;bottom:8mm;left:12mm;right:12mm;display:flex;justify-content:space-between;border-top:1px solid #a8bfc9;padding-top:7px;color:#48657a;font-size:13px}\n.ref{text-align:center;margin-top:.55em;break-inside:avoid}.ref svg{max-width:100%;width:100%;max-height:278px;height:auto;display:block;margin:0 auto}\n.alt .ref svg{max-height:235px}.compact .slab,.compact .stripe,.compact .box{padding-top:.34em;padding-bottom:.34em;margin-top:.38em}.compact h1{font-size:1.23em}.compact .ref svg{max-height:190px}\n.flow .pg{height:auto;min-height:0;margin:0;break-before:page;padding:12mm;font-size:22px!important}.flow .ft{position:static;margin-top:1em}.flow .ref svg{max-height:none}\n.big .pg{font-size:25px!important}.mono .pg *{color:#142936!important}.mono .slab{background:none}.mono .mark {background:#142936}.flow h1,.flow h2{break-after:avoid}.flow .box,.flow .slab,.flow .stripe{break-inside:auto}.flow .pg p{break-inside:avoid}\n@media print{body{background:white}.pg{margin:0}}\n"}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"SCI_BUILD_S1_W01_P2","title":"Types of Fossils and a Collector's Scientific Records","world":"Coastal Field Archive","subject":"Science","pathway":"BASE","slot":"Date: ____ · Next","lo":"Distinguish body and trace fossils from mould and cast preservation forms accurately, and use field evidence to explain the collector's scientific work.","sc":["I fixed three errors and used clues for four labels.","My caption uses a record to show what the finder did."],"rule":"Read the source → Use the evidence → Check your work","ruleActive":{"0":[0],"1":[0,2],"2":[0,1,2,3,4],"3":[1,2],"4":[1,2,4],"5":[0,1,2,3,4],"6":[4],"7":[2,4]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Body trace mould and cast two dimensions card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 1 · WORKED BENCH (TWO DIMENSIONS)<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Body/Trace = what it represents · Mould/Cast = preservation form<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b4c7e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">WHAT IT REPRESENTS<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Body: organism or part of it.<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Trace: preserved activity<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">(burrow, trail, footprint).<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">PRESERVATION FORM<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Mould: hollow impression.<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Cast: sediment/minerals fill<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">hollow &amp; harden (can be trace!).<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Worked bench keeps Specimens 1–4 and the draft leaflet open for My task.<\/text><\/g><\/svg>","title":"1 · Two Dimensions","caption":"Inputs only: shark tooth, bivalve hollow/fill, and worm burrow (use Show working).","rsteps":[0,1]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Auditing draft fossil definitions card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 2 · AUDIT A DRAFT CAPTION<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Check activity traces and hollow-mould vs filled-cast wording<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8c5812\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#8c5812\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">DRAFT ERROR 1<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">&#x27;No bones = not a fossil&#x27;<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">-&gt; False! Trace fossils<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">preserve real ancient activity.<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b4c7e\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">DRAFT ERROR 2<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Mould = hollow impression.<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Cast = sediment or mineral<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">fill hardened in the hollow.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Exact definitions catch draft caption errors cleanly.<\/text><\/g><\/svg>","title":"2 · Audit Draft","caption":"Inputs only: auditing two errors on a draft display note (use Show working).","rsteps":[2]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Field drawings and rock layer notes card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 3 · SCIENTIFIC FIELD EVIDENCE<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Accurate drawings &amp; layer notes let other scientists test a find<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b4c7e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">TESTABLE RECORD<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Measured anatomical drawing<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">+ exact cliff rock-layer note<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">= verifiable scientific record.<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">ROCK AGE RULE<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">State the rock bed&#x27;s age<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">separately from how a mould,<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">cast, body, or trace formed.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Keep the collector&#x27;s full evidence caption open for My task.<\/text><\/g><\/svg>","title":"3 · Field Evidence","caption":"Inputs only: linking anatomical diagrams and rock-layer records to scientific proof (use Show working).","rsteps":[3]},{"svg":"<svg viewBox=\"0 0 984 228\" role=\"img\" aria-label=\"Worked example · The three moves\"><rect width=\"100%\" height=\"100%\" fill=\"#f4f8fa\"/><path d=\"M0 0H984V55H0Z\" fill=\"#123b4d\"/><text x=\"492\" y=\"37\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"27\" font-weight=\"700\" fill=\"#ffffff\">Worked example · The three moves<\/text><rect x=\"16\" y=\"70\" width=\"306\" height=\"143\" rx=\"13\" fill=\"#ffffff\" stroke=\"#aac7ca\" stroke-width=\"1.4\"/><text x=\"169\" y=\"99\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0a675d\">1<\/text><text x=\"169\" y=\"145\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">Two Dimensions<\/text><rect x=\"338\" y=\"70\" width=\"306\" height=\"143\" rx=\"13\" fill=\"#ffffff\" stroke=\"#aac7ca\" stroke-width=\"1.4\"/><text x=\"491\" y=\"99\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0a675d\">2<\/text><text x=\"491\" y=\"145\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">Audit Draft<\/text><rect x=\"660\" y=\"70\" width=\"306\" height=\"143\" rx=\"13\" fill=\"#ffffff\" stroke=\"#aac7ca\" stroke-width=\"1.4\"/><text x=\"813\" y=\"99\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0a675d\">3<\/text><text x=\"813\" y=\"145\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">Field Evidence<\/text><\/svg>","title":"Applying the method","caption":"Follow the three moves in order. Watch how I check the result.","rsteps":[0,1,2,3]}],"deskRef":{"words":[["body fossil","Preserves an organism or part of it (animal or plant)."],["trace fossil","Records ancient activity (footprint, feeding trail, burrow, coprolite)."],["mould","A hollow impression left in sediment or rock."],["cast","Formed when sediment or minerals fill a hollow mould and harden."]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"I separate the kind of fossil from the way it formed. A footprint is a trace. The shape left behind can be a hollow or a filled cast."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["Start from the record","Use the evidence","Complete the task"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -958,7 +815,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1024,48 +881,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all (4 min)' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1095,39 +910,11 @@ document.addEventListener('click', e => {
   }
 });
 
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
-
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -1154,80 +941,11 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
 });
 
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
-});
-
-// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD, TEACHER PLAYBOOK) ----
+// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
 const modal = $('aaaModal'), mTitle = $('aaaModalTitle'), mBody = $('aaaModalBody');
 $('aaaModalClose').addEventListener('click', () => modal.close());
 function openModal(title, htmlStr){
@@ -1295,96 +1013,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Make ONE edit on the same page in your usual way.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all (4 min)';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1397,71 +1083,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function(){
-  const mapCode = {"Tray A": "1", "Tray B": "2", "Tray C": "3"};
-  const stampText = {"Tray A": "✓ FEEDING TRACE", "Tray B": "✓ TRACE CAST", "Tray C": "✓ PLANT BODY"};
-  const stampCol = {"Tray A": "#2b4c7e", "Tray B": "#243b55", "Tray C": "#8c5812"};
-  const fillBg = {"Tray A": "#eaf0f8", "Tray B": "#e8eef5", "Tray C": "#fdf4e6"};
-  window.__aaaOnWeDoSolve = function(g, idx, optIdx, item){
-    if (g === 'wd1'){
-      const k = mapCode[item.code];
-      const st = document.getElementById('sc2-st-' + k);
-      const bx = document.getElementById('sc2-box-' + k);
-      if (st){ st.textContent = stampText[item.code]; st.setAttribute('fill', stampCol[item.code]); }
-      if (bx){ bx.setAttribute('fill', fillBg[item.code]); bx.setAttribute('stroke', stampCol[item.code]); }
-    }
-    if (g === 'wd2'){
-      const r = document.getElementById('sc2-rep-' + idx);
-      const t = document.getElementById('sc2-rep-txt-' + idx);
-      if (r){ r.setAttribute('fill', '#e6f5ed'); r.setAttribute('stroke', '#1b6e49'); }
-      if (t && item.fixed_line){ t.textContent = '✓ ' + item.fixed_line; t.setAttribute('fill', '#135236'); }
-      else if (t && idx === 2){ t.textContent = "✓ Body/trace names origin (organism part vs activity); mould/cast names form (hollow impression vs hardened fill)."; t.setAttribute('fill', '#135236'); }
-    }
-  };
-  window.__aaaOnFix = function(g, idx, item){
-    if (g === 'wd2'){
-      const r = document.getElementById('sc2-rep-' + idx);
-      const t = document.getElementById('sc2-rep-txt-' + idx);
-      if (r){ r.setAttribute('fill', '#e6f5ed'); r.setAttribute('stroke', '#1b6e49'); }
-      if (t && item.fixed_line){ t.textContent = '✓ ' + item.fixed_line; t.setAttribute('fill', '#135236'); }
-    }
-  };
-  window.__aaaOnReset = function(){
-    ["1", "2", "3"].forEach(k => {
-      const st = document.getElementById('sc2-st-' + k);
-      const bx = document.getElementById('sc2-box-' + k);
-      if (st){ st.textContent = 'Pending check…'; st.setAttribute('fill', '#485866'); }
-      if (bx){ bx.setAttribute('fill', '#ffffff'); bx.setAttribute('stroke', '#8a96a3'); }
-    });
-    const orig = [["#fdeceb", "#a5352e", "Flaw 1: 'Only mineralised animal bones count as body fossils.'"], ["#fef4e2", "#8c5812", "Flaw 2: 'A fossil can never be both a cast and a trace fossil.'"], ["#eaf0f8", "#2b4c7e", "Hinge: Why separate what it represents from preservation form?"]];
-    orig.forEach((o, i) => {
-      const r = document.getElementById('sc2-rep-' + i);
-      const t = document.getElementById('sc2-rep-txt-' + i);
-      if (r){ r.setAttribute('fill', o[0]); r.setAttribute('stroke', o[1]); }
-      if (t){ t.textContent = o[2]; t.setAttribute('fill', '#16222d'); }
-    });
-  };
-})();
-</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1496,7 +1121,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1612,88 +1237,5 @@ setInterval(pace, 15000);
 
 stageChanged();
 window.addEventListener('load', function(){ later(); });
-})();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-const D=JSON.parse(Q('newData').textContent),e=D.e, cfg=JSON.parse(Q('aaa-cfg').textContent);
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-const priv=Q('privateTools'),area=Q('privContent');
-function esc(s){let d=document.createElement('div');d.textContent=s;return d.innerHTML}
-function openTools(mode){
- if(!priv.open)priv.showModal();
- area.innerHTML='<h2>Staff preparation</h2><p>Pause the projection or use a private display before opening this panel.</p><button class="newbtn primary" id="continuePrivate">Continue privately</button>';
- Q('continuePrivate').onclick=()=>mode==='print'?printConfig():guide();
-}
-function guide(){
- area.innerHTML='<h2>'+esc(cfg.title)+'</h2><p>Use the current plan and a private first response. Allocate one card and tick one valid response format. Keep the outcome the same.</p><p>● Core · model and frame &nbsp; ■ Extend · a cue &nbsp; ✚ Challenge · independent first try. The green hexagon links a short model and practice back to the task.</p><p><strong>On a missed check</strong> '+esc(e.cue)+'</p><p><strong>Look for</strong> '+esc(e.proof)+'</p><p>'+esc(e.warning||'')+'</p><p>'+esc(D.sensitive)+'</p><h3>Weekly plan · adapt before using</h3><textarea id="planCopy" readonly></textarea><p>Use the two-page staff sheet for the answers, recording space and next check. Do not project the record.</p><button type="button" id="markPlan" class="newbtn primary">Select plan text</button>';
- Q('planCopy').value=D.plan;
- Q('markPlan').onclick=()=>{Q('planCopy').select();Q('planCopy').focus()};
-}
-function printConfig(){
- area.innerHTML='<h2>Print one assigned card</h2><label>Card <select id="copyRoute"><option value="">Select a marker</option><option value="0">● Blue circle · Core / Supported</option><option value="1">■ Orange square · Extend / Guided</option><option value="2">✚ Purple plus · Challenge / Independent</option><option value="3">⬡ Green hexagon · Short sequence</option></select></label><label>Paper <select id="paperTone"><option value="#fff">White</option><option value="#e8f4fe">Blue</option><option value="#ffeef3">Pink</option><option value="#fff6d9">Cream</option><option value="#edf6eb">Sage</option></select></label><label><input type="checkbox" id="lgPrint"> Larger print · may use extra pages</label><label><input type="checkbox" id="simplePrint"> High contrast</label><label><input type="checkbox" id="showSteps"> Add a visual reminder strip</label><label><input type="checkbox" id="litePrint"> Extra time or fewer questions · one recall and the lead-in</label><p>All three steps and both Exit prompts stay. Cover the Exit until needed. For a standard pair print double-sided, long edge. Enable background graphics for tints.</p><p role="status" id="pMsg"></p><button id="printView" class="newbtn primary">Preview</button>';
- const choose=Q('copyRoute'), msg=Q('pMsg');
- Q('printView').onclick=()=>{
- if(choose.value===''){msg.textContent='Assign a marker first.';return}
- const route=+choose.value, big=Q('lgPrint').checked, simple=Q('simplePrint').checked, few=Q('litePrint').checked, steps=Q('showSteps').checked, paper=Q('paperTone').value;
- let tpl=document.createElement('template');
- tpl.innerHTML=route===3?D.pages[6]:D.pages.slice(route*2,route*2+2).join('');
- if(few&&route<3){let rows=tpl.content.querySelectorAll('.slab p');const first=tpl.content.querySelector('.slab');if(first)all('p',first).slice(1,-1).forEach(p=>p.remove())}
- if(steps)all('.core',tpl.content).forEach(el=>el.querySelector('.lead').insertAdjacentHTML('afterend','<p class="cue">① Look　 →　 ② Try　 →　 ③ Check</p>'));
- area.innerHTML='<div><button class="newbtn" id="backPrint">Settings</button><button class="newbtn primary" id="paperGo">Print this card</button></div><iframe title="Pupil card preview" class="previewSurface" id="cardView"></iframe>';
- Q('backPrint').onclick=printConfig;
- const frame=Q('cardView');Q('paperGo').disabled=true;
- frame.onload=()=>{if(!frame.isConnected||!frame.contentDocument||!frame.contentDocument.querySelector('.pg'))return;if(!big)fitSheets(frame.contentDocument);Q('paperGo').disabled=false;};
- frame.srcdoc='<!doctype html><html lang="en-GB"><meta charset="utf-8"><title>My card</title><style>'+D.css+'</style><body style="--paper:'+paper+'" class="'+(big?'big flow ':'')+(simple?'mono':'')+'">'+tpl.innerHTML+'</body></html>';
- Q('paperGo').onclick=()=>frame.contentWindow.print();
- };
-}
-Q('packsTopBtn').onclick=()=>openTools('print');
-Q('playbookBtn').onclick=()=>openTools('guide');
-Q('closePriv').onclick=()=>priv.close();priv.addEventListener('close',()=>{if(!priv.open)area.textContent=''});
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
 })();
 </script></body></html>

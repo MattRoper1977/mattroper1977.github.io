@@ -517,7 +517,112 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
 </style>
 
 <style id="mbm-public">#nsTopBtn,#packsTopBtn,#playbookBtn{display:none!important}#allLessons,.topbar a.pdfLink{color:inherit;text-decoration:none}.topbar a.pdfLink{display:inline-flex;align-items:center}</style>
-</head>
+<style>/* The first minute is part of Arrival. */
+.mstart,.mtools{background:#ffe09a;color:#162936;border:1px solid #ffe09a;border-radius:9px;min-height:36px;padding:6px 13px;font:700 15px/1.25 system-ui;cursor:pointer;white-space:nowrap}
+.mtools{display:none;background:#294652;border-color:#74909d;color:white}
+body:has(#minute[open]){overflow:hidden!important}
+#minute{--qm:#075d54;--qd:#102f3d;--ql:#dff0e7;--qs:#b2c8c4;box-sizing:border-box;position:fixed;inset:0;width:min(1120px,96vw);height:fit-content;max-height:94vh;max-height:94dvh;margin:auto;border:none;border-radius:24px;padding:0;background:var(--paper,#fffefa);color:var(--qd);font:500 clamp(17px,1.34vw,24px)/1.4 system-ui,sans-serif;text-align:left;box-shadow:0 22px 68px #00141f55;overflow:auto;overscroll-behavior:contain}
+#minute::backdrop{background:rgb(9 32 43 / .86)}
+#minute *{box-sizing:border-box}
+#minute [hidden]{display:none!important}
+#minute p,#minute h2{margin:0;text-transform:none;max-width:none;color:inherit}
+#minute button,.mstart,.mtools{touch-action:manipulation}
+#minute button{cursor:pointer;font:inherit;font-weight:700;line-height:1.27;text-transform:none;letter-spacing:normal;white-space:normal;border:1.5px solid var(--qs);padding:.7em 1em;border-radius:13px;color:var(--qd);background:var(--paper,#fffefa);box-shadow:none;min-height:46px;text-align:left}
+#minute button:hover{border-color:var(--qm);box-shadow:inset 0 0 0 1px var(--qm)}
+#minute button:focus-visible,header.topbar .mstart:focus-visible,header.topbar .mtools:focus-visible{outline:4px solid #de7b24;outline-offset:3px}
+#minute .mqback{position:sticky;top:0;z-index:3;padding:.72em 1.45em;display:flex;align-items:center;gap:1em;background:#112f3c;color:white;justify-content:space-between}
+#minute .mqback strong{font-size:.9em;display:flex;align-items:center;gap:.65em;min-width:0}
+#minute .mqback small{color:#ffdf98;white-space:nowrap;font-size:.92em;letter-spacing:.08em;text-transform:uppercase}
+#minute .mqback span{font-size:1em;font-weight:550;border-left:1px solid #98b2af;padding-left:.78em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#minute .mqback button{min-width:max-content;background:#214954;color:white;border-color:#769196;font-size:.91em;min-height:42px}
+#minute .mqbody{display:grid;grid-template-columns:30% 1fr}
+#minute .mqleft{display:flex;flex-direction:column;align-items:start;justify-content:center;background:var(--ql);padding:1.3em 1.5em;gap:.68em}
+#minute .mqleft>svg{width:100%;height:auto;max-height:230px;align-self:center}
+#minute .mqleft strong{font-size:1.1em;font-weight:800;line-height:1.18}
+#minute .mqleft p{font-size:.96em;line-height:1.42}
+#minute .mqleft small{font-size:.74em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--qm)}
+#minute .mqwork{padding:clamp(17px,2.5vw,37px);display:flex;min-width:0;flex-direction:column;align-items:stretch;gap:1.05em;justify-content:center}
+#minute .mqkind{font-size:.78em;letter-spacing:.12em;font-weight:800;text-transform:uppercase;color:var(--qm)}
+#minute h2{font-size:clamp(25px,2.35vw,39px);line-height:1.2;letter-spacing:-.028em;font-weight:760}
+#minute .mqoptions{display:flex;gap:.55em;flex-direction:column}
+#minute .mqoption{display:flex;align-items:center;gap:.76em;flex:1 1 auto;min-width:0;font-size:1.1em;padding:.56em .78em}
+#minute .mqletter{flex:0 0 1.88em;display:inline-grid;place-items:center;margin:0;height:1.88em;background:#e6efef;border-radius:9px;color:#143e49;font-weight:800;font-size:.9em}
+#minute .mqoption[aria-pressed=true]{background:#e6f3ec;color:#123d39;border-color:#107566;box-shadow:inset 0 0 0 1px #107566}
+#minute .mqoption[aria-pressed=true] .mqletter{background:#0c6057;color:white}
+#minute .mqhint,#minute .mqfeed{border-left:4px solid #128070;border-radius:4px 12px 12px 4px;padding:.65em .9em;background:#e4f3ef;line-height:1.4}
+#minute .mqhint,#minute .mqfeed[data-ask=yes]{border-color:#c07712;background:#fff3d8}
+#minute .mqstep{display:flex;align-items:baseline;gap:.7em;font-size:1.12em;padding:.7em .88em;border:1px solid #bacdc8;border-radius:14px;font-weight:600}
+#minute .mqcontrols{display:flex;align-items:center;gap:.45em;flex-wrap:wrap}
+#minute .mqcontrols button{font-size:.9em;padding:.68em .9em}
+#minute button.mqnext{background:var(--qm);color:#fff;border-color:var(--qm);margin-left:auto}
+#minute .mqcontrols button[aria-expanded=true]{color:#654315;background:#fff3d8;border-color:#c07712}
+#minute .mqcontrols button:disabled{opacity:.55;cursor:default}
+#minute .mqback button:hover{background:#345c66}
+#minute .mqcontrols .mqnext:hover{background:#16483f}
+#minute .mqcolour{width:2.3em;height:1.4em;flex-shrink:0;border-radius:6px;border:1px solid #132e3873;margin-left:auto}
+@media(min-width:1650px){#minute{width:min(1450px,93vw)}}
+@media(max-width:850px){
+#minute{width:96vw;max-height:96dvh;border-radius:17px;font-size:16px}
+#minute .mqback{padding:.7em .9em;gap:.6em}
+#minute .mqback strong{font-size:.8em}
+#minute .mqback span{display:none}
+#minute .mqback button{min-height:42px;font-size:.92em}
+#minute .mqbody{grid-template-columns:1fr}
+#minute .mqleft{display:grid;grid-template-columns:80px minmax(0,1fr);align-content:center;justify-content:start;padding:.6em 1em;column-gap:.95em;row-gap:.1em}
+#minute .mqleft>svg{grid-row:1/4;width:80px;max-height:80px}
+#minute .mqleft p{font-size:.88em}
+#minute .mqleft strong{font-size:1em}
+#minute .mqleft small{font-size:.68em}
+#minute .mqwork{gap:.78em}
+#minute .mqoption,#minute .mqstep{font-size:1.025em}
+#minute .mqcontrols button{font-size:.9em}
+}
+@media(max-width:760px){
+header.topbar .mtools{display:inline-flex;align-items:center;min-height:40px}
+header.topbar .top-tools.mcollapsed{display:none!important}
+header.topbar .mstart{margin-left:auto;min-height:40px}
+header.topbar .brand{display:none}
+header.topbar{gap:6px}
+header.topbar .ttl-wrap{order:3}
+header.topbar .top-tools{order:4}
+header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:14px;padding:6px 8px}
+}
+@media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
+@media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -527,18 +632,16 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
     <span class="ttl">A print for the scene change</span>
     <span class="meta">Creative Arts · BASE · Spring 1 · Week 4</span>
   </div>
-  <div class="top-tools">
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
+  <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Temporary typing pad visible on this screen">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
-    <button id="packsTopBtn" class="tbtn accent-btn" title="Choose a task card, adjust its layout and print">Print cards</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <button id="playbookBtn" class="tbtn" title="40-min plan, Prompt Ladder, Adaptive Playbook &amp; Run Sheet">Staff guide</button>
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Staff sheet: who gets which card, question chain, answers">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -575,10 +678,10 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
     <button><span>7 · Check</span><small>33–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
-<div id="goalline"><b>Goal</b>I can use and review a repeated print to change a scene.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>I can use and review a repeated print to change a scene.</span></label><label><input type="checkbox" data-sc="1"><span>I tested two prints and changed one thing on my wall.</span></label><label><input type="checkbox" data-sc="2"><span>I showed a print to keep and one to try again, with a reason.</span></label></div></div>
+<div id="goalline"><b>Goal</b>I can use and review a repeated print to change a scene.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>I tested two prints and changed one thing on my wall.</span></label><label><input type="checkbox" data-sc="2"><span>I can show a print to keep and one to try again, with a reason.</span></label></div></div>
 <div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board">
   <span class="rr-tag">Board Rule</span>
   <div class="rr-steps"><span class="rr-step" data-rstep="0">Test the edge </span> → <span class="rr-step" data-rstep="1"> Make the wall </span> → <span class="rr-step" data-rstep="2"> Review one print</span></div>
@@ -586,129 +689,19 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
 
 <main class="deck">
 
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive · Sample rack</h1>
-      <span class="pill">0–5 min · silent · on your own</span>
-      <span class="pill muted">Your card</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">Recall clues</button>
-      <button class="mini-btn gold" id="arrPlusBtn">★+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all (4 min)</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Open your book. Start with what you remember.</span>
-    <span class="pill ok">Quiet thinking time</span>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Look closely</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 96" role="img" aria-label="Sample rack"><title>Sample rack</title><rect x="1" y="1" width="648" height="94" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Sample rack</text><rect x="10" y="36" width="630" height="51" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Today’s materials</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">corrugated card, scrap paper and washable paint.</text></svg></div>
-        <div class="canvas-bar"><span>Sample rack</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top">
-            <h3>Joining now?</h3>
-            <button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button>
-          </div>
-          <ul><li>Use your short-sequence card.</li></ul>
-          <div class="cc-foot">Return to the current stage when ready.</div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Open your book or use the type pad.</li><li class="dim">Try each recall question.</li><li class="dim">Think about the lead-in.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">What leaves an impression in a simple print?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Follow the ink from the tool to the paper.</div><div class="ans">Contact with the surface</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">What does a repeated motif do?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Check whether the same shape shows up more than once.</div><div class="ans">Appears again</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">What is a gap between two marks?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Trace the paper between two shapes.</div><div class="ans">Space left clear</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">What might a viewer need to notice at Sample rack?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Point to the material or record that led you to that decision.</div><div class="ans">Accept a feature connected to the brief and a reason to look for it.</div></div><div class="book-frame">Answer the three recall questions in your book or usual mode.</div>
-      <div class="stretch-box" id="arrPlusBox">Point to one part of the Sample rack brief that shaped your first practical choice.</div>
-      <div class="late-tip">Use your short-sequence card.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter · spot the fault</h1>
-      <span class="pill">5–8 min · on your own · write then show</span>
-      <span class="pill gold">First response</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare choices</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Work on your own first. Save the detail that decided it.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Spot the fault</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 268" role="img" aria-label="Weaveshard · source records"><title>Weaveshard · source records</title><rect x="1" y="1" width="648" height="266" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Weaveshard · source records</text><rect x="10" y="36" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><g transform="translate(12,46) scale(0.95)"><path d="M10 9 Q62 16 112 18" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M10 14 Q62 20 117 22" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M10 19 Q62 24 122 26" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M10 24 Q62 28 127 30" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M10 29 Q62 32 132 34" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M10 34 Q62 36 137 38" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path></g><text x="174" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Panel O</text><text x="174" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">A sideways rub across a flat scrap leaves a</text><text x="174" y="97" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">broad smear.</text><rect x="10" y="112" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><g transform="translate(12,122) scale(0.95)"><path d="M13 8 L13 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M27 8 L27 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M41 8 L41 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M55 8 L55 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M69 8 L69 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M83 8 L83 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M97 8 L97 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M111 8 L111 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M125 8 L125 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path></g><text x="174" y="133" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Panel K</text><text x="174" y="154" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">A string under the paper produces four raised</text><text x="174" y="173" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">stripe marks in the rubbing.</text><rect x="10" y="188" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><g transform="translate(12,198) scale(0.95)"><circle cx="14" cy="14" r="2" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="19" cy="26" r="3" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="14" cy="38" r="4" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="29" cy="14" r="3" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="34" cy="26" r="4" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="29" cy="38" r="2" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="44" cy="14" r="4" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="49" cy="26" r="2" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="44" cy="38" r="3" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="59" cy="14" r="2" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="64" cy="26" r="3" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="59" cy="38" r="4" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="74" cy="14" r="3" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="79" cy="26" r="4" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="74" cy="38" r="2" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="89" cy="14" r="4" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="94" cy="26" r="2" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="89" cy="38" r="3" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="104" cy="14" r="2" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="109" cy="26" r="3" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="104" cy="38" r="4" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="119" cy="14" r="3" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="124" cy="26" r="4" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="119" cy="38" r="2" fill="#558177" stroke="#344f54" stroke-width="2"></circle></g><text x="174" y="209" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Panel M</text><text x="174" y="230" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">Four separate blunt touches make a dotted row</text><text x="174" y="249" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">on smooth paper.</text></svg></div>
-      <div class="canvas-bar"><span>Make a first choice.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">How to inspect the case</h3></div>
-        <ul><li>Compare the gaps between separate contacts.</li><li>Point to one feature before you compare answers.</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the case.</li><li class="dim">Record your choice and reason.</li><li class="dim">Show it quietly or pass.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Weaveshard request: Make a spaced texture from direct touches. All three were filed under “misses the request”. Which record was filed wrongly?</p>
-      <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>A ·</b> Panel O</div><div class="opt-why">Panel O: A single sideways rub produces a continuous smear.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>B ·</b> Panel K</div><div class="opt-why">Panel K: The raised string made the stripes from underneath.</div></button><button class="opt-btn" data-ok="1" data-idx="2"><div><b>C ·</b> Panel M</div><div class="opt-why">Four separate blunt touches make a dotted row on smooth paper. That meets the request to make a spaced texture from direct touches.</div></button></div>
-      <div class="tally-bar noprint">
-        <b>Silent tally:</b>
-
-
-
-
-      </div>
-      <div class="book-frame">
-        <b>In your book · one response</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">Frame</button>
-          <button data-tier="ind">Starter</button>
-          <button data-tier="asp">Own words</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">At Weaveshard, check each panel for two clues: the tool touches the top of the paper directly, and clear gaps stay between the marks.</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>Compare how each mark was made and whether clear space stays between touches. Which panel was filed wrongly at Weaveshard?</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Decide which record at Weaveshard makes a spaced texture from direct touches. Give a detail that rules out the nearest alternative.</div>
-      </div>
-      <div class="late-tip">Start with one choice. Tell an adult quietly if you prefer.</div>
-
-    </div>
-  </div>
-</section>
-
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do · Watch the model</h1>
       <span class="pill">8–13 min · teacher models → fade to you</span>
-      <span class="pill muted">Watch, then try</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal step boxes</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
@@ -721,148 +714,26 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
         <h2 id="idoVisTitle">Look at the source</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 217" role="img" aria-label="Sponge rain"><title>Sponge rain</title><rect x="1" y="1" width="648" height="215" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="17" y="24" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Sponge rain</text><g transform="translate(21,42) scale(1.4)"><path d="M6 30 Q22 18 51 31 Q33 44 6 38Z" fill="#668b85" stroke="#304953" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path></g><text x="16" y="159" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">I press a barely damp sponge on scrap first because paint collects</text><text x="16" y="179" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">along its lower edge.</text></svg></div>
+      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 650 217" role="img" aria-label="Sponge rain"><title>Sponge rain</title><rect x="1" y="1" width="648" height="215" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="17" y="24" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Sponge rain</text><g transform="translate(21,42) scale(1.4)"><path d="M6 30 Q22 18 51 31 Q33 44 6 38Z" fill="#668b85" stroke="#304953" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path></g><text x="16" y="159" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">I press a barely damp sponge on scrap first because paint collects</text><text x="16" y="179" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">along its lower edge.</text></svg></div>
       <div class="canvas-bar"><span id="idoVisCap">I press a barely damp sponge on scrap first because paint collects along its lower edge.</span></div>
       <div class="analogy-box" id="idoAnalogy">Like stepping across dry paving in wet boots: lifting your foot straight leaves crisp prints, and shorter steps pack them closer.</div>
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Watch the first example.</li><li class="dim">Anticipate the next move.</li><li class="dim">Try the last step before the reveal.</li></ol>
-      </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Look at the source</button><button class="tab-btn" data-idotab="1">2 · Make the first move</button><button class="tab-btn" data-idotab="2">3 · Try the change</button><button class="tab-btn" data-idotab="3">4 · Read and review</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Look at the source</b></p><p>I press a barely damp sponge on scrap first because paint collects along its lower edge.</p><div class="wo"><span class="wl">Why does the maker press the damp sponge on scrap paper first?</span><span class="wp">Think, then reveal</span><span class="wa">Extra paint pools along the lower edge, so testing on scrap stops a blot.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Make the first move</b></p><p>I lift it straight so I can see its broken print without a smear.</p><div class="wo"><span class="wl">What does lifting the sponge straight up prevent?</span><span class="wp">Think, then reveal</span><span class="wa">It leaves a crisp broken print instead of a sideways smear.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Try the change</b></p><p>I leave a finger-width between the next three prints because my rain should fall in separate patches.</p><div class="wo"><span class="wl">Why does the maker leave a finger-width gap between the three prints?</span><span class="wp">Think, then reveal</span><span class="wa">The clear spaces make the rain fall in separate patches rather than one puddle.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Try the last move · Read and review</b></p><p>I compare the strip to the first smear and keep the clear gaps; they make the pause visible.</p><div class="wo"><span class="wl">What comparison shows that the straight lift and clear gaps worked?</span><span class="wp">Think, then reveal</span><span class="wa">Compared with the first smear, the spaced prints keep each pause easy to see.</span></div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Look at the source</b></p><p>I press a barely damp sponge on scrap first because paint collects along its lower edge.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Extra paint pools along the lower edge, so testing on scrap stops a blot.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Make the first move</b></p><p>I lift it straight so I can see its broken print without a smear.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">It leaves a crisp broken print instead of a sideways smear.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Try the change</b></p><p>I leave a finger-width between the next three prints because my rain should fall in separate patches.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">The clear spaces make the rain fall in separate patches rather than one puddle.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Worked example · Read and review</b></p><p>I compare the strip to the first smear and keep the clear gaps; they make the pause visible.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Compared with the first smear, the spaced prints keep each pause easy to see.</span></div></div></div>
 
     </div>
   </div>
 </section>
 
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do · fix a broken example</h1>
-      <span class="pill">13–17 min · together · decide privately or pass</span>
-      <span class="pill gold">Think together</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Think, compare with a partner, then volunteer a reason.</span>
-    <span class="pill ok" id="wd1Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Fix a broken example</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 268" role="img" aria-label="Flaxnub · source records"><title>Flaxnub · source records</title><rect x="1" y="1" width="648" height="266" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Flaxnub · source records</text><rect x="10" y="36" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><g transform="translate(12,46) scale(0.95)"><rect x="6" y="10" width="137" height="31" rx="3" fill="#405c69" stroke="#304953" stroke-width="2"></rect></g><text x="174" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Strip C</text><text x="174" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">A pool of paint covers the grooves and deposits</text><text x="174" y="97" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">a filled block.</text><rect x="10" y="112" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><g transform="translate(12,122) scale(0.95)"><path d="M10 9 Q62 16 112 18" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M10 14 Q62 20 117 22" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M10 19 Q62 24 122 26" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M10 24 Q62 28 127 30" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M10 29 Q62 32 132 34" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M10 34 Q62 36 137 38" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path></g><text x="174" y="133" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Strip E</text><text x="174" y="154" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">The ribbed face is pulled sideways until the</text><text x="174" y="173" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">gaps close.</text><rect x="10" y="188" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><g transform="translate(12,198) scale(0.95)"><path d="M13 8 L13 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M27 8 L27 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M41 8 L41 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M55 8 L55 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M69 8 L69 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M83 8 L83 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M97 8 L97 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M111 8 L111 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M125 8 L125 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path></g><text x="174" y="209" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Strip A</text><text x="174" y="230" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">The ribbed face is inked lightly and lifted</text><text x="174" y="249" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">straight. The fine bars keep clear spaces.</text></svg></div>
-      <div class="canvas-bar"><span id="wd1Cap">Use the evidence before hearing another reason.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Look for the deciding detail.</li><li class="dim">Compare your reasons.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">Flaxnub</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">Flaxnub request: Keep the ribs separate in a repeated print. The draft points to Strip E. Which record should it point to?</div><div class="w3-source"><button type="button" class="btn small" data-w3-record="wd1-0">View Flaxnub drawing</button><dl style="margin:.4rem 0"><dt><b>Strip C</b></dt><dd style="margin:0 0 .3rem">A pool of paint covers the grooves and deposits a filled block.</dd><dt><b>Strip E</b></dt><dd style="margin:0 0 .3rem">The ribbed face is pulled sideways until the gaps close.</dd><dt><b>Strip A</b></dt><dd style="margin:0 0 .3rem">The ribbed face is inked lightly and lifted straight. The fine bars keep clear spaces.</dd></dl></div><div class="wd-clue" id="clue-wd1-0">Check the grooves after contact and at the moment of lift.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">Strip A</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">Strip C</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">Strip E</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Ridgetuck</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">Ridgetuck request: Guide the eye along one fine route. The draft points to Trial C. Which record should it point to?</div><div class="w3-source"><button type="button" class="btn small" data-w3-record="wd1-1">View Ridgetuck drawing</button><dl style="margin:.4rem 0"><dt><b>Trial C</b></dt><dd style="margin:0 0 .3rem">A flat crayon on ridged card leaves repeated parallel bands.</dd><dt><b>Trial E</b></dt><dd style="margin:0 0 .3rem">The crayon tip on smooth paper leaves a single narrow track.</dd><dt><b>Trial G</b></dt><dd style="margin:0 0 .3rem">Short tip touches leave scattered dots over the lane.</dd></dl></div><div class="wd-clue" id="clue-wd1-1">Follow a single mark from end to end.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">Trial C</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">Trial E</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">Trial G</button></div><div class="wd-fb" id="fb-wd1-1"></div></div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="" >Start again</button><button type="button" id="useMore" class="" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>A row of fence posts seems to tip in the wind. All our prints stand straight. What could move?</h2><p class="">Tilt the card edge before each new print. Lift it straight off.</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="">The posts can lean more with each print. The changing angle suggests wind.</p></div><div class="hingeStep" hidden><p class="">Keep the same gaps. Make the posts seem to stand back up.</p></div><div class="hingeStep" hidden><p class="">Start with the biggest lean. Tilt the edge less each time until the last print stands straight.</p></div></div><button type="button" id="hingeBack" class="" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>5 · We do 2 · Test the decision</h1>
-      <span class="pill">17–20 min · hinge and retry</span>
-      <span class="pill gold">Decision and reason</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Parallel recheck (no menu)</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Keep your first decision. Check it against a second case.</span>
-    <span class="pill ok" id="wd2Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Test the decision</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 268" role="img" aria-label="Dabspur · source records"><title>Dabspur · source records</title><rect x="1" y="1" width="648" height="266" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Dabspur · source records</text><rect x="10" y="36" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><g transform="translate(12,46) scale(0.95)"><rect x="6" y="10" width="137" height="31" rx="3" fill="#405c69" stroke="#304953" stroke-width="2"></rect></g><text x="174" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Print F</text><text x="174" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">Extra paint fills the pores and leaves a solid</text><text x="174" y="97" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">patch.</text><rect x="10" y="112" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><g transform="translate(12,122) scale(0.95)"><circle cx="14" cy="14" r="2" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="19" cy="26" r="3" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="14" cy="38" r="4" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="29" cy="14" r="3" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="34" cy="26" r="4" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="29" cy="38" r="2" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="44" cy="14" r="4" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="49" cy="26" r="2" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="44" cy="38" r="3" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="59" cy="14" r="2" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="64" cy="26" r="3" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="59" cy="38" r="4" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="74" cy="14" r="3" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="79" cy="26" r="4" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="74" cy="38" r="2" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="89" cy="14" r="4" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="94" cy="26" r="2" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="89" cy="38" r="3" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="104" cy="14" r="2" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="109" cy="26" r="3" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="104" cy="38" r="4" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="119" cy="14" r="3" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="124" cy="26" r="4" fill="#558177" stroke="#344f54" stroke-width="2"></circle><circle cx="119" cy="38" r="2" fill="#558177" stroke="#344f54" stroke-width="2"></circle></g><text x="174" y="133" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Print B</text><text x="174" y="154" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">A pressed sponge lifts cleanly and leaves</text><text x="174" y="173" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">separate pores.</text><rect x="10" y="188" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><g transform="translate(12,198) scale(0.95)"><path d="M10 9 Q62 16 112 18" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M10 14 Q62 20 117 22" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M10 19 Q62 24 122 26" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M10 24 Q62 28 127 30" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M10 29 Q62 32 132 34" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M10 34 Q62 36 137 38" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path></g><text x="174" y="209" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Print D</text><text x="174" y="230" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">A sponge is dragged sideways, joining the marks</text><text x="174" y="249" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">into streaks.</text></svg></div>
-      <div class="canvas-bar"><span id="wd2Cap">Use the evidence before hearing another reason.</span></div>
-      <div class="parallel-box" id="parallelBox"><h4>Parallel check</h4><p>Two prints merge when the pad rocks. What could the maker try without changing paint?</p><button class="mini-btn" id="parRevBtn">Reveal after your try</button><div class="wd-fb ok" id="parAns">Press and lift without rocking. Inspect whether the second outline disappears.</div></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Try each case.</li><li class="dim">Keep your first answer before checking.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Dabspur</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">Dabspur request: Suggest sideways movement across the strip. The draft points to Print B. Which record should it point to?</div><div class="w3-source"><button type="button" class="btn small" data-w3-record="wd2-0">View Dabspur drawing</button><dl style="margin:.4rem 0"><dt><b>Print F</b></dt><dd style="margin:0 0 .3rem">Extra paint fills the pores and leaves a solid patch.</dd><dt><b>Print B</b></dt><dd style="margin:0 0 .3rem">A pressed sponge lifts cleanly and leaves separate pores.</dd><dt><b>Print D</b></dt><dd style="margin:0 0 .3rem">A sponge is dragged sideways, joining the marks into streaks.</dd></dl></div><div class="wd-clue" id="clue-wd2-0">Look at what the hand did after contact.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">Print F</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">Print B</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">Print D</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Pressdrift</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">Pressdrift request: Test how spacing alone changes the feel of a printed border. The draft points to Row K. Which record should it point to?</div><div class="w3-source"><button type="button" class="btn small" data-w3-record="wd2-1">View Pressdrift drawing</button><dl style="margin:.4rem 0"><dt><b>Row I</b></dt><dd style="margin:0 0 .3rem">The maker keeps each gap equal and swaps round stamps for square stamps.</dd><dt><b>Row K</b></dt><dd style="margin:0 0 .3rem">The maker narrows the gaps and swaps to a much wider second stamp.</dd><dt><b>Row G</b></dt><dd style="margin:0 0 .3rem">The maker keeps one stamp and changes the gaps from wide to narrow.</dd></dl></div><div class="wd-clue" id="clue-wd2-1">Check what changes and what stays the same along the border.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">Row G</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">Row I</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">Row K</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div>
-      <div class="self-check"><b>Quiet check-in</b> Point to the detail you used. Show an adult if you want to revisit it.</div>
-
-    </div>
-  </div>
-</div></section>
-
-
-<section class="screen" id="scr-solo"><div class="newunit"><div class="newbar"><span class="eyebrow">My task   /   One step at a time</span><div><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary" >Next step →</button></div></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source" tabindex="0"><p><b>Studio brief</b> · Prop brief: show a wall that seems to close in or open out. Dip the edge of corrugated card in a shallow patch of paint, test it on scrap and lift it straight. Make a print strip for the wall.</p><p><b>Bench lay-out</b> · A straight card edge and a fluted edge can be tried on scrap. The long wall strip starts blank so its spacing belongs to the maker.</p><p><b>Materials</b> · Corrugated card, scrap paper and washable paint.</p></div></div><div class="newtile alt"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Test the edge</h2><p class="">Try two impressions. Keep the edge out of your face and use a paper scrap under the print.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Make the wall</h2><p class="">Repeat the print along a strip. Change one thing to suggest the wall moving.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Review one print</h2><p class="">Mark one impression to keep and one you would retest. Give a reason tied to your wall.</p></div><p class="cue">Use the format marked on your card. Keep your first attempt.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I tested two prints and changed one thing on my wall.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I showed a print to keep and one to try again, with a reason.</span></label><details><summary>Test the same work</summary><p class="">Trace your strip from the far end. Does the wall now seem to move the other way? Find the turning point.</p></details></div></div></div></section><section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately • two things to look for</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I tested two prints and changed one thing on my wall.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I showed a print to keep and one to try again, with a reason.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check · A fresh case</h1>
-      <span class="pill">33–36 min · everyone answers · 1 / 2 / 3 or pass</span>
-      <span class="pill gold">Evidence check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare choices</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Use the new evidence to make your own decision.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Inspect the choices</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 248" role="img" aria-label="Shellflute · source records"><title>Shellflute · source records</title><rect x="1" y="1" width="648" height="246" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Shellflute · source records</text><rect x="10" y="36" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Strip I</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">Five straight lifts use the same edge. Spaces grow wider after</text><text x="24" y="97" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">each print.</text><rect x="10" y="112" width="630" height="51" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="133" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Strip K</text><text x="24" y="154" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">Five straight lifts use the same edge and the spaces stay equal.</text><rect x="10" y="168" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="189" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Strip M</text><text x="24" y="210" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">Five prints touch. Halfway along, the maker turns the card on its</text><text x="24" y="229" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">flat face.</text></svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Read the three possibilities.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Inspect 1</button><button class="mini-btn chk-scan-btn" data-scan="1">Inspect 2</button><button class="mini-btn chk-scan-btn" data-scan="2">Inspect 3</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Decide on your own.</li><li class="dim">Point to your evidence.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Shellflute request: Make a printed doorway seem to open through spacing alone. Which record would you select?</p>
-      <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1 ·</b> Strip M</div><div class="opt-why">Strip M: Turning the card changes the shape of the mark as well.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>2 ·</b> Strip I</div><div class="opt-why">Five straight lifts use the same edge. Spaces grow wider after each print. That meets the request to make a printed doorway seem to open through spacing alone.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3 ·</b> Strip K</div><div class="opt-why">Strip K: The equal gaps show no opening through spacing.</div></button></div>
-      <div class="book-frame">My deciding detail was ___.</div>
-      <div class="late-tip">Join this case wherever you got to on your card.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-signoff"><div class="newunit"><div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit" class="" >Cover the follow-up</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p class="">At Flutewick the print maker wants a row of bars that gets more crowded. Which movement could create that change without covering the bars in paint?</p><button type="button" id="showB" class="primary" >Show part B →</button></div><div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p class="">What would you compare at the two ends?</p><button type="button" id="respond" class="primary" >After feedback →</button></div></div><div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Make your change in the same colour, on the same page, or in your usual way. Show an adult what you changed and why.</div><p class="cue">Optional private check • Tell an adult which step still feels hard. You can say red, amber or green, point to your card, or pass. Agree what will help and check it together.</p></div></div></section></main>
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · Use your card · 13–17 min</div><h1>Follow one rib from one print to the next.</h1><div class="source-panel" data-source="0"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 650 268" role="img" aria-label="Flaxnub · source records"><title>Flaxnub · source records</title><rect x="1" y="1" width="648" height="266" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Flaxnub · source records</text><rect x="10" y="36" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><g transform="translate(12,46) scale(0.95)"><rect x="6" y="10" width="137" height="31" rx="3" fill="#405c69" stroke="#304953" stroke-width="2"></rect></g><text x="174" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Strip C</text><text x="174" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">A pool of paint covers the grooves and deposits</text><text x="174" y="97" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">a filled block.</text><rect x="10" y="112" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><g transform="translate(12,122) scale(0.95)"><path d="M10 9 Q62 16 112 18" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M10 14 Q62 20 117 22" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M10 19 Q62 24 122 26" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M10 24 Q62 28 127 30" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M10 29 Q62 32 132 34" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M10 34 Q62 36 137 38" fill="none" stroke="#6c8183" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path></g><text x="174" y="133" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Strip E</text><text x="174" y="154" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">The ribbed face is pulled sideways until the</text><text x="174" y="173" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">gaps close.</text><rect x="10" y="188" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><g transform="translate(12,198) scale(0.95)"><path d="M13 8 L13 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M27 8 L27 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M41 8 L41 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M55 8 L55 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M69 8 L69 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M83 8 L83 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M97 8 L97 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M111 8 L111 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path><path d="M125 8 L125 43" fill="none" stroke="#4f7772" stroke-width="5" stroke-linecap="round"></path></g><text x="174" y="209" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Strip A</text><text x="174" y="230" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">The ribbed face is inked lightly and lifted</text><text x="174" y="249" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">straight. The fine bars keep clear spaces.</text></svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Try the new case on your card</h1><div class="source-panel" data-source="0"><p>A row of fence posts seems to tip in the wind. All our prints stand straight.</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main>
 
 <dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
@@ -872,12 +743,12 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
   <div class="dlg-body" id="aaaModalBody"></div>
 </dialog>
 
-<dialog id="privateTools"><button id="closePriv" class="newbtn" style="float:right">Close</button><div id="privContent"></div></dialog><dialog id="tkaPace" aria-labelledby="tkaPaceT"><h2 id="tkaPaceT">Pace by the clock</h2>
+<dialog id="tkaPace" aria-labelledby="tkaPaceT"><h2 id="tkaPaceT">Pace by the clock</h2>
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"ART_BUILD_S1_W04_P2","title":"A print for the scene change","world":"Sample rack","subject":"Creative Arts","pathway":"BASE","slot":"Date: ____ · Next","lo":"I can use and review a repeated print to change a scene.","sc":["I can use and review a repeated print to change a scene.","I tested two prints and changed one thing on my wall.","I showed a print to keep and one to try again, with a reason."],"rule":"Test the edge → Make the wall → Review one print","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[1,2],"7":[2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"Look at the source","caption":"I press a barely damp sponge on scrap first because paint collects along its lower edge.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 217\" role=\"img\" aria-label=\"Sponge rain\"><title>Sponge rain<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"215\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"17\" y=\"24\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Sponge rain<\/text><g transform=\"translate(21,42) scale(1.4)\"><path d=\"M6 30 Q22 18 51 31 Q33 44 6 38Z\" fill=\"#668b85\" stroke=\"#304953\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"16\" y=\"159\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">I press a barely damp sponge on scrap first because paint collects<\/text><text x=\"16\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">along its lower edge.<\/text><\/svg>","rsteps":[0]},{"title":"Make the first move","caption":"I lift it straight so I can see its broken print without a smear.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 197\" role=\"img\" aria-label=\"Sponge rain\"><title>Sponge rain<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"195\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"17\" y=\"24\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Sponge rain<\/text><g transform=\"translate(21,42) scale(1.4)\"><g transform=\"translate(14,23) scale(1.3)\"><circle cx=\"4\" cy=\"4\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"13\" cy=\"9\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"23\" cy=\"2\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"15\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><\/g><\/g><text x=\"16\" y=\"159\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">I lift it straight so I can see its broken print without a smear.<\/text><\/svg>","rsteps":[1]},{"title":"Try the change","caption":"I leave a finger-width between the next three prints because my rain should fall in separate patches.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 217\" role=\"img\" aria-label=\"Sponge rain\"><title>Sponge rain<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"215\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"17\" y=\"24\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Sponge rain<\/text><g transform=\"translate(21,42) scale(1.4)\"><g transform=\"translate(14,23) scale(1.3)\"><circle cx=\"4\" cy=\"4\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"13\" cy=\"9\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"23\" cy=\"2\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"15\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><\/g><g transform=\"translate(76,23) scale(1.3)\"><circle cx=\"4\" cy=\"4\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"13\" cy=\"9\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"23\" cy=\"2\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"15\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><\/g><g transform=\"translate(138,23) scale(1.3)\"><circle cx=\"4\" cy=\"4\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"13\" cy=\"9\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"23\" cy=\"2\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"15\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><\/g><\/g><text x=\"16\" y=\"159\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">I leave a finger-width between the next three prints because my rain<\/text><text x=\"16\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">should fall in separate patches.<\/text><\/svg>","rsteps":[2]},{"title":"Read and review","caption":"I compare the strip to the first smear and keep the clear gaps; they make the pause visible.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 217\" role=\"img\" aria-label=\"Sponge rain\"><title>Sponge rain<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"215\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"17\" y=\"24\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Sponge rain<\/text><g transform=\"translate(21,42) scale(1.4)\"><g transform=\"translate(14,23) scale(1.3)\"><circle cx=\"4\" cy=\"4\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"13\" cy=\"9\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"23\" cy=\"2\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"15\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><\/g><g transform=\"translate(76,23) scale(1.3)\"><circle cx=\"4\" cy=\"4\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"13\" cy=\"9\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"23\" cy=\"2\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"15\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><\/g><g transform=\"translate(138,23) scale(1.3)\"><circle cx=\"4\" cy=\"4\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"13\" cy=\"9\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"23\" cy=\"2\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"15\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><\/g><\/g><text x=\"16\" y=\"159\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">I compare the strip to the first smear and keep the clear gaps; they<\/text><text x=\"16\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">make the pause visible.<\/text><\/svg>","rsteps":[2]}],"wd1":[{"name":"Flaxnub","goal":"keep the ribs separate in a repeated print","clue":"Check the grooves after contact and at the moment of lift.","text":"Flaxnub request: Keep the ribs separate in a repeated print. The draft points to Strip E. Which record should it point to?","choices":["Strip A","Strip C","Strip E"],"ok_idx":0,"why_ok":"The ribbed face is inked lightly and lifted straight. The fine bars keep clear spaces. That meets the request to keep the ribs separate in a repeated print.","why_no":"Strip C: The flooded grooves turn the spaces into a solid block. Strip E: The sideways pull bridges the gaps between bars.","optionNotes":["The ribbed face is inked lightly and lifted straight. The fine bars keep clear spaces. That meets the request to keep the ribs separate in a repeated print.","Strip C: The flooded grooves turn the spaces into a solid block.","Strip E: The sideways pull bridges the gaps between bars."],"source":[["Strip C","A pool of paint covers the grooves and deposits a filled block.","m:solid"],["Strip E","The ribbed face is pulled sideways until the gaps close.","m:drag"],["Strip A","The ribbed face is inked lightly and lifted straight. The fine bars keep clear spaces.","m:bands"]],"answer":"Strip A","code":"Flaxnub","sourceRows":[["Strip C","A pool of paint covers the grooves and deposits a filled block.","m:solid"],["Strip E","The ribbed face is pulled sideways until the gaps close.","m:drag"],["Strip A","The ribbed face is inked lightly and lifted straight. The fine bars keep clear spaces.","m:bands"]],"picture":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 268\" role=\"img\" aria-label=\"Flaxnub · source records\"><title>Flaxnub · source records<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"266\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Flaxnub · source records<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><g transform=\"translate(12,46) scale(0.95)\"><rect x=\"6\" y=\"10\" width=\"137\" height=\"31\" rx=\"3\" fill=\"#405c69\" stroke=\"#304953\" stroke-width=\"2\"/><\/g><text x=\"174\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Strip C<\/text><text x=\"174\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">A pool of paint covers the grooves and deposits<\/text><text x=\"174\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">a filled block.<\/text><rect x=\"10\" y=\"112\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><g transform=\"translate(12,122) scale(0.95)\"><path d=\"M10 9 Q62 16 112 18\" fill=\"none\" stroke=\"#6c8183\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 14 Q62 20 117 22\" fill=\"none\" stroke=\"#6c8183\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 19 Q62 24 122 26\" fill=\"none\" stroke=\"#6c8183\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 24 Q62 28 127 30\" fill=\"none\" stroke=\"#6c8183\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 29 Q62 32 132 34\" fill=\"none\" stroke=\"#6c8183\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 34 Q62 36 137 38\" fill=\"none\" stroke=\"#6c8183\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"174\" y=\"133\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Strip E<\/text><text x=\"174\" y=\"154\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The ribbed face is pulled sideways until the<\/text><text x=\"174\" y=\"173\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">gaps close.<\/text><rect x=\"10\" y=\"188\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><g transform=\"translate(12,198) scale(0.95)\"><path d=\"M13 8 L13 43\" fill=\"none\" stroke=\"#4f7772\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M27 8 L27 43\" fill=\"none\" stroke=\"#4f7772\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M41 8 L41 43\" fill=\"none\" stroke=\"#4f7772\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M55 8 L55 43\" fill=\"none\" stroke=\"#4f7772\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M69 8 L69 43\" fill=\"none\" stroke=\"#4f7772\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M83 8 L83 43\" fill=\"none\" stroke=\"#4f7772\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M97 8 L97 43\" fill=\"none\" stroke=\"#4f7772\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M111 8 L111 43\" fill=\"none\" stroke=\"#4f7772\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M125 8 L125 43\" fill=\"none\" stroke=\"#4f7772\" stroke-width=\"5\" stroke-linecap=\"round\"/><\/g><text x=\"174\" y=\"209\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Strip A<\/text><text x=\"174\" y=\"230\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The ribbed face is inked lightly and lifted<\/text><text x=\"174\" y=\"249\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">straight. The fine bars keep clear spaces.<\/text><\/svg>"},{"name":"Ridgetuck","goal":"guide the eye along one fine route","clue":"Follow a single mark from end to end.","text":"Ridgetuck request: Guide the eye along one fine route. The draft points to Trial C. Which record should it point to?","choices":["Trial C","Trial E","Trial G"],"ok_idx":1,"why_ok":"The crayon tip on smooth paper leaves a single narrow track. That meets the request to guide the eye along one fine route.","why_no":"Trial C: Several parallel bands spread the eye across the sheet. Trial G: The marks stop and start rather than carrying one track.","optionNotes":["Trial C: Several parallel bands spread the eye across the sheet.","The crayon tip on smooth paper leaves a single narrow track. That meets the request to guide the eye along one fine route.","Trial G: The marks stop and start rather than carrying one track."],"source":[["Trial C","A flat crayon on ridged card leaves repeated parallel bands.","m:bands"],["Trial E","The crayon tip on smooth paper leaves a single narrow track.","m:line"],["Trial G","Short tip touches leave scattered dots over the lane.","m:dots"]],"answer":"Trial E","code":"Ridgetuck","sourceRows":[["Trial C","A flat crayon on ridged card leaves repeated parallel bands.","m:bands"],["Trial E","The crayon tip on smooth paper leaves a single narrow track.","m:line"],["Trial G","Short tip touches leave scattered dots over the lane.","m:dots"]],"picture":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 268\" role=\"img\" aria-label=\"Ridgetuck · source records\"><title>Ridgetuck · source records<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"266\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Ridgetuck · source records<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><g transform=\"translate(12,46) scale(0.95)\"><path d=\"M13 8 L13 43\" fill=\"none\" stroke=\"#4f7772\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M27 8 L27 43\" fill=\"none\" stroke=\"#4f7772\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M41 8 L41 43\" fill=\"none\" stroke=\"#4f7772\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M55 8 L55 43\" fill=\"none\" stroke=\"#4f7772\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M69 8 L69 43\" fill=\"none\" stroke=\"#4f7772\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M83 8 L83 43\" fill=\"none\" stroke=\"#4f7772\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M97 8 L97 43\" fill=\"none\" stroke=\"#4f7772\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M111 8 L111 43\" fill=\"none\" stroke=\"#4f7772\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M125 8 L125 43\" fill=\"none\" stroke=\"#4f7772\" stroke-width=\"5\" stroke-linecap=\"round\"/><\/g><text x=\"174\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Trial C<\/text><text x=\"174\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">A flat crayon on ridged card leaves repeated<\/text><text x=\"174\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">parallel bands.<\/text><rect x=\"10\" y=\"112\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><g transform=\"translate(12,122) scale(0.95)\"><path d=\"M7 30 L149 20\" fill=\"none\" stroke=\"#3b5863\" stroke-width=\"4\" stroke-linecap=\"round\"/><\/g><text x=\"174\" y=\"133\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Trial E<\/text><text x=\"174\" y=\"154\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The crayon tip on smooth paper leaves a single<\/text><text x=\"174\" y=\"173\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">narrow track.<\/text><rect x=\"10\" y=\"188\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><g transform=\"translate(12,198) scale(0.95)\"><circle cx=\"14\" cy=\"14\" r=\"2\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"19\" cy=\"26\" r=\"3\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"14\" cy=\"38\" r=\"4\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"29\" cy=\"14\" r=\"3\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"34\" cy=\"26\" r=\"4\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"29\" cy=\"38\" r=\"2\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"44\" cy=\"14\" r=\"4\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"49\" cy=\"26\" r=\"2\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"44\" cy=\"38\" r=\"3\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"59\" cy=\"14\" r=\"2\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"64\" cy=\"26\" r=\"3\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"59\" cy=\"38\" r=\"4\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"14\" r=\"3\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"79\" cy=\"26\" r=\"4\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"38\" r=\"2\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"89\" cy=\"14\" r=\"4\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"94\" cy=\"26\" r=\"2\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"89\" cy=\"38\" r=\"3\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"104\" cy=\"14\" r=\"2\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"109\" cy=\"26\" r=\"3\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"104\" cy=\"38\" r=\"4\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"119\" cy=\"14\" r=\"3\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"124\" cy=\"26\" r=\"4\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"119\" cy=\"38\" r=\"2\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><\/g><text x=\"174\" y=\"209\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Trial G<\/text><text x=\"174\" y=\"230\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">Short tip touches leave scattered dots over the<\/text><text x=\"174\" y=\"249\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">lane.<\/text><\/svg>"}],"wd2":[{"name":"Dabspur","goal":"suggest sideways movement across the strip","clue":"Look at what the hand did after contact.","text":"Dabspur request: Suggest sideways movement across the strip. The draft points to Print B. Which record should it point to?","choices":["Print F","Print B","Print D"],"ok_idx":2,"why_ok":"A sponge is dragged sideways, joining the marks into streaks. That meets the request to suggest sideways movement across the strip.","why_no":"Print B: The clean lift leaves separate specks in place. Print F: The full patch hides the direction of travel.","optionNotes":["Print F: The full patch hides the direction of travel.","Print B: The clean lift leaves separate specks in place.","A sponge is dragged sideways, joining the marks into streaks. That meets the request to suggest sideways movement across the strip."],"source":[["Print F","Extra paint fills the pores and leaves a solid patch.","m:solid"],["Print B","A pressed sponge lifts cleanly and leaves separate pores.","m:dots"],["Print D","A sponge is dragged sideways, joining the marks into streaks.","m:drag"]],"answer":"Print D","code":"Dabspur","sourceRows":[["Print F","Extra paint fills the pores and leaves a solid patch.","m:solid"],["Print B","A pressed sponge lifts cleanly and leaves separate pores.","m:dots"],["Print D","A sponge is dragged sideways, joining the marks into streaks.","m:drag"]],"fixed_line":"A sponge is dragged sideways, joining the marks into streaks. That meets the request to suggest sideways movement across the strip.","picture":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 268\" role=\"img\" aria-label=\"Dabspur · source records\"><title>Dabspur · source records<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"266\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Dabspur · source records<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><g transform=\"translate(12,46) scale(0.95)\"><rect x=\"6\" y=\"10\" width=\"137\" height=\"31\" rx=\"3\" fill=\"#405c69\" stroke=\"#304953\" stroke-width=\"2\"/><\/g><text x=\"174\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Print F<\/text><text x=\"174\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">Extra paint fills the pores and leaves a solid<\/text><text x=\"174\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">patch.<\/text><rect x=\"10\" y=\"112\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><g transform=\"translate(12,122) scale(0.95)\"><circle cx=\"14\" cy=\"14\" r=\"2\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"19\" cy=\"26\" r=\"3\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"14\" cy=\"38\" r=\"4\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"29\" cy=\"14\" r=\"3\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"34\" cy=\"26\" r=\"4\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"29\" cy=\"38\" r=\"2\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"44\" cy=\"14\" r=\"4\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"49\" cy=\"26\" r=\"2\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"44\" cy=\"38\" r=\"3\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"59\" cy=\"14\" r=\"2\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"64\" cy=\"26\" r=\"3\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"59\" cy=\"38\" r=\"4\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"14\" r=\"3\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"79\" cy=\"26\" r=\"4\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"38\" r=\"2\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"89\" cy=\"14\" r=\"4\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"94\" cy=\"26\" r=\"2\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"89\" cy=\"38\" r=\"3\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"104\" cy=\"14\" r=\"2\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"109\" cy=\"26\" r=\"3\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"104\" cy=\"38\" r=\"4\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"119\" cy=\"14\" r=\"3\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"124\" cy=\"26\" r=\"4\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"119\" cy=\"38\" r=\"2\" fill=\"#558177\" stroke=\"#344f54\" stroke-width=\"2\"/><\/g><text x=\"174\" y=\"133\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Print B<\/text><text x=\"174\" y=\"154\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">A pressed sponge lifts cleanly and leaves<\/text><text x=\"174\" y=\"173\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">separate pores.<\/text><rect x=\"10\" y=\"188\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><g transform=\"translate(12,198) scale(0.95)\"><path d=\"M10 9 Q62 16 112 18\" fill=\"none\" stroke=\"#6c8183\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 14 Q62 20 117 22\" fill=\"none\" stroke=\"#6c8183\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 19 Q62 24 122 26\" fill=\"none\" stroke=\"#6c8183\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 24 Q62 28 127 30\" fill=\"none\" stroke=\"#6c8183\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 29 Q62 32 132 34\" fill=\"none\" stroke=\"#6c8183\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10 34 Q62 36 137 38\" fill=\"none\" stroke=\"#6c8183\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"174\" y=\"209\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Print D<\/text><text x=\"174\" y=\"230\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">A sponge is dragged sideways, joining the marks<\/text><text x=\"174\" y=\"249\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">into streaks.<\/text><\/svg>"},{"name":"Pressdrift","goal":"test how spacing alone changes the feel of a printed border","clue":"Check what changes and what stays the same along the border.","text":"Pressdrift request: Test how spacing alone changes the feel of a printed border. The draft points to Row K. Which record should it point to?","choices":["Row G","Row I","Row K"],"ok_idx":0,"why_ok":"The maker keeps one stamp and changes the gaps from wide to narrow. That meets the request to test how spacing alone changes the feel of a printed border.","why_no":"Row I: The spacing stays fixed and only the shape changes. Row K: Both spacing and stamp width change.","optionNotes":["The maker keeps one stamp and changes the gaps from wide to narrow. That meets the request to test how spacing alone changes the feel of a printed border.","Row I: The spacing stays fixed and only the shape changes.","Row K: Both spacing and stamp width change."],"source":[["Row I","The maker keeps each gap equal and swaps round stamps for square stamps.","t"],["Row K","The maker narrows the gaps and swaps to a much wider second stamp.","t"],["Row G","The maker keeps one stamp and changes the gaps from wide to narrow.","t"]],"answer":"Row G","code":"Pressdrift","sourceRows":[["Row I","The maker keeps each gap equal and swaps round stamps for square stamps.","t"],["Row K","The maker narrows the gaps and swaps to a much wider second stamp.","t"],["Row G","The maker keeps one stamp and changes the gaps from wide to narrow.","t"]],"fixed_line":"The maker keeps one stamp and changes the gaps from wide to narrow. That meets the request to test how spacing alone changes the feel of a printed border.","picture":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 268\" role=\"img\" aria-label=\"Pressdrift · source records\"><title>Pressdrift · source records<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"266\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Pressdrift · source records<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Row I<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The maker keeps each gap equal and swaps round stamps for square<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">stamps.<\/text><rect x=\"10\" y=\"112\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"133\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Row K<\/text><text x=\"24\" y=\"154\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The maker narrows the gaps and swaps to a much wider second<\/text><text x=\"24\" y=\"173\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">stamp.<\/text><rect x=\"10\" y=\"188\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"209\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Row G<\/text><text x=\"24\" y=\"230\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The maker keeps one stamp and changes the gaps from wide to<\/text><text x=\"24\" y=\"249\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">narrow.<\/text><\/svg>"}],"chkScans":[{"label":"Strip I","note":"Five straight lifts use the same edge. Spaces grow wider after each print.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 116\" role=\"img\" aria-label=\"Shellflute\"><title>Shellflute<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"114\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Shellflute<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Strip I<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">Five straight lifts use the same edge. Spaces grow wider after<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">each print.<\/text><\/svg>"},{"label":"Strip K","note":"Five straight lifts use the same edge and the spaces stay equal.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 96\" role=\"img\" aria-label=\"Shellflute\"><title>Shellflute<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"94\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Shellflute<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"51\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Strip K<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">Five straight lifts use the same edge and the spaces stay equal.<\/text><\/svg>"},{"label":"Strip M","note":"Five prints touch. Halfway along, the maker turns the card on its flat face.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 116\" role=\"img\" aria-label=\"Shellflute\"><title>Shellflute<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"114\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Shellflute<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Strip M<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">Five prints touch. Halfway along, the maker turns the card on its<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">flat face.<\/text><\/svg>"}],"deskRef":{"words":[["print","a mark transferred from one surface to another"],["repeat","to do an action or use a feature again"],["gap","space or time left between events"]],"sources":["Studio brief · Prop brief: show a wall that seems to close in or open out. Dip the edge of corrugated card in a shallow patch of paint, test it on scrap and lift it straight. Make a print strip for the wall.","Bench lay-out · A straight card edge and a fluted edge can be tried on scrap. The long wall strip starts blank so its spacing belongs to the maker.","Materials · Corrugated card, scrap paper and washable paint."],"analogy":"Like stepping across dry paving in wet boots: lifting your foot straight leaves crisp prints, and shorter steps pack them closer.","prompt_ladder":["What does the first lift tell you about the paint?","Point to the named material.","Say the instruction in your words.","My test edge left ___.","Like stepping across dry paving in wet boots: lifting your foot straight leaves crisp prints, and shorter steps pack them closer."],"kit":["corrugated card, scrap paper and washable paint","Book, communication aid or exact-word scribe."],"safety":"Use a shallow dab of washable paint on scrap, wipe spills and clean hands. Offer a dry sample or let the pupil direct a partner.","timing":"Arrival 0–5 · Starter 5–8 · I do 8–13 · We do 13–17 · Hinge 17–20 · My task 20–33 · Check 33–36 · Exit 36–40."},"nextStep":{"feedback":[{"label":"Clean straight lift","look":"Check the edges of your two scrap impressions.","next":"Did the card edge lift cleanly or slide sideways?","edit":"Dip lightly in a shallow paint patch and lift straight up without rocking.","fresh":"A card edge print has a blurred tail on one side. What hand move caused it?","expected":"The card slid sideways during the lift instead of rising straight off the paper."},{"label":"Spacing carries the change","look":"Look along the blank gaps between prints on your wall strip.","next":"Where do the gaps grow narrower or wider along the strip?","edit":"Keep the same card edge and vary only the gap width from one end to the other.","fresh":"All six card prints have the exact same gap. Why does the wall look still?","expected":"Equal gaps keep a steady beat, whereas shrinking or widening gaps suggest closing in or opening out."},{"label":"Choose one print to retest","look":"Compare your clearest impression with your weakest impression on the strip.","next":"Which single print flooded, faded or rocked?","edit":"Circle one print to keep and one to retest, naming the exact mark detail.","fresh":"A maker says 'I would redo print three' without saying why. What detail completes the review?","expected":"Name what went wrong on print three, such as excess paint filling the gap or a tilted lift."},{"label":"One change at a time","look":"Check whether you kept the same card edge across your wall strip.","next":"Did only the spacing change, or did the tool change too?","edit":"Stick to one card edge along the row so the spacing shift is easy to read.","fresh":"A maker shrinks the gaps and flips from the fluted edge to the flat face. What becomes unclear?","expected":"A viewer cannot tell whether the spacing or the flat block made the wall feel heavier."}],"plus":{"before":"Four fluted card prints sit with equal two-finger gaps across a corridor strip.","after":"The same fluted edge prints four times, with the gaps shrinking from two fingers down to almost touching.","question":"How does the second strip make the corridor feel as if it is closing in?","expected":"Keeping the same fluted print while narrowing each gap crowds the marks together towards one end."}}}</script><script id="newData" type="application/json">{"e":{"wonder":"A row of fence posts seems to tip in the wind. All our prints stand straight. What could move?","move":"Tilt the card edge before each new print. Lift it straight off.","reveal":"The posts can lean more with each print. The changing angle suggests wind.","twist":"Keep the same gaps. Make the posts seem to stand back up.","key":"Start with the biggest lean. Tilt the edge less each time until the last print stands straight.","cue":"If the print smears, rehearse the tilt and straight lift with a dry edge. Let the pupil set the next angle.","proof":"Save two test prints and the wall strip. Note the single change, the impression to keep and the one to retry with a reason.","tick1":"I tested two prints and changed one thing on my wall.","tick2":"I showed a print to keep and one to try again, with a reason.","deepen":"Trace your strip from the far end. Does the wall now seem to move the other way? Find the turning point."},"pages":["<div class=\"pg r0 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>A print for the scene change<\/h1><p class=\"lead\"><b>Goal<\/b>  I can use and review a repeated print to change a scene.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1. What leaves an impression in a simple print? A · Shadow across the paper B · Pencil around the border C · Contact with the surface<\/p><p class=\"\">2. What does a repeated motif do? A · Blends two colours B · Appears again C · Fills every gap<\/p><p class=\"\">3. What is a gap between two marks? A · Space left clear B · A darker edge C · A second ink layer<\/p><p class=\"cue\">What might a viewer need to notice at Sample rack?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">Weaveshard request: Make a spaced texture from direct touches. All three were filed under “misses the request”. Which record was filed wrongly? Panel O: A sideways rub across a flat scrap leaves a broad smear. Panel K: A string under the paper produces four raised stripe marks in the rubbing. Panel M: Four separate blunt touches make a dotted row on smooth paper.<\/p><p class=\"options\">A · Panel O   /   B · Panel K   /   C · Panel M<\/p><p class=\"cue\">At Weaveshard, check each panel for two clues: the tool touches the top of the paper directly, and clear gaps stay between the marks.<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">Flaxnub request: Keep the ribs separate in a repeated print. The draft points to Strip E. Which record should it point to?<\/p><p class=\"options\">Strip A    /    Strip C    /    Strip E<\/p><p class=\"\">Ridgetuck request: Guide the eye along one fine route. The draft points to Trial C. Which record should it point to?<\/p><p class=\"options\">Trial C    /    Trial E    /    Trial G<\/p><\/div><div class=\"slab\"><h2>Source<\/h2><p><b>Studio brief<\/b> · Prop brief: show a wall that seems to close in or open out. Dip the edge of corrugated card in a shallow patch of paint, test it on scrap and lift it straight. Make a print strip for the wall.<\/p><p><b>Bench lay-out<\/b> · A straight card edge and a fluted edge can be tried on scrap. The long wall strip starts blank so its spacing belongs to the maker.<\/p><p><b>Materials<\/b> · Corrugated card, scrap paper and washable paint.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r0 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>A print for the scene change<\/h1><p class=\"lead\"><b>Goal<\/b>  I can use and review a repeated print to change a scene.<\/p><div class=\"slab\"><h2>1   Test the edge<\/h2><p class=\"\">Try two impressions. Keep the edge out of your face and use a paper scrap under the print.<\/p><p class=\"cue\">My test edge left ___.  •  Example from practice — Harbour post trial: My test cork stamp left a clean ring once I blotted the wet rim on scrap and lifted straight up.<\/p><\/div><div class=\"stripe\"><h2>2   Make the wall<\/h2><p class=\"\">Repeat the print along a strip. Change one thing to suggest the wall moving.<\/p><p class=\"cue\">My wall changes where ___.<\/p><\/div><div class=\"stripe\"><h2>3   Review one print<\/h2><p class=\"\">Mark one impression to keep and one you would retest. Give a reason tied to your wall.<\/p><p class=\"cue\">I would retest ___ because ___.<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>Show the move and its effect in four frames.<\/p><p><i class=\"flag\"><\/i>Point to the work and speak or sign a reason.<\/p><p><i class=\"flag\"><\/i>Attach three brief notes to the work.<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I tested two prints and changed one thing on my wall.<\/p><p><i class=\"flag\"><\/i>I showed a print to keep and one to try again, with a reason.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   At Flutewick the print maker wants a row of bars that gets more crowded. Which movement could create that change without covering the bars in paint?<\/p><p class=\"\">B   What would you compare at the two ends?<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r1 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>A print for the scene change<\/h1><p class=\"lead\"><b>Goal<\/b>  I can use and review a repeated print to change a scene.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1.  What leaves an impression in a simple print?<\/p><p class=\"\">2.  What does a repeated motif do?<\/p><p class=\"\">3.  What is a gap between two marks?<\/p><p class=\"cue\">What might a viewer need to notice at Sample rack?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">Weaveshard request: Make a spaced texture from direct touches. All three were filed under “misses the request”. Which record was filed wrongly? Panel O: A sideways rub across a flat scrap leaves a broad smear. Panel K: A string under the paper produces four raised stripe marks in the rubbing. Panel M: Four separate blunt touches make a dotted row on smooth paper.<\/p><p class=\"options\">A · Panel O   /   B · Panel K   /   C · Panel M<\/p><p class=\"cue\">Compare how each mark was made and whether clear space stays between touches. Which panel was filed wrongly at Weaveshard?<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">Flaxnub request: Keep the ribs separate in a repeated print. The draft points to Strip E. Which record should it point to?<\/p><p class=\"options\">Strip A    /    Strip C    /    Strip E<\/p><p class=\"\">Ridgetuck request: Guide the eye along one fine route. The draft points to Trial C. Which record should it point to?<\/p><p class=\"options\">Trial C    /    Trial E    /    Trial G<\/p><\/div><div class=\"slab\"><h2>Source<\/h2><p><b>Studio brief<\/b> · Prop brief: show a wall that seems to close in or open out. Dip the edge of corrugated card in a shallow patch of paint, test it on scrap and lift it straight. Make a print strip for the wall.<\/p><p><b>Bench lay-out<\/b> · A straight card edge and a fluted edge can be tried on scrap. The long wall strip starts blank so its spacing belongs to the maker.<\/p><p><b>Materials<\/b> · Corrugated card, scrap paper and washable paint.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r1 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>A print for the scene change<\/h1><p class=\"lead\"><b>Goal<\/b>  I can use and review a repeated print to change a scene.<\/p><div class=\"slab\"><h2>1   Test the edge<\/h2><p class=\"\">Try two impressions. Keep the edge out of your face and use a paper scrap under the print.<\/p><p class=\"cue\">What does the first lift tell you about the paint?<\/p><\/div><div class=\"stripe\"><h2>2   Make the wall<\/h2><p class=\"\">Repeat the print along a strip. Change one thing to suggest the wall moving.<\/p><p class=\"cue\">Which part of the strip lets someone see the change?<\/p><\/div><div class=\"stripe\"><h2>3   Review one print<\/h2><p class=\"\">Mark one impression to keep and one you would retest. Give a reason tied to your wall.<\/p><p class=\"cue\">What print detail helped or hid your idea?<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>Show the move and its effect in four frames.<\/p><p><i class=\"flag\"><\/i>Point to the work and speak or sign a reason.<\/p><p><i class=\"flag\"><\/i>Attach three brief notes to the work.<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I tested two prints and changed one thing on my wall.<\/p><p><i class=\"flag\"><\/i>I showed a print to keep and one to try again, with a reason.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   At Flutewick the print maker wants a row of bars that gets more crowded. Which movement could create that change without covering the bars in paint?<\/p><p class=\"\">B   What would you compare at the two ends?<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r2 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>A print for the scene change<\/h1><p class=\"lead\"><b>Goal<\/b>  I can use and review a repeated print to change a scene.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1.  What leaves an impression in a simple print?<\/p><p class=\"\">2.  What does a repeated motif do?<\/p><p class=\"\">3.  What is a gap between two marks?<\/p><p class=\"cue\">What might a viewer need to notice at Sample rack?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">Weaveshard request: Make a spaced texture from direct touches. All three were filed under “misses the request”. Which record was filed wrongly? Panel O: A sideways rub across a flat scrap leaves a broad smear. Panel K: A string under the paper produces four raised stripe marks in the rubbing. Panel M: Four separate blunt touches make a dotted row on smooth paper.<\/p><p class=\"options\">A · Panel O   /   B · Panel K   /   C · Panel M<\/p><p class=\"cue\">Decide which record at Weaveshard makes a spaced texture from direct touches. Give a detail that rules out the nearest alternative.<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">Flaxnub request: Keep the ribs separate in a repeated print. The draft points to Strip E. Which record should it point to?<\/p><p class=\"options\">Strip A    /    Strip C    /    Strip E<\/p><p class=\"\">Ridgetuck request: Guide the eye along one fine route. The draft points to Trial C. Which record should it point to?<\/p><p class=\"options\">Trial C    /    Trial E    /    Trial G<\/p><\/div><div class=\"slab\"><h2>Source<\/h2><p><b>Studio brief<\/b> · Prop brief: show a wall that seems to close in or open out. Dip the edge of corrugated card in a shallow patch of paint, test it on scrap and lift it straight. Make a print strip for the wall.<\/p><p><b>Bench lay-out<\/b> · A straight card edge and a fluted edge can be tried on scrap. The long wall strip starts blank so its spacing belongs to the maker.<\/p><p><b>Materials<\/b> · Corrugated card, scrap paper and washable paint.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r2 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>A print for the scene change<\/h1><p class=\"lead\"><b>Goal<\/b>  I can use and review a repeated print to change a scene.<\/p><div class=\"slab\"><h2>1   Test the edge<\/h2><p class=\"\">Try two impressions. Keep the edge out of your face and use a paper scrap under the print.<\/p><\/div><div class=\"stripe\"><h2>2   Make the wall<\/h2><p class=\"\">Repeat the print along a strip. Change one thing to suggest the wall moving.<\/p><\/div><div class=\"stripe\"><h2>3   Review one print<\/h2><p class=\"\">Mark one impression to keep and one you would retest. Give a reason tied to your wall.<\/p><\/div><div class=\"box\"><h2>Take it further<\/h2><p class=\"\">Trace your strip from the far end. Does the wall now seem to move the other way? Find the turning point.<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>Show the move and its effect in four frames.<\/p><p><i class=\"flag\"><\/i>Point to the work and speak or sign a reason.<\/p><p><i class=\"flag\"><\/i>Attach three brief notes to the work.<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I tested two prints and changed one thing on my wall.<\/p><p><i class=\"flag\"><\/i>I showed a print to keep and one to try again, with a reason.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   At Flutewick the print maker wants a row of bars that gets more crowded. Which movement could create that change without covering the bars in paint?<\/p><p class=\"\">B   What would you compare at the two ends?<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r3 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>One step at a time<span class=\"side\">Date  __________________<\/span><\/div><h1>A print for the scene change<\/h1><p class=\"lead\"><b>Goal<\/b>  I can use and review a repeated print to change a scene.<\/p><div class=\"slab\"><h2>1   Watch<\/h2><p class=\"\">I lift a sponge straight up to leave one clear edge. A slide can blur that edge.<\/p><\/div><div class=\"stripe\"><h2>2   Together<\/h2><p class=\"\">Mime a lift, then a slide. Sketch the edge each might leave.<\/p><\/div><div class=\"stripe\"><h2>3   Your turn<\/h2><p class=\"\">Try two prints on scrap with the agreed material. Change how you lift.<\/p><\/div><div class=\"box\"><h2>Build on your first try<\/h2><p class=\"\">1.  Compare the two edges.<\/p><p class=\"\">2.  Choose the mark that suits a rough wall. Explain.<\/p><p class=\"\">3.  Use your wall sample. Mark one print to keep and one to try again.<\/p><\/div><div class=\"slab\"><h2>Back to your task<\/h2><p class=\"\">Try two impressions. Keep the edge out of your face and use a paper scrap under the print.<\/p><p class=\"cue\">Keep your first try. Show the next step on the card your teacher gave you.<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I tested two prints and changed one thing on my wall.<\/p><p><i class=\"flag\"><\/i>I showed a print to keep and one to try again, with a reason.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Use alongside your main card   •   Single side<\/strong><\/div><\/div>"],"sensitive":"","subjectCodes":["creative arts","art"],"plan":"Student adaptations • ART_BUILD_S1_W04_P2\nCheck the current target and last evidence privately. Barrier observed: ______\nIf the print smears, rehearse the tilt and straight lift with a dry edge. Let the pupil set the next angle.\nEvidence: Save two test prints and the wall strip. Note the single change, the impression to keep and the one to retry with a reason.\nRecord book/folder or evidence reference, independent action, exact support and one next step. After the pupil responds, log action taken and check again.","css":"@page {size:A4 portrait;margin:0}\n*{box-sizing:border-box}\nbody{margin:0;background:#e0e7ec;font-family:Arial,\"Liberation Sans\",sans-serif;color:#172f43;print-color-adjust:exact;-webkit-print-color-adjust:exact}\n.pg{width:210mm;height:296.5mm;background:var(--paper,#fff);padding:10mm 12mm 10mm;position:relative;break-after:page;margin:0 auto 10px;font-size:18px;line-height:1.26;overflow-wrap:anywhere;--accent:#10639a}\n.pg:last-child{break-after:auto}.pg.r1{--accent:#a44c09}.pg.r2{--accent:#714591}.pg.r3{--accent:#106a58}\n.band{display:flex;gap:14px;align-items:center;border-bottom:3px solid var(--accent);padding-bottom:10px;font-size:14px;font-weight:700;letter-spacing:.09em;color:var(--accent);text-transform:uppercase}\n.band .side{margin-left:auto;color:#456075;font-size:13px}\n.mark{display:inline-block;width:21px;height:21px;background:var(--accent);flex-shrink:0}.r0 .mark{border-radius:50%}.r2 .mark{clip-path:polygon(33% 0%,67% 0%,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}.r3 .mark{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0% 50%)}\nh1,h2,p{margin:0}h1{font-size:1.46em;line-height:1.12;letter-spacing:-.026em;margin:.42em 0 .22em}h2{font-size:1.07em;color:var(--accent);margin-bottom:.26em}\np+p{margin-top:.28em}.lead{font-size:1.02em;color:#214b62}.lead b,.cap{color:var(--accent)}\n.cap{font-size:.8em;font-weight:bold;letter-spacing:.07em;text-transform:uppercase}.stripe,.slab,.box{margin-top:.7em;padding:.62em .75em;border-radius:7px;break-inside:avoid}\n.slab{border-left:4px solid var(--accent);background:rgba(15,94,119,.055);border-radius:0 8px 8px 0}\n.stripe{border:1px solid #c2d1da}.box{padding-left:0;padding-right:0;border-top:1px solid #b6c8d2;border-radius:0}\n.source{font-size:.96em;white-space:pre-line}.cue{color:#36546c;font-size:.95em}.options{font-size:.93em;line-height:1.22;color:#334e63}\n.split{display:grid;grid-template-columns:1fr 1fr;gap:.9em}.flag{display:inline-block;border:1.4px solid #465e70;width:.88em;height:.88em;vertical-align:baseline;margin-right:.45em;background:#fff}\n.ft{position:absolute;bottom:8mm;left:12mm;right:12mm;display:flex;justify-content:space-between;border-top:1px solid #a8bfc9;padding-top:7px;color:#48657a;font-size:13px}\n.ref{text-align:center;margin-top:.55em;break-inside:avoid}.ref svg{max-width:100%;width:100%;max-height:278px;height:auto;display:block;margin:0 auto}\n.alt .ref svg{max-height:235px}.compact .slab,.compact .stripe,.compact .box{padding-top:.34em;padding-bottom:.34em;margin-top:.38em}.compact h1{font-size:1.23em}.compact .ref svg{max-height:190px}\n.flow .pg{height:auto;min-height:0;margin:0;break-before:page;padding:12mm;font-size:22px!important}.flow .ft{position:static;margin-top:1em}.flow .ref svg{max-height:none}\n.big .pg{font-size:25px!important}.mono .pg *{color:#142936!important}.mono .slab{background:none}.mono .mark {background:#142936}.flow h1,.flow h2{break-after:avoid}.flow .box,.flow .slab,.flow .stripe{break-inside:auto}.flow .pg p{break-inside:avoid}\n@media print{body{background:white}.pg{margin:0}}\n"}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"ART_BUILD_S1_W04_P2","title":"A print for the scene change","world":"Sample rack","subject":"Creative Arts","pathway":"BASE","slot":"Date: ____ · Next","lo":"I can use and review a repeated print to change a scene.","sc":["I tested two prints and changed one thing on my wall.","I can show a print to keep and one to try again, with a reason."],"rule":"Test the edge → Make the wall → Review one print","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[1,2],"7":[2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"Look at the source","caption":"I press a barely damp sponge on scrap first because paint collects along its lower edge.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 217\" role=\"img\" aria-label=\"Sponge rain\"><title>Sponge rain<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"215\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"17\" y=\"24\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Sponge rain<\/text><g transform=\"translate(21,42) scale(1.4)\"><path d=\"M6 30 Q22 18 51 31 Q33 44 6 38Z\" fill=\"#668b85\" stroke=\"#304953\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"16\" y=\"159\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">I press a barely damp sponge on scrap first because paint collects<\/text><text x=\"16\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">along its lower edge.<\/text><\/svg>","rsteps":[0]},{"title":"Make the first move","caption":"I lift it straight so I can see its broken print without a smear.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 197\" role=\"img\" aria-label=\"Sponge rain\"><title>Sponge rain<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"195\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"17\" y=\"24\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Sponge rain<\/text><g transform=\"translate(21,42) scale(1.4)\"><g transform=\"translate(14,23) scale(1.3)\"><circle cx=\"4\" cy=\"4\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"13\" cy=\"9\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"23\" cy=\"2\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"15\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><\/g><\/g><text x=\"16\" y=\"159\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">I lift it straight so I can see its broken print without a smear.<\/text><\/svg>","rsteps":[1]},{"title":"Try the change","caption":"I leave a finger-width between the next three prints because my rain should fall in separate patches.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 217\" role=\"img\" aria-label=\"Sponge rain\"><title>Sponge rain<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"215\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"17\" y=\"24\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Sponge rain<\/text><g transform=\"translate(21,42) scale(1.4)\"><g transform=\"translate(14,23) scale(1.3)\"><circle cx=\"4\" cy=\"4\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"13\" cy=\"9\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"23\" cy=\"2\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"15\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><\/g><g transform=\"translate(76,23) scale(1.3)\"><circle cx=\"4\" cy=\"4\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"13\" cy=\"9\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"23\" cy=\"2\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"15\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><\/g><g transform=\"translate(138,23) scale(1.3)\"><circle cx=\"4\" cy=\"4\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"13\" cy=\"9\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"23\" cy=\"2\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"15\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><\/g><\/g><text x=\"16\" y=\"159\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">I leave a finger-width between the next three prints because my rain<\/text><text x=\"16\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">should fall in separate patches.<\/text><\/svg>","rsteps":[2]},{"title":"Read and review","caption":"I compare the strip to the first smear and keep the clear gaps; they make the pause visible.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 217\" role=\"img\" aria-label=\"Sponge rain\"><title>Sponge rain<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"215\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"17\" y=\"24\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Sponge rain<\/text><g transform=\"translate(21,42) scale(1.4)\"><g transform=\"translate(14,23) scale(1.3)\"><circle cx=\"4\" cy=\"4\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"13\" cy=\"9\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"23\" cy=\"2\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"15\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><\/g><g transform=\"translate(76,23) scale(1.3)\"><circle cx=\"4\" cy=\"4\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"13\" cy=\"9\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"23\" cy=\"2\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"15\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><\/g><g transform=\"translate(138,23) scale(1.3)\"><circle cx=\"4\" cy=\"4\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"13\" cy=\"9\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"23\" cy=\"2\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"15\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\" fill=\"#527c78\" stroke=\"#344f54\" stroke-width=\"2\"/><\/g><\/g><text x=\"16\" y=\"159\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">I compare the strip to the first smear and keep the clear gaps; they<\/text><text x=\"16\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">make the pause visible.<\/text><\/svg>","rsteps":[2]}],"deskRef":{"words":[["print","a mark transferred from one surface to another"],["repeat","to do an action or use a feature again"],["gap","space or time left between events"]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"Like stepping across dry paving in wet boots: lifting your foot straight leaves crisp prints, and shorter steps pack them closer."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["Test the edge","Make the wall","Review one print"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -944,7 +815,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1010,48 +881,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all (4 min)' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1081,39 +910,11 @@ document.addEventListener('click', e => {
   }
 });
 
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
-
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -1140,80 +941,11 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
 });
 
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
-});
-
-// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD, TEACHER PLAYBOOK) ----
+// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
 const modal = $('aaaModal'), mTitle = $('aaaModalTitle'), mBody = $('aaaModalBody');
 $('aaaModalClose').addEventListener('click', () => modal.close());
 function openModal(title, htmlStr){
@@ -1281,96 +1013,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Make ONE edit on the same page in your usual way.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all (4 min)';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1383,42 +1083,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function(){
- const d=JSON.parse(document.getElementById('aaa-cfg').textContent);
- function show(g,i){const box=document.getElementById(g+'Svg');if(box&&d[g][i])box.innerHTML=d[g][i].picture;}
- window.__aaaOnWeDoSolve=function(g,i){show(g,Number(i));};
- window.__aaaOnFix=function(g,i){show(g,Number(i));};
- window.__aaaOnReset=function(){show('wd1',0);show('wd2',0);};
- document.addEventListener('click',function(event){
- const record=event.target.closest('[data-w3-record]');
- if(record){const v=record.dataset.w3Record.split('-');show(v[0],Number(v[1]));}
- const b=event.target.closest('button[data-wdg][data-wdi][data-wdo]');
- if(!b)return;
- const g=b.dataset.wdg,i=Number(b.dataset.wdi),j=Number(b.dataset.wdo),p=d[g][i],f=document.getElementById('fb-'+g+'-'+i);
- show(g,i);if(j!==p.ok_idx&&f)f.textContent=p.optionNotes[j];
- });
- window.addEventListener('beforeprint',function(){document.querySelectorAll('.ld-sheet').forEach(function(s){let top=s.querySelector('.ld-topline');if(top)top.textContent=d.title;let hdr=s.querySelector('h1');if(hdr&&s.classList.contains('ld-taskpage'))hdr.textContent='My task';});});
-})();
-</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1453,7 +1121,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1569,88 +1237,5 @@ setInterval(pace, 15000);
 
 stageChanged();
 window.addEventListener('load', function(){ later(); });
-})();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-const D=JSON.parse(Q('newData').textContent),e=D.e, cfg=JSON.parse(Q('aaa-cfg').textContent);
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-const priv=Q('privateTools'),area=Q('privContent');
-function esc(s){let d=document.createElement('div');d.textContent=s;return d.innerHTML}
-function openTools(mode){
- if(!priv.open)priv.showModal();
- area.innerHTML='<h2>Staff preparation</h2><p>Pause the projection or use a private display before opening this panel.</p><button class="newbtn primary" id="continuePrivate">Continue privately</button>';
- Q('continuePrivate').onclick=()=>mode==='print'?printConfig():guide();
-}
-function guide(){
- area.innerHTML='<h2>'+esc(cfg.title)+'</h2><p>Use the current plan and a private first response. Allocate one card and tick one valid response format. Keep the outcome the same.</p><p>● Core · model and frame &nbsp; ■ Extend · a cue &nbsp; ✚ Challenge · independent first try. The green hexagon links a short model and practice back to the task.</p><p><strong>On a missed check</strong> '+esc(e.cue)+'</p><p><strong>Look for</strong> '+esc(e.proof)+'</p><p>'+esc(e.warning||'')+'</p><p>'+esc(D.sensitive)+'</p><h3>Weekly plan · adapt before using</h3><textarea id="planCopy" readonly></textarea><p>Use the two-page staff sheet for the answers, recording space and next check. Do not project the record.</p><button type="button" id="markPlan" class="newbtn primary">Select plan text</button>';
- Q('planCopy').value=D.plan;
- Q('markPlan').onclick=()=>{Q('planCopy').select();Q('planCopy').focus()};
-}
-function printConfig(){
- area.innerHTML='<h2>Print one assigned card</h2><label>Card <select id="copyRoute"><option value="">Select a marker</option><option value="0">● Blue circle · Core / Supported</option><option value="1">■ Orange square · Extend / Guided</option><option value="2">✚ Purple plus · Challenge / Independent</option><option value="3">⬡ Green hexagon · Short sequence</option></select></label><label>Paper <select id="paperTone"><option value="#fff">White</option><option value="#e8f4fe">Blue</option><option value="#ffeef3">Pink</option><option value="#fff6d9">Cream</option><option value="#edf6eb">Sage</option></select></label><label><input type="checkbox" id="lgPrint"> Larger print · may use extra pages</label><label><input type="checkbox" id="simplePrint"> High contrast</label><label><input type="checkbox" id="showSteps"> Add a visual reminder strip</label><label><input type="checkbox" id="litePrint"> Extra time or fewer questions · one recall and the lead-in</label><p>All three steps and both Exit prompts stay. Cover the Exit until needed. For a standard pair print double-sided, long edge. Enable background graphics for tints.</p><p role="status" id="pMsg"></p><button id="printView" class="newbtn primary">Preview</button>';
- const choose=Q('copyRoute'), msg=Q('pMsg');
- Q('printView').onclick=()=>{
- if(choose.value===''){msg.textContent='Assign a marker first.';return}
- const route=+choose.value, big=Q('lgPrint').checked, simple=Q('simplePrint').checked, few=Q('litePrint').checked, steps=Q('showSteps').checked, paper=Q('paperTone').value;
- let tpl=document.createElement('template');
- tpl.innerHTML=route===3?D.pages[6]:D.pages.slice(route*2,route*2+2).join('');
- if(few&&route<3){let rows=tpl.content.querySelectorAll('.slab p');const first=tpl.content.querySelector('.slab');if(first)all('p',first).slice(1,-1).forEach(p=>p.remove())}
- if(steps)all('.core',tpl.content).forEach(el=>el.querySelector('.lead').insertAdjacentHTML('afterend','<p class="cue">① Look　 →　 ② Try　 →　 ③ Check</p>'));
- area.innerHTML='<div><button class="newbtn" id="backPrint">Settings</button><button class="newbtn primary" id="paperGo">Print this card</button></div><iframe title="Pupil card preview" class="previewSurface" id="cardView"></iframe>';
- Q('backPrint').onclick=printConfig;
- const frame=Q('cardView');Q('paperGo').disabled=true;
- frame.onload=()=>{if(!frame.isConnected||!frame.contentDocument||!frame.contentDocument.querySelector('.pg'))return;if(!big)fitSheets(frame.contentDocument);Q('paperGo').disabled=false;};
- frame.srcdoc='<!doctype html><html lang="en-GB"><meta charset="utf-8"><title>My card</title><style>'+D.css+'</style><body style="--paper:'+paper+'" class="'+(big?'big flow ':'')+(simple?'mono':'')+'">'+tpl.innerHTML+'</body></html>';
- Q('paperGo').onclick=()=>frame.contentWindow.print();
- };
-}
-Q('packsTopBtn').onclick=()=>openTools('print');
-Q('playbookBtn').onclick=()=>openTools('guide');
-Q('closePriv').onclick=()=>priv.close();priv.addEventListener('close',()=>{if(!priv.open)area.textContent=''});
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
 })();
 </script></body></html>

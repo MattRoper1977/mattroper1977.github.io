@@ -539,7 +539,112 @@ main .screen.on{min-width:0}
 </style>
 
 <style id="mbm-public">#nsTopBtn,#packsTopBtn,#playbookBtn{display:none!important}#allLessons,.topbar a.pdfLink{color:inherit;text-decoration:none}.topbar a.pdfLink{display:inline-flex;align-items:center}</style>
-</head>
+<style>/* The first minute is part of Arrival. */
+.mstart,.mtools{background:#ffe09a;color:#162936;border:1px solid #ffe09a;border-radius:9px;min-height:36px;padding:6px 13px;font:700 15px/1.25 system-ui;cursor:pointer;white-space:nowrap}
+.mtools{display:none;background:#294652;border-color:#74909d;color:white}
+body:has(#minute[open]){overflow:hidden!important}
+#minute{--qm:#075d54;--qd:#102f3d;--ql:#dff0e7;--qs:#b2c8c4;box-sizing:border-box;position:fixed;inset:0;width:min(1120px,96vw);height:fit-content;max-height:94vh;max-height:94dvh;margin:auto;border:none;border-radius:24px;padding:0;background:var(--paper,#fffefa);color:var(--qd);font:500 clamp(17px,1.34vw,24px)/1.4 system-ui,sans-serif;text-align:left;box-shadow:0 22px 68px #00141f55;overflow:auto;overscroll-behavior:contain}
+#minute::backdrop{background:rgb(9 32 43 / .86)}
+#minute *{box-sizing:border-box}
+#minute [hidden]{display:none!important}
+#minute p,#minute h2{margin:0;text-transform:none;max-width:none;color:inherit}
+#minute button,.mstart,.mtools{touch-action:manipulation}
+#minute button{cursor:pointer;font:inherit;font-weight:700;line-height:1.27;text-transform:none;letter-spacing:normal;white-space:normal;border:1.5px solid var(--qs);padding:.7em 1em;border-radius:13px;color:var(--qd);background:var(--paper,#fffefa);box-shadow:none;min-height:46px;text-align:left}
+#minute button:hover{border-color:var(--qm);box-shadow:inset 0 0 0 1px var(--qm)}
+#minute button:focus-visible,header.topbar .mstart:focus-visible,header.topbar .mtools:focus-visible{outline:4px solid #de7b24;outline-offset:3px}
+#minute .mqback{position:sticky;top:0;z-index:3;padding:.72em 1.45em;display:flex;align-items:center;gap:1em;background:#112f3c;color:white;justify-content:space-between}
+#minute .mqback strong{font-size:.9em;display:flex;align-items:center;gap:.65em;min-width:0}
+#minute .mqback small{color:#ffdf98;white-space:nowrap;font-size:.92em;letter-spacing:.08em;text-transform:uppercase}
+#minute .mqback span{font-size:1em;font-weight:550;border-left:1px solid #98b2af;padding-left:.78em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#minute .mqback button{min-width:max-content;background:#214954;color:white;border-color:#769196;font-size:.91em;min-height:42px}
+#minute .mqbody{display:grid;grid-template-columns:30% 1fr}
+#minute .mqleft{display:flex;flex-direction:column;align-items:start;justify-content:center;background:var(--ql);padding:1.3em 1.5em;gap:.68em}
+#minute .mqleft>svg{width:100%;height:auto;max-height:230px;align-self:center}
+#minute .mqleft strong{font-size:1.1em;font-weight:800;line-height:1.18}
+#minute .mqleft p{font-size:.96em;line-height:1.42}
+#minute .mqleft small{font-size:.74em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--qm)}
+#minute .mqwork{padding:clamp(17px,2.5vw,37px);display:flex;min-width:0;flex-direction:column;align-items:stretch;gap:1.05em;justify-content:center}
+#minute .mqkind{font-size:.78em;letter-spacing:.12em;font-weight:800;text-transform:uppercase;color:var(--qm)}
+#minute h2{font-size:clamp(25px,2.35vw,39px);line-height:1.2;letter-spacing:-.028em;font-weight:760}
+#minute .mqoptions{display:flex;gap:.55em;flex-direction:column}
+#minute .mqoption{display:flex;align-items:center;gap:.76em;flex:1 1 auto;min-width:0;font-size:1.1em;padding:.56em .78em}
+#minute .mqletter{flex:0 0 1.88em;display:inline-grid;place-items:center;margin:0;height:1.88em;background:#e6efef;border-radius:9px;color:#143e49;font-weight:800;font-size:.9em}
+#minute .mqoption[aria-pressed=true]{background:#e6f3ec;color:#123d39;border-color:#107566;box-shadow:inset 0 0 0 1px #107566}
+#minute .mqoption[aria-pressed=true] .mqletter{background:#0c6057;color:white}
+#minute .mqhint,#minute .mqfeed{border-left:4px solid #128070;border-radius:4px 12px 12px 4px;padding:.65em .9em;background:#e4f3ef;line-height:1.4}
+#minute .mqhint,#minute .mqfeed[data-ask=yes]{border-color:#c07712;background:#fff3d8}
+#minute .mqstep{display:flex;align-items:baseline;gap:.7em;font-size:1.12em;padding:.7em .88em;border:1px solid #bacdc8;border-radius:14px;font-weight:600}
+#minute .mqcontrols{display:flex;align-items:center;gap:.45em;flex-wrap:wrap}
+#minute .mqcontrols button{font-size:.9em;padding:.68em .9em}
+#minute button.mqnext{background:var(--qm);color:#fff;border-color:var(--qm);margin-left:auto}
+#minute .mqcontrols button[aria-expanded=true]{color:#654315;background:#fff3d8;border-color:#c07712}
+#minute .mqcontrols button:disabled{opacity:.55;cursor:default}
+#minute .mqback button:hover{background:#345c66}
+#minute .mqcontrols .mqnext:hover{background:#16483f}
+#minute .mqcolour{width:2.3em;height:1.4em;flex-shrink:0;border-radius:6px;border:1px solid #132e3873;margin-left:auto}
+@media(min-width:1650px){#minute{width:min(1450px,93vw)}}
+@media(max-width:850px){
+#minute{width:96vw;max-height:96dvh;border-radius:17px;font-size:16px}
+#minute .mqback{padding:.7em .9em;gap:.6em}
+#minute .mqback strong{font-size:.8em}
+#minute .mqback span{display:none}
+#minute .mqback button{min-height:42px;font-size:.92em}
+#minute .mqbody{grid-template-columns:1fr}
+#minute .mqleft{display:grid;grid-template-columns:80px minmax(0,1fr);align-content:center;justify-content:start;padding:.6em 1em;column-gap:.95em;row-gap:.1em}
+#minute .mqleft>svg{grid-row:1/4;width:80px;max-height:80px}
+#minute .mqleft p{font-size:.88em}
+#minute .mqleft strong{font-size:1em}
+#minute .mqleft small{font-size:.68em}
+#minute .mqwork{gap:.78em}
+#minute .mqoption,#minute .mqstep{font-size:1.025em}
+#minute .mqcontrols button{font-size:.9em}
+}
+@media(max-width:760px){
+header.topbar .mtools{display:inline-flex;align-items:center;min-height:40px}
+header.topbar .top-tools.mcollapsed{display:none!important}
+header.topbar .mstart{margin-left:auto;min-height:40px}
+header.topbar .brand{display:none}
+header.topbar{gap:6px}
+header.topbar .ttl-wrap{order:3}
+header.topbar .top-tools{order:4}
+header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:14px;padding:6px 8px}
+}
+@media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
+@media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -549,18 +654,16 @@ main .screen.on{min-width:0}
     <span class="ttl">Light helps us see</span>
     <span class="meta">Science · BASE · Spring 1 · Week 6</span>
   </div>
-  <div class="top-tools">
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
+  <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Type on this display">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
-    <button id="packsTopBtn" class="tbtn accent-btn" title="Select a card and change its size, colour or visual support">Print cards</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <button id="playbookBtn" class="tbtn" title="Private guidance and planning notes">Staff guide</button>
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Staff sheet: who gets which card, question chain, answers">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -597,179 +700,31 @@ main .screen.on{min-width:0}
     <button><span>7 · Check</span><small>33–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
 <div id="goalline"><b>Goal</b>Show how light travels from a source, reflects off an object, and enters our eyes so we can see, while recognising dark as the absence of light.</div>
-<div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>Show how light travels from a source, reflects off an object, and enters our eyes so we can see, while recognising dark as the absence of light.</span></label><label><input type="checkbox" data-sc="1"><span>I can draw light going from a lamp to a card to an eye.</span></label><label><input type="checkbox" data-sc="2"><span>I can use the box clues to explain when the card shows.</span></label></div></div>
-<div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board"><span class="rr-tag">Board rule</span><div class="rr-steps"><span class="rr-step" data-rstep="0">Start at light source (lamp)</span> → <span class="rr-step" data-rstep="1">Bounce off object (card)</span> → <span class="rr-step" data-rstep="2">Enter viewer&#x27;s eye</span> → <span class="rr-step" data-rstep="3">Check leaks before claiming full dark</span></div></div>
+<div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>I can draw light going from a lamp to a card to an eye.</span></label><label><input type="checkbox" data-sc="2"><span>I can use the box clues to explain when the card shows.</span></label></div></div>
+<div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board"><span class="rr-tag">Board rule</span><div class="rr-steps"><span class="rr-step" data-rstep="0">Start at light source (lamp)</span> → <span class="rr-step" data-rstep="1">Bounce off object (card)</span> → <span class="rr-step" data-rstep="2">Enter viewer's eye</span> → <span class="rr-step" data-rstep="3">Check leaks before claiming full dark</span></div></div>
 <main class="deck">
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive: What helps us see a card inside a closed box?</h1>
-      <span class="pill">0–5 min · silent · on your own</span>
-      <span class="pill muted">📄 Your card · Arrival</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">Clues &amp; bridge</button>
-      <button class="mini-btn gold" id="arrPlusBtn">+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Calm start:</b> Keep the room safely lit and explore what must happen before an eye sees a hidden card.</span>
-    <span class="pill ok">Fictional cases · volunteers only</span>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Viewing-Box Light Bench · Closed Box &amp; Incoming-Light Rule</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg viewBox="0 0 620 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Opaque viewing box with a non-glowing card inside, a low-power lamp aimed at the card, and a viewing peephole">
-  <rect width="620" height="260" rx="12" fill="#f6f7fb"/>
-  <rect x="16" y="16" width="588" height="228" rx="10" fill="#ffffff" stroke="#ccd3e0" stroke-width="2"/>
-  <text x="32" y="42" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#1d447a">VIEWING-BOX LIGHT BENCH · HOW LIGHT HELPS US SEE A CARD</text>
-  <g transform="translate(32,56)">
-    <rect width="272" height="168" rx="8" fill="#eef2f9" stroke="#859ec4" stroke-width="1.8"/>
-    <text x="16" y="24" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#1d447a">Closed Box Challenge</text>
-    <rect x="34" y="46" width="184" height="90" rx="6" fill="#2b3342" stroke="#141923" stroke-width="2"/>
-    <circle cx="58" cy="68" r="10" fill="#ffd966" stroke="#b38600" stroke-width="1.8"/>
-    <rect x="158" y="64" width="36" height="52" rx="3" fill="#ffffff" stroke="#859ec4" stroke-width="1.8"/>
-    <text x="176" y="94" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="800" fill="#1d447a">CARD</text>
-    <circle cx="218" cy="92" r="6" fill="#ffffff"/>
-    <text x="236" y="96" font-family="system-ui,sans-serif" font-size="11.5" font-weight="800" fill="#1d447a">Eye</text>
-    <text x="136" y="154" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.3" fill="#233146">Room stays lit · low-power lamp aimed at card</text>
-  </g>
-  <g transform="translate(320,56)">
-    <rect width="268" height="168" rx="8" fill="#fdf8ec" stroke="#d4ad59" stroke-width="1.8"/>
-    <text x="16" y="24" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#7a520b">Incoming-Light Rule</text>
-    <text x="16" y="56" font-family="system-ui,sans-serif" font-size="12" fill="#2c2416">• Lamp (source) gives out light.</text>
-    <text x="16" y="82" font-family="system-ui,sans-serif" font-size="12" fill="#2c2416">• Card reflects (bounces) light.</text>
-    <text x="16" y="108" font-family="system-ui,sans-serif" font-size="12" fill="#2c2416">• Eye takes in incoming light.</text>
-    <text x="16" y="138" font-family="system-ui,sans-serif" font-size="11.8" font-weight="800" fill="#8b2e16">Eyes NEVER shoot out search beams!</text>
-  </g>
-</svg></div>
-        <div class="canvas-bar"><span>Inspect the viewing-box diagram, then answer 3 Arrival recalls.</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top">
-            <h3>Missed last lesson?</h3>
-            <button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button>
-          </div>
-          <ul><li>Ask an adult for your short-sequence card.</li></ul>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Sit down calmly and open your book or allocated card (or Type pad).</li><li class="dim">Answer the 3 recall questions on your own.</li><li class="dim">Try the Lead-in. Missed last session? Use your short-sequence card.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">A non-glowing card sits inside a closed cardboard box. What would need to enter the box to help you see the card?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> In a completely dark shut box, nothing is visible until something enters or switches on.</div><div class="ans">✓ Light (for example from a switched-on low-power lamp or an opening letting room light hit the card).</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">Name two everyday light sources that give out their own light when switched on.</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Think of safe classroom or home items that shine when switched on.</div><div class="ans">✓ A switched-on lamp/torch, ceiling light, or screen (never look directly at bright sources or bright sky glare).</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">Does a plain piece of paper make its own light or bounce light from elsewhere?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Ask whether a plain sheet in a windowless dark cupboard shines by itself.</div><div class="ans">✓ Plain paper does not make its own light; it reflects (bounces) light from a light source.</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">Do our eyes send out beams to find a card, or must light from the card travel into our eyes?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Method bridge:</b> Think about why we see nothing in a zero-light box even with our eyes wide open.</div><div class="ans">✓ Light must travel from a source, bounce off the card, and enter our eyes — eyes never send out beams.</div></div>
-      <div class="book-frame"><b>✎ In your book (frame only)</b>1) To see inside a shut box we need ___. 2) Safe light source: ___. 3) Plain paper ___ light into our eyes.</div>
-      <div class="stretch-box" id="arrPlusBox"><b>+ Next Step+ early-finisher challenge:</b> Why can you see a switched-on phone screen in a dark room, yet you cannot see a plain postcard beside it unless screen light hits the postcard?</div>
-      <div class="late-tip">Joining now? Ask for the current step.</div>
-
-    </div>
-  </div>
-</section>
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter: Put the reflected-light path in order</h1>
-      <span class="pill">5–8 min · on your own · put in order</span>
-      <span class="pill gold">🔢 Put in order · lamp, card &amp; eye</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare all 3</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Why this matters:</b> Lock in the true travel order (Lamp -&gt; Card -&gt; Eye) and bust the eye-beam myth.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Put in Order · Lamp, Plain Card &amp; Viewer&#x27;s Eye</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg viewBox="0 0 620 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Put in order starter comparing Lamp to Card to Eye against reversed arrow paths">
-  <rect width="620" height="260" rx="12" fill="#f6f7fb"/>
-  <text x="22" y="34" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#1d447a">PUT IN ORDER · THE REFLECTED LIGHT PATH</text>
-  <g transform="translate(24,52)">
-    <rect width="174" height="114" rx="9" fill="#ffffff" stroke="#859ec4" stroke-width="2"/>
-    <text x="87" y="36" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#1d447a">Lit Lamp</text>
-    <text x="87" y="64" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#2b374b">(Light source</text>
-    <text x="87" y="84" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#2b374b">gives out light)</text>
-  </g>
-  <g transform="translate(223,52)">
-    <rect width="174" height="114" rx="9" fill="#ffffff" stroke="#859ec4" stroke-width="2"/>
-    <text x="87" y="36" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#1d447a">Plain Card</text>
-    <text x="87" y="64" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#2b374b">(Non-glowing object</text>
-    <text x="87" y="84" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#2b374b">reflects light)</text>
-  </g>
-  <g transform="translate(422,52)">
-    <rect width="174" height="114" rx="9" fill="#ffffff" stroke="#859ec4" stroke-width="2"/>
-    <text x="87" y="36" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#1d447a">Viewer's Eye</text>
-    <text x="87" y="64" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#2b374b">(Detector takes in</text>
-    <text x="87" y="84" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#2b374b">incoming light)</text>
-  </g>
-  <rect x="24" y="182" width="572" height="58" rx="8" fill="#e9eff9" stroke="#1d447a" stroke-width="1.8"/>
-  <text x="40" y="216" font-family="system-ui,sans-serif" font-size="12.6" font-weight="700" fill="#1a2940">Which option puts the light path and arrow direction in the exact scientific order so the viewer sees the card?</text>
-</svg></div>
-      <div class="canvas-bar"><span>Choose the sequence that matches how light actually travels.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">Know first · key terms on screen</h3></div>
-        <ul><li><b>Reflected path:</b> Lit lamp (SOURCE) -&gt; Card (OBJECT bounces light) -&gt; Eye (VIEWER takes in light).</li><li><b>Darkness (Test A):</b> Dark is the absence of light; the card stays inside, unseen because zero light hits the eye.</li><li><b>Light leak (Test C):</b> Faint visibility with the lamp off means outside light leaked in — check leaks first!</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the steps and the three proposed orders silently.</li><li class="dim">On your own: write A, B or C for the workable order and why that step comes first.</li><li class="dim">Show your letter (or pass) when asked — then compare all 3.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Put in order: Which sequence puts the light path and arrow direction in the true scientific order so a viewer sees a plain card in a box?</p>
-      <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>A ·</b> Viewer&#x27;s eye shoots a beam -&gt; hits the plain card -&gt; switches on the lamp inside the box. <span class="wd-trap">Eye-beam misconception</span></div><div class="opt-why">✗ Eyes are light detectors, not torches — they never shoot beams.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>B ·</b> Lit lamp gives out light -&gt; light hits and reflects off the plain card -&gt; reflected light enters the viewer&#x27;s eye.</div><div class="opt-why">✓ Correct: light leaves the lit lamp, reflects off the card, and enters the viewer&#x27;s eye.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C ·</b> Plain card glows by itself in total dark -&gt; sends light to the switched-off lamp -&gt; stops before the eye. <span class="wd-trap">Plain card cannot self-glow</span></div><div class="opt-why">✗ A plain non-glowing card cannot emit its own light in darkness.</div></button></div>
-
-      <div class="book-frame">
-        <b>✎ In your book (board frames)</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">Gap frame</button>
-          <button data-tier="ind">Sentence starter</button>
-          <button data-tier="asp">Open prompt</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">Order ___ is scientific because light travels from ___ to ___ and enters the ___.</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>I chose Sequence ___ because ___.</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Justify Sequence ___ and explain how a light-tight dark box falsifies Sequence A.</div>
-      </div>
-      <div class="late-tip">↪ <b>Joining now?</b> Write the title, choose A, B or C on your own, and circle the deciding word.</div>
-
-    </div>
-  </div>
-</section>
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do: Model Practice Box S-1 &amp; Light Path S-2</h1>
       <span class="pill">8–13 min · teacher models → fade to you</span>
-      <span class="pill muted">📄 Pens down first</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal or cover</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
   <div class="bridge-bar">
-    <span><b>Faded model:</b> Connect Practice Box S-1 (Tests A, B, C) to reflection, absence of light, and leaks.</span>
+    <span><b>Teacher model ·</b> Connect Practice Box S-1 (Tests A, B, C) to reflection, absence of light, and leaks.</span>
   </div>
   <div class="grid2">
     <div class="card">
@@ -777,11 +732,11 @@ main .screen.on{min-width:0}
         <h2 id="idoVisTitle">Step 1 · Read Practice Box S-1</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-step worked model for Practice Box S-1 and Light Path S-2">
-  <rect width="620" height="250" rx="12" fill="#f6f7fb"/>
+      <div class="stage-canvas" id="idoSvg"><svg viewbox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-step worked model for Practice Box S-1 and Light Path S-2">
+  <rect width="620" height="250" rx="12" fill="#f6f7fb"></rect>
   <text x="22" y="34" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#1d447a">WORKED MODEL · BOX MODEL S-1 &amp; PATH S-2 (STEP 1 OF 4)</text>
-  <rect x="20" y="54" width="136" height="84" rx="8" fill="#e9eff9" stroke="#1d447a" stroke-width="2.5"/><text x="30" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#153259">1 · Box S-1</text><text x="30" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#435269">Tests A, B, and C</text><rect x="166" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#c1cadb" stroke-width="2.5"/><text x="176" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#153259">2 · Path S-2</text><text x="176" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#435269">Lamp -> Card -> Eye</text><rect x="312" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#c1cadb" stroke-width="2.5"/><text x="322" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#153259">3 · Test A Dark</text><text x="322" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#435269">Card is still there!</text><rect x="458" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#c1cadb" stroke-width="2.5"/><text x="468" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#153259">4 · Test C Leak</text><text x="468" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#435269">Dim leak ≠ zero light</text>
-  <rect x="20" y="156" width="580" height="74" rx="9" fill="#ffffff" stroke="#1d447a" stroke-width="2"/>
+  <rect x="20" y="54" width="136" height="84" rx="8" fill="#e9eff9" stroke="#1d447a" stroke-width="2.5"></rect><text x="30" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#153259">1 · Box S-1</text><text x="30" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#435269">Tests A, B, and C</text><rect x="166" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#c1cadb" stroke-width="2.5"></rect><text x="176" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#153259">2 · Path S-2</text><text x="176" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#435269">Lamp -&gt; Card -&gt; Eye</text><rect x="312" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#c1cadb" stroke-width="2.5"></rect><text x="322" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#153259">3 · Test A Dark</text><text x="322" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#435269">Card is still there!</text><rect x="458" y="54" width="136" height="84" rx="8" fill="#ffffff" stroke="#c1cadb" stroke-width="2.5"></rect><text x="468" y="80" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#153259">4 · Test C Leak</text><text x="468" y="104" font-family="system-ui,sans-serif" font-size="11" fill="#435269">Dim leak ≠ zero light</text>
+  <rect x="20" y="156" width="580" height="74" rx="9" fill="#ffffff" stroke="#1d447a" stroke-width="2"></rect>
   <text x="36" y="183" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#1d447a">Worked principle:</text>
   <text x="36" y="208" font-family="system-ui,sans-serif" font-size="12.2" fill="#192333">Practice Box S-1: Test A (lamp off, no leak) = no card seen · Test B (lamp on) = card seen · Test C (lamp off, leak) = seen dimly.</text>
 </svg></div>
@@ -790,185 +745,19 @@ main .screen.on{min-width:0}
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Watch the worked steps — spot the deciding clue on screen.</li><li class="dim">Tell your partner the faded box before it is revealed.</li><li class="dim">Try the final faded check privately before tapping reveal.</li></ol>
-      </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Box S-1</button><button class="tab-btn" data-idotab="1">2 · Path S-2</button><button class="tab-btn" data-idotab="2">3 · Dark (Test A)</button><button class="tab-btn" data-idotab="3">4 · Leak &amp; limit</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 1 · Read Practice Box Model S-1</p><p style="margin:0 0 7px;">S-1 gives made-up practice results for one plain card inside an opaque peephole box.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Test A (lamp off, no leak): no card seen · Test B (lamp on): card seen clearly.</li><li>Test C (lamp off, small leak): card seen dimly.</li></ul><div class="wo"><span class="wl">Mode tag:</span><span class="wp">Tap or write with pen…</span><span class="wa">Mark S-1 as PRACTICE (keep any live box check separate).</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> The same card stayed inside the box in all three tests!</div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 2 · Trace Light Path S-2 (Lamp -&gt; Card -&gt; Eye)</p><p style="margin:0 0 7px;">Every part in Test B has a distinct scientific role.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Lit lamp = SOURCE (gives out light) · Card = OBJECT (reflects/bounces light).</li><li>Eye at hole = VIEWER (takes in incoming reflected light).</li></ul><div class="wo"><span class="wl">Arrow direction:</span><span class="wp">Tap or write with pen…</span><span class="wa">Lamp -&gt; Card -&gt; Eye (arrowheads point INTO the eye).</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> An opaque screen between card and eye blocks vision.</div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 3 · Explain why Test A sees nothing</p><p style="margin:0 0 7px;">Darkness is the absence of light — objects do not vanish in the dark.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>With the lamp off and zero leaks, no light hits or bounces off the card.</li><li>Because zero light reaches the eye, the card cannot be seen (disproving eye beams!).</li></ul><div class="wo"><span class="wl">Key distinction:</span><span class="wp">Tap or write with pen…</span><span class="wa">Card is still physically inside, yet zero light reaches the eye.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Keep the classroom safely lit during all box demos.</div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 4 · Explain Test C leaks &amp; paper-model limits</p><p style="margin:0 0 7px;">Careful scientists check for stray light before claiming complete darkness.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Test C: room light leaked through a gap, hit the card, and reflected faintly to the eye.</li><li>Model limit: paper arrow diagrams show light paths clearly without making real light.</li></ul><div class="wo"><span class="wl">Safety rule:</span><span class="wp">Tap or write with pen…</span><span class="wa">Low-power lamp aimed at card only; never shine light into eyes.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> No blindfolds, lasers, flames, or dark rooms needed.</div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 1 · Read Practice Box Model S-1</p><p style="margin:0 0 7px;">S-1 gives made-up practice results for one plain card inside an opaque peephole box.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Test A (lamp off, no leak): no card seen · Test B (lamp on): card seen clearly.</li><li>Test C (lamp off, small leak): card seen dimly.</li></ul><div class="wo"><span class="wl">Mode tag:</span><span class="wp">Teacher model</span><span class="wa">Mark S-1 as PRACTICE (keep any live box check separate).</span></div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 2 · Trace Light Path S-2 (Lamp -&gt; Card -&gt; Eye)</p><p style="margin:0 0 7px;">Every part in Test B has a distinct scientific role.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Lit lamp = SOURCE (gives out light) · Card = OBJECT (reflects/bounces light).</li><li>Eye at hole = VIEWER (takes in incoming reflected light).</li></ul><div class="wo"><span class="wl">Arrow direction:</span><span class="wp">Teacher model</span><span class="wa">Lamp -&gt; Card -&gt; Eye (arrowheads point INTO the eye).</span></div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 3 · Explain why Test A sees nothing</p><p style="margin:0 0 7px;">Darkness is the absence of light — objects do not vanish in the dark.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>With the lamp off and zero leaks, no light hits or bounces off the card.</li><li>Because zero light reaches the eye, the card cannot be seen (disproving eye beams!).</li></ul><div class="wo"><span class="wl">Key distinction:</span><span class="wp">Teacher model</span><span class="wa">Card is still physically inside, yet zero light reaches the eye.</span></div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Step 4 · Explain Test C leaks &amp; paper-model limits</p><p style="margin:0 0 7px;">Careful scientists check for stray light before claiming complete darkness.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Test C: room light leaked through a gap, hit the card, and reflected faintly to the eye.</li><li>Model limit: paper arrow diagrams show light paths clearly without making real light.</li></ul><div class="wo"><span class="wl">Safety rule:</span><span class="wp">Teacher model</span><span class="wa">Low-power lamp aimed at card only; never shine light into eyes.</span></div></div></div>
 
     </div>
   </div>
 </section>
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do · Gloamspool</h1>
-      <span class="pill">13–17 min · together · find the missing step</span>
-      <span class="pill gold">Practice together</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Read the source before choosing.</span>
-    <span class="pill ok" id="wd1Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Source record</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 223" role="img" aria-label="Source evidence for this question"><title>Evidence for the active question</title><g data-wd-source="0" style="display:inline"><rect x="0" y="0" width="640" height="223" rx="10" fill="white"/><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Case record</tspan></text><g transform="translate(0,38)"><rect x="10" y="8" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="34" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Light source</tspan></text><text x="211" y="34" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Torch</tspan></text><rect x="10" y="61" width="614" height="48" rx="8" fill="#f5f1e8"/><text x="22" y="87" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Inside viewer</tspan></text><text x="211" y="87" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Silver thread</tspan></text><rect x="10" y="114" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="140" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Access</tspan></text><text x="211" y="140" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Two shutters</tspan></text></g></g><g data-wd-source="1" style="display:none"><rect x="0" y="0" width="640" height="223" rx="10" fill="white"/><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Chain B</tspan></text><g transform="translate(0,38)"><text x="24" y="42" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="24" dy="0">Find the missing step in Chain B (Screen check S-2): Step 1:</tspan><tspan x="24" dy="22">Lamp shines on the card, and an opaque screen is slid between</tspan><tspan x="24" dy="22">card and hole -&gt; Step 2: [ MISSING ] -&gt; Step 3: That eye cannot</tspan><tspan x="24" dy="22">see the card.</tspan></text></g></g><g data-wd-source="2" style="display:none"><rect x="0" y="0" width="640" height="223" rx="10" fill="white"/><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Case record</tspan></text><g transform="translate(0,38)"><rect x="10" y="8" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="34" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Light source</tspan></text><text x="211" y="34" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Torch</tspan></text><rect x="10" y="61" width="614" height="48" rx="8" fill="#f5f1e8"/><text x="22" y="87" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Inside viewer</tspan></text><text x="211" y="87" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Silver thread</tspan></text><rect x="10" y="114" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="140" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Access</tspan></text><text x="211" y="140" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Two shutters</tspan></text></g></g></svg></div>
-      <div class="canvas-bar"><span id="wd1Cap">Read the record for the active question.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the question and locate the detail it asks about.</li><li class="dim">Choose an option. Show, point to or say your reason.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">Question 1</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">At Gloamspool a torch shines on a silver thread inside a viewer. Two shutters can admit or block room light. Complete the path: torch to thread, then where?</div><div class="wd-clue" id="clue-wd1-0">Trace reflected light from the thread.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">1 · Into the observer&#x27;s eye</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">2 · Back out of the eye</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">3 · Into the switch only</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Chain B</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">Find the missing step in Chain B (Screen check S-2): Step 1: Lamp shines on the card, and an opaque screen is slid between card and hole -&gt; Step 2: [ MISSING ] -&gt; Step 3: That eye cannot see the card.</div><div class="wd-clue" id="clue-wd1-1"><b>Spot the clue:</b> Think about what the solid screen does to the reflected light travelling from card to eye.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">1 · The solid screen blocks all reflected light travelling from the card to the viewer&#x27;s eye</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">2 · The solid screen makes the card dissolve into thin air inside the box</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">3 · Reflected light bends right around the solid screen and enters the eye anyway</button></div><div class="wd-fb" id="fb-wd1-1"></div></div><div class="wd-item" id="wdi-wd1-2"><div class="wd-head"><span class="wd-code">Question 3</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-2">Deciding clue</button></div><div class="wd-text">At Gloamspool a torch shines on a silver thread inside a viewer. Two shutters can admit or block room light. The torch is off but one shutter is open. Why might the thread still be visible?</div><div class="wd-clue" id="clue-wd1-2">Follow a possible path through the opening.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="0">1 · The eye supplied a beam.</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="1">2 · The thread produced light.</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="2">3 · Room light reflected from it.</button></div><div class="wd-fb" id="fb-wd1-2"></div></div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="hingeControl" >Start again</button><button type="button" id="useMore" aria-expanded="false" class="hingeControl" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>A lamp lights a poster. A screen blocks the path from the poster to an eye. Is the poster still lit? Can that eye see it?</h2><p class="hingeControl">Trace the light on a drawing. Stop at the screen.</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="hingeControl">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="hingeControl">The lamp still lights the poster. The screen blocks the reflected light from reaching that eye, so the eye cannot see the poster.</p></div><div class="hingeStep" hidden><p class="hingeControl">Move the screen between the lamp and the poster. There is no other light. What changes?</p></div><div class="hingeStep" hidden><p class="hingeControl">The lamp’s light no longer reaches the poster. There is no light from the poster to reach the eye.</p></div></div><button type="button" id="hingeBack" class="hingeControl" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="hingeControl" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>More practice · Gloamspool</h1>
-      <span class="pill">17–20 min · hinge &amp; fade · paired check</span>
-      <span class="pill gold">Decision check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Try another case</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Make a decision and give the evidence for it.</span>
-    <span class="pill ok" id="wd2Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Source record</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 223" role="img" aria-label="Source evidence for this question"><title>Evidence for the active question</title><g data-wd-source="0" style="display:inline"><rect x="0" y="0" width="640" height="223" rx="10" fill="white"/><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Case record</tspan></text><g transform="translate(0,38)"><rect x="10" y="8" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="34" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Light source</tspan></text><text x="211" y="34" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Torch</tspan></text><rect x="10" y="61" width="614" height="48" rx="8" fill="#f5f1e8"/><text x="22" y="87" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Inside viewer</tspan></text><text x="211" y="87" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Silver thread</tspan></text><rect x="10" y="114" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="140" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Access</tspan></text><text x="211" y="140" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Two shutters</tspan></text></g></g><g data-wd-source="1" style="display:none"><rect x="0" y="0" width="640" height="223" rx="10" fill="white"/><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Case record</tspan></text><g transform="translate(0,38)"><rect x="10" y="8" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="34" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Light source</tspan></text><text x="211" y="34" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Torch</tspan></text><rect x="10" y="61" width="614" height="48" rx="8" fill="#f5f1e8"/><text x="22" y="87" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Inside viewer</tspan></text><text x="211" y="87" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Silver thread</tspan></text><rect x="10" y="114" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="140" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Access</tspan></text><text x="211" y="140" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Two shutters</tspan></text></g></g><g data-wd-source="2" style="display:none"><rect x="0" y="0" width="640" height="223" rx="10" fill="white"/><text x="20" y="27" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#183447"><tspan x="20" dy="0">Case record</tspan></text><g transform="translate(0,38)"><rect x="10" y="8" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="34" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Light source</tspan></text><text x="211" y="34" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Torch</tspan></text><rect x="10" y="61" width="614" height="48" rx="8" fill="#f5f1e8"/><text x="22" y="87" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Inside viewer</tspan></text><text x="211" y="87" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Silver thread</tspan></text><rect x="10" y="114" width="614" height="48" rx="8" fill="#edf5f4"/><text x="22" y="140" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#285550"><tspan x="22" dy="0">Access</tspan></text><text x="211" y="140" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#183447"><tspan x="211" dy="0">Two shutters</tspan></text></g></g></svg></div>
-      <div class="canvas-bar"><span id="wd2Cap">Read the record for the active question.</span></div>
-      <div class="parallel-box" id="parallelBox">
-        <h4>🔄 Adaptive Parallel Recheck (No Menu)</h4>
-        <p style="margin:0 0 6px;font-weight:650;">A pupil draws: Eye -&gt; Card -&gt; Lamp. Rewrite that path in the true order and explain what the eye actually does.</p>
-        <p style="margin:0 0 7px;font-size:13.5px;color:var(--soft);">Apply the method cleanly and give the deciding reason before revealing.</p>
-        <button class="mini-btn" id="parRevBtn">Reveal parallel check</button>
-        <div class="wd-fb ok" id="parAns" style="margin-top:7px;">True order: Lamp -&gt; Card -&gt; Eye. The lamp emits light, the card reflects it, and the eye takes in incoming light.</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the question and locate the detail it asks about.</li><li class="dim">Choose an option. Show, point to or say your reason.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Question 1</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">At Gloamspool a torch shines on a silver thread inside a viewer. Two shutters can admit or block room light. Both shutters close and the torch is off. What happens to the thread?</div><div class="wd-clue" id="clue-wd2-0">Separate presence from visibility.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">1 · Gone from the viewer</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">2 · Present but unseen</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">3 · Giving off a faint beam</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Question 2</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">At Gloamspool a torch shines on a silver thread inside a viewer. Two shutters can admit or block room light. Which part is a light source in the lit trial?</div><div class="wd-clue" id="clue-wd2-1">Find what emits the light.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">1 · Thread</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">2 · Shutter</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">3 · Torch</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div><div class="wd-item" id="wdi-wd2-2"><div class="wd-head"><span class="wd-code">Question 3</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-2">Deciding clue</button></div><div class="wd-text">At Gloamspool a torch shines on a silver thread inside a viewer. Two shutters can admit or block room light. Which arrow sequence fits the lit viewer?</div><div class="wd-clue" id="clue-wd2-2">Start where the light is made.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="0">1 · Torch to thread to eye</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="1">2 · Eye to thread to torch</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="2">3 · Thread to torch to eye</button></div><div class="wd-fb" id="fb-wd2-2"></div></div>
-      <div class="self-check">Give a quiet first answer. Ask to rehearse one step again if needed.</div>
-    </div>
-  </div>
-</div></section><section class="screen" id="scr-solo"><div class="newunit">
-<div class="newbar"><span class="eyebrow">My task   /   One step at a time</span><div role="group" aria-label="Task steps"><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary">Next step →</button></div></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source rows" tabindex="0"><div class="benchArt picBack"><div id="soloSvg"><svg viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-box Design to a Spec guide for explaining Practice Box S-1 and Light Path S-2">
-  <rect width="560" height="250" rx="12" fill="#f6f7fb"/>
-  <text x="20" y="30" font-family="system-ui,sans-serif" font-size="13.8" font-weight="800" fill="#1d447a">DESIGN TO A SPEC · VIEWING-BOX LIGHT GUIDE (PRACTICE S-1 &amp; S-2)</text>
-  <rect x="20" y="44" width="166" height="188" rx="9" fill="#ffffff" stroke="#1d447a" stroke-width="2"/>
-  <text x="32" y="70" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#1d447a">Box 1 · Arrow Path</text>
-  <text x="32" y="96" font-family="system-ui,sans-serif" font-size="11.5" fill="#192333">Order: Lamp -> Card</text>
-  <text x="32" y="116" font-family="system-ui,sans-serif" font-size="11.5" fill="#192333">-> Viewer's Eye</text>
-  <text x="32" y="140" font-family="system-ui,sans-serif" font-size="11.3" fill="#2b374b">Tag roles: SOURCE,</text>
-  <text x="32" y="158" font-family="system-ui,sans-serif" font-size="11.3" fill="#2b374b">OBJECT, VIEWER</text>
-  <rect x="32" y="174" width="142" height="42" rx="6" fill="#e9eff9"/>
-  <text x="103" y="199" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#1d447a">Arrows point INTO eye</text>
-
-  <rect x="197" y="44" width="166" height="188" rx="9" fill="#ffffff" stroke="#1d447a" stroke-width="2"/>
-  <text x="209" y="70" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#1d447a">Box 2 · Tests A &amp; B</text>
-  <text x="209" y="96" font-family="system-ui,sans-serif" font-size="11.3" fill="#192333">Test B (lamp on):</text>
-  <text x="209" y="114" font-family="system-ui,sans-serif" font-size="11.3" fill="#192333">reflected light hits eye</text>
-  <text x="209" y="138" font-family="system-ui,sans-serif" font-size="11.3" fill="#192333">Test A (no light):</text>
-  <text x="209" y="156" font-family="system-ui,sans-serif" font-size="11.3" fill="#192333">card still there, unseen</text>
-  <rect x="209" y="174" width="142" height="42" rx="6" fill="#e9eff9"/>
-  <text x="280" y="199" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#1d447a">Cite S-1 PRACTICE</text>
-
-  <rect x="374" y="44" width="166" height="188" rx="9" fill="#ffffff" stroke="#1d447a" stroke-width="2"/>
-  <text x="386" y="70" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#1d447a">Box 3 · Test C &amp; Limit</text>
-  <text x="386" y="96" font-family="system-ui,sans-serif" font-size="11.3" fill="#192333">Test C (leak): dim</text>
-  <text x="386" y="114" font-family="system-ui,sans-serif" font-size="11.3" fill="#192333">room light enters box</text>
-  <text x="386" y="138" font-family="system-ui,sans-serif" font-size="11.3" fill="#192333">Check leaks + note</text>
-  <text x="386" y="156" font-family="system-ui,sans-serif" font-size="11.3" fill="#192333">paper model limit</text>
-  <rect x="386" y="174" width="142" height="42" rx="6" fill="#e9eff9"/>
-  <text x="457" y="199" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#1d447a">Safe lit-room rule</text>
-</svg></div><button class="enlarge-btn" data-enlarge="soloSvg">Enlarge picture</button></div><p>Same card in a viewing box.</p><p>A • lamp off with no light leak, card unseen.</p><p>B • lamp on, card seen.</p><p>C • lamp off with room light entering a gap, card seen dimly. Labels • eye, lamp, card.</p><p>Use the paper model only.</p></div></div><div class="newtile alt"><div aria-live="polite"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Light path and roles</h2><p>Order lamp, card and eye with light arrows. Label source, object and viewer.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Explain Tests A and B</h2><p>Use tests A and B. Explain why the card can be there in both but seen in only one.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Light leak C and model limit</h2><p>Explain test C. Name a limit of the paper model or viewing hole.</p></div></div><p class="cue">Use the format marked on your card. Keep your first attempt.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can draw light going from a lamp to a card to an eye.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can use the box clues to explain when the card shows.</span></label><details><summary>Test the same work</summary><p>Mark one place you could block the light on your drawing. Which part could still be lit?</p></details></div></div></div></section>
-<section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can draw light going from a lamp to a card to an eye.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can use the box clues to explain when the card shows.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check: Check fresh Divider Box Test S-3</h1>
-      <span class="pill">33–36 min · try quietly or pass</span>
-      <span class="pill gold">Fresh S-3 opaque divider check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare all 3</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Hinge check:</b> Test what happens when an opaque divider blocks card-to-eye light in S-3.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Fresh Check · Practice Box S-3 (Opaque Divider Test)</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fresh check Practice Box S-3 with an opaque divider slid between a lit wooden block and the peephole">
-  <rect width="620" height="250" rx="12" fill="#f6f7fb"/>
-  <text x="22" y="34" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#1d447a">FRESH CHECK · PRACTICE BOX S-3 (OPAQUE DIVIDER TEST)</text>
-  <rect x="24" y="52" width="572" height="176" rx="9" fill="#ffffff" stroke="#859ec4" stroke-width="2"/>
-  <text x="44" y="82" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800" fill="#153259">Practice Viewing Box S-3 (Low-power lamp ON inside box)</text>
-  <text x="44" y="114" font-family="system-ui,sans-serif" font-size="13" fill="#233146">• Run 1: Lamp shines on wooden block, and a solid card screen sits between block and peephole -> <tspan font-weight="800">Block NOT seen</tspan>.</text>
-  <text x="44" y="144" font-family="system-ui,sans-serif" font-size="13" fill="#233146">• Run 2: Solid card screen lifted out -> <tspan font-weight="800">Block seen clearly</tspan>.</text>
-  <text x="44" y="190" font-family="system-ui,sans-serif" font-size="12" fill="#435269">Which scientific explanation accounts for both Run 1 and Run 2?</text>
-</svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Use the scan buttons after voting to verify S-3&#x27;s blocked vs unbroken path.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Check Run 1 block</button><button class="mini-btn chk-scan-btn" data-scan="1">Check Run 2 path</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the fresh check question silently — watch for the trap option.</li><li class="dim">Show 1, 2 or 3 fingers (or pass) together on 3-2-1.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Fresh check — Practice Box S-3 (lamp ON): In Run 1 a solid card screen sits between the lit wooden block and the peephole (block NOT seen). In Run 2 the screen is lifted out (block seen). Why?</p>
-      <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1 ·</b> In Run 1 the screen blocked a beam sent out from the viewer&#x27;s eye; lifting it in Run 2 let the eye&#x27;s beam reach the block.</div><div class="opt-why">✗ Eyes do not send out light beams — light must travel from the lit lamp to the block and reflect into the eye.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>2 ·</b> In Run 1 the screen blocked reflected light from block to eye; lifting it in Run 2 restored the lamp -&gt; block -&gt; eye path.</div><div class="opt-why">✓ Correct: the opaque screen blocked reflected light from block to eye in Run 1; lifting it restored lamp -&gt; block -&gt; eye.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3 ·</b> In Run 1 the screen stopped the lit lamp giving out light; lifting it in Run 2 let the wooden block make its own light again.</div><div class="opt-why">✗ The lit lamp stayed on in Run 1, and a plain wooden block reflects lamp light rather than making its own light.</div></button></div>
-      <div class="book-frame"><b>Method depth check:</b> In S-3 Run 1, was light from the lamp still hitting the wooden block behind the screen? Why couldn&#x27;t the viewer see it?</div>
-      <div class="late-tip">↪ Everyone joins this hinge check together, whichever box you reached in My task.</div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-signoff"><div class="newunit">
-<div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit">Cover the follow-up</button></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p>A badge stays in a sealed box. It is hidden in the dark. The lamp comes on and the badge can be seen. Draw the path of light. Why was the badge hard to see before?</p><button type="button" id="showB" class="primary">Show part B →</button></div>
-<div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p>Lamp off, one gap open. The badge looks faint. How could you test whether light comes through the gap?</p><button type="button" id="respond" class="primary">After feedback →</button></div></div>
-<div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Respond in the same colour, on the same page, or in your usual mode. Show what changed or explain what you kept.</div>
-<p class="cue">Tell an adult privately which step helped. Ask for one change next time. You can point, speak, use your card or pass. Agree how you will check it.</p></div>
-</div></section></main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · Use your card · 13–17 min</div><h1>Trace the light path with a finger.</h1><div class="source-panel" data-source="0"><svg viewbox="0 0 984 228" role="img" aria-label="The viewing box"><rect width="100%" height="100%" fill="#f4f8fa"></rect><path d="M0 0H984V55H0Z" fill="#123b4d"></path><text x="492" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#ffffff">The viewing box</text><rect x="16" y="70" width="306" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="169" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">Source</text><text x="169" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">Torch</text><rect x="338" y="70" width="306" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="491" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">Inside</text><text x="491" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">Silver thread</text><rect x="660" y="70" width="306" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="813" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">Access</text><text x="813" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">Two shutters</text></svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Try the new case on your card</h1><div class="source-panel" data-source="0"><p>A lamp lights a poster. A screen blocks the path from the poster to an eye.</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
     <h2 id="aaaModalTitle">Reference</h2>
     <button class="dlg-close" id="aaaModalClose">Close ×</button>
@@ -976,12 +765,12 @@ main .screen.on{min-width:0}
   <div class="dlg-body" id="aaaModalBody"></div>
 </dialog>
 
-<dialog id="privateTools"><button id="closePriv" class="newbtn" style="float:right">Close</button><div id="privContent"></div></dialog><dialog id="tkaPace" aria-labelledby="tkaPaceT"><h2 id="tkaPaceT">Pace by the clock</h2>
+<dialog id="tkaPace" aria-labelledby="tkaPaceT"><h2 id="tkaPaceT">Pace by the clock</h2>
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"SCI_BUILD_S1_W06_P1","title":"Light helps us see","world":"Viewing-Box Light Bench","subject":"Science","pathway":"BASE","slot":"Date: ____ · Next","lo":"Show how light travels from a source, reflects off an object, and enters our eyes so we can see, while recognising dark as the absence of light.","sc":["Show how light travels from a source, reflects off an object, and enters our eyes so we can see, while recognising dark as the absence of light.","I can draw light going from a lamp to a card to an eye.","I can use the box clues to explain when the card shows."],"rule":"Start at light source (lamp) → Bounce off object (card) → Enter viewer's eye → Check leaks before claiming full dark","ruleActive":{"0":[0],"1":[0,1,2],"2":[0,1,2,3],"3":[1,2,3],"4":[0,2],"5":[0,1,2,3],"6":[1,2],"7":[0,1,2,3]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"svg":"\u003csvg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step worked model for Practice Box S-1 and Light Path S-2\"\u003e\n  \u003crect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f6f7fb\"/\u003e\n  \u003ctext x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#1d447a\"\u003eWORKED MODEL · BOX MODEL S-1 \u0026amp; PATH S-2 (STEP 1 OF 4)\u003c/text\u003e\n  \u003crect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#e9eff9\" stroke=\"#1d447a\" stroke-width=\"2.5\"/\u003e\u003ctext x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\"\u003e1 · Box S-1\u003c/text\u003e\u003ctext x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\"\u003eTests A, B, and C\u003c/text\u003e\u003crect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/\u003e\u003ctext x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\"\u003e2 · Path S-2\u003c/text\u003e\u003ctext x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\"\u003eLamp -\u003e Card -\u003e Eye\u003c/text\u003e\u003crect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/\u003e\u003ctext x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\"\u003e3 · Test A Dark\u003c/text\u003e\u003ctext x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\"\u003eCard is still there!\u003c/text\u003e\u003crect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/\u003e\u003ctext x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\"\u003e4 · Test C Leak\u003c/text\u003e\u003ctext x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\"\u003eDim leak ≠ zero light\u003c/text\u003e\n  \u003crect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#1d447a\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#1d447a\"\u003eWorked principle:\u003c/text\u003e\n  \u003ctext x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.2\" fill=\"#192333\"\u003ePractice Box S-1: Test A (lamp off, no leak) = no card seen · Test B (lamp on) = card seen · Test C (lamp off, leak) = seen dimly.\u003c/text\u003e\n\u003c/svg\u003e","title":"Step 1 · Read Practice Box S-1","caption":"Test A (off, no leak): unseen · Test B (on): seen · Test C (leak): dim.","rsteps":[0]},{"svg":"\u003csvg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step worked model for Practice Box S-1 and Light Path S-2\"\u003e\n  \u003crect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f6f7fb\"/\u003e\n  \u003ctext x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#1d447a\"\u003eWORKED MODEL · BOX MODEL S-1 \u0026amp; PATH S-2 (STEP 2 OF 4)\u003c/text\u003e\n  \u003crect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/\u003e\u003ctext x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\"\u003e1 · Box S-1\u003c/text\u003e\u003ctext x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\"\u003eTests A, B, and C\u003c/text\u003e\u003crect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#e9eff9\" stroke=\"#1d447a\" stroke-width=\"2.5\"/\u003e\u003ctext x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\"\u003e2 · Path S-2\u003c/text\u003e\u003ctext x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\"\u003eLamp -\u003e Card -\u003e Eye\u003c/text\u003e\u003crect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/\u003e\u003ctext x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\"\u003e3 · Test A Dark\u003c/text\u003e\u003ctext x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\"\u003eCard is still there!\u003c/text\u003e\u003crect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/\u003e\u003ctext x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\"\u003e4 · Test C Leak\u003c/text\u003e\u003ctext x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\"\u003eDim leak ≠ zero light\u003c/text\u003e\n  \u003crect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#1d447a\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#1d447a\"\u003eWorked principle:\u003c/text\u003e\n  \u003ctext x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.2\" fill=\"#192333\"\u003eLight Path S-2: Lit lamp (SOURCE) -\u003e hits \u0026 reflects off plain card (OBJECT) -\u003e enters eye at peephole (VIEWER).\u003c/text\u003e\n\u003c/svg\u003e","title":"Step 2 · Trace Light Path S-2","caption":"Lit lamp (SOURCE) -\u003e reflects off card (OBJECT) -\u003e enters eye (VIEWER).","rsteps":[1]},{"svg":"\u003csvg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step worked model for Practice Box S-1 and Light Path S-2\"\u003e\n  \u003crect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f6f7fb\"/\u003e\n  \u003ctext x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#1d447a\"\u003eWORKED MODEL · BOX MODEL S-1 \u0026amp; PATH S-2 (STEP 3 OF 4)\u003c/text\u003e\n  \u003crect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/\u003e\u003ctext x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\"\u003e1 · Box S-1\u003c/text\u003e\u003ctext x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\"\u003eTests A, B, and C\u003c/text\u003e\u003crect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/\u003e\u003ctext x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\"\u003e2 · Path S-2\u003c/text\u003e\u003ctext x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\"\u003eLamp -\u003e Card -\u003e Eye\u003c/text\u003e\u003crect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#e9eff9\" stroke=\"#1d447a\" stroke-width=\"2.5\"/\u003e\u003ctext x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\"\u003e3 · Test A Dark\u003c/text\u003e\u003ctext x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\"\u003eCard is still there!\u003c/text\u003e\u003crect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/\u003e\u003ctext x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\"\u003e4 · Test C Leak\u003c/text\u003e\u003ctext x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\"\u003eDim leak ≠ zero light\u003c/text\u003e\n  \u003crect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#1d447a\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#1d447a\"\u003eWorked principle:\u003c/text\u003e\n  \u003ctext x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.2\" fill=\"#192333\"\u003eDark is the absence of light: In Test A the card is still inside the box, yet unseen because zero light reaches the eye.\u003c/text\u003e\n\u003c/svg\u003e","title":"Step 3 · Dark = absence of light","caption":"In Test A the card stays inside — zero light reaches the eye.","rsteps":[2]},{"svg":"\u003csvg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step worked model for Practice Box S-1 and Light Path S-2\"\u003e\n  \u003crect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f6f7fb\"/\u003e\n  \u003ctext x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#1d447a\"\u003eWORKED MODEL · BOX MODEL S-1 \u0026amp; PATH S-2 (STEP 4 OF 4)\u003c/text\u003e\n  \u003crect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/\u003e\u003ctext x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\"\u003e1 · Box S-1\u003c/text\u003e\u003ctext x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\"\u003eTests A, B, and C\u003c/text\u003e\u003crect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/\u003e\u003ctext x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\"\u003e2 · Path S-2\u003c/text\u003e\u003ctext x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\"\u003eLamp -\u003e Card -\u003e Eye\u003c/text\u003e\u003crect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/\u003e\u003ctext x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\"\u003e3 · Test A Dark\u003c/text\u003e\u003ctext x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\"\u003eCard is still there!\u003c/text\u003e\u003crect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#e9eff9\" stroke=\"#1d447a\" stroke-width=\"2.5\"/\u003e\u003ctext x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\"\u003e4 · Test C Leak\u003c/text\u003e\u003ctext x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\"\u003eDim leak ≠ zero light\u003c/text\u003e\n  \u003crect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#1d447a\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#1d447a\"\u003eWorked principle:\u003c/text\u003e\n  \u003ctext x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.2\" fill=\"#192333\"\u003eTest C \u0026 model limit: A small seam leak lets room light bounce off the card dimly; paper arrow models show paths, not real light.\u003c/text\u003e\n\u003c/svg\u003e","title":"Step 4 · Check leaks \u0026 model limits","caption":"Test C leaks room light in; paper models show paths without emitting light.","rsteps":[3]}],"wd1":[{"code":"Question 1","text":"At Gloamspool a torch shines on a silver thread inside a viewer. Two shutters can admit or block room light. Complete the path: torch to thread, then where?","clue":"Trace reflected light from the thread.","choices":["1 · Into the observer's eye","2 · Back out of the eye","3 · Into the switch only"],"ok_idx":0,"why_ok":"Light reflected from the thread must reach the eye for it to be seen.","why_no":"An eye receives reflected light."},{"code":"Chain B","text":"Find the missing step in Chain B (Screen check S-2): Step 1: Lamp shines on the card, and an opaque screen is slid between card and hole -\u003e Step 2: [ MISSING ] -\u003e Step 3: That eye cannot see the card.","clue":"Think about what the solid screen does to the reflected light travelling from card to eye.","choices":["1 · The solid screen blocks all reflected light travelling from the card to the viewer's eye","2 · The solid screen makes the card dissolve into thin air inside the box","3 · Reflected light bends right around the solid screen and enters the eye anyway"],"ok_idx":0,"why_ok":"When an opaque screen blocks reflected light between card and eye, no light from the card reaches the eye.","why_no":"The card stays physically inside the box, and blocked light cannot reach that eye."},{"code":"Question 3","text":"At Gloamspool a torch shines on a silver thread inside a viewer. Two shutters can admit or block room light. The torch is off but one shutter is open. Why might the thread still be visible?","clue":"Follow a possible path through the opening.","choices":["1 · The eye supplied a beam.","2 · The thread produced light.","3 · Room light reflected from it."],"ok_idx":2,"why_ok":"Room light can enter the open shutter, strike the thread and reach the eye.","why_no":"Identify an outside route for light even with the torch off."}],"wd2":[{"code":"Question 1","text":"At Gloamspool a torch shines on a silver thread inside a viewer. Two shutters can admit or block room light. Both shutters close and the torch is off. What happens to the thread?","clue":"Separate presence from visibility.","choices":["1 · Gone from the viewer","2 · Present but unseen","3 · Giving off a faint beam"],"ok_idx":1,"why_ok":"The thread stays in place. With no light reaching it, none reflects into the eye.","why_no":"Darkness tells you about light, not whether the object moved.","fixed_line":"Present but unseen. The thread stays in place. With no light reaching it, none reflects into the eye."},{"code":"Question 2","text":"At Gloamspool a torch shines on a silver thread inside a viewer. Two shutters can admit or block room light. Which part is a light source in the lit trial?","clue":"Find what emits the light.","choices":["1 · Thread","2 · Shutter","3 · Torch"],"ok_idx":2,"why_ok":"The torch emits light. The thread reflects it and the shutter controls its path.","why_no":"Reflection and emission are different jobs.","fixed_line":"Torch. The torch emits light. The thread reflects it and the shutter controls its path."},{"code":"Question 3","text":"At Gloamspool a torch shines on a silver thread inside a viewer. Two shutters can admit or block room light. Which arrow sequence fits the lit viewer?","clue":"Start where the light is made.","choices":["1 · Torch to thread to eye","2 · Eye to thread to torch","3 · Thread to torch to eye"],"ok_idx":0,"why_ok":"Light is emitted by the torch and reflected from the thread towards the eye.","why_no":"The eye cannot be the starting point of the beam."}],"chkScans":[{"label":"Check Run 1 block","note":"Lamp lights the block, yet the opaque screen stops reflected light reaching the peephole eye.","svg":"\u003csvg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check Practice Box S-3 with an opaque divider slid between a lit wooden block and the peephole\"\u003e\n  \u003crect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f6f7fb\"/\u003e\n  \u003ctext x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#1d447a\"\u003eFRESH CHECK · PRACTICE BOX S-3 (OPAQUE DIVIDER TEST)\u003c/text\u003e\n  \u003crect x=\"24\" y=\"52\" width=\"572\" height=\"176\" rx=\"9\" fill=\"#ffffff\" stroke=\"#859ec4\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"44\" y=\"82\" font-family=\"system-ui,sans-serif\" font-size=\"13.5\" font-weight=\"800\" fill=\"#153259\"\u003ePractice Viewing Box S-3 (Low-power lamp ON inside box)\u003c/text\u003e\n  \u003ctext x=\"44\" y=\"114\" font-family=\"system-ui,sans-serif\" font-size=\"13\" fill=\"#233146\"\u003e• Run 1: Lamp shines on wooden block, and a solid card screen sits between block and peephole -\u003e \u003ctspan font-weight=\"800\"\u003eBlock NOT seen\u003c/tspan\u003e.\u003c/text\u003e\n  \u003ctext x=\"44\" y=\"144\" font-family=\"system-ui,sans-serif\" font-size=\"13\" fill=\"#233146\"\u003e• Run 2: Solid card screen lifted out -\u003e \u003ctspan font-weight=\"800\"\u003eBlock seen clearly\u003c/tspan\u003e.\u003c/text\u003e\n  \u003ctext x=\"44\" y=\"190\" font-family=\"system-ui,sans-serif\" font-size=\"12\" fill=\"#435269\"\u003eWhich scientific explanation accounts for both Run 1 and Run 2?\u003c/text\u003e\n\u003c/svg\u003e"},{"label":"Check Run 2 path","note":"Removing the screen restores the unbroken path: Lit lamp -\u003e Wooden block -\u003e Viewer's eye.","svg":"\u003csvg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fresh check Practice Box S-3 with an opaque divider slid between a lit wooden block and the peephole\"\u003e\n  \u003crect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f6f7fb\"/\u003e\n  \u003ctext x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#1d447a\"\u003eFRESH CHECK · PRACTICE BOX S-3 (OPAQUE DIVIDER TEST)\u003c/text\u003e\n  \u003crect x=\"24\" y=\"52\" width=\"572\" height=\"176\" rx=\"9\" fill=\"#ffffff\" stroke=\"#859ec4\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"44\" y=\"82\" font-family=\"system-ui,sans-serif\" font-size=\"13.5\" font-weight=\"800\" fill=\"#153259\"\u003ePractice Viewing Box S-3 (Low-power lamp ON inside box)\u003c/text\u003e\n  \u003ctext x=\"44\" y=\"114\" font-family=\"system-ui,sans-serif\" font-size=\"13\" fill=\"#233146\"\u003e• Run 1: Lamp shines on wooden block, and a solid card screen sits between block and peephole -\u003e \u003ctspan font-weight=\"800\"\u003eBlock NOT seen\u003c/tspan\u003e.\u003c/text\u003e\n  \u003ctext x=\"44\" y=\"144\" font-family=\"system-ui,sans-serif\" font-size=\"13\" fill=\"#233146\"\u003e• Run 2: Solid card screen lifted out -\u003e \u003ctspan font-weight=\"800\"\u003eBlock seen clearly\u003c/tspan\u003e.\u003c/text\u003e\n  \u003ctext x=\"44\" y=\"190\" font-family=\"system-ui,sans-serif\" font-size=\"12\" fill=\"#435269\"\u003eWhich scientific explanation accounts for both Run 1 and Run 2?\u003c/text\u003e\n\u003c/svg\u003e"}],"deskRef":{"words":[["Light","What must travel from a source (directly or by reflection) and reach our eyes so we can see."],["Lamp (source)","An object that gives out its own light when switched on."],["Reflect","Bounce light off a surface (how non-glowing cards become visible)."],["Eye (viewer)","The body part that detects incoming light — it never sends out a beam."],["Dark","The absence of light (check for light leaks before claiming full darkness)."]],"sources":["Practice Box Model S-1 (Made-Up Results · Same Card Inside Peephole Box): Test A: Lamp off \u0026 no leak -\u003e No card seen. Test B: Lamp on -\u003e Card seen. Test C: Lamp off, room light leaks in -\u003e Card seen dimly.","Light Path Note S-2: Path: Lit lamp (SOURCE) -\u003e Card (OBJECT reflects light) -\u003e Eye (VIEWER). An opaque screen between card and eye blocks vision. Paper models show paths, not real light.","Practice Box Model S-1 (Same Card in Viewing Box): Test A: Lamp off \u0026 no leak -\u003e No card seen (card still inside!). Test B: Lamp on -\u003e Card seen (lamp -\u003e card -\u003e eye). Test C: Lamp off, light leaks in -\u003e Card seen dimly.","Reflected-Light Path S-2 \u0026 Safe Viewing Rules: Arrows travel Lamp -\u003e Card -\u003e Eye. If a screen blocks all light from card to eye, that eye cannot see the card. Paper models represent the path without making light. Room stays lit; never shine lamps into eyes.","We do practice record: At Gloamspool a torch shines on a silver thread inside a viewer. Two shutters can admit or block room light."],"analogy":"Seeing a card works like catching a ball bounced off a wall: the lamp throws the ball, the card bounces it, and your eye catches it — your eye never throws the ball."},"nextStep":{"feedback":[{"label":"Drew arrows pointing out from the eye toward the card","look":"First response shows: drew arrows pointing out from the eye toward the card.","next":"Flip your arrowheads so light travels FROM the lit lamp, bounces OFF the card, and points INTO the eye.","edit":"Keep your first draft visible and upgrade one line: Flip your arrowheads so light travels FROM the lit lamp, bounces OFF the card, and points INTO the eye.","fresh":"In what exact order does light travel so you see the card in Test B?","expected":"From the lit lamp, onto the card (where it reflects), and into the viewer's eye."},{"label":"Tagged the plain card as the light source","look":"First response shows: tagged the plain card as the light source.","next":"Tag the lit lamp as SOURCE and the plain card as OBJECT — Test A proves the card does not make light.","edit":"Keep your first draft visible and upgrade one line: Tag the lit lamp as SOURCE and the plain card as OBJECT — Test A proves the card does not make light.","fresh":"How does Test A prove our eyes do not send out search beams?","expected":"In Test A (no light), the card is right in front of the peephole yet unseen — if eyes emitted beams, we would see it."},{"label":"Wrote that the card disappeared in Test A","look":"First response shows: wrote that the card disappeared in test a.","next":"Clarify that the card stays inside the box in Test A; we cannot see it because zero light reaches the eye.","edit":"Keep your first draft visible and upgrade one line: Clarify that the card stays inside the box in Test A; we cannot see it because zero light reaches the eye.","fresh":"In Test C the lamp is off, yet the card looks dim. Why?","expected":"Outside room light leaked into the box, bounced off the card, and reached the eye."},{"label":"Did not explain why Test C showed the card dimly","look":"First response shows: did not explain why test c showed the card dimly.","next":"Explain Test C: outside room light leaked through a gap, reflected off the card, and reached the eye.","edit":"Keep your first draft visible and upgrade one line: Explain Test C: outside room light leaked through a gap, reflected off the card, and reached the eye.","fresh":"What can a paper ray diagram show, and what can it NOT do?","expected":"It models the path and direction of light, though paper arrows do not emit real light."}],"plus":{"before":"Baseline setup keeps controls matched: Same opaque box, same low-power lamp position, same viewing hole, taped seams to prevent room-light leaks..","after":"Comparison setup varies ONE factor: Card surface inside the viewing box (matte black card versus smooth white card under the same low-power lamp)..","question":"What should you observe and compare? (Compare how bright each card appears at the viewing hole when the lamp is on AND when the lamp is off.)","expected":"With lamp on, white reflects far more light into the eye than matte black; with lamp off and zero leaks, NEITHER card is seen."}}}</script><script id="newData" type="application/json">{"e":{"wonder":"A lamp lights a poster. A screen blocks the path from the poster to an eye. Is the poster still lit? Can that eye see it?","move":"Trace the light on a drawing. Stop at the screen.","reveal":"The lamp still lights the poster. The screen blocks the reflected light from reaching that eye, so the eye cannot see the poster.","twist":"Move the screen between the lamp and the poster. There is no other light. What changes?","key":"The lamp’s light no longer reaches the poster. There is no light from the poster to reach the eye.","tick1":"I can draw light going from a lamp to a card to an eye.","tick2":"I can use the box clues to explain when the card shows.","warning":"Use a drawing. Keep the room lit. Aim any approved low-power lamp at the card only. Keep model records distinct from live checks.","cue":"Use three paper labels. Add a barrier at one gap. Ask what still gets light before moving the barrier.","proof":"Trace two arrows and three roles. Check the on, off and gap records, plus one thing the drawing cannot prove.","deepen":"Mark one place you could block the light on your drawing. Which part could still be lit?"},"pages":["\u003cdiv class=\"pg r0 \"\u003e\u003cdiv class=\"core\"\u003e\u003cdiv class=\"band\"\u003e\u003cspan class=\"mark\"\u003e\u003c/span\u003eStart here\u003cspan class=\"side\"\u003eDate  __________________\u003c/span\u003e\u003c/div\u003e\u003ch1\u003eLight helps us see\u003c/h1\u003e\u003cp class=\"lead\"\u003e\u003cb\u003eGoal\u003c/b\u003e  Show how light travels from a source, reflects off an object, and enters our eyes so we can see, while recognising dark as the absence of light.\u003c/p\u003e\u003cdiv class=\"slab\"\u003e\u003ch2\u003eArrival   /   Think first\u003c/h2\u003e\u003cp class=\"\"\u003e1. A non-glowing card sits inside a closed cardboard box. What would need to enter the box to help you see the card?\u003c/p\u003e\u003cp class=\"\"\u003e2. Name two everyday light sources that give out their own light when switched on.\u003c/p\u003e\u003cp class=\"\"\u003e3. Does a plain piece of paper make its own light or bounce light from elsewhere?\u003c/p\u003e\u003cp class=\"cue\"\u003eDo our eyes send out beams to find a card, or must light from the card travel into our eyes?\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003eStarter\u003c/h2\u003e\u003cp class=\"\"\u003ePut in order: Which sequence puts the light path and arrow direction in the true scientific order so a viewer sees a plain card in a box?\u003c/p\u003e\u003cp class=\"options\"\u003eA · Viewer\u0026#x27;s eye shoots a beam -\u0026gt; hits the plain card -\u0026gt; switches on the lamp inside the box.   /   B · Lit lamp gives out light -\u0026gt; light hits and reflects off the plain card -\u0026gt; reflected light enters the viewer\u0026#x27;s eye.   /   C · Plain card glows by itself in total dark -\u0026gt; sends light to the switched-off lamp -\u0026gt; stops before the eye.\u003c/p\u003e\u003cp class=\"cue\"\u003eUse your finger to track the clue. My choice is ___ because ___.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"box\"\u003e\u003ch2\u003eWe do   /   Try before you compare\u003c/h2\u003e\u003cp class=\"\"\u003eAt Gloamspool a torch shines on a silver thread inside a viewer. Two shutters can admit or block room light. Complete the path: torch to thread, then where?\u003c/p\u003e\u003cp class=\"options\"\u003e1 · Into the observer\u0026#x27;s eye   /   2 · Back out of the eye   /   3 · Into the switch only\u003c/p\u003e\u003cp class=\"\"\u003eFind the missing step in Chain B (Screen check S-2): Step 1: Lamp shines on the card, and an opaque screen is slid between card and hole -\u0026gt; Step 2: [ MISSING ] -\u0026gt; Step 3: That eye cannot see the card.\u003c/p\u003e\u003cp class=\"options\"\u003e1 · The solid screen blocks all reflected light travelling from the card to the viewer\u0026#x27;s eye   /   2 · The solid screen makes the card dissolve into thin air inside the box   /   3 · Reflected light bends right around the solid screen and enters the eye anyway\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"slab\"\u003e\u003ch2\u003eSource\u003c/h2\u003e\u003cp class=\"source\"\u003eSame card in a viewing box. A • lamp off with no light leak, card unseen. B • lamp on, card seen. C • lamp off with room light entering a gap, card seen dimly. Labels • eye, lamp, card. Use the paper model only.\u003c/p\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"ft\"\u003e\u003cspan\u003eMade by Matt\u003c/span\u003e\u003cstrong\u003eTurn over for your task   •   1 / 2\u003c/strong\u003e\u003c/div\u003e\u003c/div\u003e","\u003cdiv class=\"pg r0 \"\u003e\u003cdiv class=\"core\"\u003e\u003cdiv class=\"band\"\u003e\u003cspan class=\"mark\"\u003e\u003c/span\u003eMy task\u003cspan class=\"side\"\u003eUse your book or agreed format\u003c/span\u003e\u003c/div\u003e\u003ch1\u003eLight helps us see\u003c/h1\u003e\u003cp class=\"lead\"\u003e\u003cb\u003eGoal\u003c/b\u003e  Show how light travels from a source, reflects off an object, and enters our eyes so we can see, while recognising dark as the absence of light.\u003c/p\u003e\u003cdiv class=\"slab\"\u003e\u003ch2\u003e1   Light path and roles\u003c/h2\u003e\u003cp class=\"\"\u003eOrder lamp, card and eye with light arrows. Label source, object and viewer.\u003c/p\u003e\u003cp class=\"cue\"\u003ePractice example • I draw light from a lamp to a wall. I add a second arrow from the wall to an eye.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003e2   Explain Tests A and B\u003c/h2\u003e\u003cp class=\"\"\u003eUse tests A and B. Explain why the card can be there in both but seen in only one.\u003c/p\u003e\u003cp class=\"cue\"\u003eIn A ___. In B ___ because light ___.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003e3   Complete the task\u003c/h2\u003e\u003cp class=\"\"\u003eExplain test C. Name a limit of the paper model or viewing hole.\u003c/p\u003e\u003cp class=\"cue\"\u003eIn C light came from ___. The model cannot show ___.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"box\"\u003e\u003ch2\u003eHow to show it   /   Your teacher ticks one\u003c/h2\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eLabelled drawing of the box\u003c/p\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eLight arrows with notes for A, B and C\u003c/p\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eWord and arrow cards with spoken captions\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"split\"\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eI can draw light going from a lamp to a card to an eye.\u003c/p\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eI can use the box clues to explain when the card shows.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003eAt the end   /   Keep covered until asked\u003c/h2\u003e\u003cp class=\"\"\u003eA   A badge stays in a sealed box. It is hidden in the dark. The lamp comes on and the badge can be seen. Draw the path of light. Why was the badge hard to see before?\u003c/p\u003e\u003cp class=\"\"\u003eB   Lamp off, one gap open. The badge looks faint. How could you test whether light comes through the gap?\u003c/p\u003e\u003c/div\u003e\u003cp class=\"cue\"\u003eKeep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"ft\"\u003e\u003cspan\u003eMade by Matt\u003c/span\u003e\u003cstrong\u003eHelp used  ____________________      •      2 / 2\u003c/strong\u003e\u003c/div\u003e\u003c/div\u003e","\u003cdiv class=\"pg r1 \"\u003e\u003cdiv class=\"core\"\u003e\u003cdiv class=\"band\"\u003e\u003cspan class=\"mark\"\u003e\u003c/span\u003eStart here\u003cspan class=\"side\"\u003eDate  __________________\u003c/span\u003e\u003c/div\u003e\u003ch1\u003eLight helps us see\u003c/h1\u003e\u003cp class=\"lead\"\u003e\u003cb\u003eGoal\u003c/b\u003e  Show how light travels from a source, reflects off an object, and enters our eyes so we can see, while recognising dark as the absence of light.\u003c/p\u003e\u003cdiv class=\"slab\"\u003e\u003ch2\u003eArrival   /   Think first\u003c/h2\u003e\u003cp class=\"\"\u003e1. A non-glowing card sits inside a closed cardboard box. What would need to enter the box to help you see the card?\u003c/p\u003e\u003cp class=\"\"\u003e2. Name two everyday light sources that give out their own light when switched on.\u003c/p\u003e\u003cp class=\"\"\u003e3. Does a plain piece of paper make its own light or bounce light from elsewhere?\u003c/p\u003e\u003cp class=\"cue\"\u003eDo our eyes send out beams to find a card, or must light from the card travel into our eyes?\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003eStarter\u003c/h2\u003e\u003cp class=\"\"\u003ePut in order: Which sequence puts the light path and arrow direction in the true scientific order so a viewer sees a plain card in a box?\u003c/p\u003e\u003cp class=\"options\"\u003eA · Viewer\u0026#x27;s eye shoots a beam -\u0026gt; hits the plain card -\u0026gt; switches on the lamp inside the box.   /   B · Lit lamp gives out light -\u0026gt; light hits and reflects off the plain card -\u0026gt; reflected light enters the viewer\u0026#x27;s eye.   /   C · Plain card glows by itself in total dark -\u0026gt; sends light to the switched-off lamp -\u0026gt; stops before the eye.\u003c/p\u003e\u003cp class=\"cue\"\u003eChoose one and give a clue.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"box\"\u003e\u003ch2\u003eWe do   /   Try before you compare\u003c/h2\u003e\u003cp class=\"\"\u003eAt Gloamspool a torch shines on a silver thread inside a viewer. Two shutters can admit or block room light. Complete the path: torch to thread, then where?\u003c/p\u003e\u003cp class=\"options\"\u003e1 · Into the observer\u0026#x27;s eye   /   2 · Back out of the eye   /   3 · Into the switch only\u003c/p\u003e\u003cp class=\"\"\u003eFind the missing step in Chain B (Screen check S-2): Step 1: Lamp shines on the card, and an opaque screen is slid between card and hole -\u0026gt; Step 2: [ MISSING ] -\u0026gt; Step 3: That eye cannot see the card.\u003c/p\u003e\u003cp class=\"options\"\u003e1 · The solid screen blocks all reflected light travelling from the card to the viewer\u0026#x27;s eye   /   2 · The solid screen makes the card dissolve into thin air inside the box   /   3 · Reflected light bends right around the solid screen and enters the eye anyway\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"slab\"\u003e\u003ch2\u003eSource\u003c/h2\u003e\u003cp class=\"source\"\u003eSame card in a viewing box. A • lamp off with no light leak, card unseen. B • lamp on, card seen. C • lamp off with room light entering a gap, card seen dimly. Labels • eye, lamp, card. Use the paper model only.\u003c/p\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"ft\"\u003e\u003cspan\u003eMade by Matt\u003c/span\u003e\u003cstrong\u003eTurn over for your task   •   1 / 2\u003c/strong\u003e\u003c/div\u003e\u003c/div\u003e","\u003cdiv class=\"pg r1 \"\u003e\u003cdiv class=\"core\"\u003e\u003cdiv class=\"band\"\u003e\u003cspan class=\"mark\"\u003e\u003c/span\u003eMy task\u003cspan class=\"side\"\u003eUse your book or agreed format\u003c/span\u003e\u003c/div\u003e\u003ch1\u003eLight helps us see\u003c/h1\u003e\u003cp class=\"lead\"\u003e\u003cb\u003eGoal\u003c/b\u003e  Show how light travels from a source, reflects off an object, and enters our eyes so we can see, while recognising dark as the absence of light.\u003c/p\u003e\u003cdiv class=\"slab\"\u003e\u003ch2\u003e1   Light path and roles\u003c/h2\u003e\u003cp class=\"\"\u003eOrder lamp, card and eye with light arrows. Label source, object and viewer.\u003c/p\u003e\u003cp class=\"cue\"\u003eWhich part of the record will you use?\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003e2   Explain Tests A and B\u003c/h2\u003e\u003cp class=\"\"\u003eUse tests A and B. Explain why the card can be there in both but seen in only one.\u003c/p\u003e\u003cp class=\"cue\"\u003eWhat supports your decision?\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003e3   Complete the task\u003c/h2\u003e\u003cp class=\"\"\u003eExplain test C. Name a limit of the paper model or viewing hole.\u003c/p\u003e\u003cp class=\"cue\"\u003eWhat do you need to check?\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"box\"\u003e\u003ch2\u003eHow to show it   /   Your teacher ticks one\u003c/h2\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eLabelled drawing of the box\u003c/p\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eLight arrows with notes for A, B and C\u003c/p\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eWord and arrow cards with spoken captions\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"split\"\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eI can draw light going from a lamp to a card to an eye.\u003c/p\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eI can use the box clues to explain when the card shows.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003eAt the end   /   Keep covered until asked\u003c/h2\u003e\u003cp class=\"\"\u003eA   A badge stays in a sealed box. It is hidden in the dark. The lamp comes on and the badge can be seen. Draw the path of light. Why was the badge hard to see before?\u003c/p\u003e\u003cp class=\"\"\u003eB   Lamp off, one gap open. The badge looks faint. How could you test whether light comes through the gap?\u003c/p\u003e\u003c/div\u003e\u003cp class=\"cue\"\u003eKeep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"ft\"\u003e\u003cspan\u003eMade by Matt\u003c/span\u003e\u003cstrong\u003eHelp used  ____________________      •      2 / 2\u003c/strong\u003e\u003c/div\u003e\u003c/div\u003e","\u003cdiv class=\"pg r2 \"\u003e\u003cdiv class=\"core\"\u003e\u003cdiv class=\"band\"\u003e\u003cspan class=\"mark\"\u003e\u003c/span\u003eStart here\u003cspan class=\"side\"\u003eDate  __________________\u003c/span\u003e\u003c/div\u003e\u003ch1\u003eLight helps us see\u003c/h1\u003e\u003cp class=\"lead\"\u003e\u003cb\u003eGoal\u003c/b\u003e  Show how light travels from a source, reflects off an object, and enters our eyes so we can see, while recognising dark as the absence of light.\u003c/p\u003e\u003cdiv class=\"slab\"\u003e\u003ch2\u003eArrival   /   Think first\u003c/h2\u003e\u003cp class=\"\"\u003e1. A non-glowing card sits inside a closed cardboard box. What would need to enter the box to help you see the card?\u003c/p\u003e\u003cp class=\"\"\u003e2. Name two everyday light sources that give out their own light when switched on.\u003c/p\u003e\u003cp class=\"\"\u003e3. Does a plain piece of paper make its own light or bounce light from elsewhere?\u003c/p\u003e\u003cp class=\"cue\"\u003eDo our eyes send out beams to find a card, or must light from the card travel into our eyes?\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003eStarter\u003c/h2\u003e\u003cp class=\"\"\u003ePut in order: Which sequence puts the light path and arrow direction in the true scientific order so a viewer sees a plain card in a box?\u003c/p\u003e\u003cp class=\"options\"\u003eA · Viewer\u0026#x27;s eye shoots a beam -\u0026gt; hits the plain card -\u0026gt; switches on the lamp inside the box.   /   B · Lit lamp gives out light -\u0026gt; light hits and reflects off the plain card -\u0026gt; reflected light enters the viewer\u0026#x27;s eye.   /   C · Plain card glows by itself in total dark -\u0026gt; sends light to the switched-off lamp -\u0026gt; stops before the eye.\u003c/p\u003e\u003cp class=\"cue\"\u003eDefend your choice against a close alternative.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"box\"\u003e\u003ch2\u003eWe do   /   Try before you compare\u003c/h2\u003e\u003cp class=\"\"\u003eAt Gloamspool a torch shines on a silver thread inside a viewer. Two shutters can admit or block room light. Complete the path: torch to thread, then where?\u003c/p\u003e\u003cp class=\"options\"\u003e1 · Into the observer\u0026#x27;s eye   /   2 · Back out of the eye   /   3 · Into the switch only\u003c/p\u003e\u003cp class=\"\"\u003eFind the missing step in Chain B (Screen check S-2): Step 1: Lamp shines on the card, and an opaque screen is slid between card and hole -\u0026gt; Step 2: [ MISSING ] -\u0026gt; Step 3: That eye cannot see the card.\u003c/p\u003e\u003cp class=\"options\"\u003e1 · The solid screen blocks all reflected light travelling from the card to the viewer\u0026#x27;s eye   /   2 · The solid screen makes the card dissolve into thin air inside the box   /   3 · Reflected light bends right around the solid screen and enters the eye anyway\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"slab\"\u003e\u003ch2\u003eSource\u003c/h2\u003e\u003cp class=\"source\"\u003eSame card in a viewing box. A • lamp off with no light leak, card unseen. B • lamp on, card seen. C • lamp off with room light entering a gap, card seen dimly. Labels • eye, lamp, card. Use the paper model only.\u003c/p\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"ft\"\u003e\u003cspan\u003eMade by Matt\u003c/span\u003e\u003cstrong\u003eTurn over for your task   •   1 / 2\u003c/strong\u003e\u003c/div\u003e\u003c/div\u003e","\u003cdiv class=\"pg r2 \"\u003e\u003cdiv class=\"core\"\u003e\u003cdiv class=\"band\"\u003e\u003cspan class=\"mark\"\u003e\u003c/span\u003eMy task\u003cspan class=\"side\"\u003eUse your book or agreed format\u003c/span\u003e\u003c/div\u003e\u003ch1\u003eLight helps us see\u003c/h1\u003e\u003cp class=\"lead\"\u003e\u003cb\u003eGoal\u003c/b\u003e  Show how light travels from a source, reflects off an object, and enters our eyes so we can see, while recognising dark as the absence of light.\u003c/p\u003e\u003cdiv class=\"slab\"\u003e\u003ch2\u003e1   Light path and roles\u003c/h2\u003e\u003cp class=\"\"\u003eOrder lamp, card and eye with light arrows. Label source, object and viewer.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003e2   Explain Tests A and B\u003c/h2\u003e\u003cp class=\"\"\u003eUse tests A and B. Explain why the card can be there in both but seen in only one.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003e3   Complete the task\u003c/h2\u003e\u003cp class=\"\"\u003eExplain test C. Name a limit of the paper model or viewing hole.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"slab\"\u003e\u003ch2\u003eTake it further\u003c/h2\u003e\u003cp class=\"\"\u003eMark one place you could block the light on your drawing. Which part could still be lit?\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"box\"\u003e\u003ch2\u003eHow to show it   /   Your teacher ticks one\u003c/h2\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eLabelled drawing of the box\u003c/p\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eLight arrows with notes for A, B and C\u003c/p\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eWord and arrow cards with spoken captions\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"split\"\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eI can draw light going from a lamp to a card to an eye.\u003c/p\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eI can use the box clues to explain when the card shows.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003eAt the end   /   Keep covered until asked\u003c/h2\u003e\u003cp class=\"\"\u003eA   A badge stays in a sealed box. It is hidden in the dark. The lamp comes on and the badge can be seen. Draw the path of light. Why was the badge hard to see before?\u003c/p\u003e\u003cp class=\"\"\u003eB   Lamp off, one gap open. The badge looks faint. How could you test whether light comes through the gap?\u003c/p\u003e\u003c/div\u003e\u003cp class=\"cue\"\u003eKeep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"ft\"\u003e\u003cspan\u003eMade by Matt\u003c/span\u003e\u003cstrong\u003eHelp used  ____________________      •      2 / 2\u003c/strong\u003e\u003c/div\u003e\u003c/div\u003e","\u003cdiv class=\"pg r3 roomy\"\u003e\u003cdiv class=\"core\"\u003e\u003cdiv class=\"band\"\u003e\u003cspan class=\"mark\"\u003e\u003c/span\u003eOne step at a time\u003cspan class=\"side\"\u003eDate  __________________\u003c/span\u003e\u003c/div\u003e\u003ch1\u003eLight helps us see\u003c/h1\u003e\u003cp class=\"lead\"\u003e\u003cb\u003eGoal\u003c/b\u003e  Show how light travels from a source, reflects off an object, and enters our eyes so we can see, while recognising dark as the absence of light.\u003c/p\u003e\u003cdiv class=\"slab\"\u003e\u003ch2\u003e1   Watch\u003c/h2\u003e\u003cp class=\"\"\u003eI draw light from a lamp to a wall. I add a second arrow from the wall to an eye.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003e2   Together\u003c/h2\u003e\u003cp class=\"\"\u003eWhat would a screen between the wall and eye block?\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003e3   Your turn\u003c/h2\u003e\u003cp class=\"\"\u003eA poster can be seen under a ceiling light. Draw two arrows to show how the light reaches the viewer.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"box\"\u003e\u003ch2\u003eBuild on your first try\u003c/h2\u003e\u003cp class=\"\"\u003e1. Name what reflects light.\u003c/p\u003e\u003cp class=\"\"\u003e2. What must change for the poster to be hidden by darkness?\u003c/p\u003e\u003cp class=\"\"\u003e3. Use the same thinking on your main card. Show how you decided.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"slab\"\u003e\u003ch2\u003eBack to your task\u003c/h2\u003e\u003cp class=\"\"\u003eOrder lamp, card and eye with light arrows. Label source, object and viewer.\u003c/p\u003e\u003cp class=\"cue\"\u003eKeep your first try. Show the next step on the card your teacher gave you.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"split\"\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eI can draw light going from a lamp to a card to an eye.\u003c/p\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eI can use the box clues to explain when the card shows.\u003c/p\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"ft\"\u003e\u003cspan\u003eMade by Matt\u003c/span\u003e\u003cstrong\u003eUse alongside your main card   •   Single side\u003c/strong\u003e\u003c/div\u003e\u003c/div\u003e"],"sensitive":"","subjectCodes":["science","sci"],"plan":"Student adaptations • SCI_BUILD_S1_W06_P1\nShared outcome • Show how light travels from a source, reflects off an object, and enters our eyes so we can see, while recognising dark as the absence of light.\nCurrent individual target and relevant barrier ____________________\nSupport to try • Use three paper labels. Add a barrier at one gap. Ask what still gets light before moving the barrier.\nIf secure • Mark one place you could block the light on your drawing. Which part could still be lit?\nEvidence • Trace two arrows and three roles. Check the on, off and gap records, plus one thing the drawing cannot prove.\nRecord the actual support, book or evidence reference, one next step, the pupil’s response and any action taken.","css":"@page {size:A4 portrait;margin:0}\n*{box-sizing:border-box}\nbody{margin:0;background:#e0e7ec;font-family:Arial,\"Liberation Sans\",sans-serif;color:#172f43;print-color-adjust:exact;-webkit-print-color-adjust:exact}\n.pg{width:210mm;height:296.5mm;background:var(--paper,#fff);padding:10mm 12mm 10mm;position:relative;break-after:page;margin:0 auto 10px;font-size:18px;line-height:1.26;overflow-wrap:anywhere;--accent:#10639a}\n.pg:last-child{break-after:auto}.pg.r1{--accent:#a44c09}.pg.r2{--accent:#714591}.pg.r3{--accent:#106a58}\n.band{display:flex;gap:14px;align-items:center;border-bottom:3px solid var(--accent);padding-bottom:10px;font-size:14px;font-weight:700;letter-spacing:.09em;color:var(--accent);text-transform:uppercase}\n.band .side{margin-left:auto;color:#456075;font-size:13px}\n.mark{display:inline-block;width:21px;height:21px;background:var(--accent);flex-shrink:0}.r0 .mark{border-radius:50%}.r2 .mark{clip-path:polygon(33% 0%,67% 0%,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}.r3 .mark{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0% 50%)}\nh1,h2,p{margin:0}h1{font-size:1.46em;line-height:1.12;letter-spacing:-.026em;margin:.42em 0 .22em}h2{font-size:1.07em;color:var(--accent);margin-bottom:.26em}\np+p{margin-top:.28em}.lead{font-size:1.02em;color:#214b62}.lead b,.cap{color:var(--accent)}\n.cap{font-size:.8em;font-weight:bold;letter-spacing:.07em;text-transform:uppercase}.stripe,.slab,.box{margin-top:.7em;padding:.62em .75em;border-radius:7px;break-inside:avoid}\n.slab{border-left:4px solid var(--accent);background:rgba(15,94,119,.055);border-radius:0 8px 8px 0}\n.stripe{border:1px solid #c2d1da}.box{padding-left:0;padding-right:0;border-top:1px solid #b6c8d2;border-radius:0}\n.source{font-size:.96em;white-space:pre-line}.cue{color:#36546c;font-size:.95em}.options{font-size:.93em;line-height:1.22;color:#334e63}\n.split{display:grid;grid-template-columns:1fr 1fr;gap:.9em}.flag{display:inline-block;border:1.4px solid #465e70;width:.88em;height:.88em;vertical-align:baseline;margin-right:.45em;background:#fff}\n.ft{position:absolute;bottom:8mm;left:12mm;right:12mm;display:flex;justify-content:space-between;border-top:1px solid #a8bfc9;padding-top:7px;color:#48657a;font-size:13px}\n.ref{text-align:center;margin-top:.55em;break-inside:avoid}.ref svg{max-width:100%;width:100%;max-height:278px;height:auto;display:block;margin:0 auto}\n.alt .ref svg{max-height:235px}.compact .slab,.compact .stripe,.compact .box{padding-top:.34em;padding-bottom:.34em;margin-top:.38em}.compact h1{font-size:1.23em}.compact .ref svg{max-height:190px}\n.flow .pg{height:auto;min-height:0;margin:0;break-before:page;padding:12mm;font-size:22px!important}.flow .ft{position:static;margin-top:1em}.flow .ref svg{max-height:none}\n.big .pg{font-size:25px!important}.mono .pg *{color:#142936!important}.mono .slab{background:none}.mono .mark {background:#142936}.flow h1,.flow h2{break-after:avoid}.flow .box,.flow .slab,.flow .stripe{break-inside:auto}.flow .pg p{break-inside:avoid}\n@media print{body{background:white}.pg{margin:0}}\n\nblockquote,ul{margin:.25em 0} .pg.roomy{line-height:1.3}.roomy .slab,.roomy .stripe,.roomy .box{margin-top:.85em;padding-top:.76em;padding-bottom:.76em}.pg.dense{line-height:1.2}.dense .slab,.dense .stripe,.dense .box{padding-top:.4em;padding-bottom:.4em;margin-top:.47em}\n.pg.dense.compact{line-height:1.15}.pg.dense.compact .ref svg{max-height:183px}.pg.dense.compact .box,.pg.dense.compact .stripe,.pg.dense.compact .slab{margin-top:.31em;padding-top:.3em;padding-bottom:.3em}\n.flow .pg.dense{line-height:1.3}.flow .pg.dense.compact .ref svg{max-height:none}.flow .split{display:block}.flow .pg .slab,.flow .pg .box,.flow .pg .stripe{margin-top:.7em;padding:.6em}.mono .ref svg{filter:grayscale(1)}\n","kit":"Mark S-1 work as PRACTICE and keep any adult-approved viewing-box check separate; passing on peering into boxes is always fine.","guide":"Keep the room lit with low-power lamps aimed only at cards; check arrowheads enter the eye in Box 1.","flex":["Draws Lamp to Card to Eye and explains S-1 cleanly: move to card 3 screen positions.","Draws eye-to-card rays: revisit Test A to show eyes see nothing without incoming light.","Calls the white card a light source: ask why it went unseen in Test A."]}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"SCI_BUILD_S1_W06_P1","title":"Light helps us see","world":"Viewing-Box Light Bench","subject":"Science","pathway":"BASE","slot":"Date: ____ · Next","lo":"Show how light travels from a source, reflects off an object, and enters our eyes so we can see, while recognising dark as the absence of light.","sc":["I can draw light going from a lamp to a card to an eye.","I can use the box clues to explain when the card shows."],"rule":"Start at light source (lamp) → Bounce off object (card) → Enter viewer's eye → Check leaks before claiming full dark","ruleActive":{"0":[0],"1":[0,1,2],"2":[0,1,2,3],"3":[1,2,3],"4":[0,2],"5":[0,1,2,3],"6":[1,2],"7":[0,1,2,3]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step worked model for Practice Box S-1 and Light Path S-2\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f6f7fb\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#1d447a\">WORKED MODEL · BOX MODEL S-1 &amp; PATH S-2 (STEP 1 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#e9eff9\" stroke=\"#1d447a\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\">1 · Box S-1<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\">Tests A, B, and C<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\">2 · Path S-2<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\">Lamp -> Card -> Eye<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\">3 · Test A Dark<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\">Card is still there!<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\">4 · Test C Leak<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\">Dim leak ≠ zero light<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#1d447a\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#1d447a\">Worked principle:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.2\" fill=\"#192333\">Practice Box S-1: Test A (lamp off, no leak) = no card seen · Test B (lamp on) = card seen · Test C (lamp off, leak) = seen dimly.<\/text>\n<\/svg>","title":"Step 1 · Read Practice Box S-1","caption":"Test A (off, no leak): unseen · Test B (on): seen · Test C (leak): dim.","rsteps":[0]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step worked model for Practice Box S-1 and Light Path S-2\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f6f7fb\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#1d447a\">WORKED MODEL · BOX MODEL S-1 &amp; PATH S-2 (STEP 2 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\">1 · Box S-1<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\">Tests A, B, and C<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#e9eff9\" stroke=\"#1d447a\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\">2 · Path S-2<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\">Lamp -> Card -> Eye<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\">3 · Test A Dark<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\">Card is still there!<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\">4 · Test C Leak<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\">Dim leak ≠ zero light<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#1d447a\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#1d447a\">Worked principle:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.2\" fill=\"#192333\">Light Path S-2: Lit lamp (SOURCE) -> hits & reflects off plain card (OBJECT) -> enters eye at peephole (VIEWER).<\/text>\n<\/svg>","title":"Step 2 · Trace Light Path S-2","caption":"Lit lamp (SOURCE) -> reflects off card (OBJECT) -> enters eye (VIEWER).","rsteps":[1]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step worked model for Practice Box S-1 and Light Path S-2\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f6f7fb\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#1d447a\">WORKED MODEL · BOX MODEL S-1 &amp; PATH S-2 (STEP 3 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\">1 · Box S-1<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\">Tests A, B, and C<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\">2 · Path S-2<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\">Lamp -> Card -> Eye<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#e9eff9\" stroke=\"#1d447a\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\">3 · Test A Dark<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\">Card is still there!<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\">4 · Test C Leak<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\">Dim leak ≠ zero light<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#1d447a\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#1d447a\">Worked principle:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.2\" fill=\"#192333\">Dark is the absence of light: In Test A the card is still inside the box, yet unseen because zero light reaches the eye.<\/text>\n<\/svg>","title":"Step 3 · Dark = absence of light","caption":"In Test A the card stays inside — zero light reaches the eye.","rsteps":[2]},{"svg":"<svg viewBox=\"0 0 620 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four-step worked model for Practice Box S-1 and Light Path S-2\">\n  <rect width=\"620\" height=\"250\" rx=\"12\" fill=\"#f6f7fb\"/>\n  <text x=\"22\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#1d447a\">WORKED MODEL · BOX MODEL S-1 &amp; PATH S-2 (STEP 4 OF 4)<\/text>\n  <rect x=\"20\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/><text x=\"30\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\">1 · Box S-1<\/text><text x=\"30\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\">Tests A, B, and C<\/text><rect x=\"166\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/><text x=\"176\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\">2 · Path S-2<\/text><text x=\"176\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\">Lamp -> Card -> Eye<\/text><rect x=\"312\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#ffffff\" stroke=\"#c1cadb\" stroke-width=\"2.5\"/><text x=\"322\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\">3 · Test A Dark<\/text><text x=\"322\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\">Card is still there!<\/text><rect x=\"458\" y=\"54\" width=\"136\" height=\"84\" rx=\"8\" fill=\"#e9eff9\" stroke=\"#1d447a\" stroke-width=\"2.5\"/><text x=\"468\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"12.5\" font-weight=\"800\" fill=\"#153259\">4 · Test C Leak<\/text><text x=\"468\" y=\"104\" font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#435269\">Dim leak ≠ zero light<\/text>\n  <rect x=\"20\" y=\"156\" width=\"580\" height=\"74\" rx=\"9\" fill=\"#ffffff\" stroke=\"#1d447a\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"183\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#1d447a\">Worked principle:<\/text>\n  <text x=\"36\" y=\"208\" font-family=\"system-ui,sans-serif\" font-size=\"12.2\" fill=\"#192333\">Test C & model limit: A small seam leak lets room light bounce off the card dimly; paper arrow models show paths, not real light.<\/text>\n<\/svg>","title":"Step 4 · Check leaks & model limits","caption":"Test C leaks room light in; paper models show paths without emitting light.","rsteps":[3]}],"deskRef":{"words":[["Light","What must travel from a source (directly or by reflection) and reach our eyes so we can see."],["Lamp (source)","An object that gives out its own light when switched on."],["Reflect","Bounce light off a surface (how non-glowing cards become visible)."],["Eye (viewer)","The body part that detects incoming light — it never sends out a beam."],["Dark","The absence of light (check for light leaks before claiming full darkness)."]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"Seeing a card works like catching a ball bounced off a wall: the lamp throws the ball, the card bounces it, and your eye catches it — your eye never throws the ball."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["Light path and roles","Explain Tests A and B","Light leak C and model limit"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -1048,7 +837,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1114,48 +903,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1185,39 +932,11 @@ document.addEventListener('click', e => {
   }
 });
 
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
-
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -1244,80 +963,11 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
 });
 
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
-});
-
-// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD, TEACHER PLAYBOOK) ----
+// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
 const modal = $('aaaModal'), mTitle = $('aaaModalTitle'), mBody = $('aaaModalBody');
 $('aaaModalClose').addEventListener('click', () => modal.close());
 function openModal(title, htmlStr){
@@ -1385,96 +1035,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Respond in the same colour, on the same page, or in your usual mode.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1487,59 +1105,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function () {
-  const changed = ["wd1", "wd2"];
-  const previousSolve = window.__aaaOnWeDoSolve;
-  const previousFix = window.__aaaOnFix;
-  const previousReset = window.__aaaOnReset;
-  function showRecord(group, index) {
-    const board = document.getElementById(group + 'Svg');
-    board.querySelectorAll('[data-wd-source]').forEach(view => {
-      view.style.display = Number(view.dataset.wdSource) === index ? 'inline' : 'none';
-    });
-  }
-  window.__aaaOnWeDoSolve = function (group, index, option, item) {
-    if (!changed.includes(group)) {
-      if (previousSolve) previousSolve(group, index, option, item);
-      return;
-    }
-    const cards = Array.from(document.querySelectorAll('[id^="wdi-' + group + '-"]'));
-    const next = cards.findIndex(card => card.classList.contains('active'));
-    showRecord(group, next < 0 ? index : next);
-    const caption = document.getElementById(group + 'Cap');
-    caption.textContent = next < 0 ? 'All decisions checked.' : 'Source for question ' + (next + 1) + '.';
-  };
-  window.__aaaOnFix = function (group, index, item) {
-    if (!changed.includes(group) && previousFix) previousFix(group, index, item);
-  };
-  window.__aaaOnReset = function () {
-    if (previousReset) previousReset();
-    changed.forEach(group => {
-      showRecord(group, 0);
-      document.getElementById(group + 'Cap').textContent = 'Read the record for the active question.';
-    });
-  };
-})();
-</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1574,7 +1143,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1690,119 +1259,5 @@ setInterval(pace, 15000);
 
 stageChanged();
 window.addEventListener('load', function(){ later(); });
-})();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-const D=JSON.parse(Q('newData').textContent),e=D.e, cfg=JSON.parse(Q('aaa-cfg').textContent);
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-const priv=Q('privateTools'),area=Q('privContent');
-function esc(s){let d=document.createElement('div');d.textContent=s;return d.innerHTML}
-function openTools(mode){
- if(!priv.open)priv.showModal();
- area.innerHTML='<h2>Staff preparation</h2><p>Pause the projection or use a private display before opening this panel.</p><button class="newbtn primary" id="continuePrivate">Continue privately</button>';
- Q('continuePrivate').onclick=()=>mode==='print'?printConfig():guide();
-}
-function guide(){
- area.innerHTML='<h2>'+esc(cfg.title)+'</h2><p>Use the current plan and a private first response. Allocate one card and tick one valid response format. Keep the outcome the same.</p><p>● Core · model and frame &nbsp; ■ Extend · a cue &nbsp; ✚ Challenge · independent first try. The green hexagon links a short model and practice back to the task.</p><p><strong>On a missed check</strong> '+esc(e.cue)+'</p><p><strong>Look for</strong> '+esc(e.proof)+'</p><p>'+esc(e.warning||'')+'</p><p>'+esc(D.sensitive)+'</p><h3>Weekly plan · adapt before using</h3><textarea id="planCopy" readonly></textarea><p>Use the two-page staff sheet for the answers, recording space and next check. Do not project the record.</p><button type="button" id="markPlan" class="newbtn primary">Select plan text</button>';
- Q('planCopy').value=D.plan;
- const prep = document.createElement('div');
- prep.innerHTML='<details><summary>Set-up and support</summary><p>'+esc(D.kit)+'</p><p>'+esc(D.guide)+'</p><ul>'+D.flex.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul></details>'+
- '<details><summary>Use the first response to decide</summary><div class="staffTry"><h3>We do 2</h3><p>'+esc(e.reveal)+'</p><p><strong>Fresh case</strong> '+esc(e.key)+'</p></div><p>If several pupils miss the deciding detail, model it once on the practice case. If one pupil needs a cue, give it privately while others retry. For a secure answer, ask what would change it. Keep the original and record the actual prompt.</p></details>'+
- '<details><summary>Record the next move</summary><p>Agree one next step. Make time for the response. Record where the work is, the support used and what changed. Tell the pupil how their feedback will shape a later lesson.</p></details>';
- Q('planCopy').parentElement.insertBefore(prep,Q('planCopy').previousElementSibling);
-
- Q('markPlan').onclick=()=>{Q('planCopy').select();Q('planCopy').focus()};
-}
-function printConfig(){
- area.innerHTML='<h2>Print one assigned card</h2><label>Card <select id="copyRoute"><option value="">Select a marker</option><option value="0">● Blue circle · Core / Supported</option><option value="1">■ Orange square · Extend / Guided</option><option value="2">✚ Purple plus · Challenge / Independent</option><option value="3">⬡ Green hexagon · Short sequence</option></select></label><label>Paper <select id="paperTone"><option value="#fff">White</option><option value="#e8f4fe">Blue</option><option value="#ffeef3">Pink</option><option value="#fff6d9">Cream</option><option value="#edf6eb">Sage</option></select></label><label><input type="checkbox" id="lgPrint"> Larger print · may use extra pages</label><label><input type="checkbox" id="simplePrint"> High contrast</label><label><input type="checkbox" id="showSteps"> Add a visual reminder strip</label><label><input type="checkbox" id="litePrint"> Extra time or fewer questions · one recall and the lead-in</label><p>All three steps and both Exit prompts stay. Cover the Exit until needed. For a standard pair print double-sided, long edge. Enable background graphics for tints.</p><p role="status" id="pMsg"></p><button id="printView" class="newbtn primary">Preview</button>';
- const choose=Q('copyRoute'), msg=Q('pMsg');
- Q('printView').onclick=()=>{
- if(choose.value===''){msg.textContent='Assign a marker first.';return}
- const route=+choose.value, big=Q('lgPrint').checked, simple=Q('simplePrint').checked, few=Q('litePrint').checked, steps=Q('showSteps').checked, paper=Q('paperTone').value;
- let tpl=document.createElement('template');
- tpl.innerHTML=route===3?D.pages[6]:D.pages.slice(route*2,route*2+2).join('');
- if(few&&route<3){let rows=tpl.content.querySelectorAll('.slab p');const first=tpl.content.querySelector('.slab');if(first)all('p',first).slice(1,-1).forEach(p=>p.remove())}
- if(steps)all('.core',tpl.content).forEach(el=>el.querySelector('.lead')?.insertAdjacentHTML('afterend','<p class="cue">① Look　 →　 ② Try　 →　 ③ Check</p>'));
- area.innerHTML='<div><button class="newbtn" id="backPrint">Settings</button><button class="newbtn primary" id="paperGo">Print this card</button></div><iframe title="Pupil card preview" class="previewSurface" id="cardView"></iframe>';
- Q('backPrint').onclick=printConfig;
- const frame=Q('cardView');Q('paperGo').disabled=true;
- frame.onload=()=>{if(!frame.isConnected||!frame.contentDocument||!frame.contentDocument.querySelector('.pg'))return;if(!big)fitSheets(frame.contentDocument);Q('paperGo').disabled=false;};
- frame.srcdoc='<!doctype html><html lang="en-GB"><meta charset="utf-8"><title>My card</title><style>'+D.css+'</style><body style="--paper:'+paper+'" class="'+(big?'big flow ':'')+(simple?'mono':'')+'">'+tpl.innerHTML+'</body></html>';
- Q('paperGo').onclick=()=>frame.contentWindow.print();
- };
-}
-Q('packsTopBtn').onclick=()=>openTools('print');
-Q('playbookBtn').onclick=()=>openTools('guide');
-Q('closePriv').onclick=()=>priv.close();priv.addEventListener('close',()=>{if(!priv.open)area.textContent=''});
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
-})();
-
-(function(){
- const $=k=>document.getElementById(k);
- const all=s=>Array.from(document.querySelectorAll(s));
- const startArt=$('chkSvg').innerHTML,startNote=$('chkScanNote').textContent;
- $('useMore').addEventListener('click',()=>{
-   if(!$('extraHinge').hidden)$('extraHinge').scrollIntoView({block:'start'});
- });
- function mirror(cb,n){
-   let top=document.querySelector('#loDrawer [data-sc="'+n+'"]');
-   if(top.checked!==cb.checked){top.checked=cb.checked;top.dispatchEvent(new Event('change'));}
-   all('.privateTick[data-tick="'+n+'"]').forEach(x=>{x.checked=cb.checked});
- }
- all('.privateTick').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.tick)));
- all('#loDrawer [data-sc]').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.sc)));
- $('clearAll').addEventListener('click',()=>{
-   $('chkSvg').innerHTML=startArt;$('chkScanNote').textContent=startNote;
-   all('.chk-scan-btn, .wd-clue-btn, #arrClueBtn, #arrPlusBtn, #idoAnalogyBtn, #idoPenBtn, #wd1PenBtn, #parToggleBtn').forEach(x=>x.classList.remove('on'));
-   all('details').forEach(d=>d.open=false);
-   all('.catch-card').forEach(c=>{const b=c.querySelector('.tkaf-open');if(b){b.textContent='Open';c.classList.add('tkaf-shut')}});
-   $('parRevBtn').textContent='Reveal parallel check';
-   $('useMore').setAttribute('aria-expanded','false');
-   all('.source,.card').forEach(n=>n.scrollTop=0);
- });
 })();
 </script></body></html>

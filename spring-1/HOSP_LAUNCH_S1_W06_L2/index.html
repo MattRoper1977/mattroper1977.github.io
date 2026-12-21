@@ -539,7 +539,112 @@ main .screen.on{min-width:0}
 </style>
 
 <style id="mbm-public">#nsTopBtn,#packsTopBtn,#playbookBtn{display:none!important}#allLessons,.topbar a.pdfLink{color:inherit;text-decoration:none}.topbar a.pdfLink{display:inline-flex;align-items:center}</style>
-</head>
+<style>/* The first minute is part of Arrival. */
+.mstart,.mtools{background:#ffe09a;color:#162936;border:1px solid #ffe09a;border-radius:9px;min-height:36px;padding:6px 13px;font:700 15px/1.25 system-ui;cursor:pointer;white-space:nowrap}
+.mtools{display:none;background:#294652;border-color:#74909d;color:white}
+body:has(#minute[open]){overflow:hidden!important}
+#minute{--qm:#075d54;--qd:#102f3d;--ql:#dff0e7;--qs:#b2c8c4;box-sizing:border-box;position:fixed;inset:0;width:min(1120px,96vw);height:fit-content;max-height:94vh;max-height:94dvh;margin:auto;border:none;border-radius:24px;padding:0;background:var(--paper,#fffefa);color:var(--qd);font:500 clamp(17px,1.34vw,24px)/1.4 system-ui,sans-serif;text-align:left;box-shadow:0 22px 68px #00141f55;overflow:auto;overscroll-behavior:contain}
+#minute::backdrop{background:rgb(9 32 43 / .86)}
+#minute *{box-sizing:border-box}
+#minute [hidden]{display:none!important}
+#minute p,#minute h2{margin:0;text-transform:none;max-width:none;color:inherit}
+#minute button,.mstart,.mtools{touch-action:manipulation}
+#minute button{cursor:pointer;font:inherit;font-weight:700;line-height:1.27;text-transform:none;letter-spacing:normal;white-space:normal;border:1.5px solid var(--qs);padding:.7em 1em;border-radius:13px;color:var(--qd);background:var(--paper,#fffefa);box-shadow:none;min-height:46px;text-align:left}
+#minute button:hover{border-color:var(--qm);box-shadow:inset 0 0 0 1px var(--qm)}
+#minute button:focus-visible,header.topbar .mstart:focus-visible,header.topbar .mtools:focus-visible{outline:4px solid #de7b24;outline-offset:3px}
+#minute .mqback{position:sticky;top:0;z-index:3;padding:.72em 1.45em;display:flex;align-items:center;gap:1em;background:#112f3c;color:white;justify-content:space-between}
+#minute .mqback strong{font-size:.9em;display:flex;align-items:center;gap:.65em;min-width:0}
+#minute .mqback small{color:#ffdf98;white-space:nowrap;font-size:.92em;letter-spacing:.08em;text-transform:uppercase}
+#minute .mqback span{font-size:1em;font-weight:550;border-left:1px solid #98b2af;padding-left:.78em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#minute .mqback button{min-width:max-content;background:#214954;color:white;border-color:#769196;font-size:.91em;min-height:42px}
+#minute .mqbody{display:grid;grid-template-columns:30% 1fr}
+#minute .mqleft{display:flex;flex-direction:column;align-items:start;justify-content:center;background:var(--ql);padding:1.3em 1.5em;gap:.68em}
+#minute .mqleft>svg{width:100%;height:auto;max-height:230px;align-self:center}
+#minute .mqleft strong{font-size:1.1em;font-weight:800;line-height:1.18}
+#minute .mqleft p{font-size:.96em;line-height:1.42}
+#minute .mqleft small{font-size:.74em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--qm)}
+#minute .mqwork{padding:clamp(17px,2.5vw,37px);display:flex;min-width:0;flex-direction:column;align-items:stretch;gap:1.05em;justify-content:center}
+#minute .mqkind{font-size:.78em;letter-spacing:.12em;font-weight:800;text-transform:uppercase;color:var(--qm)}
+#minute h2{font-size:clamp(25px,2.35vw,39px);line-height:1.2;letter-spacing:-.028em;font-weight:760}
+#minute .mqoptions{display:flex;gap:.55em;flex-direction:column}
+#minute .mqoption{display:flex;align-items:center;gap:.76em;flex:1 1 auto;min-width:0;font-size:1.1em;padding:.56em .78em}
+#minute .mqletter{flex:0 0 1.88em;display:inline-grid;place-items:center;margin:0;height:1.88em;background:#e6efef;border-radius:9px;color:#143e49;font-weight:800;font-size:.9em}
+#minute .mqoption[aria-pressed=true]{background:#e6f3ec;color:#123d39;border-color:#107566;box-shadow:inset 0 0 0 1px #107566}
+#minute .mqoption[aria-pressed=true] .mqletter{background:#0c6057;color:white}
+#minute .mqhint,#minute .mqfeed{border-left:4px solid #128070;border-radius:4px 12px 12px 4px;padding:.65em .9em;background:#e4f3ef;line-height:1.4}
+#minute .mqhint,#minute .mqfeed[data-ask=yes]{border-color:#c07712;background:#fff3d8}
+#minute .mqstep{display:flex;align-items:baseline;gap:.7em;font-size:1.12em;padding:.7em .88em;border:1px solid #bacdc8;border-radius:14px;font-weight:600}
+#minute .mqcontrols{display:flex;align-items:center;gap:.45em;flex-wrap:wrap}
+#minute .mqcontrols button{font-size:.9em;padding:.68em .9em}
+#minute button.mqnext{background:var(--qm);color:#fff;border-color:var(--qm);margin-left:auto}
+#minute .mqcontrols button[aria-expanded=true]{color:#654315;background:#fff3d8;border-color:#c07712}
+#minute .mqcontrols button:disabled{opacity:.55;cursor:default}
+#minute .mqback button:hover{background:#345c66}
+#minute .mqcontrols .mqnext:hover{background:#16483f}
+#minute .mqcolour{width:2.3em;height:1.4em;flex-shrink:0;border-radius:6px;border:1px solid #132e3873;margin-left:auto}
+@media(min-width:1650px){#minute{width:min(1450px,93vw)}}
+@media(max-width:850px){
+#minute{width:96vw;max-height:96dvh;border-radius:17px;font-size:16px}
+#minute .mqback{padding:.7em .9em;gap:.6em}
+#minute .mqback strong{font-size:.8em}
+#minute .mqback span{display:none}
+#minute .mqback button{min-height:42px;font-size:.92em}
+#minute .mqbody{grid-template-columns:1fr}
+#minute .mqleft{display:grid;grid-template-columns:80px minmax(0,1fr);align-content:center;justify-content:start;padding:.6em 1em;column-gap:.95em;row-gap:.1em}
+#minute .mqleft>svg{grid-row:1/4;width:80px;max-height:80px}
+#minute .mqleft p{font-size:.88em}
+#minute .mqleft strong{font-size:1em}
+#minute .mqleft small{font-size:.68em}
+#minute .mqwork{gap:.78em}
+#minute .mqoption,#minute .mqstep{font-size:1.025em}
+#minute .mqcontrols button{font-size:.9em}
+}
+@media(max-width:760px){
+header.topbar .mtools{display:inline-flex;align-items:center;min-height:40px}
+header.topbar .top-tools.mcollapsed{display:none!important}
+header.topbar .mstart{margin-left:auto;min-height:40px}
+header.topbar .brand{display:none}
+header.topbar{gap:6px}
+header.topbar .ttl-wrap{order:3}
+header.topbar .top-tools{order:4}
+header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:14px;padding:6px 8px}
+}
+@media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
+@media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -549,18 +654,16 @@ main .screen.on{min-width:0}
     <span class="ttl">Close the record and agree the next plan</span>
     <span class="meta">Hospitality · SUMMIT · Spring 1 · Week 6</span>
   </div>
-  <div class="top-tools">
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
+  <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Type on this display">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
-    <button id="packsTopBtn" class="tbtn accent-btn" title="Select a card and change its size, colour or visual support">Print cards</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <button id="playbookBtn" class="tbtn" title="Private guidance and planning notes">Staff guide</button>
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Staff sheet: who gets which card, question chain, answers">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -597,124 +700,26 @@ main .screen.on{min-width:0}
     <button><span>7 · Check</span><small>33–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
 <div id="goalline"><b>Goal</b>I can check the progress record, total actual time and agree the next café plan with the adult.</div>
-<div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>I can check the progress record, total actual time and agree the next café plan with the adult.</span></label><label><input type="checkbox" data-sc="1"><span>I can link a skill to my own page and check my total time twice.</span></label><label><input type="checkbox" data-sc="2"><span>I can agree what happens next for the café and when.</span></label></div></div>
+<div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>I can link a skill to my own page and check my total time twice.</span></label><label><input type="checkbox" data-sc="2"><span>I can agree what happens next for the café and when.</span></label></div></div>
 <div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board"><span class="rr-tag">Board rule</span><div class="rr-steps"><span class="rr-step" data-rstep="0">Match work and skills</span> → <span class="rr-step" data-rstep="1">Total verified time</span> → <span class="rr-step" data-rstep="2">Write and agree</span></div></div>
 <main class="deck">
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive · Sleeper train · café car refit</h1>
-      <span class="pill">0–5 min · silent · on your own</span>
-      <span class="pill muted">Your card</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">Recall clues</button>
-      <button class="mini-btn gold" id="arrPlusBtn">+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Open your hospitality book. Start with what you remember.</span>
-    <span class="pill ok">Quiet thinking time</span>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Look closely</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 315" role="img" aria-label="Sleeper train crew brief" font-family="Arial,sans-serif"><title>Sleeper train crew brief</title><rect x="2" y="2" width="666" height="38" rx="5" fill="#d5e6dd" stroke="#50656a" stroke-width="2"/><text x="16" y="28" font-size="20" font-weight="700" fill="#19333a">Sleeper train crew brief</text><g transform="translate(12 46) scale(1)"><g transform="translate(12.0 3) scale(0.88)"><rect x="3" y="19" width="124" height="50" rx="5" fill="#82aea3" stroke="#50656a" stroke-width="2"/><rect x="13" y="29" width="18" height="20" rx="5" fill="#e5f1ed" stroke="#50656a" stroke-width="2"/><rect x="39" y="29" width="18" height="20" rx="5" fill="#e5f1ed" stroke="#50656a" stroke-width="2"/><rect x="65" y="29" width="18" height="20" rx="5" fill="#e5f1ed" stroke="#50656a" stroke-width="2"/><rect x="91" y="29" width="18" height="20" rx="5" fill="#e5f1ed" stroke="#50656a" stroke-width="2"/><circle cx="27" cy="75" r="7" fill="#4c6263" stroke="#425b5d" stroke-width="2"/><circle cx="99" cy="75" r="7" fill="#4c6263" stroke="#425b5d" stroke-width="2"/><path d="M0 86h132" fill="none" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g><text x="7.0" y="109" font-size="14" font-weight="700" fill="#19333a">Café car refit</text></g><rect x="6" y="168" width="320" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="14" y="189" fill="#19333a" font-size="16" font-weight="700">This shift</text><text x="14" y="212" fill="#19333a" font-size="16" font-weight="400">I can check the progress</text><text x="14" y="232" fill="#19333a" font-size="16" font-weight="400">record, total actual</text><text x="14" y="252" fill="#19333a" font-size="16" font-weight="400">time and agree the next</text><text x="14" y="272" fill="#19333a" font-size="16" font-weight="400">café plan with the</text><text x="14" y="292" fill="#19333a" font-size="16" font-weight="400">adult.</text><rect x="331" y="168" width="320" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="339" y="189" fill="#19333a" font-size="16" font-weight="700">Starting point</text><text x="339" y="212" fill="#19333a" font-size="16" font-weight="400">Time slip: work done ___</text><text x="339" y="232" fill="#19333a" font-size="16" font-weight="400">/ minutes ___ / adult</text><text x="339" y="252" fill="#19333a" font-size="16" font-weight="400">initials ___.</text></svg></div>
-        <div class="canvas-bar"><span>Sleeper train · café car refit</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top"><h3>Joining after a gap?</h3><button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button></div>
-          <ul><li>Use the quick start your teacher gives you. Point, say or show one idea.</li></ul>
-          <div class="cc-foot">Rejoin the class at the current step. You can ask for a quiet rehearsal.</div></div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Open your hospitality book or use the type pad.</li><li class="dim">Try each recall question.</li><li class="dim">Think about the lead-in.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">What does an adult initial beside a completed entry confirm?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Ask which entry the initials belong to.</div><div class="ans">The work checked or seen</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">Which part of a summary lets a reader find the example?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Think about opening the evidence.</div><div class="ans">The page containing the work</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">What tells you if minutes belong in a completed time log?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Distinguish a record from an intention.</div><div class="ans">The minutes actually worked</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">Which entry on a time slip would you check before adding its minutes?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">What can already be seen in the brief?</div><div class="ans">Check that the work happened and the time was verified.</div></div><div class="book-frame">The slip records ___. Before I add the minutes I would check ___.</div>
-      <div class="stretch-box" id="arrPlusBox">Which two different skills could be evidenced on one page?</div>
-      <div class="late-tip">Joining now? Ask for the current step.</div>
-
-    </div>
-  </div>
-</section>
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter · estimate then check</h1>
-      <span class="pill">5–8 min · on your own · try then show</span>
-      <span class="pill gold">First response</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare choices</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Work on your own first. Save the detail that decided it.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Estimate then check</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 193" role="img" aria-label="Opening decision" font-family="Arial,sans-serif"><title>Opening decision</title><rect x="2" y="2" width="666" height="38" rx="5" fill="#d5e6dd" stroke="#50656a" stroke-width="2"/><text x="16" y="28" font-size="20" font-weight="700" fill="#19333a">Opening decision</text><rect x="6" y="46" width="645" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="14" y="67" fill="#19333a" font-size="16" font-weight="700">Opening record</text><text x="14" y="90" fill="#19333a" font-size="16" font-weight="400">A sample log shows 30</text><text x="14" y="110" fill="#19333a" font-size="16" font-weight="400">minutes observed and 10</text><text x="14" y="130" fill="#19333a" font-size="16" font-weight="400">minutes booked for</text><text x="14" y="150" fill="#19333a" font-size="16" font-weight="400">later. What is verified</text><text x="14" y="170" fill="#19333a" font-size="16" font-weight="400">now?</text></svg></div>
-      <div class="canvas-bar"><span>Make a first choice.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">How to inspect the case</h3></div>
-        <ul><li>Read the status beside each duration.</li><li>Point to one feature before you compare answers.</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the case.</li><li class="dim">Record your choice and reason.</li><li class="dim">Show it quietly or pass.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">A sample log shows 30 minutes observed and 10 minutes booked for later. What is verified now?</p>
-      <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="1" data-idx="0"><div><b>A ·</b> 30 minutes</div><div class="opt-why">✓ Only 30 minutes have happened. Forty includes the booking and ten counts only planned time.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>B ·</b> 40 minutes</div><div class="opt-why">↻ Read the status beside each duration.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C ·</b> 10 minutes</div><div class="opt-why">↻ Read the status beside each duration.</div></button></div>
-
-      <div class="book-frame">
-        <b>In your hospitality book · one response</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">Frame</button>
-          <button data-tier="ind">Starter</button>
-          <button data-tier="asp">Own words</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">Read the status next to each of the two durations.</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>Separate work already observed from the future slot before adding.</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Give the verified total and justify the treatment of the booking.</div>
-      </div>
-      <div class="late-tip">Start with one choice. Tell an adult quietly if you prefer.</div>
-
-    </div>
-  </div>
-</section>
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do · Watch the model</h1>
       <span class="pill">8–13 min · teacher models → fade to you</span>
-      <span class="pill muted">Watch, then try</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal or cover</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
@@ -727,148 +732,25 @@ main .screen.on{min-width:0}
         <h2 id="idoVisTitle">Sort the log</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 315" role="img" aria-label="Sort the log" font-family="Arial,sans-serif"><title>Sort the log</title><rect x="2" y="2" width="666" height="38" rx="5" fill="#d5e6dd" stroke="#50656a" stroke-width="2"/><text x="16" y="28" font-size="20" font-weight="700" fill="#19333a">Sort the log</text><g transform="translate(12 46) scale(1)"><rect x="3" y="4" width="204" height="88" rx="5" fill="#fffae7" stroke="#50656a" stroke-width="2"/><text x="12" y="30" font-size="16" font-weight="700" fill="#19333a">Completed</text><path d="M12 43h177" fill="none" stroke="#3f5b62" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="12" y="69" font-size="16" font-weight="400" fill="#19333a">25 minutes</text><rect x="218" y="4" width="204" height="88" rx="5" fill="#fffae7" stroke="#50656a" stroke-width="2"/><text x="227" y="30" font-size="16" font-weight="700" fill="#19333a">Planned</text><path d="M227 43h177" fill="none" stroke="#3f5b62" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="227" y="69" font-size="16" font-weight="400" fill="#19333a">20 minutes</text><rect x="433" y="4" width="204" height="88" rx="5" fill="#fffae7" stroke="#50656a" stroke-width="2"/><text x="442" y="30" font-size="16" font-weight="700" fill="#19333a">Completed</text><path d="M442 43h177" fill="none" stroke="#3f5b62" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="442" y="69" font-size="16" font-weight="400" fill="#19333a">15 minutes</text></g><rect x="6" y="168" width="645" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="14" y="189" fill="#19333a" font-size="16" font-weight="700">Training record</text><text x="14" y="212" fill="#19333a" font-size="16" font-weight="400">A sample training log</text><text x="14" y="232" fill="#19333a" font-size="16" font-weight="400">shows 25 minutes</text><text x="14" y="252" fill="#19333a" font-size="16" font-weight="400">completed, 15 minutes</text><text x="14" y="272" fill="#19333a" font-size="16" font-weight="400">completed and 20 minutes</text><text x="14" y="292" fill="#19333a" font-size="16" font-weight="400">planned.</text></svg></div>
-      <div class="canvas-bar"><span id="idoVisCap">A sample training log shows 25 minutes completed, 15 minutes completed and 20 minutes planned.</span></div>
+      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 670 315" role="img" aria-label="Sort the log" font-family="Arial,sans-serif"><title>Sort the log</title><rect x="2" y="2" width="666" height="38" rx="5" fill="#d5e6dd" stroke="#50656a" stroke-width="2"></rect><text x="16" y="28" font-size="20" font-weight="700" fill="#19333a">Sort the log</text><g transform="translate(12 46) scale(1)"><rect x="3" y="4" width="204" height="88" rx="5" fill="#fffae7" stroke="#50656a" stroke-width="2"></rect><text x="12" y="30" font-size="16" font-weight="700" fill="#19333a">Completed</text><path d="M12 43h177" fill="none" stroke="#3f5b62" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path><text x="12" y="69" font-size="16" font-weight="400" fill="#19333a">25 minutes</text><rect x="218" y="4" width="204" height="88" rx="5" fill="#fffae7" stroke="#50656a" stroke-width="2"></rect><text x="227" y="30" font-size="16" font-weight="700" fill="#19333a">Planned</text><path d="M227 43h177" fill="none" stroke="#3f5b62" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path><text x="227" y="69" font-size="16" font-weight="400" fill="#19333a">20 minutes</text><rect x="433" y="4" width="204" height="88" rx="5" fill="#fffae7" stroke="#50656a" stroke-width="2"></rect><text x="442" y="30" font-size="16" font-weight="700" fill="#19333a">Completed</text><path d="M442 43h177" fill="none" stroke="#3f5b62" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path><text x="442" y="69" font-size="16" font-weight="400" fill="#19333a">15 minutes</text></g><rect x="6" y="168" width="645" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"></rect><text x="14" y="189" fill="#19333a" font-size="16" font-weight="700">Training record</text><text x="14" y="212" fill="#19333a" font-size="16" font-weight="400">A sample training log</text><text x="14" y="232" fill="#19333a" font-size="16" font-weight="400">shows 25 minutes</text><text x="14" y="252" fill="#19333a" font-size="16" font-weight="400">completed, 15 minutes</text><text x="14" y="272" fill="#19333a" font-size="16" font-weight="400">completed and 20 minutes</text><text x="14" y="292" fill="#19333a" font-size="16" font-weight="400">planned.</text></svg></div>
+      <div class="canvas-bar"><span id="idoVisCap">I find the detail I need.</span></div>
       <div class="analogy-box" id="idoAnalogy">A sample training log shows 25 minutes completed, 15 minutes completed and 20 minutes planned.</div>
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Watch the first example.</li><li class="dim">Anticipate the next move.</li><li class="dim">Try the last step before the reveal.</li></ol>
-      </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Sort the log</button><button class="tab-btn" data-idotab="1">2 · Check the addition</button><button class="tab-btn" data-idotab="2">3 · Match a skill to evidence</button><button class="tab-btn" data-idotab="3">4 · Finish the summary</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Sort the log</b></p><p>A sample training log shows 25 minutes completed, 15 minutes completed and 20 minutes planned.</p><div class="wo"><span class="wl">What belongs in the verified total?</span><span class="wp">Think, then reveal</span><span class="wa">I select 25 and 15 because both are recorded as completed. The planned session stays separate.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Check the addition</b></p><p>The two completed entries are on separate slips.</p><div class="wo"><span class="wl">How do I check the number I will record?</span><span class="wp">Think, then reveal</span><span class="wa">I get 40 minutes from 25 plus 15. I check by moving five from 15 to 25, making 30 plus 10.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Match a skill to evidence</b></p><p>A practice page shows a measured tray outline beside the recorded dimensions.</p><div class="wo"><span class="wl">Which skill could this sample support?</span><span class="wp">Think, then reveal</span><span class="wa">I link Use of Maths to the measurement because the page shows what was measured and the result.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Try the last move · Finish the summary</b></p><p>The tray sketch sits on sample page 8. The future action is to check a trolley space.</p><div class="wo"><span class="wl">What can the adult check now?</span><span class="wp">Think, then reveal</span><span class="wa">I write that I measured the tray on page 8. I put the trolley check in the plan because that future action is not yet an achievement.</span></div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Sort the log</b></p><p>A sample training log shows 25 minutes completed, 15 minutes completed and 20 minutes planned.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">I select 25 and 15 because both are recorded as completed. The planned session stays separate.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Check the addition</b></p><p>The two completed entries are on separate slips.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">I get 40 minutes from 25 plus 15. I check by moving five from 15 to 25, making 30 plus 10.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Match a skill to evidence</b></p><p>A practice page shows a measured tray outline beside the recorded dimensions.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">I link Use of Maths to the measurement because the page shows what was measured and the result.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Worked example · Finish the summary</b></p><p>The tray sketch sits on sample page 8. The future action is to check a trolley space.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">I write that I measured the tray on page 8. I put the trolley check in the plan because that future action is not yet an achievement.</span></div></div></div>
 
     </div>
   </div>
 </section>
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do · decide for a client</h1>
-      <span class="pill">13–17 min · think first · you can pass</span>
-      <span class="pill gold">Think together</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Think, compare with a partner, then volunteer a reason.</span>
-    <span class="pill ok" id="wd1Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Decide for a client</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 224" role="img" aria-label="Read the two slips" font-family="Arial,sans-serif"><title>Read the two slips</title><rect x="2" y="2" width="666" height="38" rx="5" fill="#d5e6dd" stroke="#50656a" stroke-width="2"/><text x="16" y="28" font-size="20" font-weight="700" fill="#19333a">Read the two slips</text><rect x="6" y="46" width="211" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="14" y="67" fill="#19333a" font-size="16" font-weight="700">Source</text><text x="14" y="90" fill="#19333a" font-size="16" font-weight="400">A practice ledger has</text><text x="14" y="110" fill="#19333a" font-size="16" font-weight="400">completed entries of 35</text><text x="14" y="130" fill="#19333a" font-size="16" font-weight="400">and 20 minutes. What</text><text x="14" y="150" fill="#19333a" font-size="16" font-weight="400">total fits?</text><rect x="222" y="46" width="211" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="230" y="67" fill="#19333a" font-size="16" font-weight="700">Second observation</text><text x="230" y="90" fill="#19333a" font-size="16" font-weight="400">In that ledger a</text><text x="230" y="110" fill="#19333a" font-size="16" font-weight="400">15-minute slot is</text><text x="230" y="130" fill="#19333a" font-size="16" font-weight="400">pencilled in but</text><text x="230" y="150" fill="#19333a" font-size="16" font-weight="400">unsigned and still</text><text x="230" y="170" fill="#19333a" font-size="16" font-weight="400">planned.</text><rect x="438" y="46" width="211" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="446" y="67" fill="#19333a" font-size="16" font-weight="700">Second observation</text><text x="446" y="90" fill="#19333a" font-size="16" font-weight="400">What changes now?</text><text x="20" y="208" id="stamp-3-0" font-size="15">Item 1</text><text x="190" y="208" id="stamp-3-1" font-size="15">Item 2</text></svg></div>
-      <div class="canvas-bar"><span id="wd1Cap">Use the evidence before hearing another reason.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Look for the deciding detail.</li><li class="dim">Compare your reasons.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">First case</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">A practice ledger has completed entries of 35 and 20 minutes. What total fits?</div><div class="wd-clue" id="clue-wd1-0">Add the tens and then the units.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">45 minutes</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">65 minutes</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">55 minutes</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Second case</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">In that ledger a 15-minute slot is pencilled in but unsigned and still planned. What changes now?</div><div class="wd-clue" id="clue-wd1-1">Look for evidence of completion before doing more arithmetic.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">The verified total falls to 40</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">The verified total stays at 55</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">The verified total rises to 70</button></div><div class="wd-fb" id="fb-wd1-1"></div></div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="hingeControl" >Start again</button><button type="button" id="useMore" aria-expanded="false" class="hingeControl" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>A log records 35 minutes comparing menus and 25 minutes on kit. The 10-minute price check was part of the kit time. Is 70 minutes an honest total?</h2><p class="hingeControl">Draw the kit block. Put the price check where it belongs. Regroup the minutes before accepting the total.</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="hingeControl">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="hingeControl">The price check sits inside the 25 minutes. Count it once. The total is 35 + 25 = 60 minutes, or 35 + 15 + 10.</p></div><div class="hingeStep" hidden><p class="hingeControl">A new log shows 40 minutes on service and 25 minutes on menus. A 15-minute planning meeting is booked for next week. What total can be signed today? What else backs a skill claim?</p></div><div class="hingeStep" hidden><p class="hingeControl">65 minutes, or one hour and five minutes, once checked. Keep the meeting in the plan. Link each skill to an action and its actual page in the book.</p></div></div><button type="button" id="hingeBack" class="hingeControl" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="hingeControl" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>More practice · Test the decision</h1>
-      <span class="pill">17–20 min · hinge and retry</span>
-      <span class="pill gold">Decision and reason</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Try another case</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Keep your first decision. Check it against a second case.</span>
-    <span class="pill ok" id="wd2Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Test the decision</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 224" role="img" aria-label="Inspect the next case" font-family="Arial,sans-serif"><title>Inspect the next case</title><rect x="2" y="2" width="666" height="38" rx="5" fill="#d5e6dd" stroke="#50656a" stroke-width="2"/><text x="16" y="28" font-size="20" font-weight="700" fill="#19333a">Inspect the next case</text><rect x="6" y="46" width="211" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="14" y="67" fill="#19333a" font-size="16" font-weight="700">New source</text><text x="14" y="90" fill="#19333a" font-size="16" font-weight="400">A sample record has a</text><text x="14" y="110" fill="#19333a" font-size="16" font-weight="400">chart on page 6. A</text><text x="14" y="130" fill="#19333a" font-size="16" font-weight="400">summary points to page</text><text x="14" y="150" fill="#19333a" font-size="16" font-weight="400">9, which is blank.</text><rect x="222" y="46" width="211" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="230" y="67" fill="#19333a" font-size="16" font-weight="700">New source</text><text x="230" y="90" fill="#19333a" font-size="16" font-weight="400">Which repair restores</text><text x="230" y="110" fill="#19333a" font-size="16" font-weight="400">the evidence link?</text><rect x="438" y="46" width="211" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="446" y="67" fill="#19333a" font-size="16" font-weight="700">Second observation</text><text x="446" y="90" fill="#19333a" font-size="16" font-weight="400">That sample record has a</text><text x="446" y="110" fill="#19333a" font-size="16" font-weight="400">signed plan whose</text><text x="446" y="130" fill="#19333a" font-size="16" font-weight="400">when-by line has passed.</text><text x="446" y="150" fill="#19333a" font-size="16" font-weight="400">What needs doing before</text><text x="446" y="170" fill="#19333a" font-size="16" font-weight="400">the café starts?</text><text x="20" y="208" id="stamp-4-0" font-size="15">Item 1</text><text x="190" y="208" id="stamp-4-1" font-size="15">Item 2</text></svg></div>
-      <div class="canvas-bar"><span id="wd2Cap">Use the evidence before hearing another reason.</span></div>
-      <div class="parallel-box" id="parallelBox"><h4>Parallel check</h4><p>A learner can show their work but its page has no number. How can they make a traceable summary?</p><button class="mini-btn" id="parRevBtn">Reveal after your try</button><div class="wd-fb ok" id="parAns">Number the actual page, record that number in the summary and check the adult can find the example.</div></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Try each case.</li><li class="dim">Keep your first answer before checking.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Rehearse</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">A sample record has a chart on page 6. A summary points to page 9, which is blank. Which repair restores the evidence link?</div><div class="wd-clue" id="clue-wd2-0">Open the page that supports the claim.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">Point the summary to the chart page</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">Update the time beside the chart</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">Add a skills tick beside the chart</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Hinge</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">That sample record has a signed plan whose when-by line has passed. What needs doing before the café starts?</div><div class="wd-clue" id="clue-wd2-1">Check the current plan separately from completed evidence.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">Carry the old deadline into a new copy</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">Add a time total to the earlier plan</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">Agree a current when-by line together</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div>
-
-    </div>
-  </div>
-</div></section><section class="screen" id="scr-solo"><div class="newunit">
-<div class="newbar"><span class="eyebrow">My task   /   One step at a time</span><div role="group" aria-label="Task steps"><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary">Next step →</button></div></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source" tabindex="0"><p><b>Use your own work</b>  Gather the actual items and match each finished task to a page in your hospitality book. Number any unnumbered pages. Mark gaps honestly.</p><p><b>Skills strip</b>  Learning / Teamwork / Coping with Problems / Use of IT / Use of English / Use of Maths. Tick beside each finished task only the skills that you used.</p><p><b>Blank log</b>  Activity ___ / minutes actually completed ___ / adult initials ___. Carry forward verified time only. Keep planned time separate.</p><p><b>Summary and plan</b>  Summary of Achievement: “I showed ___ when I ___, on page ___.” Plan: “I will show ___ by ___.” Add a when-by line. Pupil and teacher sign before café work starts, or update the existing signed plan together.</p><details><summary>See the picture</summary><div id="soloSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 603" role="img" aria-label="Crew workbench" font-family="Arial,sans-serif"><title>Crew workbench</title><rect x="2" y="2" width="666" height="38" rx="5" fill="#d5e6dd" stroke="#50656a" stroke-width="2"/><text x="16" y="28" font-size="20" font-weight="700" fill="#19333a">Crew workbench</text><g transform="translate(12 46) scale(1)"><g transform="translate(12.0 3) scale(0.88)"><path d="M2 22q25-8 50 2 26-11 52-3v59q-31-6-52 4-24-12-50-3Z" fill="#f8f1d9" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M52 25v58 M10 34l32 6 M10 45l32 6 M63 36l28-5 M63 49l27-4" fill="none" stroke="#3f5b62" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><text x="7.0" y="109" font-size="14" font-weight="700" fill="#19333a">Actual work</text><g transform="translate(222.0 3) scale(0.88)"><path d="M2 22q25-8 50 2 26-11 52-3v59q-31-6-52 4-24-12-50-3Z" fill="#f8f1d9" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M52 25v58 M10 34l32 6 M10 45l32 6 M63 36l28-5 M63 49l27-4" fill="none" stroke="#3f5b62" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><text x="217.0" y="109" font-size="14" font-weight="700" fill="#19333a">Time log</text><g transform="translate(432.0 3) scale(0.88)"><rect x="3" y="19" width="124" height="50" rx="5" fill="#82aea3" stroke="#50656a" stroke-width="2"/><rect x="13" y="29" width="18" height="20" rx="5" fill="#e5f1ed" stroke="#50656a" stroke-width="2"/><rect x="39" y="29" width="18" height="20" rx="5" fill="#e5f1ed" stroke="#50656a" stroke-width="2"/><rect x="65" y="29" width="18" height="20" rx="5" fill="#e5f1ed" stroke="#50656a" stroke-width="2"/><rect x="91" y="29" width="18" height="20" rx="5" fill="#e5f1ed" stroke="#50656a" stroke-width="2"/><circle cx="27" cy="75" r="7" fill="#4c6263" stroke="#425b5d" stroke-width="2"/><circle cx="99" cy="75" r="7" fill="#4c6263" stroke="#425b5d" stroke-width="2"/><path d="M0 86h132" fill="none" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g><text x="427.0" y="109" font-size="14" font-weight="700" fill="#19333a">Future café</text></g><rect x="6" y="168" width="211" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="14" y="189" fill="#19333a" font-size="16" font-weight="700">Use your own work</text><text x="14" y="212" fill="#19333a" font-size="16" font-weight="400">Gather the actual items</text><text x="14" y="232" fill="#19333a" font-size="16" font-weight="400">and match each finished</text><text x="14" y="252" fill="#19333a" font-size="16" font-weight="400">task to a page in your</text><text x="14" y="272" fill="#19333a" font-size="16" font-weight="400">hospitality book. Number</text><text x="14" y="292" fill="#19333a" font-size="16" font-weight="400">any unnumbered pages.</text><rect x="222" y="168" width="211" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="230" y="189" fill="#19333a" font-size="16" font-weight="700">Use your own work</text><text x="230" y="212" fill="#19333a" font-size="16" font-weight="400">Mark gaps honestly.</text><rect x="438" y="168" width="211" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="446" y="189" fill="#19333a" font-size="16" font-weight="700">Skills strip</text><text x="446" y="212" fill="#19333a" font-size="16" font-weight="400">Learning / Teamwork /</text><text x="446" y="232" fill="#19333a" font-size="16" font-weight="400">Coping with Problems /</text><text x="446" y="252" fill="#19333a" font-size="16" font-weight="400">Use of IT / Use of</text><text x="446" y="272" fill="#19333a" font-size="16" font-weight="400">English / Use of Maths.</text><rect x="6" y="312" width="211" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="14" y="333" fill="#19333a" font-size="16" font-weight="700">Skills strip</text><text x="14" y="356" fill="#19333a" font-size="16" font-weight="400">Tick beside each</text><text x="14" y="376" fill="#19333a" font-size="16" font-weight="400">finished task only the</text><text x="14" y="396" fill="#19333a" font-size="16" font-weight="400">skills that you used.</text><rect x="222" y="312" width="211" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="230" y="333" fill="#19333a" font-size="16" font-weight="700">Blank log</text><text x="230" y="356" fill="#19333a" font-size="16" font-weight="400">Activity ___ / minutes</text><text x="230" y="376" fill="#19333a" font-size="16" font-weight="400">actually completed ___ /</text><text x="230" y="396" fill="#19333a" font-size="16" font-weight="400">adult initials ___.</text><text x="230" y="416" fill="#19333a" font-size="16" font-weight="400">Carry forward verified</text><text x="230" y="436" fill="#19333a" font-size="16" font-weight="400">time only.</text><rect x="438" y="312" width="211" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="446" y="333" fill="#19333a" font-size="16" font-weight="700">Blank log</text><text x="446" y="356" fill="#19333a" font-size="16" font-weight="400">Keep planned time</text><text x="446" y="376" fill="#19333a" font-size="16" font-weight="400">separate.</text><rect x="6" y="456" width="320" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="14" y="477" fill="#19333a" font-size="16" font-weight="700">Summary and plan</text><text x="14" y="500" fill="#19333a" font-size="16" font-weight="400">Summary of Achievement:</text><text x="14" y="520" fill="#19333a" font-size="16" font-weight="400">“I showed ___ when I</text><text x="14" y="540" fill="#19333a" font-size="16" font-weight="400">___, on page ___.” Plan:</text><text x="14" y="560" fill="#19333a" font-size="16" font-weight="400">“I will show ___ by</text><text x="14" y="580" fill="#19333a" font-size="16" font-weight="400">___.”</text><rect x="331" y="456" width="320" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="339" y="477" fill="#19333a" font-size="16" font-weight="700">Summary and plan</text><text x="339" y="500" fill="#19333a" font-size="16" font-weight="400">Add a when-by line.</text><text x="339" y="520" fill="#19333a" font-size="16" font-weight="400">Pupil and teacher sign</text><text x="339" y="540" fill="#19333a" font-size="16" font-weight="400">before café work starts,</text><text x="339" y="560" fill="#19333a" font-size="16" font-weight="400">or update the existing</text><text x="339" y="580" fill="#19333a" font-size="16" font-weight="400">signed plan together.</text></svg></div><button class="enlarge-btn" data-enlarge="soloSvg">Enlarge picture</button></details></div></div><div class="newtile alt"><div aria-live="polite"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Match work and skills</h2><p>Complete the progress record for each finished task. Link the page and tick the skills you actually used beside that entry.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Total verified time</h2><p>Add the completed time-log entries with the adult. Check by regrouping minutes. Obtain adult initials for the verified total.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Write and agree</h2><p>Write one Summary of Achievement example with its actual page number. Check the plan for the café opening after the crew standards. Sign with the teacher or update the when-by line together if already signed.</p></div></div><p class="cue">Use the format marked on your card. Keep your first attempt.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can link a skill to my own page and check my total time twice.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can agree what happens next for the café and when.</span></label><details><summary>Test the same work</summary><p>Read your summary with the skill word hidden. Can the adult identify that skill from the action on the named page?</p></details></div></div></div></section>
-<section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I can link a skill to my own page and check my total time twice.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can agree what happens next for the café and when.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check · A fresh case</h1>
-      <span class="pill">33–36 min · try quietly or pass</span>
-      <span class="pill gold">Evidence check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ Think 10s</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare choices</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Use the new evidence to make your own decision.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Inspect the choices</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 173" role="img" aria-label="Fresh check" font-family="Arial,sans-serif"><title>Fresh check</title><rect x="2" y="2" width="666" height="38" rx="5" fill="#d5e6dd" stroke="#50656a" stroke-width="2"/><text x="16" y="28" font-size="20" font-weight="700" fill="#19333a">Fresh check</text><rect x="6" y="46" width="645" height="118" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="14" y="67" fill="#19333a" font-size="16" font-weight="700">Check record</text><text x="14" y="90" fill="#19333a" font-size="16" font-weight="400">An entry says “I used</text><text x="14" y="110" fill="#19333a" font-size="16" font-weight="400">IT” beside a hand-drawn</text><text x="14" y="130" fill="#19333a" font-size="16" font-weight="400">page. What should the</text><text x="14" y="150" fill="#19333a" font-size="16" font-weight="400">adult ask for?</text></svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Read the three possibilities.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Inspect 1</button><button class="mini-btn chk-scan-btn" data-scan="1">Inspect 2</button><button class="mini-btn chk-scan-btn" data-scan="2">Inspect 3</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Decide on your own.</li><li class="dim">Point to your evidence.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">An entry says “I used IT” beside a hand-drawn page. What should the adult ask for?</p>
-      <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1 ·</b> The page title written on the drawing</div><div class="opt-why">↻ Test the skill claim against something the pupil did.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>2 ·</b> The digital action behind the entry</div><div class="opt-why">✓ A digital action or record can justify an IT tick. Time and a title alone establish neither the tool nor the action.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3 ·</b> The number of minutes at the desk</div><div class="opt-why">↻ Test the skill claim against something the pupil did.</div></button></div>
-      <div class="book-frame">My deciding detail was ___.</div>
-      <div class="late-tip">Join this case wherever you got to on your card.</div>
-
-    </div>
-  </div>
-</section>
-<section class="screen" id="scr-signoff"><div class="newunit">
-<div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit">Cover the follow-up</button></div>
-<div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p>A fresh log has completed entries of 50 and 25 minutes plus 15 planned. What should the adult initial as completed?</p><button type="button" id="showB" class="primary">Show part B →</button></div>
-<div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p>State how a learner would reference a genuine skill example in their own summary.</p><button type="button" id="respond" class="primary">After feedback →</button></div></div>
-<div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Respond in the same colour, on the same page, or in your usual mode. Show what changed or explain what you kept.</div>
-<p class="cue">Tell an adult privately which step helped. Ask for one change next time. You can point, speak, use your card or pass. Agree how you will check it.</p></div>
-</div></section></main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · Use your card · 13–17 min</div><h1>Join the two blocks of time.</h1><div class="source-panel" data-source="0"><svg viewbox="0 0 984 228" role="img" aria-label="Practice ledger · Completed entries"><rect width="100%" height="100%" fill="#f4f8fa"></rect><path d="M0 0H984V55H0Z" fill="#123b4d"></path><text x="492" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#ffffff">Practice ledger · Completed entries</text><rect x="16" y="70" width="468" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="250" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">First entry</text><text x="250" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">35 minutes</text><rect x="500" y="70" width="468" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="734" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">Second entry</text><text x="734" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">20 minutes</text></svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Try the new case on your card</h1><div class="source-panel" data-source="0"><p>A log records 35 minutes comparing menus and 25 minutes on kit. The 10-minute price check was part of the kit time.</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main><dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
     <h2 id="aaaModalTitle">Reference</h2>
     <button class="dlg-close" id="aaaModalClose">Close ×</button>
@@ -876,12 +758,12 @@ main .screen.on{min-width:0}
   <div class="dlg-body" id="aaaModalBody"></div>
 </dialog>
 
-<dialog id="privateTools"><button id="closePriv" class="newbtn" style="float:right">Close</button><div id="privContent"></div></dialog><dialog id="tkaPace" aria-labelledby="tkaPaceT"><h2 id="tkaPaceT">Pace by the clock</h2>
+<dialog id="tkaPace" aria-labelledby="tkaPaceT"><h2 id="tkaPaceT">Pace by the clock</h2>
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"HOSP_LAUNCH_S1_W06_L2","title":"Close the record and agree the next plan","world":"Sleeper train · café car refit","subject":"Hospitality","pathway":"SUMMIT","slot":"Date: ____ · Next","lo":"I can check the progress record, total actual time and agree the next café plan with the adult.","sc":["I can check the progress record, total actual time and agree the next café plan with the adult.","I can link a skill to my own page and check my total time twice.","I can agree what happens next for the café and when."],"rule":"Match work and skills → Total verified time → Write and agree","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[1,2],"7":[2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"Sort the log","caption":"What belongs in the verified total?","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 315\" role=\"img\" aria-label=\"Sort the log\" font-family=\"Arial,sans-serif\"\u003e\u003ctitle\u003eSort the log\u003c/title\u003e\u003crect x=\"2\" y=\"2\" width=\"666\" height=\"38\" rx=\"5\" fill=\"#d5e6dd\" stroke=\"#50656a\" stroke-width=\"2\"/\u003e\u003ctext x=\"16\" y=\"28\" font-size=\"20\" font-weight=\"700\" fill=\"#19333a\"\u003eSort the log\u003c/text\u003e\u003cg transform=\"translate(12 46) scale(1)\"\u003e\u003crect x=\"3\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/\u003e\u003ctext x=\"12\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\"\u003eCompleted\u003c/text\u003e\u003cpath d=\"M12 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/\u003e\u003ctext x=\"12\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\"\u003e25 minutes\u003c/text\u003e\u003crect x=\"218\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/\u003e\u003ctext x=\"227\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\"\u003ePlanned\u003c/text\u003e\u003cpath d=\"M227 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/\u003e\u003ctext x=\"227\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\"\u003e20 minutes\u003c/text\u003e\u003crect x=\"433\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/\u003e\u003ctext x=\"442\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\"\u003eCompleted\u003c/text\u003e\u003cpath d=\"M442 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/\u003e\u003ctext x=\"442\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\"\u003e15 minutes\u003c/text\u003e\u003c/g\u003e\u003crect x=\"6\" y=\"168\" width=\"645\" height=\"138\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/\u003e\u003ctext x=\"14\" y=\"189\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\"\u003eTraining record\u003c/text\u003e\u003ctext x=\"14\" y=\"212\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003eA sample training log\u003c/text\u003e\u003ctext x=\"14\" y=\"232\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003eshows 25 minutes\u003c/text\u003e\u003ctext x=\"14\" y=\"252\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003ecompleted, 15 minutes\u003c/text\u003e\u003ctext x=\"14\" y=\"272\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003ecompleted and 20 minutes\u003c/text\u003e\u003ctext x=\"14\" y=\"292\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003eplanned.\u003c/text\u003e\u003c/svg\u003e","rsteps":[0]},{"title":"Check the addition","caption":"How do I check the number I will record?","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 275\" role=\"img\" aria-label=\"Check the addition\" font-family=\"Arial,sans-serif\"\u003e\u003ctitle\u003eCheck the addition\u003c/title\u003e\u003crect x=\"2\" y=\"2\" width=\"666\" height=\"38\" rx=\"5\" fill=\"#d5e6dd\" stroke=\"#50656a\" stroke-width=\"2\"/\u003e\u003ctext x=\"16\" y=\"28\" font-size=\"20\" font-weight=\"700\" fill=\"#19333a\"\u003eCheck the addition\u003c/text\u003e\u003cg transform=\"translate(12 46) scale(1)\"\u003e\u003crect x=\"3\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/\u003e\u003ctext x=\"12\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\"\u003eCompleted\u003c/text\u003e\u003cpath d=\"M12 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/\u003e\u003ctext x=\"12\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\"\u003e25 minutes\u003c/text\u003e\u003crect x=\"218\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/\u003e\u003ctext x=\"227\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\"\u003ePlanned\u003c/text\u003e\u003cpath d=\"M227 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/\u003e\u003ctext x=\"227\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\"\u003e20 minutes\u003c/text\u003e\u003crect x=\"433\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/\u003e\u003ctext x=\"442\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\"\u003eCompleted\u003c/text\u003e\u003cpath d=\"M442 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/\u003e\u003ctext x=\"442\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\"\u003e15 minutes\u003c/text\u003e\u003c/g\u003e\u003crect x=\"6\" y=\"168\" width=\"645\" height=\"98\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/\u003e\u003ctext x=\"14\" y=\"189\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\"\u003eTraining record\u003c/text\u003e\u003ctext x=\"14\" y=\"212\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003eThe two completed\u003c/text\u003e\u003ctext x=\"14\" y=\"232\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003eentries are on separate\u003c/text\u003e\u003ctext x=\"14\" y=\"252\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003eslips.\u003c/text\u003e\u003c/svg\u003e","rsteps":[1]},{"title":"Match a skill to evidence","caption":"Which skill could this sample support?","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 295\" role=\"img\" aria-label=\"Match skill and evidence\" font-family=\"Arial,sans-serif\"\u003e\u003ctitle\u003eMatch skill and evidence\u003c/title\u003e\u003crect x=\"2\" y=\"2\" width=\"666\" height=\"38\" rx=\"5\" fill=\"#d5e6dd\" stroke=\"#50656a\" stroke-width=\"2\"/\u003e\u003ctext x=\"16\" y=\"28\" font-size=\"20\" font-weight=\"700\" fill=\"#19333a\"\u003eMatch skill and evidence\u003c/text\u003e\u003cg transform=\"translate(12 46) scale(1)\"\u003e\u003crect x=\"3\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/\u003e\u003ctext x=\"12\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\"\u003eCompleted\u003c/text\u003e\u003cpath d=\"M12 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/\u003e\u003ctext x=\"12\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\"\u003e25 minutes\u003c/text\u003e\u003crect x=\"218\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/\u003e\u003ctext x=\"227\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\"\u003ePlanned\u003c/text\u003e\u003cpath d=\"M227 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/\u003e\u003ctext x=\"227\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\"\u003e20 minutes\u003c/text\u003e\u003crect x=\"433\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/\u003e\u003ctext x=\"442\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\"\u003eCompleted\u003c/text\u003e\u003cpath d=\"M442 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/\u003e\u003ctext x=\"442\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\"\u003e15 minutes\u003c/text\u003e\u003c/g\u003e\u003crect x=\"6\" y=\"168\" width=\"645\" height=\"118\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/\u003e\u003ctext x=\"14\" y=\"189\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\"\u003eTraining record\u003c/text\u003e\u003ctext x=\"14\" y=\"212\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003eA practice page shows a\u003c/text\u003e\u003ctext x=\"14\" y=\"232\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003emeasured tray outline\u003c/text\u003e\u003ctext x=\"14\" y=\"252\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003ebeside the recorded\u003c/text\u003e\u003ctext x=\"14\" y=\"272\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003edimensions.\u003c/text\u003e\u003c/svg\u003e","rsteps":[2]},{"title":"Finish the summary","caption":"What can the adult check now?","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 295\" role=\"img\" aria-label=\"Finish the summary\" font-family=\"Arial,sans-serif\"\u003e\u003ctitle\u003eFinish the summary\u003c/title\u003e\u003crect x=\"2\" y=\"2\" width=\"666\" height=\"38\" rx=\"5\" fill=\"#d5e6dd\" stroke=\"#50656a\" stroke-width=\"2\"/\u003e\u003ctext x=\"16\" y=\"28\" font-size=\"20\" font-weight=\"700\" fill=\"#19333a\"\u003eFinish the summary\u003c/text\u003e\u003cg transform=\"translate(12 46) scale(1)\"\u003e\u003crect x=\"3\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/\u003e\u003ctext x=\"12\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\"\u003eCompleted\u003c/text\u003e\u003cpath d=\"M12 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/\u003e\u003ctext x=\"12\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\"\u003e25 minutes\u003c/text\u003e\u003crect x=\"218\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/\u003e\u003ctext x=\"227\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\"\u003ePlanned\u003c/text\u003e\u003cpath d=\"M227 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/\u003e\u003ctext x=\"227\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\"\u003e20 minutes\u003c/text\u003e\u003crect x=\"433\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/\u003e\u003ctext x=\"442\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\"\u003eCompleted\u003c/text\u003e\u003cpath d=\"M442 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/\u003e\u003ctext x=\"442\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\"\u003e15 minutes\u003c/text\u003e\u003c/g\u003e\u003crect x=\"6\" y=\"168\" width=\"645\" height=\"118\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/\u003e\u003ctext x=\"14\" y=\"189\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\"\u003eTraining record\u003c/text\u003e\u003ctext x=\"14\" y=\"212\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003eThe tray sketch sits on\u003c/text\u003e\u003ctext x=\"14\" y=\"232\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003esample page 8. The\u003c/text\u003e\u003ctext x=\"14\" y=\"252\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003efuture action is to\u003c/text\u003e\u003ctext x=\"14\" y=\"272\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003echeck a trolley space.\u003c/text\u003e\u003c/svg\u003e","rsteps":[2]}],"wd1":[{"text":"A practice ledger has completed entries of 35 and 20 minutes. What total fits?","choices":["45 minutes","65 minutes","55 minutes"],"ok_idx":2,"clue":"Add the tens and then the units.","why_ok":"Thirty plus twenty is fifty, then add five. The alternatives lose or add ten.","why_no":"Thirty plus twenty is fifty, then add five. The alternatives lose or add ten.","code":"First case"},{"text":"In that ledger a 15-minute slot is pencilled in but unsigned and still planned. What changes now?","choices":["The verified total falls to 40","The verified total stays at 55","The verified total rises to 70"],"ok_idx":1,"clue":"Look for evidence of completion before doing more arithmetic.","why_ok":"A future slot neither adds to nor subtracts from the completed 55 minutes.","why_no":"A future slot neither adds to nor subtracts from the completed 55 minutes.","code":"Second case"}],"wd2":[{"text":"A sample record has a chart on page 6. A summary points to page 9, which is blank. Which repair restores the evidence link?","choices":["Point the summary to the chart page","Update the time beside the chart","Add a skills tick beside the chart"],"ok_idx":0,"clue":"Open the page that supports the claim.","why_ok":"The chart on page 6 supports the example. A blank page or a time total does not.","why_no":"Time and skill ticks do not lead the reader from the blank page to the chart. Check the actual page reference.","code":"Rehearse","fixed_line":"Point the summary to the chart page"},{"text":"That sample record has a signed plan whose when-by line has passed. What needs doing before the café starts?","choices":["Carry the old deadline into a new copy","Add a time total to the earlier plan","Agree a current when-by line together"],"ok_idx":2,"clue":"Check the current plan separately from completed evidence.","why_ok":"Pupil and teacher update the old line. Neither a signed page nor a new line proves the session happened.","why_no":"Pupil and teacher update the old line. Neither a signed page nor a new line proves the session happened.","code":"Hinge","fixed_line":"Agree a current when-by line together"}],"chkScans":[{"label":"Inspect option 1","note":"Which detail in the source fits this choice?","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 173\" role=\"img\" aria-label=\"Fresh check\" font-family=\"Arial,sans-serif\"\u003e\u003ctitle\u003eFresh check\u003c/title\u003e\u003crect x=\"2\" y=\"2\" width=\"666\" height=\"38\" rx=\"5\" fill=\"#d5e6dd\" stroke=\"#50656a\" stroke-width=\"2\"/\u003e\u003ctext x=\"16\" y=\"28\" font-size=\"20\" font-weight=\"700\" fill=\"#19333a\"\u003eFresh check\u003c/text\u003e\u003crect x=\"6\" y=\"46\" width=\"320\" height=\"118\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/\u003e\u003ctext x=\"14\" y=\"67\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\"\u003eSource to inspect\u003c/text\u003e\u003ctext x=\"14\" y=\"90\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003eAn entry says “I used\u003c/text\u003e\u003ctext x=\"14\" y=\"110\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003eIT” beside a hand-drawn\u003c/text\u003e\u003ctext x=\"14\" y=\"130\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003epage. What should the\u003c/text\u003e\u003ctext x=\"14\" y=\"150\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003eadult ask for?\u003c/text\u003e\u003crect x=\"331\" y=\"46\" width=\"320\" height=\"118\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/\u003e\u003ctext x=\"339\" y=\"67\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\"\u003eOption under review\u003c/text\u003e\u003ctext x=\"339\" y=\"90\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003eThe page title written\u003c/text\u003e\u003ctext x=\"339\" y=\"110\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003eon the drawing\u003c/text\u003e\u003c/svg\u003e"},{"label":"Inspect option 2","note":"Which detail in the source fits this choice?","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 173\" role=\"img\" aria-label=\"Fresh check\" font-family=\"Arial,sans-serif\"\u003e\u003ctitle\u003eFresh check\u003c/title\u003e\u003crect x=\"2\" y=\"2\" width=\"666\" height=\"38\" rx=\"5\" fill=\"#d5e6dd\" stroke=\"#50656a\" stroke-width=\"2\"/\u003e\u003ctext x=\"16\" y=\"28\" font-size=\"20\" font-weight=\"700\" fill=\"#19333a\"\u003eFresh check\u003c/text\u003e\u003crect x=\"6\" y=\"46\" width=\"320\" height=\"118\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/\u003e\u003ctext x=\"14\" y=\"67\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\"\u003eSource to inspect\u003c/text\u003e\u003ctext x=\"14\" y=\"90\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003eAn entry says “I used\u003c/text\u003e\u003ctext x=\"14\" y=\"110\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003eIT” beside a hand-drawn\u003c/text\u003e\u003ctext x=\"14\" y=\"130\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003epage. What should the\u003c/text\u003e\u003ctext x=\"14\" y=\"150\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003eadult ask for?\u003c/text\u003e\u003crect x=\"331\" y=\"46\" width=\"320\" height=\"118\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/\u003e\u003ctext x=\"339\" y=\"67\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\"\u003eOption under review\u003c/text\u003e\u003ctext x=\"339\" y=\"90\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003eThe digital action\u003c/text\u003e\u003ctext x=\"339\" y=\"110\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003ebehind the entry\u003c/text\u003e\u003c/svg\u003e"},{"label":"Inspect option 3","note":"Which detail in the source fits this choice?","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 173\" role=\"img\" aria-label=\"Fresh check\" font-family=\"Arial,sans-serif\"\u003e\u003ctitle\u003eFresh check\u003c/title\u003e\u003crect x=\"2\" y=\"2\" width=\"666\" height=\"38\" rx=\"5\" fill=\"#d5e6dd\" stroke=\"#50656a\" stroke-width=\"2\"/\u003e\u003ctext x=\"16\" y=\"28\" font-size=\"20\" font-weight=\"700\" fill=\"#19333a\"\u003eFresh check\u003c/text\u003e\u003crect x=\"6\" y=\"46\" width=\"320\" height=\"118\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/\u003e\u003ctext x=\"14\" y=\"67\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\"\u003eSource to inspect\u003c/text\u003e\u003ctext x=\"14\" y=\"90\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003eAn entry says “I used\u003c/text\u003e\u003ctext x=\"14\" y=\"110\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003eIT” beside a hand-drawn\u003c/text\u003e\u003ctext x=\"14\" y=\"130\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003epage. What should the\u003c/text\u003e\u003ctext x=\"14\" y=\"150\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003eadult ask for?\u003c/text\u003e\u003crect x=\"331\" y=\"46\" width=\"320\" height=\"118\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/\u003e\u003ctext x=\"339\" y=\"67\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\"\u003eOption under review\u003c/text\u003e\u003ctext x=\"339\" y=\"90\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003eThe number of minutes at\u003c/text\u003e\u003ctext x=\"339\" y=\"110\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\"\u003ethe desk\u003c/text\u003e\u003c/svg\u003e"}],"deskRef":{"words":[["verified","checked against an actual record"],["progress record","where finished work and skills are noted"],["time log","record of time actually worked"],["achievement","a skill demonstrated by real work"]],"sources":["Use your own work · Gather the actual items and match each finished task to a page in your hospitality book. Number any unnumbered pages. Mark gaps honestly.","Skills strip · Learning / Teamwork / Coping with Problems / Use of IT / Use of English / Use of Maths. Tick beside each finished task only the skills that you used.","Blank log · Activity ___ / minutes actually completed ___ / adult initials ___. Carry forward verified time only. Keep planned time separate.","Summary and plan · Summary of Achievement: “I showed ___ when I ___, on page ___.” Plan: “I will show ___ by ___.” Add a when-by line. Pupil and teacher sign before café work starts, or update the existing signed plan together.","Skills strip · Learning, Teamwork, Coping with Problems, Use of IT, Use of English, Use of Maths. Tick only the skills used beside the relevant work in your hospitality book.","Witness and time · Adult initials apply to the work seen and time actually completed. The adult logs 40 minutes for a completed lesson. Keep planned sessions out of the total.","Next opening · The café car is being refitted. Café work starts after the crew standards, once pupil and teacher agree and sign the plan. Revisit the when-by line together on a previously signed plan."],"analogy":"A sample training log shows 25 minutes completed, 15 minutes completed and 20 minutes planned."},"nextStep":{"feedback":[{"label":"Match work and skills","look":"Each tick points to something I did and can show.","next":"What on the page shows that skill?","edit":"Which two different skills could be evidenced on one page?","fresh":"A book page holds a hand-drawn menu and an audio note explaining its food groups. The skill strip has a blank beside communication. What specific action would support an entry there?","expected":"The pupil explained the groups in the recording. Reference that action and its actual page or attachment so the adult can find and check it."},{"label":"Total verified time","look":"I can show the entries included and reproduce the sum another way.","next":"Which entries record time already worked?","edit":"What missing confirmation would change the verified total?","fresh":"A signed prep log shows 16 minutes labelling a tray and 22 minutes checking covers. A 14-minute practice is only booked. What total can the adult verify today?","expected":"16 + 22 = 38 completed minutes. The 14-minute booking stays in the plan until the work actually happens and is recorded."},{"label":"Write and agree","look":"My summary points to my own work and the plan has the right signatures or update.","next":"Can the teacher open the page and see the example? Is the plan still current?","edit":"How would you record a missing page without losing the work already verified?","fresh":"A pupil dictated a price comparison and their partner typed the shared table on page 11. How could the pupil reference that work in their own summary without claiming the typing?","expected":"Name the comparison the pupil explained and point to the shared table on page 11. Attribute the typing to the partner and claim only the action actually done."},{"label":"Check the reason","look":"My summary points to my own work and the plan has the right signatures or update.","next":"Can the teacher open the page and see the example? Is the plan still current?","edit":"How would you record a missing page without losing the work already verified?","fresh":"A café plan has both signatures. Its agreed preparation check has not yet been witnessed. A pupil wants to record that future check as an achievement. What belongs in the plan and what belongs in the record?","expected":"Keep the preparation check in the agreed plan for after the crew standards. Enter it as an achievement only after it happens, with the actual evidence and verified time."}],"plus":{"before":"Two signed slips record 20 minutes and 15 minutes of room preparation. The adult confirms they were separate sessions.","after":"Only the relationship between the slips changes: the second recorded the last 15 minutes of the first session.","question":"How many minutes can the adult total in each version, and why?","expected":"Separate sessions total 35 minutes. In the second version just 20 minutes elapsed. Adding the overlapping 15 minutes again would count the same work twice."}}}</script><script id="newData" type="application/json">{"e":{"wonder":"A log records 35 minutes comparing menus and 25 minutes on kit. The 10-minute price check was part of the kit time. Is 70 minutes an honest total?","move":"Draw the kit block. Put the price check where it belongs. Regroup the minutes before accepting the total.","reveal":"The price check sits inside the 25 minutes. Count it once. The total is 35 + 25 = 60 minutes, or 35 + 15 + 10.","twist":"A new log shows 40 minutes on service and 25 minutes on menus. A 15-minute planning meeting is booked for next week. What total can be signed today? What else backs a skill claim?","key":"65 minutes, or one hour and five minutes, once checked. Keep the meeting in the plan. Link each skill to an action and its actual page in the book.","cue":"Lay each completed entry on a line. Place a smaller strip inside a longer one for overlap. Ask which minutes are genuinely separate.","proof":"Check work and skills by page, actual minutes by a second sum, the achievement example and the agreed plan with signatures or an updated deadline.","tick1":"I can link a skill to my own page and check my total time twice.","tick2":"I can agree what happens next for the café and when.","deepen":"Read your summary with the skill word hidden. Can the adult identify that skill from the action on the named page?","warning":"Use completed entries only. Agree the new date together if the plan already carries signatures."},"pages":["\u003cdiv class=\"pg r0 \"\u003e\u003cdiv class=\"core\"\u003e\u003cdiv class=\"band\"\u003e\u003cspan class=\"mark\"\u003e\u003c/span\u003eStart here\u003cspan class=\"side\"\u003eDate  __________________\u003c/span\u003e\u003c/div\u003e\u003ch1\u003eClose the record and agree the next plan\u003c/h1\u003e\u003cp class=\"lead\"\u003e\u003cb\u003eGoal\u003c/b\u003e  I can check the progress record, total actual time and agree the next café plan with the adult.\u003c/p\u003e\u003cdiv class=\"slab\"\u003e\u003ch2\u003eArrival / Think first\u003c/h2\u003e\u003cp class=\"\"\u003e1. What does an adult initial beside a completed entry confirm? All work on the nearby pages / The work planned for next time / The work checked or seen\u003c/p\u003e\u003cp class=\"\"\u003e2. Which part of a summary lets a reader find the example? The page containing the work / The number of completed entries / The total of recorded minutes\u003c/p\u003e\u003cp class=\"\"\u003e3. What tells you if minutes belong in a completed time log? The time still needed to finish / The minutes actually worked / The minutes the group booked\u003c/p\u003e\u003cp class=\"cue\"\u003eWhich entry on a time slip would you check before adding its minutes?\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003eStarter\u003c/h2\u003e\u003cp class=\"\"\u003eA sample log shows 30 minutes observed and 10 minutes booked for later. What is verified now?\u003c/p\u003e\u003cp class=\"cue\"\u003eA · 30 minutes / B · 40 minutes / C · 10 minutes\u003c/p\u003e\u003cp class=\"cue\"\u003eRead the status next to each of the two durations.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"box\"\u003e\u003ch2\u003eWe do / Try before you compare\u003c/h2\u003e\u003cp class=\"\"\u003eA practice ledger has completed entries of 35 and 20 minutes. What total fits?\u003c/p\u003e\u003cp class=\"cue\"\u003e45 minutes / 65 minutes / 55 minutes\u003c/p\u003e\u003cp class=\"\"\u003eIn that ledger a 15-minute slot is pencilled in but unsigned and still planned. What changes now?\u003c/p\u003e\u003cp class=\"cue\"\u003eThe verified total falls to 40 / The verified total stays at 55 / The verified total rises to 70\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"slab\"\u003e\u003ch2\u003eSource\u003c/h2\u003e\u003cp class=\"\"\u003eUse your own work · Gather the actual items and match each finished task to a page in your hospitality book. Number any unnumbered pages. Mark gaps honestly.\u003c/p\u003e\u003cp class=\"\"\u003eSkills strip · Learning / Teamwork / Coping with Problems / Use of IT / Use of English / Use of Maths. Tick beside each finished task only the skills that you used.\u003c/p\u003e\u003cp class=\"\"\u003eBlank log · Activity ___ / minutes actually completed ___ / adult initials ___. Carry forward verified time only. Keep planned time separate.\u003c/p\u003e\u003cp class=\"\"\u003eSummary and plan · Summary of Achievement: “I showed ___ when I ___, on page ___.” Plan: “I will show ___ by ___.” Add a when-by line. Pupil and teacher sign before café work starts, or update the existing signed plan together.\u003c/p\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"ft\"\u003e\u003cspan\u003eMade by Matt\u003c/span\u003e\u003cstrong\u003eTurn over for your task   •   1 / 2\u003c/strong\u003e\u003c/div\u003e\u003c/div\u003e","\u003cdiv class=\"pg r0 \"\u003e\u003cdiv class=\"core\"\u003e\u003cdiv class=\"band\"\u003e\u003cspan class=\"mark\"\u003e\u003c/span\u003eMy task\u003cspan class=\"side\"\u003eUse your book or agreed format\u003c/span\u003e\u003c/div\u003e\u003ch1\u003eClose the record and agree the next plan\u003c/h1\u003e\u003cp class=\"lead\"\u003e\u003cb\u003eGoal\u003c/b\u003e  I can check the progress record, total actual time and agree the next café plan with the adult.\u003c/p\u003e\u003cdiv class=\"slab\"\u003e\u003ch2\u003e1 Match work and skills\u003c/h2\u003e\u003cp class=\"\"\u003eComplete the progress record for each finished task. Link the page and tick the skills you actually used beside that entry.\u003c/p\u003e\u003cp class=\"cue\"\u003eOn page ___ I used ___ when I ___. • Example from practice — Measuring a cloth strip can support a maths tick when the measurement is recorded.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003e2 Total verified time\u003c/h2\u003e\u003cp class=\"\"\u003eAdd the completed time-log entries with the adult. Check by regrouping minutes. Obtain adult initials for the verified total.\u003c/p\u003e\u003cp class=\"cue\"\u003eVerified minutes ___ / hours ___ / minutes left ___.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003e3 Write and agree\u003c/h2\u003e\u003cp class=\"\"\u003eWrite one Summary of Achievement example with its actual page number. Check the plan for the café opening after the crew standards. Sign with the teacher or update the when-by line together if already signed.\u003c/p\u003e\u003cp class=\"cue\"\u003eI will show ___ by ___. When by ___.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"box\"\u003e\u003ch2\u003eHow to show it / Your teacher ticks one\u003c/h2\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eTable\u003c/p\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eSpoken explanation\u003c/p\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eShort paragraph\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"split\"\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eI matched my skill and summary to real work and checked the time.\u003c/p\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eI agreed the next café step and when it should happen.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003eAt the end / Keep covered until asked\u003c/h2\u003e\u003cp class=\"\"\u003eA A fresh log has completed entries of 50 and 25 minutes plus 15 planned. What should the adult initial as completed?\u003c/p\u003e\u003cp class=\"\"\u003eB State how a learner would reference a genuine skill example in their own summary.\u003c/p\u003e\u003c/div\u003e\u003cp class=\"cue\"\u003eKeep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"ft\"\u003e\u003cspan\u003eMade by Matt\u003c/span\u003e\u003cstrong\u003eHelp used  ____________________      •      2 / 2\u003c/strong\u003e\u003c/div\u003e\u003c/div\u003e","\u003cdiv class=\"pg r1 \"\u003e\u003cdiv class=\"core\"\u003e\u003cdiv class=\"band\"\u003e\u003cspan class=\"mark\"\u003e\u003c/span\u003eStart here\u003cspan class=\"side\"\u003eDate  __________________\u003c/span\u003e\u003c/div\u003e\u003ch1\u003eClose the record and agree the next plan\u003c/h1\u003e\u003cp class=\"lead\"\u003e\u003cb\u003eGoal\u003c/b\u003e  I can check the progress record, total actual time and agree the next café plan with the adult.\u003c/p\u003e\u003cdiv class=\"slab\"\u003e\u003ch2\u003eArrival / Think first\u003c/h2\u003e\u003cp class=\"\"\u003e1. What does an adult initial beside a completed entry confirm?\u003c/p\u003e\u003cp class=\"\"\u003e2. Which part of a summary lets a reader find the example?\u003c/p\u003e\u003cp class=\"\"\u003e3. What tells you if minutes belong in a completed time log?\u003c/p\u003e\u003cp class=\"cue\"\u003eWhich entry on a time slip would you check before adding its minutes?\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003eStarter\u003c/h2\u003e\u003cp class=\"\"\u003eA sample log shows 30 minutes observed and 10 minutes booked for later. What is verified now?\u003c/p\u003e\u003cp class=\"cue\"\u003eA · 30 minutes / B · 40 minutes / C · 10 minutes\u003c/p\u003e\u003cp class=\"cue\"\u003eSeparate work already observed from the future slot before adding.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"box\"\u003e\u003ch2\u003eWe do / Try before you compare\u003c/h2\u003e\u003cp class=\"\"\u003eA practice ledger has completed entries of 35 and 20 minutes. What total fits?\u003c/p\u003e\u003cp class=\"cue\"\u003e45 minutes / 65 minutes / 55 minutes\u003c/p\u003e\u003cp class=\"\"\u003eIn that ledger a 15-minute slot is pencilled in but unsigned and still planned. What changes now?\u003c/p\u003e\u003cp class=\"cue\"\u003eThe verified total falls to 40 / The verified total stays at 55 / The verified total rises to 70\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"slab\"\u003e\u003ch2\u003eSource\u003c/h2\u003e\u003cp class=\"\"\u003eUse your own work · Gather the actual items and match each finished task to a page in your hospitality book. Number any unnumbered pages. Mark gaps honestly.\u003c/p\u003e\u003cp class=\"\"\u003eSkills strip · Learning / Teamwork / Coping with Problems / Use of IT / Use of English / Use of Maths. Tick beside each finished task only the skills that you used.\u003c/p\u003e\u003cp class=\"\"\u003eBlank log · Activity ___ / minutes actually completed ___ / adult initials ___. Carry forward verified time only. Keep planned time separate.\u003c/p\u003e\u003cp class=\"\"\u003eSummary and plan · Summary of Achievement: “I showed ___ when I ___, on page ___.” Plan: “I will show ___ by ___.” Add a when-by line. Pupil and teacher sign before café work starts, or update the existing signed plan together.\u003c/p\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"ft\"\u003e\u003cspan\u003eMade by Matt\u003c/span\u003e\u003cstrong\u003eTurn over for your task   •   1 / 2\u003c/strong\u003e\u003c/div\u003e\u003c/div\u003e","\u003cdiv class=\"pg r1 \"\u003e\u003cdiv class=\"core\"\u003e\u003cdiv class=\"band\"\u003e\u003cspan class=\"mark\"\u003e\u003c/span\u003eMy task\u003cspan class=\"side\"\u003eUse your book or agreed format\u003c/span\u003e\u003c/div\u003e\u003ch1\u003eClose the record and agree the next plan\u003c/h1\u003e\u003cp class=\"lead\"\u003e\u003cb\u003eGoal\u003c/b\u003e  I can check the progress record, total actual time and agree the next café plan with the adult.\u003c/p\u003e\u003cdiv class=\"slab\"\u003e\u003ch2\u003e1 Match work and skills\u003c/h2\u003e\u003cp class=\"\"\u003eComplete the progress record for each finished task. Link the page and tick the skills you actually used beside that entry.\u003c/p\u003e\u003cp class=\"cue\"\u003eWhat on the page shows that skill?\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003e2 Total verified time\u003c/h2\u003e\u003cp class=\"\"\u003eAdd the completed time-log entries with the adult. Check by regrouping minutes. Obtain adult initials for the verified total.\u003c/p\u003e\u003cp class=\"cue\"\u003eWhich entries record time already worked?\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003e3 Write and agree\u003c/h2\u003e\u003cp class=\"\"\u003eWrite one Summary of Achievement example with its actual page number. Check the plan for the café opening after the crew standards. Sign with the teacher or update the when-by line together if already signed.\u003c/p\u003e\u003cp class=\"cue\"\u003eCan the teacher open the page and see the example? Is the plan still current?\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"box\"\u003e\u003ch2\u003eHow to show it / Your teacher ticks one\u003c/h2\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eTable\u003c/p\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eSpoken explanation\u003c/p\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eShort paragraph\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"split\"\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eI matched my skill and summary to real work and checked the time.\u003c/p\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eI agreed the next café step and when it should happen.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003eAt the end / Keep covered until asked\u003c/h2\u003e\u003cp class=\"\"\u003eA A fresh log has completed entries of 50 and 25 minutes plus 15 planned. What should the adult initial as completed?\u003c/p\u003e\u003cp class=\"\"\u003eB State how a learner would reference a genuine skill example in their own summary.\u003c/p\u003e\u003c/div\u003e\u003cp class=\"cue\"\u003eKeep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"ft\"\u003e\u003cspan\u003eMade by Matt\u003c/span\u003e\u003cstrong\u003eHelp used  ____________________      •      2 / 2\u003c/strong\u003e\u003c/div\u003e\u003c/div\u003e","\u003cdiv class=\"pg r2 \"\u003e\u003cdiv class=\"core\"\u003e\u003cdiv class=\"band\"\u003e\u003cspan class=\"mark\"\u003e\u003c/span\u003eStart here\u003cspan class=\"side\"\u003eDate  __________________\u003c/span\u003e\u003c/div\u003e\u003ch1\u003eClose the record and agree the next plan\u003c/h1\u003e\u003cp class=\"lead\"\u003e\u003cb\u003eGoal\u003c/b\u003e  I can check the progress record, total actual time and agree the next café plan with the adult.\u003c/p\u003e\u003cdiv class=\"slab\"\u003e\u003ch2\u003eArrival / Think first\u003c/h2\u003e\u003cp class=\"\"\u003e1. What does an adult initial beside a completed entry confirm?\u003c/p\u003e\u003cp class=\"\"\u003e2. Which part of a summary lets a reader find the example?\u003c/p\u003e\u003cp class=\"\"\u003e3. What tells you if minutes belong in a completed time log?\u003c/p\u003e\u003cp class=\"cue\"\u003eWhich entry on a time slip would you check before adding its minutes?\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003eStarter\u003c/h2\u003e\u003cp class=\"\"\u003eA sample log shows 30 minutes observed and 10 minutes booked for later. What is verified now?\u003c/p\u003e\u003cp class=\"cue\"\u003eA · 30 minutes / B · 40 minutes / C · 10 minutes\u003c/p\u003e\u003cp class=\"cue\"\u003eGive the verified total and justify the treatment of the booking.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"box\"\u003e\u003ch2\u003eWe do / Try before you compare\u003c/h2\u003e\u003cp class=\"\"\u003eA practice ledger has completed entries of 35 and 20 minutes. What total fits?\u003c/p\u003e\u003cp class=\"cue\"\u003e45 minutes / 65 minutes / 55 minutes\u003c/p\u003e\u003cp class=\"\"\u003eIn that ledger a 15-minute slot is pencilled in but unsigned and still planned. What changes now?\u003c/p\u003e\u003cp class=\"cue\"\u003eThe verified total falls to 40 / The verified total stays at 55 / The verified total rises to 70\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"slab\"\u003e\u003ch2\u003eSource\u003c/h2\u003e\u003cp class=\"\"\u003eUse your own work · Gather the actual items and match each finished task to a page in your hospitality book. Number any unnumbered pages. Mark gaps honestly.\u003c/p\u003e\u003cp class=\"\"\u003eSkills strip · Learning / Teamwork / Coping with Problems / Use of IT / Use of English / Use of Maths. Tick beside each finished task only the skills that you used.\u003c/p\u003e\u003cp class=\"\"\u003eBlank log · Activity ___ / minutes actually completed ___ / adult initials ___. Carry forward verified time only. Keep planned time separate.\u003c/p\u003e\u003cp class=\"\"\u003eSummary and plan · Summary of Achievement: “I showed ___ when I ___, on page ___.” Plan: “I will show ___ by ___.” Add a when-by line. Pupil and teacher sign before café work starts, or update the existing signed plan together.\u003c/p\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"ft\"\u003e\u003cspan\u003eMade by Matt\u003c/span\u003e\u003cstrong\u003eTurn over for your task   •   1 / 2\u003c/strong\u003e\u003c/div\u003e\u003c/div\u003e","\u003cdiv class=\"pg r2 \"\u003e\u003cdiv class=\"core\"\u003e\u003cdiv class=\"band\"\u003e\u003cspan class=\"mark\"\u003e\u003c/span\u003eMy task\u003cspan class=\"side\"\u003eUse your book or agreed format\u003c/span\u003e\u003c/div\u003e\u003ch1\u003eClose the record and agree the next plan\u003c/h1\u003e\u003cp class=\"lead\"\u003e\u003cb\u003eGoal\u003c/b\u003e  I can check the progress record, total actual time and agree the next café plan with the adult.\u003c/p\u003e\u003cdiv class=\"slab\"\u003e\u003ch2\u003e1 Match work and skills\u003c/h2\u003e\u003cp class=\"\"\u003eComplete the progress record for each finished task. Link the page and tick the skills you actually used beside that entry.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003e2 Total verified time\u003c/h2\u003e\u003cp class=\"\"\u003eAdd the completed time-log entries with the adult. Check by regrouping minutes. Obtain adult initials for the verified total.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003e3 Write and agree\u003c/h2\u003e\u003cp class=\"\"\u003eWrite one Summary of Achievement example with its actual page number. Check the plan for the café opening after the crew standards. Sign with the teacher or update the when-by line together if already signed.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003eTake it further\u003c/h2\u003e\u003cp class=\"\"\u003eRead your summary with the skill word hidden. Can the adult identify that skill from the action on the named page?\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"box\"\u003e\u003ch2\u003eHow to show it / Your teacher ticks one\u003c/h2\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eTable\u003c/p\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eSpoken explanation\u003c/p\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eShort paragraph\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"split\"\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eI matched my skill and summary to real work and checked the time.\u003c/p\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eI agreed the next café step and when it should happen.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003eAt the end / Keep covered until asked\u003c/h2\u003e\u003cp class=\"\"\u003eA A fresh log has completed entries of 50 and 25 minutes plus 15 planned. What should the adult initial as completed?\u003c/p\u003e\u003cp class=\"\"\u003eB State how a learner would reference a genuine skill example in their own summary.\u003c/p\u003e\u003c/div\u003e\u003cp class=\"cue\"\u003eKeep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"ft\"\u003e\u003cspan\u003eMade by Matt\u003c/span\u003e\u003cstrong\u003eHelp used  ____________________      •      2 / 2\u003c/strong\u003e\u003c/div\u003e\u003c/div\u003e","\u003cdiv class=\"pg r3 roomy\"\u003e\u003cdiv class=\"core\"\u003e\u003cdiv class=\"band\"\u003e\u003cspan class=\"mark\"\u003e\u003c/span\u003eOne step at a time\u003cspan class=\"side\"\u003eDate  __________________\u003c/span\u003e\u003c/div\u003e\u003ch1\u003eClose the record and agree the next plan\u003c/h1\u003e\u003cp class=\"lead\"\u003e\u003cb\u003eGoal\u003c/b\u003e  I can check the progress record, total actual time and agree the next café plan with the adult.\u003c/p\u003e\u003cdiv class=\"slab\"\u003e\u003ch2\u003e1 Watch\u003c/h2\u003e\u003cp class=\"\"\u003eI total completed minutes first. Planned time stays separate. Two finished 15-minute tasks give 30 minutes.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003e2 Together\u003c/h2\u003e\u003cp class=\"\"\u003eA 20-minute task is complete. Another ten minutes are booked. What counts so far?\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"stripe\"\u003e\u003ch2\u003e3 Your turn\u003c/h2\u003e\u003cp class=\"\"\u003eTwo finished jobs took 25 and 40 minutes. A 15-minute job is planned. Total the actual time.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"box\"\u003e\u003ch2\u003eBuild on your first try\u003c/h2\u003e\u003cp class=\"\"\u003e1. Show the total in hours and minutes.\u003c/p\u003e\u003cp class=\"\"\u003e2. Point to the record that still needs completion.\u003c/p\u003e\u003cp class=\"\"\u003e3. Check your hospitality book. Give a real page reference and agree the next plan.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"slab\"\u003e\u003ch2\u003eBack to your task\u003c/h2\u003e\u003cp class=\"\"\u003eComplete the progress record for each finished task. Link the page and tick the skills you actually used beside that entry.\u003c/p\u003e\u003cp class=\"cue\"\u003eKeep your first try. Show the next step on the card your teacher gave you.\u003c/p\u003e\u003c/div\u003e\u003cdiv class=\"split\"\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eI matched my skill and summary to real work and checked the time.\u003c/p\u003e\u003cp\u003e\u003ci class=\"flag\"\u003e\u003c/i\u003eI agreed the next café step and when it should happen.\u003c/p\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"ft\"\u003e\u003cspan\u003eMade by Matt\u003c/span\u003e\u003cstrong\u003eUse alongside your main card   •   Single side\u003c/strong\u003e\u003c/div\u003e\u003c/div\u003e"],"sensitive":"","subjectCodes":["hospitality","hosp"],"plan":"Student adaptations • HOSP_LAUNCH_S1_W06_L2\nShared outcome • I can check the progress record, total actual time and agree the next café plan with the adult.\nCurrent individual target and relevant barrier ____________________\nSupport to try • Lay each completed entry on a line. Place a smaller strip inside a longer one for overlap. Ask which minutes are genuinely separate.\nIf secure • Read your summary with the skill word hidden. Can the adult identify that skill from the action on the named page?\nEvidence • Check work and skills by page, actual minutes by a second sum, the achievement example and the agreed plan with signatures or an updated deadline.\nRecord the actual support, book or evidence reference, one next step, the pupil’s response and any action taken.","css":"@page {size:A4 portrait;margin:0}\n*{box-sizing:border-box}\nbody{margin:0;background:#e0e7ec;font-family:Arial,\"Liberation Sans\",sans-serif;color:#172f43;print-color-adjust:exact;-webkit-print-color-adjust:exact}\n.pg{width:210mm;height:296.5mm;background:var(--paper,#fff);padding:10mm 12mm 10mm;position:relative;break-after:page;margin:0 auto 10px;font-size:18px;line-height:1.26;overflow-wrap:anywhere;--accent:#10639a}\n.pg:last-child{break-after:auto}.pg.r1{--accent:#a44c09}.pg.r2{--accent:#714591}.pg.r3{--accent:#106a58}\n.band{display:flex;gap:14px;align-items:center;border-bottom:3px solid var(--accent);padding-bottom:10px;font-size:14px;font-weight:700;letter-spacing:.09em;color:var(--accent);text-transform:uppercase}\n.band .side{margin-left:auto;color:#456075;font-size:13px}\n.mark{display:inline-block;width:21px;height:21px;background:var(--accent);flex-shrink:0}.r0 .mark{border-radius:50%}.r2 .mark{clip-path:polygon(33% 0%,67% 0%,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}.r3 .mark{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0% 50%)}\nh1,h2,p{margin:0}h1{font-size:1.46em;line-height:1.12;letter-spacing:-.026em;margin:.42em 0 .22em}h2{font-size:1.07em;color:var(--accent);margin-bottom:.26em}\np+p{margin-top:.28em}.lead{font-size:1.02em;color:#214b62}.lead b,.cap{color:var(--accent)}\n.cap{font-size:.8em;font-weight:bold;letter-spacing:.07em;text-transform:uppercase}.stripe,.slab,.box{margin-top:.7em;padding:.62em .75em;border-radius:7px;break-inside:avoid}\n.slab{border-left:4px solid var(--accent);background:rgba(15,94,119,.055);border-radius:0 8px 8px 0}\n.stripe{border:1px solid #c2d1da}.box{padding-left:0;padding-right:0;border-top:1px solid #b6c8d2;border-radius:0}\n.source{font-size:.96em;white-space:pre-line}.cue{color:#36546c;font-size:.95em}.options{font-size:.93em;line-height:1.22;color:#334e63}\n.split{display:grid;grid-template-columns:1fr 1fr;gap:.9em}.flag{display:inline-block;border:1.4px solid #465e70;width:.88em;height:.88em;vertical-align:baseline;margin-right:.45em;background:#fff}\n.ft{position:absolute;bottom:8mm;left:12mm;right:12mm;display:flex;justify-content:space-between;border-top:1px solid #a8bfc9;padding-top:7px;color:#48657a;font-size:13px}\n.ref{text-align:center;margin-top:.55em;break-inside:avoid}.ref svg{max-width:100%;width:100%;max-height:278px;height:auto;display:block;margin:0 auto}\n.alt .ref svg{max-height:235px}.compact .slab,.compact .stripe,.compact .box{padding-top:.34em;padding-bottom:.34em;margin-top:.38em}.compact h1{font-size:1.23em}.compact .ref svg{max-height:190px}\n.flow .pg{height:auto;min-height:0;margin:0;break-before:page;padding:12mm;font-size:22px!important}.flow .ft{position:static;margin-top:1em}.flow .ref svg{max-height:none}\n.big .pg{font-size:25px!important}.mono .pg *{color:#142936!important}.mono .slab{background:none}.mono .mark {background:#142936}.flow h1,.flow h2{break-after:avoid}.flow .box,.flow .slab,.flow .stripe{break-inside:auto}.flow .pg p{break-inside:avoid}\n@media print{body{background:white}.pg{margin:0}}\n\nblockquote,ul{margin:.25em 0} .pg.roomy{line-height:1.3}.roomy .slab,.roomy .stripe,.roomy .box{margin-top:.85em;padding-top:.76em;padding-bottom:.76em}.pg.dense{line-height:1.2}.dense .slab,.dense .stripe,.dense .box{padding-top:.4em;padding-bottom:.4em;margin-top:.47em}\n.pg.dense.compact{line-height:1.15}.pg.dense.compact .ref svg{max-height:183px}.pg.dense.compact .box,.pg.dense.compact .stripe,.pg.dense.compact .slab{margin-top:.31em;padding-top:.3em;padding-bottom:.3em}\n.flow .pg.dense{line-height:1.3}.flow .pg.dense.compact .ref svg{max-height:none}.flow .split{display:block}.flow .pg .slab,.flow .pg .box,.flow .pg .stripe{margin-top:.7em;padding:.6em}.mono .ref svg{filter:grayscale(1)}\n","kit":"Use practice questions and actual work. No invented initials. Use the original activity’s hygiene, handling and privacy arrangements.","guide":"Evidence this lesson leaves: the updated progress and skills entries, adult-initialled time-log total, one page-referenced Summary of Achievement example and the checked café plan. Tick skills beside the work. Log and initial the 40 minutes completed.","flex":["Separate planned and actual slips.","Remove the minute-total grid.","Ask for a different sum check."]}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"HOSP_LAUNCH_S1_W06_L2","title":"Close the record and agree the next plan","world":"Sleeper train · café car refit","subject":"Hospitality","pathway":"SUMMIT","slot":"Date: ____ · Next","lo":"I can check the progress record, total actual time and agree the next café plan with the adult.","sc":["I can link a skill to my own page and check my total time twice.","I can agree what happens next for the café and when."],"rule":"Match work and skills → Total verified time → Write and agree","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[1,2],"7":[2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"Sort the log","caption":"I find the detail I need.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 315\" role=\"img\" aria-label=\"Sort the log\" font-family=\"Arial,sans-serif\"><title>Sort the log<\/title><rect x=\"2\" y=\"2\" width=\"666\" height=\"38\" rx=\"5\" fill=\"#d5e6dd\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"16\" y=\"28\" font-size=\"20\" font-weight=\"700\" fill=\"#19333a\">Sort the log<\/text><g transform=\"translate(12 46) scale(1)\"><rect x=\"3\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"12\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\">Completed<\/text><path d=\"M12 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"12\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\">25 minutes<\/text><rect x=\"218\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"227\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\">Planned<\/text><path d=\"M227 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"227\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\">20 minutes<\/text><rect x=\"433\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"442\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\">Completed<\/text><path d=\"M442 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"442\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\">15 minutes<\/text><\/g><rect x=\"6\" y=\"168\" width=\"645\" height=\"138\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/><text x=\"14\" y=\"189\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\">Training record<\/text><text x=\"14\" y=\"212\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">A sample training log<\/text><text x=\"14\" y=\"232\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">shows 25 minutes<\/text><text x=\"14\" y=\"252\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">completed, 15 minutes<\/text><text x=\"14\" y=\"272\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">completed and 20 minutes<\/text><text x=\"14\" y=\"292\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">planned.<\/text><\/svg>","rsteps":[0]},{"title":"Check the addition","caption":"I use the detail to choose my next move.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 275\" role=\"img\" aria-label=\"Check the addition\" font-family=\"Arial,sans-serif\"><title>Check the addition<\/title><rect x=\"2\" y=\"2\" width=\"666\" height=\"38\" rx=\"5\" fill=\"#d5e6dd\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"16\" y=\"28\" font-size=\"20\" font-weight=\"700\" fill=\"#19333a\">Check the addition<\/text><g transform=\"translate(12 46) scale(1)\"><rect x=\"3\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"12\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\">Completed<\/text><path d=\"M12 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"12\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\">25 minutes<\/text><rect x=\"218\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"227\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\">Planned<\/text><path d=\"M227 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"227\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\">20 minutes<\/text><rect x=\"433\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"442\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\">Completed<\/text><path d=\"M442 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"442\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\">15 minutes<\/text><\/g><rect x=\"6\" y=\"168\" width=\"645\" height=\"98\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/><text x=\"14\" y=\"189\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\">Training record<\/text><text x=\"14\" y=\"212\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">The two completed<\/text><text x=\"14\" y=\"232\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">entries are on separate<\/text><text x=\"14\" y=\"252\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">slips.<\/text><\/svg>","rsteps":[1]},{"title":"Match a skill to evidence","caption":"I check what changed.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 295\" role=\"img\" aria-label=\"Match skill and evidence\" font-family=\"Arial,sans-serif\"><title>Match skill and evidence<\/title><rect x=\"2\" y=\"2\" width=\"666\" height=\"38\" rx=\"5\" fill=\"#d5e6dd\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"16\" y=\"28\" font-size=\"20\" font-weight=\"700\" fill=\"#19333a\">Match skill and evidence<\/text><g transform=\"translate(12 46) scale(1)\"><rect x=\"3\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"12\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\">Completed<\/text><path d=\"M12 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"12\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\">25 minutes<\/text><rect x=\"218\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"227\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\">Planned<\/text><path d=\"M227 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"227\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\">20 minutes<\/text><rect x=\"433\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"442\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\">Completed<\/text><path d=\"M442 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"442\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\">15 minutes<\/text><\/g><rect x=\"6\" y=\"168\" width=\"645\" height=\"118\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/><text x=\"14\" y=\"189\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\">Training record<\/text><text x=\"14\" y=\"212\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">A practice page shows a<\/text><text x=\"14\" y=\"232\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">measured tray outline<\/text><text x=\"14\" y=\"252\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">beside the recorded<\/text><text x=\"14\" y=\"272\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">dimensions.<\/text><\/svg>","rsteps":[2]},{"title":"Finish the summary","caption":"I check the result against the example.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 295\" role=\"img\" aria-label=\"Finish the summary\" font-family=\"Arial,sans-serif\"><title>Finish the summary<\/title><rect x=\"2\" y=\"2\" width=\"666\" height=\"38\" rx=\"5\" fill=\"#d5e6dd\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"16\" y=\"28\" font-size=\"20\" font-weight=\"700\" fill=\"#19333a\">Finish the summary<\/text><g transform=\"translate(12 46) scale(1)\"><rect x=\"3\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"12\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\">Completed<\/text><path d=\"M12 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"12\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\">25 minutes<\/text><rect x=\"218\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"227\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\">Planned<\/text><path d=\"M227 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"227\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\">20 minutes<\/text><rect x=\"433\" y=\"4\" width=\"204\" height=\"88\" rx=\"5\" fill=\"#fffae7\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"442\" y=\"30\" font-size=\"16\" font-weight=\"700\" fill=\"#19333a\">Completed<\/text><path d=\"M442 43h177\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"1\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"442\" y=\"69\" font-size=\"16\" font-weight=\"400\" fill=\"#19333a\">15 minutes<\/text><\/g><rect x=\"6\" y=\"168\" width=\"645\" height=\"118\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/><text x=\"14\" y=\"189\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\">Training record<\/text><text x=\"14\" y=\"212\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">The tray sketch sits on<\/text><text x=\"14\" y=\"232\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">sample page 8. The<\/text><text x=\"14\" y=\"252\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">future action is to<\/text><text x=\"14\" y=\"272\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">check a trolley space.<\/text><\/svg>","rsteps":[2]}],"deskRef":{"words":[["verified","checked against an actual record"],["progress record","where finished work and skills are noted"],["time log","record of time actually worked"],["achievement","a skill demonstrated by real work"]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"A sample training log shows 25 minutes completed, 15 minutes completed and 20 minutes planned."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["Match work and skills","Total verified time","Write and agree"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -948,7 +830,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1014,48 +896,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1085,39 +925,11 @@ document.addEventListener('click', e => {
   }
 });
 
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
-
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -1144,80 +956,11 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
 });
 
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
-});
-
-// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD, TEACHER PLAYBOOK) ----
+// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
 const modal = $('aaaModal'), mTitle = $('aaaModalTitle'), mBody = $('aaaModalBody');
 $('aaaModalClose').addEventListener('click', () => modal.close());
 function openModal(title, htmlStr){
@@ -1285,96 +1028,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Respond in the same colour, on the same page, or in your usual mode.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1387,37 +1098,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function(){
-  function mark(group,index,done){
-    const stage=group==='wd1'?3:4;
-    const item=document.getElementById('stamp-'+stage+'-'+index);
-    if(item){item.textContent=done?'Checked':'Case '+(index+1);item.setAttribute('fill',done?'#24684c':'#48334e');}
-  }
-  window.__aaaOnWeDoSolve=function(group,index){mark(group,index,true);};
-  window.__aaaOnFix=function(group,index){mark(group,index,true);};
-  window.__aaaOnReset=function(){['wd1','wd2'].forEach(function(g){[0,1].forEach(function(i){mark(g,i,false);});});};
-})();
-
-</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1452,7 +1136,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1568,119 +1252,5 @@ setInterval(pace, 15000);
 
 stageChanged();
 window.addEventListener('load', function(){ later(); });
-})();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-const D=JSON.parse(Q('newData').textContent),e=D.e, cfg=JSON.parse(Q('aaa-cfg').textContent);
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-const priv=Q('privateTools'),area=Q('privContent');
-function esc(s){let d=document.createElement('div');d.textContent=s;return d.innerHTML}
-function openTools(mode){
- if(!priv.open)priv.showModal();
- area.innerHTML='<h2>Staff preparation</h2><p>Pause the projection or use a private display before opening this panel.</p><button class="newbtn primary" id="continuePrivate">Continue privately</button>';
- Q('continuePrivate').onclick=()=>mode==='print'?printConfig():guide();
-}
-function guide(){
- area.innerHTML='<h2>'+esc(cfg.title)+'</h2><p>Use the current plan and a private first response. Allocate one card and tick one valid response format. Keep the outcome the same.</p><p>● Core · model and frame &nbsp; ■ Extend · a cue &nbsp; ✚ Challenge · independent first try. The green hexagon links a short model and practice back to the task.</p><p><strong>On a missed check</strong> '+esc(e.cue)+'</p><p><strong>Look for</strong> '+esc(e.proof)+'</p><p>'+esc(e.warning||'')+'</p><p>'+esc(D.sensitive)+'</p><h3>Weekly plan · adapt before using</h3><textarea id="planCopy" readonly></textarea><p>Use the two-page staff sheet for the answers, recording space and next check. Do not project the record.</p><button type="button" id="markPlan" class="newbtn primary">Select plan text</button>';
- Q('planCopy').value=D.plan;
- const prep = document.createElement('div');
- prep.innerHTML='<details><summary>Set-up and support</summary><p>'+esc(D.kit)+'</p><p>'+esc(D.guide)+'</p><ul>'+D.flex.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul></details>'+
- '<details><summary>Use the first response to decide</summary><div class="staffTry"><h3>We do 2</h3><p>'+esc(e.reveal)+'</p><p><strong>Fresh case</strong> '+esc(e.key)+'</p></div><p>If several pupils miss the deciding detail, model it once on the practice case. If one pupil needs a cue, give it privately while others retry. For a secure answer, ask what would change it. Keep the original and record the actual prompt.</p></details>'+
- '<details><summary>Record the next move</summary><p>Agree one next step. Make time for the response. Record where the work is, the support used and what changed. Tell the pupil how their feedback will shape a later lesson.</p></details>';
- Q('planCopy').parentElement.insertBefore(prep,Q('planCopy').previousElementSibling);
-
- Q('markPlan').onclick=()=>{Q('planCopy').select();Q('planCopy').focus()};
-}
-function printConfig(){
- area.innerHTML='<h2>Print one assigned card</h2><label>Card <select id="copyRoute"><option value="">Select a marker</option><option value="0">● Blue circle · Core / Supported</option><option value="1">■ Orange square · Extend / Guided</option><option value="2">✚ Purple plus · Challenge / Independent</option><option value="3">⬡ Green hexagon · Short sequence</option></select></label><label>Paper <select id="paperTone"><option value="#fff">White</option><option value="#e8f4fe">Blue</option><option value="#ffeef3">Pink</option><option value="#fff6d9">Cream</option><option value="#edf6eb">Sage</option></select></label><label><input type="checkbox" id="lgPrint"> Larger print · may use extra pages</label><label><input type="checkbox" id="simplePrint"> High contrast</label><label><input type="checkbox" id="showSteps"> Add a visual reminder strip</label><label><input type="checkbox" id="litePrint"> Extra time or fewer questions · one recall and the lead-in</label><p>All three steps and both Exit prompts stay. Cover the Exit until needed. For a standard pair print double-sided, long edge. Enable background graphics for tints.</p><p role="status" id="pMsg"></p><button id="printView" class="newbtn primary">Preview</button>';
- const choose=Q('copyRoute'), msg=Q('pMsg');
- Q('printView').onclick=()=>{
- if(choose.value===''){msg.textContent='Assign a marker first.';return}
- const route=+choose.value, big=Q('lgPrint').checked, simple=Q('simplePrint').checked, few=Q('litePrint').checked, steps=Q('showSteps').checked, paper=Q('paperTone').value;
- let tpl=document.createElement('template');
- tpl.innerHTML=route===3?D.pages[6]:D.pages.slice(route*2,route*2+2).join('');
- if(few&&route<3){let rows=tpl.content.querySelectorAll('.slab p');const first=tpl.content.querySelector('.slab');if(first)all('p',first).slice(1,-1).forEach(p=>p.remove())}
- if(steps)all('.core',tpl.content).forEach(el=>el.querySelector('.lead')?.insertAdjacentHTML('afterend','<p class="cue">① Look　 →　 ② Try　 →　 ③ Check</p>'));
- area.innerHTML='<div><button class="newbtn" id="backPrint">Settings</button><button class="newbtn primary" id="paperGo">Print this card</button></div><iframe title="Pupil card preview" class="previewSurface" id="cardView"></iframe>';
- Q('backPrint').onclick=printConfig;
- const frame=Q('cardView');Q('paperGo').disabled=true;
- frame.onload=()=>{if(!frame.isConnected||!frame.contentDocument||!frame.contentDocument.querySelector('.pg'))return;if(!big)fitSheets(frame.contentDocument);Q('paperGo').disabled=false;};
- frame.srcdoc='<!doctype html><html lang="en-GB"><meta charset="utf-8"><title>My card</title><style>'+D.css+'</style><body style="--paper:'+paper+'" class="'+(big?'big flow ':'')+(simple?'mono':'')+'">'+tpl.innerHTML+'</body></html>';
- Q('paperGo').onclick=()=>frame.contentWindow.print();
- };
-}
-Q('packsTopBtn').onclick=()=>openTools('print');
-Q('playbookBtn').onclick=()=>openTools('guide');
-Q('closePriv').onclick=()=>priv.close();priv.addEventListener('close',()=>{if(!priv.open)area.textContent=''});
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
-})();
-
-(function(){
- const $=k=>document.getElementById(k);
- const all=s=>Array.from(document.querySelectorAll(s));
- const startArt=$('chkSvg').innerHTML,startNote=$('chkScanNote').textContent;
- $('useMore').addEventListener('click',()=>{
-   if(!$('extraHinge').hidden)$('extraHinge').scrollIntoView({block:'start'});
- });
- function mirror(cb,n){
-   let top=document.querySelector('#loDrawer [data-sc="'+n+'"]');
-   if(top.checked!==cb.checked){top.checked=cb.checked;top.dispatchEvent(new Event('change'));}
-   all('.privateTick[data-tick="'+n+'"]').forEach(x=>{x.checked=cb.checked});
- }
- all('.privateTick').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.tick)));
- all('#loDrawer [data-sc]').forEach(x=>x.addEventListener('change',()=>mirror(x,x.dataset.sc)));
- $('clearAll').addEventListener('click',()=>{
-   $('chkSvg').innerHTML=startArt;$('chkScanNote').textContent=startNote;
-   all('.chk-scan-btn, .wd-clue-btn, #arrClueBtn, #arrPlusBtn, #idoAnalogyBtn, #idoPenBtn, #wd1PenBtn, #parToggleBtn').forEach(x=>x.classList.remove('on'));
-   all('details').forEach(d=>d.open=false);
-   all('.catch-card').forEach(c=>{const b=c.querySelector('.tkaf-open');if(b){b.textContent='Open';c.classList.add('tkaf-shut')}});
-   $('parRevBtn').textContent='Reveal parallel check';
-   $('useMore').setAttribute('aria-expanded','false');
-   all('.source,.card').forEach(n=>n.scrollTop=0);
- });
 })();
 </script></body></html>

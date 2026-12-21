@@ -517,7 +517,112 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
 </style>
 
 <style id="mbm-public">#nsTopBtn,#packsTopBtn,#playbookBtn{display:none!important}#allLessons,.topbar a.pdfLink{color:inherit;text-decoration:none}.topbar a.pdfLink{display:inline-flex;align-items:center}</style>
-</head>
+<style>/* The first minute is part of Arrival. */
+.mstart,.mtools{background:#ffe09a;color:#162936;border:1px solid #ffe09a;border-radius:9px;min-height:36px;padding:6px 13px;font:700 15px/1.25 system-ui;cursor:pointer;white-space:nowrap}
+.mtools{display:none;background:#294652;border-color:#74909d;color:white}
+body:has(#minute[open]){overflow:hidden!important}
+#minute{--qm:#075d54;--qd:#102f3d;--ql:#dff0e7;--qs:#b2c8c4;box-sizing:border-box;position:fixed;inset:0;width:min(1120px,96vw);height:fit-content;max-height:94vh;max-height:94dvh;margin:auto;border:none;border-radius:24px;padding:0;background:var(--paper,#fffefa);color:var(--qd);font:500 clamp(17px,1.34vw,24px)/1.4 system-ui,sans-serif;text-align:left;box-shadow:0 22px 68px #00141f55;overflow:auto;overscroll-behavior:contain}
+#minute::backdrop{background:rgb(9 32 43 / .86)}
+#minute *{box-sizing:border-box}
+#minute [hidden]{display:none!important}
+#minute p,#minute h2{margin:0;text-transform:none;max-width:none;color:inherit}
+#minute button,.mstart,.mtools{touch-action:manipulation}
+#minute button{cursor:pointer;font:inherit;font-weight:700;line-height:1.27;text-transform:none;letter-spacing:normal;white-space:normal;border:1.5px solid var(--qs);padding:.7em 1em;border-radius:13px;color:var(--qd);background:var(--paper,#fffefa);box-shadow:none;min-height:46px;text-align:left}
+#minute button:hover{border-color:var(--qm);box-shadow:inset 0 0 0 1px var(--qm)}
+#minute button:focus-visible,header.topbar .mstart:focus-visible,header.topbar .mtools:focus-visible{outline:4px solid #de7b24;outline-offset:3px}
+#minute .mqback{position:sticky;top:0;z-index:3;padding:.72em 1.45em;display:flex;align-items:center;gap:1em;background:#112f3c;color:white;justify-content:space-between}
+#minute .mqback strong{font-size:.9em;display:flex;align-items:center;gap:.65em;min-width:0}
+#minute .mqback small{color:#ffdf98;white-space:nowrap;font-size:.92em;letter-spacing:.08em;text-transform:uppercase}
+#minute .mqback span{font-size:1em;font-weight:550;border-left:1px solid #98b2af;padding-left:.78em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#minute .mqback button{min-width:max-content;background:#214954;color:white;border-color:#769196;font-size:.91em;min-height:42px}
+#minute .mqbody{display:grid;grid-template-columns:30% 1fr}
+#minute .mqleft{display:flex;flex-direction:column;align-items:start;justify-content:center;background:var(--ql);padding:1.3em 1.5em;gap:.68em}
+#minute .mqleft>svg{width:100%;height:auto;max-height:230px;align-self:center}
+#minute .mqleft strong{font-size:1.1em;font-weight:800;line-height:1.18}
+#minute .mqleft p{font-size:.96em;line-height:1.42}
+#minute .mqleft small{font-size:.74em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--qm)}
+#minute .mqwork{padding:clamp(17px,2.5vw,37px);display:flex;min-width:0;flex-direction:column;align-items:stretch;gap:1.05em;justify-content:center}
+#minute .mqkind{font-size:.78em;letter-spacing:.12em;font-weight:800;text-transform:uppercase;color:var(--qm)}
+#minute h2{font-size:clamp(25px,2.35vw,39px);line-height:1.2;letter-spacing:-.028em;font-weight:760}
+#minute .mqoptions{display:flex;gap:.55em;flex-direction:column}
+#minute .mqoption{display:flex;align-items:center;gap:.76em;flex:1 1 auto;min-width:0;font-size:1.1em;padding:.56em .78em}
+#minute .mqletter{flex:0 0 1.88em;display:inline-grid;place-items:center;margin:0;height:1.88em;background:#e6efef;border-radius:9px;color:#143e49;font-weight:800;font-size:.9em}
+#minute .mqoption[aria-pressed=true]{background:#e6f3ec;color:#123d39;border-color:#107566;box-shadow:inset 0 0 0 1px #107566}
+#minute .mqoption[aria-pressed=true] .mqletter{background:#0c6057;color:white}
+#minute .mqhint,#minute .mqfeed{border-left:4px solid #128070;border-radius:4px 12px 12px 4px;padding:.65em .9em;background:#e4f3ef;line-height:1.4}
+#minute .mqhint,#minute .mqfeed[data-ask=yes]{border-color:#c07712;background:#fff3d8}
+#minute .mqstep{display:flex;align-items:baseline;gap:.7em;font-size:1.12em;padding:.7em .88em;border:1px solid #bacdc8;border-radius:14px;font-weight:600}
+#minute .mqcontrols{display:flex;align-items:center;gap:.45em;flex-wrap:wrap}
+#minute .mqcontrols button{font-size:.9em;padding:.68em .9em}
+#minute button.mqnext{background:var(--qm);color:#fff;border-color:var(--qm);margin-left:auto}
+#minute .mqcontrols button[aria-expanded=true]{color:#654315;background:#fff3d8;border-color:#c07712}
+#minute .mqcontrols button:disabled{opacity:.55;cursor:default}
+#minute .mqback button:hover{background:#345c66}
+#minute .mqcontrols .mqnext:hover{background:#16483f}
+#minute .mqcolour{width:2.3em;height:1.4em;flex-shrink:0;border-radius:6px;border:1px solid #132e3873;margin-left:auto}
+@media(min-width:1650px){#minute{width:min(1450px,93vw)}}
+@media(max-width:850px){
+#minute{width:96vw;max-height:96dvh;border-radius:17px;font-size:16px}
+#minute .mqback{padding:.7em .9em;gap:.6em}
+#minute .mqback strong{font-size:.8em}
+#minute .mqback span{display:none}
+#minute .mqback button{min-height:42px;font-size:.92em}
+#minute .mqbody{grid-template-columns:1fr}
+#minute .mqleft{display:grid;grid-template-columns:80px minmax(0,1fr);align-content:center;justify-content:start;padding:.6em 1em;column-gap:.95em;row-gap:.1em}
+#minute .mqleft>svg{grid-row:1/4;width:80px;max-height:80px}
+#minute .mqleft p{font-size:.88em}
+#minute .mqleft strong{font-size:1em}
+#minute .mqleft small{font-size:.68em}
+#minute .mqwork{gap:.78em}
+#minute .mqoption,#minute .mqstep{font-size:1.025em}
+#minute .mqcontrols button{font-size:.9em}
+}
+@media(max-width:760px){
+header.topbar .mtools{display:inline-flex;align-items:center;min-height:40px}
+header.topbar .top-tools.mcollapsed{display:none!important}
+header.topbar .mstart{margin-left:auto;min-height:40px}
+header.topbar .brand{display:none}
+header.topbar{gap:6px}
+header.topbar .ttl-wrap{order:3}
+header.topbar .top-tools{order:4}
+header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:14px;padding:6px 8px}
+}
+@media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
+@media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -527,18 +632,16 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
     <span class="ttl">Reading Fossil Evidence and Its Limits</span>
     <span class="meta">Science · BASE · Spring 1 · Week 2</span>
   </div>
-  <div class="top-tools">
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
+  <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Temporary typing pad visible on this screen">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
-    <button id="packsTopBtn" class="tbtn accent-btn" title="Choose a task card, adjust its layout and print">Print cards</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <button id="playbookBtn" class="tbtn" title="40-min plan, Prompt Ladder, Adaptive Playbook &amp; Run Sheet">Staff guide</button>
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Staff sheet: who gets which card, question chain, answers">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -575,10 +678,10 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
     <button><span>7 · Check</span><small>33–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
-<div id="goalline"><b>Goal</b>Draw disciplined, evidence-backed inferences from fossil features and rock layers while stating clear limitations and what extra evidence would strengthen a claim.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>Draw disciplined, evidence-backed inferences from fossil features and rock layers while stating clear limitations and what extra evidence would strengthen a claim.</span></label><label><input type="checkbox" data-sc="1"><span>I used clues from both animals and their rock layers.</span></label><label><input type="checkbox" data-sc="2"><span>I gave two limits and a way to test a food idea.</span></label></div></div>
+<div id="goalline"><b>Goal</b>Draw disciplined, evidence-backed inferences from fossil features and rock layers while stating clear limitations and what extra evidence would strengthen a claim.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>I can use clues from both animals and their rock layers.</span></label><label><input type="checkbox" data-sc="2"><span>I can give two limits and a way to test a food idea.</span></label></div></div>
 <div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board">
   <span class="rr-tag">Board Rule</span>
   <div class="rr-steps"><span class="rr-step" data-rstep="0">Read the source </span> → <span class="rr-step" data-rstep="1"> Use the evidence </span> → <span class="rr-step" data-rstep="2"> Check your work</span></div>
@@ -586,135 +689,24 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
 
 <main class="deck">
 
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive: Reading Fossil Evidence and Its Limits</h1>
-      <span class="pill">0–5 min · silent · on your own</span>
-      <span class="pill muted">📄 Card side 1</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">◆ Clues &amp; bridge</button>
-      <button class="mini-btn gold" id="arrPlusBtn">★+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all (4 min)</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Calm start:</b> Science briefing: today we practise disciplined inference on raw observations (Specimens Alpha and Beta), keeping burial context separate from certainty and marking bare-bone limits clearly.</span>
-    <span class="pill ok">Checked science · volunteers only</span>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Palaeontology Evidence Bench · Raw Files Alpha &amp; Beta</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Raw fossil observation files for Specimen Alpha and Specimen Beta"><rect width="640" height="310" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#2b4c7e"/><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">PALAEONTOLOGY EVIDENCE BENCH · RAW FILES ALPHA &amp; BETA</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Read the verified cards calmly before answering</text><rect x="20" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#2b4c7e" stroke-width="2"/><rect x="20" y="62" width="192" height="26" rx="10" fill="#2b4c7e"/><text x="116" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">SPECIMEN ALPHA · RAW FILE</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">Jaw: long narrow jaw with</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">sharp interlocking conical teeth.</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">Skeleton: streamlined ribcage;</text><text x="30" y="171" font-size="9.5" font-weight="700" fill="#16222d">four broad paddle-like limbs.</text><text x="30" y="192" font-size="9.5" font-weight="700" fill="#16222d">Layer: fine grey clay bed</text><text x="30" y="213" font-size="9.5" font-weight="700" fill="#16222d">containing coiled marine shells.</text><rect x="224" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#243b55" stroke-width="2"/><rect x="224" y="62" width="192" height="26" rx="10" fill="#243b55"/><text x="320" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">SPECIMEN BETA · RAW FILE</text><text x="234" y="108" font-size="9.5" font-weight="700" fill="#16222d">Jaw: broad flat ridged cheek</text><text x="234" y="129" font-size="9.5" font-weight="700" fill="#16222d">teeth.</text><text x="234" y="150" font-size="9.5" font-weight="700" fill="#16222d">Skeleton: stout upright pillar-</text><text x="234" y="171" font-size="9.5" font-weight="700" fill="#16222d">like legs; curved toe claws.</text><text x="234" y="192" font-size="9.5" font-weight="700" fill="#16222d">Layer: cross-bedded sandstone</text><text x="234" y="213" font-size="9.5" font-weight="700" fill="#16222d">with fern &amp; conifer fragments.</text><rect x="428" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#8c5812" stroke-width="2"/><rect x="428" y="62" width="192" height="26" rx="10" fill="#8c5812"/><text x="524" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">YOUR BLANK COMPARISON BRIEF</text><text x="438" y="108" font-size="9.5" font-weight="700" fill="#16222d">Columns: Feature / Possible</text><text x="438" y="129" font-size="9.5" font-weight="700" fill="#16222d">explanation / Limitation.</text><text x="438" y="150" font-size="9.5" font-weight="700" fill="#16222d">1. Alpha (raw clues -&gt; ideas).</text><text x="438" y="171" font-size="9.5" font-weight="700" fill="#16222d">2. Beta (raw clues -&gt; ideas).</text><text x="438" y="192" font-size="9.5" font-weight="700" fill="#16222d">3. 2 bare-bone limits + 1</text><text x="438" y="213" font-size="9.5" font-weight="700" fill="#16222d">extra clue to test diet.</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"/><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Raw observations only · Keep your explanations, limitations, and extra-evidence test blank until My task.</text></g></svg></div>
-        <div class="canvas-bar"><span>Inspect the cards calmly before trying the three recalls.</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top">
-            <h3>Missed last lesson? Use your short-sequence card</h3>
-            <button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button>
-          </div>
-          <ul><li>Ask an adult for your short-sequence card.</li></ul>
-          <div class="cc-foot">Your short-sequence card builds today’s key skill step by step before joining the main card.</div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Sit down and open your book (or use Type pad).</li><li class="dim">Answer the 3 recall questions on your own using your card.</li><li class="dim">Try the Lead-in. Missed last lesson? Ask for your short-sequence card.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">What can the shape of fossilised teeth suggest about an ancient animal&#x27;s diet, and what can it not prove alone?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Match tooth geometry carefully.</div><div class="ans">✓ Tooth shape is consistent with a diet type (such as gripping prey or grinding tough plants), yet cannot identify one exact species eaten without extra evidence.</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">How can fossil limbs and enclosing rock layers suggest movement or burial environment?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Check burial layer first.</div><div class="ans">✓ Limb form suggests plausible movement modes, while enclosing rock and companion fossils show the burial environment first (requiring transport checks before confirming usual habitat).</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">Name two features of an extinct animal that these bare fossilised bones alone usually cannot prove.</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Clue:</b> Pick two soft-tissue traits.</div><div class="ans">✓ Scale/skin colour pattern and vocal call (because soft pigments and vocal organs usually decay and are absent from bare bones alone).</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">Why does stating both a limitation and what extra evidence is needed make a palaeontologist&#x27;s report stronger?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue"><b>Word prompts / bridge:</b> Link honest scientific limits to testable follow-up evidence.</div><div class="ans">✓ Honest limits separate supported hypotheses from guesswork and tell other scientists exactly what new evidence (like gut contents) would test the claim.</div></div>
-      <div class="book-frame"><b>✎ In your book (frame only)</b>Stating clear limitations and extra evidence needed makes a report stronger because readers see ___ and how to test ___.</div>
-      <div class="stretch-box" id="arrPlusBox"><b>★+ Next Step+ early-finisher challenge:</b> Why does finding identifiable fish bones inside a skeleton&#x27;s ribcage strengthen a diet claim far more than finding loose scales in the same rock bed?</div>
-      <div class="late-tip">↪ <b>Arrived late?</b> Ask an adult for your short-sequence card.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter: Odd One Out · Which Claim Has Zero Preserved Evidence on a Bare Skeleton?</h1>
-      <span class="pill">5–8 min · on your own · write then show</span>
-      <span class="pill gold">Odd One Out</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare all 3</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Why this matters:</b> Read three claims about a bare reptile skeleton in grey shale and spot the ONE claim that is NOT backed by any preserved feature.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Three Claims About a Bare Reptile Skeleton</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three claims about a bare reptile skeleton for odd one out starter"><rect width="640" height="310" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#2b4c7e"/><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">THREE CLAIMS ABOUT A BARE REPTILE SKELETON</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Read three claims about a bare reptile skeleton in grey shale and spot the ONE claim that is NO</text><rect x="20" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#2b4c7e" stroke-width="2"/><rect x="20" y="62" width="192" height="26" rx="10" fill="#2b4c7e"/><text x="116" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">CLAIM A</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">&#x27;Its conical pointed teeth</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">are consistent with gripping</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">slippery aquatic prey.&#x27;</text><rect x="224" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#243b55" stroke-width="2"/><rect x="224" y="62" width="192" height="26" rx="10" fill="#243b55"/><text x="320" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">CLAIM B</text><text x="234" y="108" font-size="9.5" font-weight="700" fill="#16222d">&#x27;Its elongated paddle-like</text><text x="234" y="129" font-size="9.5" font-weight="700" fill="#16222d">limb bones are consistent</text><text x="234" y="150" font-size="9.5" font-weight="700" fill="#16222d">with swimming propulsion.&#x27;</text><rect x="428" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#8c5812" stroke-width="2"/><rect x="428" y="62" width="192" height="26" rx="10" fill="#8c5812"/><text x="524" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">CLAIM C</text><text x="438" y="108" font-size="9.5" font-weight="700" fill="#16222d">&#x27;Its skin had dark coastal</text><text x="438" y="129" font-size="9.5" font-weight="700" fill="#16222d">mottling and it called softly</text><text x="438" y="150" font-size="9.5" font-weight="700" fill="#16222d">to its young at dusk.&#x27;</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"/><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Underline what is actually preserved beside each claim before choosing A, B or C.</text></g></svg></div>
-      <div class="canvas-bar"><span>Read every detail on the cards before choosing A, B or C.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">Know first · method terms on screen</h3></div>
-        <ul><li><b>Inference:</b> A tentative, reasoned explanation backed directly by an observable fossil feature.</li><li><b>Burial environment:</b> The setting where sediment covered the remains (which may differ from usual habitat if transported).</li><li><b>Scientific limit:</b> What cannot be established from these bare bones alone without extra evidence.</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the case and all three options silently.</li><li class="dim">On your own: write A, B or C and your deciding reason in your book.</li><li class="dim">Show your letter (or pass) when asked — then compare all 3.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Odd one out: Which claim about this bare fossil skeleton is NOT supported by any preserved feature?</p>
-      <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>A</b> Claim A — conical pointed teeth consistent with gripping prey. <span class="wd-trap">Backed by teeth.</span></div><div class="opt-why">✗ Preserved tooth shape directly supports a tentative gripping-prey hypothesis.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>B</b> Claim B — paddle-like limb bones consistent with swimming propulsion. <span class="wd-trap">Backed by limbs.</span></div><div class="opt-why">✗ Preserved limb-bone geometry directly supports a swimming-movement hypothesis.</div></button><button class="opt-btn" data-ok="1" data-idx="2"><div><b>C</b> Claim C — dark coastal skin mottling and soft dusk calls. <span class="wd-trap">Unpreserved traits.</span></div><div class="opt-why">✓ From bare bones alone, skin mottling and vocal calls leave no preserved evidence.</div></button></div>
-      <div class="tally-bar noprint">
-        <b>Silent tally:</b>
-
-
-
-
-      </div>
-      <div class="book-frame">
-        <b>✎ In your book (frames only — use your card)</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">◆ Frame A</button>
-          <button data-tier="ind">▲ Frame B</button>
-          <button data-tier="asp">★ Frame C</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">Check which claims point to a preserved bone or tooth feature, and which describes unpreserved skin and sound, then pick A, B, or C.</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>Underline what is actually preserved beside each claim, then choose A, B, or C and state why the odd one out fails.</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Identify the unsupported claim and explain why tentative wording (&#x27;consistent with&#x27;) matters even on the two supported claims.</div>
-      </div>
-      <div class="late-tip">↪ <b>Just arrived?</b> Write the title, pick A, B or C on your own, and circle the deciding word.</div>
-
-    </div>
-  </div>
-</section>
-
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do: Model Observation-to-Inference Chains &amp; Caution (Trackway, 4 steps)</h1>
       <span class="pill">8–13 min · teacher models → fade to you</span>
-      <span class="pill muted">📄 Card side 1 · pens down first</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal step boxes</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
   <div class="bridge-bar">
-    <span><b>Faded model:</b> Watch how we reason from raw observations to disciplined hypotheses on a SEPARATE trackway case so Specimens Alpha and Beta stay completely unseen for My task.</span>
+    <span><b>Teacher model ·</b> Watch how we reason from raw observations to disciplined hypotheses on a SEPARATE trackway case so Specimens Alpha and Beta stay completely unseen for My task.</span>
   </div>
   <div class="grid2">
     <div class="card">
@@ -722,161 +714,26 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
         <h2 id="idoVisTitle">1 · Trackway Chain</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ancient trackway stride length observation to inference card"><rect width="640" height="310" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#2b4c7e"/><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">STEP 1 · WORKED CASE (TRACKWAY STRIDES)</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Tie each hypothesis to an exact observation and note its limit</text><rect x="20" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#2b4c7e" stroke-width="2"/><rect x="20" y="62" width="294" height="26" rx="10" fill="#2b4c7e"/><text x="167" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">OBSERVATION</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">Rippled siltstone trackway:</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">Section 1 stride = 0.6 m.</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">Section 2 stride = 1.5 m.</text><rect x="326" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#243b55" stroke-width="2"/><rect x="326" y="62" width="294" height="26" rx="10" fill="#243b55"/><text x="473" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">INFERENCE &amp; LIMIT</text><text x="336" y="108" font-size="9.5" font-weight="700" fill="#16222d">Consistent with speeding up.</text><text x="336" y="129" font-size="9.5" font-weight="700" fill="#16222d">Does NOT prove exact species</text><text x="336" y="150" font-size="9.5" font-weight="700" fill="#16222d">or WHY the animal sped up.</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"/><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Worked trackway keeps Specimens Alpha &amp; Beta completely unseen for My task.</text></g></svg></div>
-      <div class="canvas-bar"><span id="idoVisCap">Inputs only: trackway stride spacing changing from 0.6 m to 1.5 m (tap Reveal).</span></div>
-      <div class="analogy-box" id="idoAnalogy"><b>📖 Everyday analogy:</b> Like investigating muddy footprints by a doorstep: stride spacing suggests running, while inventing the runner&#x27;s jacket colour or motive goes beyond the evidence.</div>
+      <div class="stage-canvas" id="idoSvg"><svg viewbox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ancient trackway stride length observation to inference card"><rect width="640" height="310" fill="#f7f5ef"></rect><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#2b4c7e"></rect><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">STEP 1 · WORKED CASE (TRACKWAY STRIDES)</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Tie each hypothesis to an exact observation and note its limit</text><rect x="20" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#2b4c7e" stroke-width="2"></rect><rect x="20" y="62" width="294" height="26" rx="10" fill="#2b4c7e"></rect><text x="167" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">OBSERVATION</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">Rippled siltstone trackway:</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">Section 1 stride = 0.6 m.</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">Section 2 stride = 1.5 m.</text><rect x="326" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#243b55" stroke-width="2"></rect><rect x="326" y="62" width="294" height="26" rx="10" fill="#243b55"></rect><text x="473" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">INFERENCE &amp; LIMIT</text><text x="336" y="108" font-size="9.5" font-weight="700" fill="#16222d">Consistent with speeding up.</text><text x="336" y="129" font-size="9.5" font-weight="700" fill="#16222d">Does NOT prove exact species</text><text x="336" y="150" font-size="9.5" font-weight="700" fill="#16222d">or WHY the animal sped up.</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"></rect><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Worked trackway keeps Specimens Alpha &amp; Beta completely unseen for My task.</text></g></svg></div>
+      <div class="canvas-bar"><span id="idoVisCap">Inputs only: trackway stride spacing changing from 0.6 m to 1.5 m (use Show working).</span></div>
+      <div class="analogy-box" id="idoAnalogy"><b>📖 Everyday analogy:</b> Like investigating muddy footprints by a doorstep: stride spacing suggests running, while inventing the runner's jacket colour or motive goes beyond the evidence.</div>
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Inspect each trackway step silently before tapping Reveal.</li><li class="dim">Notice Step 2 separates the mudflat burial layer from a washed-in conifer cone.</li><li class="dim">Try Step 4 before analysing a separate fossil shell bed together.</li></ol>
-      </div>
-      <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Trackway Chain</button><button class="tab-btn" data-idotab="1">2 · Burial vs Habitat</button><button class="tab-btn" data-idotab="2">3 · Limits &amp; Tests</button><button class="tab-btn" data-idotab="3">4 · Model Fades</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Observation-to-Inference Chain on an Ancient Trackway</p><p style="margin:0 0 8px;">Worked-model case (completely separate from Alpha &amp; Beta): Palaeontologists measure a line of three-toed footprints across rippled siltstone. Section 1 shows closely spaced prints (0.6 m stride); Section 2 shows longer, deeper strides (1.5 m apart).</p><div class="wo"><span class="wl">Reveal worked move</span><span class="wp">Tap or write with pen…</span><span class="wa">Observation -&gt; disciplined inference: The wider stride spacing in Section 2 is consistent with the animal speeding up, while toe impressions show it walked on two hind feet.<br>Caution rule: Trackways support a hypothesis about gait and pace change — they do NOT identify the exact species or prove WHY it sped up (chasing prey, fleeing danger, or crossing slick mud all remain possible).</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Tap Reveal to see a disciplined observation-to-inference chain on the trackway.</div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Distinguish Burial Environment From Usual Living Habitat</p><p style="margin:0 0 8px;">Worked-model context check: Beside the rippled siltstone trackway, geologists find a single broken conifer cone washed into a shallow mud crack. Does finding two fossils together ALWAYS prove they lived in the exact same spot?</p><div class="wo"><span class="wl">Reveal worked move</span><span class="wp">Tap or write with pen…</span><span class="wa">Burial environment vs usual habitat: Ripple marks and mud cracks indicate a shallow, periodically exposed shoreline or mudflat where sediment buried the prints.<br>Context caution: A broken conifer cone could have floated downstream from inland woodland before being buried on the mudflat! Associated remains show the BURIAL environment first — extra evidence is needed to confirm usual living habitat.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Tap Reveal to separate burial environment from usual living habitat.</div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: State Limits &amp; Identify What Extra Evidence Strengthens a Claim</p><p style="margin:0 0 8px;">Worked-model limits check: A museum draft claims from the bare trackway alone that &#x27;the maker had mottled brown scales and called softly at dusk.&#x27; What can bare trackways or bones NOT prove, and what extra evidence strengthens a diet or behaviour claim?</p><div class="wo"><span class="wl">Reveal worked move</span><span class="wp">Tap or write with pen…</span><span class="wa">Evidence limits: From bare tracks or bare bones alone, soft skin colour/pattern and vocal calls cannot be established because soft pigments and vocal tissues normally decay before preservation.<br>Strengthening evidence: To test a dietary hypothesis beyond tooth shape alone, scientists look for direct evidence such as identifiable gut contents inside the ribcage, tooth-wear patterns, or fossilised droppings (coprolites).</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Tap Reveal to lock limits and what extra evidence strengthens a claim.</div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Your go (faded): Check Disciplined Fossil Reasoning</p><p style="margin:0 0 7px;">Cover Steps 1 to 3 and test each step before moving to We do.</p><ul style="margin:0 0 8px;padding-left:20px;"><li>Why write 'consistent with gripping prey' instead of 'definitely ate herring'?</li><li>Why can a nearby fossil leaf or shell NOT prove usual habitat on its own?</li><li>What extra fossil evidence strengthens a dietary claim beyond tooth shape?</li></ul><div class="wo"><span class="wl">Careful phrasing &amp; context</span><span class="wp">Tap or write with pen…</span><span class="wa">Tooth shape supports a feeding mode without naming one species eaten; currents can mix transported remains into one burial bed.</span></div><div class="wo"><span class="wl">Strengthening diet</span><span class="wp">Tap or write with pen…</span><span class="wa">Identifiable gut contents inside a ribcage, coprolites, or matching bite marks test diet far more directly.</span></div><div class="late-tip" style="margin-top:6px;"><b>Check:</b> Ready to test the separate We do case together.</div></div></div>
+      <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Trackway Chain</button><button class="tab-btn" data-idotab="1">2 · Burial vs Habitat</button><button class="tab-btn" data-idotab="2">3 · Limits &amp; Tests</button><button class="tab-btn" data-idotab="3">4 · Final check</button></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Observation-to-Inference Chain on an Ancient Trackway</p><p style="margin:0 0 8px;">Worked-model case (completely separate from Alpha &amp; Beta): Palaeontologists measure a line of three-toed footprints across rippled siltstone. Section 1 shows closely spaced prints (0.6 m stride); Section 2 shows longer, deeper strides (1.5 m apart).</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Observation -&gt; disciplined inference: The wider stride spacing in Section 2 is consistent with the animal speeding up, while toe impressions show it walked on two hind feet.<br>Caution rule: Trackways support a hypothesis about gait and pace change — they do NOT identify the exact species or prove WHY it sped up (chasing prey, fleeing danger, or crossing slick mud all remain possible).</span></div></div><div class="ido-panel" data-idopanel="1"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: Distinguish Burial Environment From Usual Living Habitat</p><p>Worked-model context check: Beside the rippled siltstone trackway, geologists find a single broken conifer cone washed into a shallow mud crack.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Burial environment vs usual habitat: Ripple marks and mud cracks indicate a shallow, periodically exposed shoreline or mudflat where sediment buried the prints.<br>Context caution: A broken conifer cone could have floated downstream from inland woodland before being buried on the mudflat! Associated remains show the BURIAL environment first — extra evidence is needed to confirm usual living habitat.</span></div></div><div class="ido-panel" data-idopanel="2"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Worked: State Limits &amp; Identify What Extra Evidence Strengthens a Claim</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Evidence limits: From bare tracks or bare bones alone, soft skin colour/pattern and vocal calls cannot be established because soft pigments and vocal tissues normally decay before preservation.<br>Strengthening evidence: To test a dietary hypothesis beyond tooth shape alone, scientists look for direct evidence such as identifiable gut contents inside the ribcage, tooth-wear patterns, or fossilised droppings (coprolites).</span></div></div><div class="ido-panel" data-idopanel="3"><p style="font-size:15.5px;font-weight:750;margin:2px 0 6px;color:var(--ac-dark);">Final model: Check Disciplined Fossil Reasoning</p><p style="margin:0 0 7px;">Cover Steps 1 to 3 and test each step before moving to We do.</p><div class="wo"><span class="wl">Careful phrasing &amp; context</span><span class="wp">Teacher model</span><span class="wa">Tooth shape supports a feeding mode without naming one species eaten; currents can mix transported remains into one burial bed.</span></div><div class="wo"><span class="wl">Strengthening diet</span><span class="wp">Teacher model</span><span class="wa">Identifiable gut contents inside a ribcage, coprolites, or matching bite marks test diet far more directly.</span></div></div></div>
 
     </div>
   </div>
 </section>
 
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do: Read the Data · Comparing Two Fossil Shell-Bed Layers</h1>
-      <span class="pill">13–17 min · together · decide privately or pass</span>
-      <span class="pill gold">Read the Data</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>We do 2:</b> Compare calm in-place burial against current transport on a separate shell bed with mixed intact and broken shells.</span>
-    <span class="pill ok" id="wd1Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Fossil Shell Bed · Transport &amp; Co-Burial</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg viewBox="0 0 640 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FOSSIL SHELL BED · TRANSPORT &amp; CO-BURIAL"><rect width="640" height="315" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="16" y="12" width="608" height="46" rx="10" fill="#243b55"/><text x="30" y="31" font-size="12.0" font-weight="850" fill="#f4d892">FOSSIL SHELL BED · TRANSPORT &amp; CO-BURIAL</text><text x="30" y="49" font-size="11.8" font-weight="700" fill="#ffffff">Separate practice case — decide each item before checking</text><rect id="sc3-box-1" x="16" y="72" width="194" height="196" rx="10" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/><rect x="16" y="72" width="194" height="30" rx="10" fill="#eaf0f8"/><text x="113" y="92" font-size="13.0" font-weight="850" text-anchor="middle" fill="#182e4f">BED 1</text><text x="28" y="124" font-size="12.5" font-weight="700" fill="#16222d">Paired unbroken</text><text x="28" y="144" font-size="12.5" font-weight="700" fill="#16222d">bivalves upright in</text><text x="28" y="164" font-size="12.5" font-weight="700" fill="#16222d">fine mudstone</text><text id="sc3-st-1" x="113" y="252" font-size="11.2" font-weight="850" text-anchor="middle" fill="#485866">Pending check…</text><rect id="sc3-box-2" x="223" y="72" width="194" height="196" rx="10" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/><rect x="223" y="72" width="194" height="30" rx="10" fill="#eaf0f8"/><text x="320" y="92" font-size="13.0" font-weight="850" text-anchor="middle" fill="#182e4f">BED 2</text><text x="235" y="124" font-size="12.5" font-weight="700" fill="#16222d">Broken shell chips +</text><text x="235" y="144" font-size="12.5" font-weight="700" fill="#16222d">coarse pebbles + worn</text><text x="235" y="164" font-size="12.5" font-weight="700" fill="#16222d">twigs</text><text id="sc3-st-2" x="320" y="252" font-size="11.2" font-weight="850" text-anchor="middle" fill="#485866">Pending check…</text><rect id="sc3-box-3" x="430" y="72" width="194" height="196" rx="10" fill="#ffffff" stroke="#8a96a3" stroke-width="2.2"/><rect x="430" y="72" width="194" height="30" rx="10" fill="#eaf0f8"/><text x="527" y="92" font-size="13.0" font-weight="850" text-anchor="middle" fill="#182e4f">BED 3</text><text x="442" y="124" font-size="12.5" font-weight="700" fill="#16222d">Single worn shark</text><text x="442" y="144" font-size="12.5" font-weight="700" fill="#16222d">tooth inside Layer 2</text><text x="442" y="164" font-size="12.5" font-weight="700" fill="#16222d">debris</text><text id="sc3-st-3" x="527" y="252" font-size="11.2" font-weight="850" text-anchor="middle" fill="#485866">Pending check…</text><rect x="16" y="278" width="608" height="26" rx="8" fill="#eaf0f8"/><text x="320" y="295" font-size="12.0" font-weight="800" text-anchor="middle" fill="#182e4f">Vote 1, 2 or 3 (or Pass) on each item to lock the practice bench checks.</text></g></svg></div>
-      <div class="canvas-bar"><span id="wd1Cap">Vote 1, 2 or 3 (or Pass) on each item to test the separate practice case.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the practice case carefully before deciding.</li><li class="dim">Show 1, 2 or 3 fingers (or Pass) together on 3-2-1.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">Bed 1</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">Examining a separate fossil shell bed (NOT Alpha or Beta): Layer 1 holds paired, unbroken bivalve shells still standing upright in fine dark mudstone. Which transport explanation fits Layer 1 best?</div><div class="wd-clue" id="clue-wd1-0"><b>Spot the clue:</b> Check what intact, paired shells standing upright in fine mud suggest about water movement.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">1 · Calm burial close to where the bivalves lived with minimal transport</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">2 · Violent rockfall tumbling shells for kilometres down a mountain river</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">3 · Wind blowing empty shells across a dry inland desert dune</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Bed 2</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">Directly above Layer 1, Layer 2 holds a jumbled pile of chipped, broken shell fragments mixed with coarse pebbles and a few worn terrestrial twigs. What is the safest inference for Layer 2?</div><div class="wd-clue" id="clue-wd1-1"><b>Spot the clue:</b> Compare jumbled broken fragments and mixed pebbles against quiet in-place living conditions.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">1 · The twigs prove bivalves climbed trees beside dry forest cliffs</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">2 · Currents or storms likely transported and mixed remains from different places</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">3 · Every fragment must have lived peacefully on that exact spot without moving</button></div><div class="wd-fb" id="fb-wd1-1"></div></div><div class="wd-item" id="wdi-wd1-2"><div class="wd-head"><span class="wd-code">Bed 3</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-2">Deciding clue</button></div><div class="wd-text">A student sees a single worn shark tooth mixed inside Layer 2&#x27;s jumbled shell debris and writes: &#x27;This proves that shark ate only those bivalves.&#x27; Which critique is strongest?</div><div class="wd-clue" id="clue-wd1-2"><b>Spot the clue:</b> Distinguish two remains being washed into the same burial layer from direct proof of a meal.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="0">1 · Sharks never had hard teeth that could survive in coastal sediment</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="1">2 · Bivalve shells can never occur in the same rock bed as any fish tooth</button><button class="wd-btn" data-wdg="wd1" data-wdi="2" data-wdo="2">3 · Co-burial in a transported layer does not prove predation; gut contents or bite marks are needed</button></div><div class="wd-fb" id="fb-wd1-2"></div></div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="" >Start again</button><button type="button" id="useMore" class="" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>A small skull rests among fish bones. A sign says the animal ate fish. Is being near fish enough?</h2><p class="">Draw a ring round the skull. Point to the clue outside it.</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="">The animal may have eaten fish. The bones might also have washed there.</p></div><div class="hingeStep" hidden><p class="">Now fish scales are found in its preserved stomach. Does that prove it ate only fish?</p></div><div class="hingeStep" hidden><p class="">The scales support a fish meal. One meal cannot tell us its whole diet.</p></div></div><button type="button" id="hingeBack" class="" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>5 · We do 2: Repair Over-Interpretations (Shell Bed) + Inference Hinge</h1>
-      <span class="pill">17–20 min · hinge &amp; fade → ready for task</span>
-      <span class="pill gold">Live Repair &amp; Parallel Check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Parallel recheck (no menu)</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Faded hinge check:</b> Tighten over-certain diet and burial-layer claims, then lock what separates inference from over-interpretation.</span>
-    <span class="pill ok" id="wd2Score">0 / 3 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Repair Bench · Probability &amp; Context</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg viewBox="0 0 640 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="REPAIR BENCH · PROBABILITY &amp; CONTEXT"><rect width="640" height="315" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="16" y="12" width="608" height="34" rx="9" fill="#2b4c7e"/><text x="320" y="34" font-size="13.0" font-weight="850" text-anchor="middle" fill="#ffffff">REPAIR BENCH · PROBABILITY &amp; CONTEXT</text><rect id="sc3-rep-0" x="16" y="58" width="608" height="74" rx="10" fill="#fdeceb" stroke="#a5352e" stroke-width="2"/><text x="30" y="80" font-size="11.5" font-weight="850" fill="#a5352e">REPAIR 1 · PRACTICE CASE</text><text id="sc3-rep-txt-0" x="30" y="107" font-size="12.2" font-weight="750" fill="#16222d">Flaw 1: &#x27;Sharp teeth next to fish scales prove it ate only that exact species.&#x27;</text><rect id="sc3-rep-1" x="16" y="144" width="608" height="74" rx="10" fill="#fef4e2" stroke="#8c5812" stroke-width="2"/><text x="30" y="166" font-size="11.5" font-weight="850" fill="#8c5812">REPAIR 2 · PRACTICE CASE</text><text id="sc3-rep-txt-1" x="30" y="193" font-size="12.2" font-weight="750" fill="#16222d">Flaw 2: &#x27;A land leaf beside bones always proves permanent forest habitat.&#x27;</text><rect id="sc3-rep-2" x="16" y="230" width="608" height="72" rx="10" fill="#eaf0f8" stroke="#2b4c7e" stroke-width="2"/><text x="30" y="252" font-size="11.5" font-weight="850" fill="#182e4f">HINGE · KEY RULE</text><text id="sc3-rep-txt-2" x="30" y="279" font-size="12.2" font-weight="750" fill="#16222d">Hinge: What separates a disciplined fossil inference from over-interpretation?</text></g></svg></div>
-      <div class="canvas-bar"><span id="wd2Cap">Resolve each repair on the practice case before starting My task.</span></div>
-      <div class="parallel-box" id="parallelBox">
-        <h4>🔄 Adaptive Parallel Recheck (No Menu) — Parallel Check · Checking Transport Clues</h4>
-        <p style="margin:0 0 6px;font-weight:650;">A well-preserved marine shell bed sits high on a dry inland hill today, with upright paired shells in fine mudstone. What does that indicate about that area&#x27;s burial environment millions of years ago?</p>
-        <p style="margin:0 0 7px;font-size:13.5px;color:var(--soft);">A well-preserved marine shell bed sits high on a dry inland hill today, with upright paired shells in fine mudstone. What does that indicate about that area&#x27;s burial environment millions of years ago?</p>
-        <button class="mini-btn" id="parRevBtn">Reveal parallel check</button>
-        <div class="wd-fb ok" id="parAns" style="margin-top:7px;">Fine mudstone with upright paired marine shells indicates that area was beneath a calm ancient sea before later Earth uplift raised the rock into hills.</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Tell your partner the exact clue that settles each hinge item.</li><li class="dim">If the group wobbles, run the Parallel Recheck; then circle 1, 2 or 3 on your card.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Repair 1</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">Repair this over-certain claim from the shell-bed bench: &#x27;Finding sharp pointed teeth next to fossilised fish scales proves 100% that this predator ate only that exact fish species.&#x27;</div><div class="wd-clue" id="clue-wd2-0"><b>Spot the clue:</b> Replace deterministic certainty with careful probabilistic language and name what extra evidence would strengthen the claim.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">1 · The tooth shape is consistent with gripping prey, yet gut contents are needed to test exact meals</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">2 · Sharp pointed teeth give zero clues about whether an animal gripped prey or ground leaves</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">3 · Any two fossils found within ten metres prove one animal ate the other exclusively</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Repair 2</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">Repair this habitat over-claim: &#x27;Finding a land leaf beside a skeleton in river sandstone ALWAYS proves the animal lived permanently in dense forest.&#x27;</div><div class="wd-clue" id="clue-wd2-1"><b>Spot the clue:</b> Separate the burial environment from the animal&#x27;s usual living habitat.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">1 · Sandstone can never preserve plant leaves alongside animal bones</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">2 · River currents can carry leaves and bones together, so burial layer and usual habitat may differ</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">3 · Rock layers give no information at all about ancient water or land settings</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1" style="margin-top:6px;">✎ Show repaired wording</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div><div class="wd-item" id="wdi-wd2-2"><div class="wd-head"><span class="wd-code">Hinge</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-2">Deciding clue</button></div><div class="wd-text">What separates a disciplined scientific fossil inference from an over-interpretation?</div><div class="wd-clue" id="clue-wd2-2"><b>Spot the clue:</b> Check how strong palaeontology links observable features, careful wording, and honest limitations.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="0">1 · Using confident words like &#x27;definitely&#x27; even when soft tissues are missing</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="1">2 · Treating every nearby shell or leaf in the same rock bed as proof of a meal</button><button class="wd-btn" data-wdg="wd2" data-wdi="2" data-wdo="2">3 · Matching each hypothesis to an observable feature and stating what the bones alone cannot prove</button></div><div class="wd-fb" id="fb-wd2-2"></div></div>
-      <div class="self-check">
-        <b>Quiet readiness check (circle 1, 2 or 3 on your card — an adult will come and read it)</b>
-        <div class="sc-routes">
-          <div><b>1 · Ready</b><br>Ready to complete all three boxes using the source cards</div>
-          <div><b>2 · Nearly</b><br>Want one quick check on the worked model before starting Box 1</div>
-          <div><b>3 · Check in</b><br>Quiet pause, Pass, or alternative task is always respected</div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</div></section>
-
-
-<section class="screen" id="scr-solo"><div class="newunit"><div class="newbar"><span class="eyebrow">My task   /   One step at a time</span><div><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary" >Next step →</button></div></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source rows" tabindex="0"><div class="benchArt picBack"><div id="soloSvg"><svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Raw fossil observation files for Specimen Alpha and Specimen Beta"><rect width="640" height="310" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#2b4c7e"/><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">PALAEONTOLOGY EVIDENCE BENCH · RAW FILES ALPHA &amp; BETA</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Read every detail carefully · keep working boxes blank until you decide</text><rect x="20" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#2b4c7e" stroke-width="2"/><rect x="20" y="62" width="192" height="26" rx="10" fill="#2b4c7e"/><text x="116" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">SPECIMEN ALPHA · RAW FILE</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">Jaw: long narrow jaw with</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">sharp interlocking conical teeth.</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">Skeleton: streamlined ribcage;</text><text x="30" y="171" font-size="9.5" font-weight="700" fill="#16222d">four broad paddle-like limbs.</text><text x="30" y="192" font-size="9.5" font-weight="700" fill="#16222d">Layer: fine grey clay bed</text><text x="30" y="213" font-size="9.5" font-weight="700" fill="#16222d">containing coiled marine shells.</text><rect x="224" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#243b55" stroke-width="2"/><rect x="224" y="62" width="192" height="26" rx="10" fill="#243b55"/><text x="320" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">SPECIMEN BETA · RAW FILE</text><text x="234" y="108" font-size="9.5" font-weight="700" fill="#16222d">Jaw: broad flat ridged cheek</text><text x="234" y="129" font-size="9.5" font-weight="700" fill="#16222d">teeth.</text><text x="234" y="150" font-size="9.5" font-weight="700" fill="#16222d">Skeleton: stout upright pillar-</text><text x="234" y="171" font-size="9.5" font-weight="700" fill="#16222d">like legs; curved toe claws.</text><text x="234" y="192" font-size="9.5" font-weight="700" fill="#16222d">Layer: cross-bedded sandstone</text><text x="234" y="213" font-size="9.5" font-weight="700" fill="#16222d">with fern &amp; conifer fragments.</text><rect x="428" y="62" width="192" height="184" rx="10" fill="#ffffff" stroke="#8c5812" stroke-width="2"/><rect x="428" y="62" width="192" height="26" rx="10" fill="#8c5812"/><text x="524" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">YOUR BLANK COMPARISON BRIEF</text><text x="438" y="108" font-size="9.5" font-weight="700" fill="#16222d">Columns: Feature / Possible</text><text x="438" y="129" font-size="9.5" font-weight="700" fill="#16222d">explanation / Limitation.</text><text x="438" y="150" font-size="9.5" font-weight="700" fill="#16222d">1. Alpha (raw clues -&gt; ideas).</text><text x="438" y="171" font-size="9.5" font-weight="700" fill="#16222d">2. Beta (raw clues -&gt; ideas).</text><text x="438" y="192" font-size="9.5" font-weight="700" fill="#16222d">3. 2 bare-bone limits + 1</text><text x="438" y="213" font-size="9.5" font-weight="700" fill="#16222d">extra clue to test diet.</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"/><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Raw observations only · Keep your explanations, limitations, and extra-evidence test blank until written.</text></g></svg></div><button class="enlarge-btn" data-enlarge="soloSvg">Enlarge picture</button></div><p>Alpha · Narrow jaw, pointed teeth, four paddle-like limbs.</p><p>Grey clay with sea shells.</p><p>Beta · Broad flat ridged teeth, strong upright legs and curved claws.</p><p>Sandstone with bits of fern and cone-bearing trees.</p><p>No skin or stomach contents recorded.</p></div></div><div class="newtile alt"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Start from the record</h2><p class="">Give a clue and a possible idea for Alpha’s food and movement. What does its rock tell us?</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Use the evidence</h2><p class="">Do the same for Beta. Show one limit for each animal.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Complete the task</h2><p class="">Name two things bare bones cannot tell us. Add a clue to test one food idea.</p></div><p class="cue">Use the format marked on your card. Keep your first attempt.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I used clues from both animals and their rock layers.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I gave two limits and a way to test a food idea.</span></label><details><summary>Test the same work</summary><p class="">Cover the rock clues. Which of your ideas still has support from the bones alone?</p></details></div></div></div></section><section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately • two things to look for</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I used clues from both animals and their rock layers.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I gave two limits and a way to test a food idea.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check: Check · Weighing Gut-Contents Evidence Inside a Ribcage</h1>
-      <span class="pill">33–36 min · everyone answers · 1 / 2 / 3 or pass</span>
-      <span class="pill gold">Evidence Strength Check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare all 3</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span><b>Hinge check:</b> Test weighing what identifiable fish bones inside a skeleton&#x27;s ribcage CAN support — and what over-interprets it — before the Exit.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Fresh Check · Articulated Skeleton With Ribcage Mass</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Articulated fossil skeleton containing identifiable fish bones inside its ribcage"><rect width="640" height="310" fill="#f7f5ef"/><g font-family="Segoe UI,Arial,sans-serif"><rect x="20" y="12" width="600" height="40" rx="10" fill="#2b4c7e"/><text x="34" y="29" font-size="11.2" font-weight="850" fill="#f4d892">FRESH CHECK · ARTICULATED SKELETON WITH RIBCAGE MASS</text><text x="34" y="45" font-size="10.0" font-weight="700" fill="#ffffff">Inspect every detail against the source before voting 1, 2 or 3</text><rect x="20" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#2b4c7e" stroke-width="2"/><rect x="20" y="62" width="294" height="26" rx="10" fill="#2b4c7e"/><text x="167" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">OBSERVATION</text><text x="30" y="108" font-size="9.5" font-weight="700" fill="#16222d">Articulated fossil skeleton</text><text x="30" y="129" font-size="9.5" font-weight="700" fill="#16222d">contains a dark mass with</text><text x="30" y="150" font-size="9.5" font-weight="700" fill="#16222d">identifiable fish bones</text><text x="30" y="171" font-size="9.5" font-weight="700" fill="#16222d">inside its ribcage.</text><rect x="326" y="62" width="294" height="184" rx="10" fill="#ffffff" stroke="#243b55" stroke-width="2"/><rect x="326" y="62" width="294" height="26" rx="10" fill="#243b55"/><text x="473" y="79" font-size="10.0" font-weight="850" text-anchor="middle" fill="#ffffff">DECISION</text><text x="336" y="108" font-size="9.5" font-weight="700" fill="#16222d">Which conclusion matches</text><text x="336" y="129" font-size="9.5" font-weight="700" fill="#16222d">the strength of this</text><text x="336" y="150" font-size="9.5" font-weight="800" fill="#16222d">evidence without over-claiming?</text><rect x="20" y="256" width="600" height="42" rx="8" fill="#eef4f9" stroke="#9fb4cc" stroke-width="1.4"/><text x="320" y="281" font-size="10.0" font-weight="750" text-anchor="middle" fill="#243b55">Weigh all three claims carefully against the exact ribcage evidence before voting 1, 2 or 3.</text></g></svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Vote 1, 2 or 3 first — then tap each scan button to test every option.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Scan Option 1</button><button class="mini-btn chk-scan-btn" data-scan="1">Scan Option 2</button><button class="mini-btn chk-scan-btn" data-scan="2">Scan Option 3</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the fresh check silently and test all three options against the evidence.</li><li class="dim">Show 1, 2 or 3 fingers (or Pass) together on 3-2-1.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">An articulated fossil skeleton has a dark mass containing identifiable fish bones inside its ribcage. Which conclusion is best supported by this evidence?</p>
-      <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="1" data-idx="0"><div><b>1</b> One recent meal before death included fish. <span class="wd-trap">Matched strength</span></div><div class="opt-why">✓ Identifiable fish bones inside the ribcage directly support that a recent meal included fish, without over-claiming lifetime diet or deep-sea habitat.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>2</b> The animal ate only fish throughout its entire life. <span class="wd-trap">Diet over-claim</span></div><div class="opt-why">✗ One preserved stomach mass records a recent meal only; it cannot prove the animal never ate other prey across its whole life.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3</b> Its usual living habitat must have been open deep sea. <span class="wd-trap">Habitat over-claim</span></div><div class="opt-why">✗ Fish occur in rivers, lakes, estuaries, and shallow coasts as well as open ocean — fish bones in a ribcage alone do not prove open deep sea.</div></button></div>
-      <div class="book-frame"><b>Depth check:</b> Even strong direct evidence (gut contents) supports a bounded claim (one recent meal) rather than sweeping lifetime or habitat certainties.</div>
-      <div class="late-tip">↪ Everyone joins this hinge check, whichever box you reached in My task.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-signoff"><div class="newunit"><div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit" class="" >Cover the follow-up</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p class="">Unseen Specimen (Specimen Gamma): A fossilised skeleton shows lightweight hollow bones, elongated wing-like forelimbs, and small curved claws in fine siltstone beside freshwater reed fragments. (1) State a supported movement hypothesis (allowing flight or gliding) and a careful note on the siltstone/reed burial environment citing exact clues; (2) State ONE feature these bare bones alone cannot establish and ONE extra clue that could test diet.</p><button type="button" id="showB" class="primary" >Show part B →</button></div><div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p class="">Why is &#x27;freshwater reed fragments in siltstone&#x27; evidence of the burial environment first rather than automatic proof of every habitat Gamma visited?</p><button type="button" id="respond" class="primary" >After feedback →</button></div></div><div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Make your change in the same colour, on the same page, or in your usual way. Show an adult what you changed and why.</div><p class="cue">Optional private check • Tell an adult which step still feels hard. You can say red, amber or green, point to your card, or pass. Agree what will help and check it together.</p></div></div></section></main>
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · Use your card · 13–17 min</div><h1>Match the state of the shells to the conditions in the bed.</h1><div class="source-panel" data-source="0"><svg viewbox="0 0 984 228" role="img" aria-label="Shell bed · Layer 1"><rect width="100%" height="100%" fill="#f4f8fa"></rect><path d="M0 0H984V55H0Z" fill="#123b4d"></path><text x="492" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#ffffff">Shell bed · Layer 1</text><rect x="16" y="70" width="468" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="250" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">The shells</text><text x="250" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">Paired, unbroken and</text><text x="250" y="186" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">upright</text><rect x="500" y="70" width="468" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="734" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">The rock</text><text x="734" y="165" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">Fine, dark mudstone</text></svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Try the new case on your card</h1><div class="source-panel" data-source="0"><p>A small skull rests among fish bones. A sign says the animal ate fish.</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main>
 
 <dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
@@ -886,12 +743,12 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
   <div class="dlg-body" id="aaaModalBody"></div>
 </dialog>
 
-<dialog id="privateTools"><button id="closePriv" class="newbtn" style="float:right">Close</button><div id="privContent"></div></dialog><dialog id="tkaPace" aria-labelledby="tkaPaceT"><h2 id="tkaPaceT">Pace by the clock</h2>
+<dialog id="tkaPace" aria-labelledby="tkaPaceT"><h2 id="tkaPaceT">Pace by the clock</h2>
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"SCI_BUILD_S1_W02_P2","title":"Reading Fossil Evidence and Its Limits","world":"Palaeontology Evidence Bench","subject":"Science","pathway":"BASE","slot":"Date: ____ · Next","lo":"Draw disciplined, evidence-backed inferences from fossil features and rock layers while stating clear limitations and what extra evidence would strengthen a claim.","sc":["Draw disciplined, evidence-backed inferences from fossil features and rock layers while stating clear limitations and what extra evidence would strengthen a claim.","I used clues from both animals and their rock layers.","I gave two limits and a way to test a food idea."],"rule":"Read the source → Use the evidence → Check your work","ruleActive":{"0":[0],"1":[0,2],"2":[0,1,2,3,4],"3":[1,2],"4":[1,2,4],"5":[0,1,2,3,4],"6":[4],"7":[2,4]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Ancient trackway stride length observation to inference card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 1 · WORKED CASE (TRACKWAY STRIDES)<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Tie each hypothesis to an exact observation and note its limit<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b4c7e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">OBSERVATION<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Rippled siltstone trackway:<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Section 1 stride = 0.6 m.<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Section 2 stride = 1.5 m.<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">INFERENCE &amp; LIMIT<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Consistent with speeding up.<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Does NOT prove exact species<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">or WHY the animal sped up.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Worked trackway keeps Specimens Alpha &amp; Beta completely unseen for My task.<\/text><\/g><\/svg>","title":"1 · Trackway Chain","caption":"Inputs only: trackway stride spacing changing from 0.6 m to 1.5 m (tap Reveal).","rsteps":[0,1]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Burial environment versus usual habitat caution card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 2 · BURIAL LAYER vs LIVING HABITAT<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Nearby remains can be transported together before burial<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">BURIAL CLUE<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Rippled mud cracks show<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">a shallow wet mudflat<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">where sediment buried prints.<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b4c7e\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">HABITAT CAUTION<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Broken conifer cone may<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">have washed downstream;<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">check transport clues first.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Associated fossils can move before burial — state hypotheses carefully.<\/text><\/g><\/svg>","title":"2 · Burial vs Habitat","caption":"Inputs only: rippled mudflat prints beside a washed-in conifer cone (tap Reveal).","rsteps":[2]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Scientific limits and strengthening fossil evidence card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 3 · LIMITS &amp; EXTRA EVIDENCE<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Qualify claims carefully and name evidence that could test them<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8c5812\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#8c5812\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">UNPROVEN HERE<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">From bare tracks/bones alone:<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">scale colour/pattern and<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">vocal calls stay uncertain.<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b4c7e\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">EXTRA EVIDENCE<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Gut contents, coprolites, or<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">bite marks strengthen a<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">diet hypothesis directly.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Disciplined science states both what clues suggest and where proof stops.<\/text><\/g><\/svg>","title":"3 · Limits & Tests","caption":"Inputs only: separating supported inferences from extra evidence needed (tap Reveal).","rsteps":[3]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Model fades recap card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 4 · MODEL FADES (TEST THE METHOD)<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Cover Steps 1 to 3 and state each check before revealing<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b4c7e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">DISCIPLINED CLAIM<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Observation -&gt; &#x27;consistent with&#x27;<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Check transport &amp; limits<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">EXTRA PROOF<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Gut contents / coprolites<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">strengthen diet claims<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Next: compare transport explanations on a separate fossil shell bed.<\/text><\/g><\/svg>","title":"4 · Model Fades","caption":"Cover Steps 1 to 3 and test each check before We do.","rsteps":[0,1,2,3]}],"wd1":[{"code":"Bed 1","text":"Examining a separate fossil shell bed (NOT Alpha or Beta): Layer 1 holds paired, unbroken bivalve shells still standing upright in fine dark mudstone. Which transport explanation fits Layer 1 best?","clue":"Check what intact, paired shells standing upright in fine mud suggest about water movement.","choices":["1 · Calm burial close to where the bivalves lived with minimal transport","2 · Violent rockfall tumbling shells for kilometres down a mountain river","3 · Wind blowing empty shells across a dry inland desert dune"],"ok_idx":0,"why_ok":"Paired, unbroken shells in upright living position inside fine mudstone are consistent with quiet burial close to their living habitat.","why_no":"Long-distance tumbling or wind transport breaks and separates paired shells rather than leaving them intact upright."},{"code":"Bed 2","text":"Directly above Layer 1, Layer 2 holds a jumbled pile of chipped, broken shell fragments mixed with coarse pebbles and a few worn terrestrial twigs. What is the safest inference for Layer 2?","clue":"Compare jumbled broken fragments and mixed pebbles against quiet in-place living conditions.","choices":["1 · The twigs prove bivalves climbed trees beside dry forest cliffs","2 · Currents or storms likely transported and mixed remains from different places","3 · Every fragment must have lived peacefully on that exact spot without moving"],"ok_idx":1,"why_ok":"Broken shells, coarse pebbles, and worn twigs mixed together are consistent with storm or current transport combining remains from more than one habitat.","why_no":"Mixed broken debris shows transport before burial rather than proving all items lived together in place."},{"code":"Bed 3","text":"A student sees a single worn shark tooth mixed inside Layer 2's jumbled shell debris and writes: 'This proves that shark ate only those bivalves.' Which critique is strongest?","clue":"Distinguish two remains being washed into the same burial layer from direct proof of a meal.","choices":["1 · Sharks never had hard teeth that could survive in coastal sediment","2 · Bivalve shells can never occur in the same rock bed as any fish tooth","3 · Co-burial in a transported layer does not prove predation; gut contents or bite marks are needed"],"ok_idx":2,"why_ok":"Currents can deposit unrelated teeth and shells in one layer; direct feeding evidence (such as gut contents or matching bite marks) is needed to prove a meal.","why_no":"Shark teeth fossilise frequently alongside shells, yet co-burial alone cannot prove one species ate the other."}],"wd2":[{"code":"Repair 1","text":"Repair this over-certain claim from the shell-bed bench: 'Finding sharp pointed teeth next to fossilised fish scales proves 100% that this predator ate only that exact fish species.'","clue":"Replace deterministic certainty with careful probabilistic language and name what extra evidence would strengthen the claim.","choices":["1 · The tooth shape is consistent with gripping prey, yet gut contents are needed to test exact meals","2 · Sharp pointed teeth give zero clues about whether an animal gripped prey or ground leaves","3 · Any two fossils found within ten metres prove one animal ate the other exclusively"],"ok_idx":0,"why_ok":"Tooth shape is consistent with gripping prey without naming one species eaten; identifiable gut contents or coprolites would strengthen a dietary claim.","why_no":"Teeth do provide useful dietary clues, yet co-burial does not prove an exclusive single-species diet.","fixed_line":"The tooth shape is consistent with gripping prey; it does not identify one species eaten without extra evidence such as gut contents."},{"code":"Repair 2","text":"Repair this habitat over-claim: 'Finding a land leaf beside a skeleton in river sandstone ALWAYS proves the animal lived permanently in dense forest.'","clue":"Separate the burial environment from the animal's usual living habitat.","choices":["1 · Sandstone can never preserve plant leaves alongside animal bones","2 · River currents can carry leaves and bones together, so burial layer and usual habitat may differ","3 · Rock layers give no information at all about ancient water or land settings"],"ok_idx":1,"why_ok":"Rivers and currents can transport leaves or carcasses before burial, so careful scientists distinguish burial environment from usual habitat.","why_no":"Sandstone frequently preserves both leaves and bones, and rock layers give real burial clues when transport is checked.","fixed_line":"Surrounding rock and plant fragments show the burial environment first; transport must be checked before assuming usual living habitat."},{"code":"Hinge","text":"What separates a disciplined scientific fossil inference from an over-interpretation?","clue":"Check how strong palaeontology links observable features, careful wording, and honest limitations.","choices":["1 · Using confident words like 'definitely' even when soft tissues are missing","2 · Treating every nearby shell or leaf in the same rock bed as proof of a meal","3 · Matching each hypothesis to an observable feature and stating what the bones alone cannot prove"],"ok_idx":2,"why_ok":"Linking every tentative hypothesis to an observable clue while noting burial context and missing soft tissues keeps conclusions disciplined.","why_no":"Over-certain wording or assuming co-burial proves diet turns inference into over-interpretation."}],"chkScans":[{"label":"Scan Option 1","svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Articulated fossil skeleton containing identifiable fish bones inside its ribcage\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · ARTICULATED SKELETON WITH RIBCAGE MASS<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect every detail against the source before voting 1, 2 or 3<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b4c7e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">OBSERVATION<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Articulated fossil skeleton<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">contains a dark mass with<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">identifiable fish bones<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">inside its ribcage.<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">DECISION<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Which conclusion matches<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">the strength of this<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"800\" fill=\"#16222d\">evidence without over-claiming?<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Weigh all three claims carefully against the exact ribcage evidence before voting 1, 2 or 3.<\/text><rect x=\"18\" y=\"256\" width=\"604\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#24478f\" stroke-width=\"1.8\"/><text x=\"320\" y=\"281\" font-size=\"10.4\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1b365d\">Inspecting Option 1: check every detail against the source before voting 1, 2 or 3.<\/text><\/g><\/svg>","note":"Inspecting Option 1: check every detail against the source before voting 1, 2 or 3."},{"label":"Scan Option 2","svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Articulated fossil skeleton containing identifiable fish bones inside its ribcage\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · ARTICULATED SKELETON WITH RIBCAGE MASS<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect every detail against the source before voting 1, 2 or 3<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b4c7e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">OBSERVATION<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Articulated fossil skeleton<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">contains a dark mass with<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">identifiable fish bones<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">inside its ribcage.<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">DECISION<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Which conclusion matches<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">the strength of this<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"800\" fill=\"#16222d\">evidence without over-claiming?<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Weigh all three claims carefully against the exact ribcage evidence before voting 1, 2 or 3.<\/text><rect x=\"18\" y=\"256\" width=\"604\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#24478f\" stroke-width=\"1.8\"/><text x=\"320\" y=\"281\" font-size=\"10.4\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1b365d\">Inspecting Option 2: check every detail against the source before voting 1, 2 or 3.<\/text><\/g><\/svg>","note":"Inspecting Option 2: check every detail against the source before voting 1, 2 or 3."},{"label":"Scan Option 3","svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Articulated fossil skeleton containing identifiable fish bones inside its ribcage\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">FRESH CHECK · ARTICULATED SKELETON WITH RIBCAGE MASS<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Inspect every detail against the source before voting 1, 2 or 3<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b4c7e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">OBSERVATION<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Articulated fossil skeleton<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">contains a dark mass with<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">identifiable fish bones<\/text><text x=\"30\" y=\"171\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">inside its ribcage.<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">DECISION<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Which conclusion matches<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">the strength of this<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"800\" fill=\"#16222d\">evidence without over-claiming?<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Weigh all three claims carefully against the exact ribcage evidence before voting 1, 2 or 3.<\/text><rect x=\"18\" y=\"256\" width=\"604\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#24478f\" stroke-width=\"1.8\"/><text x=\"320\" y=\"281\" font-size=\"10.4\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1b365d\">Inspecting Option 3: check every detail against the source before voting 1, 2 or 3.<\/text><\/g><\/svg>","note":"Inspecting Option 3: check every detail against the source before voting 1, 2 or 3."}],"deskRef":{"words":[["inference","A tentative, reasoned explanation backed directly by an observable fossil feature."],["burial environment","The setting where sediment covered remains (distinct from usual habitat if transported)."],["gut contents","Identifiable preserved food inside a ribcage that directly strengthens a diet claim."],["scientific limit","What cannot be proved from these bare bones alone without extra evidence."]],"sources":["Alpha · Narrow jaw, pointed teeth, four paddle-like limbs. Grey clay with sea shells. Beta · Broad flat ridged teeth, strong upright legs and curved claws. Sandstone with bits of fern and cone-bearing trees. No skin or stomach contents recorded."],"analogy":"Like investigating muddy footprints by a doorstep: stride spacing suggests running, while inventing the runner's jacket colour or motive goes beyond the evidence.","prompt_ladder":["Did every Alpha and Beta row link a raw feature to a tentative explanation ('consistent with') AND a limitation?","Did you distinguish burial environment from usual living habitat on Beta's sandstone/plant fragments?","Did Box 3 state TWO bare-bone limits and ONE extra piece of evidence to test diet?"],"kit":["Raw Field Files Alpha & Beta","Blank 3-column comparison sheet (feature / possible explanation / limitation)"],"safety":"Standard classroom palaeontology; desk files and pen only.","timing":"0-5m Arrive · 5-8m Starter · 8-13m I do · 13-17m We do 1 · 17-20m We do 2 · 20-33m My task · 33-36m Check · 36-40m Exit"},"nextStep":{"feedback":[{"label":"Replace certainty with disciplined tentative phrasing","look":"Writes 'sharp teeth prove Alpha ate only fish' or 'pillar legs prove dense forest'.","next":"Use 'consistent with gripping prey' and note what extra evidence (such as identifiable gut contents) would test exact meals.","edit":"Soften deterministic verbs in Column 2 and add a limitation in Column 3.","fresh":"Why does tooth shape not identify one single prey species?","expected":"Similar tooth shapes can grip several types of prey; direct gut contents or coprolites are needed for specific meals."},{"label":"Separate burial environment from usual habitat","look":"Assumes Beta's fern/conifer fragments automatically prove where Beta always lived.","next":"State that cross-bedded sandstone with plant fragments shows the burial environment first, as currents can wash plant debris and bones together.","edit":"Add a transport/burial-layer limitation to your Beta row.","fresh":"How can two fossils end up in the same sandstone bed without living in the same spot?","expected":"River currents or storms can transport leaves or bones before burying them together."},{"label":"Give TWO bare-bone limits AND an extra diet clue","look":"Lists only one limit or skips extra strengthening evidence.","next":"Name two traits unproven from these bare bones alone (scale colour pattern, vocal call) plus identifiable gut contents or coprolites.","edit":"Complete Box 3 with two qualified limits and one extra-evidence test.","fresh":"Why keep the qualification 'from these bare bones alone'?","expected":"Some exceptional fossils elsewhere preserve soft impressions or pigments, even though bare skeletons do not."},{"label":"Go deeper · rival hypotheses for claws","look":"Both rows tentative, feature-led, and balanced with limits.","next":"Write two rival hypotheses for Beta's curved claws and explain why bones alone cannot pick one.","edit":"Add two short sentences beneath Box 3.","fresh":"Name two plausible roles for curved claws on a land animal.","expected":"Foraging/pulling vegetation, digging, traction, or defence."}],"plus":{"before":"Draft A (Trackway & Cone): 'Big prints prove a red meat-eater chased prey through a pine forest.'","after":"Draft B (Trackway & Cone): 'Wider stride spacing in Section 2 is consistent with faster movement, while rippled mudstone indicates a shallow mudflat burial surface. A single broken conifer cone could have washed downstream, and bare tracks alone cannot establish colour, diet, or motive.'","question":"Name three upgrades in Draft B over Draft A.","expected":"1. Uses tentative phrasing ('consistent with') anchored to stride spacing; 2. Separates mudflat burial surface from a possibly washed-in cone; 3. Removes unproven colour, diet, and motive claims."}}}</script><script id="newData" type="application/json">{"e":{"wonder":"A small skull rests among fish bones. A sign says the animal ate fish. Is being near fish enough?","move":"Draw a ring round the skull. Point to the clue outside it.","reveal":"The animal may have eaten fish. The bones might also have washed there.","twist":"Now fish scales are found in its preserved stomach. Does that prove it ate only fish?","key":"The scales support a fish meal. One meal cannot tell us its whole diet.","cue":"Draw two boxes for inside the body and beside the body. Move the fish clue between them, then remove the boxes.","proof":"Look for a feature, possible meaning and limit for each animal, two unknowns and a useful extra food clue.","tick1":"I used clues from both animals and their rock layers.","tick2":"I gave two limits and a way to test a food idea.","deepen":"Cover the rock clues. Which of your ideas still has support from the bones alone?"},"pages":["<div class=\"pg r0 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>Reading Fossil Evidence and Its Limits<\/h1><p class=\"lead\"><b>Goal<\/b>  Draw disciplined, evidence-backed inferences from fossil features and rock layers while stating clear limitations and what extra evidence would strengthen a claim.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1. Broad, flat, ridged fossil teeth are most consistent with an animal that (gripped fast slippery fish / ground tough plant material).<\/p><p class=\"\">2. Companion marine shells inside the same fine clay bed directly show the (ancient burial environment / exact skin colour of the skeleton).<\/p><p class=\"\">3. Which TWO features usually cannot be proved from these bare bones alone? (scale colour and vocal call / scale colour and jaw length / jaw length and limb length).<\/p><p class=\"cue\">Why does stating both a limitation and what extra evidence is needed make a palaeontologist&#x27;s report stronger?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">Odd one out: Which claim about this bare fossil skeleton is NOT supported by any preserved feature?<\/p><p class=\"options\">A · Claim A — conical pointed teeth consistent with gripping prey.   /   B · Claim B — paddle-like limb bones consistent with swimming propulsion.   /   C · Claim C — dark coastal skin mottling and soft dusk calls.<\/p><p class=\"cue\">Check which claims point to a preserved bone or tooth feature, and which describes unpreserved skin and sound, then pick A, B, or C.<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">Examining a separate fossil shell bed (NOT Alpha or Beta): Layer 1 holds paired, unbroken bivalve shells still standing upright in fine dark mudstone. Which transport explanation fits Layer 1 best?<\/p><p class=\"options\">1 · Calm burial close to where the bivalves lived with minimal transport    /    2 · Violent rockfall tumbling shells for kilometres down a mountain river    /    3 · Wind blowing empty shells across a dry inland desert dune<\/p><p class=\"\">Directly above Layer 1, Layer 2 holds a jumbled pile of chipped, broken shell fragments mixed with coarse pebbles and a few worn terrestrial twigs. What is the safest inference for Layer 2?<\/p><p class=\"options\">1 · The twigs prove bivalves climbed trees beside dry forest cliffs    /    2 · Currents or storms likely transported and mixed remains from different places    /    3 · Every fragment must have lived peacefully on that exact spot without moving<\/p><p class=\"\">A student sees a single worn shark tooth mixed inside Layer 2&#x27;s jumbled shell debris and writes: &#x27;This proves that shark ate only those bivalves.&#x27; Which critique is strongest?<\/p><p class=\"options\">1 · Sharks never had hard teeth that could survive in coastal sediment    /    2 · Bivalve shells can never occur in the same rock bed as any fish tooth    /    3 · Co-burial in a transported layer does not prove predation; gut contents or bite marks are needed<\/p><\/div><div class=\"slab\"><h2>Source<\/h2><p class=\"source\">Alpha · Narrow jaw, pointed teeth, four paddle-like limbs. Grey clay with sea shells. Beta · Broad flat ridged teeth, strong upright legs and curved claws. Sandstone with bits of fern and cone-bearing trees. No skin or stomach contents recorded.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r0 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>Reading Fossil Evidence and Its Limits<\/h1><p class=\"lead\"><b>Goal<\/b>  Draw disciplined, evidence-backed inferences from fossil features and rock layers while stating clear limitations and what extra evidence would strengthen a claim.<\/p><div class=\"slab\"><h2>1   Start from the record<\/h2><p class=\"\">Give a clue and a possible idea for Alpha’s food and movement. What does its rock tell us?<\/p><p class=\"cue\">A curved beak might tear food. Its shape alone cannot name the meal.<\/p><\/div><div class=\"stripe\"><h2>2   Use the evidence<\/h2><p class=\"\">Do the same for Beta. Show one limit for each animal.<\/p><p class=\"cue\">The ___ may have helped it ___. The layer shows ___.<\/p><\/div><div class=\"stripe\"><h2>3   Complete the task<\/h2><p class=\"\">Name two things bare bones cannot tell us. Add a clue to test one food idea.<\/p><p class=\"cue\">Check one detail against the original record.<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>table<\/p><p><i class=\"flag\"><\/i>short paragraph<\/p><p><i class=\"flag\"><\/i>bullet brief<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I used clues from both animals and their rock layers.<\/p><p><i class=\"flag\"><\/i>I gave two limits and a way to test a food idea.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   Unseen Specimen (Specimen Gamma): A fossilised skeleton shows lightweight hollow bones, elongated wing-like forelimbs, and small curved claws in fine siltstone beside freshwater reed fragments. (1) State a supported movement hypothesis (allowing flight or gliding) and a careful note on the siltstone/reed burial environment citing exact clues; (2) State ONE feature these bare bones alone cannot establish and ONE extra clue that could test diet.<\/p><p class=\"\">B   Why is &#x27;freshwater reed fragments in siltstone&#x27; evidence of the burial environment first rather than automatic proof of every habitat Gamma visited?<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r1 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>Reading Fossil Evidence and Its Limits<\/h1><p class=\"lead\"><b>Goal<\/b>  Draw disciplined, evidence-backed inferences from fossil features and rock layers while stating clear limitations and what extra evidence would strengthen a claim.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1.  What can the shape of fossilised teeth suggest about an ancient animal&#x27;s diet, and what can it not prove alone?<\/p><p class=\"\">2.  How can fossil limbs and enclosing rock layers suggest movement or burial environment?<\/p><p class=\"\">3.  Name two features of an extinct animal that these bare fossilised bones alone usually cannot prove.<\/p><p class=\"cue\">Why does stating both a limitation and what extra evidence is needed make a palaeontologist&#x27;s report stronger?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">Odd one out: Which claim about this bare fossil skeleton is NOT supported by any preserved feature?<\/p><p class=\"options\">A · Claim A — conical pointed teeth consistent with gripping prey.   /   B · Claim B — paddle-like limb bones consistent with swimming propulsion.   /   C · Claim C — dark coastal skin mottling and soft dusk calls.<\/p><p class=\"cue\">Underline what is actually preserved beside each claim, then choose A, B, or C and state why the odd one out fails.<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">Examining a separate fossil shell bed (NOT Alpha or Beta): Layer 1 holds paired, unbroken bivalve shells still standing upright in fine dark mudstone. Which transport explanation fits Layer 1 best?<\/p><p class=\"options\">1 · Calm burial close to where the bivalves lived with minimal transport    /    2 · Violent rockfall tumbling shells for kilometres down a mountain river    /    3 · Wind blowing empty shells across a dry inland desert dune<\/p><p class=\"\">Directly above Layer 1, Layer 2 holds a jumbled pile of chipped, broken shell fragments mixed with coarse pebbles and a few worn terrestrial twigs. What is the safest inference for Layer 2?<\/p><p class=\"options\">1 · The twigs prove bivalves climbed trees beside dry forest cliffs    /    2 · Currents or storms likely transported and mixed remains from different places    /    3 · Every fragment must have lived peacefully on that exact spot without moving<\/p><p class=\"\">A student sees a single worn shark tooth mixed inside Layer 2&#x27;s jumbled shell debris and writes: &#x27;This proves that shark ate only those bivalves.&#x27; Which critique is strongest?<\/p><p class=\"options\">1 · Sharks never had hard teeth that could survive in coastal sediment    /    2 · Bivalve shells can never occur in the same rock bed as any fish tooth    /    3 · Co-burial in a transported layer does not prove predation; gut contents or bite marks are needed<\/p><\/div><div class=\"slab\"><h2>Source<\/h2><p class=\"source\">Alpha · Narrow jaw, pointed teeth, four paddle-like limbs. Grey clay with sea shells. Beta · Broad flat ridged teeth, strong upright legs and curved claws. Sandstone with bits of fern and cone-bearing trees. No skin or stomach contents recorded.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r1 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>Reading Fossil Evidence and Its Limits<\/h1><p class=\"lead\"><b>Goal<\/b>  Draw disciplined, evidence-backed inferences from fossil features and rock layers while stating clear limitations and what extra evidence would strengthen a claim.<\/p><div class=\"slab\"><h2>1   Start from the record<\/h2><p class=\"\">Give a clue and a possible idea for Alpha’s food and movement. What does its rock tell us?<\/p><p class=\"cue\">Which part of the source matters here?<\/p><\/div><div class=\"stripe\"><h2>2   Use the evidence<\/h2><p class=\"\">Do the same for Beta. Show one limit for each animal.<\/p><p class=\"cue\">Which detail supports your idea?<\/p><\/div><div class=\"stripe\"><h2>3   Complete the task<\/h2><p class=\"\">Name two things bare bones cannot tell us. Add a clue to test one food idea.<\/p><p class=\"cue\">What should you check before you finish?<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>table<\/p><p><i class=\"flag\"><\/i>short paragraph<\/p><p><i class=\"flag\"><\/i>bullet brief<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I used clues from both animals and their rock layers.<\/p><p><i class=\"flag\"><\/i>I gave two limits and a way to test a food idea.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   Unseen Specimen (Specimen Gamma): A fossilised skeleton shows lightweight hollow bones, elongated wing-like forelimbs, and small curved claws in fine siltstone beside freshwater reed fragments. (1) State a supported movement hypothesis (allowing flight or gliding) and a careful note on the siltstone/reed burial environment citing exact clues; (2) State ONE feature these bare bones alone cannot establish and ONE extra clue that could test diet.<\/p><p class=\"\">B   Why is &#x27;freshwater reed fragments in siltstone&#x27; evidence of the burial environment first rather than automatic proof of every habitat Gamma visited?<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r2 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>Reading Fossil Evidence and Its Limits<\/h1><p class=\"lead\"><b>Goal<\/b>  Draw disciplined, evidence-backed inferences from fossil features and rock layers while stating clear limitations and what extra evidence would strengthen a claim.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1.  What can the shape of fossilised teeth suggest about an ancient animal&#x27;s diet, and what can it not prove alone?<\/p><p class=\"\">2.  How can fossil limbs and enclosing rock layers suggest movement or burial environment?<\/p><p class=\"\">3.  Name two features of an extinct animal that these bare fossilised bones alone usually cannot prove.<\/p><p class=\"cue\">Why does stating both a limitation and what extra evidence is needed make a palaeontologist&#x27;s report stronger?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">Odd one out: Which claim about this bare fossil skeleton is NOT supported by any preserved feature?<\/p><p class=\"options\">A · Claim A — conical pointed teeth consistent with gripping prey.   /   B · Claim B — paddle-like limb bones consistent with swimming propulsion.   /   C · Claim C — dark coastal skin mottling and soft dusk calls.<\/p><p class=\"cue\">Identify the unsupported claim and explain why tentative wording (&#x27;consistent with&#x27;) matters even on the two supported claims.<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">Examining a separate fossil shell bed (NOT Alpha or Beta): Layer 1 holds paired, unbroken bivalve shells still standing upright in fine dark mudstone. Which transport explanation fits Layer 1 best?<\/p><p class=\"options\">1 · Calm burial close to where the bivalves lived with minimal transport    /    2 · Violent rockfall tumbling shells for kilometres down a mountain river    /    3 · Wind blowing empty shells across a dry inland desert dune<\/p><p class=\"\">Directly above Layer 1, Layer 2 holds a jumbled pile of chipped, broken shell fragments mixed with coarse pebbles and a few worn terrestrial twigs. What is the safest inference for Layer 2?<\/p><p class=\"options\">1 · The twigs prove bivalves climbed trees beside dry forest cliffs    /    2 · Currents or storms likely transported and mixed remains from different places    /    3 · Every fragment must have lived peacefully on that exact spot without moving<\/p><p class=\"\">A student sees a single worn shark tooth mixed inside Layer 2&#x27;s jumbled shell debris and writes: &#x27;This proves that shark ate only those bivalves.&#x27; Which critique is strongest?<\/p><p class=\"options\">1 · Sharks never had hard teeth that could survive in coastal sediment    /    2 · Bivalve shells can never occur in the same rock bed as any fish tooth    /    3 · Co-burial in a transported layer does not prove predation; gut contents or bite marks are needed<\/p><\/div><div class=\"slab\"><h2>Source<\/h2><p class=\"source\">Alpha · Narrow jaw, pointed teeth, four paddle-like limbs. Grey clay with sea shells. Beta · Broad flat ridged teeth, strong upright legs and curved claws. Sandstone with bits of fern and cone-bearing trees. No skin or stomach contents recorded.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r2 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>Reading Fossil Evidence and Its Limits<\/h1><p class=\"lead\"><b>Goal<\/b>  Draw disciplined, evidence-backed inferences from fossil features and rock layers while stating clear limitations and what extra evidence would strengthen a claim.<\/p><div class=\"slab\"><h2>1   Start from the record<\/h2><p class=\"\">Give a clue and a possible idea for Alpha’s food and movement. What does its rock tell us?<\/p><\/div><div class=\"stripe\"><h2>2   Use the evidence<\/h2><p class=\"\">Do the same for Beta. Show one limit for each animal.<\/p><\/div><div class=\"stripe\"><h2>3   Complete the task<\/h2><p class=\"\">Name two things bare bones cannot tell us. Add a clue to test one food idea.<\/p><\/div><div class=\"box\"><h2>Take it further<\/h2><p class=\"\">Cover the rock clues. Which of your ideas still has support from the bones alone?<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>table<\/p><p><i class=\"flag\"><\/i>short paragraph<\/p><p><i class=\"flag\"><\/i>bullet brief<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I used clues from both animals and their rock layers.<\/p><p><i class=\"flag\"><\/i>I gave two limits and a way to test a food idea.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   Unseen Specimen (Specimen Gamma): A fossilised skeleton shows lightweight hollow bones, elongated wing-like forelimbs, and small curved claws in fine siltstone beside freshwater reed fragments. (1) State a supported movement hypothesis (allowing flight or gliding) and a careful note on the siltstone/reed burial environment citing exact clues; (2) State ONE feature these bare bones alone cannot establish and ONE extra clue that could test diet.<\/p><p class=\"\">B   Why is &#x27;freshwater reed fragments in siltstone&#x27; evidence of the burial environment first rather than automatic proof of every habitat Gamma visited?<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r3 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>One step at a time<span class=\"side\">Date  __________________<\/span><\/div><h1>Reading Fossil Evidence and Its Limits<\/h1><p class=\"lead\"><b>Goal<\/b>  Draw disciplined, evidence-backed inferences from fossil features and rock layers while stating clear limitations and what extra evidence would strengthen a claim.<\/p><div class=\"slab\"><h2>1   Watch<\/h2><p class=\"\">A long tail could help balance. A tail alone cannot prove how fast an animal ran.<\/p><\/div><div class=\"stripe\"><h2>2   Together<\/h2><p class=\"\">A deep claw could help with digging. What other job might it do?<\/p><\/div><div class=\"stripe\"><h2>3   Your turn<\/h2><p class=\"\">A fossil has broad feet and lies in dried mud. Give a possible use for those feet.<\/p><\/div><div class=\"box\"><h2>Build on your first try<\/h2><p class=\"\">1.  Point to the feature that supports your idea.<\/p><p class=\"\">2.  Did the animal always live in mud? Say what the mud can tell us.<\/p><p class=\"\">3.  Use the same care for both skeletons. Add two limits and a clue to test diet.<\/p><\/div><div class=\"slab\"><h2>Back to your task<\/h2><p class=\"\">Give a clue and a possible idea for Alpha’s food and movement. What does its rock tell us?<\/p><p class=\"cue\">Keep your first try. Show the next step on the card your teacher gave you.<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I used clues from both animals and their rock layers.<\/p><p><i class=\"flag\"><\/i>I gave two limits and a way to test a food idea.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Use alongside your main card   •   Single side<\/strong><\/div><\/div>"],"sensitive":"","subjectCodes":["Science","Reading Fossil Evidence and Its Limits"],"plan":"Student adaptations • SCI_BUILD_S1_W02_P2\nCheck the current target and last evidence privately. Barrier observed: ______\nDraw two boxes for inside the body and beside the body. Move the fish clue between them, then remove the boxes.\nEvidence: Look for a feature, possible meaning and limit for each animal, two unknowns and a useful extra food clue.\nRecord book/folder or evidence reference, independent action, exact support and one next step. After the pupil responds, log action taken and check again.","css":"@page {size:A4 portrait;margin:0}\n*{box-sizing:border-box}\nbody{margin:0;background:#e0e7ec;font-family:Arial,\"Liberation Sans\",sans-serif;color:#172f43;print-color-adjust:exact;-webkit-print-color-adjust:exact}\n.pg{width:210mm;height:296.5mm;background:var(--paper,#fff);padding:10mm 12mm 10mm;position:relative;break-after:page;margin:0 auto 10px;font-size:18px;line-height:1.26;overflow-wrap:anywhere;--accent:#10639a}\n.pg:last-child{break-after:auto}.pg.r1{--accent:#a44c09}.pg.r2{--accent:#714591}.pg.r3{--accent:#106a58}\n.band{display:flex;gap:14px;align-items:center;border-bottom:3px solid var(--accent);padding-bottom:10px;font-size:14px;font-weight:700;letter-spacing:.09em;color:var(--accent);text-transform:uppercase}\n.band .side{margin-left:auto;color:#456075;font-size:13px}\n.mark{display:inline-block;width:21px;height:21px;background:var(--accent);flex-shrink:0}.r0 .mark{border-radius:50%}.r2 .mark{clip-path:polygon(33% 0%,67% 0%,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}.r3 .mark{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0% 50%)}\nh1,h2,p{margin:0}h1{font-size:1.46em;line-height:1.12;letter-spacing:-.026em;margin:.42em 0 .22em}h2{font-size:1.07em;color:var(--accent);margin-bottom:.26em}\np+p{margin-top:.28em}.lead{font-size:1.02em;color:#214b62}.lead b,.cap{color:var(--accent)}\n.cap{font-size:.8em;font-weight:bold;letter-spacing:.07em;text-transform:uppercase}.stripe,.slab,.box{margin-top:.7em;padding:.62em .75em;border-radius:7px;break-inside:avoid}\n.slab{border-left:4px solid var(--accent);background:rgba(15,94,119,.055);border-radius:0 8px 8px 0}\n.stripe{border:1px solid #c2d1da}.box{padding-left:0;padding-right:0;border-top:1px solid #b6c8d2;border-radius:0}\n.source{font-size:.96em;white-space:pre-line}.cue{color:#36546c;font-size:.95em}.options{font-size:.93em;line-height:1.22;color:#334e63}\n.split{display:grid;grid-template-columns:1fr 1fr;gap:.9em}.flag{display:inline-block;border:1.4px solid #465e70;width:.88em;height:.88em;vertical-align:baseline;margin-right:.45em;background:#fff}\n.ft{position:absolute;bottom:8mm;left:12mm;right:12mm;display:flex;justify-content:space-between;border-top:1px solid #a8bfc9;padding-top:7px;color:#48657a;font-size:13px}\n.ref{text-align:center;margin-top:.55em;break-inside:avoid}.ref svg{max-width:100%;width:100%;max-height:278px;height:auto;display:block;margin:0 auto}\n.alt .ref svg{max-height:235px}.compact .slab,.compact .stripe,.compact .box{padding-top:.34em;padding-bottom:.34em;margin-top:.38em}.compact h1{font-size:1.23em}.compact .ref svg{max-height:190px}\n.flow .pg{height:auto;min-height:0;margin:0;break-before:page;padding:12mm;font-size:22px!important}.flow .ft{position:static;margin-top:1em}.flow .ref svg{max-height:none}\n.big .pg{font-size:25px!important}.mono .pg *{color:#142936!important}.mono .slab{background:none}.mono .mark {background:#142936}.flow h1,.flow h2{break-after:avoid}.flow .box,.flow .slab,.flow .stripe{break-inside:auto}.flow .pg p{break-inside:avoid}\n@media print{body{background:white}.pg{margin:0}}\n"}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"SCI_BUILD_S1_W02_P2","title":"Reading Fossil Evidence and Its Limits","world":"Palaeontology Evidence Bench","subject":"Science","pathway":"BASE","slot":"Date: ____ · Next","lo":"Draw disciplined, evidence-backed inferences from fossil features and rock layers while stating clear limitations and what extra evidence would strengthen a claim.","sc":["I can use clues from both animals and their rock layers.","I can give two limits and a way to test a food idea."],"rule":"Read the source → Use the evidence → Check your work","ruleActive":{"0":[0],"1":[0,2],"2":[0,1,2,3,4],"3":[1,2],"4":[1,2,4],"5":[0,1,2,3,4],"6":[4],"7":[2,4]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Ancient trackway stride length observation to inference card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 1 · WORKED CASE (TRACKWAY STRIDES)<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Tie each hypothesis to an exact observation and note its limit<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b4c7e\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">OBSERVATION<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Rippled siltstone trackway:<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Section 1 stride = 0.6 m.<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Section 2 stride = 1.5 m.<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">INFERENCE &amp; LIMIT<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Consistent with speeding up.<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Does NOT prove exact species<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">or WHY the animal sped up.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Worked trackway keeps Specimens Alpha &amp; Beta completely unseen for My task.<\/text><\/g><\/svg>","title":"1 · Trackway Chain","caption":"Inputs only: trackway stride spacing changing from 0.6 m to 1.5 m (use Show working).","rsteps":[0,1]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Burial environment versus usual habitat caution card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 2 · BURIAL LAYER vs LIVING HABITAT<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Nearby remains can be transported together before burial<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#243b55\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#243b55\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">BURIAL CLUE<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Rippled mud cracks show<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">a shallow wet mudflat<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">where sediment buried prints.<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b4c7e\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">HABITAT CAUTION<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Broken conifer cone may<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">have washed downstream;<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">check transport clues first.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Associated fossils can move before burial — state hypotheses carefully.<\/text><\/g><\/svg>","title":"2 · Burial vs Habitat","caption":"Inputs only: rippled mudflat prints beside a washed-in conifer cone (use Show working).","rsteps":[2]},{"svg":"<svg viewBox=\"0 0 640 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Scientific limits and strengthening fossil evidence card\"><rect width=\"640\" height=\"310\" fill=\"#f7f5ef\"/><g font-family=\"Segoe UI,Arial,sans-serif\"><rect x=\"20\" y=\"12\" width=\"600\" height=\"40\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"34\" y=\"29\" font-size=\"11.2\" font-weight=\"850\" fill=\"#f4d892\">STEP 3 · LIMITS &amp; EXTRA EVIDENCE<\/text><text x=\"34\" y=\"45\" font-size=\"10.0\" font-weight=\"700\" fill=\"#ffffff\">Qualify claims carefully and name evidence that could test them<\/text><rect x=\"20\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#8c5812\" stroke-width=\"2\"/><rect x=\"20\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#8c5812\"/><text x=\"167\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">UNPROVEN HERE<\/text><text x=\"30\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">From bare tracks/bones alone:<\/text><text x=\"30\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">scale colour/pattern and<\/text><text x=\"30\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">vocal calls stay uncertain.<\/text><rect x=\"326\" y=\"62\" width=\"294\" height=\"184\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2b4c7e\" stroke-width=\"2\"/><rect x=\"326\" y=\"62\" width=\"294\" height=\"26\" rx=\"10\" fill=\"#2b4c7e\"/><text x=\"473\" y=\"79\" font-size=\"10.0\" font-weight=\"850\" text-anchor=\"middle\" fill=\"#ffffff\">EXTRA EVIDENCE<\/text><text x=\"336\" y=\"108\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">Gut contents, coprolites, or<\/text><text x=\"336\" y=\"129\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">bite marks strengthen a<\/text><text x=\"336\" y=\"150\" font-size=\"9.5\" font-weight=\"700\" fill=\"#16222d\">diet hypothesis directly.<\/text><rect x=\"20\" y=\"256\" width=\"600\" height=\"42\" rx=\"8\" fill=\"#eef4f9\" stroke=\"#9fb4cc\" stroke-width=\"1.4\"/><text x=\"320\" y=\"281\" font-size=\"10.0\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#243b55\">Disciplined science states both what clues suggest and where proof stops.<\/text><\/g><\/svg>","title":"3 · Limits & Tests","caption":"Inputs only: separating supported inferences from extra evidence needed (use Show working).","rsteps":[3]},{"svg":"<svg viewBox=\"0 0 984 228\" role=\"img\" aria-label=\"Worked example · The three moves\"><rect width=\"100%\" height=\"100%\" fill=\"#f4f8fa\"/><path d=\"M0 0H984V55H0Z\" fill=\"#123b4d\"/><text x=\"492\" y=\"37\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"27\" font-weight=\"700\" fill=\"#ffffff\">Worked example · The three moves<\/text><rect x=\"16\" y=\"70\" width=\"306\" height=\"143\" rx=\"13\" fill=\"#ffffff\" stroke=\"#aac7ca\" stroke-width=\"1.4\"/><text x=\"169\" y=\"99\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0a675d\">1<\/text><text x=\"169\" y=\"145\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">Trackway Chain<\/text><rect x=\"338\" y=\"70\" width=\"306\" height=\"143\" rx=\"13\" fill=\"#ffffff\" stroke=\"#aac7ca\" stroke-width=\"1.4\"/><text x=\"491\" y=\"99\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0a675d\">2<\/text><text x=\"491\" y=\"145\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">Burial vs Habitat<\/text><rect x=\"660\" y=\"70\" width=\"306\" height=\"143\" rx=\"13\" fill=\"#ffffff\" stroke=\"#aac7ca\" stroke-width=\"1.4\"/><text x=\"813\" y=\"99\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"700\" fill=\"#0a675d\">3<\/text><text x=\"813\" y=\"145\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"400\" fill=\"#163445\">Limits &amp; Tests<\/text><\/svg>","title":"Applying the method","caption":"Follow the three moves in order. Watch how I check the result.","rsteps":[0,1,2,3]}],"deskRef":{"words":[["inference","A tentative, reasoned explanation backed directly by an observable fossil feature."],["burial environment","The setting where sediment covered remains (distinct from usual habitat if transported)."],["gut contents","Identifiable preserved food inside a ribcage that directly strengthens a diet claim."],["scientific limit","What cannot be proved from these bare bones alone without extra evidence."]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"Like investigating muddy footprints by a doorstep: stride spacing suggests running, while inventing the runner's jacket colour or motive goes beyond the evidence."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["Start from the record","Use the evidence","Complete the task"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -958,7 +815,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1024,48 +881,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all (4 min)' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1095,39 +910,11 @@ document.addEventListener('click', e => {
   }
 });
 
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
-
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -1154,80 +941,11 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
 });
 
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
-});
-
-// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD, TEACHER PLAYBOOK) ----
+// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
 const modal = $('aaaModal'), mTitle = $('aaaModalTitle'), mBody = $('aaaModalBody');
 $('aaaModalClose').addEventListener('click', () => modal.close());
 function openModal(title, htmlStr){
@@ -1295,96 +1013,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Make ONE edit on the same page in your usual way.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all (4 min)';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1397,71 +1083,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function(){
-  const mapCode = {"Bed 1": "1", "Bed 2": "2", "Bed 3": "3"};
-  const stampText = {"Bed 1": "✓ CALM IN-PLACE", "Bed 2": "✓ TRANSPORTED", "Bed 3": "✓ CO-BURIAL ONLY"};
-  const stampCol = {"Bed 1": "#2b4c7e", "Bed 2": "#243b55", "Bed 3": "#8c5812"};
-  const fillBg = {"Bed 1": "#eaf0f8", "Bed 2": "#e8eef5", "Bed 3": "#fdf4e6"};
-  window.__aaaOnWeDoSolve = function(g, idx, optIdx, item){
-    if (g === 'wd1'){
-      const k = mapCode[item.code];
-      const st = document.getElementById('sc3-st-' + k);
-      const bx = document.getElementById('sc3-box-' + k);
-      if (st){ st.textContent = stampText[item.code]; st.setAttribute('fill', stampCol[item.code]); }
-      if (bx){ bx.setAttribute('fill', fillBg[item.code]); bx.setAttribute('stroke', stampCol[item.code]); }
-    }
-    if (g === 'wd2'){
-      const r = document.getElementById('sc3-rep-' + idx);
-      const t = document.getElementById('sc3-rep-txt-' + idx);
-      if (r){ r.setAttribute('fill', '#e6f5ed'); r.setAttribute('stroke', '#1b6e49'); }
-      if (t && item.fixed_line){ t.textContent = '✓ ' + item.fixed_line; t.setAttribute('fill', '#135236'); }
-      else if (t && idx === 2){ t.textContent = "✓ Match tentative hypotheses to exact features, separate burial layer from usual habitat, and state bare-bone limits."; t.setAttribute('fill', '#135236'); }
-    }
-  };
-  window.__aaaOnFix = function(g, idx, item){
-    if (g === 'wd2'){
-      const r = document.getElementById('sc3-rep-' + idx);
-      const t = document.getElementById('sc3-rep-txt-' + idx);
-      if (r){ r.setAttribute('fill', '#e6f5ed'); r.setAttribute('stroke', '#1b6e49'); }
-      if (t && item.fixed_line){ t.textContent = '✓ ' + item.fixed_line; t.setAttribute('fill', '#135236'); }
-    }
-  };
-  window.__aaaOnReset = function(){
-    ["1", "2", "3"].forEach(k => {
-      const st = document.getElementById('sc3-st-' + k);
-      const bx = document.getElementById('sc3-box-' + k);
-      if (st){ st.textContent = 'Pending check…'; st.setAttribute('fill', '#485866'); }
-      if (bx){ bx.setAttribute('fill', '#ffffff'); bx.setAttribute('stroke', '#8a96a3'); }
-    });
-    const orig = [["#fdeceb", "#a5352e", "Flaw 1: 'Sharp teeth next to fish scales prove it ate only that exact species.'"], ["#fef4e2", "#8c5812", "Flaw 2: 'A land leaf beside bones always proves permanent forest habitat.'"], ["#eaf0f8", "#2b4c7e", "Hinge: What separates a disciplined fossil inference from over-interpretation?"]];
-    orig.forEach((o, i) => {
-      const r = document.getElementById('sc3-rep-' + i);
-      const t = document.getElementById('sc3-rep-txt-' + i);
-      if (r){ r.setAttribute('fill', o[0]); r.setAttribute('stroke', o[1]); }
-      if (t){ t.textContent = o[2]; t.setAttribute('fill', '#16222d'); }
-    });
-  };
-})();
-</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1496,7 +1121,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1612,88 +1237,5 @@ setInterval(pace, 15000);
 
 stageChanged();
 window.addEventListener('load', function(){ later(); });
-})();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-const D=JSON.parse(Q('newData').textContent),e=D.e, cfg=JSON.parse(Q('aaa-cfg').textContent);
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-const priv=Q('privateTools'),area=Q('privContent');
-function esc(s){let d=document.createElement('div');d.textContent=s;return d.innerHTML}
-function openTools(mode){
- if(!priv.open)priv.showModal();
- area.innerHTML='<h2>Staff preparation</h2><p>Pause the projection or use a private display before opening this panel.</p><button class="newbtn primary" id="continuePrivate">Continue privately</button>';
- Q('continuePrivate').onclick=()=>mode==='print'?printConfig():guide();
-}
-function guide(){
- area.innerHTML='<h2>'+esc(cfg.title)+'</h2><p>Use the current plan and a private first response. Allocate one card and tick one valid response format. Keep the outcome the same.</p><p>● Core · model and frame &nbsp; ■ Extend · a cue &nbsp; ✚ Challenge · independent first try. The green hexagon links a short model and practice back to the task.</p><p><strong>On a missed check</strong> '+esc(e.cue)+'</p><p><strong>Look for</strong> '+esc(e.proof)+'</p><p>'+esc(e.warning||'')+'</p><p>'+esc(D.sensitive)+'</p><h3>Weekly plan · adapt before using</h3><textarea id="planCopy" readonly></textarea><p>Use the two-page staff sheet for the answers, recording space and next check. Do not project the record.</p><button type="button" id="markPlan" class="newbtn primary">Select plan text</button>';
- Q('planCopy').value=D.plan;
- Q('markPlan').onclick=()=>{Q('planCopy').select();Q('planCopy').focus()};
-}
-function printConfig(){
- area.innerHTML='<h2>Print one assigned card</h2><label>Card <select id="copyRoute"><option value="">Select a marker</option><option value="0">● Blue circle · Core / Supported</option><option value="1">■ Orange square · Extend / Guided</option><option value="2">✚ Purple plus · Challenge / Independent</option><option value="3">⬡ Green hexagon · Short sequence</option></select></label><label>Paper <select id="paperTone"><option value="#fff">White</option><option value="#e8f4fe">Blue</option><option value="#ffeef3">Pink</option><option value="#fff6d9">Cream</option><option value="#edf6eb">Sage</option></select></label><label><input type="checkbox" id="lgPrint"> Larger print · may use extra pages</label><label><input type="checkbox" id="simplePrint"> High contrast</label><label><input type="checkbox" id="showSteps"> Add a visual reminder strip</label><label><input type="checkbox" id="litePrint"> Extra time or fewer questions · one recall and the lead-in</label><p>All three steps and both Exit prompts stay. Cover the Exit until needed. For a standard pair print double-sided, long edge. Enable background graphics for tints.</p><p role="status" id="pMsg"></p><button id="printView" class="newbtn primary">Preview</button>';
- const choose=Q('copyRoute'), msg=Q('pMsg');
- Q('printView').onclick=()=>{
- if(choose.value===''){msg.textContent='Assign a marker first.';return}
- const route=+choose.value, big=Q('lgPrint').checked, simple=Q('simplePrint').checked, few=Q('litePrint').checked, steps=Q('showSteps').checked, paper=Q('paperTone').value;
- let tpl=document.createElement('template');
- tpl.innerHTML=route===3?D.pages[6]:D.pages.slice(route*2,route*2+2).join('');
- if(few&&route<3){let rows=tpl.content.querySelectorAll('.slab p');const first=tpl.content.querySelector('.slab');if(first)all('p',first).slice(1,-1).forEach(p=>p.remove())}
- if(steps)all('.core',tpl.content).forEach(el=>el.querySelector('.lead').insertAdjacentHTML('afterend','<p class="cue">① Look　 →　 ② Try　 →　 ③ Check</p>'));
- area.innerHTML='<div><button class="newbtn" id="backPrint">Settings</button><button class="newbtn primary" id="paperGo">Print this card</button></div><iframe title="Pupil card preview" class="previewSurface" id="cardView"></iframe>';
- Q('backPrint').onclick=printConfig;
- const frame=Q('cardView');Q('paperGo').disabled=true;
- frame.onload=()=>{if(!frame.isConnected||!frame.contentDocument||!frame.contentDocument.querySelector('.pg'))return;if(!big)fitSheets(frame.contentDocument);Q('paperGo').disabled=false;};
- frame.srcdoc='<!doctype html><html lang="en-GB"><meta charset="utf-8"><title>My card</title><style>'+D.css+'</style><body style="--paper:'+paper+'" class="'+(big?'big flow ':'')+(simple?'mono':'')+'">'+tpl.innerHTML+'</body></html>';
- Q('paperGo').onclick=()=>frame.contentWindow.print();
- };
-}
-Q('packsTopBtn').onclick=()=>openTools('print');
-Q('playbookBtn').onclick=()=>openTools('guide');
-Q('closePriv').onclick=()=>priv.close();priv.addEventListener('close',()=>{if(!priv.open)area.textContent=''});
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
 })();
 </script></body></html>

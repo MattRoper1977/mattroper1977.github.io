@@ -68,6 +68,7 @@
 //                           (/privacy/ and the teacher page's account area)   → reachability
 //   empty-flagship-byline   blanks the GROW flagship card's owner byline on /  → pathways
 //   hide-maker-note         sets hidden on the byte-equal maker's note on /   → copy
+//   drop-spring-board-links stops the hub's Spring 1 list matching board routes → Spring 1 boards
 //
 // env: MBM_EDUCATION_ORIGIN (default http://127.0.0.1:4173), MBM_DISCOVERY_SITE (repo root),
 //      MBM_UX2_OUTPUT (report dir). Exit 1 on any FAIL.
@@ -130,10 +131,6 @@ const key = href => {
 };
 const isExternal = k => /^[a-z]+:/i.test(k) && !k.startsWith(origin);
 
-async function check(name, run) {
-  try { const detail = await run(); report.cases.push({ name, status: 'PASS', detail }); console.log('PASS ' + name); }
-  catch (error) { report.cases.push({ name, status: 'FAIL', error: String(error && error.stack || error) }); console.log('FAIL ' + name + ': ' + String(error).split('\n')[0]); }
-}
 async function settle(page) { await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(250); }
 async function goto(page, route) { const r = await page.goto(origin + route, { waitUntil: 'load' }); await settle(page); return r; }
 const anchorsIn = page => page.evaluate(() => [...document.querySelectorAll('a[href]')].map(a => ({ href: a.getAttribute('href'), abs: a.href, text: (a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80), visible: (() => { const r = a.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(a).visibility !== 'hidden'; })(), inMenu: !!a.closest('.mbm-unified-panel') })));
@@ -152,10 +149,12 @@ const MUTATIONS = {
   'strip-stats-everywhere': { target: 'reachability', routes: ['/privacy/', '/for/teachers/'], apply: html => html.replace(/<a href="\/stats\/">[^<]*<\/a>/g, 'Shared activity') },
   // J93 (was D-3's empty-pathway-definition): blank the GROW flagship byline; the pathways case must red on it.
   'empty-flagship-byline': { target: 'pathways', route: '/', apply: html => html.replace('<p class="home-pathway-byline">' + fixtures.appendix.homePathways[1].byline + '</p>', '<p class="home-pathway-byline"></p>') },
-  // M-AB: drop one flagship pack badge on / so the card carries 8 or 12 badges instead of 9 or 13; pathways must red on it.
+  // M-AB: drop one flagship pack badge on /. The exact member check must catch it.
   'drop-flagship-badge': { target: 'pathways', route: '/', apply: html => html.replace(/<li class="home-pack-badge home-format-[^"]*"><a data-slot-attr="href:flagship\.0\.packMembers\.0\.path[^\n]*\n/, '') },
   // R3-1: the maker's note stays byte-equal but is hidden; the copy case must red on it (rendered, not just present).
   'hide-maker-note': { target: 'copy', route: '/', apply: html => html.replace(/<p(\b[^>]*data-slot="owner\.makerNote")/, '<p hidden$1') },
+  // Ruling 21 Dec: the hub's Spring 1 list stops matching board routes; the Spring 1 case must red on it.
+  'drop-spring-board-links': { target: 'Spring 1 boards beside the hub search', route: '/assets/shared-navigation.js', contentType: 'text/javascript; charset=utf-8', apply: js => js.replace('&& /^\\/spring-1\\/[A-Z0-9_]+\\/$/.test(item.route)', '&& /^\\/spring-1-retired\\/$/.test(item.route)') },
 };
 async function plant(context, mutation) {
   if (!mutation) return;
@@ -163,17 +162,28 @@ async function plant(context, mutation) {
   await context.route(u => new URL(u).origin === origin && routes.includes(new URL(u).pathname), async route => {
     const response = await route.fetch(); const html = await response.text();
     const mutated = mutation.apply(html); assert.notEqual(mutated, html, 'The planted mutation must change the served page');
-    await route.fulfill({ response, body: mutated, headers: { ...response.headers(), 'content-type': 'text/html; charset=utf-8' } });
+    await route.fulfill({ response, body: mutated, headers: { ...response.headers(), 'content-type': mutation.contentType || 'text/html; charset=utf-8' } });
   });
 }
 
 // ---------- the suite ----------
-async function suite(browser, mutation) {
+async function suite(browser, mutation, cases = report.cases) {
+  async function check(name, run) {
+    try { const detail = await run(); cases.push({ name, status: 'PASS', detail }); console.log('PASS ' + name); }
+    catch (error) { cases.push({ name, status: 'FAIL', error: String(error && error.stack || error) }); console.log('FAIL ' + name + ': ' + String(error).split('\n')[0]); }
+  }
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   await plant(context, mutation);
   const page = await context.newPage(); page.setDefaultTimeout(20000);
   page.on('pageerror', e => report.pageErrors.push({ url: page.url(), error: String(e) }));
   const requests = []; page.on('request', r => requests.push(r.url()));
+  // The static catalogue and the Spring feature have different lesson links.
+  // Exercise both versions, including the same planted defects on the fallback.
+  const bare = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce', viewport: page.viewportSize() });
+  await plant(bare, mutation);
+  const fallback = await bare.newPage();
+  await fallback.goto(origin + '/');
+  const springActive = async () => await page.locator('main #pathways[data-feature="spring-1"]').count() === 1;
   const rendered = {}; // route → anchors (closed), menu rows
 
   await check('reachability', async () => {
@@ -197,6 +207,8 @@ async function suite(browser, mutation) {
     rendered.twoTap = twoTap;
     const relocated = fixtures.relocations.relocated, retired = fixtures.relocations.retired;
     const problems = [], stale = [];
+    const renamedPacks = fixtures.relocations.renamedPacks;
+    const verifiedRenames = new Set();
     const seen = new Set();
     // UX2 B4: lesson rows left /resources/ for the subject pages, which show one pathway at a
     // time. A lesson of a non-default pathway is therefore three taps from / (tile → pathway
@@ -219,8 +231,31 @@ async function suite(browser, mutation) {
     for (const [route, hrefs] of Object.entries(fixtures.preOrder.routes)) for (const href of hrefs) {
       if (seen.has(href)) continue; seen.add(href);
       const k = key(href);
-      if (twoTap.has(k)) { if (relocated[href] || retired[href]) stale.push(href); continue; }
-      if (retired[href]) continue;
+      // Match the exact pre-order href before URL normalisation. Keep private URLs out of the ledger and reports.
+      const digest = 'sha256:' + sha256(href);
+      const retirement = retired[href] || retired[digest];
+      const replacement = renamedPacks[digest];
+      const reference = isExternal(href) || replacement ? digest : href;
+      if (twoTap.has(k)) { if (relocated[href] || retirement || replacement) stale.push(reference); continue; }
+      if (replacement) {
+        // A rename must carry the same pack ID, a reachable primary link and the approved bytes.
+        const row = catalogue.find(r => r.kind === 'pack' && r.id === replacement.id);
+        const to = replacement.to;
+        const member = row?.files?.find(f => f.role === 'lesson' && f.type === 'pptx' && f.path === row.file);
+        if (retirement || relocated[href] || !member || to !== '/Lessons/' + row.file ||
+            !to.startsWith('/Lessons/Humanities/Teaching_Packs/') || !twoTap.has(key(to))) {
+          problems.push(reference + ' needs its reviewed replacement within two taps');
+          continue;
+        }
+        const served = await page.request.get(origin + key(to), { maxRedirects: 0 });
+        if (served.status() !== 200 || sha256(await served.body()) !== replacement.sha256) {
+          problems.push(reference + ' replacement bytes do not match');
+          continue;
+        }
+        verifiedRenames.add(to);
+        continue;
+      }
+      if (retirement) continue;
       const lesson = lessonByHref.get(decodeURIComponent(k));
       if (lesson) {
         const slug = fixtures.relocations.lessonRows.cardOf(lesson), tier = fixtures.relocations.lessonRows.tierOf(lesson);
@@ -234,7 +269,7 @@ async function suite(browser, mutation) {
       const download = archive.download(decodeURIComponent(new URL(href, origin).pathname));
       if (download && twoTap.has(download)) { viaDownload.push(href); continue; }
       const entry = relocated[href];
-      if (!entry) { problems.push(`${href} (on ${route}) is no longer within two taps of / and is not a recorded relocation or retirement`); continue; }
+      if (!entry) { problems.push(`${reference} (on ${route}) is no longer within two taps of / and is not a recorded relocation or retirement`); continue; }
       const dest = key(entry.to);
       if (!twoTap.has(dest)) { problems.push(`${href} → ${entry.to}: the recorded destination is not within two taps of /`); continue; }
       // ve-2: a relocation goes to "a page within two taps that really lists the link". For a relocated FILE (its
@@ -264,6 +299,8 @@ async function suite(browser, mutation) {
         }
       }
     }
+    assert.equal(Object.keys(renamedPacks).length, 2, 'Exactly two primary pack links were reviewed');
+    assert.equal(verifiedRenames.size, 2, 'Both distinct replacements must be reachable with exact bytes');
     assert.deepEqual(problems, [], 'Pre-order hrefs lost within two taps of /: '+JSON.stringify(problems));
     assert.deepEqual(stale, [], 'Recorded relocations/retirements that are in fact still reachable (stale ledger): '+JSON.stringify(stale));
     return { oneTap: oneTap.size, twoTap: twoTap.size, expandedPages: Object.keys(expanded).length, preOrder: seen.size, lessonsViaPathwaySegment: viaSegment.length, relocatedFilesLinked: linkedRelocations.length, archivedViaDownload: viaDownload.length };
@@ -276,7 +313,15 @@ async function suite(browser, mutation) {
       const norm = s => s.replace(/\s+/g, ' ');
       const text1 = norm(text);
       const set = fixtures.appendix.routeStrings[route] || [];
-      const missing = set.filter(s => !text1.includes(norm(s)));
+      const spring = route === '/' && await springActive();
+      const staticLabels = ['One topic, three pathways', 'INSPECT THE BOX', 'Interactive Lesson'];
+      const staticCopy = spring ? norm(await fallback.locator('main #pathways').innerText()) : '';
+      const missing = set.filter(s => !(spring && staticLabels.includes(s) ? staticCopy : text1).includes(norm(s)));
+      if (spring) {
+        const visible = norm(await page.locator('main #pathways').innerText());
+        for (const label of ['Spring 1 science', 'LESSON MATERIALS', 'Board', 'Print cards', 'All Spring 1'])
+          assert(visible.includes(label), 'Missing Spring 1 label: ' + label);
+      }
       assert.deepEqual(missing, [], 'Appendix A strings missing on ' + route + ': ' + JSON.stringify(missing));
       // J93 (uz-6 (h)): the legacy h1 is replaced by the one J93 h1, the masthead of record.
       if (route === '/') assert.deepEqual(await page.locator('h1').evaluateAll(n => n.map(h => h.textContent.trim())), [fixtures.appendix.homeHeading], 'Exactly one h1 on /, and it is the J93 masthead of record');
@@ -334,8 +379,8 @@ async function suite(browser, mutation) {
       const external = [...new Set(anchors.filter(a => new URL(a.abs).origin !== origin).map(a => a.abs))];
       const preOrderExternal = new Set(Object.values(fixtures.preOrder.routes).flat().filter(isExternal));
       const unexpected = external.filter(u => !u.startsWith(PLAY + '/') && !u.startsWith('mailto:') && !preOrderExternal.has(u.replace(/#.*$/, '')) && !archive.isDownload(u));
-      assert.deepEqual(unexpected, [], 'Off-origin hrefs that are neither Play nor a pre-order external destination on ' + route);
-      return { sameOrigin: same.length, external };
+      assert.deepEqual(unexpected.map(sha256), [], 'Off-origin hrefs that are neither Play nor a pre-order external destination on ' + route);
+      return { sameOrigin: same.length, external: external.length };
     });
   }
 
@@ -349,17 +394,27 @@ async function suite(browser, mutation) {
   // instrument named anywhere in the strip.
   await check('pathways /', async () => {
     await goto(page, '/');
-    const cards = await page.locator('main article.home-pathway-card[data-pathway-card]').evaluateAll(nodes => nodes.map(n => {
+    const spring = await springActive();
+    const readCards = p => p.locator('main article.home-pathway-card[data-pathway-card]').evaluateAll(nodes => nodes.map(n => {
       const badge = n.querySelector('.home-pathway-badge'); const by = n.querySelector('.home-pathway-byline');
       const first = n.querySelector('.home-pack-badges > li:first-child'); const lesson = first ? first.querySelector('a[href]') : null;
       const link = n.querySelector('a.home-card-link');
       const box = n.getBoundingClientRect(); const bbox = by ? by.getBoundingClientRect() : { width: 0, height: 0 };
       return { key: n.getAttribute('data-pathway-card'), badge: badge ? badge.textContent.trim() : '', byline: by ? by.textContent.trim() : '',
         week: (n.querySelector('.home-pathway-week') || { textContent: '' }).textContent.trim(),
+        members: [...n.querySelectorAll('.home-pack-badges > li.home-pack-badge')].slice(1).map(li => li.querySelector('a')?.getAttribute('href')),
         badges: n.querySelectorAll('.home-pack-badges > li.home-pack-badge').length, lessonFirst: !!(first && first.getAttribute('data-fixed') === 'true' && lesson),
         lesson: lesson ? lesson.getAttribute('href') : null, link: link ? link.getAttribute('href') : null,
         painted: box.width > 0 && box.height > 0 && bbox.width > 0 && bbox.height > 0, overflow: n.scrollWidth > n.clientWidth + 1 };
     }));
+    const cards = await readCards(spring ? fallback : page);
+    if (spring) {
+      const gate = require('./check_sw2_frontdoors.cjs');
+      await gate.springFeatureCheck(page, fallback, origin, {}, await gate.springBoards(page, origin));
+      const appearance = ({key, badge, byline, painted, overflow, link}) => ({key, badge, byline, painted, overflow, link});
+      assert.deepEqual((await readCards(page)).map(appearance), cards.map(appearance),
+        'Both versions show the same named pathways, bylines and Science hub links without clipping');
+    }
     const names = fixtures.pathways.pathways.map(p => p.name);
     const record = fixtures.appendix.homePathways;
     assert.deepEqual(record.map(r => r.key), names, 'MEASUREMENT INVALID: the byline record and pathway-definitions.json name the same pathways in the same order');
@@ -367,6 +422,20 @@ async function suite(browser, mutation) {
     const catalogue = await (await page.request.get(origin + '/Lessons/resources.json')).json();
     const rows = new Map(catalogue.filter(r => String(r.type || '').toLowerCase() === 'lesson').map(r => [decodeURIComponent('/Lessons/' + (r.file || r.url || '')), r]));
     const rules = fixtures.relocations.lessonRows; const subjects = new Set(); const onHub = []; let order = null;
+    // Count the lesson and every member of its own pack, including Classroom HTML.
+    // Check the built files independently of the page, even when the lesson links to its hub.
+    const checkPack = (card, row) => {
+      const root = path.resolve(__dirname, 'output/education-lessons');
+      const lesson = path.resolve(root, row.file || row.url);
+      assert(lesson.startsWith(root + path.sep), 'The lesson belongs to the built Lessons tree');
+      const folder = path.dirname(lesson), prefix = path.parse(lesson).name + '_';
+      const files = fs.readdirSync(folder, { withFileTypes: true })
+        .filter(e => e.isFile() && e.name.startsWith(prefix) && !/\.(jpe?g|png|gif|svg|webp)$/i.test(e.name))
+        .map(e => '/Lessons/' + path.relative(root, path.join(folder, e.name)).split(path.sep).join('/')).sort();
+      assert.ok(1 + files.length >= fixtures.appendix.homeFlagship.badgesPerCard, 'Incomplete flagship pack on ' + card.key);
+      assert.equal(card.badges, 1 + files.length, 'Exact badge count on ' + card.key);
+      assert.deepEqual(card.members.map(h => decodeURIComponent(h)), files, 'Exact pack links in order on ' + card.key);
+    };
     for (const [i, c] of cards.entries()) {
       // Public pathway words (owner, 22 and 23 Nov 2026): the badge shows the display name, typed here, never the record name.
       assert.equal(c.badge, ['BASE', 'TRACK', 'SUMMIT'][i], 'pathway badge for ' + c.key + ' is its public display name');
@@ -374,9 +443,6 @@ async function suite(browser, mutation) {
       assert.equal(c.byline, record[i].byline, 'byline for ' + c.key + ' is byte-equal to the owner words of record');
       assert.ok(c.painted, 'flagship card ' + c.key + ' and its byline are painted');
       assert.ok(!c.overflow, 'flagship card ' + c.key + ' does not overflow');
-      // Lessons #805 (merge cd1101b0, 6 Nov 2026) added the stretch and independent packs to the TRACK and SUMMIT
-      // flagship lessons, so those cards carry 15 badges of record; 13 stays the count for BASE. Same rule, newer record.
-      assert.ok([fixtures.appendix.homeFlagship.badgesPerCard, 13, 15].includes(c.badges), 'badge count of record on ' + c.key + ': ' + c.badges);
       assert.ok(c.lessonFirst, 'the lesson badge comes first on ' + c.key);
       assert.equal((await page.request.get(origin + c.lesson)).status(), 200, 'the lesson badge of ' + c.key + ' answers 200');
       if (c.lesson === c.link) {
@@ -390,19 +456,22 @@ async function suite(browser, mutation) {
         assert.equal(due.length, 1, 'MEASUREMENT INVALID: the ' + c.key + ' card of week ' + JSON.stringify(c.week) + ' has exactly one registry lesson on ' + slug);
         assert.equal((await page.request.get(origin + '/Lessons/' + encodeURI(due[0].file || due[0].url))).status(), 404,
           'vb-3 (a): the lesson badge of ' + c.key + ' links the card\'s subject page only when its lesson file answers 404');
+        checkPack(c, due[0]);
         onHub.push(c.key); continue;
       }
       const row = rows.get(decodeURIComponent(new URL(c.lesson, origin).pathname));
       assert.ok(row, 'the lesson badge of ' + c.key + ' is a registry lesson row');
       assert.equal(rules.tierOf(row), c.key, 'the lesson badge of ' + c.key + ' is on that pathway');
       assert.equal(c.link, '/Lessons/subject.html?subject=' + rules.cardOf(row), 'the card link of ' + c.key + ' is its row\'s subject page');
+      checkPack(c, row);
       subjects.add(rules.cardOf(row));
     }
     assert.ok(subjects.size <= 1 && new Set(cards.map(c => c.link)).size === 1, 'one topic, three pathways: the three cards are on one subject page');
-    const stripText = (await page.locator('main #pathways').innerText()).toLowerCase();
+    const stripText = ((spring ? await fallback.locator('main #pathways').innerText() + '\n' : '') +
+      await page.locator('main #pathways').innerText()).toLowerCase();
     const hits = fixtures.pathways.forbidden.filter(w => stripText.includes(String(w).toLowerCase()));
     assert.deepEqual(hits, [], 'forbidden terms in the flagship strip');
-    return { pathways: cards.length, badges: cards.map(c => c.badges), lessonOnHubPage: onHub };
+    return { pathways: cards.length, badges: cards.map(c => c.badges), lessonOnHubPage: onHub, springFeature: spring };
   });
 
   for (const route of ['/', ...PUPIL_ROUTES.filter(r => r !== '/')]) {
@@ -645,6 +714,59 @@ async function suite(browser, mutation) {
     return { home, hub: { hidden: hub.hidden, rows: hub.rows } };
   });
 
+  // Ruling 21 Dec (option A): the Lessons hub search also lists matching Spring 1 boards in their own
+  // labelled list, from the Quick find rows. The board and title are read from the committed table
+  // (spring-1/subject-boards.js), never typed here. Empty and nonsense queries show no list.
+  await check('Spring 1 boards beside the hub search', async () => {
+    const table = fs.readFileSync(path.join(siteRoot, 'spring-1/subject-boards.js'), 'utf8');
+    const marker = 'const boards = ';
+    assert.equal(table.split(marker).length, 2, 'MEASUREMENT INVALID: one Spring 1 board table');
+    // The literal ends at its matching bracket (the table is followed by .map), so scan for it.
+    const rest = table.split(marker)[1];
+    let depth = 0, inString = false, end = -1;
+    for (let i = 0; i < rest.length && end < 0; i++) {
+      const c = rest[i];
+      if (inString) { if (c === '\\') i++; else if (c === '"') inString = false; }
+      else if (c === '"') inString = true;
+      else if (c === '[') depth++;
+      else if (c === ']' && --depth === 0) end = i + 1;
+    }
+    const rows = JSON.parse(rest.slice(0, end));
+    assert(rows.length > 0 && Array.isArray(rows[0]), 'MEASUREMENT INVALID: the Spring 1 table has rows');
+    const [code, , , , , title] = rows[0];
+    const route = '/spring-1/' + code + '/';
+    await goto(page, '/Lessons/');
+    await page.waitForSelector('#hub-spring-boards', { state: 'attached' });
+    assert.equal(await page.locator('#search').count(), 1, 'The hub keeps its one #search control');
+    const body = page.locator('#hub-spring-boards .hub-spring-body');
+    await page.fill('#search', title);
+    const link = page.locator('#hub-spring-list a[href="' + route + '"]');
+    await link.waitFor({ state: 'visible' });
+    const shown = await page.evaluate(() => ({
+      heading: (document.getElementById('hub-spring-heading') || {}).textContent,
+      label: document.getElementById('hub-spring-list').getAttribute('aria-label'),
+      live: document.getElementById('hub-spring-status').getAttribute('aria-live'),
+      status: document.getElementById('hub-spring-status').textContent.trim(),
+      items: document.querySelectorAll('#hub-spring-list li').length,
+    }));
+    assert.equal(shown.heading, 'Spring 1 boards', 'The list has its own heading');
+    assert(shown.label, 'The list is labelled');
+    assert.equal(shown.live, 'polite', 'Results are announced politely');
+    assert(shown.status, 'The result count is announced');
+    assert(shown.items >= 1 && shown.items <= 8, 'At most eight boards are listed');
+    await link.focus();
+    assert(await link.evaluate(a => document.activeElement === a), 'The board link takes keyboard focus');
+    assert.equal((await page.request.get(origin + route)).status(), 200, 'The board answers 200: ' + route);
+    await page.fill('#search', '');
+    await body.waitFor({ state: 'hidden' });
+    assert.equal(await page.locator('#hub-spring-list li').count(), 0, 'An empty query shows no list');
+    await page.fill('#search', 'zzqx nonesuch board');
+    await page.waitForTimeout(900);
+    assert(await body.isHidden(), 'A query with no match shows no list');
+    assert.equal(await page.locator('#hub-spring-list li').count(), 0, 'A query with no match lists nothing');
+    return { code, items: shown.items, status: shown.status };
+  });
+
   await check('sitemap carries the overlay routes', async () => {
     // The estate's authored sitemaps are the ones robots.txt names (sitemap.xml and
     // audience-sitemap.xml); the union is what a crawler is told about.
@@ -657,6 +779,7 @@ async function suite(browser, mutation) {
     return { sitemaps: files, locs: locs.length };
   });
 
+  await bare.close();
   await context.close();
 }
 
@@ -667,13 +790,21 @@ async function suite(browser, mutation) {
       await suite(browser, null);
     } else {
       // Each planted mutation must turn its target case red; nothing else is asserted.
-      const outcomes = [];
-      for (const [name, mutation] of Object.entries(MUTATIONS)) {
-        report.cases.length = 0;
-        await suite(browser, mutation);
-        const targeted = report.cases.filter(c => c.name.startsWith(mutation.target) && c.status === 'FAIL');
-        outcomes.push({ mutation: name, target: mutation.target, red: targeted.length > 0, failedCases: report.cases.filter(c => c.status === 'FAIL').map(c => c.name) });
-        console.log((targeted.length ? 'RED  ' : 'GREEN(invalid) ') + name + ' → ' + mutation.target);
+      // Run complete negative controls in isolated pairs only on loopback.
+      // Each browser context owns its results. Preserve mutation order in the report.
+      const outcomes = [], mutations = Object.entries(MUTATIONS);
+      const batch = new URL(origin).hostname === '127.0.0.1' ? 2 : 1;
+      for (let i = 0; i < mutations.length; i += batch) {
+        const results = await Promise.all(mutations.slice(i, i + batch).map(async ([name, mutation]) => {
+          const cases = [];
+          await suite(browser, mutation, cases);
+          const failedCases = cases.filter(c => c.status === 'FAIL').map(c => c.name);
+          return { mutation: name, target: mutation.target, red: failedCases.some(n => n.startsWith(mutation.target)), failedCases };
+        }));
+        for (const result of results) {
+          outcomes.push(result);
+          console.log((result.red ? 'RED  ' : 'GREEN(invalid) ') + result.mutation + ' → ' + result.target);
+        }
       }
       report.redProofs = outcomes;
       report.cases.length = 0;

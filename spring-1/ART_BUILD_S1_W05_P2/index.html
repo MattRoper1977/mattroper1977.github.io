@@ -517,7 +517,112 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
 </style>
 
 <style id="mbm-public">#nsTopBtn,#packsTopBtn,#playbookBtn{display:none!important}#allLessons,.topbar a.pdfLink{color:inherit;text-decoration:none}.topbar a.pdfLink{display:inline-flex;align-items:center}</style>
-</head>
+<style>/* The first minute is part of Arrival. */
+.mstart,.mtools{background:#ffe09a;color:#162936;border:1px solid #ffe09a;border-radius:9px;min-height:36px;padding:6px 13px;font:700 15px/1.25 system-ui;cursor:pointer;white-space:nowrap}
+.mtools{display:none;background:#294652;border-color:#74909d;color:white}
+body:has(#minute[open]){overflow:hidden!important}
+#minute{--qm:#075d54;--qd:#102f3d;--ql:#dff0e7;--qs:#b2c8c4;box-sizing:border-box;position:fixed;inset:0;width:min(1120px,96vw);height:fit-content;max-height:94vh;max-height:94dvh;margin:auto;border:none;border-radius:24px;padding:0;background:var(--paper,#fffefa);color:var(--qd);font:500 clamp(17px,1.34vw,24px)/1.4 system-ui,sans-serif;text-align:left;box-shadow:0 22px 68px #00141f55;overflow:auto;overscroll-behavior:contain}
+#minute::backdrop{background:rgb(9 32 43 / .86)}
+#minute *{box-sizing:border-box}
+#minute [hidden]{display:none!important}
+#minute p,#minute h2{margin:0;text-transform:none;max-width:none;color:inherit}
+#minute button,.mstart,.mtools{touch-action:manipulation}
+#minute button{cursor:pointer;font:inherit;font-weight:700;line-height:1.27;text-transform:none;letter-spacing:normal;white-space:normal;border:1.5px solid var(--qs);padding:.7em 1em;border-radius:13px;color:var(--qd);background:var(--paper,#fffefa);box-shadow:none;min-height:46px;text-align:left}
+#minute button:hover{border-color:var(--qm);box-shadow:inset 0 0 0 1px var(--qm)}
+#minute button:focus-visible,header.topbar .mstart:focus-visible,header.topbar .mtools:focus-visible{outline:4px solid #de7b24;outline-offset:3px}
+#minute .mqback{position:sticky;top:0;z-index:3;padding:.72em 1.45em;display:flex;align-items:center;gap:1em;background:#112f3c;color:white;justify-content:space-between}
+#minute .mqback strong{font-size:.9em;display:flex;align-items:center;gap:.65em;min-width:0}
+#minute .mqback small{color:#ffdf98;white-space:nowrap;font-size:.92em;letter-spacing:.08em;text-transform:uppercase}
+#minute .mqback span{font-size:1em;font-weight:550;border-left:1px solid #98b2af;padding-left:.78em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#minute .mqback button{min-width:max-content;background:#214954;color:white;border-color:#769196;font-size:.91em;min-height:42px}
+#minute .mqbody{display:grid;grid-template-columns:30% 1fr}
+#minute .mqleft{display:flex;flex-direction:column;align-items:start;justify-content:center;background:var(--ql);padding:1.3em 1.5em;gap:.68em}
+#minute .mqleft>svg{width:100%;height:auto;max-height:230px;align-self:center}
+#minute .mqleft strong{font-size:1.1em;font-weight:800;line-height:1.18}
+#minute .mqleft p{font-size:.96em;line-height:1.42}
+#minute .mqleft small{font-size:.74em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--qm)}
+#minute .mqwork{padding:clamp(17px,2.5vw,37px);display:flex;min-width:0;flex-direction:column;align-items:stretch;gap:1.05em;justify-content:center}
+#minute .mqkind{font-size:.78em;letter-spacing:.12em;font-weight:800;text-transform:uppercase;color:var(--qm)}
+#minute h2{font-size:clamp(25px,2.35vw,39px);line-height:1.2;letter-spacing:-.028em;font-weight:760}
+#minute .mqoptions{display:flex;gap:.55em;flex-direction:column}
+#minute .mqoption{display:flex;align-items:center;gap:.76em;flex:1 1 auto;min-width:0;font-size:1.1em;padding:.56em .78em}
+#minute .mqletter{flex:0 0 1.88em;display:inline-grid;place-items:center;margin:0;height:1.88em;background:#e6efef;border-radius:9px;color:#143e49;font-weight:800;font-size:.9em}
+#minute .mqoption[aria-pressed=true]{background:#e6f3ec;color:#123d39;border-color:#107566;box-shadow:inset 0 0 0 1px #107566}
+#minute .mqoption[aria-pressed=true] .mqletter{background:#0c6057;color:white}
+#minute .mqhint,#minute .mqfeed{border-left:4px solid #128070;border-radius:4px 12px 12px 4px;padding:.65em .9em;background:#e4f3ef;line-height:1.4}
+#minute .mqhint,#minute .mqfeed[data-ask=yes]{border-color:#c07712;background:#fff3d8}
+#minute .mqstep{display:flex;align-items:baseline;gap:.7em;font-size:1.12em;padding:.7em .88em;border:1px solid #bacdc8;border-radius:14px;font-weight:600}
+#minute .mqcontrols{display:flex;align-items:center;gap:.45em;flex-wrap:wrap}
+#minute .mqcontrols button{font-size:.9em;padding:.68em .9em}
+#minute button.mqnext{background:var(--qm);color:#fff;border-color:var(--qm);margin-left:auto}
+#minute .mqcontrols button[aria-expanded=true]{color:#654315;background:#fff3d8;border-color:#c07712}
+#minute .mqcontrols button:disabled{opacity:.55;cursor:default}
+#minute .mqback button:hover{background:#345c66}
+#minute .mqcontrols .mqnext:hover{background:#16483f}
+#minute .mqcolour{width:2.3em;height:1.4em;flex-shrink:0;border-radius:6px;border:1px solid #132e3873;margin-left:auto}
+@media(min-width:1650px){#minute{width:min(1450px,93vw)}}
+@media(max-width:850px){
+#minute{width:96vw;max-height:96dvh;border-radius:17px;font-size:16px}
+#minute .mqback{padding:.7em .9em;gap:.6em}
+#minute .mqback strong{font-size:.8em}
+#minute .mqback span{display:none}
+#minute .mqback button{min-height:42px;font-size:.92em}
+#minute .mqbody{grid-template-columns:1fr}
+#minute .mqleft{display:grid;grid-template-columns:80px minmax(0,1fr);align-content:center;justify-content:start;padding:.6em 1em;column-gap:.95em;row-gap:.1em}
+#minute .mqleft>svg{grid-row:1/4;width:80px;max-height:80px}
+#minute .mqleft p{font-size:.88em}
+#minute .mqleft strong{font-size:1em}
+#minute .mqleft small{font-size:.68em}
+#minute .mqwork{gap:.78em}
+#minute .mqoption,#minute .mqstep{font-size:1.025em}
+#minute .mqcontrols button{font-size:.9em}
+}
+@media(max-width:760px){
+header.topbar .mtools{display:inline-flex;align-items:center;min-height:40px}
+header.topbar .top-tools.mcollapsed{display:none!important}
+header.topbar .mstart{margin-left:auto;min-height:40px}
+header.topbar .brand{display:none}
+header.topbar{gap:6px}
+header.topbar .ttl-wrap{order:3}
+header.topbar .top-tools{order:4}
+header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:14px;padding:6px 8px}
+}
+@media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
+@media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -527,18 +632,16 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
     <span class="ttl">Test one change in the light</span>
     <span class="meta">Creative Arts · BASE · Spring 1 · Week 5</span>
   </div>
-  <div class="top-tools">
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
+  <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Temporary typing pad visible on this screen">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
-    <button id="packsTopBtn" class="tbtn accent-btn" title="Choose a task card, adjust its layout and print">Print cards</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <button id="playbookBtn" class="tbtn" title="40-min plan, Prompt Ladder, Adaptive Playbook &amp; Run Sheet">Staff guide</button>
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Staff sheet: who gets which card, question chain, answers">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -575,10 +678,10 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
     <button><span>7 · Check</span><small>33–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
-<div id="goalline"><b>Goal</b>I can make one improvement and compare the two versions.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>I can make one improvement and compare the two versions.</span></label><label><input type="checkbox" data-sc="1"><span>I kept A and changed one thing in B.</span></label><label><input type="checkbox" data-sc="2"><span>I checked both the same way and judged the change.</span></label></div></div>
+<div id="goalline"><b>Goal</b>I can make one improvement and compare the two versions.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>I kept A and changed one thing in B.</span></label><label><input type="checkbox" data-sc="2"><span>I checked both the same way and judged the change.</span></label></div></div>
 <div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board">
   <span class="rr-tag">Board Rule</span>
   <div class="rr-steps"><span class="rr-step" data-rstep="0">Keep a first copy </span> → <span class="rr-step" data-rstep="1"> Make one edit </span> → <span class="rr-step" data-rstep="2"> Compare the result</span></div>
@@ -586,129 +689,19 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
 
 <main class="deck">
 
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive · Review screen</h1>
-      <span class="pill">0–5 min · silent · on your own</span>
-      <span class="pill muted">Your card</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">Recall clues</button>
-      <button class="mini-btn gold" id="arrPlusBtn">★+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all (4 min)</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Open your book. Start with what you remember.</span>
-    <span class="pill ok">Quiet thinking time</span>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Look closely</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 96" role="img" aria-label="Review screen"><title>Review screen</title><rect x="1" y="1" width="648" height="94" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Review screen</text><rect x="10" y="36" width="630" height="51" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Today’s materials</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">a first piece, tracing paper or a spare sheet and a pencil.</text></svg></div>
-        <div class="canvas-bar"><span>Review screen</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top">
-            <h3>Joining now?</h3>
-            <button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button>
-          </div>
-          <ul><li>Use your short-sequence card.</li></ul>
-          <div class="cc-foot">Return to the current stage when ready.</div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Open your book or use the type pad.</li><li class="dim">Try each recall question.</li><li class="dim">Think about the lead-in.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">Why keep a first version?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Think about what you need after making a change.</div><div class="ans">To compare the edit</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">What helps when comparing two views of an edit?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Think about changes outside the work.</div><div class="ans">Use the same position</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">What is a maker's aim?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Think of the intention before the trial.</div><div class="ans">The effect they want</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">What might a viewer need to notice at Review screen?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Point to the material or record that led you to that decision.</div><div class="ans">Accept a feature connected to the brief and a reason to look for it.</div></div><div class="book-frame">Answer the three recall questions in your book or usual mode.</div>
-      <div class="stretch-box" id="arrPlusBox">Point to one part of the Review screen brief that shaped your first practical choice.</div>
-      <div class="late-tip">Use your short-sequence card.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter · match the pair</h1>
-      <span class="pill">5–8 min · on your own · write then show</span>
-      <span class="pill gold">First response</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare choices</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Work on your own first. Save the detail that decided it.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Match the pair</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 268" role="img" aria-label="Torspool · source records"><title>Torspool · source records</title><rect x="1" y="1" width="648" height="266" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Torspool · source records</text><rect x="10" y="36" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Pair E</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">Both cards at the same distance. Only the knot grows larger; the</text><text x="24" y="97" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">narrow loop is still hard to follow.</text><rect x="10" y="112" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="133" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Pair G</text><text x="24" y="154" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">The thread thickens and the knot grows; the viewer also moves</text><text x="24" y="173" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">closer.</text><rect x="10" y="188" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="209" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Pair C</text><text x="24" y="230" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">Both cards at the same distance. Only the thread thickens; the</text><text x="24" y="249" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">loop reads clearly but its knot disappears.</text></svg></div>
-      <div class="canvas-bar"><span>Make a first choice.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">How to inspect the case</h3></div>
-        <ul><li>Check what stayed the same around the edited knot.</li><li>Point to one feature before you compare answers.</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the case.</li><li class="dim">Record your choice and reason.</li><li class="dim">Show it quietly or pass.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Torspool request: Judge what happened when only the knot was enlarged. Which record belongs with that request?</p>
-      <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="1" data-idx="0"><div><b>A ·</b> Pair E</div><div class="opt-why">Both cards at the same distance. Only the knot grows larger; the narrow loop is still hard to follow. That meets the request to judge what happened when only the knot was enlarged.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>B ·</b> Pair G</div><div class="opt-why">Pair G: The closing distance changes what the viewer can pick out.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C ·</b> Pair C</div><div class="opt-why">Pair C: The widened thread conceals the knot.</div></button></div>
-      <div class="tally-bar noprint">
-        <b>Silent tally:</b>
-
-
-
-
-      </div>
-      <div class="book-frame">
-        <b>In your book · one response</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">Frame</button>
-          <button data-tier="ind">Starter</button>
-          <button data-tier="asp">Own words</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">At Torspool, check each pair for a fair test: only the knot changes size, while the thread thickness and viewing distance stay fixed.</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>Check what stayed the same around the edited knot. Which pair gives a fair comparison at Torspool?</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Decide which record at Torspool shows what happened when only the knot was enlarged. Give a detail that rules out the nearest alternative.</div>
-      </div>
-      <div class="late-tip">Start with one choice. Tell an adult quietly if you prefer.</div>
-
-    </div>
-  </div>
-</section>
-
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do · Watch the model</h1>
       <span class="pill">8–13 min · teacher models → fade to you</span>
-      <span class="pill muted">Watch, then try</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal step boxes</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
@@ -721,148 +714,26 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
         <h2 id="idoVisTitle">Look at the source</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 217" role="img" aria-label="Reed mask"><title>Reed mask</title><rect x="1" y="1" width="648" height="215" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="17" y="24" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Reed mask</text><g transform="translate(21,42) scale(1.4)"><path d="M31 13 Q97 -2 166 13 L152 57 Q96 90 44 57 Z" fill="#c99e72" stroke="#304953" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><rect x="59" y="33" width="26" height="7" rx="3" fill="#fff9e9" stroke="#304953" stroke-width="2"></rect><rect x="119" y="33" width="22" height="7" rx="3" fill="#fff9e9" stroke="#304953" stroke-width="2"></rect></g><text x="16" y="159" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">I keep my first mask card because I need to see how narrow the eyes</text><text x="16" y="179" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">began.</text></svg></div>
+      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 650 217" role="img" aria-label="Reed mask"><title>Reed mask</title><rect x="1" y="1" width="648" height="215" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="17" y="24" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Reed mask</text><g transform="translate(21,42) scale(1.4)"><path d="M31 13 Q97 -2 166 13 L152 57 Q96 90 44 57 Z" fill="#c99e72" stroke="#304953" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><rect x="59" y="33" width="26" height="7" rx="3" fill="#fff9e9" stroke="#304953" stroke-width="2"></rect><rect x="119" y="33" width="22" height="7" rx="3" fill="#fff9e9" stroke="#304953" stroke-width="2"></rect></g><text x="16" y="159" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">I keep my first mask card because I need to see how narrow the eyes</text><text x="16" y="179" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">began.</text></svg></div>
       <div class="canvas-bar"><span id="idoVisCap">I keep my first mask card because I need to see how narrow the eyes began.</span></div>
       <div class="analogy-box" id="idoAnalogy">Like checking two pairs of glasses on the same chart from the same chair: moving closer would spoil the test.</div>
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Watch the first example.</li><li class="dim">Anticipate the next move.</li><li class="dim">Try the last step before the reveal.</li></ol>
-      </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Look at the source</button><button class="tab-btn" data-idotab="1">2 · Make the first move</button><button class="tab-btn" data-idotab="2">3 · Try the change</button><button class="tab-btn" data-idotab="3">4 · Read and review</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Look at the source</b></p><p>I keep my first mask card because I need to see how narrow the eyes began.</p><div class="wo"><span class="wl">Why does the maker save the first mask card instead of drawing straight over it?</span><span class="wp">Think, then reveal</span><span class="wa">Keeping card A lets them see how narrow the eye gaps looked at the start.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Make the first move</b></p><p>I copy its outline on scrap and widen only the eye gaps so the edit is clear.</p><div class="wo"><span class="wl">What single feature changes between mask A and mask B?</span><span class="wp">Think, then reveal</span><span class="wa">They trace the same outer mask outline and widen only the eye gaps.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Try the change</b></p><p>I hold both cards at the same distance because a closer mask would also look bigger.</p><div class="wo"><span class="wl">Why hold both mask cards at the same distance when comparing them?</span><span class="wp">Think, then reveal</span><span class="wa">Holding one card closer would make its eyes look bigger even without an edit.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Try the last move · Read and review</b></p><p>The eyes stand out in B. I keep the edit for a startled mask and record the gaps rather than just writing “better”.</p><div class="wo"><span class="wl">Why record what happened to the eye gaps instead of just writing 'better'?</span><span class="wp">Think, then reveal</span><span class="wa">Naming the wider eye gaps explains why version B suits a startled mask.</span></div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Look at the source</b></p><p>I keep my first mask card because I need to see how narrow the eyes began.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Keeping card A lets them see how narrow the eye gaps looked at the start.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Make the first move</b></p><p>I copy its outline on scrap and widen only the eye gaps so the edit is clear.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">They trace the same outer mask outline and widen only the eye gaps.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Try the change</b></p><p>I hold both cards at the same distance because a closer mask would also look bigger.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Holding one card closer would make its eyes look bigger even without an edit.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Worked example · Read and review</b></p><p>The eyes stand out in B. I keep the edit for a startled mask and record the gaps rather than just writing “better”.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Naming the wider eye gaps explains why version B suits a startled mask.</span></div></div></div>
 
     </div>
   </div>
 </section>
 
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do · compare two cases</h1>
-      <span class="pill">13–17 min · together · decide privately or pass</span>
-      <span class="pill gold">Think together</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Think, compare with a partner, then volunteer a reason.</span>
-    <span class="pill ok" id="wd1Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Compare two cases</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 208" role="img" aria-label="Quillbend · source records"><title>Quillbend · source records</title><rect x="1" y="1" width="648" height="206" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Quillbend · source records</text><rect x="10" y="36" width="630" height="51" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Slip A</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">The viewer says “I lose the line where it crosses the fold.”</text><rect x="10" y="92" width="630" height="51" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="113" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Slip C</text><text x="24" y="134" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">The maker writes “I want the line to return after the fold.”</text><rect x="10" y="148" width="630" height="51" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="169" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Slip E</text><text x="24" y="190" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">The maker writes “Next time I could lighten the ridge.”</text></svg></div>
-      <div class="canvas-bar"><span id="wd1Cap">Use the evidence before hearing another reason.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Look for the deciding detail.</li><li class="dim">Compare your reasons.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">Quillbend</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">Quillbend request: Locate a difficulty the viewer actually noticed. Compare two records, then check the third. Which one fits?</div><div class="w3-source"><button type="button" class="btn small" data-w3-record="wd1-0">View Quillbend drawing</button><dl style="margin:.4rem 0"><dt><b>Slip A</b></dt><dd style="margin:0 0 .3rem">The viewer says “I lose the line where it crosses the fold.”</dd><dt><b>Slip C</b></dt><dd style="margin:0 0 .3rem">The maker writes “I want the line to return after the fold.”</dd><dt><b>Slip E</b></dt><dd style="margin:0 0 .3rem">The maker writes “Next time I could lighten the ridge.”</dd></dl></div><div class="wd-clue" id="clue-wd1-0">Find the speaker and the place they point to.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">Slip E</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">Slip A</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">Slip C</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Sillshaw</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">Sillshaw request: Compare the effect of shortening a fringe on the visibility of a face. Compare two records, then check the third. Which one fits?</div><div class="w3-source"><button type="button" class="btn small" data-w3-record="wd1-1">View Sillshaw drawing</button><dl style="margin:.4rem 0"><dt><b>Version L</b></dt><dd style="margin:0 0 .3rem">The maker leaves the fringe long and moves the lamp to expose the face.</dd><dt><b>Version H</b></dt><dd style="margin:0 0 .3rem">The maker shortens a paper fringe and returns both versions to the marked desk position.</dd><dt><b>Version J</b></dt><dd style="margin:0 0 .3rem">The maker shortens the fringe and turns the second piece sideways for viewing.</dd></dl></div><div class="wd-clue" id="clue-wd1-1">Check the fringe length, which way the card faces and the viewing spot.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">Version J</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">Version L</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">Version H</button></div><div class="wd-fb" id="fb-wd1-1"></div></div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="" >Start again</button><button type="button" id="useMore" class="" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>A thin path looks lost. We make it wider and hold the picture nearer. Did width help?</h2><p class="">Move both views to the same spot. Point to the one change to keep.</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="">Nearer can help too. Put both at the same distance. Change only the width.</p></div><div class="hingeStep" hidden><p class="">Both are now side by side. The wide path is clear but covers a small foot. Keep it?</p></div><div class="hingeStep" hidden><p class="">If the foot matters, try a path just wide enough to see it beside the foot. Test again from the same spot.</p></div></div><button type="button" id="hingeBack" class="" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>5 · We do 2 · Test the decision</h1>
-      <span class="pill">17–20 min · hinge and retry</span>
-      <span class="pill gold">Decision and reason</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Parallel recheck (no menu)</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Keep your first decision. Check it against a second case.</span>
-    <span class="pill ok" id="wd2Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Test the decision</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 268" role="img" aria-label="Softeave · source records"><title>Softeave · source records</title><rect x="1" y="1" width="648" height="266" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Softeave · source records</text><rect x="10" y="36" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Note P</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">The louder rub hides the final tap. I will change the rub and</text><text x="24" y="97" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">double the pace.</text><rect x="10" y="112" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="133" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Note R</text><text x="24" y="154" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">The louder rub hides the final tap. I will change the title and</text><text x="24" y="173" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">clear the score.</text><rect x="10" y="188" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="209" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Note N</text><text x="24" y="230" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">The louder rub hides the final tap. I will try the earlier soft</text><text x="24" y="249" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">rub again at the same pace.</text></svg></div>
-      <div class="canvas-bar"><span id="wd2Cap">Use the evidence before hearing another reason.</span></div>
-      <div class="parallel-box" id="parallelBox"><h4>Parallel check</h4><p>A piece looks stronger when it is nearer the viewer. How can the maker test an edit rather than a change of distance?</p><button class="mini-btn" id="parRevBtn">Reveal after your try</button><div class="wd-fb ok" id="parAns">Show both versions from the same spot and compare what is visible.</div></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Try each case.</li><li class="dim">Keep your first answer before checking.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Softeave</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">Softeave request: Retest a sound revision while preserving its comparison. Compare two records, then check the third. Which one fits?</div><div class="w3-source"><button type="button" class="btn small" data-w3-record="wd2-0">View Softeave drawing</button><dl style="margin:.4rem 0"><dt><b>Note P</b></dt><dd style="margin:0 0 .3rem">The louder rub hides the final tap. I will change the rub and double the pace.</dd><dt><b>Note R</b></dt><dd style="margin:0 0 .3rem">The louder rub hides the final tap. I will change the title and clear the score.</dd><dt><b>Note N</b></dt><dd style="margin:0 0 .3rem">The louder rub hides the final tap. I will try the earlier soft rub again at the same pace.</dd></dl></div><div class="wd-clue" id="clue-wd2-0">Think about what needs to stay available and what must keep the same timing.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">Note N</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">Note P</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">Note R</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Nicksill</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">Nicksill request: Support a claim that widening the rim helped the rim stand out. Compare two records, then check the third. Which one fits?</div><div class="w3-source"><button type="button" class="btn small" data-w3-record="wd2-1">View Nicksill drawing</button><dl style="margin:.4rem 0"><dt><b>Trial J</b></dt><dd style="margin:0 0 .3rem">Both views from the tape mark. Only the rim grows wider; the viewer sees it first in B.</dd><dt><b>Trial L</b></dt><dd style="margin:0 0 .3rem">Both views from the tape mark. Only the rim narrows; the viewer first notices the centre in B.</dd><dt><b>Trial N</b></dt><dd style="margin:0 0 .3rem">The rim grows wider and B is brought closer; the viewer sees it first in B.</dd></dl></div><div class="wd-clue" id="clue-wd2-1">Check the viewing position as well as the edit.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">Trial N</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">Trial J</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">Trial L</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div>
-      <div class="self-check"><b>Quiet check-in</b> Point to the detail you used. Show an adult if you want to revisit it.</div>
-
-    </div>
-  </div>
-</div></section>
-
-
-<section class="screen" id="scr-solo"><div class="newunit"><div class="newbar"><span class="eyebrow">My task   /   One step at a time</span><div><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary" >Next step →</button></div></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source" tabindex="0"><p><b>Studio brief</b> · Edit slip: keep your first version. Use your review note from the doorway, or make a small still and a second copy of a folded paper wing. Help a viewer notice your chosen feeling cue.</p><p><b>Bench lay-out</b> · Two viewing spaces are marked A and B. Put copies at the same distance. Keep the first result available.</p><p><b>Materials</b> · A first piece, tracing paper or a spare sheet and a pencil.</p></div></div><div class="newtile alt"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Keep a first copy</h2><p class="">Trace the important edges or record the first sound row. Mark it A.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Make one edit</h2><p class="">Make the change named in your note. Mark the new version B and show both under the same conditions.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Compare the result</h2><p class="">Point to a difference. Decide whether B helps the aim, gets in its way or needs another trial.</p></div><p class="cue">Use the format marked on your card. Keep your first attempt.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I kept A and changed one thing in B.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I checked both the same way and judged the change.</span></label><details><summary>Test the same work</summary><p class="">Point to a part made clearer or harder to see or hear by your edit. Does that alter your decision?</p></details></div></div></div></section><section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately • two things to look for</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I kept A and changed one thing in B.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I checked both the same way and judged the change.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check · A fresh case</h1>
-      <span class="pill">33–36 min · everyone answers · 1 / 2 / 3 or pass</span>
-      <span class="pill gold">Evidence check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare choices</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Use the new evidence to make your own decision.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Inspect the choices</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 268" role="img" aria-label="Tearlamp · source records"><title>Tearlamp · source records</title><rect x="1" y="1" width="648" height="266" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Tearlamp · source records</text><rect x="10" y="36" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Test K</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">A narrow patch is fitted, then the lamp is moved until its shadow</text><text x="24" y="97" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">covers the tip.</text><rect x="10" y="112" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="133" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Test G</text><text x="24" y="154" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">Same backing and same lamp. A narrow patch covers just the join;</text><text x="24" y="173" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">the dark tip stays visible.</text><rect x="10" y="188" width="630" height="71" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="209" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Test I</text><text x="24" y="230" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">Same backing and same lamp. A wide patch covers the join and the</text><text x="24" y="249" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">dark tip.</text></svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Read the three possibilities.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Inspect 1</button><button class="mini-btn chk-scan-btn" data-scan="1">Inspect 2</button><button class="mini-btn chk-scan-btn" data-scan="2">Inspect 3</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Decide on your own.</li><li class="dim">Point to your evidence.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Tearlamp request: Test a revision that hides the join but keeps the dark tip. Which record would you select?</p>
-      <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1 ·</b> Test I</div><div class="opt-why">Test I: The wide patch also conceals the needed tip.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>2 ·</b> Test K</div><div class="opt-why">Test K: The moving lamp changes the view and its shadow hides the tip.</div></button><button class="opt-btn" data-ok="1" data-idx="2"><div><b>3 ·</b> Test G</div><div class="opt-why">Same backing and same lamp. A narrow patch covers just the join; the dark tip stays visible. That meets the request to test a revision that hides the join but keeps the dark tip.</div></button></div>
-      <div class="book-frame">My deciding detail was ___.</div>
-      <div class="late-tip">Join this case wherever you got to on your card.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-signoff"><div class="newunit"><div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit" class="" >Cover the follow-up</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p class="">At Shardhem an edit makes a red tear easier to see but hides the paper figure&#x27;s hand. Would you keep that edit as it is?</p><button type="button" id="showB" class="primary" >Show part B →</button></div><div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p class="">Give one trade-off and one way to test your decision.</p><button type="button" id="respond" class="primary" >After feedback →</button></div></div><div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Make your change in the same colour, on the same page, or in your usual way. Show an adult what you changed and why.</div><p class="cue">Optional private check • Tell an adult which step still feels hard. You can say red, amber or green, point to your card, or pass. Agree what will help and check it together.</p></div></div></section></main>
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · Use your card · 13–17 min</div><h1>Point to the viewer’s own words.</h1><div class="source-panel" data-source="0"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 650 208" role="img" aria-label="Quillbend · source records"><title>Quillbend · source records</title><rect x="1" y="1" width="648" height="206" rx="3" fill="#fffdf6" stroke="#adb8ad" stroke-width="1"></rect><text x="15" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#19383e">Quillbend · source records</text><rect x="10" y="36" width="630" height="51" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="57" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Slip A</text><text x="24" y="78" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">The viewer says “I lose the line where it crosses the fold.”</text><rect x="10" y="92" width="630" height="51" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="113" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Slip C</text><text x="24" y="134" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">The maker writes “I want the line to return after the fold.”</text><rect x="10" y="148" width="630" height="51" rx="3" fill="#f5f2e8" stroke="#b7bdb2" stroke-width="1"></rect><text x="24" y="169" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#19383e">Slip E</text><text x="24" y="190" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#19383e">The maker writes “Next time I could lighten the ridge.”</text></svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Try the new case on your card</h1><div class="source-panel" data-source="0"><p>A thin path looks lost. We make it wider and hold the picture nearer.</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main>
 
 <dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
@@ -872,12 +743,12 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
   <div class="dlg-body" id="aaaModalBody"></div>
 </dialog>
 
-<dialog id="privateTools"><button id="closePriv" class="newbtn" style="float:right">Close</button><div id="privContent"></div></dialog><dialog id="tkaPace" aria-labelledby="tkaPaceT"><h2 id="tkaPaceT">Pace by the clock</h2>
+<dialog id="tkaPace" aria-labelledby="tkaPaceT"><h2 id="tkaPaceT">Pace by the clock</h2>
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"ART_BUILD_S1_W05_P2","title":"Test one change in the light","world":"Review screen","subject":"Creative Arts","pathway":"BASE","slot":"Date: ____ · Next","lo":"I can make one improvement and compare the two versions.","sc":["I can make one improvement and compare the two versions.","I kept A and changed one thing in B.","I checked both the same way and judged the change."],"rule":"Keep a first copy → Make one edit → Compare the result","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[1,2],"7":[2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"Look at the source","caption":"I keep my first mask card because I need to see how narrow the eyes began.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 217\" role=\"img\" aria-label=\"Reed mask\"><title>Reed mask<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"215\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"17\" y=\"24\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Reed mask<\/text><g transform=\"translate(21,42) scale(1.4)\"><path d=\"M31 13 Q97 -2 166 13 L152 57 Q96 90 44 57 Z\" fill=\"#c99e72\" stroke=\"#304953\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"59\" y=\"33\" width=\"26\" height=\"7\" rx=\"3\" fill=\"#fff9e9\" stroke=\"#304953\" stroke-width=\"2\"/><rect x=\"119\" y=\"33\" width=\"22\" height=\"7\" rx=\"3\" fill=\"#fff9e9\" stroke=\"#304953\" stroke-width=\"2\"/><\/g><text x=\"16\" y=\"159\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">I keep my first mask card because I need to see how narrow the eyes<\/text><text x=\"16\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">began.<\/text><\/svg>","rsteps":[0]},{"title":"Make the first move","caption":"I copy its outline on scrap and widen only the eye gaps so the edit is clear.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 217\" role=\"img\" aria-label=\"Reed mask\"><title>Reed mask<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"215\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"17\" y=\"24\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Reed mask<\/text><g transform=\"translate(21,42) scale(1.4)\"><path d=\"M31 13 Q97 -2 166 13 L152 57 Q96 90 44 57 Z\" fill=\"#c99e72\" stroke=\"#304953\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"59\" y=\"33\" width=\"26\" height=\"7\" rx=\"3\" fill=\"#fff9e9\" stroke=\"#304953\" stroke-width=\"2\"/><rect x=\"119\" y=\"33\" width=\"22\" height=\"7\" rx=\"3\" fill=\"#fff9e9\" stroke=\"#304953\" stroke-width=\"2\"/><\/g><text x=\"16\" y=\"159\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">I copy its outline on scrap and widen only the eye gaps so the edit<\/text><text x=\"16\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">is clear.<\/text><\/svg>","rsteps":[1]},{"title":"Try the change","caption":"I hold both cards at the same distance because a closer mask would also look bigger.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 217\" role=\"img\" aria-label=\"Reed mask\"><title>Reed mask<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"215\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"17\" y=\"24\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Reed mask<\/text><g transform=\"translate(21,42) scale(1.4)\"><path d=\"M31 13 Q97 -2 166 13 L152 57 Q96 90 44 57 Z\" fill=\"#c99e72\" stroke=\"#304953\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"59\" y=\"33\" width=\"37\" height=\"16\" rx=\"3\" fill=\"#fff9e9\" stroke=\"#304953\" stroke-width=\"2\"/><rect x=\"119\" y=\"33\" width=\"32\" height=\"16\" rx=\"3\" fill=\"#fff9e9\" stroke=\"#304953\" stroke-width=\"2\"/><\/g><text x=\"16\" y=\"159\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">I hold both cards at the same distance because a closer mask would<\/text><text x=\"16\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">also look bigger.<\/text><\/svg>","rsteps":[2]},{"title":"Read and review","caption":"The eyes stand out in B. I keep the edit for a startled mask and record the gaps rather than just writing “better”.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 217\" role=\"img\" aria-label=\"Reed mask\"><title>Reed mask<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"215\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"17\" y=\"24\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Reed mask<\/text><g transform=\"translate(21,42) scale(1.4)\"><path d=\"M31 13 Q97 -2 166 13 L152 57 Q96 90 44 57 Z\" fill=\"#c99e72\" stroke=\"#304953\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"59\" y=\"33\" width=\"37\" height=\"16\" rx=\"3\" fill=\"#fff9e9\" stroke=\"#304953\" stroke-width=\"2\"/><rect x=\"119\" y=\"33\" width=\"32\" height=\"16\" rx=\"3\" fill=\"#fff9e9\" stroke=\"#304953\" stroke-width=\"2\"/><\/g><text x=\"16\" y=\"159\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The eyes stand out in B. I keep the edit for a startled mask and<\/text><text x=\"16\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">record the gaps rather than just writing “better”.<\/text><\/svg>","rsteps":[2]}],"wd1":[{"name":"Quillbend","goal":"locate a difficulty the viewer actually noticed","clue":"Find the speaker and the place they point to.","text":"Quillbend request: Locate a difficulty the viewer actually noticed. Compare two records, then check the third. Which one fits?","choices":["Slip E","Slip A","Slip C"],"ok_idx":1,"why_ok":"The viewer says “I lose the line where it crosses the fold.” That meets the request to locate a difficulty the viewer actually noticed.","why_no":"Slip C: The maker's intention tells us what they wanted to see. Slip E: The lighter ridge is a possible future edit.","optionNotes":["Slip E: The lighter ridge is a possible future edit.","The viewer says “I lose the line where it crosses the fold.” That meets the request to locate a difficulty the viewer actually noticed.","Slip C: The maker's intention tells us what they wanted to see."],"source":[["Slip A","The viewer says “I lose the line where it crosses the fold.”","t"],["Slip C","The maker writes “I want the line to return after the fold.”","t"],["Slip E","The maker writes “Next time I could lighten the ridge.”","t"]],"answer":"Slip A","code":"Quillbend","sourceRows":[["Slip A","The viewer says “I lose the line where it crosses the fold.”","t"],["Slip C","The maker writes “I want the line to return after the fold.”","t"],["Slip E","The maker writes “Next time I could lighten the ridge.”","t"]],"picture":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 208\" role=\"img\" aria-label=\"Quillbend · source records\"><title>Quillbend · source records<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"206\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Quillbend · source records<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"51\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Slip A<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The viewer says “I lose the line where it crosses the fold.”<\/text><rect x=\"10\" y=\"92\" width=\"630\" height=\"51\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"113\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Slip C<\/text><text x=\"24\" y=\"134\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The maker writes “I want the line to return after the fold.”<\/text><rect x=\"10\" y=\"148\" width=\"630\" height=\"51\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"169\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Slip E<\/text><text x=\"24\" y=\"190\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The maker writes “Next time I could lighten the ridge.”<\/text><\/svg>"},{"name":"Sillshaw","goal":"compare the effect of shortening a fringe on the visibility of a face","clue":"Check the fringe length, which way the card faces and the viewing spot.","text":"Sillshaw request: Compare the effect of shortening a fringe on the visibility of a face. Compare two records, then check the third. Which one fits?","choices":["Version J","Version L","Version H"],"ok_idx":2,"why_ok":"The maker shortens a paper fringe and returns both versions to the marked desk position. That meets the request to compare the effect of shortening a fringe on the visibility of a face.","why_no":"Version J: Turning the work also changes what the fringe hides. Version L: Only the light changes, so the shorter fringe is not tested.","optionNotes":["Version J: Turning the work also changes what the fringe hides.","Version L: Only the light changes, so the shorter fringe is not tested.","The maker shortens a paper fringe and returns both versions to the marked desk position. That meets the request to compare the effect of shortening a fringe on the visibility of a face."],"source":[["Version L","The maker leaves the fringe long and moves the lamp to expose the face.","t"],["Version H","The maker shortens a paper fringe and returns both versions to the marked desk position.","t"],["Version J","The maker shortens the fringe and turns the second piece sideways for viewing.","t"]],"answer":"Version H","code":"Sillshaw","sourceRows":[["Version L","The maker leaves the fringe long and moves the lamp to expose the face.","t"],["Version H","The maker shortens a paper fringe and returns both versions to the marked desk position.","t"],["Version J","The maker shortens the fringe and turns the second piece sideways for viewing.","t"]],"picture":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 268\" role=\"img\" aria-label=\"Sillshaw · source records\"><title>Sillshaw · source records<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"266\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Sillshaw · source records<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Version L<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The maker leaves the fringe long and moves the lamp to expose the<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">face.<\/text><rect x=\"10\" y=\"112\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"133\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Version H<\/text><text x=\"24\" y=\"154\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The maker shortens a paper fringe and returns both versions to<\/text><text x=\"24\" y=\"173\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">the marked desk position.<\/text><rect x=\"10\" y=\"188\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"209\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Version J<\/text><text x=\"24\" y=\"230\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The maker shortens the fringe and turns the second piece sideways<\/text><text x=\"24\" y=\"249\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">for viewing.<\/text><\/svg>"}],"wd2":[{"name":"Softeave","goal":"retest a sound revision while preserving its comparison","clue":"Think about what needs to stay available and what must keep the same timing.","text":"Softeave request: Retest a sound revision while preserving its comparison. Compare two records, then check the third. Which one fits?","choices":["Note N","Note P","Note R"],"ok_idx":0,"why_ok":"The louder rub hides the final tap. I will try the earlier soft rub again at the same pace. That meets the request to retest a sound revision while preserving its comparison.","why_no":"Note P: Changing the pace introduces a second cause. Note R: Clearing the score removes the first version and a title does not test the sound.","optionNotes":["The louder rub hides the final tap. I will try the earlier soft rub again at the same pace. That meets the request to retest a sound revision while preserving its comparison.","Note P: Changing the pace introduces a second cause.","Note R: Clearing the score removes the first version and a title does not test the sound."],"source":[["Note P","The louder rub hides the final tap. I will change the rub and double the pace.","t"],["Note R","The louder rub hides the final tap. I will change the title and clear the score.","t"],["Note N","The louder rub hides the final tap. I will try the earlier soft rub again at the same pace.","t"]],"answer":"Note N","code":"Softeave","sourceRows":[["Note P","The louder rub hides the final tap. I will change the rub and double the pace.","t"],["Note R","The louder rub hides the final tap. I will change the title and clear the score.","t"],["Note N","The louder rub hides the final tap. I will try the earlier soft rub again at the same pace.","t"]],"fixed_line":"The louder rub hides the final tap. I will try the earlier soft rub again at the same pace. That meets the request to retest a sound revision while preserving its comparison.","picture":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 268\" role=\"img\" aria-label=\"Softeave · source records\"><title>Softeave · source records<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"266\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Softeave · source records<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Note P<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The louder rub hides the final tap. I will change the rub and<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">double the pace.<\/text><rect x=\"10\" y=\"112\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"133\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Note R<\/text><text x=\"24\" y=\"154\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The louder rub hides the final tap. I will change the title and<\/text><text x=\"24\" y=\"173\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">clear the score.<\/text><rect x=\"10\" y=\"188\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"209\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Note N<\/text><text x=\"24\" y=\"230\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The louder rub hides the final tap. I will try the earlier soft<\/text><text x=\"24\" y=\"249\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">rub again at the same pace.<\/text><\/svg>"},{"name":"Nicksill","goal":"support a claim that widening the rim helped the rim stand out","clue":"Check the viewing position as well as the edit.","text":"Nicksill request: Support a claim that widening the rim helped the rim stand out. Compare two records, then check the third. Which one fits?","choices":["Trial N","Trial J","Trial L"],"ok_idx":1,"why_ok":"Both views from the tape mark. Only the rim grows wider; the viewer sees it first in B. That meets the request to support a claim that widening the rim helped the rim stand out.","why_no":"Trial L: In this trial the rim narrows and the centre attracts the eye. Trial N: Both the rim width and viewing distance change.","optionNotes":["Trial N: Both the rim width and viewing distance change.","Both views from the tape mark. Only the rim grows wider; the viewer sees it first in B. That meets the request to support a claim that widening the rim helped the rim stand out.","Trial L: In this trial the rim narrows and the centre attracts the eye."],"source":[["Trial J","Both views from the tape mark. Only the rim grows wider; the viewer sees it first in B.","t"],["Trial L","Both views from the tape mark. Only the rim narrows; the viewer first notices the centre in B.","t"],["Trial N","The rim grows wider and B is brought closer; the viewer sees it first in B.","t"]],"answer":"Trial J","code":"Nicksill","sourceRows":[["Trial J","Both views from the tape mark. Only the rim grows wider; the viewer sees it first in B.","t"],["Trial L","Both views from the tape mark. Only the rim narrows; the viewer first notices the centre in B.","t"],["Trial N","The rim grows wider and B is brought closer; the viewer sees it first in B.","t"]],"fixed_line":"Both views from the tape mark. Only the rim grows wider; the viewer sees it first in B. That meets the request to support a claim that widening the rim helped the rim stand out.","picture":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 268\" role=\"img\" aria-label=\"Nicksill · source records\"><title>Nicksill · source records<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"266\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Nicksill · source records<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Trial J<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">Both views from the tape mark. Only the rim grows wider; the<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">viewer sees it first in B.<\/text><rect x=\"10\" y=\"112\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"133\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Trial L<\/text><text x=\"24\" y=\"154\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">Both views from the tape mark. Only the rim narrows; the viewer<\/text><text x=\"24\" y=\"173\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">first notices the centre in B.<\/text><rect x=\"10\" y=\"188\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"209\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Trial N<\/text><text x=\"24\" y=\"230\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The rim grows wider and B is brought closer; the viewer sees it<\/text><text x=\"24\" y=\"249\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">first in B.<\/text><\/svg>"}],"chkScans":[{"label":"Test K","note":"A narrow patch is fitted, then the lamp is moved until its shadow covers the tip.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 116\" role=\"img\" aria-label=\"Tearlamp\"><title>Tearlamp<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"114\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Tearlamp<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Test K<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">A narrow patch is fitted, then the lamp is moved until its shadow<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">covers the tip.<\/text><\/svg>"},{"label":"Test G","note":"Same backing and same lamp. A narrow patch covers just the join; the dark tip stays visible.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 116\" role=\"img\" aria-label=\"Tearlamp\"><title>Tearlamp<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"114\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Tearlamp<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Test G<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">Same backing and same lamp. A narrow patch covers just the join;<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">the dark tip stays visible.<\/text><\/svg>"},{"label":"Test I","note":"Same backing and same lamp. A wide patch covers the join and the dark tip.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 116\" role=\"img\" aria-label=\"Tearlamp\"><title>Tearlamp<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"114\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"15\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Tearlamp<\/text><rect x=\"10\" y=\"36\" width=\"630\" height=\"71\" rx=\"3\" fill=\"#f5f2e8\" stroke=\"#b7bdb2\" stroke-width=\"1\"/><text x=\"24\" y=\"57\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#19383e\">Test I<\/text><text x=\"24\" y=\"78\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">Same backing and same lamp. A wide patch covers the join and the<\/text><text x=\"24\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">dark tip.<\/text><\/svg>"}],"deskRef":{"words":[["version","one state of a work"],["compare","look for a meaningful similarity or difference"],["aim","what the maker wants the work to do"]],"sources":["Studio brief · Edit slip: keep your first version. Use your review note from the doorway, or make a small still and a second copy of a folded paper wing. Help a viewer notice your chosen feeling cue.","Bench lay-out · Two viewing spaces are marked A and B. Put copies at the same distance. Keep the first result available.","Materials · A first piece, tracing paper or a spare sheet and a pencil."],"analogy":"Like checking two pairs of glasses on the same chart from the same chair: moving closer would spoil the test.","prompt_ladder":["Where can a reader find the original after the edit?","Point to the named material.","Say the instruction in your words.","The first state shows ___.","Like checking two pairs of glasses on the same chart from the same chair: moving closer would spoil the test."],"kit":["a first piece, tracing paper or a spare sheet and a pencil","Book, communication aid or exact-word scribe."],"safety":"Use dry, washable materials and a steady surface. Offer pre-cut scraps. Pointing, signing, directing an adult or a quiet desk trial all count.","timing":"Arrival 0–5 · Starter 5–8 · I do 8–13 · We do 13–17 · Hinge 17–20 · My task 20–33 · Check 33–36 · Exit 36–40."},"nextStep":{"feedback":[{"label":"Protect version A","look":"Check that version A is still visible beside version B.","next":"Can a viewer still see how the piece looked before your edit?","edit":"If you edited straight over your original, sketch or note how A started before going further.","fresh":"A maker rubs out their first drawing to draw the new one on top. What evidence is lost?","expected":"Without version A, nobody can compare before and after to check whether the edit helped."},{"label":"Change one feature","look":"Compare A and B edge by edge.","next":"Did only your chosen feature change, or did the size and outline shift too?","edit":"Trace the main outline from A so only the single edited detail differs in B.","fresh":"In version B, a pupil widens a paper wing, swaps colour and shrinks the base. Why is that hard to judge?","expected":"Three edits happened at once, so you cannot tell which change shifted the mood."},{"label":"Same viewing conditions","look":"Check spaces A and B on your desk.","next":"Are both versions at the same distance and under the same light?","edit":"Line both cards up side by side at the same mark before taking a reading.","fresh":"Version B is held up under a bright window while A lies flat in shadow. How do you make the comparison fair?","expected":"Place A and B side by side in the same light and at the same distance."},{"label":"Honest trade-off note","look":"Read your comparison sentence in Box 3.","next":"Does it name a visible difference rather than just saying 'B is better'?","edit":"Point to what became clearer or what got lost, and state whether to keep A, keep B or retest.","fresh":"Version B makes a dark crease stand out, which makes the wing look heavier than planned. Is keeping A valid?","expected":"Yes; keeping A is strong making when the evidence shows B moved away from your intended feeling."}],"plus":{"before":"Version A: a folded paper hood casts a soft shadow across half a tiny doorway.","after":"Version B (same desk spot and light): a deeper hood fold casts shadow across the whole doorway, hiding the small step inside.","question":"When would you keep B, and when would you go back to A?","expected":"Keep B if your aim is a hidden, mysterious entrance; keep A if the viewer needs to spot the small step inside."}}}</script><script id="newData" type="application/json">{"e":{"wonder":"A thin path looks lost. We make it wider and hold the picture nearer. Did width help?","move":"Move both views to the same spot. Point to the one change to keep.","reveal":"Nearer can help too. Put both at the same distance. Change only the width.","twist":"Both are now side by side. The wide path is clear but covers a small foot. Keep it?","key":"If the foot matters, try a path just wide enough to see it beside the foot. Test again from the same spot.","cue":"Place two small marks for equal viewing distance. Ask what changed in the work and what changed in the room. Remove the marks for a retest.","proof":"Keep A and B with one edit marked. Watch both under matching conditions. Note whether the edit helped the stated aim and why.","tick1":"I kept A and changed one thing in B.","tick2":"I checked both the same way and judged the change.","deepen":"Point to a part made clearer or harder to see or hear by your edit. Does that alter your decision?"},"pages":["<div class=\"pg r0 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>Test one change in the light<\/h1><p class=\"lead\"><b>Goal<\/b>  I can make one improvement and compare the two versions.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1. Why keep a first version? A · To compare the edit B · To fill the folder C · To frame both copies<\/p><p class=\"\">2. What helps when comparing two views of an edit? A · Use a different lamp B · Use a different frame C · Use the same position<\/p><p class=\"\">3. What is a maker&#x27;s aim? A · The minutes they spent B · The effect they want C · The kit they used<\/p><p class=\"cue\">What might a viewer need to notice at Review screen?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">Torspool request: Judge what happened when only the knot was enlarged. Which record belongs with that request? Pair E: Both cards at the same distance. Only the knot grows larger; the narrow loop is still hard to follow. Pair G: The thread thickens and the knot grows; the viewer also moves closer. Pair C: Both cards at the same distance. Only the thread thickens; the loop reads clearly but its knot disappears.<\/p><p class=\"options\">A · Pair E   /   B · Pair G   /   C · Pair C<\/p><p class=\"cue\">At Torspool, check each pair for a fair test: only the knot changes size, while the thread thickness and viewing distance stay fixed.<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">Quillbend request: Locate a difficulty the viewer actually noticed. Compare two records, then check the third. Which one fits?<\/p><p class=\"options\">Slip E    /    Slip A    /    Slip C<\/p><p class=\"\">Sillshaw request: Compare the effect of shortening a fringe on the visibility of a face. Compare two records, then check the third. Which one fits?<\/p><p class=\"options\">Version J    /    Version L    /    Version H<\/p><\/div><div class=\"slab\"><h2>Source<\/h2><p><b>Studio brief<\/b> · Edit slip: keep your first version. Use your review note from the doorway, or make a small still and a second copy of a folded paper wing. Help a viewer notice your chosen feeling cue.<\/p><p><b>Bench lay-out<\/b> · Two viewing spaces are marked A and B. Put copies at the same distance. Keep the first result available.<\/p><p><b>Materials<\/b> · A first piece, tracing paper or a spare sheet and a pencil.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r0 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>Test one change in the light<\/h1><p class=\"lead\"><b>Goal<\/b>  I can make one improvement and compare the two versions.<\/p><div class=\"slab\"><h2>1   Keep a first copy<\/h2><p class=\"\">Trace the important edges or record the first sound row. Mark it A.<\/p><p class=\"cue\">The first state shows ___.  •  Example from practice — Lantern card trial: I marked my first sketch A; the first state shows a tall dark lantern with a thin slit in the middle.<\/p><\/div><div class=\"stripe\"><h2>2   Make one edit<\/h2><p class=\"\">Make the change named in your note. Mark the new version B and show both under the same conditions.<\/p><p class=\"cue\">In B I changed ___.<\/p><\/div><div class=\"stripe\"><h2>3   Compare the result<\/h2><p class=\"\">Point to a difference. Decide whether B helps the aim, gets in its way or needs another trial.<\/p><p class=\"cue\">From the same spot I saw ___.<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>Demonstrate it and add one short caption.<\/p><p><i class=\"flag\"><\/i>Point to the work and speak or sign a reason.<\/p><p><i class=\"flag\"><\/i>Put the work and its reason on one panel.<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I kept A and changed one thing in B.<\/p><p><i class=\"flag\"><\/i>I checked both the same way and judged the change.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   At Shardhem an edit makes a red tear easier to see but hides the paper figure&#x27;s hand. Would you keep that edit as it is?<\/p><p class=\"\">B   Give one trade-off and one way to test your decision.<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r1 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>Test one change in the light<\/h1><p class=\"lead\"><b>Goal<\/b>  I can make one improvement and compare the two versions.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1.  Why keep a first version?<\/p><p class=\"\">2.  What helps when comparing two views of an edit?<\/p><p class=\"\">3.  What is a maker&#x27;s aim?<\/p><p class=\"cue\">What might a viewer need to notice at Review screen?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">Torspool request: Judge what happened when only the knot was enlarged. Which record belongs with that request? Pair E: Both cards at the same distance. Only the knot grows larger; the narrow loop is still hard to follow. Pair G: The thread thickens and the knot grows; the viewer also moves closer. Pair C: Both cards at the same distance. Only the thread thickens; the loop reads clearly but its knot disappears.<\/p><p class=\"options\">A · Pair E   /   B · Pair G   /   C · Pair C<\/p><p class=\"cue\">Check what stayed the same around the edited knot. Which pair gives a fair comparison at Torspool?<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">Quillbend request: Locate a difficulty the viewer actually noticed. Compare two records, then check the third. Which one fits?<\/p><p class=\"options\">Slip E    /    Slip A    /    Slip C<\/p><p class=\"\">Sillshaw request: Compare the effect of shortening a fringe on the visibility of a face. Compare two records, then check the third. Which one fits?<\/p><p class=\"options\">Version J    /    Version L    /    Version H<\/p><\/div><div class=\"slab\"><h2>Source<\/h2><p><b>Studio brief<\/b> · Edit slip: keep your first version. Use your review note from the doorway, or make a small still and a second copy of a folded paper wing. Help a viewer notice your chosen feeling cue.<\/p><p><b>Bench lay-out<\/b> · Two viewing spaces are marked A and B. Put copies at the same distance. Keep the first result available.<\/p><p><b>Materials<\/b> · A first piece, tracing paper or a spare sheet and a pencil.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r1 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>Test one change in the light<\/h1><p class=\"lead\"><b>Goal<\/b>  I can make one improvement and compare the two versions.<\/p><div class=\"slab\"><h2>1   Keep a first copy<\/h2><p class=\"\">Trace the important edges or record the first sound row. Mark it A.<\/p><p class=\"cue\">Where can a reader find the original after the edit?<\/p><\/div><div class=\"stripe\"><h2>2   Make one edit<\/h2><p class=\"\">Make the change named in your note. Mark the new version B and show both under the same conditions.<\/p><p class=\"cue\">Which material, beat or view should stay the same?<\/p><\/div><div class=\"stripe\"><h2>3   Compare the result<\/h2><p class=\"\">Point to a difference. Decide whether B helps the aim, gets in its way or needs another trial.<\/p><p class=\"cue\">What did you actually see or hear when you compared them?<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>Demonstrate it and add one short caption.<\/p><p><i class=\"flag\"><\/i>Point to the work and speak or sign a reason.<\/p><p><i class=\"flag\"><\/i>Put the work and its reason on one panel.<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I kept A and changed one thing in B.<\/p><p><i class=\"flag\"><\/i>I checked both the same way and judged the change.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   At Shardhem an edit makes a red tear easier to see but hides the paper figure&#x27;s hand. Would you keep that edit as it is?<\/p><p class=\"\">B   Give one trade-off and one way to test your decision.<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r2 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>Test one change in the light<\/h1><p class=\"lead\"><b>Goal<\/b>  I can make one improvement and compare the two versions.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1.  Why keep a first version?<\/p><p class=\"\">2.  What helps when comparing two views of an edit?<\/p><p class=\"\">3.  What is a maker&#x27;s aim?<\/p><p class=\"cue\">What might a viewer need to notice at Review screen?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">Torspool request: Judge what happened when only the knot was enlarged. Which record belongs with that request? Pair E: Both cards at the same distance. Only the knot grows larger; the narrow loop is still hard to follow. Pair G: The thread thickens and the knot grows; the viewer also moves closer. Pair C: Both cards at the same distance. Only the thread thickens; the loop reads clearly but its knot disappears.<\/p><p class=\"options\">A · Pair E   /   B · Pair G   /   C · Pair C<\/p><p class=\"cue\">Decide which record at Torspool shows what happened when only the knot was enlarged. Give a detail that rules out the nearest alternative.<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">Quillbend request: Locate a difficulty the viewer actually noticed. Compare two records, then check the third. Which one fits?<\/p><p class=\"options\">Slip E    /    Slip A    /    Slip C<\/p><p class=\"\">Sillshaw request: Compare the effect of shortening a fringe on the visibility of a face. Compare two records, then check the third. Which one fits?<\/p><p class=\"options\">Version J    /    Version L    /    Version H<\/p><\/div><div class=\"slab\"><h2>Source<\/h2><p><b>Studio brief<\/b> · Edit slip: keep your first version. Use your review note from the doorway, or make a small still and a second copy of a folded paper wing. Help a viewer notice your chosen feeling cue.<\/p><p><b>Bench lay-out<\/b> · Two viewing spaces are marked A and B. Put copies at the same distance. Keep the first result available.<\/p><p><b>Materials<\/b> · A first piece, tracing paper or a spare sheet and a pencil.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r2 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>Test one change in the light<\/h1><p class=\"lead\"><b>Goal<\/b>  I can make one improvement and compare the two versions.<\/p><div class=\"slab\"><h2>1   Keep a first copy<\/h2><p class=\"\">Trace the important edges or record the first sound row. Mark it A.<\/p><\/div><div class=\"stripe\"><h2>2   Make one edit<\/h2><p class=\"\">Make the change named in your note. Mark the new version B and show both under the same conditions.<\/p><\/div><div class=\"stripe\"><h2>3   Compare the result<\/h2><p class=\"\">Point to a difference. Decide whether B helps the aim, gets in its way or needs another trial.<\/p><\/div><div class=\"box\"><h2>Take it further<\/h2><p class=\"\">Point to a part made clearer or harder to see or hear by your edit. Does that alter your decision?<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>Demonstrate it and add one short caption.<\/p><p><i class=\"flag\"><\/i>Point to the work and speak or sign a reason.<\/p><p><i class=\"flag\"><\/i>Put the work and its reason on one panel.<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I kept A and changed one thing in B.<\/p><p><i class=\"flag\"><\/i>I checked both the same way and judged the change.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   At Shardhem an edit makes a red tear easier to see but hides the paper figure&#x27;s hand. Would you keep that edit as it is?<\/p><p class=\"\">B   Give one trade-off and one way to test your decision.<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r3 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>One step at a time<span class=\"side\">Date  __________________<\/span><\/div><h1>Test one change in the light<\/h1><p class=\"lead\"><b>Goal<\/b>  I can make one improvement and compare the two versions.<\/p><div class=\"slab\"><h2>1   Watch<\/h2><p class=\"\">I keep the mask shape still. I move just the eyes and compare both looks.<\/p><\/div><div class=\"stripe\"><h2>2   Together<\/h2><p class=\"\">Draw two faces with the same outline. Make the eyes wider apart on one. What changes?<\/p><\/div><div class=\"stripe\"><h2>3   Your turn<\/h2><p class=\"\">Try two copies of a mark. Change one gap to show surprise.<\/p><\/div><div class=\"box\"><h2>Build on your first try<\/h2><p class=\"\">1.  Name what stayed still.<\/p><p class=\"\">2.  Show which copy fits the aim better and why.<\/p><p class=\"\">3.  Keep versions A and B of your actual work. Decide which helps your aim.<\/p><\/div><div class=\"slab\"><h2>Back to your task<\/h2><p class=\"\">Trace the important edges or record the first sound row. Mark it A.<\/p><p class=\"cue\">Keep your first try. Show the next step on the card your teacher gave you.<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I kept A and changed one thing in B.<\/p><p><i class=\"flag\"><\/i>I checked both the same way and judged the change.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Use alongside your main card   •   Single side<\/strong><\/div><\/div>"],"sensitive":"","subjectCodes":["creative arts","art"],"plan":"Student adaptations • ART_BUILD_S1_W05_P2\nCheck the current target and last evidence privately. Barrier observed: ______\nPlace two small marks for equal viewing distance. Ask what changed in the work and what changed in the room. Remove the marks for a retest.\nEvidence: Keep A and B with one edit marked. Watch both under matching conditions. Note whether the edit helped the stated aim and why.\nRecord book/folder or evidence reference, independent action, exact support and one next step. After the pupil responds, log action taken and check again.","css":"@page {size:A4 portrait;margin:0}\n*{box-sizing:border-box}\nbody{margin:0;background:#e0e7ec;font-family:Arial,\"Liberation Sans\",sans-serif;color:#172f43;print-color-adjust:exact;-webkit-print-color-adjust:exact}\n.pg{width:210mm;height:296.5mm;background:var(--paper,#fff);padding:10mm 12mm 10mm;position:relative;break-after:page;margin:0 auto 10px;font-size:18px;line-height:1.26;overflow-wrap:anywhere;--accent:#10639a}\n.pg:last-child{break-after:auto}.pg.r1{--accent:#a44c09}.pg.r2{--accent:#714591}.pg.r3{--accent:#106a58}\n.band{display:flex;gap:14px;align-items:center;border-bottom:3px solid var(--accent);padding-bottom:10px;font-size:14px;font-weight:700;letter-spacing:.09em;color:var(--accent);text-transform:uppercase}\n.band .side{margin-left:auto;color:#456075;font-size:13px}\n.mark{display:inline-block;width:21px;height:21px;background:var(--accent);flex-shrink:0}.r0 .mark{border-radius:50%}.r2 .mark{clip-path:polygon(33% 0%,67% 0%,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}.r3 .mark{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0% 50%)}\nh1,h2,p{margin:0}h1{font-size:1.46em;line-height:1.12;letter-spacing:-.026em;margin:.42em 0 .22em}h2{font-size:1.07em;color:var(--accent);margin-bottom:.26em}\np+p{margin-top:.28em}.lead{font-size:1.02em;color:#214b62}.lead b,.cap{color:var(--accent)}\n.cap{font-size:.8em;font-weight:bold;letter-spacing:.07em;text-transform:uppercase}.stripe,.slab,.box{margin-top:.7em;padding:.62em .75em;border-radius:7px;break-inside:avoid}\n.slab{border-left:4px solid var(--accent);background:rgba(15,94,119,.055);border-radius:0 8px 8px 0}\n.stripe{border:1px solid #c2d1da}.box{padding-left:0;padding-right:0;border-top:1px solid #b6c8d2;border-radius:0}\n.source{font-size:.96em;white-space:pre-line}.cue{color:#36546c;font-size:.95em}.options{font-size:.93em;line-height:1.22;color:#334e63}\n.split{display:grid;grid-template-columns:1fr 1fr;gap:.9em}.flag{display:inline-block;border:1.4px solid #465e70;width:.88em;height:.88em;vertical-align:baseline;margin-right:.45em;background:#fff}\n.ft{position:absolute;bottom:8mm;left:12mm;right:12mm;display:flex;justify-content:space-between;border-top:1px solid #a8bfc9;padding-top:7px;color:#48657a;font-size:13px}\n.ref{text-align:center;margin-top:.55em;break-inside:avoid}.ref svg{max-width:100%;width:100%;max-height:278px;height:auto;display:block;margin:0 auto}\n.alt .ref svg{max-height:235px}.compact .slab,.compact .stripe,.compact .box{padding-top:.34em;padding-bottom:.34em;margin-top:.38em}.compact h1{font-size:1.23em}.compact .ref svg{max-height:190px}\n.flow .pg{height:auto;min-height:0;margin:0;break-before:page;padding:12mm;font-size:22px!important}.flow .ft{position:static;margin-top:1em}.flow .ref svg{max-height:none}\n.big .pg{font-size:25px!important}.mono .pg *{color:#142936!important}.mono .slab{background:none}.mono .mark {background:#142936}.flow h1,.flow h2{break-after:avoid}.flow .box,.flow .slab,.flow .stripe{break-inside:auto}.flow .pg p{break-inside:avoid}\n@media print{body{background:white}.pg{margin:0}}\n"}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"ART_BUILD_S1_W05_P2","title":"Test one change in the light","world":"Review screen","subject":"Creative Arts","pathway":"BASE","slot":"Date: ____ · Next","lo":"I can make one improvement and compare the two versions.","sc":["I kept A and changed one thing in B.","I checked both the same way and judged the change."],"rule":"Keep a first copy → Make one edit → Compare the result","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[1,2],"7":[2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"Look at the source","caption":"I keep my first mask card because I need to see how narrow the eyes began.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 217\" role=\"img\" aria-label=\"Reed mask\"><title>Reed mask<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"215\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"17\" y=\"24\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Reed mask<\/text><g transform=\"translate(21,42) scale(1.4)\"><path d=\"M31 13 Q97 -2 166 13 L152 57 Q96 90 44 57 Z\" fill=\"#c99e72\" stroke=\"#304953\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"59\" y=\"33\" width=\"26\" height=\"7\" rx=\"3\" fill=\"#fff9e9\" stroke=\"#304953\" stroke-width=\"2\"/><rect x=\"119\" y=\"33\" width=\"22\" height=\"7\" rx=\"3\" fill=\"#fff9e9\" stroke=\"#304953\" stroke-width=\"2\"/><\/g><text x=\"16\" y=\"159\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">I keep my first mask card because I need to see how narrow the eyes<\/text><text x=\"16\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">began.<\/text><\/svg>","rsteps":[0]},{"title":"Make the first move","caption":"I copy its outline on scrap and widen only the eye gaps so the edit is clear.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 217\" role=\"img\" aria-label=\"Reed mask\"><title>Reed mask<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"215\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"17\" y=\"24\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Reed mask<\/text><g transform=\"translate(21,42) scale(1.4)\"><path d=\"M31 13 Q97 -2 166 13 L152 57 Q96 90 44 57 Z\" fill=\"#c99e72\" stroke=\"#304953\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"59\" y=\"33\" width=\"26\" height=\"7\" rx=\"3\" fill=\"#fff9e9\" stroke=\"#304953\" stroke-width=\"2\"/><rect x=\"119\" y=\"33\" width=\"22\" height=\"7\" rx=\"3\" fill=\"#fff9e9\" stroke=\"#304953\" stroke-width=\"2\"/><\/g><text x=\"16\" y=\"159\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">I copy its outline on scrap and widen only the eye gaps so the edit<\/text><text x=\"16\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">is clear.<\/text><\/svg>","rsteps":[1]},{"title":"Try the change","caption":"I hold both cards at the same distance because a closer mask would also look bigger.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 217\" role=\"img\" aria-label=\"Reed mask\"><title>Reed mask<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"215\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"17\" y=\"24\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Reed mask<\/text><g transform=\"translate(21,42) scale(1.4)\"><path d=\"M31 13 Q97 -2 166 13 L152 57 Q96 90 44 57 Z\" fill=\"#c99e72\" stroke=\"#304953\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"59\" y=\"33\" width=\"37\" height=\"16\" rx=\"3\" fill=\"#fff9e9\" stroke=\"#304953\" stroke-width=\"2\"/><rect x=\"119\" y=\"33\" width=\"32\" height=\"16\" rx=\"3\" fill=\"#fff9e9\" stroke=\"#304953\" stroke-width=\"2\"/><\/g><text x=\"16\" y=\"159\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">I hold both cards at the same distance because a closer mask would<\/text><text x=\"16\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">also look bigger.<\/text><\/svg>","rsteps":[2]},{"title":"Read and review","caption":"The eyes stand out in B. I keep the edit for a startled mask and record the gaps rather than just writing “better”.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 217\" role=\"img\" aria-label=\"Reed mask\"><title>Reed mask<\/title><rect x=\"1\" y=\"1\" width=\"648\" height=\"215\" rx=\"3\" fill=\"#fffdf6\" stroke=\"#adb8ad\" stroke-width=\"1\"/><text x=\"17\" y=\"24\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#19383e\">Reed mask<\/text><g transform=\"translate(21,42) scale(1.4)\"><path d=\"M31 13 Q97 -2 166 13 L152 57 Q96 90 44 57 Z\" fill=\"#c99e72\" stroke=\"#304953\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"59\" y=\"33\" width=\"37\" height=\"16\" rx=\"3\" fill=\"#fff9e9\" stroke=\"#304953\" stroke-width=\"2\"/><rect x=\"119\" y=\"33\" width=\"32\" height=\"16\" rx=\"3\" fill=\"#fff9e9\" stroke=\"#304953\" stroke-width=\"2\"/><\/g><text x=\"16\" y=\"159\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">The eyes stand out in B. I keep the edit for a startled mask and<\/text><text x=\"16\" y=\"179\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#19383e\">record the gaps rather than just writing “better”.<\/text><\/svg>","rsteps":[2]}],"deskRef":{"words":[["version","one state of a work"],["compare","look for a meaningful similarity or difference"],["aim","what the maker wants the work to do"]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"Like checking two pairs of glasses on the same chart from the same chair: moving closer would spoil the test."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["Keep a first copy","Make one edit","Compare the result"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -944,7 +815,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1010,48 +881,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all (4 min)' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1081,39 +910,11 @@ document.addEventListener('click', e => {
   }
 });
 
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
-
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -1140,80 +941,11 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
 });
 
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
-});
-
-// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD, TEACHER PLAYBOOK) ----
+// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
 const modal = $('aaaModal'), mTitle = $('aaaModalTitle'), mBody = $('aaaModalBody');
 $('aaaModalClose').addEventListener('click', () => modal.close());
 function openModal(title, htmlStr){
@@ -1281,96 +1013,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Make ONE edit on the same page in your usual way.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all (4 min)';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1383,42 +1083,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function(){
- const d=JSON.parse(document.getElementById('aaa-cfg').textContent);
- function show(g,i){const box=document.getElementById(g+'Svg');if(box&&d[g][i])box.innerHTML=d[g][i].picture;}
- window.__aaaOnWeDoSolve=function(g,i){show(g,Number(i));};
- window.__aaaOnFix=function(g,i){show(g,Number(i));};
- window.__aaaOnReset=function(){show('wd1',0);show('wd2',0);};
- document.addEventListener('click',function(event){
- const record=event.target.closest('[data-w3-record]');
- if(record){const v=record.dataset.w3Record.split('-');show(v[0],Number(v[1]));}
- const b=event.target.closest('button[data-wdg][data-wdi][data-wdo]');
- if(!b)return;
- const g=b.dataset.wdg,i=Number(b.dataset.wdi),j=Number(b.dataset.wdo),p=d[g][i],f=document.getElementById('fb-'+g+'-'+i);
- show(g,i);if(j!==p.ok_idx&&f)f.textContent=p.optionNotes[j];
- });
- window.addEventListener('beforeprint',function(){document.querySelectorAll('.ld-sheet').forEach(function(s){let top=s.querySelector('.ld-topline');if(top)top.textContent=d.title;let hdr=s.querySelector('h1');if(hdr&&s.classList.contains('ld-taskpage'))hdr.textContent='My task';});});
-})();
-</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1453,7 +1121,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1569,88 +1237,5 @@ setInterval(pace, 15000);
 
 stageChanged();
 window.addEventListener('load', function(){ later(); });
-})();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-const D=JSON.parse(Q('newData').textContent),e=D.e, cfg=JSON.parse(Q('aaa-cfg').textContent);
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-const priv=Q('privateTools'),area=Q('privContent');
-function esc(s){let d=document.createElement('div');d.textContent=s;return d.innerHTML}
-function openTools(mode){
- if(!priv.open)priv.showModal();
- area.innerHTML='<h2>Staff preparation</h2><p>Pause the projection or use a private display before opening this panel.</p><button class="newbtn primary" id="continuePrivate">Continue privately</button>';
- Q('continuePrivate').onclick=()=>mode==='print'?printConfig():guide();
-}
-function guide(){
- area.innerHTML='<h2>'+esc(cfg.title)+'</h2><p>Use the current plan and a private first response. Allocate one card and tick one valid response format. Keep the outcome the same.</p><p>● Core · model and frame &nbsp; ■ Extend · a cue &nbsp; ✚ Challenge · independent first try. The green hexagon links a short model and practice back to the task.</p><p><strong>On a missed check</strong> '+esc(e.cue)+'</p><p><strong>Look for</strong> '+esc(e.proof)+'</p><p>'+esc(e.warning||'')+'</p><p>'+esc(D.sensitive)+'</p><h3>Weekly plan · adapt before using</h3><textarea id="planCopy" readonly></textarea><p>Use the two-page staff sheet for the answers, recording space and next check. Do not project the record.</p><button type="button" id="markPlan" class="newbtn primary">Select plan text</button>';
- Q('planCopy').value=D.plan;
- Q('markPlan').onclick=()=>{Q('planCopy').select();Q('planCopy').focus()};
-}
-function printConfig(){
- area.innerHTML='<h2>Print one assigned card</h2><label>Card <select id="copyRoute"><option value="">Select a marker</option><option value="0">● Blue circle · Core / Supported</option><option value="1">■ Orange square · Extend / Guided</option><option value="2">✚ Purple plus · Challenge / Independent</option><option value="3">⬡ Green hexagon · Short sequence</option></select></label><label>Paper <select id="paperTone"><option value="#fff">White</option><option value="#e8f4fe">Blue</option><option value="#ffeef3">Pink</option><option value="#fff6d9">Cream</option><option value="#edf6eb">Sage</option></select></label><label><input type="checkbox" id="lgPrint"> Larger print · may use extra pages</label><label><input type="checkbox" id="simplePrint"> High contrast</label><label><input type="checkbox" id="showSteps"> Add a visual reminder strip</label><label><input type="checkbox" id="litePrint"> Extra time or fewer questions · one recall and the lead-in</label><p>All three steps and both Exit prompts stay. Cover the Exit until needed. For a standard pair print double-sided, long edge. Enable background graphics for tints.</p><p role="status" id="pMsg"></p><button id="printView" class="newbtn primary">Preview</button>';
- const choose=Q('copyRoute'), msg=Q('pMsg');
- Q('printView').onclick=()=>{
- if(choose.value===''){msg.textContent='Assign a marker first.';return}
- const route=+choose.value, big=Q('lgPrint').checked, simple=Q('simplePrint').checked, few=Q('litePrint').checked, steps=Q('showSteps').checked, paper=Q('paperTone').value;
- let tpl=document.createElement('template');
- tpl.innerHTML=route===3?D.pages[6]:D.pages.slice(route*2,route*2+2).join('');
- if(few&&route<3){let rows=tpl.content.querySelectorAll('.slab p');const first=tpl.content.querySelector('.slab');if(first)all('p',first).slice(1,-1).forEach(p=>p.remove())}
- if(steps)all('.core',tpl.content).forEach(el=>el.querySelector('.lead').insertAdjacentHTML('afterend','<p class="cue">① Look　 →　 ② Try　 →　 ③ Check</p>'));
- area.innerHTML='<div><button class="newbtn" id="backPrint">Settings</button><button class="newbtn primary" id="paperGo">Print this card</button></div><iframe title="Pupil card preview" class="previewSurface" id="cardView"></iframe>';
- Q('backPrint').onclick=printConfig;
- const frame=Q('cardView');Q('paperGo').disabled=true;
- frame.onload=()=>{if(!frame.isConnected||!frame.contentDocument||!frame.contentDocument.querySelector('.pg'))return;if(!big)fitSheets(frame.contentDocument);Q('paperGo').disabled=false;};
- frame.srcdoc='<!doctype html><html lang="en-GB"><meta charset="utf-8"><title>My card</title><style>'+D.css+'</style><body style="--paper:'+paper+'" class="'+(big?'big flow ':'')+(simple?'mono':'')+'">'+tpl.innerHTML+'</body></html>';
- Q('paperGo').onclick=()=>frame.contentWindow.print();
- };
-}
-Q('packsTopBtn').onclick=()=>openTools('print');
-Q('playbookBtn').onclick=()=>openTools('guide');
-Q('closePriv').onclick=()=>priv.close();priv.addEventListener('close',()=>{if(!priv.open)area.textContent=''});
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
 })();
 </script></body></html>

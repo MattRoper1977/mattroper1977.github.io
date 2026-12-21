@@ -24,6 +24,27 @@ main{margin:auto;width:min(94%,1420px);padding:1.2rem 0 2rem}.hero{display:flex;
 @media(min-width:1650px){:root{font-size:21px}main{width:min(95%,1710px)}}
 @media(max-width:850px){:root{font-size:16px}.hero{padding:1.25rem 1.3rem 0}.hero svg{display:none}#topics{flex-wrap:nowrap;overflow:auto;padding:6px 0 12px}#topics button{white-space:nowrap;flex-shrink:0}#actions{gap:5px}header button{font-size:.85rem;padding:.4em .6em}}
 @media(max-width:570px){#actions{width:100%;justify-content:flex-start}header{gap:7px;padding:9px 3%}.brand{font-size:1.15rem}.brand svg{width:36px;height:30px}#paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#paths button{padding:.3em .1em;font-size:clamp(.72rem,3.6vw,.9rem)}main{padding-top:.75rem}.hero h1{font-size:2rem}.hero p:last-child{font-size:1rem}.tile{min-height:auto}#actions button{font-size:.8rem}}
+
+header{min-height:65px}
+.hero{padding:1.1em 1.7em;gap:.75em}
+.hero>div{padding:0;max-width:none}
+.hero h1{font-size:clamp(2rem,3vw,3rem)}
+.hero svg{width:210px;max-height:110px;margin-bottom:-1.1em}
+.hero p:last-child{max-width:none;font-size:1rem;}
+#locator{display:flex;align-items:center;gap:.9em;margin:.92em 0 .66em;flex-wrap:wrap}
+#finder{flex:1 1 24em;display:flex;align-items:center;gap:.6em;background:#fff;border:1px solid #acbeba;border-radius:13px;padding:0 .85em;font-size:.98rem}
+#finder:focus-within{outline:3px solid #cf721c;outline-offset:3px}
+#finder input{min-width:0;width:100%;outline:0;border:none;min-height:50px;background:transparent;color:var(--fg);font:inherit}
+#finder input::placeholder{color:#486261}
+#launch{display:flex;align-items:center;gap:.36em}
+#launch span{font-size:.94em;font-weight:700;padding-right:.4em}
+#launch button[aria-pressed=true]{background:#0d574f;color:#fff;border-color:#0d574f}
+#launch button[aria-pressed=false]{background:white;color:var(--fg)}
+#weeks{margin:.7em 0 0}
+#nomatch{margin:0 0 12px;padding:1em 1.4em;background:white;border-radius:14px;}
+.tile b{margin-top:auto;}
+#shelf button:focus-visible{outline:3px solid #bf6107;outline-offset:2px}
+@media(max-width:760px){#locator{gap:.65em}#launch{width:100%}#launch span{font-size:.87rem}#launch button{flex:1;font-size:.9rem;padding:.42em .33em;min-height:43px;}#weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#weeks button{font-size:.88rem;min-height:42px;padding:.25em .1em}#weeks button:first-child{grid-column:span 2}.hero{padding:.8em 1em}.hero .eyebrow{display:none}.hero h1{font-size:1.65rem}.hero p:last-child{font-size:.95rem}#actions button{min-height:40px}#finder input{font-size:16px;min-height:46px}#finder{padding:0 .55em;gap:.36em}#paths{gap:5px}#topics{padding-bottom:9px}#topics button{min-height:42px}.results{margin:4px 0 10px}header{padding-top:8px;padding-bottom:8px}}
 </style>
 </head>
 <body data-mbm-adult-features="off">
@@ -34,23 +55,25 @@ main{margin:auto;width:min(94%,1420px);padding:1.2rem 0 2rem}.hero{display:flex;
 <main>
 <section id="shelf">
 <div class="hero">
-<div><p class="eyebrow">LESSON BOARDS &nbsp; / &nbsp; 40 MINUTES</p><h1 tabindex="-1" id="intro">Pick a lesson</h1><p>Choose a subject or pathway. Open a board for the full lesson, desk reference and printable cards.</p></div>
+<div><p class="eyebrow">LESSON BOARDS &nbsp; / &nbsp; 40 MINUTES</p><h1 tabindex="-1" id="intro">Pick a lesson</h1><p><strong>Teaching starts Tuesday 5 January 2027.</strong> Monday 4 January is staff training.</p><p>Use Print cards on the board before class. First minute directs pupils to Arrival on their own card.</p></div>
 <svg viewBox="0 0 350 164" aria-hidden="true">
 <circle cx="196" cy="82" r="74" fill="#ffd16a"/>
 <path d="M100 154Q151 57 254 100T350 76V164H100" fill="#479981"/><path d="M32 164Q140 43 258 147L279 164Z" fill="#113f4d"/><path d="M160 164Q250 76 350 113V164Z" fill="#136757"/><g fill="none" stroke="#146155" stroke-width="4" stroke-linecap="round"><path d="M135 60Q123 49 108 55M135 60Q139 46 154 45M91 38Q82 28 67 30M91 38Q96 26 109 25"/></g><path d="M290 106Q240 145 295 164H232Q219 141 290 106" fill="#fbf1c7"/></svg>
 </div>
+<div id="locator"><label id="finder"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input type="search" id="query" placeholder="Find a lesson or a topic" aria-label="Find a lesson or a topic" autocomplete="off"></label>
+<div id="launch" role="group" aria-label="How to start"><span>Open with</span><button type="button" id="introMode">First minute</button><button type="button" id="boardMode">Full board</button></div></div>
 <div id="weeks" role="group" aria-label="Filter by week"></div>
 <div id="paths" role="group" aria-label="Filter by pathway"></div>
 <div id="topics" role="group" aria-label="Filter by subject"></div>
 <div class="results"><h2 id="total" aria-live="polite">174 lessons</h2><button id="reset" hidden>Show all</button></div>
-<div id="grid">
+<p id="nomatch" hidden>Try a shorter word, or choose Show all to clear the filters.</p><div id="grid">
 <a class="tile base" href="./ART_BUILD_S1_W01_P1/index.html" data-code="ART_BUILD_S1_W01_P1" data-lane="BASE" data-subject="Art" data-week="1"><small>Art · BASE · Week 1</small><strong>The colour of waiting</strong><span>I can use a colour change to suggest a feeling.</span><b>Open lesson →</b></a>
 <a class="tile base" href="./ART_BUILD_S1_W01_P2/index.html" data-code="ART_BUILD_S1_W01_P2" data-lane="BASE" data-subject="Art" data-week="1"><small>Art · BASE · Week 1</small><strong>A score for a folded door</strong><span>I can join a sound and a colour cue to suggest a feeling.</span><b>Open lesson →</b></a>
 <a class="tile track" href="./ART_GROW_S1_W01_P1/index.html" data-code="ART_GROW_S1_W01_P1" data-lane="TRACK" data-subject="Art" data-week="1"><small>Art · TRACK · Week 1</small><strong>What keeps moving?</strong><span>I can test how a repeated form can suggest resilience through change.</span><b>Open lesson →</b></a>
 <a class="tile track" href="./ART_GROW_S1_W01_P2/index.html" data-code="ART_GROW_S1_W01_P2" data-lane="TRACK" data-subject="Art" data-week="1"><small>Art · TRACK · Week 1</small><strong>A change in the body&#x27;s line</strong><span>I can make and review a sequence that suggests resilience.</span><b>Open lesson →</b></a>
 <a class="tile base" href="./CAREERS_BUILD_S1_W01/index.html" data-code="CAREERS_BUILD_S1_W01" data-lane="BASE" data-subject="Careers" data-week="1"><small>Careers · BASE · Week 1</small><strong>Keep a spending diary</strong><span>I can track what went out and what stayed in a purse.</span><b>Open lesson →</b></a>
 <a class="tile summit" href="./CAREERS_LAUNCH_S1_W01/index.html" data-code="CAREERS_LAUNCH_S1_W01" data-lane="SUMMIT" data-subject="Careers" data-week="1"><small>Careers · SUMMIT · Week 1</small><strong>Workplace Expectations &amp; Behaviours</strong><span>Plan reliable shift arrival buffers and apply workplace dress, device, privacy and absence-call standards.</span><b>Open lesson →</b></a>
-<a class="tile all" href="./CHALLENGE_ALL_S1_W01/index.html" data-code="CHALLENGE_ALL_S1_W01" data-lane="ALL" data-subject="Challenge" data-week="1"><small>Challenge · All pathways · Week 1</small><strong>Budget a £12.00 Kit Tray &amp; Set Your Challenge Goal</strong><span>Complete a practical £12.00 classroom kit-budgeting challenge using practice coins and notes, prove exact change, and set one checkable Challenge award goal.</span><b>Open lesson →</b></a>
+<a class="tile all" href="./CHALLENGE_ALL_S1_W01/index.html" data-code="CHALLENGE_ALL_S1_W01" data-lane="ALL" data-subject="Challenge" data-week="1"><small>Challenge · All pathways · Week 1</small><strong>First aid: keep someone safe and get help</strong><span>To follow exact UK first aid accident and choking guidance safely, practise a clear 4-point emergency call using made-up address cards, and complete a Bronze, Silver or Gold first aid Challenge sheet.</span><b>Open lesson →</b></a>
 <a class="tile track" href="./COMMUNITY_GROW_S1_W01_L1/index.html" data-code="COMMUNITY_GROW_S1_W01_L1" data-lane="TRACK" data-subject="Community" data-week="1"><small>Community · TRACK · Week 1</small><strong>Review our project</strong><span>Review my own project work and use proof to choose one thing to keep or check.</span><b>Open lesson →</b></a>
 <a class="tile track" href="./COMMUNITY_GROW_S1_W01_L2/index.html" data-code="COMMUNITY_GROW_S1_W01_L2" data-lane="TRACK" data-subject="Community" data-week="1"><small>Community · TRACK · Week 1</small><strong>Refresh our project focus</strong><span>Compare two ways to meet a real need and put my reasoned proposal to the group.</span><b>Open lesson →</b></a>
 <a class="tile summit" href="./DT_LAUNCH_S1_W01/index.html" data-code="DT_LAUNCH_S1_W01" data-lane="SUMMIT" data-subject="Design and technology" data-week="1"><small>Design and technology · SUMMIT · Week 1</small><strong>Two bowls, one budget</strong><span>I can plan two balanced bowls and check their cost against a limit.</span><b>Open lesson →</b></a>
@@ -79,7 +102,7 @@ main{margin:auto;width:min(94%,1420px);padding:1.2rem 0 2rem}.hero{display:flex;
 <a class="tile track" href="./ART_GROW_S1_W02_P2/index.html" data-code="ART_GROW_S1_W02_P2" data-lane="TRACK" data-subject="Art" data-week="2"><small>Art · TRACK · Week 2</small><strong>A skill score another maker can read</strong><span>I can develop control of a repeated rhythm and log a usable performance cue.</span><b>Open lesson →</b></a>
 <a class="tile base" href="./CAREERS_BUILD_S1_W02/index.html" data-code="CAREERS_BUILD_S1_W02" data-lane="BASE" data-subject="Careers" data-week="2"><small>Careers · BASE · Week 2</small><strong>Get to work on time</strong><span>I can work back from a shift to find when to leave.</span><b>Open lesson →</b></a>
 <a class="tile summit" href="./CAREERS_LAUNCH_S1_W02/index.html" data-code="CAREERS_LAUNCH_S1_W02" data-lane="SUMMIT" data-subject="Careers" data-week="2"><small>Careers · SUMMIT · Week 2</small><strong>Health &amp; Safety at Work</strong><span>Identify workplace hazards, read the safety sign categories in the guide accurately, apply safe trainee controls without touching live faults, and report to a supervisor.</span><b>Open lesson →</b></a>
-<a class="tile all" href="./CHALLENGE_ALL_S1_W02/index.html" data-code="CHALLENGE_ALL_S1_W02" data-lane="ALL" data-subject="Challenge" data-week="2"><small>Challenge · All pathways · Week 2</small><strong>Solve a 20 cm Card-Bridge Load Challenge &amp; Map the Plan</strong><span>Solve a practical 20 cm card-bridge load problem within strict classroom kit limits, improve after Test 1, and map a 4-step community project plan.</span><b>Open lesson →</b></a>
+<a class="tile all" href="./CHALLENGE_ALL_S1_W02/index.html" data-code="CHALLENGE_ALL_S1_W02" data-lane="ALL" data-subject="Challenge" data-week="2"><small>Challenge · All pathways · Week 2</small><strong>Our world and my country</strong><span>To read maps accurately, give clear step directions, find countries sharing UK latitude and longitude or check flag proportions, use the 4-step resilience routine, and complete a real Challenge sheet.</span><b>Open lesson →</b></a>
 <a class="tile track" href="./COMMUNITY_GROW_S1_W02_L1/index.html" data-code="COMMUNITY_GROW_S1_W02_L1" data-lane="TRACK" data-subject="Community" data-week="2"><small>Community · TRACK · Week 2</small><strong>Choose a goal that fits</strong><span>Choose a useful draft goal that fits a need and the conditions we can check today.</span><b>Open lesson →</b></a>
 <a class="tile track" href="./COMMUNITY_GROW_S1_W02_L2/index.html" data-code="COMMUNITY_GROW_S1_W02_L2" data-lane="TRACK" data-subject="Community" data-week="2"><small>Community · TRACK · Week 2</small><strong>Make our goal clear</strong><span>Refine my first goal with a partner so the action, scope, role and review are clear.</span><b>Open lesson →</b></a>
 <a class="tile summit" href="./DT_LAUNCH_S1_W02/index.html" data-code="DT_LAUNCH_S1_W02" data-lane="SUMMIT" data-subject="Design and technology" data-week="2"><small>Design and technology · SUMMIT · Week 2</small><strong>Fold a safe cold wrap</strong><span>I can prepare a cold wrap in three steps and explain a safety check.</span><b>Open lesson →</b></a>
@@ -108,7 +131,7 @@ main{margin:auto;width:min(94%,1420px);padding:1.2rem 0 2rem}.hero{display:flex;
 <a class="tile track" href="./ART_GROW_S1_W03_P2/index.html" data-code="ART_GROW_S1_W03_P2" data-lane="TRACK" data-subject="Art" data-week="3"><small>Art · TRACK · Week 3</small><strong>Rehearse the plan before fixing it</strong><span>I can test a resilience plan and revise one making instruction.</span><b>Open lesson →</b></a>
 <a class="tile base" href="./CAREERS_BUILD_S1_W03/index.html" data-code="CAREERS_BUILD_S1_W03" data-lane="BASE" data-subject="Careers" data-week="3"><small>Careers · BASE · Week 3</small><strong>A good first day at work</strong><span>I can get ready for a shift and put a mistake right.</span><b>Open lesson →</b></a>
 <a class="tile summit" href="./CAREERS_LAUNCH_S1_W03/index.html" data-code="CAREERS_LAUNCH_S1_W03" data-lane="SUMMIT" data-subject="Careers" data-week="3"><small>Careers · SUMMIT · Week 3</small><strong>Experiencing Work: Placement &amp; Shift Simulation</strong><span>Sequence a simulated work-placement shift so induction, deadline jobs, protected rest breaks and supervisor sign-offs fit every constraint.</span><b>Open lesson →</b></a>
-<a class="tile all" href="./CHALLENGE_ALL_S1_W03/index.html" data-code="CHALLENGE_ALL_S1_W03" data-lane="ALL" data-subject="Challenge" data-week="3"><small>Challenge · All pathways · Week 3</small><strong>Craft &amp; Shake-Test a Folded Community Seed Packet</strong><span>Measure, fold, seal, label and shake-test a useful folded paper seed packet for the community project to an exact specification.</span><b>Open lesson →</b></a>
+<a class="tile all" href="./CHALLENGE_ALL_S1_W03/index.html" data-code="CHALLENGE_ALL_S1_W03" data-lane="ALL" data-subject="Challenge" data-week="3"><small>Challenge · All pathways · Week 3</small><strong>Make it by hand</strong><span>To follow a practical craft method step by step, maintain strict needle-count and scissors safety, test quality honestly, and complete a real Bronze, Silver or Gold craft Challenge sheet.</span><b>Open lesson →</b></a>
 <a class="tile track" href="./COMMUNITY_GROW_S1_W03_L1/index.html" data-code="COMMUNITY_GROW_S1_W03_L1" data-lane="TRACK" data-subject="Community" data-week="3"><small>Community · TRACK · Week 3</small><strong>Plan the task steps</strong><span>Build an ordered task plan from our goal and show where my own job fits.</span><b>Open lesson →</b></a>
 <a class="tile track" href="./COMMUNITY_GROW_S1_W03_L2/index.html" data-code="COMMUNITY_GROW_S1_W03_L2" data-lane="TRACK" data-subject="Community" data-week="3"><small>Community · TRACK · Week 3</small><strong>Check our task plan</strong><span>Check whether our task plan is ready and report one gap, its owner and a safe backup.</span><b>Open lesson →</b></a>
 <a class="tile summit" href="./DT_LAUNCH_S1_W03/index.html" data-code="DT_LAUNCH_S1_W03" data-lane="SUMMIT" data-subject="Design and technology" data-week="3"><small>Design and technology · SUMMIT · Week 3</small><strong>What should the next batch change?</strong><span>I can evaluate a dish using taste evidence, cost per portion and a nutrition detail.</span><b>Open lesson →</b></a>
@@ -137,7 +160,7 @@ main{margin:auto;width:min(94%,1420px);padding:1.2rem 0 2rem}.hero{display:flex;
 <a class="tile track" href="./ART_GROW_S1_W04_P2/index.html" data-code="ART_GROW_S1_W04_P2" data-lane="TRACK" data-subject="Art" data-week="4"><small>Art · TRACK · Week 4</small><strong>Let the audience find the return</strong><span>I can finish and present my resilience piece with evidence of its turning point.</span><b>Open lesson →</b></a>
 <a class="tile base" href="./CAREERS_BUILD_S1_W04/index.html" data-code="CAREERS_BUILD_S1_W04" data-lane="BASE" data-subject="Careers" data-week="4"><small>Careers · BASE · Week 4</small><strong>Make an appointment</strong><span>I can book a time that fits and pass on a short work message.</span><b>Open lesson →</b></a>
 <a class="tile summit" href="./CAREERS_LAUNCH_S1_W04/index.html" data-code="CAREERS_LAUNCH_S1_W04" data-lane="SUMMIT" data-subject="Careers" data-week="4"><small>Careers · SUMMIT · Week 4</small><strong>Following Instructions &amp; Teamwork</strong><span>Follow multi-step workplace SOPs in order, use check-back when instructions are unclear, coordinate team role splits and write exact handovers.</span><b>Open lesson →</b></a>
-<a class="tile all" href="./CHALLENGE_ALL_S1_W04/index.html" data-code="CHALLENGE_ALL_S1_W04" data-lane="ALL" data-subject="Challenge" data-week="4"><small>Challenge · All pathways · Week 4</small><strong>Use the 4-Step Routine on a Tricky Sign Tower &amp; Team Role</strong><span>Use one concrete 4-step routine (Stop, Name the sticking point, Try one change, Ask for one hint) on a genuinely tricky 25 cm sign-tower build and take on a clear team role.</span><b>Open lesson →</b></a>
+<a class="tile all" href="./CHALLENGE_ALL_S1_W04/index.html" data-code="CHALLENGE_ALL_S1_W04" data-lane="ALL" data-subject="Challenge" data-week="4"><small>Challenge · All pathways · Week 4</small><strong>Speak, sign and perform</strong><span>To perform clearly using steady pace, deliberate pauses, expression, or chest-high signing space, follow strict audio-only privacy rules, and complete a Bronze, Silver or Gold performance Challenge sheet.</span><b>Open lesson →</b></a>
 <a class="tile track" href="./COMMUNITY_GROW_S1_W04_L1/index.html" data-code="COMMUNITY_GROW_S1_W04_L1" data-lane="TRACK" data-subject="Community" data-week="4"><small>Community · TRACK · Week 4</small><strong>Practise a task skill</strong><span>Practise one skill from my role, keep my own sample and use a reader&#x27;s reply to guide the next try.</span><b>Open lesson →</b></a>
 <a class="tile track" href="./COMMUNITY_GROW_S1_W04_L2/index.html" data-code="COMMUNITY_GROW_S1_W04_L2" data-lane="TRACK" data-subject="Community" data-week="4"><small>Community · TRACK · Week 4</small><strong>Improve through practice</strong><span>Repeat my skill with one planned change and compare both attempts using the same check.</span><b>Open lesson →</b></a>
 <a class="tile summit" href="./DT_LAUNCH_S1_W04/index.html" data-code="DT_LAUNCH_S1_W04" data-lane="SUMMIT" data-subject="Design and technology" data-week="4"><small>Design and technology · SUMMIT · Week 4</small><strong>Choose a cloth for the job</strong><span>I can choose a fabric and a joining technique from a test and a product brief.</span><b>Open lesson →</b></a>
@@ -166,7 +189,7 @@ main{margin:auto;width:min(94%,1420px);padding:1.2rem 0 2rem}.hero{display:flex;
 <a class="tile track" href="./ART_GROW_S1_W05_P2/index.html" data-code="ART_GROW_S1_W05_P2" data-lane="TRACK" data-subject="Art" data-week="5"><small>Art · TRACK · Week 5</small><strong>Keep, reverse or adapt the edit</strong><span>I can make a fair comparison and decide which revision serves my aim.</span><b>Open lesson →</b></a>
 <a class="tile base" href="./CAREERS_BUILD_S1_W05/index.html" data-code="CAREERS_BUILD_S1_W05" data-lane="BASE" data-subject="Careers" data-week="5"><small>Careers · BASE · Week 5</small><strong>My first pay</strong><span>I can change a pay plan when one price goes up.</span><b>Open lesson →</b></a>
 <a class="tile summit" href="./CAREERS_LAUNCH_S1_W05/index.html" data-code="CAREERS_LAUNCH_S1_W05" data-lane="SUMMIT" data-subject="Careers" data-week="5"><small>Careers · SUMMIT · Week 5</small><strong>Customer Service Skills: Policy &amp; Polite Escalation</strong><span>Respond calmly to customer enquiries, check receipts and days against store policy limits and the £25 trainee authority cap, and escalate politely when needed.</span><b>Open lesson →</b></a>
-<a class="tile all" href="./CHALLENGE_ALL_S1_W05/index.html" data-code="CHALLENGE_ALL_S1_W05" data-lane="ALL" data-subject="Challenge" data-week="5"><small>Challenge · All pathways · Week 5</small><strong>Cost a Mini Social-Enterprise Stall Item &amp; Make the Sign</strong><span>Plan a small social-enterprise craft stall item by costing materials, setting a fair selling price, calculating net surplus for a community benefit, and making an A5 counter price-sign.</span><b>Open lesson →</b></a>
+<a class="tile all" href="./CHALLENGE_ALL_S1_W05/index.html" data-code="CHALLENGE_ALL_S1_W05" data-lane="ALL" data-subject="Challenge" data-week="5"><small>Challenge · All pathways · Week 5</small><strong>Make it on screen</strong><span>To plan and design clear digital leaflets, party invitations, 6-to-8-slide presentations, or composer fact pages, work out gross-to-net payslip sums accurately, and complete a Bronze, Silver or Gold Challenge sheet.</span><b>Open lesson →</b></a>
 <a class="tile track" href="./COMMUNITY_GROW_S1_W05_L1/index.html" data-code="COMMUNITY_GROW_S1_W05_L1" data-lane="TRACK" data-subject="Community" data-week="5"><small>Community · TRACK · Week 5</small><strong>Choose and check our kit</strong><span>Work safely using correct equipment and protective wear by matching items to our task, checking fit and condition with an adult, and stopping to report any failed check.</span><b>Open lesson →</b></a>
 <a class="tile track" href="./COMMUNITY_GROW_S1_W05_L2/index.html" data-code="COMMUNITY_GROW_S1_W05_L2" data-lane="TRACK" data-subject="Community" data-week="5"><small>Community · TRACK · Week 5</small><strong>Follow a safe work routine</strong><span>Work safely using correct equipment and protective wear by following agreed adult steps, stopping to report any mid-task problem or change, and finishing with instructed storage.</span><b>Open lesson →</b></a>
 <a class="tile summit" href="./DT_LAUNCH_S1_W05/index.html" data-code="DT_LAUNCH_S1_W05" data-lane="SUMMIT" data-subject="Design and technology" data-week="5"><small>Design and technology · SUMMIT · Week 5</small><strong>Two pieces that line up</strong><span>I can measure, cut and join two matched panels accurately.</span><b>Open lesson →</b></a>
@@ -195,7 +218,7 @@ main{margin:auto;width:min(94%,1420px);padding:1.2rem 0 2rem}.hero{display:flex;
 <a class="tile track" href="./ART_GROW_S1_W06_P2/index.html" data-code="ART_GROW_S1_W06_P2" data-lane="TRACK" data-subject="Art" data-week="6"><small>Art · TRACK · Week 6</small><strong>Curate an inspiration page</strong><span>I can present a researched influence and review how it changed my own work.</span><b>Open lesson →</b></a>
 <a class="tile base" href="./CAREERS_BUILD_S1_W06/index.html" data-code="CAREERS_BUILD_S1_W06" data-lane="BASE" data-subject="Careers" data-week="6"><small>Careers · BASE · Week 6</small><strong>Joining in, and my record</strong><span>I can plan a first visit and pick a piece of work that shows a skill.</span><b>Open lesson →</b></a>
 <a class="tile summit" href="./CAREERS_LAUNCH_S1_W06/index.html" data-code="CAREERS_LAUNCH_S1_W06" data-lane="SUMMIT" data-subject="Careers" data-week="6"><small>Careers · SUMMIT · Week 6</small><strong>Work-Experience Reflection: Evidence, Targets &amp; CV Lines</strong><span>Read supervisor placement logs accurately to evidence one workplace strength with figures, pinpoint one specific growth gap with a measurable target, and draft a factual CV line.</span><b>Open lesson →</b></a>
-<a class="tile all" href="./CHALLENGE_ALL_S1_W06/index.html" data-code="CHALLENGE_ALL_S1_W06" data-lane="ALL" data-subject="Challenge" data-week="6"><small>Challenge · All pathways · Week 6</small><strong>Audit Your Challenge Evidence Folder &amp; Review Progress</strong><span>Assemble and audit your Challenge award evidence folder against four proof checks, write an honest progress review backed by real numbers, and share one finished item calmly.</span><b>Open lesson →</b></a>
+<a class="tile all" href="./CHALLENGE_ALL_S1_W06/index.html" data-code="CHALLENGE_ALL_S1_W06" data-lane="ALL" data-subject="Challenge" data-week="6"><small>Challenge · All pathways · Week 6</small><strong>Food, planet and table + my progress</strong><span>To check food-miles origins, lay a three-course place setting, plan carbon-footprint or food-waste reductions and a 5-day packed-lunch budget, and review my tracker progress towards 10 of 14 challenges.</span><b>Open lesson →</b></a>
 <a class="tile track" href="./COMMUNITY_GROW_S1_W06_L1/index.html" data-code="COMMUNITY_GROW_S1_W06_L1" data-lane="TRACK" data-subject="Community" data-week="6"><small>Community · TRACK · Week 6</small><strong>Carry out our contribution</strong><span>Deliver an agreed service or product contribution by confirming who our work helps, carrying out our role safely, checking and improving quality, and keeping prepared work distinct from completed handover.</span><b>Open lesson →</b></a>
 <a class="tile track" href="./COMMUNITY_GROW_S1_W06_L2/index.html" data-code="COMMUNITY_GROW_S1_W06_L2" data-lane="TRACK" data-subject="Community" data-week="6"><small>Community · TRACK · Week 6</small><strong>Complete and record the handover</strong><span>Deliver an agreed service or product to the community via the adult-arranged route, record what actually reached users with a traceable source, and act on real feedback while keeping pending items visible.</span><b>Open lesson →</b></a>
 <a class="tile summit" href="./DT_LAUNCH_S1_W06/index.html" data-code="DT_LAUNCH_S1_W06" data-lane="SUMMIT" data-subject="Design and technology" data-week="6"><small>Design and technology · SUMMIT · Week 6</small><strong>How did the sleeve perform?</strong><span>I can finish a card sleeve, test it against its purpose and use evidence to judge one improvement.</span><b>Open lesson →</b></a>
@@ -258,7 +281,28 @@ main{margin:auto;width:min(94%,1420px);padding:1.2rem 0 2rem}.hero{display:flex;
     k => k === 'ALL' ? 'All' : k, k => { lane = k; topic = ''; });
   const topics = buttons('topics', ['', ...Array.from(new Set(cards.map(a => a.dataset.subject))).sort()],
     k => k || 'All subjects', k => { topic = k; });
+  const search = el('query');
+  const plain = s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const keys = cards.map(a=>plain(a.dataset.code+' '+a.textContent+' '+a.dataset.subject+' '+a.dataset.lane+' week '+a.dataset.week));
+  function switchView(first){
+    pressed(el('introMode'),first);pressed(el('boardMode'),!first);
+    for(const a of cards){
+      a.hash=first?'first-minute':'';
+      a.querySelector('b').textContent=first?'First minute →':'Open board →';
+    }
+  }
+  el('introMode').onclick=()=>switchView(true);
+  el('boardMode').onclick=()=>switchView(false);
+  switchView(true);
+  search.oninput=()=>update();
+  search.addEventListener('keydown',e=>{
+   if(e.key!=='Enter')return;
+   const shown=cards.filter(a=>!a.hidden);
+   if(shown.length===1)shown[0].click();
+   else if(shown.length>1)shown[0].focus();
+  });
   function update() {
+    const parts=plain(search.value).split(' ').filter(Boolean);
     const fits = a => (!week || a.dataset.week === week) && (lane === 'ALL' || a.dataset.lane === 'ALL' || a.dataset.lane === lane);
     for (const b of weeks) pressed(b, b.dataset.value === week);
     for (const b of paths) pressed(b, b.dataset.value === lane);
@@ -268,12 +312,13 @@ main{margin:auto;width:min(94%,1420px);padding:1.2rem 0 2rem}.hero{display:flex;
     }
     let count = 0;
     for (const a of cards) {
-      a.hidden = !fits(a) || !!topic && a.dataset.subject !== topic;
+      a.hidden = !parts.every(part=>keys[cards.indexOf(a)].includes(part)) || !fits(a) || !!topic && a.dataset.subject !== topic;
       if (!a.hidden) count++;
     }
+    el('nomatch').hidden = count>0;
     el('total').textContent = count + (count === 1 ? ' lesson' : ' lessons');
   }
-  el('reset').onclick = () => { week = ''; lane = 'ALL'; topic = ''; update(); };
+  el('reset').onclick = () => { search.value=''; week = ''; lane = 'ALL'; topic = ''; update(); };
   update();
 })();
 </script>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<title>Which shelf needs attention? · SUMMIT · Spring 1 · Made by Matt</title>
+<title>Shelf checks · SUMMIT · Spring 1 · Made by Matt</title>
 <style>
 
 :root{
@@ -517,28 +517,131 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
 </style>
 
 <style id="mbm-public">#nsTopBtn,#packsTopBtn,#playbookBtn{display:none!important}#allLessons,.topbar a.pdfLink{color:inherit;text-decoration:none}.topbar a.pdfLink{display:inline-flex;align-items:center}</style>
-</head>
+<style>/* The first minute is part of Arrival. */
+.mstart,.mtools{background:#ffe09a;color:#162936;border:1px solid #ffe09a;border-radius:9px;min-height:36px;padding:6px 13px;font:700 15px/1.25 system-ui;cursor:pointer;white-space:nowrap}
+.mtools{display:none;background:#294652;border-color:#74909d;color:white}
+body:has(#minute[open]){overflow:hidden!important}
+#minute{--qm:#075d54;--qd:#102f3d;--ql:#dff0e7;--qs:#b2c8c4;box-sizing:border-box;position:fixed;inset:0;width:min(1120px,96vw);height:fit-content;max-height:94vh;max-height:94dvh;margin:auto;border:none;border-radius:24px;padding:0;background:var(--paper,#fffefa);color:var(--qd);font:500 clamp(17px,1.34vw,24px)/1.4 system-ui,sans-serif;text-align:left;box-shadow:0 22px 68px #00141f55;overflow:auto;overscroll-behavior:contain}
+#minute::backdrop{background:rgb(9 32 43 / .86)}
+#minute *{box-sizing:border-box}
+#minute [hidden]{display:none!important}
+#minute p,#minute h2{margin:0;text-transform:none;max-width:none;color:inherit}
+#minute button,.mstart,.mtools{touch-action:manipulation}
+#minute button{cursor:pointer;font:inherit;font-weight:700;line-height:1.27;text-transform:none;letter-spacing:normal;white-space:normal;border:1.5px solid var(--qs);padding:.7em 1em;border-radius:13px;color:var(--qd);background:var(--paper,#fffefa);box-shadow:none;min-height:46px;text-align:left}
+#minute button:hover{border-color:var(--qm);box-shadow:inset 0 0 0 1px var(--qm)}
+#minute button:focus-visible,header.topbar .mstart:focus-visible,header.topbar .mtools:focus-visible{outline:4px solid #de7b24;outline-offset:3px}
+#minute .mqback{position:sticky;top:0;z-index:3;padding:.72em 1.45em;display:flex;align-items:center;gap:1em;background:#112f3c;color:white;justify-content:space-between}
+#minute .mqback strong{font-size:.9em;display:flex;align-items:center;gap:.65em;min-width:0}
+#minute .mqback small{color:#ffdf98;white-space:nowrap;font-size:.92em;letter-spacing:.08em;text-transform:uppercase}
+#minute .mqback span{font-size:1em;font-weight:550;border-left:1px solid #98b2af;padding-left:.78em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#minute .mqback button{min-width:max-content;background:#214954;color:white;border-color:#769196;font-size:.91em;min-height:42px}
+#minute .mqbody{display:grid;grid-template-columns:30% 1fr}
+#minute .mqleft{display:flex;flex-direction:column;align-items:start;justify-content:center;background:var(--ql);padding:1.3em 1.5em;gap:.68em}
+#minute .mqleft>svg{width:100%;height:auto;max-height:230px;align-self:center}
+#minute .mqleft strong{font-size:1.1em;font-weight:800;line-height:1.18}
+#minute .mqleft p{font-size:.96em;line-height:1.42}
+#minute .mqleft small{font-size:.74em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--qm)}
+#minute .mqwork{padding:clamp(17px,2.5vw,37px);display:flex;min-width:0;flex-direction:column;align-items:stretch;gap:1.05em;justify-content:center}
+#minute .mqkind{font-size:.78em;letter-spacing:.12em;font-weight:800;text-transform:uppercase;color:var(--qm)}
+#minute h2{font-size:clamp(25px,2.35vw,39px);line-height:1.2;letter-spacing:-.028em;font-weight:760}
+#minute .mqoptions{display:flex;gap:.55em;flex-direction:column}
+#minute .mqoption{display:flex;align-items:center;gap:.76em;flex:1 1 auto;min-width:0;font-size:1.1em;padding:.56em .78em}
+#minute .mqletter{flex:0 0 1.88em;display:inline-grid;place-items:center;margin:0;height:1.88em;background:#e6efef;border-radius:9px;color:#143e49;font-weight:800;font-size:.9em}
+#minute .mqoption[aria-pressed=true]{background:#e6f3ec;color:#123d39;border-color:#107566;box-shadow:inset 0 0 0 1px #107566}
+#minute .mqoption[aria-pressed=true] .mqletter{background:#0c6057;color:white}
+#minute .mqhint,#minute .mqfeed{border-left:4px solid #128070;border-radius:4px 12px 12px 4px;padding:.65em .9em;background:#e4f3ef;line-height:1.4}
+#minute .mqhint,#minute .mqfeed[data-ask=yes]{border-color:#c07712;background:#fff3d8}
+#minute .mqstep{display:flex;align-items:baseline;gap:.7em;font-size:1.12em;padding:.7em .88em;border:1px solid #bacdc8;border-radius:14px;font-weight:600}
+#minute .mqcontrols{display:flex;align-items:center;gap:.45em;flex-wrap:wrap}
+#minute .mqcontrols button{font-size:.9em;padding:.68em .9em}
+#minute button.mqnext{background:var(--qm);color:#fff;border-color:var(--qm);margin-left:auto}
+#minute .mqcontrols button[aria-expanded=true]{color:#654315;background:#fff3d8;border-color:#c07712}
+#minute .mqcontrols button:disabled{opacity:.55;cursor:default}
+#minute .mqback button:hover{background:#345c66}
+#minute .mqcontrols .mqnext:hover{background:#16483f}
+#minute .mqcolour{width:2.3em;height:1.4em;flex-shrink:0;border-radius:6px;border:1px solid #132e3873;margin-left:auto}
+@media(min-width:1650px){#minute{width:min(1450px,93vw)}}
+@media(max-width:850px){
+#minute{width:96vw;max-height:96dvh;border-radius:17px;font-size:16px}
+#minute .mqback{padding:.7em .9em;gap:.6em}
+#minute .mqback strong{font-size:.8em}
+#minute .mqback span{display:none}
+#minute .mqback button{min-height:42px;font-size:.92em}
+#minute .mqbody{grid-template-columns:1fr}
+#minute .mqleft{display:grid;grid-template-columns:80px minmax(0,1fr);align-content:center;justify-content:start;padding:.6em 1em;column-gap:.95em;row-gap:.1em}
+#minute .mqleft>svg{grid-row:1/4;width:80px;max-height:80px}
+#minute .mqleft p{font-size:.88em}
+#minute .mqleft strong{font-size:1em}
+#minute .mqleft small{font-size:.68em}
+#minute .mqwork{gap:.78em}
+#minute .mqoption,#minute .mqstep{font-size:1.025em}
+#minute .mqcontrols button{font-size:.9em}
+}
+@media(max-width:760px){
+header.topbar .mtools{display:inline-flex;align-items:center;min-height:40px}
+header.topbar .top-tools.mcollapsed{display:none!important}
+header.topbar .mstart{margin-left:auto;min-height:40px}
+header.topbar .brand{display:none}
+header.topbar{gap:6px}
+header.topbar .ttl-wrap{order:3}
+header.topbar .top-tools{order:4}
+header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:14px;padding:6px 8px}
+}
+@media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
+@media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
   <a href="../index.html" id="allLessons">← All lessons</a>
   <span class="brand">Made by Matt</span>
   <div class="ttl-wrap">
-    <span class="ttl">Which shelf needs attention?</span>
+    <span class="ttl">Shelf checks</span>
     <span class="meta">Computing · SUMMIT · Spring 1 · Week 1</span>
   </div>
-  <div class="top-tools">
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
+  <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Temporary typing pad visible on this screen">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
-    <button id="packsTopBtn" class="tbtn accent-btn" title="Choose a task card, adjust its layout and print">Print cards</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <button id="playbookBtn" class="tbtn" title="40-min plan, Prompt Ladder, Adaptive Playbook &amp; Run Sheet">Staff guide</button>
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Staff sheet: who gets which card, question chain, answers">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -575,10 +678,10 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
     <button><span>7 · Check</span><small>33–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
-<div id="goalline"><b>Goal</b>I can enter stock data, sort whole records and use the result to brief the desk.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>I can enter stock data, sort whole records and use the result to brief the desk.</span></label><label><input type="checkbox" data-sc="1"><span>I kept each item with its count and shelf.</span></label><label><input type="checkbox" data-sc="2"><span>I can show why this shelf comes first.</span></label></div></div>
+<div id="goalline"><b>Goal</b>I can enter stock data, sort whole records and use the result to brief the desk.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>I can keep each item with its count and shelf.</span></label><label><input type="checkbox" data-sc="2"><span>I can show why this shelf comes first.</span></label></div></div>
 <div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board">
   <span class="rr-tag">Board Rule</span>
   <div class="rr-steps"><span class="rr-step" data-rstep="0">Enter the slips </span> → <span class="rr-step" data-rstep="1"> Sort whole rows </span> → <span class="rr-step" data-rstep="2"> Brief the runner</span></div>
@@ -586,129 +689,19 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
 
 <main class="deck">
 
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive · Equipment desk</h1>
-      <span class="pill">0–5 min · silent · on your own</span>
-      <span class="pill muted">Your card</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">Recall clues</button>
-      <button class="mini-btn gold" id="arrPlusBtn">★+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all (4 min)</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Open your book. Start with what you remember.</span>
-    <span class="pill ok">Quiet thinking time</span>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Look closely</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 372" role="img" aria-label="Which shelf needs attention?"><title>Which shelf needs attention?</title><rect x="1" y="1" width="658" height="370" rx="4" fill="#f3f1e8" stroke="#536b78" stroke-width="2"></rect><text x="15" y="28" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Desk source · enter all three fields</text><text x="12" y="63" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">1</text><rect x="35" y="41" width="156" height="34" rx="4" fill="#cee3da" stroke="#536b78" stroke-width="2"></rect><text x="41" y="63" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#193844">A · Item</text><rect x="191" y="41" width="156" height="34" rx="4" fill="#cee3da" stroke="#536b78" stroke-width="2"></rect><text x="197" y="63" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#193844">B · Ready</text><rect x="347" y="41" width="156" height="34" rx="4" fill="#cee3da" stroke="#536b78" stroke-width="2"></rect><text x="353" y="63" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#193844">C · Shelf</text><text x="12" y="97" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">2</text><rect x="35" y="75" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="41" y="97" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Clips</text><rect x="191" y="75" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="197" y="97" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">7</text><rect x="347" y="75" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="353" y="97" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Blue</text><text x="12" y="131" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">3</text><rect x="35" y="109" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="41" y="131" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Mats</text><rect x="191" y="109" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="197" y="131" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">3</text><rect x="347" y="109" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="353" y="131" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Gold</text><text x="12" y="165" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">4</text><rect x="35" y="143" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="41" y="165" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Boards</text><rect x="191" y="143" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="197" y="165" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">3</text><rect x="347" y="143" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="353" y="165" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Ash</text><text x="12" y="199" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">5</text><rect x="35" y="177" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="41" y="199" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Trays</text><rect x="191" y="177" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="197" y="199" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">9</text><rect x="347" y="177" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="353" y="199" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Reed</text><text x="16" y="232" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Desk request</text><text x="16" y="253" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">Enter the slips in three columns in a local sheet. Sort by Ready, smallest</text><text x="16" y="272" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">first. Break ties by Item, A to Z. Keep the header out of the data.</text><text x="16" y="300" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Hand-off</text><text x="16" y="321" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">The desk runner checks stock below 5 first. Report the first two items and</text><text x="16" y="340" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">their shelves, then verify one entire sorted row against its slip.</text></svg></div>
-        <div class="canvas-bar"><span>Equipment desk</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top">
-            <h3>Joining now?</h3>
-            <button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button>
-          </div>
-          <ul><li>Use your short-sequence card.</li></ul>
-          <div class="cc-foot">Return to the current stage when ready.</div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Open your book or use the type pad.</li><li class="dim">Try each recall question.</li><li class="dim">Think about the lead-in.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">In a stock sheet, how do you follow the fields that belong to one item's row?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Put a finger on one item name. Trace the cells holding that same item's count and shelf.</div><div class="ans">Move across one numbered row</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">What does the heading above a stock column tell the reader?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Look at a heading such as Shelf. What would you expect all the entries underneath it to have in common?</div><div class="ans">Which field each entry represents</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">Which sequence shows three stock counts in ascending order?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Start at the first count and compare each neighbour. Say which direction the values travel all the way along.</div><div class="ans">2, then 5, then 8</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">Look at stock slips. What will you need to find out?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Point to the material or record that led you to that decision.</div><div class="ans">Put each record in its own row and counts in a number column.</div></div><div class="book-frame">Answer the three recall questions in your book or usual mode.</div>
-      <div class="stretch-box" id="arrPlusBox">Inspect a numeric cell and check how the sheet treats it.</div>
-      <div class="late-tip">Use your short-sequence card.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter · spot the fault</h1>
-      <span class="pill">5–8 min · on your own · write then show</span>
-      <span class="pill gold">First response</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare choices</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Work on your own first. Save the detail that decided it.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Spot the fault</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 122" role="img" aria-label="Inspect the brief"><title>Inspect the brief</title><rect x="1" y="1" width="658" height="120" rx="4" fill="#f3f1e8" stroke="#536b78" stroke-width="2"></rect><text x="16" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#193844">Inspect the brief</text><rect x="15" y="36" width="630" height="73" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><rect x="16" y="36" width="8" height="73" rx="4" fill="#60867a" stroke="#536b78" stroke-width="2"></rect><text x="35" y="58" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#193844">Decision brief</text><text x="35" y="80" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">A source row is Pens, 8, Bay C. After sorting it reads Pens, 2,</text><text x="35" y="100" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">Bay C. Which fault best fits?</text></svg></div>
-      <div class="canvas-bar"><span>Make a first choice.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">How to inspect the case</h3></div>
-        <ul><li>Compare the fields that stayed and the field that changed.</li><li>Point to one feature before you compare answers.</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the case.</li><li class="dim">Record your choice and reason.</li><li class="dim">Show it quietly or pass.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">A source row is Pens, 8, Bay C. After sorting it reads Pens, 2, Bay C. Which fault best fits?</p>
-      <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>A ·</b> Only shelves were moved</div><div class="opt-why">↻ Compare the fields that stayed and the field that changed.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>B ·</b> Only counts were moved</div><div class="opt-why">✓ The item and shelf stayed put while the number changed. A whole-row sort would keep all three together.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C ·</b> Whole rows were moved</div><div class="opt-why">↻ Compare the fields that stayed and the field that changed.</div></button></div>
-      <div class="tally-bar noprint">
-        <b>Silent tally:</b>
-
-
-
-
-      </div>
-      <div class="book-frame">
-        <b>In your book · one response</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">Frame</button>
-          <button data-tier="ind">Starter</button>
-          <button data-tier="asp">Own words</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">Read the two Pens rows one field at a time. Point to the part that moved while Pens and Bay C stayed in place.</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>Match Pens, 8, Bay C to the row after sorting. Which sort fault could alter that one field without moving the rest?</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Explain the change from Pens, 8, Bay C to Pens, 2, Bay C. Test your explanation against the fields that still agree with the slip.</div>
-      </div>
-      <div class="late-tip">Start with one choice. Tell an adult quietly if you prefer.</div>
-
-    </div>
-  </div>
-</section>
-
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do · Watch the model</h1>
       <span class="pill">8–13 min · teacher models → fade to you</span>
-      <span class="pill muted">Watch, then try</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal step boxes</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
@@ -721,148 +714,26 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
         <h2 id="idoVisTitle">Read the columns</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 270" role="img" aria-label="Read the columns"><title>Read the columns</title><rect x="1" y="1" width="658" height="268" rx="4" fill="#f3f1e8" stroke="#536b78" stroke-width="2"></rect><text x="15" y="28" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Trial stock slips</text><text x="12" y="63" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">1</text><rect x="35" y="41" width="156" height="34" rx="4" fill="#cee3da" stroke="#536b78" stroke-width="2"></rect><text x="41" y="63" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#193844">A · Item</text><rect x="191" y="41" width="156" height="34" rx="4" fill="#cee3da" stroke="#536b78" stroke-width="2"></rect><text x="197" y="63" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#193844">B · Ready</text><rect x="347" y="41" width="156" height="34" rx="4" fill="#cee3da" stroke="#536b78" stroke-width="2"></rect><text x="353" y="63" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#193844">C · Shelf</text><text x="12" y="97" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">2</text><rect x="35" y="75" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="41" y="97" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Bands</text><rect x="191" y="75" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="197" y="97" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">6</text><rect x="347" y="75" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="353" y="97" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Fir</text><text x="12" y="131" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">3</text><rect x="35" y="109" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="41" y="131" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Pads</text><rect x="191" y="109" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="197" y="131" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">2</text><rect x="347" y="109" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="353" y="131" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Elm</text><text x="12" y="165" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">4</text><rect x="35" y="143" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="41" y="165" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Bags</text><rect x="191" y="143" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="197" y="165" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">2</text><rect x="347" y="143" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="353" y="165" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Yew</text><text x="16" y="198" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Read the columns</text><text x="16" y="219" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">Trial slips: Bands 6 Fir, Pads 2 Elm, Bags 2 Yew. Fields are Item, Ready</text><text x="16" y="238" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">and Shelf.</text></svg></div>
+      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 660 270" role="img" aria-label="Read the columns"><title>Read the columns</title><rect x="1" y="1" width="658" height="268" rx="4" fill="#f3f1e8" stroke="#536b78" stroke-width="2"></rect><text x="15" y="28" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Trial stock slips</text><text x="12" y="63" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">1</text><rect x="35" y="41" width="156" height="34" rx="4" fill="#cee3da" stroke="#536b78" stroke-width="2"></rect><text x="41" y="63" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#193844">A · Item</text><rect x="191" y="41" width="156" height="34" rx="4" fill="#cee3da" stroke="#536b78" stroke-width="2"></rect><text x="197" y="63" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#193844">B · Ready</text><rect x="347" y="41" width="156" height="34" rx="4" fill="#cee3da" stroke="#536b78" stroke-width="2"></rect><text x="353" y="63" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#193844">C · Shelf</text><text x="12" y="97" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">2</text><rect x="35" y="75" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="41" y="97" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Bands</text><rect x="191" y="75" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="197" y="97" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">6</text><rect x="347" y="75" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="353" y="97" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Fir</text><text x="12" y="131" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">3</text><rect x="35" y="109" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="41" y="131" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Pads</text><rect x="191" y="109" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="197" y="131" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">2</text><rect x="347" y="109" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="353" y="131" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Elm</text><text x="12" y="165" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">4</text><rect x="35" y="143" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="41" y="165" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Bags</text><rect x="191" y="143" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="197" y="165" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">2</text><rect x="347" y="143" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="353" y="165" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Yew</text><text x="16" y="198" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Read the columns</text><text x="16" y="219" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">Trial slips: Bands 6 Fir, Pads 2 Elm, Bags 2 Yew. Fields are Item, Ready</text><text x="16" y="238" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">and Shelf.</text></svg></div>
       <div class="canvas-bar"><span id="idoVisCap">Trial slips: Bands 6 Fir, Pads 2 Elm, Bags 2 Yew. Fields are Item, Ready and Shelf.</span></div>
       <div class="analogy-box" id="idoAnalogy">My practice row reads “Cord, 4, Red”. I enter all three fields on one line and check that Red is still beside Cord.</div>
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Watch the first example.</li><li class="dim">Anticipate the next move.</li><li class="dim">Try the last step before the reveal.</li></ol>
-      </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Read the columns</button><button class="tab-btn" data-idotab="1">2 · Pick a range</button><button class="tab-btn" data-idotab="2">3 · Resolve the tie</button><button class="tab-btn" data-idotab="3">4 · Check a result</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Read the columns</b></p><p>Trial slips: Bands 6 Fir, Pads 2 Elm, Bags 2 Yew. Fields are Item, Ready and Shelf.</p><div class="wo"><span class="wl">What belongs on one row?</span><span class="wp">Think, then reveal</span><span class="wa">I enter each item with its own count and shelf because the runner needs all three pieces to stay together.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Pick a range</b></p><p>The header is in row 1. Three records occupy rows 2 to 4.</p><div class="wo"><span class="wl">What should move together?</span><span class="wp">Think, then reveal</span><span class="wa">I select the complete table and identify the header. Sorting only the counts could put a correct number on the wrong shelf.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Resolve the tie</b></p><p>Pads and Bags both show 2. The trial requests ascending Ready, then alphabetical Item.</p><div class="wo"><span class="wl">Which goes first?</span><span class="wp">Think, then reveal</span><span class="wa">I put Bags before Pads because B comes before P when their counts tie. Bands follows with 6.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Try the last move · Check a result</b></p><p>The first trial row now reads Bags, 2, Yew.</p><div class="wo"><span class="wl">How do I know the sort kept a real record?</span><span class="wp">Think, then reveal</span><span class="wa">I find the Bags slip and compare all three fields. Its shelf is Yew, so the new row still describes the original item.</span></div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Read the columns</b></p><p>Trial slips: Bands 6 Fir, Pads 2 Elm, Bags 2 Yew. Fields are Item, Ready and Shelf.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">I enter each item with its own count and shelf because the runner needs all three pieces to stay together.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Pick a range</b></p><p>The header is in row 1. Three records occupy rows 2 to 4.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">I select the complete table and identify the header. Sorting only the counts could put a correct number on the wrong shelf.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Resolve the tie</b></p><p>Pads and Bags both show 2. The trial requests ascending Ready, then alphabetical Item.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">I put Bags before Pads because B comes before P when their counts tie. Bands follows with 6.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Worked example · Check a result</b></p><p>The first trial row now reads Bags, 2, Yew.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">I find the Bags slip and compare all three fields. Its shelf is Yew, so the new row still describes the original item.</span></div></div></div>
       <details class="catch-card"><summary>Hear the worked decision</summary><p>I select Item, Ready and Shelf together because the runner needs the count and shelf to travel with the item. Bags and Pads both have 2 ready, so I use the second key, Item A to Z, to put Bags first. I read back “Bags, 2, Yew” against its slip because a column of correctly ordered numbers could still be beside the wrong items.</p></details>
     </div>
   </div>
 </section>
 
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do · fix a broken example</h1>
-      <span class="pill">13–17 min · together · decide privately or pass</span>
-      <span class="pill gold">Think together</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Think, compare with a partner, then volunteer a reason.</span>
-    <span class="pill ok" id="wd1Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Fix a broken example</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 210" role="img" aria-label="Study the cases"><title>Study the cases</title><rect x="1" y="1" width="658" height="208" rx="4" fill="#f3f1e8" stroke="#536b78" stroke-width="2"></rect><text x="16" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#193844">Study the cases</text><rect x="15" y="36" width="630" height="53" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><rect x="16" y="36" width="8" height="53" rx="4" fill="#60867a" stroke="#536b78" stroke-width="2"></rect><text x="35" y="58" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#193844">Record one</text><text x="35" y="80" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">A slip reads Reels, 12, Ash. Which row copies it accurately?</text><rect x="15" y="98" width="630" height="73" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><rect x="16" y="98" width="8" height="73" rx="4" fill="#60867a" stroke="#536b78" stroke-width="2"></rect><text x="35" y="120" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#193844">Record two</text><text x="35" y="142" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">Tubs 5 and Tape 5 tie in a count sort. Item A to Z breaks ties.</text><text x="35" y="162" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">What order follows?</text><text id="stamp-3-0" x="30" y="195" fill="#33556a" font-family="sans-serif" font-size="15">Case 1</text><text id="stamp-3-1" x="160" y="195" fill="#33556a" font-family="sans-serif" font-size="15">Case 2</text></svg></div>
-      <div class="canvas-bar"><span id="wd1Cap">Use the evidence before hearing another reason.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Look for the deciding detail.</li><li class="dim">Compare your reasons.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">First case</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">A slip reads Reels, 12, Ash. Which row copies it accurately?</div><div class="wd-clue" id="clue-wd1-0">Check the count and shelf independently.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">Reels, 12, Ash</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">Reels, 21, Ash</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">Reels, 12, Elm</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Second case</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">Tubs 5 and Tape 5 tie in a count sort. Item A to Z breaks ties. What order follows?</div><div class="wd-clue" id="clue-wd1-1">Compare the letters after their shared initial.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">Tubs then Tape</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">Tie left unsorted</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">Tape then Tubs</button></div><div class="wd-fb" id="fb-wd1-1"></div></div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="" >Start again</button><button type="button" id="useMore" class="" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>Vests · 3 · Bay B. Cones · 6 · Bay C. Sort largest first. Only the counts move. Can we trust the rows?</h2><p class="">Predict which label will be wrong. Direct the first swap.</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="">Vests now shows 6, but its slip says 3. Undo. Move Cones, 6 and Bay C together.</p></div><div class="hingeStep" hidden><p class="">Now both have 3. Sort by item A to Z. Which whole row goes first?</p></div><div class="hingeStep" hidden><p class="">Cones · 3 · Bay C comes before Vests. Check both shelves against the slips.</p></div></div><button type="button" id="hingeBack" class="" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>5 · We do 2 · Test the decision</h1>
-      <span class="pill">17–20 min · hinge and retry</span>
-      <span class="pill gold">Decision and reason</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Parallel recheck (no menu)</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Keep your first decision. Check it against a second case.</span>
-    <span class="pill ok" id="wd2Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Test the decision</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 230" role="img" aria-label="Study the cases"><title>Study the cases</title><rect x="1" y="1" width="658" height="228" rx="4" fill="#f3f1e8" stroke="#536b78" stroke-width="2"></rect><text x="16" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#193844">Study the cases</text><rect x="15" y="36" width="630" height="73" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><rect x="16" y="36" width="8" height="73" rx="4" fill="#60867a" stroke="#536b78" stroke-width="2"></rect><text x="35" y="58" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#193844">Case one</text><text x="35" y="80" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">A sorted row reads Looms, 4, Moss. Which check can establish that</text><text x="35" y="100" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">the row stayed together?</text><rect x="15" y="118" width="630" height="73" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><rect x="16" y="118" width="8" height="73" rx="4" fill="#60867a" stroke="#536b78" stroke-width="2"></rect><text x="35" y="140" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#193844">Hinge case</text><text x="35" y="162" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">A runner checks stock below 4. Cups have 4, Clips 2 and Cases 6.</text><text x="35" y="182" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">Which item qualifies?</text><text id="stamp-4-0" x="30" y="215" fill="#33556a" font-family="sans-serif" font-size="15">Case 1</text><text id="stamp-4-1" x="160" y="215" fill="#33556a" font-family="sans-serif" font-size="15">Case 2</text></svg></div>
-      <div class="canvas-bar"><span id="wd2Cap">Use the evidence before hearing another reason.</span></div>
-      <div class="parallel-box" id="parallelBox"><h4>Parallel check</h4><p>A request says at most 3. Strips have 3 and Cases have 4. Which is in scope?</p><button class="mini-btn" id="parRevBtn">Reveal after your try</button><div class="wd-fb ok" id="parAns">Strips, because at most includes 3.</div></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Try each case.</li><li class="dim">Keep your first answer before checking.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Rehearse</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">A sorted row reads Looms, 4, Moss. Which check can establish that the row stayed together?</div><div class="wd-clue" id="clue-wd2-0">Look for something that checks the links between fields.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">Match the row count to the header</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">Match all three fields to the slip</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">Match the first field to its column</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Hinge</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">A runner checks stock below 4. Cups have 4, Clips 2 and Cases 6. Which item qualifies?</div><div class="wd-clue" id="clue-wd2-1">Use the exact boundary word on the request.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">Clips for checking</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">Cups for checking</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">Cases for checking</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div>
-      <div class="self-check">Point to the detail that supports your decision.</div>
-
-    </div>
-  </div>
-</div></section>
-
-
-<section class="screen" id="scr-solo"><div class="newunit"><div class="newbar"><span class="eyebrow">My task   /   One step at a time</span><div><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary" >Next step →</button></div></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source" tabindex="0"><div class="benchArt picBack"><div id="soloSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 372" role="img" aria-label="Which shelf needs attention?"><title>Which shelf needs attention?</title><rect x="1" y="1" width="658" height="370" rx="4" fill="#f3f1e8" stroke="#536b78" stroke-width="2"></rect><text x="15" y="28" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Desk source · enter all three fields</text><text x="12" y="63" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">1</text><rect x="35" y="41" width="156" height="34" rx="4" fill="#cee3da" stroke="#536b78" stroke-width="2"></rect><text x="41" y="63" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#193844">A · Item</text><rect x="191" y="41" width="156" height="34" rx="4" fill="#cee3da" stroke="#536b78" stroke-width="2"></rect><text x="197" y="63" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#193844">B · Ready</text><rect x="347" y="41" width="156" height="34" rx="4" fill="#cee3da" stroke="#536b78" stroke-width="2"></rect><text x="353" y="63" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#193844">C · Shelf</text><text x="12" y="97" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">2</text><rect x="35" y="75" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="41" y="97" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Clips</text><rect x="191" y="75" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="197" y="97" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">7</text><rect x="347" y="75" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="353" y="97" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Blue</text><text x="12" y="131" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">3</text><rect x="35" y="109" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="41" y="131" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Mats</text><rect x="191" y="109" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="197" y="131" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">3</text><rect x="347" y="109" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="353" y="131" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Gold</text><text x="12" y="165" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">4</text><rect x="35" y="143" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="41" y="165" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Boards</text><rect x="191" y="143" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="197" y="165" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">3</text><rect x="347" y="143" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="353" y="165" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Ash</text><text x="12" y="199" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">5</text><rect x="35" y="177" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="41" y="199" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Trays</text><rect x="191" y="177" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="197" y="199" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">9</text><rect x="347" y="177" width="156" height="34" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><text x="353" y="199" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#193844">Reed</text><text x="16" y="232" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Desk request</text><text x="16" y="253" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">Enter the slips in three columns in a local sheet. Sort by Ready, smallest</text><text x="16" y="272" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">first. Break ties by Item, A to Z. Keep the header out of the data.</text><text x="16" y="300" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#193844">Hand-off</text><text x="16" y="321" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">The desk runner checks stock below 5 first. Report the first two items and</text><text x="16" y="340" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#193844">their shelves, then verify one entire sorted row against its slip.</text></svg></div><button class="enlarge-btn" data-enlarge="soloSvg">Enlarge picture</button></div><p><b>Stock slips</b> · Header: Item, Ready, Shelf. Clips 7 Blue. Mats 3 Gold. Boards 3 Ash. Trays 9 Reed. These are item counts, not prices.</p><p><b>Desk request</b> · Enter the slips in three columns in a local sheet. Sort by Ready, smallest first. Break ties by Item, A to Z. Keep the header out of the data.</p><p><b>Hand-off</b> · The desk runner checks stock below 5 first. Report the first two items and their shelves, then verify one entire sorted row against its slip.</p></div></div><div class="newtile alt"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Enter the slips</h2><p class="">Put each record in its own row and counts in a number column.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Sort whole rows</h2><p class="">Sort the whole table by Ready, then Item. Keep the header in place.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Brief the runner</h2><p class="">Name the first two items, their shelves and the rule for checking them.</p></div><p class="cue">Use the format marked on your card. Keep your first attempt.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I kept each item with its count and shelf.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can show why this shelf comes first.</span></label><details><summary>Test the same work</summary><p class="">Reverse only the tie rule. Which calls change order? Prove it with the same slips.</p></details></div></div></div></section><section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately • two things to look for</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I kept each item with its count and shelf.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can show why this shelf comes first.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check · A fresh case</h1>
-      <span class="pill">33–36 min · everyone answers · 1 / 2 / 3 or pass</span>
-      <span class="pill gold">Evidence check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare choices</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Use the new evidence to make your own decision.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Inspect the choices</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 246" role="img" aria-label="New evidence"><title>New evidence</title><rect x="1" y="1" width="658" height="244" rx="4" fill="#f3f1e8" stroke="#536b78" stroke-width="2"></rect><text x="16" y="25" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#193844">New evidence</text><rect x="15" y="36" width="630" height="73" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><rect x="16" y="36" width="8" height="73" rx="4" fill="#60867a" stroke="#536b78" stroke-width="2"></rect><text x="35" y="58" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#193844">Case</text><text x="35" y="80" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">A sheet reads Cups 6 Bay Y, Bags 8 Bay Z, Pins 4 Bay X. Sort by</text><text x="35" y="100" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">Ready, largest first. Which stop is first?</text><rect x="15" y="118" width="630" height="53" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><rect x="16" y="118" width="8" height="53" rx="4" fill="#60867a" stroke="#536b78" stroke-width="2"></rect><text x="35" y="140" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#193844">Three possible readings</text><text x="35" y="162" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">Pins on Bay X / Cups on Bay Y / Bags on Bay Z</text><rect x="15" y="180" width="630" height="53" rx="4" fill="#ffffff" stroke="#536b78" stroke-width="2"></rect><rect x="16" y="180" width="8" height="53" rx="4" fill="#60867a" stroke="#536b78" stroke-width="2"></rect><text x="35" y="202" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#193844">Response</text><text x="35" y="224" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#193844">Decide before opening the feedback.</text></svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Read the three possibilities.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Inspect 1</button><button class="mini-btn chk-scan-btn" data-scan="1">Inspect 2</button><button class="mini-btn chk-scan-btn" data-scan="2">Inspect 3</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Decide on your own.</li><li class="dim">Point to your evidence.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">A sheet reads Cups 6 Bay Y, Bags 8 Bay Z, Pins 4 Bay X. Sort by Ready, largest first. Which stop is first?</p>
-      <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1 ·</b> Pins on Bay X</div><div class="opt-why">↻ Read the direction as well as the count.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>2 ·</b> Cups on Bay Y</div><div class="opt-why">↻ Read the direction as well as the count.</div></button><button class="opt-btn" data-ok="1" data-idx="2"><div><b>3 ·</b> Bags on Bay Z</div><div class="opt-why">✓ 8 is the largest value and the Bags record links it to Bay Z.</div></button></div>
-      <div class="book-frame">My deciding detail was ___.</div>
-      <div class="late-tip">Join this case wherever you got to on your card.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-signoff"><div class="newunit"><div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit" class="" >Cover the follow-up</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p class="">Grips 2 Birch, Guides 2 Pine and Pens 1 Lime are sorted by count then item, both ascending. Name the middle record.</p><button type="button" id="showB" class="primary" >Show part B →</button></div><div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p class="">How do you check its shelf stayed with it?</p><button type="button" id="respond" class="primary" >After feedback →</button></div></div><div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Make your change in the same colour, on the same page, or in your usual way. Show an adult what you changed and why.</div><p class="cue">Optional private check • Tell an adult which step still feels hard. You can say red, amber or green, point to your card, or pass. Agree what will help and check it together.</p></div></div></section></main>
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · Use your card · 13–17 min</div><h1>Compare the three fields one at a time.</h1><div class="source-panel" data-source="0"><svg viewbox="0 0 984 228" role="img" aria-label="Stock slip · One record"><rect width="100%" height="100%" fill="#f4f8fa"></rect><path d="M0 0H984V55H0Z" fill="#123b4d"></path><text x="492" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#ffffff">Stock slip · One record</text><rect x="16" y="70" width="306" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="169" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">Item</text><text x="169" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">Reels</text><rect x="338" y="70" width="306" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="491" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">Count</text><text x="491" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">12</text><rect x="660" y="70" width="306" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="813" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">Label</text><text x="813" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">Ash</text></svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Try the new case on your card</h1><div class="source-panel" data-source="0"><p>Vests · 3 · Bay B. Cones · 6 · Bay C. Sort largest first. Only the counts move.</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main>
 
 <dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
@@ -872,12 +743,12 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
   <div class="dlg-body" id="aaaModalBody"></div>
 </dialog>
 
-<dialog id="privateTools"><button id="closePriv" class="newbtn" style="float:right">Close</button><div id="privContent"></div></dialog><dialog id="tkaPace" aria-labelledby="tkaPaceT"><h2 id="tkaPaceT">Pace by the clock</h2>
+<dialog id="tkaPace" aria-labelledby="tkaPaceT"><h2 id="tkaPaceT">Pace by the clock</h2>
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"ICT_LAUNCH_S1_W01","title":"Which shelf needs attention?","world":"Equipment desk","subject":"Computing","pathway":"SUMMIT","slot":"Date: ____ · Next","lo":"I can enter stock data, sort whole records and use the result to brief the desk.","sc":["I can enter stock data, sort whole records and use the result to brief the desk.","I kept each item with its count and shelf.","I can show why this shelf comes first."],"rule":"Enter the slips → Sort whole rows → Brief the runner","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[1,2],"7":[2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"Read the columns","caption":"Trial slips: Bands 6 Fir, Pads 2 Elm, Bags 2 Yew. Fields are Item, Ready and Shelf.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 270\" role=\"img\" aria-label=\"Read the columns\"><title>Read the columns<\/title><rect x=\"1\" y=\"1\" width=\"658\" height=\"268\" rx=\"4\" fill=\"#f3f1e8\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"15\" y=\"28\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Trial stock slips<\/text><text x=\"12\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">1<\/text><rect x=\"35\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">A · Item<\/text><rect x=\"191\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">B · Ready<\/text><rect x=\"347\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">C · Shelf<\/text><text x=\"12\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"35\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Bands<\/text><rect x=\"191\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">6<\/text><rect x=\"347\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Fir<\/text><text x=\"12\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">3<\/text><rect x=\"35\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Pads<\/text><rect x=\"191\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"347\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Elm<\/text><text x=\"12\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">4<\/text><rect x=\"35\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Bags<\/text><rect x=\"191\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"347\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Yew<\/text><text x=\"16\" y=\"198\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Read the columns<\/text><text x=\"16\" y=\"219\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">Trial slips: Bands 6 Fir, Pads 2 Elm, Bags 2 Yew. Fields are Item, Ready<\/text><text x=\"16\" y=\"238\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">and Shelf.<\/text><\/svg>","rsteps":[0]},{"title":"Pick a range","caption":"The header is in row 1. Three records occupy rows 2 to 4.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 251\" role=\"img\" aria-label=\"Pick a range\"><title>Pick a range<\/title><rect x=\"1\" y=\"1\" width=\"658\" height=\"249\" rx=\"4\" fill=\"#f3f1e8\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"15\" y=\"28\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Trial stock slips<\/text><text x=\"12\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">1<\/text><rect x=\"35\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">A · Item<\/text><rect x=\"191\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">B · Ready<\/text><rect x=\"347\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">C · Shelf<\/text><text x=\"12\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"35\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Bands<\/text><rect x=\"191\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">6<\/text><rect x=\"347\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Fir<\/text><text x=\"12\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">3<\/text><rect x=\"35\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Pads<\/text><rect x=\"191\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"347\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Elm<\/text><text x=\"12\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">4<\/text><rect x=\"35\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Bags<\/text><rect x=\"191\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"347\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Yew<\/text><text x=\"16\" y=\"198\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Pick a range<\/text><text x=\"16\" y=\"219\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">The header is in row 1. Three records occupy rows 2 to 4.<\/text><\/svg>","rsteps":[1]},{"title":"Resolve the tie","caption":"Pads and Bags both show 2. The trial requests ascending Ready, then alphabetical Item.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 270\" role=\"img\" aria-label=\"Resolve the tie\"><title>Resolve the tie<\/title><rect x=\"1\" y=\"1\" width=\"658\" height=\"268\" rx=\"4\" fill=\"#f3f1e8\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"15\" y=\"28\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Trial stock slips<\/text><text x=\"12\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">1<\/text><rect x=\"35\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">A · Item<\/text><rect x=\"191\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">B · Ready<\/text><rect x=\"347\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">C · Shelf<\/text><text x=\"12\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"35\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Bands<\/text><rect x=\"191\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">6<\/text><rect x=\"347\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Fir<\/text><text x=\"12\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">3<\/text><rect x=\"35\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Pads<\/text><rect x=\"191\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"347\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Elm<\/text><text x=\"12\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">4<\/text><rect x=\"35\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Bags<\/text><rect x=\"191\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"347\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Yew<\/text><text x=\"16\" y=\"198\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Resolve the tie<\/text><text x=\"16\" y=\"219\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">Pads and Bags both show 2. The trial requests ascending Ready, then<\/text><text x=\"16\" y=\"238\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">alphabetical Item.<\/text><\/svg>","rsteps":[2]},{"title":"Check a result","caption":"The first trial row now reads Bags, 2, Yew.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 251\" role=\"img\" aria-label=\"Check a result\"><title>Check a result<\/title><rect x=\"1\" y=\"1\" width=\"658\" height=\"249\" rx=\"4\" fill=\"#f3f1e8\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"15\" y=\"28\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Trial stock slips<\/text><text x=\"12\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">1<\/text><rect x=\"35\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">A · Item<\/text><rect x=\"191\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">B · Ready<\/text><rect x=\"347\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">C · Shelf<\/text><text x=\"12\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"35\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Bands<\/text><rect x=\"191\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">6<\/text><rect x=\"347\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Fir<\/text><text x=\"12\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">3<\/text><rect x=\"35\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Pads<\/text><rect x=\"191\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"347\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Elm<\/text><text x=\"12\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">4<\/text><rect x=\"35\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Bags<\/text><rect x=\"191\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"347\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Yew<\/text><text x=\"16\" y=\"198\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Check a result<\/text><text x=\"16\" y=\"219\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">The first trial row now reads Bags, 2, Yew.<\/text><\/svg>","rsteps":[2]}],"wd1":[{"text":"A slip reads Reels, 12, Ash. Which row copies it accurately?","choices":["Reels, 12, Ash","Reels, 21, Ash","Reels, 12, Elm"],"ok_idx":0,"clue":"Check the count and shelf independently.","why_ok":"21 reverses the digits and Elm substitutes a different shelf.","why_no":"21 reverses the digits and Elm substitutes a different shelf.","code":"First case"},{"text":"Tubs 5 and Tape 5 tie in a count sort. Item A to Z breaks ties. What order follows?","choices":["Tubs then Tape","Tie left unsorted","Tape then Tubs"],"ok_idx":2,"clue":"Compare the letters after their shared initial.","why_ok":"The second letter in Tape is a, before u. The specified second key resolves the tie.","why_no":"The second letter in Tape is a, before u. The specified second key resolves the tie.","code":"Second case"}],"wd2":[{"text":"A sorted row reads Looms, 4, Moss. Which check can establish that the row stayed together?","choices":["Match the row count to the header","Match all three fields to the slip","Match the first field to its column"],"ok_idx":1,"clue":"Look for something that checks the links between fields.","why_ok":"A heading identifies a field and a row count checks size. Neither checks that Moss belongs to Looms.","why_no":"A heading identifies a field and a row count checks size. Neither checks that Moss belongs to Looms.","code":"Rehearse","fixed_line":"A heading identifies a field and a row count checks size. Neither checks that Moss belongs to Looms."},{"text":"A runner checks stock below 4. Cups have 4, Clips 2 and Cases 6. Which item qualifies?","choices":["Clips for checking","Cups for checking","Cases for checking"],"ok_idx":0,"clue":"Use the exact boundary word on the request.","why_ok":"4 sits on the boundary and 6 is above it. Only 2 is below 4.","why_no":"4 sits on the boundary and 6 is above it. Only 2 is below 4.","code":"Hinge","fixed_line":"4 sits on the boundary and 6 is above it. Only 2 is below 4."}],"chkScans":[{"label":"A sheet reads Cups 6 Bay Y, Bags 8 Bay Z, Pins 4 Bay X. Sort by Ready, largest first. Which stop is first?","note":"Inspect a sheet reads cups 6 bay y, bags 8 bay z, pins 4 bay x. sort by ready, largest first. which stop is first? beside the other details.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 122\" role=\"img\" aria-label=\"Inspect the evidence\"><title>Inspect the evidence<\/title><rect x=\"1\" y=\"1\" width=\"658\" height=\"120\" rx=\"4\" fill=\"#f3f1e8\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"16\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#193844\">Inspect the evidence<\/text><rect x=\"15\" y=\"36\" width=\"630\" height=\"73\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><rect x=\"16\" y=\"36\" width=\"8\" height=\"73\" rx=\"4\" fill=\"#60867a\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"35\" y=\"58\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#193844\">Case<\/text><text x=\"35\" y=\"80\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"400\" fill=\"#193844\">A sheet reads Cups 6 Bay Y, Bags 8 Bay Z, Pins 4 Bay X. Sort by<\/text><text x=\"35\" y=\"100\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"400\" fill=\"#193844\">Ready, largest first. Which stop is first?<\/text><\/svg>"},{"label":"Pins on Bay X / Cups on Bay Y / Bags on Bay Z","note":"Inspect pins on bay x / cups on bay y / bags on bay z beside the other details.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 102\" role=\"img\" aria-label=\"Inspect the evidence\"><title>Inspect the evidence<\/title><rect x=\"1\" y=\"1\" width=\"658\" height=\"100\" rx=\"4\" fill=\"#f3f1e8\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"16\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#193844\">Inspect the evidence<\/text><rect x=\"15\" y=\"36\" width=\"630\" height=\"53\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><rect x=\"16\" y=\"36\" width=\"8\" height=\"53\" rx=\"4\" fill=\"#60867a\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"35\" y=\"58\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#193844\">Three possible readings<\/text><text x=\"35\" y=\"80\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"400\" fill=\"#193844\">Pins on Bay X / Cups on Bay Y / Bags on Bay Z<\/text><\/svg>"},{"label":"Decide before opening the feedback.","note":"Inspect decide before opening the feedback. beside the other details.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 102\" role=\"img\" aria-label=\"Inspect the evidence\"><title>Inspect the evidence<\/title><rect x=\"1\" y=\"1\" width=\"658\" height=\"100\" rx=\"4\" fill=\"#f3f1e8\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"16\" y=\"25\" font-family=\"Arial,sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#193844\">Inspect the evidence<\/text><rect x=\"15\" y=\"36\" width=\"630\" height=\"53\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><rect x=\"16\" y=\"36\" width=\"8\" height=\"53\" rx=\"4\" fill=\"#60867a\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"35\" y=\"58\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#193844\">Response<\/text><text x=\"35\" y=\"80\" font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"400\" fill=\"#193844\">Decide before opening the feedback.<\/text><\/svg>"}],"deskRef":{"words":[["record","one complete row"],["field","one kind of information"],["ascending","smallest first"],["tie","two equal values"]],"sources":["Put each record in its own row and counts in a number column. Sort the whole table by Ready, then Item. Keep the header in place. Name the first two items, their shelves and the rule for checking them.","Header: Item, Ready, Shelf. Clips 7 Blue. Mats 3 Gold. Boards 3 Ash. Trays 9 Reed. These are item counts, not prices.","Enter the slips in three columns in a local sheet. Sort by Ready, smallest first. Break ties by Item, A to Z. Keep the header out of the data.","The desk runner checks stock below 5 first. Report the first two items and their shelves, then verify one entire sorted row against its slip."],"analogy":"My practice row reads “Cord, 4, Red”. I enter all three fields on one line and check that Red is still beside Cord.","prompt_ladder":["Which three cells describe one item?","What belongs on one row?","Show the spot you mean.","My checked row reads ___, ___, ___.","Model one move on the small card example, then return the task. My practice row reads “Cord, 4, Red”. I enter all three fields on one line and check that Red is still beside Cord."],"kit":["Offline device, spreadsheet and slide or image editor, source slips and a reader.","Book, communication aid or exact-word scribe."],"safety":"Use the local practice file and invented records. Share the result with the desk reader in the room.","timing":"Arrival 0–5 · Starter 5–8 · I do 8–13 · We do 13–17 · Hinge 17–20 · My task 20–33 · Check 33–36 · Exit 36–40."},"nextStep":{"feedback":[{"label":"Enter the slips","look":"Enter the slips checked.","next":"Which three cells describe one item?","edit":"Inspect a numeric cell and check how the sheet treats it.","fresh":"Two rows read Pins, 2, Amber and Pads, 2, Slate. The sort uses count then item A to Z. Which fields tie in the first sort?","expected":"Both count fields contain 2."},{"label":"Sort whole rows","look":"Sort whole rows checked.","next":"Which column settles a tie in Ready?","edit":"Change the order back and repeat to test the tie-break.","fresh":"Two rows read Pins, 2, Amber and Pads, 2, Slate. The sort uses count then item A to Z. Which name wins the first tie?","expected":"Pads comes before Pins in item order."},{"label":"Brief the runner","look":"Brief the runner checked.","next":"Where is each shelf after the sort?","edit":"Trace both records to the original slips.","fresh":"Two rows read Pins, 2, Amber and Pads, 2, Slate. The sort uses count then item A to Z. Only the Pads count changes to 3. The same sort is applied to whole rows. Which shelf goes with Pins after the change?","expected":"Amber as on its source slip."},{"label":"Check the reason","look":"Brief the runner checked.","next":"Where is each shelf after the sort?","edit":"Trace both records to the original slips.","fresh":"Two rows read Pins, 2, Amber and Pads, 2, Slate. The sort uses count then item A to Z. Only the Pads count changes to 3. The same sort is applied to whole rows. Which key decides the revised order?","expected":"Count decides it, since 2 now comes before 3."}],"plus":{"before":"Two rows read Pins, 2, Amber and Pads, 2, Slate. The sort uses count then item A to Z.","after":"Only the Pads count changes to 3. The same sort is applied to whole rows.","question":"Which record leads each time and what must travel with it?","expected":"Pads, 2, Slate leads the tie. Pins, 2, Amber leads after the change. The shelf stays attached to its item."}}}</script><script id="newData" type="application/json">{"e":{"wonder":"Vests · 3 · Bay B. Cones · 6 · Bay C. Sort largest first. Only the counts move. Can we trust the rows?","move":"Predict which label will be wrong. Direct the first swap.","reveal":"Vests now shows 6, but its slip says 3. Undo. Move Cones, 6 and Bay C together.","twist":"Now both have 3. Sort by item A to Z. Which whole row goes first?","key":"Cones · 3 · Bay C comes before Vests. Check both shelves against the slips.","cue":"Cover one row. Track the other with a strip, then remove it for the retry.","proof":"Keep the sorted table. Watch the pupil set both sort keys, call two shelves and verify a whole row against its slip.","tick1":"I kept each item with its count and shelf.","tick2":"I can show why this shelf comes first.","deepen":"Reverse only the tie rule. Which calls change order? Prove it with the same slips."},"pages":["<div class=\"pg r0 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>Which shelf needs attention?<\/h1><p class=\"lead\"><b>Goal<\/b>  I can enter stock data, sort whole records and use the result to brief the desk.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1. In a stock sheet, how do you follow the fields that belong to one item&#x27;s row? A · Move across one numbered row B · Move down one lettered column C · Move along the header row only<\/p><p class=\"\">2. What does the heading above a stock column tell the reader? A · Which item this entire row describes B · Which value must be sorted first C · Which field each entry represents<\/p><p class=\"\">3. Which sequence shows three stock counts in ascending order? A · 8, then 5, then 2 B · 2, then 5, then 8 C · 2, then 8, then 5<\/p><p class=\"cue\">Look at stock slips. What will you need to find out?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">A source row is Pens, 8, Bay C. After sorting it reads Pens, 2, Bay C. Which fault best fits?<\/p><p class=\"options\">A · Only shelves were moved   /   B · Only counts were moved   /   C · Whole rows were moved<\/p><p class=\"cue\">Read the two Pens rows one field at a time. Point to the part that moved while Pens and Bay C stayed in place.<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">A slip reads Reels, 12, Ash. Which row copies it accurately?<\/p><p class=\"options\">Reels, 12, Ash    /    Reels, 21, Ash    /    Reels, 12, Elm<\/p><p class=\"\">Tubs 5 and Tape 5 tie in a count sort. Item A to Z breaks ties. What order follows?<\/p><p class=\"options\">Tubs then Tape    /    Tie left unsorted    /    Tape then Tubs<\/p><\/div><div class=\"slab\"><h2>Source<\/h2><p><b>Stock slips<\/b> · Header: Item, Ready, Shelf. Clips 7 Blue. Mats 3 Gold. Boards 3 Ash. Trays 9 Reed. These are item counts, not prices.<\/p><p><b>Desk request<\/b> · Enter the slips in three columns in a local sheet. Sort by Ready, smallest first. Break ties by Item, A to Z. Keep the header out of the data.<\/p><p><b>Hand-off<\/b> · The desk runner checks stock below 5 first. Report the first two items and their shelves, then verify one entire sorted row against its slip.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r0 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>Which shelf needs attention?<\/h1><p class=\"lead\"><b>Goal<\/b>  I can enter stock data, sort whole records and use the result to brief the desk.<\/p><div class=\"slab\"><h2>1   Enter the slips<\/h2><p class=\"\">Put each record in its own row and counts in a number column.<\/p><p class=\"cue\">My checked row reads ___, ___, ___.  •  Example from practice — My practice row reads “Cord, 4, Red”. I enter all three fields on one line and check that Red is still beside Cord.<\/p><\/div><div class=\"stripe\"><h2>2   Sort whole rows<\/h2><p class=\"\">Sort the whole table by Ready, then Item. Keep the header in place.<\/p><p class=\"cue\">My two sort keys are ___ then ___.<\/p><\/div><div class=\"stripe\"><h2>3   Brief the runner<\/h2><p class=\"\">Name the first two items, their shelves and the rule for checking them.<\/p><p class=\"cue\">First check ___ on ___, then ___ on ___.<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>Stock table in sorted order<\/p><p><i class=\"flag\"><\/i>Explain a sorted row beside the sheet<\/p><p><i class=\"flag\"><\/i>Bullet audit of the sort and its use<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I kept each item with its count and shelf.<\/p><p><i class=\"flag\"><\/i>I can show why this shelf comes first.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   Grips 2 Birch, Guides 2 Pine and Pens 1 Lime are sorted by count then item, both ascending. Name the middle record.<\/p><p class=\"\">B   How do you check its shelf stayed with it?<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r1 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>Which shelf needs attention?<\/h1><p class=\"lead\"><b>Goal<\/b>  I can enter stock data, sort whole records and use the result to brief the desk.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1.  In a stock sheet, how do you follow the fields that belong to one item&#x27;s row?<\/p><p class=\"\">2.  What does the heading above a stock column tell the reader?<\/p><p class=\"\">3.  Which sequence shows three stock counts in ascending order?<\/p><p class=\"cue\">Look at stock slips. What will you need to find out?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">A source row is Pens, 8, Bay C. After sorting it reads Pens, 2, Bay C. Which fault best fits?<\/p><p class=\"options\">A · Only shelves were moved   /   B · Only counts were moved   /   C · Whole rows were moved<\/p><p class=\"cue\">Match Pens, 8, Bay C to the row after sorting. Which sort fault could alter that one field without moving the rest?<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">A slip reads Reels, 12, Ash. Which row copies it accurately?<\/p><p class=\"options\">Reels, 12, Ash    /    Reels, 21, Ash    /    Reels, 12, Elm<\/p><p class=\"\">Tubs 5 and Tape 5 tie in a count sort. Item A to Z breaks ties. What order follows?<\/p><p class=\"options\">Tubs then Tape    /    Tie left unsorted    /    Tape then Tubs<\/p><\/div><div class=\"slab\"><h2>Source<\/h2><p><b>Stock slips<\/b> · Header: Item, Ready, Shelf. Clips 7 Blue. Mats 3 Gold. Boards 3 Ash. Trays 9 Reed. These are item counts, not prices.<\/p><p><b>Desk request<\/b> · Enter the slips in three columns in a local sheet. Sort by Ready, smallest first. Break ties by Item, A to Z. Keep the header out of the data.<\/p><p><b>Hand-off<\/b> · The desk runner checks stock below 5 first. Report the first two items and their shelves, then verify one entire sorted row against its slip.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r1 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>Which shelf needs attention?<\/h1><p class=\"lead\"><b>Goal<\/b>  I can enter stock data, sort whole records and use the result to brief the desk.<\/p><div class=\"slab\"><h2>1   Enter the slips<\/h2><p class=\"\">Put each record in its own row and counts in a number column.<\/p><p class=\"cue\">Which three cells describe one item?<\/p><\/div><div class=\"stripe\"><h2>2   Sort whole rows<\/h2><p class=\"\">Sort the whole table by Ready, then Item. Keep the header in place.<\/p><p class=\"cue\">Which column settles a tie in Ready?<\/p><\/div><div class=\"stripe\"><h2>3   Brief the runner<\/h2><p class=\"\">Name the first two items, their shelves and the rule for checking them.<\/p><p class=\"cue\">Where is each shelf after the sort?<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>Stock table in sorted order<\/p><p><i class=\"flag\"><\/i>Explain a sorted row beside the sheet<\/p><p><i class=\"flag\"><\/i>Bullet audit of the sort and its use<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I kept each item with its count and shelf.<\/p><p><i class=\"flag\"><\/i>I can show why this shelf comes first.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   Grips 2 Birch, Guides 2 Pine and Pens 1 Lime are sorted by count then item, both ascending. Name the middle record.<\/p><p class=\"\">B   How do you check its shelf stayed with it?<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r2 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>Which shelf needs attention?<\/h1><p class=\"lead\"><b>Goal<\/b>  I can enter stock data, sort whole records and use the result to brief the desk.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1.  In a stock sheet, how do you follow the fields that belong to one item&#x27;s row?<\/p><p class=\"\">2.  What does the heading above a stock column tell the reader?<\/p><p class=\"\">3.  Which sequence shows three stock counts in ascending order?<\/p><p class=\"cue\">Look at stock slips. What will you need to find out?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">A source row is Pens, 8, Bay C. After sorting it reads Pens, 2, Bay C. Which fault best fits?<\/p><p class=\"options\">A · Only shelves were moved   /   B · Only counts were moved   /   C · Whole rows were moved<\/p><p class=\"cue\">Explain the change from Pens, 8, Bay C to Pens, 2, Bay C. Test your explanation against the fields that still agree with the slip.<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">A slip reads Reels, 12, Ash. Which row copies it accurately?<\/p><p class=\"options\">Reels, 12, Ash    /    Reels, 21, Ash    /    Reels, 12, Elm<\/p><p class=\"\">Tubs 5 and Tape 5 tie in a count sort. Item A to Z breaks ties. What order follows?<\/p><p class=\"options\">Tubs then Tape    /    Tie left unsorted    /    Tape then Tubs<\/p><\/div><div class=\"slab\"><h2>Source<\/h2><p><b>Stock slips<\/b> · Header: Item, Ready, Shelf. Clips 7 Blue. Mats 3 Gold. Boards 3 Ash. Trays 9 Reed. These are item counts, not prices.<\/p><p><b>Desk request<\/b> · Enter the slips in three columns in a local sheet. Sort by Ready, smallest first. Break ties by Item, A to Z. Keep the header out of the data.<\/p><p><b>Hand-off<\/b> · The desk runner checks stock below 5 first. Report the first two items and their shelves, then verify one entire sorted row against its slip.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r2 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>Which shelf needs attention?<\/h1><p class=\"lead\"><b>Goal<\/b>  I can enter stock data, sort whole records and use the result to brief the desk.<\/p><div class=\"slab\"><h2>1   Enter the slips<\/h2><p class=\"\">Put each record in its own row and counts in a number column.<\/p><\/div><div class=\"stripe\"><h2>2   Sort whole rows<\/h2><p class=\"\">Sort the whole table by Ready, then Item. Keep the header in place.<\/p><\/div><div class=\"stripe\"><h2>3   Brief the runner<\/h2><p class=\"\">Name the first two items, their shelves and the rule for checking them.<\/p><\/div><div class=\"box\"><h2>Take it further<\/h2><p class=\"\">Reverse only the tie rule. Which calls change order? Prove it with the same slips.<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>Stock table in sorted order<\/p><p><i class=\"flag\"><\/i>Explain a sorted row beside the sheet<\/p><p><i class=\"flag\"><\/i>Bullet audit of the sort and its use<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I kept each item with its count and shelf.<\/p><p><i class=\"flag\"><\/i>I can show why this shelf comes first.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   Grips 2 Birch, Guides 2 Pine and Pens 1 Lime are sorted by count then item, both ascending. Name the middle record.<\/p><p class=\"\">B   How do you check its shelf stayed with it?<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r3 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>One step at a time<span class=\"side\">Date  __________________<\/span><\/div><h1>Which shelf needs attention?<\/h1><p class=\"lead\"><b>Goal<\/b>  I can enter stock data, sort whole records and use the result to brief the desk.<\/p><div class=\"slab\"><h2>1   Watch<\/h2><p class=\"\">I keep each item, count and shelf together when I sort the whole table.<\/p><\/div><div class=\"stripe\"><h2>2   Together<\/h2><p class=\"\">Sort Pins 4 Red and Tape 1 Blue by count. Trace the shelf with its item.<\/p><\/div><div class=\"stripe\"><h2>3   Your turn<\/h2><p class=\"\">Enter Keys 2 Fir and Cogs 2 Elm in a local sheet. Sort by count, then item A to Z.<\/p><\/div><div class=\"box\"><h2>Build on your first try<\/h2><p class=\"\">1.  Check the tie rule.<\/p><p class=\"\">2.  Verify a whole row against the original.<\/p><p class=\"\">3.  Enter the full stock list. Brief the runner and check one complete row.<\/p><\/div><div class=\"slab\"><h2>Back to your task<\/h2><p class=\"\">Put each record in its own row and counts in a number column.<\/p><p class=\"cue\">Keep your first try. Show the next step on the card your teacher gave you.<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I kept each item with its count and shelf.<\/p><p><i class=\"flag\"><\/i>I can show why this shelf comes first.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Use alongside your main card   •   Single side<\/strong><\/div><\/div>"],"sensitive":"","subjectCodes":["computing","ict"],"plan":"Student adaptations • ICT_LAUNCH_S1_W01\nCheck the current target and last evidence privately. Barrier observed: ______\nCover one row. Track the other with a strip, then remove it for the retry.\nEvidence: Keep the sorted table. Watch the pupil set both sort keys, call two shelves and verify a whole row against its slip.\nRecord book/folder or evidence reference, independent action, exact support and one next step. After the pupil responds, log action taken and check again.","css":"@page {size:A4 portrait;margin:0}\n*{box-sizing:border-box}\nbody{margin:0;background:#e0e7ec;font-family:Arial,\"Liberation Sans\",sans-serif;color:#172f43;print-color-adjust:exact;-webkit-print-color-adjust:exact}\n.pg{width:210mm;height:296.5mm;background:var(--paper,#fff);padding:10mm 12mm 10mm;position:relative;break-after:page;margin:0 auto 10px;font-size:18px;line-height:1.26;overflow-wrap:anywhere;--accent:#10639a}\n.pg:last-child{break-after:auto}.pg.r1{--accent:#a44c09}.pg.r2{--accent:#714591}.pg.r3{--accent:#106a58}\n.band{display:flex;gap:14px;align-items:center;border-bottom:3px solid var(--accent);padding-bottom:10px;font-size:14px;font-weight:700;letter-spacing:.09em;color:var(--accent);text-transform:uppercase}\n.band .side{margin-left:auto;color:#456075;font-size:13px}\n.mark{display:inline-block;width:21px;height:21px;background:var(--accent);flex-shrink:0}.r0 .mark{border-radius:50%}.r2 .mark{clip-path:polygon(33% 0%,67% 0%,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}.r3 .mark{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0% 50%)}\nh1,h2,p{margin:0}h1{font-size:1.46em;line-height:1.12;letter-spacing:-.026em;margin:.42em 0 .22em}h2{font-size:1.07em;color:var(--accent);margin-bottom:.26em}\np+p{margin-top:.28em}.lead{font-size:1.02em;color:#214b62}.lead b,.cap{color:var(--accent)}\n.cap{font-size:.8em;font-weight:bold;letter-spacing:.07em;text-transform:uppercase}.stripe,.slab,.box{margin-top:.7em;padding:.62em .75em;border-radius:7px;break-inside:avoid}\n.slab{border-left:4px solid var(--accent);background:rgba(15,94,119,.055);border-radius:0 8px 8px 0}\n.stripe{border:1px solid #c2d1da}.box{padding-left:0;padding-right:0;border-top:1px solid #b6c8d2;border-radius:0}\n.source{font-size:.96em;white-space:pre-line}.cue{color:#36546c;font-size:.95em}.options{font-size:.93em;line-height:1.22;color:#334e63}\n.split{display:grid;grid-template-columns:1fr 1fr;gap:.9em}.flag{display:inline-block;border:1.4px solid #465e70;width:.88em;height:.88em;vertical-align:baseline;margin-right:.45em;background:#fff}\n.ft{position:absolute;bottom:8mm;left:12mm;right:12mm;display:flex;justify-content:space-between;border-top:1px solid #a8bfc9;padding-top:7px;color:#48657a;font-size:13px}\n.ref{text-align:center;margin-top:.55em;break-inside:avoid}.ref svg{max-width:100%;width:100%;max-height:278px;height:auto;display:block;margin:0 auto}\n.alt .ref svg{max-height:235px}.compact .slab,.compact .stripe,.compact .box{padding-top:.34em;padding-bottom:.34em;margin-top:.38em}.compact h1{font-size:1.23em}.compact .ref svg{max-height:190px}\n.flow .pg{height:auto;min-height:0;margin:0;break-before:page;padding:12mm;font-size:22px!important}.flow .ft{position:static;margin-top:1em}.flow .ref svg{max-height:none}\n.big .pg{font-size:25px!important}.mono .pg *{color:#142936!important}.mono .slab{background:none}.mono .mark {background:#142936}.flow h1,.flow h2{break-after:avoid}.flow .box,.flow .slab,.flow .stripe{break-inside:auto}.flow .pg p{break-inside:avoid}\n@media print{body{background:white}.pg{margin:0}}\n"}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"ICT_LAUNCH_S1_W01","title":"Shelf checks","world":"Equipment desk","subject":"Computing","pathway":"SUMMIT","slot":"Date: ____ · Next","lo":"I can enter stock data, sort whole records and use the result to brief the desk.","sc":["I can keep each item with its count and shelf.","I can show why this shelf comes first."],"rule":"Enter the slips → Sort whole rows → Brief the runner","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[1,2],"7":[2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"Read the columns","caption":"Trial slips: Bands 6 Fir, Pads 2 Elm, Bags 2 Yew. Fields are Item, Ready and Shelf.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 270\" role=\"img\" aria-label=\"Read the columns\"><title>Read the columns<\/title><rect x=\"1\" y=\"1\" width=\"658\" height=\"268\" rx=\"4\" fill=\"#f3f1e8\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"15\" y=\"28\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Trial stock slips<\/text><text x=\"12\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">1<\/text><rect x=\"35\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">A · Item<\/text><rect x=\"191\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">B · Ready<\/text><rect x=\"347\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">C · Shelf<\/text><text x=\"12\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"35\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Bands<\/text><rect x=\"191\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">6<\/text><rect x=\"347\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Fir<\/text><text x=\"12\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">3<\/text><rect x=\"35\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Pads<\/text><rect x=\"191\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"347\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Elm<\/text><text x=\"12\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">4<\/text><rect x=\"35\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Bags<\/text><rect x=\"191\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"347\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Yew<\/text><text x=\"16\" y=\"198\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Read the columns<\/text><text x=\"16\" y=\"219\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">Trial slips: Bands 6 Fir, Pads 2 Elm, Bags 2 Yew. Fields are Item, Ready<\/text><text x=\"16\" y=\"238\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">and Shelf.<\/text><\/svg>","rsteps":[0]},{"title":"Pick a range","caption":"The header is in row 1. Three records occupy rows 2 to 4.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 251\" role=\"img\" aria-label=\"Pick a range\"><title>Pick a range<\/title><rect x=\"1\" y=\"1\" width=\"658\" height=\"249\" rx=\"4\" fill=\"#f3f1e8\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"15\" y=\"28\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Trial stock slips<\/text><text x=\"12\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">1<\/text><rect x=\"35\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">A · Item<\/text><rect x=\"191\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">B · Ready<\/text><rect x=\"347\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">C · Shelf<\/text><text x=\"12\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"35\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Bands<\/text><rect x=\"191\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">6<\/text><rect x=\"347\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Fir<\/text><text x=\"12\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">3<\/text><rect x=\"35\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Pads<\/text><rect x=\"191\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"347\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Elm<\/text><text x=\"12\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">4<\/text><rect x=\"35\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Bags<\/text><rect x=\"191\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"347\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Yew<\/text><text x=\"16\" y=\"198\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Pick a range<\/text><text x=\"16\" y=\"219\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">The header is in row 1. Three records occupy rows 2 to 4.<\/text><\/svg>","rsteps":[1]},{"title":"Resolve the tie","caption":"Pads and Bags both show 2. The trial requests ascending Ready, then alphabetical Item.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 270\" role=\"img\" aria-label=\"Resolve the tie\"><title>Resolve the tie<\/title><rect x=\"1\" y=\"1\" width=\"658\" height=\"268\" rx=\"4\" fill=\"#f3f1e8\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"15\" y=\"28\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Trial stock slips<\/text><text x=\"12\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">1<\/text><rect x=\"35\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">A · Item<\/text><rect x=\"191\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">B · Ready<\/text><rect x=\"347\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">C · Shelf<\/text><text x=\"12\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"35\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Bands<\/text><rect x=\"191\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">6<\/text><rect x=\"347\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Fir<\/text><text x=\"12\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">3<\/text><rect x=\"35\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Pads<\/text><rect x=\"191\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"347\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Elm<\/text><text x=\"12\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">4<\/text><rect x=\"35\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Bags<\/text><rect x=\"191\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"347\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Yew<\/text><text x=\"16\" y=\"198\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Resolve the tie<\/text><text x=\"16\" y=\"219\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">Pads and Bags both show 2. The trial requests ascending Ready, then<\/text><text x=\"16\" y=\"238\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">alphabetical Item.<\/text><\/svg>","rsteps":[2]},{"title":"Check a result","caption":"The first trial row now reads Bags, 2, Yew.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 251\" role=\"img\" aria-label=\"Check a result\"><title>Check a result<\/title><rect x=\"1\" y=\"1\" width=\"658\" height=\"249\" rx=\"4\" fill=\"#f3f1e8\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"15\" y=\"28\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Trial stock slips<\/text><text x=\"12\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">1<\/text><rect x=\"35\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">A · Item<\/text><rect x=\"191\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">B · Ready<\/text><rect x=\"347\" y=\"41\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#cee3da\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"63\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#193844\">C · Shelf<\/text><text x=\"12\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"35\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Bands<\/text><rect x=\"191\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">6<\/text><rect x=\"347\" y=\"75\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"97\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Fir<\/text><text x=\"12\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">3<\/text><rect x=\"35\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Pads<\/text><rect x=\"191\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"347\" y=\"109\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"131\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Elm<\/text><text x=\"12\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">4<\/text><rect x=\"35\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"41\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Bags<\/text><rect x=\"191\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"197\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">2<\/text><rect x=\"347\" y=\"143\" width=\"156\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#536b78\" stroke-width=\"2\"/><text x=\"353\" y=\"165\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"400\" fill=\"#193844\">Yew<\/text><text x=\"16\" y=\"198\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#193844\">Check a result<\/text><text x=\"16\" y=\"219\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#193844\">The first trial row now reads Bags, 2, Yew.<\/text><\/svg>","rsteps":[2]}],"deskRef":{"words":[["record","one complete row"],["field","one kind of information"],["ascending","smallest first"],["tie","two equal values"]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"My practice row reads “Cord, 4, Red”. I enter all three fields on one line and check that Red is still beside Cord."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["Enter the slips","Sort whole rows","Brief the runner"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -944,7 +815,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1010,48 +881,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all (4 min)' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1081,39 +910,11 @@ document.addEventListener('click', e => {
   }
 });
 
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
-
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -1140,80 +941,11 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
 });
 
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
-});
-
-// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD, TEACHER PLAYBOOK) ----
+// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
 const modal = $('aaaModal'), mTitle = $('aaaModalTitle'), mBody = $('aaaModalBody');
 $('aaaModalClose').addEventListener('click', () => modal.close());
 function openModal(title, htmlStr){
@@ -1281,96 +1013,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Make ONE edit on the same page in your usual way.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all (4 min)';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1383,36 +1083,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function(){
-  function mark(group,index,done){
-    const stage=group==='wd1'?3:4;
-    const item=document.getElementById('stamp-'+stage+'-'+index);
-    if(item){item.textContent=done?'Checked':'Case '+(index+1);item.setAttribute('fill',done?'#24684c':'#48334e');}
-  }
-  window.__aaaOnWeDoSolve=function(group,index){mark(group,index,true);};
-  window.__aaaOnFix=function(group,index){mark(group,index,true);};
-  window.__aaaOnReset=function(){['wd1','wd2'].forEach(function(g){[0,1].forEach(function(i){mark(g,i,false);});});};
-})();
-</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1447,7 +1121,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1563,88 +1237,5 @@ setInterval(pace, 15000);
 
 stageChanged();
 window.addEventListener('load', function(){ later(); });
-})();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-const D=JSON.parse(Q('newData').textContent),e=D.e, cfg=JSON.parse(Q('aaa-cfg').textContent);
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-const priv=Q('privateTools'),area=Q('privContent');
-function esc(s){let d=document.createElement('div');d.textContent=s;return d.innerHTML}
-function openTools(mode){
- if(!priv.open)priv.showModal();
- area.innerHTML='<h2>Staff preparation</h2><p>Pause the projection or use a private display before opening this panel.</p><button class="newbtn primary" id="continuePrivate">Continue privately</button>';
- Q('continuePrivate').onclick=()=>mode==='print'?printConfig():guide();
-}
-function guide(){
- area.innerHTML='<h2>'+esc(cfg.title)+'</h2><p>Use the current plan and a private first response. Allocate one card and tick one valid response format. Keep the outcome the same.</p><p>● Core · model and frame &nbsp; ■ Extend · a cue &nbsp; ✚ Challenge · independent first try. The green hexagon links a short model and practice back to the task.</p><p><strong>On a missed check</strong> '+esc(e.cue)+'</p><p><strong>Look for</strong> '+esc(e.proof)+'</p><p>'+esc(e.warning||'')+'</p><p>'+esc(D.sensitive)+'</p><h3>Weekly plan · adapt before using</h3><textarea id="planCopy" readonly></textarea><p>Use the two-page staff sheet for the answers, recording space and next check. Do not project the record.</p><button type="button" id="markPlan" class="newbtn primary">Select plan text</button>';
- Q('planCopy').value=D.plan;
- Q('markPlan').onclick=()=>{Q('planCopy').select();Q('planCopy').focus()};
-}
-function printConfig(){
- area.innerHTML='<h2>Print one assigned card</h2><label>Card <select id="copyRoute"><option value="">Select a marker</option><option value="0">● Blue circle · Core / Supported</option><option value="1">■ Orange square · Extend / Guided</option><option value="2">✚ Purple plus · Challenge / Independent</option><option value="3">⬡ Green hexagon · Short sequence</option></select></label><label>Paper <select id="paperTone"><option value="#fff">White</option><option value="#e8f4fe">Blue</option><option value="#ffeef3">Pink</option><option value="#fff6d9">Cream</option><option value="#edf6eb">Sage</option></select></label><label><input type="checkbox" id="lgPrint"> Larger print · may use extra pages</label><label><input type="checkbox" id="simplePrint"> High contrast</label><label><input type="checkbox" id="showSteps"> Add a visual reminder strip</label><label><input type="checkbox" id="litePrint"> Extra time or fewer questions · one recall and the lead-in</label><p>All three steps and both Exit prompts stay. Cover the Exit until needed. For a standard pair print double-sided, long edge. Enable background graphics for tints.</p><p role="status" id="pMsg"></p><button id="printView" class="newbtn primary">Preview</button>';
- const choose=Q('copyRoute'), msg=Q('pMsg');
- Q('printView').onclick=()=>{
- if(choose.value===''){msg.textContent='Assign a marker first.';return}
- const route=+choose.value, big=Q('lgPrint').checked, simple=Q('simplePrint').checked, few=Q('litePrint').checked, steps=Q('showSteps').checked, paper=Q('paperTone').value;
- let tpl=document.createElement('template');
- tpl.innerHTML=route===3?D.pages[6]:D.pages.slice(route*2,route*2+2).join('');
- if(few&&route<3){let rows=tpl.content.querySelectorAll('.slab p');const first=tpl.content.querySelector('.slab');if(first)all('p',first).slice(1,-1).forEach(p=>p.remove())}
- if(steps)all('.core',tpl.content).forEach(el=>el.querySelector('.lead').insertAdjacentHTML('afterend','<p class="cue">① Look　 →　 ② Try　 →　 ③ Check</p>'));
- area.innerHTML='<div><button class="newbtn" id="backPrint">Settings</button><button class="newbtn primary" id="paperGo">Print this card</button></div><iframe title="Pupil card preview" class="previewSurface" id="cardView"></iframe>';
- Q('backPrint').onclick=printConfig;
- const frame=Q('cardView');Q('paperGo').disabled=true;
- frame.onload=()=>{if(!frame.isConnected||!frame.contentDocument||!frame.contentDocument.querySelector('.pg'))return;if(!big)fitSheets(frame.contentDocument);Q('paperGo').disabled=false;};
- frame.srcdoc='<!doctype html><html lang="en-GB"><meta charset="utf-8"><title>My card</title><style>'+D.css+'</style><body style="--paper:'+paper+'" class="'+(big?'big flow ':'')+(simple?'mono':'')+'">'+tpl.innerHTML+'</body></html>';
- Q('paperGo').onclick=()=>frame.contentWindow.print();
- };
-}
-Q('packsTopBtn').onclick=()=>openTools('print');
-Q('playbookBtn').onclick=()=>openTools('guide');
-Q('closePriv').onclick=()=>priv.close();priv.addEventListener('close',()=>{if(!priv.open)area.textContent=''});
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
 })();
 </script></body></html>

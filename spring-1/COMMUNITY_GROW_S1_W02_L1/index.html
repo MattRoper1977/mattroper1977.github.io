@@ -517,7 +517,112 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
 </style>
 
 <style id="mbm-public">#nsTopBtn,#packsTopBtn,#playbookBtn{display:none!important}#allLessons,.topbar a.pdfLink{color:inherit;text-decoration:none}.topbar a.pdfLink{display:inline-flex;align-items:center}</style>
-</head>
+<style>/* The first minute is part of Arrival. */
+.mstart,.mtools{background:#ffe09a;color:#162936;border:1px solid #ffe09a;border-radius:9px;min-height:36px;padding:6px 13px;font:700 15px/1.25 system-ui;cursor:pointer;white-space:nowrap}
+.mtools{display:none;background:#294652;border-color:#74909d;color:white}
+body:has(#minute[open]){overflow:hidden!important}
+#minute{--qm:#075d54;--qd:#102f3d;--ql:#dff0e7;--qs:#b2c8c4;box-sizing:border-box;position:fixed;inset:0;width:min(1120px,96vw);height:fit-content;max-height:94vh;max-height:94dvh;margin:auto;border:none;border-radius:24px;padding:0;background:var(--paper,#fffefa);color:var(--qd);font:500 clamp(17px,1.34vw,24px)/1.4 system-ui,sans-serif;text-align:left;box-shadow:0 22px 68px #00141f55;overflow:auto;overscroll-behavior:contain}
+#minute::backdrop{background:rgb(9 32 43 / .86)}
+#minute *{box-sizing:border-box}
+#minute [hidden]{display:none!important}
+#minute p,#minute h2{margin:0;text-transform:none;max-width:none;color:inherit}
+#minute button,.mstart,.mtools{touch-action:manipulation}
+#minute button{cursor:pointer;font:inherit;font-weight:700;line-height:1.27;text-transform:none;letter-spacing:normal;white-space:normal;border:1.5px solid var(--qs);padding:.7em 1em;border-radius:13px;color:var(--qd);background:var(--paper,#fffefa);box-shadow:none;min-height:46px;text-align:left}
+#minute button:hover{border-color:var(--qm);box-shadow:inset 0 0 0 1px var(--qm)}
+#minute button:focus-visible,header.topbar .mstart:focus-visible,header.topbar .mtools:focus-visible{outline:4px solid #de7b24;outline-offset:3px}
+#minute .mqback{position:sticky;top:0;z-index:3;padding:.72em 1.45em;display:flex;align-items:center;gap:1em;background:#112f3c;color:white;justify-content:space-between}
+#minute .mqback strong{font-size:.9em;display:flex;align-items:center;gap:.65em;min-width:0}
+#minute .mqback small{color:#ffdf98;white-space:nowrap;font-size:.92em;letter-spacing:.08em;text-transform:uppercase}
+#minute .mqback span{font-size:1em;font-weight:550;border-left:1px solid #98b2af;padding-left:.78em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#minute .mqback button{min-width:max-content;background:#214954;color:white;border-color:#769196;font-size:.91em;min-height:42px}
+#minute .mqbody{display:grid;grid-template-columns:30% 1fr}
+#minute .mqleft{display:flex;flex-direction:column;align-items:start;justify-content:center;background:var(--ql);padding:1.3em 1.5em;gap:.68em}
+#minute .mqleft>svg{width:100%;height:auto;max-height:230px;align-self:center}
+#minute .mqleft strong{font-size:1.1em;font-weight:800;line-height:1.18}
+#minute .mqleft p{font-size:.96em;line-height:1.42}
+#minute .mqleft small{font-size:.74em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--qm)}
+#minute .mqwork{padding:clamp(17px,2.5vw,37px);display:flex;min-width:0;flex-direction:column;align-items:stretch;gap:1.05em;justify-content:center}
+#minute .mqkind{font-size:.78em;letter-spacing:.12em;font-weight:800;text-transform:uppercase;color:var(--qm)}
+#minute h2{font-size:clamp(25px,2.35vw,39px);line-height:1.2;letter-spacing:-.028em;font-weight:760}
+#minute .mqoptions{display:flex;gap:.55em;flex-direction:column}
+#minute .mqoption{display:flex;align-items:center;gap:.76em;flex:1 1 auto;min-width:0;font-size:1.1em;padding:.56em .78em}
+#minute .mqletter{flex:0 0 1.88em;display:inline-grid;place-items:center;margin:0;height:1.88em;background:#e6efef;border-radius:9px;color:#143e49;font-weight:800;font-size:.9em}
+#minute .mqoption[aria-pressed=true]{background:#e6f3ec;color:#123d39;border-color:#107566;box-shadow:inset 0 0 0 1px #107566}
+#minute .mqoption[aria-pressed=true] .mqletter{background:#0c6057;color:white}
+#minute .mqhint,#minute .mqfeed{border-left:4px solid #128070;border-radius:4px 12px 12px 4px;padding:.65em .9em;background:#e4f3ef;line-height:1.4}
+#minute .mqhint,#minute .mqfeed[data-ask=yes]{border-color:#c07712;background:#fff3d8}
+#minute .mqstep{display:flex;align-items:baseline;gap:.7em;font-size:1.12em;padding:.7em .88em;border:1px solid #bacdc8;border-radius:14px;font-weight:600}
+#minute .mqcontrols{display:flex;align-items:center;gap:.45em;flex-wrap:wrap}
+#minute .mqcontrols button{font-size:.9em;padding:.68em .9em}
+#minute button.mqnext{background:var(--qm);color:#fff;border-color:var(--qm);margin-left:auto}
+#minute .mqcontrols button[aria-expanded=true]{color:#654315;background:#fff3d8;border-color:#c07712}
+#minute .mqcontrols button:disabled{opacity:.55;cursor:default}
+#minute .mqback button:hover{background:#345c66}
+#minute .mqcontrols .mqnext:hover{background:#16483f}
+#minute .mqcolour{width:2.3em;height:1.4em;flex-shrink:0;border-radius:6px;border:1px solid #132e3873;margin-left:auto}
+@media(min-width:1650px){#minute{width:min(1450px,93vw)}}
+@media(max-width:850px){
+#minute{width:96vw;max-height:96dvh;border-radius:17px;font-size:16px}
+#minute .mqback{padding:.7em .9em;gap:.6em}
+#minute .mqback strong{font-size:.8em}
+#minute .mqback span{display:none}
+#minute .mqback button{min-height:42px;font-size:.92em}
+#minute .mqbody{grid-template-columns:1fr}
+#minute .mqleft{display:grid;grid-template-columns:80px minmax(0,1fr);align-content:center;justify-content:start;padding:.6em 1em;column-gap:.95em;row-gap:.1em}
+#minute .mqleft>svg{grid-row:1/4;width:80px;max-height:80px}
+#minute .mqleft p{font-size:.88em}
+#minute .mqleft strong{font-size:1em}
+#minute .mqleft small{font-size:.68em}
+#minute .mqwork{gap:.78em}
+#minute .mqoption,#minute .mqstep{font-size:1.025em}
+#minute .mqcontrols button{font-size:.9em}
+}
+@media(max-width:760px){
+header.topbar .mtools{display:inline-flex;align-items:center;min-height:40px}
+header.topbar .top-tools.mcollapsed{display:none!important}
+header.topbar .mstart{margin-left:auto;min-height:40px}
+header.topbar .brand{display:none}
+header.topbar{gap:6px}
+header.topbar .ttl-wrap{order:3}
+header.topbar .top-tools{order:4}
+header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:14px;padding:6px 8px}
+}
+@media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
+@media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -527,18 +632,16 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
     <span class="ttl">Choose a goal that fits</span>
     <span class="meta">Community project · TRACK · Spring 1 · Week 2</span>
   </div>
-  <div class="top-tools">
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
+  <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Temporary typing pad visible on this screen">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
-    <button id="packsTopBtn" class="tbtn accent-btn" title="Choose a task card, adjust its layout and print">Print cards</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <button id="playbookBtn" class="tbtn" title="40-min plan, Prompt Ladder, Adaptive Playbook &amp; Run Sheet">Staff guide</button>
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Staff sheet: who gets which card, question chain, answers">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -575,10 +678,10 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
     <button><span>7 · Check</span><small>33–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
-<div id="goalline"><b>Goal</b>Choose a useful draft goal that fits a need and the conditions we can check today.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>Choose a useful draft goal that fits a need and the conditions we can check today.</span></label><label><input type="checkbox" data-sc="1"><span>I used a current need and conditions to compare two jobs.</span></label><label><input type="checkbox" data-sc="2"><span>I set a goal with an amount, my role and a check.</span></label></div></div>
+<div id="goalline"><b>Goal</b>Choose a useful draft goal that fits a need and the conditions we can check today.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>I can use a current need and conditions to compare two jobs.</span></label><label><input type="checkbox" data-sc="2"><span>I can set a goal with an amount, my role and a check.</span></label></div></div>
 <div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board">
   <span class="rr-tag">Board Rule</span>
   <div class="rr-steps"><span class="rr-step" data-rstep="0">Read the site </span> → <span class="rr-step" data-rstep="1"> Compare aims </span> → <span class="rr-step" data-rstep="2"> Set the scope</span></div>
@@ -586,129 +689,19 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
 
 <main class="deck">
 
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive · Four pots and a dry table</h1>
-      <span class="pill">0–5 min · silent · on your own</span>
-      <span class="pill muted">Your card</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">Recall clues</button>
-      <button class="mini-btn gold" id="arrPlusBtn">★+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all (4 min)</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Open your book. Start with what you remember.</span>
-    <span class="pill ok">Quiet thinking time</span>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Look closely</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Opening evidence · Observed, wet bed. Available, dry table. Time, 20 minutes" viewBox="0 0 600 309" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>Opening evidence</title><rect x="0" y="0" width="600" height="309" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#41656b" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >Opening evidence</text><rect x="12" y="49" width="576" height="95" rx="5" fill="#fffdf6" stroke="#b7c5cc" stroke-width="2"/><rect x="30" y="60" width="238" height="62" rx="5" fill="#d6e4d4" stroke="#58725a" stroke-width="2"/><rect x="315" y="60" width="235" height="62" rx="5" fill="#f5dfae" stroke="#856844" stroke-width="2"/><path d="M53 80q12 -9 24 0t23 0" stroke="#4382aa" fill="none" stroke-width="3"/><path d="M104 80q12 -9 24 0t23 0" stroke="#4382aa" fill="none" stroke-width="3"/><path d="M155 80q12 -9 24 0t23 0" stroke="#4382aa" fill="none" stroke-width="3"/><path d="M206 80q12 -9 24 0t23 0" stroke="#4382aa" fill="none" stroke-width="3"/><text x="47" y="109" font-size="17" font-weight="700" fill="#193043" >Outdoor bed</text><text x="333" y="101" font-size="17" font-weight="700" fill="#193043" >Dry table</text><rect x="14" y="156" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="157" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="183" font-size="17" font-weight="700" fill="#41656b" >Observed</text><text x="212" y="184" font-size="20" font-weight="500" fill="#193043" >wet bed</text><rect x="14" y="206" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="207" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="233" font-size="17" font-weight="700" fill="#41656b" >Available</text><text x="212" y="234" font-size="20" font-weight="500" fill="#193043" >dry table</text><rect x="14" y="256" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="257" width="183" height="41" rx="5" fill="#e6eee3" stroke="none" stroke-width="2"/><text x="29" y="283" font-size="17" font-weight="700" fill="#41656b" >Time</text><text x="212" y="284" font-size="20" font-weight="500" fill="#193043" >20 minutes</text></svg></div>
-        <div class="canvas-bar"><span>Four pots and a dry table</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top">
-            <h3>Joining now?</h3>
-            <button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button>
-          </div>
-          <ul><li>Use your short-sequence card.</li></ul>
-          <div class="cc-foot">Return to the current stage when ready.</div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Open your book or use the type pad.</li><li class="dim">Try each recall question.</li><li class="dim">Think about the lead-in.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">What helps a team choose between two proposals?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Think about who the project is meant to help.</div><div class="ans">A user's need</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">What does an estimate tell the group?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Think about a time plan made before the work starts.</div><div class="ans">A likely amount</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">Which record would tell you about the ground now?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Look at when someone last looked.</div><div class="ans">Today's site note</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">The group has a wet bed and a free dry table. What should we check before picking a job?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Compare the jobs with what is available at this moment.</div><div class="ans">Time, materials and permission to use the space.</div></div><div class="book-frame"><b>In your book</b>Keep your first idea. Point out the detail you used.</div>
-      <div class="stretch-box" id="arrPlusBox">Say which detail is observed and which still needs asking about.</div>
-      <div class="late-tip">Use your short-sequence card.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter · match the pair</h1>
-      <span class="pill">5–8 min · on your own · write then show</span>
-      <span class="pill gold">First response</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare choices</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Work on your own first. Save the detail that decided it.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>match the pair</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Starter evidence · Bed, wet soil. Table, dry surface. Kit, card and pens" viewBox="0 0 600 309" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>Starter evidence</title><rect x="0" y="0" width="600" height="309" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#41656b" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >Starter evidence</text><rect x="12" y="49" width="576" height="95" rx="5" fill="#fffdf6" stroke="#b7c5cc" stroke-width="2"/><rect x="30" y="60" width="238" height="62" rx="5" fill="#d6e4d4" stroke="#58725a" stroke-width="2"/><rect x="315" y="60" width="235" height="62" rx="5" fill="#f5dfae" stroke="#856844" stroke-width="2"/><path d="M53 80q12 -9 24 0t23 0" stroke="#4382aa" fill="none" stroke-width="3"/><path d="M104 80q12 -9 24 0t23 0" stroke="#4382aa" fill="none" stroke-width="3"/><path d="M155 80q12 -9 24 0t23 0" stroke="#4382aa" fill="none" stroke-width="3"/><path d="M206 80q12 -9 24 0t23 0" stroke="#4382aa" fill="none" stroke-width="3"/><text x="47" y="109" font-size="17" font-weight="700" fill="#193043" >Outdoor bed</text><text x="333" y="101" font-size="17" font-weight="700" fill="#193043" >Dry table</text><rect x="14" y="156" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="157" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="183" font-size="17" font-weight="700" fill="#41656b" >Bed</text><text x="212" y="184" font-size="20" font-weight="500" fill="#193043" >wet soil</text><rect x="14" y="206" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="207" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="233" font-size="17" font-weight="700" fill="#41656b" >Table</text><text x="212" y="234" font-size="20" font-weight="500" fill="#193043" >dry surface</text><rect x="14" y="256" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="257" width="183" height="41" rx="5" fill="#e6eee3" stroke="none" stroke-width="2"/><text x="29" y="283" font-size="17" font-weight="700" fill="#41656b" >Kit</text><text x="212" y="284" font-size="20" font-weight="500" fill="#193043" >card and pens</text></svg></div>
-      <div class="canvas-bar"><span>Make a first choice.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">How to inspect the case</h3></div>
-        <ul><li>Check whether each working surface is wet or dry today.</li><li>Match the card and pens to a space that fits them now.</li><li>Keep any unconfirmed permission or site check open.</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the case.</li><li class="dim">Record your choice and reason.</li><li class="dim">Show it quietly or pass.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">Match a proposal to the site note. Which pair fits a wet bed and a free dry table?</p>
-      <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="1" data-idx="0"><div><b>A ·</b> Draft tags at the dry table</div><div class="opt-why">✓ Paper drafting can use the available dry surface with permission.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>B ·</b> Weed soil at the wet bed</div><div class="opt-why">↻ Look at the condition of the place where each task happens.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C ·</b> Display signs on the wet path</div><div class="opt-why">↻ Compare the working surface each job needs.</div></button></div>
-      <div class="tally-bar noprint">
-        <b>Silent tally:</b>
-
-
-
-
-      </div>
-      <div class="book-frame">
-        <b>In your book · one response</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">Frame</button>
-          <button data-tier="ind">Starter</button>
-          <button data-tier="asp">Own words</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">I chose ___ because ___.</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>The detail that matters is…</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Give your choice and the reason.</div>
-      </div>
-      <div class="late-tip">Start with one choice. Tell an adult quietly if you prefer.</div>
-
-    </div>
-  </div>
-</section>
-
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do · Watch the model</h1>
       <span class="pill">8–13 min · teacher models → fade to you</span>
-      <span class="pill muted">Watch, then try</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal step boxes</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
@@ -721,148 +714,26 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
         <h2 id="idoVisTitle">Start at the pots</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Worked model · Start at the pots · Pot row, four pots. Old tags, hard to read. User, needs words on tags" viewBox="0 0 600 309" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>Worked model · Start at the pots</title><rect x="0" y="0" width="600" height="309" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#41656b" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >Worked model · Start at the pots</text><rect x="12" y="49" width="576" height="94" rx="5" fill="#fffdf6" stroke="#b7c5cc" stroke-width="2"/><path d="M55 95h75l-10 32h-55z" fill="#d99873" stroke="#744e3c" stroke-width="2"/><rect x="52" y="85" width="81" height="13" rx="3" fill="#b97c5a" stroke="#744e3c" stroke-width="2"/><path d="M92 85 L92 58" fill="none" stroke="#41656b" stroke-width="3"/><rect x="68" y="54" width="47" height="18" rx="2" fill="#fff3cd" stroke="#7c7158" stroke-width="2"/><path d="M192 95h75l-10 32h-55z" fill="#d99873" stroke="#744e3c" stroke-width="2"/><rect x="189" y="85" width="81" height="13" rx="3" fill="#b97c5a" stroke="#744e3c" stroke-width="2"/><path d="M229 85 L229 58" fill="none" stroke="#41656b" stroke-width="3"/><rect x="205" y="54" width="47" height="18" rx="2" fill="#fff3cd" stroke="#7c7158" stroke-width="2"/><path d="M329 95h75l-10 32h-55z" fill="#d99873" stroke="#744e3c" stroke-width="2"/><rect x="326" y="85" width="81" height="13" rx="3" fill="#b97c5a" stroke="#744e3c" stroke-width="2"/><path d="M366 85 L366 58" fill="none" stroke="#41656b" stroke-width="3"/><rect x="342" y="54" width="47" height="18" rx="2" fill="#fff3cd" stroke="#7c7158" stroke-width="2"/><path d="M466 95h75l-10 32h-55z" fill="#d99873" stroke="#744e3c" stroke-width="2"/><rect x="463" y="85" width="81" height="13" rx="3" fill="#b97c5a" stroke="#744e3c" stroke-width="2"/><path d="M503 85 L503 58" fill="none" stroke="#41656b" stroke-width="3"/><rect x="479" y="54" width="47" height="18" rx="2" fill="#fff3cd" stroke="#7c7158" stroke-width="2"/><rect x="14" y="156" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="157" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="183" font-size="17" font-weight="700" fill="#41656b" >Pot row</text><text x="212" y="184" font-size="20" font-weight="500" fill="#193043" >four pots</text><rect x="14" y="206" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="207" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="233" font-size="17" font-weight="700" fill="#41656b" >Old tags</text><text x="212" y="234" font-size="20" font-weight="500" fill="#193043" >hard to read</text><rect x="14" y="256" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="257" width="183" height="41" rx="5" fill="#e6eee3" stroke="none" stroke-width="2"/><text x="29" y="283" font-size="17" font-weight="700" fill="#41656b" >User</text><text x="212" y="284" font-size="20" font-weight="500" fill="#193043" >needs words on tags</text></svg></div>
+      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Worked model · Start at the pots · Pot row, four pots. Old tags, hard to read. User, needs words on tags" viewbox="0 0 600 309" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>Worked model · Start at the pots</title><rect x="0" y="0" width="600" height="309" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"></rect><rect x="0" y="0" width="600" height="39" rx="0" fill="#41656b" stroke="none" stroke-width="2"></rect><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff">Worked model · Start at the pots</text><rect x="12" y="49" width="576" height="94" rx="5" fill="#fffdf6" stroke="#b7c5cc" stroke-width="2"></rect><path d="M55 95h75l-10 32h-55z" fill="#d99873" stroke="#744e3c" stroke-width="2"></path><rect x="52" y="85" width="81" height="13" rx="3" fill="#b97c5a" stroke="#744e3c" stroke-width="2"></rect><path d="M92 85 L92 58" fill="none" stroke="#41656b" stroke-width="3"></path><rect x="68" y="54" width="47" height="18" rx="2" fill="#fff3cd" stroke="#7c7158" stroke-width="2"></rect><path d="M192 95h75l-10 32h-55z" fill="#d99873" stroke="#744e3c" stroke-width="2"></path><rect x="189" y="85" width="81" height="13" rx="3" fill="#b97c5a" stroke="#744e3c" stroke-width="2"></rect><path d="M229 85 L229 58" fill="none" stroke="#41656b" stroke-width="3"></path><rect x="205" y="54" width="47" height="18" rx="2" fill="#fff3cd" stroke="#7c7158" stroke-width="2"></rect><path d="M329 95h75l-10 32h-55z" fill="#d99873" stroke="#744e3c" stroke-width="2"></path><rect x="326" y="85" width="81" height="13" rx="3" fill="#b97c5a" stroke="#744e3c" stroke-width="2"></rect><path d="M366 85 L366 58" fill="none" stroke="#41656b" stroke-width="3"></path><rect x="342" y="54" width="47" height="18" rx="2" fill="#fff3cd" stroke="#7c7158" stroke-width="2"></rect><path d="M466 95h75l-10 32h-55z" fill="#d99873" stroke="#744e3c" stroke-width="2"></path><rect x="463" y="85" width="81" height="13" rx="3" fill="#b97c5a" stroke="#744e3c" stroke-width="2"></rect><path d="M503 85 L503 58" fill="none" stroke="#41656b" stroke-width="3"></path><rect x="479" y="54" width="47" height="18" rx="2" fill="#fff3cd" stroke="#7c7158" stroke-width="2"></rect><rect x="14" y="156" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"></rect><rect x="15" y="157" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"></rect><text x="29" y="183" font-size="17" font-weight="700" fill="#41656b">Pot row</text><text x="212" y="184" font-size="20" font-weight="500" fill="#193043">four pots</text><rect x="14" y="206" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"></rect><rect x="15" y="207" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"></rect><text x="29" y="233" font-size="17" font-weight="700" fill="#41656b">Old tags</text><text x="212" y="234" font-size="20" font-weight="500" fill="#193043">hard to read</text><rect x="14" y="256" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"></rect><rect x="15" y="257" width="183" height="41" rx="5" fill="#e6eee3" stroke="none" stroke-width="2"></rect><text x="29" y="283" font-size="17" font-weight="700" fill="#41656b">User</text><text x="212" y="284" font-size="20" font-weight="500" fill="#193043">needs words on tags</text></svg></div>
       <div class="canvas-bar"><span id="idoVisCap">Pot row · four pots  /  Old tags · hard to read  /  User · needs words on tags</span></div>
       <div class="analogy-box" id="idoAnalogy">Choosing a walking route after looking out of the door uses today's conditions as well as the map.</div>
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Watch the first example.</li><li class="dim">Anticipate the next move.</li><li class="dim">Try the last step before the reveal.</li></ol>
-      </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Start at the pots</button><button class="tab-btn" data-idotab="1">2 · Read today's conditions</button><button class="tab-btn" data-idotab="2">3 · Compare two aims</button><button class="tab-btn" data-idotab="3">4 · Write a goal with an open check</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Start at the pots</b></p><p>The project review says four pots need readable labels. I count the pots in the sample and record who checked them. I keep that check separate from a guess about what the garden always needs. For our real goal we must check our own project and put the actual date beside the observation.</p><div class="wo"><span class="wl">What should change if the real space has no pots?</span><span class="wp">Think, then reveal</span><span class="wa">Use the need that the group actually finds or identify what still needs checking.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Read today's conditions</b></p><p>The model site note says the bed is wet today. A dry table is free, and the slot is twenty minutes. Card and pens are available. I set the two locations alongside those facts. A calendar month alone cannot tell us today's weather or access. An adult checks the place is suitable before use.</p><div class="wo"><span class="wl">Where did the information about the wet ground come from?</span><span class="wp">Think, then reveal</span><span class="wa">The current site note. The month on the timetable cannot tell us that.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Compare two aims</b></p><p>One proposal is to weed the bed. The other is to draft four pot labels. Weeding might help a different need, but the wet bed and the current kit make it a poor fit today. Drafting uses the dry table and the card. I can point from every part of that proposed job to a checked condition.</p><div class="wo"><span class="wl">Which condition matters even though both jobs might be useful?</span><span class="wp">Think, then reveal</span><span class="wa">The wet bed changes what can be done at that place today.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Try the last move · Write a goal with an open check</b></p><p>My draft says we could make four pot labels at the dry table in the twenty-minute slot.</p><div class="wo"><span class="wl">What belongs in the line for actual progress?</span><span class="wp">Think, then reveal</span><span class="wa">Record only today's choice and check. Drafting is still ahead. I can check the words for two pots. I mark the exact wording as open and ask the adult or keeper to confirm it before drafting. If the area changes, we will compare the options again. No one has made the labels yet.</span></div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Start at the pots</b></p><p>The project review says four pots need readable labels. I count the pots in the sample and record who checked them. I keep that check separate from a guess about what the garden always needs. For our real goal we must check our own project and put the actual date beside the observation.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Use the need that the group actually finds or identify what still needs checking.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Read today's conditions</b></p><p>The model site note says the bed is wet today. A dry table is free, and the slot is twenty minutes. Card and pens are available. I set the two locations alongside those facts. A calendar month alone cannot tell us today's weather or access. An adult checks the place is suitable before use.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">The current site note. The month on the timetable cannot tell us that.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Compare two aims</b></p><p>One proposal is to weed the bed. The other is to draft four pot labels. Weeding might help a different need, but the wet bed and the current kit make it a poor fit today. Drafting uses the dry table and the card. I can point from every part of that proposed job to a checked condition.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">The wet bed changes what can be done at that place today.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Worked example · Write a goal with an open check</b></p><p>My draft says we could make four pot labels at the dry table in the twenty-minute slot.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">Record only today's choice and check. Drafting is still ahead. I can check the words for two pots. I mark the exact wording as open and ask the adult or keeper to confirm it before drafting. If the area changes, we will compare the options again. No one has made the labels yet.</span></div></div></div>
 
     </div>
   </div>
 </section>
 
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do · read the data</h1>
-      <span class="pill">13–17 min · together · decide privately or pass</span>
-      <span class="pill gold">Think together</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Think, compare with a partner, then volunteer a reason.</span>
-    <span class="pill ok" id="wd1Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>read the data</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="First case · evidence · Pots, 4. Minutes, 20. Kit types, 2" viewBox="0 0 600 310" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>First case · evidence</title><rect x="0" y="0" width="600" height="310" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#41656b" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >First case · evidence</text><rect x="12" y="49" width="576" height="99" rx="5" fill="#fffdf6" stroke="#b7c5cc" stroke-width="2"/><rect x="30" y="59" width="253" height="75" rx="5" fill="#fbefce" stroke="#a38c58" stroke-width="2"/><rect x="314" y="59" width="253" height="75" rx="5" fill="#e5eff1" stroke="#638793" stroke-width="2"/><text x="47" y="89" font-size="18" font-weight="700" fill="#193043" >Pots</text><text x="332" y="89" font-size="18" font-weight="700" fill="#193043" >Minutes</text><path d="M49 112 L257 112" fill="none" stroke="#41656b" stroke-width="3"/><path d="M335 112 L535 112" fill="none" stroke="#41656b" stroke-width="3"/><path d="M51 108 L51 118" fill="none" stroke="#41656b" stroke-width="3"/><path d="M336 108 L336 118" fill="none" stroke="#41656b" stroke-width="3"/><path d="M90 108 L90 118" fill="none" stroke="#41656b" stroke-width="3"/><path d="M375 108 L375 118" fill="none" stroke="#41656b" stroke-width="3"/><path d="M129 108 L129 118" fill="none" stroke="#41656b" stroke-width="3"/><path d="M414 108 L414 118" fill="none" stroke="#41656b" stroke-width="3"/><path d="M168 108 L168 118" fill="none" stroke="#41656b" stroke-width="3"/><path d="M453 108 L453 118" fill="none" stroke="#41656b" stroke-width="3"/><path d="M207 108 L207 118" fill="none" stroke="#41656b" stroke-width="3"/><path d="M492 108 L492 118" fill="none" stroke="#41656b" stroke-width="3"/><path d="M246 108 L246 118" fill="none" stroke="#41656b" stroke-width="3"/><path d="M531 108 L531 118" fill="none" stroke="#41656b" stroke-width="3"/><rect x="14" y="157" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="158" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="184" font-size="17" font-weight="700" fill="#41656b" >Pots</text><text x="212" y="185" font-size="20" font-weight="500" fill="#193043" >4</text><rect x="14" y="207" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="208" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="234" font-size="17" font-weight="700" fill="#41656b" >Minutes</text><text x="212" y="235" font-size="20" font-weight="500" fill="#193043" >20</text><rect x="14" y="257" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="258" width="183" height="41" rx="5" fill="#e6eee3" stroke="none" stroke-width="2"/><text x="29" y="284" font-size="17" font-weight="700" fill="#41656b" >Kit types</text><text x="212" y="285" font-size="20" font-weight="500" fill="#193043" >2</text></svg><svg viewBox="0 0 600 23" style="max-height:22px" aria-hidden="true"><text id="stamp-3-0" x="12" y="17" font-size="15" fill="#48334e">Case 1</text></svg><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Second case · evidence · Site note, wet at check. Next visit, no note" viewBox="0 0 600 152" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>Second case · evidence</title><rect x="0" y="0" width="600" height="152" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#41656b" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >Second case · evidence</text><rect x="14" y="49" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="50" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="76" font-size="17" font-weight="700" fill="#41656b" >Site note</text><text x="212" y="77" font-size="20" font-weight="500" fill="#193043" >wet at check</text><rect x="14" y="99" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="100" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="126" font-size="17" font-weight="700" fill="#41656b" >Next visit</text><text x="212" y="127" font-size="20" font-weight="500" fill="#193043" >no note</text></svg><svg viewBox="0 0 600 23" style="max-height:22px" aria-hidden="true"><text id="stamp-3-1" x="12" y="17" font-size="15" fill="#48334e">Case 2</text></svg></div>
-      <div class="canvas-bar"><span id="wd1Cap">Discuss what the two records let you decide.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Look for the deciding detail.</li><li class="dim">Compare your reasons.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">First case</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">Read the record. Which number sets the size of the label job?</div><div class="wd-clue" id="clue-wd1-0">Find the entry that counts the items needing a label.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">Two kinds of stationery</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">Four pots needing tags</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">Twenty minutes for work</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Second case</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">Which claim is grounded in a check by someone today?</div><div class="wd-clue" id="clue-wd1-1">Read the time attached to the observation.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">The bed is wet every week</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">The bed will be wet next time</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">The bed was wet when checked</button></div><div class="wd-fb" id="fb-wd1-1"></div></div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="" >Start again</button><button type="button" id="useMore" class="" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>The room helper needs music folders in order. Six are mixed up. Sorting one takes 2 minutes. There are 8 minutes and a clear desk. Sort all six or try three first?</h2><p class="">Draw a time bar. Leave space for a final check. Place one mark for each folder that fits.</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="">Six need 12 minutes. A three-folder trial takes 6 and leaves 2 for a check. Ask the helper which three are needed first.</p></div><div class="hingeStep" hidden><p class="">The desk is booked after 5 minutes. Keep the two-minute check. How many folders now fit? What must be agreed?</p></div><div class="hingeStep" hidden><p class="">One folder takes 2 minutes, with 2 for the check and 1 spare. Agree the smaller trial and a later slot for the rest.</p></div></div><button type="button" id="hingeBack" class="" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>5 · We do 2 · Test the decision</h1>
-      <span class="pill">17–20 min · hinge and retry</span>
-      <span class="pill gold">Decision and reason</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Parallel recheck (no menu)</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Keep your first decision. Check it against a second case.</span>
-    <span class="pill ok" id="wd2Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Hinge</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="First case · evidence · Earlier, table free. Now, table in use" viewBox="0 0 600 152" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>First case · evidence</title><rect x="0" y="0" width="600" height="152" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#41656b" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >First case · evidence</text><rect x="14" y="49" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="50" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="76" font-size="17" font-weight="700" fill="#41656b" >Earlier</text><text x="212" y="77" font-size="20" font-weight="500" fill="#193043" >table free</text><rect x="14" y="99" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="100" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="126" font-size="17" font-weight="700" fill="#41656b" >Now</text><text x="212" y="127" font-size="20" font-weight="500" fill="#193043" >table in use</text></svg><svg viewBox="0 0 600 23" style="max-height:22px" aria-hidden="true"><text id="stamp-4-0" x="12" y="17" font-size="15" fill="#48334e">Case 1</text></svg><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Second case · evidence · Pot count, 4. Word list, missing" viewBox="0 0 600 260" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>Second case · evidence</title><rect x="0" y="0" width="600" height="260" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#41656b" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >Second case · evidence</text><rect x="12" y="49" width="576" height="99" rx="5" fill="#fffdf6" stroke="#b7c5cc" stroke-width="2"/><rect x="22" y="66" width="164" height="57" rx="3" fill="#fff5d1" stroke="#927b4b" stroke-width="2"/><text x="104" y="100" font-size="18" font-weight="700" fill="#41656b" text-anchor="middle">Pot count</text><path d="M188 95 L213 95" fill="none" stroke="#41656b" stroke-width="3"/><path d="M205 88l9 7-9 7" fill="none" stroke="#41656b" stroke-width="3"/><rect x="216" y="66" width="164" height="57" rx="3" fill="#fff5d1" stroke="#927b4b" stroke-width="2"/><text x="298" y="100" font-size="18" font-weight="700" fill="#41656b" text-anchor="middle">Word list</text><rect x="14" y="157" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="158" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="184" font-size="17" font-weight="700" fill="#41656b" >Pot count</text><text x="212" y="185" font-size="20" font-weight="500" fill="#193043" >4</text><rect x="14" y="207" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="208" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="234" font-size="17" font-weight="700" fill="#41656b" >Word list</text><text x="212" y="235" font-size="20" font-weight="500" fill="#193043" >missing</text></svg><svg viewBox="0 0 600 23" style="max-height:22px" aria-hidden="true"><text id="stamp-4-1" x="12" y="17" font-size="15" fill="#48334e">Case 2</text></svg></div>
-      <div class="canvas-bar"><span id="wd2Cap">Use each record once. Keep the first answer.</span></div>
-      <div class="parallel-box" id="parallelBox"><h4>Parallel check</h4><p>The table stays dry but the slot falls from twenty minutes to five. What would you revisit?</p><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Parallel case · Original time, 20 min. New slot, 5 min. Pots, 4" viewBox="0 0 600 310" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>Parallel case</title><rect x="0" y="0" width="600" height="310" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#41656b" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >Parallel case</text><rect x="12" y="49" width="576" height="99" rx="5" fill="#fffdf6" stroke="#b7c5cc" stroke-width="2"/><rect x="30" y="59" width="253" height="75" rx="5" fill="#fbefce" stroke="#a38c58" stroke-width="2"/><rect x="314" y="59" width="253" height="75" rx="5" fill="#e5eff1" stroke="#638793" stroke-width="2"/><text x="47" y="89" font-size="18" font-weight="700" fill="#193043" >Original time</text><text x="332" y="89" font-size="18" font-weight="700" fill="#193043" >New slot</text><path d="M49 112 L257 112" fill="none" stroke="#41656b" stroke-width="3"/><path d="M335 112 L535 112" fill="none" stroke="#41656b" stroke-width="3"/><path d="M51 108 L51 118" fill="none" stroke="#41656b" stroke-width="3"/><path d="M336 108 L336 118" fill="none" stroke="#41656b" stroke-width="3"/><path d="M90 108 L90 118" fill="none" stroke="#41656b" stroke-width="3"/><path d="M375 108 L375 118" fill="none" stroke="#41656b" stroke-width="3"/><path d="M129 108 L129 118" fill="none" stroke="#41656b" stroke-width="3"/><path d="M414 108 L414 118" fill="none" stroke="#41656b" stroke-width="3"/><path d="M168 108 L168 118" fill="none" stroke="#41656b" stroke-width="3"/><path d="M453 108 L453 118" fill="none" stroke="#41656b" stroke-width="3"/><path d="M207 108 L207 118" fill="none" stroke="#41656b" stroke-width="3"/><path d="M492 108 L492 118" fill="none" stroke="#41656b" stroke-width="3"/><path d="M246 108 L246 118" fill="none" stroke="#41656b" stroke-width="3"/><path d="M531 108 L531 118" fill="none" stroke="#41656b" stroke-width="3"/><rect x="14" y="157" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="158" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="184" font-size="17" font-weight="700" fill="#41656b" >Original time</text><text x="212" y="185" font-size="20" font-weight="500" fill="#193043" >20 min</text><rect x="14" y="207" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="208" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="234" font-size="17" font-weight="700" fill="#41656b" >New slot</text><text x="212" y="235" font-size="20" font-weight="500" fill="#193043" >5 min</text><rect x="14" y="257" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="258" width="183" height="41" rx="5" fill="#e6eee3" stroke="none" stroke-width="2"/><text x="29" y="284" font-size="17" font-weight="700" fill="#41656b" >Pots</text><text x="212" y="285" font-size="20" font-weight="500" fill="#193043" >4</text></svg><button class="mini-btn" id="parRevBtn">Reveal after your try</button><div class="wd-fb ok" id="parAns">Recheck the amount that can be drafted or agree another slot before promising four.</div></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Try each case.</li><li class="dim">Keep your first answer before checking.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Rehearse</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">The dry table is now in use. Which part needs looking at again?</div><div class="wd-clue" id="clue-wd2-0">Compare the new message with the conditions on which the goal depended.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">The space for the draft</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">The number on the pots</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">The wording of the title</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Hinge</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">The group knows the count but the pot words are missing. Which claim is fair?</div><div class="wd-clue" id="clue-wd2-1">Keep a separate evidence line for each detail.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">Both count and words must be guessed</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">The count is checked and words are open</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">The count and the words are agreed</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div>
-      <div class="self-check"><b>Quiet check-in</b> Point to the detail you used. Show an adult if you want to revisit it.</div>
-
-    </div>
-  </div>
-</div></section>
-
-
-<section class="screen" id="scr-solo"><div class="newunit"><div class="newbar"><span class="eyebrow">My task   /   One step at a time</span><div><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary" >Next step →</button></div></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source" tabindex="0"><p><b>Practice slip 1</b> · Four pots need clear labels. The outdoor bed is wet. A dry table is free.</p><p><b>Practice slip 2</b> · We have card and pens. We have twenty minutes. What small goal fits?</p><p><b>Practice slip 3</b> · A group wants useful packs. We have not asked what should go in them.</p><p><b>Practice slip 4</b> · We plan to help outside. An adult has closed the area. What could change?</p><p><b>Practice slip 5</b> · A task needs tools we do not have. Which part could we plan now?</p><p><b>Practice slip 6</b> · The room may be in use next week. Who can check before we choose?</p></div><details ><summary>See the source picture</summary><div class="ref"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Worked project reference · Need, Four pot labels. Season check, Wet bed today. Space, Dry table free. Time, Twenty minutes. Tools, Card and pens. Goal, Draft four labels" viewBox="0 0 600 352" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>Worked project reference</title><rect x="0" y="0" width="600" height="352" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#41656b" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >Worked project reference</text><rect x="14" y="49" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="50" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="76" font-size="17" font-weight="700" fill="#41656b" >Need</text><text x="212" y="77" font-size="20" font-weight="500" fill="#193043" >Four pot labels</text><rect x="14" y="99" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="100" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="126" font-size="17" font-weight="700" fill="#41656b" >Season check</text><text x="212" y="127" font-size="20" font-weight="500" fill="#193043" >Wet bed today</text><rect x="14" y="149" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="150" width="183" height="41" rx="5" fill="#e6eee3" stroke="none" stroke-width="2"/><text x="29" y="176" font-size="17" font-weight="700" fill="#41656b" >Space</text><text x="212" y="177" font-size="20" font-weight="500" fill="#193043" >Dry table free</text><rect x="14" y="199" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="200" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="226" font-size="17" font-weight="700" fill="#41656b" >Time</text><text x="212" y="227" font-size="20" font-weight="500" fill="#193043" >Twenty minutes</text><rect x="14" y="249" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="250" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="276" font-size="17" font-weight="700" fill="#41656b" >Tools</text><text x="212" y="277" font-size="20" font-weight="500" fill="#193043" >Card and pens</text><rect x="14" y="299" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="300" width="183" height="41" rx="5" fill="#e6eee3" stroke="none" stroke-width="2"/><text x="29" y="326" font-size="17" font-weight="700" fill="#41656b" >Goal</text><text x="212" y="327" font-size="20" font-weight="500" fill="#193043" >Draft four labels</text></svg></div></details></div><div class="newtile alt"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Check the conditions</h2><p class="">Take the latest proposal to the project place or ask the adult for a current observation. Record the need, source and actual date. List time, space and kit.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Compare goals</h2><p class="">Lay two possible jobs beside those conditions. Mark a reason for and against each. Discuss one with another person.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Set a draft goal</h2><p class="">Write or dictate the chosen action and amount. Name your own part, the help needed and one check with a role and time. Keep the draft for the next meeting.</p></div><p class="cue">Use the format marked on your card. Keep your first attempt.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I used a current need and conditions to compare two jobs.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I set a goal with an amount, my role and a check.</span></label><details><summary>Test the same work</summary><p class="">Change just one condition on your draft. Which part of the goal survives, and who could confirm the rest?</p></details></div></div></div></section><section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately • two things to look for</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I used a current need and conditions to compare two jobs.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I set a goal with an amount, my role and a check.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check · A fresh case</h1>
-      <span class="pill">33–36 min · everyone answers · 1 / 2 / 3 or pass</span>
-      <span class="pill gold">Evidence check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare choices</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Use the new evidence to make your own decision.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Inspect the choices</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One more case · Need, two tray markers. Kit, pen and card. Place, dry desk" viewBox="0 0 600 310" style="display:block;width:100%;height:auto" font-family="Arial, sans-serif"><title>One more case</title><rect x="0" y="0" width="600" height="310" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"/><rect x="0" y="0" width="600" height="39" rx="0" fill="#41656b" stroke="none" stroke-width="2"/><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff" >One more case</text><rect x="12" y="49" width="576" height="99" rx="5" fill="#fffdf6" stroke="#b7c5cc" stroke-width="2"/><rect x="40" y="69" width="190" height="60" rx="3" fill="#fff5d1" stroke="#927b4b" stroke-width="2"/><rect x="48" y="60" width="190" height="60" rx="3" fill="#fff5d1" stroke="#927b4b" stroke-width="2"/><path d="M308 114l163-42 5 14-164 43-22-2z" fill="#68868a" stroke="#41656b" stroke-width="3"/><path d="M481 119 L545 119" fill="none" stroke="#a9b6b3" stroke-width="3"/><rect x="14" y="157" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="158" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"/><text x="29" y="184" font-size="17" font-weight="700" fill="#41656b" >Need</text><text x="212" y="185" font-size="20" font-weight="500" fill="#193043" >two tray markers</text><rect x="14" y="207" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="208" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"/><text x="29" y="234" font-size="17" font-weight="700" fill="#41656b" >Kit</text><text x="212" y="235" font-size="20" font-weight="500" fill="#193043" >pen and card</text><rect x="14" y="257" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"/><rect x="15" y="258" width="183" height="41" rx="5" fill="#e6eee3" stroke="none" stroke-width="2"/><text x="29" y="284" font-size="17" font-weight="700" fill="#41656b" >Place</text><text x="212" y="285" font-size="20" font-weight="500" fill="#193043" >dry desk</text></svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Read the three possibilities.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Inspect 1</button><button class="mini-btn chk-scan-btn" data-scan="1">Inspect 2</button><button class="mini-btn chk-scan-btn" data-scan="2">Inspect 3</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Decide on your own.</li><li class="dim">Point to your evidence.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">A team has ten minutes, two trays and a dry desk. Which goal fits a need for tray markers?</p>
-      <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1 ·</b> Fit four outdoor signs by lunch</div><div class="opt-why">↻ Which proposals need space or materials outside the record?</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>2 ·</b> Paint two trays in the storeroom</div><div class="opt-why">↻ Match place, amount and kit against the job.</div></button><button class="opt-btn" data-ok="1" data-idx="2"><div><b>3 ·</b> Draft two tray tags at the desk</div><div class="opt-why">✓ The two draft tags meet the recorded need and use the available desk.</div></button></div>
-      <div class="book-frame">My deciding detail was ___.</div>
-      <div class="late-tip">Join this case wherever you got to on your card.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-signoff"><div class="newunit"><div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit" class="" >Cover the follow-up</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p class="">An old note says a bench was free. Today&#x27;s note says it is being used. The group needs three clear shelf tags. What goal could it put forward?</p><button type="button" id="showB" class="primary" >Show part B →</button></div><div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p class="">What needs a current check before work starts?</p><button type="button" id="respond" class="primary" >After feedback →</button></div></div><div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Make your change in the same colour, on the same page, or in your usual way. Show an adult what you changed and why.</div><p class="cue">Optional private check • Tell an adult which step still feels hard. You can say red, amber or green, point to your card, or pass. Agree what will help and check it together.</p></div></div></section></main>
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · Use your card · 13–17 min</div><h1>Count only the items that need a label.</h1><div class="source-panel" data-source="0"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="First case · evidence · Pots, 4. Minutes, 20. Kit types, 2" viewbox="0 0 600 310" font-family="Arial, sans-serif"><title>First case · evidence</title><rect x="0" y="0" width="600" height="310" rx="5" fill="#f4f5ef" stroke="none" stroke-width="2"></rect><rect x="0" y="0" width="600" height="39" rx="0" fill="#41656b" stroke="none" stroke-width="2"></rect><text x="17" y="27" font-size="21" font-weight="700" fill="#ffffff">First case · evidence</text><rect x="12" y="49" width="576" height="99" rx="5" fill="#fffdf6" stroke="#b7c5cc" stroke-width="2"></rect><rect x="30" y="59" width="253" height="75" rx="5" fill="#fbefce" stroke="#a38c58" stroke-width="2"></rect><rect x="314" y="59" width="253" height="75" rx="5" fill="#e5eff1" stroke="#638793" stroke-width="2"></rect><text x="47" y="89" font-size="18" font-weight="700" fill="#193043">Pots</text><text x="332" y="89" font-size="18" font-weight="700" fill="#193043">Minutes</text><path d="M49 112 L257 112" fill="none" stroke="#41656b" stroke-width="3"></path><path d="M335 112 L535 112" fill="none" stroke="#41656b" stroke-width="3"></path><path d="M51 108 L51 118" fill="none" stroke="#41656b" stroke-width="3"></path><path d="M336 108 L336 118" fill="none" stroke="#41656b" stroke-width="3"></path><path d="M90 108 L90 118" fill="none" stroke="#41656b" stroke-width="3"></path><path d="M375 108 L375 118" fill="none" stroke="#41656b" stroke-width="3"></path><path d="M129 108 L129 118" fill="none" stroke="#41656b" stroke-width="3"></path><path d="M414 108 L414 118" fill="none" stroke="#41656b" stroke-width="3"></path><path d="M168 108 L168 118" fill="none" stroke="#41656b" stroke-width="3"></path><path d="M453 108 L453 118" fill="none" stroke="#41656b" stroke-width="3"></path><path d="M207 108 L207 118" fill="none" stroke="#41656b" stroke-width="3"></path><path d="M492 108 L492 118" fill="none" stroke="#41656b" stroke-width="3"></path><path d="M246 108 L246 118" fill="none" stroke="#41656b" stroke-width="3"></path><path d="M531 108 L531 118" fill="none" stroke="#41656b" stroke-width="3"></path><rect x="14" y="157" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"></rect><rect x="15" y="158" width="183" height="41" rx="5" fill="#e8eff3" stroke="none" stroke-width="2"></rect><text x="29" y="184" font-size="17" font-weight="700" fill="#41656b">Pots</text><text x="212" y="185" font-size="20" font-weight="500" fill="#193043">4</text><rect x="14" y="207" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"></rect><rect x="15" y="208" width="183" height="41" rx="5" fill="#f6ecd6" stroke="none" stroke-width="2"></rect><text x="29" y="234" font-size="17" font-weight="700" fill="#41656b">Minutes</text><text x="212" y="235" font-size="20" font-weight="500" fill="#193043">20</text><rect x="14" y="257" width="572" height="43" rx="6" fill="#fffdf7" stroke="#9eafb5" stroke-width="2"></rect><rect x="15" y="258" width="183" height="41" rx="5" fill="#e6eee3" stroke="none" stroke-width="2"></rect><text x="29" y="284" font-size="17" font-weight="700" fill="#41656b">Kit types</text><text x="212" y="285" font-size="20" font-weight="500" fill="#193043">2</text></svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Try the new case on your card</h1><div class="source-panel" data-source="0"><p>The room helper needs music folders in order. Six are mixed up. Sorting one takes 2 minutes. There are 8 minutes and a clear desk.</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main>
 
 <dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
@@ -872,12 +743,12 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
   <div class="dlg-body" id="aaaModalBody"></div>
 </dialog>
 
-<dialog id="privateTools"><button id="closePriv" class="newbtn" style="float:right">Close</button><div id="privContent"></div></dialog><dialog id="tkaPace" aria-labelledby="tkaPaceT"><h2 id="tkaPaceT">Pace by the clock</h2>
+<dialog id="tkaPace" aria-labelledby="tkaPaceT"><h2 id="tkaPaceT">Pace by the clock</h2>
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"COMMUNITY_GROW_S1_W02_L1","title":"Choose a goal that fits","world":"Four pots and a dry table","subject":"Community project","pathway":"TRACK","slot":"Date: ____ · Next","lo":"Choose a useful draft goal that fits a need and the conditions we can check today.","sc":["Choose a useful draft goal that fits a need and the conditions we can check today.","I used a current need and conditions to compare two jobs.","I set a goal with an amount, my role and a check."],"rule":"Read the site → Compare aims → Set the scope","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[1,2],"7":[2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"Start at the pots","caption":"Pot row · four pots  /  Old tags · hard to read  /  User · needs words on tags","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked model · Start at the pots · Pot row, four pots. Old tags, hard to read. User, needs words on tags\" viewBox=\"0 0 600 309\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Worked model · Start at the pots<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"309\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#41656b\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Worked model · Start at the pots<\/text><rect x=\"12\" y=\"49\" width=\"576\" height=\"94\" rx=\"5\" fill=\"#fffdf6\" stroke=\"#b7c5cc\" stroke-width=\"2\"/><path d=\"M55 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"52\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M92 85 L92 58\" fill=\"none\" stroke=\"#41656b\" stroke-width=\"3\"/><rect x=\"68\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><path d=\"M192 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"189\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M229 85 L229 58\" fill=\"none\" stroke=\"#41656b\" stroke-width=\"3\"/><rect x=\"205\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><path d=\"M329 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"326\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M366 85 L366 58\" fill=\"none\" stroke=\"#41656b\" stroke-width=\"3\"/><rect x=\"342\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><path d=\"M466 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"463\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M503 85 L503 58\" fill=\"none\" stroke=\"#41656b\" stroke-width=\"3\"/><rect x=\"479\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><rect x=\"14\" y=\"156\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"157\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"183\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Pot row<\/text><text x=\"212\" y=\"184\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >four pots<\/text><rect x=\"14\" y=\"206\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"207\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"233\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Old tags<\/text><text x=\"212\" y=\"234\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >hard to read<\/text><rect x=\"14\" y=\"256\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"257\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e6eee3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"283\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >User<\/text><text x=\"212\" y=\"284\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >needs words on tags<\/text><\/svg>","rsteps":[0]},{"title":"Read today's conditions","caption":"Bed · wet today  /  Table · dry and free  /  Time · 20 minutes  /  Kit · card and pens","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked model · Read today's conditions · Bed, wet today. Table, dry and free. Time, 20 minutes. Kit, card and pens\" viewBox=\"0 0 600 359\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Worked model · Read today's conditions<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"359\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#41656b\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Worked model · Read today's conditions<\/text><rect x=\"12\" y=\"49\" width=\"576\" height=\"95\" rx=\"5\" fill=\"#fffdf6\" stroke=\"#b7c5cc\" stroke-width=\"2\"/><rect x=\"30\" y=\"60\" width=\"238\" height=\"62\" rx=\"5\" fill=\"#d6e4d4\" stroke=\"#58725a\" stroke-width=\"2\"/><rect x=\"315\" y=\"60\" width=\"235\" height=\"62\" rx=\"5\" fill=\"#f5dfae\" stroke=\"#856844\" stroke-width=\"2\"/><path d=\"M53 80q12 -9 24 0t23 0\" stroke=\"#4382aa\" fill=\"none\" stroke-width=\"3\"/><path d=\"M104 80q12 -9 24 0t23 0\" stroke=\"#4382aa\" fill=\"none\" stroke-width=\"3\"/><path d=\"M155 80q12 -9 24 0t23 0\" stroke=\"#4382aa\" fill=\"none\" stroke-width=\"3\"/><path d=\"M206 80q12 -9 24 0t23 0\" stroke=\"#4382aa\" fill=\"none\" stroke-width=\"3\"/><text x=\"47\" y=\"109\" font-size=\"17\" font-weight=\"700\" fill=\"#193043\" >Outdoor bed<\/text><text x=\"333\" y=\"101\" font-size=\"17\" font-weight=\"700\" fill=\"#193043\" >Dry table<\/text><rect x=\"14\" y=\"156\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"157\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"183\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Bed<\/text><text x=\"212\" y=\"184\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >wet today<\/text><rect x=\"14\" y=\"206\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"207\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"233\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Table<\/text><text x=\"212\" y=\"234\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >dry and free<\/text><rect x=\"14\" y=\"256\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"257\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e6eee3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"283\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Time<\/text><text x=\"212\" y=\"284\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >20 minutes<\/text><rect x=\"14\" y=\"306\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"307\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"333\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Kit<\/text><text x=\"212\" y=\"334\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >card and pens<\/text><\/svg>","rsteps":[1]},{"title":"Compare two aims","caption":"Option one · weed the bed  /  Option two · draft four labels  /  Resources · card and pens","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked model · Compare two aims · Option one, weed the bed. Option two, draft four labels. Resources, card and pens\" viewBox=\"0 0 600 309\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Worked model · Compare two aims<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"309\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#41656b\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Worked model · Compare two aims<\/text><rect x=\"12\" y=\"49\" width=\"576\" height=\"94\" rx=\"5\" fill=\"#fffdf6\" stroke=\"#b7c5cc\" stroke-width=\"2\"/><path d=\"M55 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"52\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M92 85 L92 58\" fill=\"none\" stroke=\"#41656b\" stroke-width=\"3\"/><rect x=\"68\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><path d=\"M192 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"189\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M229 85 L229 58\" fill=\"none\" stroke=\"#41656b\" stroke-width=\"3\"/><rect x=\"205\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><path d=\"M329 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"326\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M366 85 L366 58\" fill=\"none\" stroke=\"#41656b\" stroke-width=\"3\"/><rect x=\"342\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><path d=\"M466 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"463\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M503 85 L503 58\" fill=\"none\" stroke=\"#41656b\" stroke-width=\"3\"/><rect x=\"479\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><rect x=\"14\" y=\"156\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"157\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"183\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Option one<\/text><text x=\"212\" y=\"184\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >weed the bed<\/text><rect x=\"14\" y=\"206\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"207\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"233\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Option two<\/text><text x=\"212\" y=\"234\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >draft four labels<\/text><rect x=\"14\" y=\"256\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"257\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e6eee3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"283\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Resources<\/text><text x=\"212\" y=\"284\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >card and pens<\/text><\/svg>","rsteps":[2]},{"title":"Write a goal with an open check","caption":"Proposed · draft four tags  /  My part · check two words  /  Open · confirm pot words","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked model · Write a goal with an open check · Proposed, draft four tags. My part, check two words. Open, confirm pot words\" viewBox=\"0 0 600 310\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Worked model · Write a goal with an open check<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"310\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#41656b\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Worked model · Write a goal with an open check<\/text><rect x=\"12\" y=\"49\" width=\"576\" height=\"99\" rx=\"5\" fill=\"#fffdf6\" stroke=\"#b7c5cc\" stroke-width=\"2\"/><rect x=\"40\" y=\"69\" width=\"190\" height=\"60\" rx=\"3\" fill=\"#fff5d1\" stroke=\"#927b4b\" stroke-width=\"2\"/><rect x=\"48\" y=\"60\" width=\"190\" height=\"60\" rx=\"3\" fill=\"#fff5d1\" stroke=\"#927b4b\" stroke-width=\"2\"/><path d=\"M308 114l163-42 5 14-164 43-22-2z\" fill=\"#68868a\" stroke=\"#41656b\" stroke-width=\"3\"/><path d=\"M481 119 L545 119\" fill=\"none\" stroke=\"#a9b6b3\" stroke-width=\"3\"/><rect x=\"14\" y=\"157\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"158\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"184\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Proposed<\/text><text x=\"212\" y=\"185\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >draft four tags<\/text><rect x=\"14\" y=\"207\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"208\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"234\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >My part<\/text><text x=\"212\" y=\"235\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >check two words<\/text><rect x=\"14\" y=\"257\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"258\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e6eee3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"284\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Open<\/text><text x=\"212\" y=\"285\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >confirm pot words<\/text><\/svg>","rsteps":[2]}],"wd1":[{"code":"First case","text":"Read the record. Which number sets the size of the label job?","choices":["Two kinds of stationery","Four pots needing tags","Twenty minutes for work"],"ok_idx":1,"clue":"Find the entry that counts the items needing a label.","why_ok":"One proposed draft per pot links the goal to four pots.","why_no":"Separate time and materials from the number of objects."},{"code":"Second case","text":"Which claim is grounded in a check by someone today?","choices":["The bed is wet every week","The bed will be wet next time","The bed was wet when checked"],"ok_idx":2,"clue":"Read the time attached to the observation.","why_ok":"The observation describes the bed at one point in time.","why_no":"Decide how far one look can reach into the future."}],"wd2":[{"code":"Rehearse","text":"The dry table is now in use. Which part needs looking at again?","choices":["The space for the draft","The number on the pots","The wording of the title"],"ok_idx":0,"clue":"Compare the new message with the conditions on which the goal depended.","why_ok":"A new booking changes the available space.","why_no":"Identify the part of the plan touched by a booking.","fixed_line":"A new booking changes the available space."},{"code":"Hinge","text":"The group knows the count but the pot words are missing. Which claim is fair?","choices":["Both count and words must be guessed","The count is checked and words are open","The count and the words are agreed"],"ok_idx":1,"clue":"Keep a separate evidence line for each detail.","why_ok":"We can use the count while someone checks the wording.","why_no":"Locate the record for each fact separately.","fixed_line":"We can use the count while someone checks the wording."}],"chkScans":[{"label":"Need","note":"Inspect need beside the rest of this record.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Inspect · Need · Need, two tray markers\" viewBox=\"0 0 600 102\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Inspect · Need<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"102\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#41656b\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Inspect · Need<\/text><rect x=\"14\" y=\"49\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"50\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"76\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Need<\/text><text x=\"212\" y=\"77\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >two tray markers<\/text><\/svg>"},{"label":"Kit","note":"Inspect kit beside the rest of this record.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Inspect · Kit · Kit, pen and card\" viewBox=\"0 0 600 210\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Inspect · Kit<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"210\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#41656b\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Inspect · Kit<\/text><rect x=\"12\" y=\"49\" width=\"576\" height=\"99\" rx=\"5\" fill=\"#fffdf6\" stroke=\"#b7c5cc\" stroke-width=\"2\"/><rect x=\"40\" y=\"69\" width=\"190\" height=\"60\" rx=\"3\" fill=\"#fff5d1\" stroke=\"#927b4b\" stroke-width=\"2\"/><rect x=\"48\" y=\"60\" width=\"190\" height=\"60\" rx=\"3\" fill=\"#fff5d1\" stroke=\"#927b4b\" stroke-width=\"2\"/><path d=\"M308 114l163-42 5 14-164 43-22-2z\" fill=\"#68868a\" stroke=\"#41656b\" stroke-width=\"3\"/><path d=\"M481 119 L545 119\" fill=\"none\" stroke=\"#a9b6b3\" stroke-width=\"3\"/><rect x=\"14\" y=\"157\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"158\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"184\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Kit<\/text><text x=\"212\" y=\"185\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >pen and card<\/text><\/svg>"},{"label":"Place","note":"Inspect place beside the rest of this record.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Inspect · Place · Place, dry desk\" viewBox=\"0 0 600 102\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Inspect · Place<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"102\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#41656b\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Inspect · Place<\/text><rect x=\"14\" y=\"49\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"50\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"76\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Place<\/text><text x=\"212\" y=\"77\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >dry desk<\/text><\/svg>"}],"deskRef":{"words":[["goal","What we aim to do."],["need","Something that would help."],["season","A part of the year."],["local","Near where we are."],["adapt","Change a plan so it fits."],["role","The job I take on."],["proof","Work that shows what I did."],["review","Check what works and what to change."]],"sources":["Four pots need clear labels. The outdoor bed is wet. A dry table is free.","We have card and pens. We have twenty minutes. What small goal fits?","A group wants useful packs. We have not asked what should go in them.","We plan to help outside. An adult has closed the area. What could change?","A task needs tools we do not have. Which part could we plan now?","The room may be in use next week. Who can check before we choose?"],"analogy":"Choosing a walking route after looking out of the door uses today's conditions as well as the map.","prompt_ladder":["Trace the wet bed and the dry table on the site plan.","Compare the jobs with what is available at this moment.","Match the dry table, time and paper to a job the team could attempt.","We could ___ or ___. With ___ available, I choose ___.","I put the wet-bed observation beside the outdoor job. Hand the work back."],"kit":["Current project proposal, adult-checked site details, paper, pen and access to a suitable desk.","Book or usual communication aid. Work-only samples and an adult to hear a private response."],"safety":"Use an adult's current site check or view an approved space. No outdoor work or unfamiliar tool use is assumed.","timing":"Arrival 0–5 · Starter 5–8 · I do 8–13 · We do 13–17 · Hinge 17–20 · My task 20–33 · Check 33–36 · Exit 36–40."},"nextStep":{"feedback":[{"label":"Read the site","look":"A condition was guessed","next":"Trace the wet bed and the dry table on the site plan.","edit":"Take the latest proposal to the project place or ask the adult for a current observation. Record the need, source and actual date. List time, space and kit.","fresh":"An old sketch shows an open gate but a recent note says it is locked. Which source can guide today’s plan?","expected":"Use the current check, keep access closed and ask the adult about another approved place."},{"label":"Compare aims","look":"Only one aim was considered","next":"Follow the line from each job to the space it uses.","edit":"Lay two possible jobs beside those conditions. Mark a reason for and against each. Discuss one with another person.","fresh":"Two sleeves need clear titles. There is a dry desk and ten minutes. Compare reprinting a poster with drafting two titles.","expected":"The two small drafts fit the confirmed need and available kit. A poster would need another reason."},{"label":"Set the scope","look":"The goal is too broad","next":"Count the pots before setting a target for tags.","edit":"Write or dictate the chosen action and amount. Name your own part, the help needed and one check with a role and time. Keep the draft for the next meeting.","fresh":"Five labels are needed. Only two words are confirmed. What small first goal fits?","expected":"Draft the two confirmed words if approved, and identify who will check the other three."},{"label":"Check the claim","look":"A draft is claimed as delivery","next":"Point to an action you actually took.","edit":"Add your own action and the help you used to your record.","fresh":"A team chose to make shelf tabs and counted the shelves. What has it really achieved?","expected":"It has checked the need and proposed a goal. Making or using the tabs is still ahead."}],"plus":{"before":"Four pots need labels. The table is free and dry and the team has a pen.","after":"The table is booked after ten minutes, while the word list has yet to arrive.","question":"Which part of the proposed goal can be prepared now, and what would you defer?","expected":"Count and prepare the blank cards if approved. Wait for confirmed words and sufficient writing time before promising the four drafts."}}}</script><script id="newData" type="application/json">{"e":{"wonder":"The room helper needs music folders in order. Six are mixed up. Sorting one takes 2 minutes. There are 8 minutes and a clear desk. Sort all six or try three first?","move":"Draw a time bar. Leave space for a final check. Place one mark for each folder that fits.","reveal":"Six need 12 minutes. A three-folder trial takes 6 and leaves 2 for a check. Ask the helper which three are needed first.","twist":"The desk is booked after 5 minutes. Keep the two-minute check. How many folders now fit? What must be agreed?","key":"One folder takes 2 minutes, with 2 for the check and 1 spare. Agree the smaller trial and a later slot for the rest.","cue":"If six becomes the goal without a time check, cover two minutes for review. Point to the usable time, then ask the pupil to repack it.","proof":"Keep the dated observation, two jobs with a reason for and against each, the chosen amount, personal role, support and next check.","tick1":"I used a current need and conditions to compare two jobs.","tick2":"I set a goal with an amount, my role and a check.","deepen":"Change just one condition on your draft. Which part of the goal survives, and who could confirm the rest?","warning":"If the spare proposal lesson did not run, use a fresh observation or ask the project adult what is needed today. Date the new draft honestly."},"pages":["<div class=\"pg r0 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>Choose a goal that fits<\/h1><p class=\"lead\"><b>Goal<\/b>  Choose a useful draft goal that fits a need and the conditions we can check today.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1. What helps a team choose between two proposals? A · A user&#x27;s need B · A spare folder C · A later date<\/p><p class=\"\">2. What does an estimate tell the group? A · A fixed promise B · A likely amount C · A final result<\/p><p class=\"\">3. Which record would tell you about the ground now? A · Last term&#x27;s list B · Next week&#x27;s rota C · Today&#x27;s site note<\/p><p class=\"cue\">The group has a wet bed and a free dry table. What should we check before picking a job?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">Match a proposal to the site note. Which pair fits a wet bed and a free dry table?<\/p><p class=\"options\">A · Draft tags at the dry table   /   B · Weed soil at the wet bed   /   C · Display signs on the wet path<\/p><p class=\"cue\">Compare the working surface each job needs.<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">Read the record. Which number sets the size of the label job?<\/p><p class=\"options\">Two kinds of stationery    /    Four pots needing tags    /    Twenty minutes for work<\/p><p class=\"\">Which claim is grounded in a check by someone today?<\/p><p class=\"options\">The bed is wet every week    /    The bed will be wet next time    /    The bed was wet when checked<\/p><\/div><div class=\"ref\"><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked project reference · Need, Four pot labels. Season check, Wet bed today. Space, Dry table free. Time, Twenty minutes. Tools, Card and pens. Goal, Draft four labels\" viewBox=\"0 0 600 352\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Worked project reference<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"352\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#41656b\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Worked project reference<\/text><rect x=\"14\" y=\"49\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"50\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"76\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Need<\/text><text x=\"212\" y=\"77\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >Four pot labels<\/text><rect x=\"14\" y=\"99\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"100\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"126\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Season check<\/text><text x=\"212\" y=\"127\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >Wet bed today<\/text><rect x=\"14\" y=\"149\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"150\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e6eee3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"176\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Space<\/text><text x=\"212\" y=\"177\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >Dry table free<\/text><rect x=\"14\" y=\"199\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"200\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"226\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Time<\/text><text x=\"212\" y=\"227\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >Twenty minutes<\/text><rect x=\"14\" y=\"249\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"250\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"276\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Tools<\/text><text x=\"212\" y=\"277\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >Card and pens<\/text><rect x=\"14\" y=\"299\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"300\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e6eee3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"326\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Goal<\/text><text x=\"212\" y=\"327\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >Draft four labels<\/text><\/svg><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r0 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>Choose a goal that fits<\/h1><p class=\"lead\"><b>Goal<\/b>  Choose a useful draft goal that fits a need and the conditions we can check today.<\/p><div class=\"slab\"><h2>1   Check the conditions<\/h2><p class=\"\">Take the latest proposal to the project place or ask the adult for a current observation. Record the need, source and actual date. List time, space and kit.<\/p><p class=\"cue\">We need ___. Today ___ saw ___.  •  Example from practice — Two folders need titles. The adult checked the shelf at the start.<\/p><\/div><div class=\"stripe\"><h2>2   Compare goals<\/h2><p class=\"\">Lay two possible jobs beside those conditions. Mark a reason for and against each. Discuss one with another person.<\/p><p class=\"cue\">We could ___ or ___. With ___ available, I choose ___.<\/p><\/div><div class=\"stripe\"><h2>3   Set a draft goal<\/h2><p class=\"\">Write or dictate the chosen action and amount. Name your own part, the help needed and one check with a role and time. Keep the draft for the next meeting.<\/p><p class=\"cue\">Our draft goal is ___. I can ___. Check ___ before ___.<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>table · Give each check its own row and add the real observation beside it. The goal fits now and names what still needs checking.<\/p><p><i class=\"flag\"><\/i>marked sketch · Draw the relevant item and point a line to the evidence. The goal fits now and names what still needs checking.<\/p><p><i class=\"flag\"><\/i>short paragraph · Link the action, evidence and decision in a few sentences. The goal fits now and names what still needs checking.<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I used a current need and conditions to compare two jobs.<\/p><p><i class=\"flag\"><\/i>I set a goal with an amount, my role and a check.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   An old note says a bench was free. Today&#x27;s note says it is being used. The group needs three clear shelf tags. What goal could it put forward?<\/p><p class=\"\">B   What needs a current check before work starts?<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r1 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>Choose a goal that fits<\/h1><p class=\"lead\"><b>Goal<\/b>  Choose a useful draft goal that fits a need and the conditions we can check today.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1.  What helps a team choose between two proposals?<\/p><p class=\"\">2.  What does an estimate tell the group?<\/p><p class=\"\">3.  Which record would tell you about the ground now?<\/p><p class=\"cue\">The group has a wet bed and a free dry table. What should we check before picking a job?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">Match a proposal to the site note. Which pair fits a wet bed and a free dry table?<\/p><p class=\"options\">A · Draft tags at the dry table   /   B · Weed soil at the wet bed   /   C · Display signs on the wet path<\/p><p class=\"cue\">Start with the detail that links your choice to the case.<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">Read the record. Which number sets the size of the label job?<\/p><p class=\"options\">Two kinds of stationery    /    Four pots needing tags    /    Twenty minutes for work<\/p><p class=\"\">Which claim is grounded in a check by someone today?<\/p><p class=\"options\">The bed is wet every week    /    The bed will be wet next time    /    The bed was wet when checked<\/p><\/div><div class=\"ref\"><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked project reference · Need, Four pot labels. Season check, Wet bed today. Space, Dry table free. Time, Twenty minutes. Tools, Card and pens. Goal, Draft four labels\" viewBox=\"0 0 600 352\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Worked project reference<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"352\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#41656b\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Worked project reference<\/text><rect x=\"14\" y=\"49\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"50\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"76\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Need<\/text><text x=\"212\" y=\"77\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >Four pot labels<\/text><rect x=\"14\" y=\"99\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"100\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"126\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Season check<\/text><text x=\"212\" y=\"127\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >Wet bed today<\/text><rect x=\"14\" y=\"149\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"150\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e6eee3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"176\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Space<\/text><text x=\"212\" y=\"177\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >Dry table free<\/text><rect x=\"14\" y=\"199\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"200\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"226\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Time<\/text><text x=\"212\" y=\"227\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >Twenty minutes<\/text><rect x=\"14\" y=\"249\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"250\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"276\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Tools<\/text><text x=\"212\" y=\"277\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >Card and pens<\/text><rect x=\"14\" y=\"299\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"300\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e6eee3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"326\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Goal<\/text><text x=\"212\" y=\"327\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >Draft four labels<\/text><\/svg><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r1 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>Choose a goal that fits<\/h1><p class=\"lead\"><b>Goal<\/b>  Choose a useful draft goal that fits a need and the conditions we can check today.<\/p><div class=\"slab\"><h2>1   Check the conditions<\/h2><p class=\"\">Take the latest proposal to the project place or ask the adult for a current observation. Record the need, source and actual date. List time, space and kit.<\/p><p class=\"cue\">Where did the information about the wet ground come from?<\/p><\/div><div class=\"stripe\"><h2>2   Compare goals<\/h2><p class=\"\">Lay two possible jobs beside those conditions. Mark a reason for and against each. Discuss one with another person.<\/p><p class=\"cue\">Which condition matters even though both jobs might be useful?<\/p><\/div><div class=\"stripe\"><h2>3   Set a draft goal<\/h2><p class=\"\">Write or dictate the chosen action and amount. Name your own part, the help needed and one check with a role and time. Keep the draft for the next meeting.<\/p><p class=\"cue\">What belongs in the line for actual progress?<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>table · Give each check its own row and add the real observation beside it. The goal fits now and names what still needs checking.<\/p><p><i class=\"flag\"><\/i>marked sketch · Draw the relevant item and point a line to the evidence. The goal fits now and names what still needs checking.<\/p><p><i class=\"flag\"><\/i>short paragraph · Link the action, evidence and decision in a few sentences. The goal fits now and names what still needs checking.<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I used a current need and conditions to compare two jobs.<\/p><p><i class=\"flag\"><\/i>I set a goal with an amount, my role and a check.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   An old note says a bench was free. Today&#x27;s note says it is being used. The group needs three clear shelf tags. What goal could it put forward?<\/p><p class=\"\">B   What needs a current check before work starts?<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r2 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>Choose a goal that fits<\/h1><p class=\"lead\"><b>Goal<\/b>  Choose a useful draft goal that fits a need and the conditions we can check today.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1.  What helps a team choose between two proposals?<\/p><p class=\"\">2.  What does an estimate tell the group?<\/p><p class=\"\">3.  Which record would tell you about the ground now?<\/p><p class=\"cue\">The group has a wet bed and a free dry table. What should we check before picking a job?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">Match a proposal to the site note. Which pair fits a wet bed and a free dry table?<\/p><p class=\"options\">A · Draft tags at the dry table   /   B · Weed soil at the wet bed   /   C · Display signs on the wet path<\/p><p class=\"cue\">Explain why another choice might seem to fit and which detail settles it.<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">Read the record. Which number sets the size of the label job?<\/p><p class=\"options\">Two kinds of stationery    /    Four pots needing tags    /    Twenty minutes for work<\/p><p class=\"\">Which claim is grounded in a check by someone today?<\/p><p class=\"options\">The bed is wet every week    /    The bed will be wet next time    /    The bed was wet when checked<\/p><\/div><div class=\"ref\"><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked project reference · Need, Four pot labels. Season check, Wet bed today. Space, Dry table free. Time, Twenty minutes. Tools, Card and pens. Goal, Draft four labels\" viewBox=\"0 0 600 352\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Worked project reference<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"352\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#41656b\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Worked project reference<\/text><rect x=\"14\" y=\"49\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"50\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"76\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Need<\/text><text x=\"212\" y=\"77\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >Four pot labels<\/text><rect x=\"14\" y=\"99\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"100\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"126\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Season check<\/text><text x=\"212\" y=\"127\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >Wet bed today<\/text><rect x=\"14\" y=\"149\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"150\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e6eee3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"176\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Space<\/text><text x=\"212\" y=\"177\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >Dry table free<\/text><rect x=\"14\" y=\"199\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"200\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"226\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Time<\/text><text x=\"212\" y=\"227\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >Twenty minutes<\/text><rect x=\"14\" y=\"249\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"250\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"276\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Tools<\/text><text x=\"212\" y=\"277\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >Card and pens<\/text><rect x=\"14\" y=\"299\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"300\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e6eee3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"326\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Goal<\/text><text x=\"212\" y=\"327\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >Draft four labels<\/text><\/svg><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r2 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>Choose a goal that fits<\/h1><p class=\"lead\"><b>Goal<\/b>  Choose a useful draft goal that fits a need and the conditions we can check today.<\/p><div class=\"slab\"><h2>1   Check the conditions<\/h2><p class=\"\">Take the latest proposal to the project place or ask the adult for a current observation. Record the need, source and actual date. List time, space and kit.<\/p><\/div><div class=\"stripe\"><h2>2   Compare goals<\/h2><p class=\"\">Lay two possible jobs beside those conditions. Mark a reason for and against each. Discuss one with another person.<\/p><\/div><div class=\"stripe\"><h2>3   Set a draft goal<\/h2><p class=\"\">Write or dictate the chosen action and amount. Name your own part, the help needed and one check with a role and time. Keep the draft for the next meeting.<\/p><\/div><div class=\"box\"><h2>Take it further<\/h2><p class=\"\">Change just one condition on your draft. Which part of the goal survives, and who could confirm the rest?<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>table · Give each check its own row and add the real observation beside it. The goal fits now and names what still needs checking.<\/p><p><i class=\"flag\"><\/i>marked sketch · Draw the relevant item and point a line to the evidence. The goal fits now and names what still needs checking.<\/p><p><i class=\"flag\"><\/i>short paragraph · Link the action, evidence and decision in a few sentences. The goal fits now and names what still needs checking.<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I used a current need and conditions to compare two jobs.<\/p><p><i class=\"flag\"><\/i>I set a goal with an amount, my role and a check.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   An old note says a bench was free. Today&#x27;s note says it is being used. The group needs three clear shelf tags. What goal could it put forward?<\/p><p class=\"\">B   What needs a current check before work starts?<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r3 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>One step at a time<span class=\"side\">Date  __________________<\/span><\/div><h1>Choose a goal that fits<\/h1><p class=\"lead\"><b>Goal<\/b>  Choose a useful draft goal that fits a need and the conditions we can check today.<\/p><div class=\"slab\"><h2>1   Watch<\/h2><p class=\"\">A wet surface rules out my outdoor display today. I can draft one sign indoors.<\/p><\/div><div class=\"stripe\"><h2>2   Together<\/h2><p class=\"\">There are five minutes and one pencil. Choose between drafting one label and making a full display.<\/p><\/div><div class=\"stripe\"><h2>3   Your turn<\/h2><p class=\"\">A reader needs clearer prices. Only three blank cards are ready. Set a small goal that fits.<\/p><\/div><div class=\"box\"><h2>Build on your first try<\/h2><p class=\"\">1.  State how many and what you will do.<\/p><p class=\"\">2.  Name the help and a check that would show success.<\/p><p class=\"\">3.  Check real conditions with the adult. Write your goal for the project.<\/p><\/div><div class=\"slab\"><h2>Back to your task<\/h2><p class=\"\">Take the latest proposal to the project place or ask the adult for a current observation. Record the need, source and actual date. List time, space and kit.<\/p><p class=\"cue\">Keep your first try. Show the next step on the card your teacher gave you.<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I used a current need and conditions to compare two jobs.<\/p><p><i class=\"flag\"><\/i>I set a goal with an amount, my role and a check.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Use alongside your main card   •   Single side<\/strong><\/div><\/div>"],"sensitive":"","subjectCodes":["community","community project"],"plan":"Student adaptations • COMMUNITY_GROW_S1_W02_L1\nCheck the current target and last evidence privately. Barrier observed: ______\nIf six becomes the goal without a time check, cover two minutes for review. Point to the usable time, then ask the pupil to repack it.\nEvidence: Keep the dated observation, two jobs with a reason for and against each, the chosen amount, personal role, support and next check.\nRecord book/folder or evidence reference, independent action, exact support and one next step. After the pupil responds, log action taken and check again.","css":"@page {size:A4 portrait;margin:0}\n*{box-sizing:border-box}\nbody{margin:0;background:#e0e7ec;font-family:Arial,\"Liberation Sans\",sans-serif;color:#172f43;print-color-adjust:exact;-webkit-print-color-adjust:exact}\n.pg{width:210mm;height:296.5mm;background:var(--paper,#fff);padding:10mm 12mm 10mm;position:relative;break-after:page;margin:0 auto 10px;font-size:18px;line-height:1.26;overflow-wrap:anywhere;--accent:#10639a}\n.pg:last-child{break-after:auto}.pg.r1{--accent:#a44c09}.pg.r2{--accent:#714591}.pg.r3{--accent:#106a58}\n.band{display:flex;gap:14px;align-items:center;border-bottom:3px solid var(--accent);padding-bottom:10px;font-size:14px;font-weight:700;letter-spacing:.09em;color:var(--accent);text-transform:uppercase}\n.band .side{margin-left:auto;color:#456075;font-size:13px}\n.mark{display:inline-block;width:21px;height:21px;background:var(--accent);flex-shrink:0}.r0 .mark{border-radius:50%}.r2 .mark{clip-path:polygon(33% 0%,67% 0%,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}.r3 .mark{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0% 50%)}\nh1,h2,p{margin:0}h1{font-size:1.46em;line-height:1.12;letter-spacing:-.026em;margin:.42em 0 .22em}h2{font-size:1.07em;color:var(--accent);margin-bottom:.26em}\np+p{margin-top:.28em}.lead{font-size:1.02em;color:#214b62}.lead b,.cap{color:var(--accent)}\n.cap{font-size:.8em;font-weight:bold;letter-spacing:.07em;text-transform:uppercase}.stripe,.slab,.box{margin-top:.7em;padding:.62em .75em;border-radius:7px;break-inside:avoid}\n.slab{border-left:4px solid var(--accent);background:rgba(15,94,119,.055);border-radius:0 8px 8px 0}\n.stripe{border:1px solid #c2d1da}.box{padding-left:0;padding-right:0;border-top:1px solid #b6c8d2;border-radius:0}\n.source{font-size:.96em;white-space:pre-line}.cue{color:#36546c;font-size:.95em}.options{font-size:.93em;line-height:1.22;color:#334e63}\n.split{display:grid;grid-template-columns:1fr 1fr;gap:.9em}.flag{display:inline-block;border:1.4px solid #465e70;width:.88em;height:.88em;vertical-align:baseline;margin-right:.45em;background:#fff}\n.ft{position:absolute;bottom:8mm;left:12mm;right:12mm;display:flex;justify-content:space-between;border-top:1px solid #a8bfc9;padding-top:7px;color:#48657a;font-size:13px}\n.ref{text-align:center;margin-top:.55em;break-inside:avoid}.ref svg{max-width:100%;width:100%;max-height:278px;height:auto;display:block;margin:0 auto}\n.alt .ref svg{max-height:235px}.compact .slab,.compact .stripe,.compact .box{padding-top:.34em;padding-bottom:.34em;margin-top:.38em}.compact h1{font-size:1.23em}.compact .ref svg{max-height:190px}\n.flow .pg{height:auto;min-height:0;margin:0;break-before:page;padding:12mm;font-size:22px!important}.flow .ft{position:static;margin-top:1em}.flow .ref svg{max-height:none}\n.big .pg{font-size:25px!important}.mono .pg *{color:#142936!important}.mono .slab{background:none}.mono .mark {background:#142936}.flow h1,.flow h2{break-after:avoid}.flow .box,.flow .slab,.flow .stripe{break-inside:auto}.flow .pg p{break-inside:avoid}\n@media print{body{background:white}.pg{margin:0}}\n"}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"COMMUNITY_GROW_S1_W02_L1","title":"Choose a goal that fits","world":"Four pots and a dry table","subject":"Community project","pathway":"TRACK","slot":"Date: ____ · Next","lo":"Choose a useful draft goal that fits a need and the conditions we can check today.","sc":["I can use a current need and conditions to compare two jobs.","I can set a goal with an amount, my role and a check."],"rule":"Read the site → Compare aims → Set the scope","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[1,2],"7":[2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"Start at the pots","caption":"Pot row · four pots  /  Old tags · hard to read  /  User · needs words on tags","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked model · Start at the pots · Pot row, four pots. Old tags, hard to read. User, needs words on tags\" viewBox=\"0 0 600 309\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Worked model · Start at the pots<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"309\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#41656b\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Worked model · Start at the pots<\/text><rect x=\"12\" y=\"49\" width=\"576\" height=\"94\" rx=\"5\" fill=\"#fffdf6\" stroke=\"#b7c5cc\" stroke-width=\"2\"/><path d=\"M55 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"52\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M92 85 L92 58\" fill=\"none\" stroke=\"#41656b\" stroke-width=\"3\"/><rect x=\"68\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><path d=\"M192 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"189\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M229 85 L229 58\" fill=\"none\" stroke=\"#41656b\" stroke-width=\"3\"/><rect x=\"205\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><path d=\"M329 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"326\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M366 85 L366 58\" fill=\"none\" stroke=\"#41656b\" stroke-width=\"3\"/><rect x=\"342\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><path d=\"M466 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"463\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M503 85 L503 58\" fill=\"none\" stroke=\"#41656b\" stroke-width=\"3\"/><rect x=\"479\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><rect x=\"14\" y=\"156\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"157\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"183\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Pot row<\/text><text x=\"212\" y=\"184\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >four pots<\/text><rect x=\"14\" y=\"206\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"207\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"233\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Old tags<\/text><text x=\"212\" y=\"234\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >hard to read<\/text><rect x=\"14\" y=\"256\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"257\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e6eee3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"283\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >User<\/text><text x=\"212\" y=\"284\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >needs words on tags<\/text><\/svg>","rsteps":[0]},{"title":"Read today's conditions","caption":"Bed · wet today  /  Table · dry and free  /  Time · 20 minutes  /  Kit · card and pens","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked model · Read today's conditions · Bed, wet today. Table, dry and free. Time, 20 minutes. Kit, card and pens\" viewBox=\"0 0 600 359\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Worked model · Read today's conditions<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"359\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#41656b\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Worked model · Read today's conditions<\/text><rect x=\"12\" y=\"49\" width=\"576\" height=\"95\" rx=\"5\" fill=\"#fffdf6\" stroke=\"#b7c5cc\" stroke-width=\"2\"/><rect x=\"30\" y=\"60\" width=\"238\" height=\"62\" rx=\"5\" fill=\"#d6e4d4\" stroke=\"#58725a\" stroke-width=\"2\"/><rect x=\"315\" y=\"60\" width=\"235\" height=\"62\" rx=\"5\" fill=\"#f5dfae\" stroke=\"#856844\" stroke-width=\"2\"/><path d=\"M53 80q12 -9 24 0t23 0\" stroke=\"#4382aa\" fill=\"none\" stroke-width=\"3\"/><path d=\"M104 80q12 -9 24 0t23 0\" stroke=\"#4382aa\" fill=\"none\" stroke-width=\"3\"/><path d=\"M155 80q12 -9 24 0t23 0\" stroke=\"#4382aa\" fill=\"none\" stroke-width=\"3\"/><path d=\"M206 80q12 -9 24 0t23 0\" stroke=\"#4382aa\" fill=\"none\" stroke-width=\"3\"/><text x=\"47\" y=\"109\" font-size=\"17\" font-weight=\"700\" fill=\"#193043\" >Outdoor bed<\/text><text x=\"333\" y=\"101\" font-size=\"17\" font-weight=\"700\" fill=\"#193043\" >Dry table<\/text><rect x=\"14\" y=\"156\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"157\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"183\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Bed<\/text><text x=\"212\" y=\"184\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >wet today<\/text><rect x=\"14\" y=\"206\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"207\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"233\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Table<\/text><text x=\"212\" y=\"234\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >dry and free<\/text><rect x=\"14\" y=\"256\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"257\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e6eee3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"283\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Time<\/text><text x=\"212\" y=\"284\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >20 minutes<\/text><rect x=\"14\" y=\"306\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"307\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"333\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Kit<\/text><text x=\"212\" y=\"334\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >card and pens<\/text><\/svg>","rsteps":[1]},{"title":"Compare two aims","caption":"Option one · weed the bed  /  Option two · draft four labels  /  Resources · card and pens","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked model · Compare two aims · Option one, weed the bed. Option two, draft four labels. Resources, card and pens\" viewBox=\"0 0 600 309\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Worked model · Compare two aims<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"309\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#41656b\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Worked model · Compare two aims<\/text><rect x=\"12\" y=\"49\" width=\"576\" height=\"94\" rx=\"5\" fill=\"#fffdf6\" stroke=\"#b7c5cc\" stroke-width=\"2\"/><path d=\"M55 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"52\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M92 85 L92 58\" fill=\"none\" stroke=\"#41656b\" stroke-width=\"3\"/><rect x=\"68\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><path d=\"M192 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"189\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M229 85 L229 58\" fill=\"none\" stroke=\"#41656b\" stroke-width=\"3\"/><rect x=\"205\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><path d=\"M329 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"326\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M366 85 L366 58\" fill=\"none\" stroke=\"#41656b\" stroke-width=\"3\"/><rect x=\"342\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><path d=\"M466 95h75l-10 32h-55z\" fill=\"#d99873\" stroke=\"#744e3c\" stroke-width=\"2\"/><rect x=\"463\" y=\"85\" width=\"81\" height=\"13\" rx=\"3\" fill=\"#b97c5a\" stroke=\"#744e3c\" stroke-width=\"2\"/><path d=\"M503 85 L503 58\" fill=\"none\" stroke=\"#41656b\" stroke-width=\"3\"/><rect x=\"479\" y=\"54\" width=\"47\" height=\"18\" rx=\"2\" fill=\"#fff3cd\" stroke=\"#7c7158\" stroke-width=\"2\"/><rect x=\"14\" y=\"156\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"157\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"183\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Option one<\/text><text x=\"212\" y=\"184\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >weed the bed<\/text><rect x=\"14\" y=\"206\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"207\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"233\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Option two<\/text><text x=\"212\" y=\"234\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >draft four labels<\/text><rect x=\"14\" y=\"256\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"257\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e6eee3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"283\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Resources<\/text><text x=\"212\" y=\"284\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >card and pens<\/text><\/svg>","rsteps":[2]},{"title":"Write a goal with an open check","caption":"Proposed · draft four tags  /  My part · check two words  /  Open · confirm pot words","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Worked model · Write a goal with an open check · Proposed, draft four tags. My part, check two words. Open, confirm pot words\" viewBox=\"0 0 600 310\" style=\"display:block;width:100%;height:auto\" font-family=\"Arial, sans-serif\"><title>Worked model · Write a goal with an open check<\/title><rect x=\"0\" y=\"0\" width=\"600\" height=\"310\" rx=\"5\" fill=\"#f4f5ef\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"39\" rx=\"0\" fill=\"#41656b\" stroke=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"27\" font-size=\"21\" font-weight=\"700\" fill=\"#ffffff\" >Worked model · Write a goal with an open check<\/text><rect x=\"12\" y=\"49\" width=\"576\" height=\"99\" rx=\"5\" fill=\"#fffdf6\" stroke=\"#b7c5cc\" stroke-width=\"2\"/><rect x=\"40\" y=\"69\" width=\"190\" height=\"60\" rx=\"3\" fill=\"#fff5d1\" stroke=\"#927b4b\" stroke-width=\"2\"/><rect x=\"48\" y=\"60\" width=\"190\" height=\"60\" rx=\"3\" fill=\"#fff5d1\" stroke=\"#927b4b\" stroke-width=\"2\"/><path d=\"M308 114l163-42 5 14-164 43-22-2z\" fill=\"#68868a\" stroke=\"#41656b\" stroke-width=\"3\"/><path d=\"M481 119 L545 119\" fill=\"none\" stroke=\"#a9b6b3\" stroke-width=\"3\"/><rect x=\"14\" y=\"157\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"158\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e8eff3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"184\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Proposed<\/text><text x=\"212\" y=\"185\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >draft four tags<\/text><rect x=\"14\" y=\"207\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"208\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#f6ecd6\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"234\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >My part<\/text><text x=\"212\" y=\"235\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >check two words<\/text><rect x=\"14\" y=\"257\" width=\"572\" height=\"43\" rx=\"6\" fill=\"#fffdf7\" stroke=\"#9eafb5\" stroke-width=\"2\"/><rect x=\"15\" y=\"258\" width=\"183\" height=\"41\" rx=\"5\" fill=\"#e6eee3\" stroke=\"none\" stroke-width=\"2\"/><text x=\"29\" y=\"284\" font-size=\"17\" font-weight=\"700\" fill=\"#41656b\" >Open<\/text><text x=\"212\" y=\"285\" font-size=\"20\" font-weight=\"500\" fill=\"#193043\" >confirm pot words<\/text><\/svg>","rsteps":[2]}],"deskRef":{"words":[["goal","What we aim to do."],["need","Something that would help."],["season","A part of the year."],["local","Near where we are."],["adapt","Change a plan so it fits."],["role","The job I take on."],["proof","Work that shows what I did."],["review","Check what works and what to change."]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"Choosing a walking route after looking out of the door uses today's conditions as well as the map."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["Check the conditions","Compare goals","Set a draft goal"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -944,7 +815,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1010,48 +881,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all (4 min)' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1081,39 +910,11 @@ document.addEventListener('click', e => {
   }
 });
 
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
-
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -1140,80 +941,11 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
 });
 
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
-});
-
-// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD, TEACHER PLAYBOOK) ----
+// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
 const modal = $('aaaModal'), mTitle = $('aaaModalTitle'), mBody = $('aaaModalBody');
 $('aaaModalClose').addEventListener('click', () => modal.close());
 function openModal(title, htmlStr){
@@ -1281,96 +1013,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Make ONE edit on the same page in your usual way.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all (4 min)';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1383,36 +1083,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function(){
-  function mark(group,index,done){
-    const stage=group==='wd1'?3:4;
-    const item=document.getElementById('stamp-'+stage+'-'+index);
-    if(item){item.textContent=done?'Checked':'Case '+(index+1);item.setAttribute('fill',done?'#24684c':'#48334e');}
-  }
-  window.__aaaOnWeDoSolve=function(group,index){mark(group,index,true);};
-  window.__aaaOnFix=function(group,index){mark(group,index,true);};
-  window.__aaaOnReset=function(){['wd1','wd2'].forEach(function(g){[0,1].forEach(function(i){mark(g,i,false);});});};
-})();
-</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1447,7 +1121,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1563,88 +1237,5 @@ setInterval(pace, 15000);
 
 stageChanged();
 window.addEventListener('load', function(){ later(); });
-})();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-const D=JSON.parse(Q('newData').textContent),e=D.e, cfg=JSON.parse(Q('aaa-cfg').textContent);
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-const priv=Q('privateTools'),area=Q('privContent');
-function esc(s){let d=document.createElement('div');d.textContent=s;return d.innerHTML}
-function openTools(mode){
- if(!priv.open)priv.showModal();
- area.innerHTML='<h2>Staff preparation</h2><p>Pause the projection or use a private display before opening this panel.</p><button class="newbtn primary" id="continuePrivate">Continue privately</button>';
- Q('continuePrivate').onclick=()=>mode==='print'?printConfig():guide();
-}
-function guide(){
- area.innerHTML='<h2>'+esc(cfg.title)+'</h2><p>Use the current plan and a private first response. Allocate one card and tick one valid response format. Keep the outcome the same.</p><p>● Core · model and frame &nbsp; ■ Extend · a cue &nbsp; ✚ Challenge · independent first try. The green hexagon links a short model and practice back to the task.</p><p><strong>On a missed check</strong> '+esc(e.cue)+'</p><p><strong>Look for</strong> '+esc(e.proof)+'</p><p>'+esc(e.warning||'')+'</p><p>'+esc(D.sensitive)+'</p><h3>Weekly plan · adapt before using</h3><textarea id="planCopy" readonly></textarea><p>Use the two-page staff sheet for the answers, recording space and next check. Do not project the record.</p><button type="button" id="markPlan" class="newbtn primary">Select plan text</button>';
- Q('planCopy').value=D.plan;
- Q('markPlan').onclick=()=>{Q('planCopy').select();Q('planCopy').focus()};
-}
-function printConfig(){
- area.innerHTML='<h2>Print one assigned card</h2><label>Card <select id="copyRoute"><option value="">Select a marker</option><option value="0">● Blue circle · Core / Supported</option><option value="1">■ Orange square · Extend / Guided</option><option value="2">✚ Purple plus · Challenge / Independent</option><option value="3">⬡ Green hexagon · Short sequence</option></select></label><label>Paper <select id="paperTone"><option value="#fff">White</option><option value="#e8f4fe">Blue</option><option value="#ffeef3">Pink</option><option value="#fff6d9">Cream</option><option value="#edf6eb">Sage</option></select></label><label><input type="checkbox" id="lgPrint"> Larger print · may use extra pages</label><label><input type="checkbox" id="simplePrint"> High contrast</label><label><input type="checkbox" id="showSteps"> Add a visual reminder strip</label><label><input type="checkbox" id="litePrint"> Extra time or fewer questions · one recall and the lead-in</label><p>All three steps and both Exit prompts stay. Cover the Exit until needed. For a standard pair print double-sided, long edge. Enable background graphics for tints.</p><p role="status" id="pMsg"></p><button id="printView" class="newbtn primary">Preview</button>';
- const choose=Q('copyRoute'), msg=Q('pMsg');
- Q('printView').onclick=()=>{
- if(choose.value===''){msg.textContent='Assign a marker first.';return}
- const route=+choose.value, big=Q('lgPrint').checked, simple=Q('simplePrint').checked, few=Q('litePrint').checked, steps=Q('showSteps').checked, paper=Q('paperTone').value;
- let tpl=document.createElement('template');
- tpl.innerHTML=route===3?D.pages[6]:D.pages.slice(route*2,route*2+2).join('');
- if(few&&route<3){let rows=tpl.content.querySelectorAll('.slab p');const first=tpl.content.querySelector('.slab');if(first)all('p',first).slice(1,-1).forEach(p=>p.remove())}
- if(steps)all('.core',tpl.content).forEach(el=>el.querySelector('.lead').insertAdjacentHTML('afterend','<p class="cue">① Look　 →　 ② Try　 →　 ③ Check</p>'));
- area.innerHTML='<div><button class="newbtn" id="backPrint">Settings</button><button class="newbtn primary" id="paperGo">Print this card</button></div><iframe title="Pupil card preview" class="previewSurface" id="cardView"></iframe>';
- Q('backPrint').onclick=printConfig;
- const frame=Q('cardView');Q('paperGo').disabled=true;
- frame.onload=()=>{if(!frame.isConnected||!frame.contentDocument||!frame.contentDocument.querySelector('.pg'))return;if(!big)fitSheets(frame.contentDocument);Q('paperGo').disabled=false;};
- frame.srcdoc='<!doctype html><html lang="en-GB"><meta charset="utf-8"><title>My card</title><style>'+D.css+'</style><body style="--paper:'+paper+'" class="'+(big?'big flow ':'')+(simple?'mono':'')+'">'+tpl.innerHTML+'</body></html>';
- Q('paperGo').onclick=()=>frame.contentWindow.print();
- };
-}
-Q('packsTopBtn').onclick=()=>openTools('print');
-Q('playbookBtn').onclick=()=>openTools('guide');
-Q('closePriv').onclick=()=>priv.close();priv.addEventListener('close',()=>{if(!priv.open)area.textContent=''});
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
 })();
 </script></body></html>

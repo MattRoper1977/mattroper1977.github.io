@@ -5,9 +5,10 @@
   const hub = window.MBM_HUB;
   const rows = document.getElementById('rows');
   const tabs = document.getElementById('seg');
-  if (!hub || !rows || !tabs || document.getElementById('spring-boards')) return;
+  const cards = document.getElementById('scards');
+  if (!hub || (!cards && (!rows || !tabs)) || document.getElementById('spring-boards')) return;
 
-  // Shown with no week filter: this teaching week of Spring 1 (term starts Mon 4 Jan 2027),
+  // Shown with no week filter: this teaching week of Spring 1 (teaching starts Tue 5 Jan 2027, Monday is staff training),
   // kept within the weeks that have boards.
   const weekLabel = n => 'Spring 1 · Week ' + n;
   // Code, subject routes, subject label, pathway, lesson number, title,
@@ -20,7 +21,7 @@
     ["BUILD_RE_S1_W01", ["humanities-re"], "RE", "BUILD", 1, "How can a story show care?", null, false, "To be able to… find care in a story.", 1],
     ["CAREERS_BUILD_S1_W01", ["x-careers"], "Careers", "BUILD", 1, "Keep a spending diary", null, false, "I can track what went out and what stayed in a purse.", 1],
     ["CAREERS_LAUNCH_S1_W01", ["x-careers"], "Careers", "LAUNCH", 1, "Workplace Expectations & Behaviours", null, false, "Plan reliable shift arrival buffers and apply workplace dress, device, privacy and absence-call standards.", 1],
-    ["CHALLENGE_ALL_S1_W01", ["lifeskills"], "Challenge", "ALL", 1, "Budget a £12.00 Kit Tray & Set Your Challenge Goal", null, false, "Complete a practical £12.00 classroom kit-budgeting challenge using practice coins and notes, prove exact change, and set one checkable Challenge award goal.", 1],
+    ["CHALLENGE_ALL_S1_W01", ["lifeskills"], "Challenge", "ALL", 1, "First aid: keep someone safe and get help", null, false, "To follow exact UK first aid accident and choking guidance safely, practise a clear 4-point emergency call using made-up address cards, and complete a Bronze, Silver or Gold first aid Challenge sheet.", 1],
     ["COMMUNITY_GROW_S1_W01_L1", ["x-community-projects"], "Community Projects", "GROW", 1, "Review our project", null, false, "Review my own project work and use proof to choose one thing to keep or check.", 1],
     ["COMMUNITY_GROW_S1_W01_L2", ["x-community-projects"], "Community Projects", "GROW", 2, "Refresh our project focus", null, true, "Compare two ways to meet a real need and put my reasoned proposal to the group.", 1],
     ["DT_LAUNCH_S1_W01", ["x-dt", "lifeskills"], "Design and technology", "LAUNCH", 1, "Two bowls, one budget", null, false, "I can plan two balanced bowls and check their cost against a limit.", 1],
@@ -49,7 +50,7 @@
     ["BUILD_RE_S1_W02", ["humanities-re"], "RE", "BUILD", 1, "How can we choose a fair act?", null, false, "To be able to… talk about right and wrong acts.", 2],
     ["CAREERS_BUILD_S1_W02", ["x-careers"], "Careers", "BUILD", 1, "Get to work on time", null, false, "I can work back from a shift to find when to leave.", 2],
     ["CAREERS_LAUNCH_S1_W02", ["x-careers"], "Careers", "LAUNCH", 1, "Health & Safety at Work", null, false, "Identify workplace hazards, read the safety sign categories in the guide accurately, apply safe trainee controls without touching live faults, and report to a supervisor.", 2],
-    ["CHALLENGE_ALL_S1_W02", ["lifeskills"], "Challenge", "ALL", 1, "Solve a 20 cm Card-Bridge Load Challenge & Map the Plan", null, false, "Solve a practical 20 cm card-bridge load problem within strict classroom kit limits, improve after Test 1, and map a 4-step community project plan.", 2],
+    ["CHALLENGE_ALL_S1_W02", ["lifeskills"], "Challenge", "ALL", 1, "Our world and my country", null, false, "To read maps accurately, give clear step directions, find countries sharing UK latitude and longitude or check flag proportions, use the 4-step resilience routine, and complete a real Challenge sheet.", 2],
     ["COMMUNITY_GROW_S1_W02_L1", ["x-community-projects"], "Community Projects", "GROW", 1, "Choose a goal that fits", null, false, "Choose a useful draft goal that fits a need and the conditions we can check today.", 2],
     ["COMMUNITY_GROW_S1_W02_L2", ["x-community-projects"], "Community Projects", "GROW", 2, "Make our goal clear", null, false, "Refine my first goal with a partner so the action, scope, role and review are clear.", 2],
     ["DT_LAUNCH_S1_W02", ["x-dt", "lifeskills"], "Design and technology", "LAUNCH", 1, "Fold a safe cold wrap", null, false, "I can prepare a cold wrap in three steps and explain a safety check.", 2],
@@ -78,7 +79,7 @@
     ["BUILD_RE_S1_W03", ["humanities-re"], "RE", "BUILD", 1, "How can sorry help put things right?", null, false, "To be able to… see how saying sorry can help.", 3],
     ["CAREERS_BUILD_S1_W03", ["x-careers"], "Careers", "BUILD", 1, "A good first day at work", null, false, "I can get ready for a shift and put a mistake right.", 3],
     ["CAREERS_LAUNCH_S1_W03", ["x-careers"], "Careers", "LAUNCH", 1, "Experiencing Work: Placement & Shift Simulation", null, false, "Sequence a simulated work-placement shift so induction, deadline jobs, protected rest breaks and supervisor sign-offs fit every constraint.", 3],
-    ["CHALLENGE_ALL_S1_W03", ["lifeskills"], "Challenge", "ALL", 1, "Craft & Shake-Test a Folded Community Seed Packet", null, false, "Measure, fold, seal, label and shake-test a useful folded paper seed packet for the community project to an exact specification.", 3],
+    ["CHALLENGE_ALL_S1_W03", ["lifeskills"], "Challenge", "ALL", 1, "Make it by hand", null, false, "To follow a practical craft method step by step, maintain strict needle-count and scissors safety, test quality honestly, and complete a real Bronze, Silver or Gold craft Challenge sheet.", 3],
     ["COMMUNITY_GROW_S1_W03_L1", ["x-community-projects"], "Community Projects", "GROW", 1, "Plan the task steps", null, false, "Build an ordered task plan from our goal and show where my own job fits.", 3],
     ["COMMUNITY_GROW_S1_W03_L2", ["x-community-projects"], "Community Projects", "GROW", 2, "Check our task plan", null, false, "Check whether our task plan is ready and report one gap, its owner and a safe backup.", 3],
     ["DT_LAUNCH_S1_W03", ["x-dt", "lifeskills"], "Design and technology", "LAUNCH", 1, "What should the next batch change?", null, false, "I can evaluate a dish using taste evidence, cost per portion and a nutrition detail.", 3],
@@ -107,7 +108,7 @@
     ["BUILD_RE_S1_W04", ["humanities-re"], "RE", "BUILD", 1, "How do people care in a shared place?", null, false, "To be able to… spot care in a community.", 4],
     ["CAREERS_BUILD_S1_W04", ["x-careers"], "Careers", "BUILD", 1, "Make an appointment", null, false, "I can book a time that fits and pass on a short work message.", 4],
     ["CAREERS_LAUNCH_S1_W04", ["x-careers"], "Careers", "LAUNCH", 1, "Following Instructions & Teamwork", null, false, "Follow multi-step workplace SOPs in order, use check-back when instructions are unclear, coordinate team role splits and write exact handovers.", 4],
-    ["CHALLENGE_ALL_S1_W04", ["lifeskills"], "Challenge", "ALL", 1, "Use the 4-Step Routine on a Tricky Sign Tower & Team Role", null, false, "Use one concrete 4-step routine (Stop, Name the sticking point, Try one change, Ask for one hint) on a genuinely tricky 25 cm sign-tower build and take on a clear team role.", 4],
+    ["CHALLENGE_ALL_S1_W04", ["lifeskills"], "Challenge", "ALL", 1, "Speak, sign and perform", null, false, "To perform clearly using steady pace, deliberate pauses, expression, or chest-high signing space, follow strict audio-only privacy rules, and complete a Bronze, Silver or Gold performance Challenge sheet.", 4],
     ["COMMUNITY_GROW_S1_W04_L1", ["x-community-projects"], "Community Projects", "GROW", 1, "Practise a task skill", null, false, "Practise one skill from my role, keep my own sample and use a reader's reply to guide the next try.", 4],
     ["COMMUNITY_GROW_S1_W04_L2", ["x-community-projects"], "Community Projects", "GROW", 2, "Improve through practice", null, false, "Repeat my skill with one planned change and compare both attempts using the same check.", 4],
     ["DT_LAUNCH_S1_W04", ["x-dt", "lifeskills"], "Design and technology", "LAUNCH", 1, "Choose a cloth for the job", null, false, "I can choose a fabric and a joining technique from a test and a product brief.", 4],
@@ -136,7 +137,7 @@
     ["BUILD_RE_S1_W05", ["humanities-re"], "RE", "BUILD", 1, "What kind act could I plan?", null, false, "To be able to… think of one kind act I could take.", 5],
     ["CAREERS_BUILD_S1_W05", ["x-careers"], "Careers", "BUILD", 1, "My first pay", null, false, "I can change a pay plan when one price goes up.", 5],
     ["CAREERS_LAUNCH_S1_W05", ["x-careers"], "Careers", "LAUNCH", 1, "Customer Service Skills: Policy & Polite Escalation", null, false, "Respond calmly to customer enquiries, check receipts and days against store policy limits and the £25 trainee authority cap, and escalate politely when needed.", 5],
-    ["CHALLENGE_ALL_S1_W05", ["lifeskills"], "Challenge", "ALL", 1, "Cost a Mini Social-Enterprise Stall Item & Make the Sign", null, false, "Plan a small social-enterprise craft stall item by costing materials, setting a fair selling price, calculating net surplus for a community benefit, and making an A5 counter price-sign.", 5],
+    ["CHALLENGE_ALL_S1_W05", ["lifeskills"], "Challenge", "ALL", 1, "Make it on screen", null, false, "To plan and design clear digital leaflets, party invitations, 6-to-8-slide presentations, or composer fact pages, work out gross-to-net payslip sums accurately, and complete a Bronze, Silver or Gold Challenge sheet.", 5],
     ["COMMUNITY_GROW_S1_W05_L1", ["x-community-projects"], "Community Projects", "GROW", 1, "Choose and check our kit", null, false, "Work safely using correct equipment and protective wear by matching items to our task, checking fit and condition with an adult, and stopping to report any failed check.", 5],
     ["COMMUNITY_GROW_S1_W05_L2", ["x-community-projects"], "Community Projects", "GROW", 2, "Follow a safe work routine", null, false, "Work safely using correct equipment and protective wear by following agreed adult steps, stopping to report any mid-task problem or change, and finishing with instructed storage.", 5],
     ["DT_LAUNCH_S1_W05", ["x-dt", "lifeskills"], "Design and technology", "LAUNCH", 1, "Two pieces that line up", null, false, "I can measure, cut and join two matched panels accurately.", 5],
@@ -165,7 +166,7 @@
     ["BUILD_RE_S1_W06", ["humanities-re"], "RE", "BUILD", 1, "How can I show a caring response?", null, false, "To be able to… make a record of care.", 6],
     ["CAREERS_BUILD_S1_W06", ["x-careers"], "Careers", "BUILD", 1, "Joining in, and my record", null, false, "I can plan a first visit and pick a piece of work that shows a skill.", 6],
     ["CAREERS_LAUNCH_S1_W06", ["x-careers"], "Careers", "LAUNCH", 1, "Work-Experience Reflection: Evidence, Targets & CV Lines", null, false, "Read supervisor placement logs accurately to evidence one workplace strength with figures, pinpoint one specific growth gap with a measurable target, and draft a factual CV line.", 6],
-    ["CHALLENGE_ALL_S1_W06", ["lifeskills"], "Challenge", "ALL", 1, "Audit Your Challenge Evidence Folder & Review Progress", null, false, "Assemble and audit your Challenge award evidence folder against four proof checks, write an honest progress review backed by real numbers, and share one finished item calmly.", 6],
+    ["CHALLENGE_ALL_S1_W06", ["lifeskills"], "Challenge", "ALL", 1, "Food, planet and table + my progress", null, false, "To check food-miles origins, lay a three-course place setting, plan carbon-footprint or food-waste reductions and a 5-day packed-lunch budget, and review my tracker progress towards 10 of 14 challenges.", 6],
     ["COMMUNITY_GROW_S1_W06_L1", ["x-community-projects"], "Community Projects", "GROW", 1, "Carry out our contribution", null, false, "Deliver an agreed service or product contribution by confirming who our work helps, carrying out our role safely, checking and improving quality, and keeping prepared work distinct from completed handover.", 6],
     ["COMMUNITY_GROW_S1_W06_L2", ["x-community-projects"], "Community Projects", "GROW", 2, "Complete and record the handover", null, false, "Deliver an agreed service or product to the community via the adult-arranged route, record what actually reached users with a traceable source, and act on real feedback while keeping pending items visible.", 6],
     ["DT_LAUNCH_S1_W06", ["x-dt", "lifeskills"], "Design and technology", "LAUNCH", 1, "How did the sleeve perform?", null, false, "I can finish a card sleeve, test it against its purpose and use evidence to judge one improvement.", 6],
@@ -189,11 +190,13 @@
     ["VOC_BUILD_S1_W06", ["lifeskills"], "Vocational", "BUILD", 1, "Our team and my part", null, false, "Reflect on how our team worked using actual Week 2 or Week 3 records, linking my part and help used to a clue and planning one next step.", 6]
   ].map(([code, routes, subject, pathway, sequence, title, previous, reserve, words, wk]) => ({
     code, routes, subject, pathway, sequence, title, previous, reserve, week: weekLabel(wk), wk,
-    href: '/spring-1/' + code + '/index.html', halfTerm: 'Spring 1',
-    keywords: [weekLabel(wk), 'Week ' + wk, 'Lesson ' + sequence, words, reserve ? 'Reserve' : '']
+    href: '/spring-1/' + code + '/index.html', halfTerm: 'Spring 1', outcome: words,
+    keywords: ['Spring 1 · ' + subject, weekLabel(wk), 'Week ' + wk, 'Lesson ' + sequence, words, reserve ? 'Reserve' : '']
   }));
   const landed = Math.max(...boards.map(b => b.wk));
-  const today = Math.floor((Date.now() - Date.UTC(2027, 0, 4)) / 604800000) + 1;
+  // Keep the Monday week boundary. Only the first teaching day moves.
+  const preview = Date.now() < Date.UTC(2027, 0, 5);
+  const today = preview ? 1 : Math.floor((Date.now() - Date.UTC(2027, 0, 4)) / 604800000) + 1;
   const current = weekLabel(Math.min(Math.max(today, 1), landed));
   const make = (tag, text, cls) => {
     const el = document.createElement(tag);
@@ -201,6 +204,504 @@
     if (cls) el.className = cls;
     return el;
   };
+  // A term is a destination, not a search. Only link to terms with real
+  // catalogue entries or published boards, preferring the current pathway.
+  const terms = ['Autumn 1', 'Autumn 2', 'Spring 1'];
+  function termLinks(slug, records, preferred) {
+    const pool = boards.filter(b => b.routes.includes(slug));
+    const links = [];
+    for (const term of terms) {
+      const available = new Set(records.filter(r => hub.termOf(r) === term).map(r => r._tier || 'ALL'));
+      if (term === 'Spring 1') {
+        for (const b of pool) available.add(b.pathway);
+        if (pool.some(b => b.pathway === 'ALL')) {
+          for (const r of records) available.add(r._tier || 'ALL');
+        }
+        if (slug === 'x-community-projects' && pool.length) available.add('ALL');
+      }
+      const pathway = [preferred, ...hub.PATHWAYS, 'ALL'].find(p => available.has(p));
+      if (!pathway) continue;
+      const link = make('a', term);
+      link.href = '/Lessons/subject.html?' + new URLSearchParams({subject: slug, pathway, term});
+      link.dataset.browseTerm = term;
+      if (preferred && preferred !== pathway) {
+        link.append(make('small', pathway === 'ALL' ? 'All' : hub.pathwayLabel(pathway)));
+      }
+      links.push(link);
+    }
+    return links;
+  }
+
+  // Topic links still deliberately narrow the Lifeskills list.
+  function subjectLink(slug, pool, topic) {
+    const pathway = hub.PATHWAYS.find(k => pool.some(b => b.pathway === k)) || 'ALL';
+    const params = new URLSearchParams({subject: slug, pathway});
+    if (topic) params.set('q', 'Spring 1 · ' + topic);
+    else params.set('term', 'Spring 1');
+    const a = make('a', topic || 'Spring 1');
+    a.href = '/Lessons/subject.html?' + params;
+    if (topic) a.dataset.springTopic = topic;
+    return a;
+  }
+
+  // Additional subjects are views of the published collections. Keep the
+  // original membership, download bindings, and saved item keys intact.
+  const views = [
+    ['challenge', 'Challenge', 'lifeskills', /\/CHALLENGE_(BUILD|GROW)_A1_|\/(BUILD|GROW)_ASDAN_W15_(Sign_It_Off|Bank_It)/, 'Challenge', 'Choose a challenge and collect evidence of your progress.'],
+    ['hospitality', 'Hospitality', 'lifeskills', /\/VOC_LAUNCH_HOSP_A2_/, 'Hospitality', 'Plan a café service, take orders and work with customers.'],
+    ['pshe', 'PSHE', 'lifeskills', /^PSHE\/Grow\/Autumn_2_/, 'PSHE', 'Explore feelings, relationships and everyday choices.'],
+    ['vocational', 'Vocational', 'lifeskills', /\/VOC_(BUILD|LAUNCH)_A[12]_|\/VISITOR_GROW_A1_/, 'Vocational', 'Practise routines, workplace skills and teamwork.'],
+    ['re', 'RE', 'humanities-re', /^Humanities\/Teaching_Packs\/RE_Autumn_/, 'RE', 'Explore beliefs, celebrations and different ways of living.'],
+    ['independent-living', 'Independent Living', 'lifeskills', /^Life_Skills\//, null, 'Manage money, plan meals and practise skills for home.'],
+    ['enterprise', 'Enterprise', 'lifeskills', /\/ENT_(GROW_A1|A2)_/, null, 'Develop an idea, plan costs and pitch it to a customer.'],
+    ['personal-effectiveness', 'Personal Effectiveness', 'lifeskills', /\/PERSONAL_(GROW|LAUNCH)_A1_|\/lessons\/PEQ\/PEQ_W(9|10)_/, null, 'Set goals and plan how to work as a team.'],
+    ['creative-arts', 'Creative Arts', 'art-studio', /^Art\/(Build|Grow|Launch)\/.*ART_(BUILD|GROW|LAUNCH)_A[12]_W\d+[^/]*\.html$/, null, 'Explore colour, sound and movement, develop your ideas and share your work.'],
+    ['careers-weeks', 'Careers', 'x-careers', /^Careers\/(Build|Launch)\/Autumn_[12]_/, 'Careers'],
+    ['community-weeks', 'Community Projects', 'x-community-projects', /^Community_Projects\//, 'Community Projects'],
+    ['food-weeks', 'Food', 'x-food', /^Food\/Build\/Autumn_1_/, null],
+    ['design-and-technology', 'Design and Technology', 'x-dt', /^DT\/(Build|Launch)\/Autumn_[12]_/, 'Design and technology'],
+    ['computing', 'ICT and Computing', 'x-ict', /^ICT\/Teaching_Packs\/GROW_Computing_Autumn2\/|\/lessons\/ICT\/LAUNCH_ICT_A2_/, 'ICT']
+  ].map(([key, name, parent, match, spring, intro]) => ({slug: 'x-' + key, name, parent, match, spring, intro}));
+
+  function viewURL(view, term, pathway) {
+    const params = new URLSearchParams({subject: view.slug});
+    if (term) params.set('term', term);
+    if (pathway) params.set('pathway', pathway);
+    return '/Lessons/subject.html?' + params;
+  }
+
+  // The Autumn 1 teaching pack menus list individual HTML lessons which
+  // are not separate rows in resources.json. Keep their reviewed order.
+  function packWeeks(view) {
+    const result = [];
+    function add(unit, pattern, titles, digits = 2) {
+      titles.forEach((title, i) => {
+        const path = pattern.replaceAll('{week}', String(i + 1).padStart(digits, '0'));
+        result.push({term: 'Autumn 1', week: i + 1, pathway: 'GROW', title, path, unit});
+      });
+    }
+    if (view.slug === 'x-careers-weeks') {
+      add('Careers', 'Careers/Teaching_Packs/GROW/HTML/GROW_Careers_Aut1_W{week}.html', [
+        'Career development: where am I now?',
+        'Strengths with evidence',
+        'Interests, values and working preferences',
+        'Identity, stereotypes and opportunity',
+        'Transferable skills and employability evidence',
+        'Exploring career families',
+        'My career profile and enquiry plan'
+      ]);
+    }
+    if (view.slug === 'x-food-weeks') {
+      add('Food', 'GROW_FoodWise/Teaching_Packs/GROW/HTML/GROW_FOOD_W{week}.html', [
+        'Safe hands, safe kitchen',
+        'Make a snack and drink',
+        'Read it, make it',
+        'Judge it against the brief'
+      ], 1);
+    }
+    if (view.slug === 'x-pshe') {
+      add('PSHE', 'PSHE/Teaching_Packs/GROW/HTML/GROW_PSHE_W{week}.html', [
+        'Strengths with evidence', 'Feelings, clues and asking for support', 'Belonging and having a say',
+        'Regulation: finding helpful support', 'Trusted help and safe choices', 'Kindness, fairness and boundaries',
+        'All About Me: a private celebration of learning'
+      ]);
+    }
+    if (view.slug === 'x-computing') {
+      add('ICT', 'ICT/Teaching_Packs/GROW/HTML/GROW_ICT_W{week}.html', [
+        'Log on and complete a real task', 'Format a notice for its reader', 'Save, organise and find your files',
+        'Build slides that help an audience', 'Enter, check and explain simple data', 'Online risks and a safer digital footprint',
+        'A digital identity project with safe choices'
+      ]);
+      add('Computing', 'ICT/Teaching_Packs/GROW_Computing/Week_{week}/GROW_Week_{week}_Interactive.html', [
+        'Get a result', 'Control a character', 'Build the world', 'Make controls reliable',
+        'Make a rule work', 'Finish and restart', 'Add one challenge', 'Test and improve'
+      ]);
+      result.push({term: 'Autumn 2', week: 1, pathway: 'LAUNCH', title: 'Files and personal information',
+        path: 'LAUNCH_ASDAN/W7-W12_2026-27/lessons/ICT/LAUNCH_ICT_A2_W01/Public/ICT_LAUNCH_A2_W01.html'});
+    }
+    return result;
+  }
+
+  // The original SUMMIT pack numbers weeks across the half-term break.
+  // Its Week 7 closes Autumn 1 and Weeks 8–12 are Autumn 2 Weeks 1–5.
+  const autumnLessons = [
+    ["x-careers-weeks", "Autumn 1", 7, "LAUNCH", "Careers Self-Audit: What Has Changed and What Comes Next?", "/autumn/careers-summit-a1-w07.html"],
+    ["x-careers-weeks", "Autumn 2", 1, "BUILD", "Things I can do", "/autumn/careers-base-a2-w01.html"],
+    ["x-challenge", "Autumn 2", 1, "BUILD", "Kindness in Action: Plan What Will Change", "/autumn/challenge-base-a2-w01.html"],
+    ["x-challenge", "Autumn 2", 2, "BUILD", "One Goal, Useful Roles", "/autumn/challenge-base-a2-w02.html"],
+    ["x-challenge", "Autumn 2", 3, "BUILD", "Kindness That Happens", "/autumn/challenge-base-a2-w03.html"],
+    ["x-challenge", "Autumn 2", 4, "BUILD", "Skills Challenge: Make, Practise, Review", "/autumn/challenge-base-a2-w04.html"],
+    ["x-challenge", "Autumn 2", 5, "BUILD", "Evidence With a Truth Trail", "/autumn/challenge-base-a2-w05.html"],
+    ["x-challenge", "Autumn 2", 6, "BUILD", "Share the Change, Hear the Response", "/autumn/challenge-base-a2-w06.html"],
+    ["x-community-weeks", "Autumn 1", 7, "LAUNCH", "Community Project Evidence Check: Claim, Proof & Gap", "/autumn/community-summit-a1-w07.html"],
+    ["x-community-weeks", "Autumn 2", 2, "ALL", "Planning our trip to the paintball centre", "/autumn/community-all-a2-w02.html"],
+    ["x-enterprise", "Autumn 2", 3, "GROW", "Can our kit station work?", "/autumn/enterprise-track-a2-w03.html"],
+    ["x-enterprise", "Autumn 2", 4, "GROW", "My Contribution, Our Team", "/autumn/enterprise-track-a2-w04.html"],
+    ["x-enterprise", "Autumn 2", 5, "GROW", "Eco or Sport Purpose Test", "/autumn/enterprise-track-a2-w05.html"],
+    ["x-enterprise", "Autumn 2", 6, "GROW", "Share the Project Journey", "/autumn/enterprise-track-a2-w06.html"],
+    ["x-hospitality", "Autumn 2", 1, "LAUNCH", "Hospitality Basics: Map the Service", "/autumn/hospitality-summit-a2-w01.html"],
+    ["x-hospitality", "Autumn 2", 2, "LAUNCH", "Food Preparation & Presentation: Standard vs Waste", "/autumn/hospitality-summit-a2-w02.html"],
+    ["x-hospitality", "Autumn 2", 3, "LAUNCH", "Front of House: Inclusive Customer Service", "/autumn/hospitality-summit-a2-w03.html"],
+    ["x-independent-living", "Autumn 1", 7, "LAUNCH", "Independence Evidence Check: Show, Explain & Improve", "/autumn/independent-living-summit-a1-w07.html"],
+    ["x-independent-living", "Autumn 2", 1, "LAUNCH", "Food Hygiene: Ready Before We Cook", "/autumn/independent-living-summit-a2-w01.html"],
+    ["x-independent-living", "Autumn 2", 2, "LAUNCH", "Prepare a Balanced Meal: Safe, Timed & Low-Waste", "/autumn/independent-living-summit-a2-w02.html"],
+    ["x-independent-living", "Autumn 2", 3, "LAUNCH", "Follow & Adapt a Recipe: One Change, No New Risk", "/autumn/independent-living-summit-a2-w03.html"],
+    ["x-independent-living", "Autumn 2", 4, "LAUNCH", "Plan a Healthy Week: Balance, Time, Culture & Routine", "/autumn/independent-living-summit-a2-w04.html"],
+    ["x-independent-living", "Autumn 2", 5, "LAUNCH", "Budget the Food Shop: Price, Portions & Best Value", "/autumn/independent-living-summit-a2-w05.html"],
+    ["x-personal-effectiveness", "Autumn 1", 7, "LAUNCH", "What Makes a Team Effective? Features, Advantages & Challenges", "/autumn/personal-effectiveness-summit-a1-w07.html"],
+    ["x-personal-effectiveness", "Autumn 2", 1, "GROW", "Jobs and Routes: What Fits Me?", "/autumn/personal-effectiveness-track-a2-w01.html"],
+    ["x-personal-effectiveness", "Autumn 2", 2, "GROW", "Subjects Into Careers", "/autumn/personal-effectiveness-track-a2-w02.html"],
+    ["x-personal-effectiveness", "Autumn 2", 3, "GROW", "Try the Job, Test the Fit", "/autumn/personal-effectiveness-track-a2-w03.html"],
+    ["x-personal-effectiveness", "Autumn 2", 4, "GROW", "Brief, Check, Handover", "/autumn/personal-effectiveness-track-a2-w04.html"],
+    ["x-personal-effectiveness", "Autumn 2", 5, "GROW", "Evidence With My Name On It", "/autumn/personal-effectiveness-track-a2-w05.html"],
+    ["x-personal-effectiveness", "Autumn 2", 6, "GROW", "My Future Profile: Now, Next, Maybe", "/autumn/personal-effectiveness-track-a2-w06.html"],
+    ["x-personal-effectiveness", "Autumn 2", 7, "GROW", "Profile to portfolio: checking the evidence", "/autumn/personal-effectiveness-track-a2-w07.html"],
+    ["x-personal-effectiveness", "Autumn 2", 1, "LAUNCH", "Agree the Team Contract: Goals, Roles & Ground Rules", "/autumn/personal-effectiveness-summit-a2-w01.html"],
+    ["x-personal-effectiveness", "Autumn 2", 2, "LAUNCH", "Plan the Team Activity: Barriers, Support & Review", "/autumn/personal-effectiveness-summit-a2-w02.html"],
+    ["x-personal-effectiveness", "Autumn 2", 3, "LAUNCH", "Use the Plan: Carry Out the Team Activity", "/autumn/personal-effectiveness-summit-a2-w03.html"],
+    ["x-personal-effectiveness", "Autumn 2", 4, "LAUNCH", "Adapt Under Pressure: Manage Barriers & Own My Role", "/autumn/personal-effectiveness-summit-a2-w04.html"],
+    ["x-personal-effectiveness", "Autumn 2", 5, "LAUNCH", "Review My Teamwork: Progress, Evidence & Next Action", "/autumn/personal-effectiveness-summit-a2-w05.html"],
+    ["x-vocational", "Autumn 1", 7, "LAUNCH", "Vocational Skills Review: Task, Support & Next Skill", "/autumn/vocational-summit-a1-w07.html"]
+  ];
+
+  function viewLessons(view) {
+    const items = new Map();
+    const keep = item => items.set(item.path, item);
+    packWeeks(view).forEach(keep);
+    for (const [slug, term, week, pathway, title, path] of autumnLessons) {
+      if (slug !== view.slug) continue;
+      const unit = slug === 'x-hospitality' ? 'Earlier plan' : '';
+      keep({term, week, pathway, title, path, unit});
+    }
+    for (const r of hub.state.rows) {
+      if (!view.match.test(r._path)) continue;
+      const term = hub.termOf(r);
+      const week = hub.weeksOf(r)[0]?.week;
+      if (!terms.includes(term) || !week) continue;
+      const pathway = r._tier || (r._path.startsWith('ICT/Teaching_Packs/GROW_') ? 'GROW' : 'ALL');
+      const evidenceWeek = view.slug === 'x-challenge' && term === 'Autumn 2' && week === 7;
+      const row = evidenceWeek ? {...r, displayTitle: pathway === 'BUILD' ?
+        'Sign it off: my evidence folder' : 'Bank it: my challenge and the team'} : r;
+      keep({term, week, pathway, title: hub.displayTitle(row), path: r._path, row});
+    }
+    for (const b of boards) {
+      if (b.subject !== view.spring && !(view.slug === 'x-community-weeks' && b.routes.includes(view.parent))) continue;
+      keep({term: b.halfTerm, week: b.wk, pathway: b.pathway, title: b.title, path: b.href, board: b});
+    }
+    return [...items.values()].sort((a, b) => a.week - b.week ||
+      hub.PATHWAYS.indexOf(a.pathway) - hub.PATHWAYS.indexOf(b.pathway) ||
+      (a.unit && b.unit ? 0 : a.path.localeCompare(b.path, 'en', {numeric: true})));
+  }
+
+  const availableTerms = list => terms.filter(t => list.some(item => item.term === t));
+  const availablePaths = list => hub.PATHWAYS.filter(p => list.some(item => item.pathway === p));
+  function viewTermLink(view, term) {
+    const a = make('a', term);
+    a.href = viewURL(view, term);
+    a.dataset.viewTerm = term;
+    a.setAttribute('aria-label', view.name + ' · ' + term);
+    return a;
+  }
+
+  function addSubjects() {
+    if (!cards.children.length || cards.querySelector('[data-subject-view]')) return;
+    const native = Array.from(cards.querySelectorAll('.scard[data-card]'));
+    const options = native.map(card => [card.querySelector('h3').textContent, card.querySelector('.browse').href]);
+    const subjects = [];
+    for (const view of views) {
+      const parent = native.find(el => el.dataset.card === view.parent);
+      const list = viewLessons(view);
+      if (!list.length || !parent) continue;
+      const group = make('div', null, 'spring-subject-links');
+      for (const term of availableTerms(list)) group.append(viewTermLink(view, term));
+      if (!view.intro) {
+        // Use the combined lists for recovered weeks. Keep Browse, the
+        // original URLs and all unaffected term links on these cards.
+        const keepTerm = term => view.slug.endsWith('-weeks') &&
+          term !== 'Autumn 1' && !(view.slug !== 'x-food-weeks' && term === 'Autumn 2');
+        const existing = parent.querySelector('.spring-subject-links');
+        if (existing) {
+          for (const a of Array.from(group.children)) {
+            const original = Array.from(existing.children).find(el => el.dataset.browseTerm === a.dataset.viewTerm);
+            if (keepTerm(a.dataset.viewTerm)) {
+              a.remove();
+              continue;
+            }
+            a.dataset.browseTerm = a.dataset.viewTerm;
+            if (original?.dataset.springHub) a.dataset.springHub = view.parent;
+          }
+          for (const link of Array.from(existing.children)) {
+            if (keepTerm(link.dataset.browseTerm)) group.append(link);
+          }
+          existing.replaceWith(group);
+        }
+        const option = options.find(o => o[1] === parent.querySelector('.browse').href);
+        if (option) option.splice(0, 2, view.name, viewURL(view));
+        continue;
+      }
+      const article = make('article', null, 'scard subject-view');
+      article.dataset.subjectView = view.slug;
+      const icon = make('div', null, 'icon');
+      icon.innerHTML = hub.ICONS[view.parent] || hub.ICONS.extra;
+      const body = make('div', null, 'body');
+      const chips = make('div', null, 'chips');
+      for (const p of availablePaths(list)) chips.append(make('span', hub.pathwayLabel(p), 'chip tier ' + p));
+      if (list.some(i => i.pathway === 'ALL')) chips.append(make('span', 'All pathways', 'chip'));
+      const a = make('a', 'Browse ' + view.name + ' →', 'browse');
+      a.href = viewURL(view);
+      body.append(chips, make('p', view.intro), a, group);
+      article.append(icon, make('h3', view.name), body);
+      subjects.push(article);
+      options.push([view.name, a.href]);
+    }
+    // Keep the four original subject groups first, then their individual subjects.
+    const mainGroup = native.find(card => card.dataset.card === 'lifeskills');
+    subjects.sort((a,b) => a.dataset.subjectView.localeCompare(b.dataset.subjectView));
+    if (mainGroup) mainGroup.after(...subjects);
+    const choice = native.find(card => card.dataset.card === 'x-local-choice');
+    if (choice && !choice.querySelector('[data-local-pack]')) {
+      const pack = hub.state.rows.find(r => r._card === 'x-local-choice' && r._path.includes('/Autumn_2_2026-27/START_HERE.html'));
+      if (pack) {
+        const wrap = make('div', null, 'spring-subject-links');
+        const a = make('a', 'Autumn 2 · Weeks 1–2');
+        a.href = hub.safeHref(pack._path);
+        a.dataset.localPack = '';
+        wrap.append(a);
+        choice.querySelector('.body').append(wrap);
+      }
+    }
+    const count = document.getElementById('count');
+    if (count) count.textContent = hub.state.rows.length + ' resources · ' + options.length + ' subjects';
+    document.getElementById('subject-finder')?.remove();
+    const form = make('form', null, 'subject-finder');
+    form.id = 'subject-finder';
+    const select = make('select');
+    select.id = 'subject-choice';
+    const label = make('label', 'Find a subject');
+    label.htmlFor = select.id;
+    const prompt = make('option', 'Choose a subject');
+    prompt.value = '';
+    select.append(prompt);
+    for (const [name, href] of options.sort((a,b) => a[0].localeCompare(b[0], 'en'))) {
+      const opt = make('option', name);
+      opt.value = href;
+      select.append(opt);
+    }
+    const go = make('button', 'Open', 'btn');
+    go.type = 'submit';
+    select.required = true;
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (options.some(option => option[1] === select.value)) location.assign(select.value);
+    });
+    form.append(label, select, go);
+    cards.before(form);
+  }
+
+  // These subject URLs use the catalogue's chooser fallback. It is built
+  // after the catalogue loads, so the same code works for either load order.
+  function openSubject(view, chooser) {
+    const list = viewLessons(view);
+    if (!list.length) return;
+    chooser.replaceChildren();
+    chooser.hidden = true;
+    document.body.classList.add('individual-subject');
+    const params = new URLSearchParams(location.search);
+    const offered = availableTerms(list);
+    const currentTerm = hub.halfTermWindow(hub.state.spine, hub.today())?.label;
+    const selected = [params.get('term'), currentTerm, offered[0]].find(t => offered.includes(t));
+    const termItems = list.filter(item => item.term === selected);
+    const paths = availablePaths(termItems);
+    const requested = hub.pathwayKey(params.get('pathway'));
+    const pathway = paths.includes(requested) ? requested : '';
+    const active = termItems.filter(i => !pathway || i.pathway === pathway || i.pathway === 'ALL');
+    const byId = id => document.getElementById(id);
+    document.title = view.name + ' — Lessons — Made by Matt';
+    byId('sub-name').textContent = view.name;
+    byId('sub-icon').innerHTML = hub.ICONS[view.parent] || hub.ICONS.extra;
+    const hospitality = view.slug === 'x-hospitality' && selected === 'Autumn 2';
+    byId('lead').textContent = view.intro || {
+      'x-dt': 'Explore materials, making and design, week by week.',
+      'x-ict': 'Digital skills, programming and practical projects.',
+      'x-careers': 'Explore your strengths, job ideas and next steps.',
+      'x-community-projects': 'Find a local need, plan a project and show what changed.',
+      'x-food': 'Prepare food safely and review what you made.'
+    }[view.parent];
+    if (hospitality) {
+      const vocational = views.find(v => v.slug === 'x-vocational');
+      const link = make('a', 'Open Vocational for Weeks 1–3');
+      link.href = viewURL(vocational, selected, 'LAUNCH');
+      byId('lead').append(' Hospitality starts in Week 4. Weeks 1–3 here show the earlier plan. ', link);
+    }
+    const nav = byId('term-nav');
+    const options = document.querySelector('.subject-options');
+    options.before(nav);
+    for (const term of offered) {
+      const a = viewTermLink(view, term);
+      if (selected === term) a.setAttribute('aria-current', 'page');
+      if (pathway && list.some(i => i.term === term && i.pathway === pathway)) a.href = viewURL(view, term, pathway);
+      nav.append(a);
+    }
+    const filters = make('nav', null, 'subject-paths');
+    filters.setAttribute('aria-label', 'Pathway');
+    if (paths.length > 1) {
+      for (const p of ['', ...paths]) {
+        const a = make('a', p ? hub.pathwayLabel(p) : 'All pathways', 'btn');
+        a.href = viewURL(view, selected, p);
+        if (pathway === p) a.setAttribute('aria-current', 'page');
+        filters.append(a);
+      }
+      nav.after(filters);
+    }
+    const suites = byId('suites');
+    const parent = hub.cardsFromRows(hub.state.rows).find(c => c.slug === view.parent);
+    const back = make('a', 'Browse ' + (parent?.name || 'the collection') + ' →');
+    back.href = '/Lessons/subject.html?' + new URLSearchParams({subject: view.parent});
+    suites.append(back);
+    for (const r of hub.state.rows) {
+      if (!(view.slug === 'x-pshe' && r._path.startsWith('PSHE/Teaching_Packs/index.html')) &&
+          !(view.slug === 'x-computing' && r._path.startsWith('ICT/Teaching_Packs/index.html'))) continue;
+      const a = make('a', hub.displayTitle(r));
+      a.href = hub.safeHref(r._path);
+      suites.append(a);
+    }
+    suites.hidden = false;
+    if (!byId('pack-sheet')) {
+      document.body.insertAdjacentHTML('beforeend', hub.packSheetHtml());
+      hub.wirePackSheet(document);
+    }
+    // The unrecognised-subject fallback has no native rows. Keep search
+    // local to this view, leaving Save, Recent, Pack and the original URLs intact.
+    const search = byId('search');
+    const summary = byId('summary');
+    search.placeholder = 'Search ' + view.name + ' in ' + selected;
+    search.setAttribute('aria-label', search.placeholder);
+    search.value = params.get('q') || '';
+    function renderView() {
+      const query = search.value.trim().toLowerCase();
+      const matches = active.filter(item => {
+        const hay = [view.name, selected, 'Week ' + item.week, item.title, item.unit, item.board?.outcome,
+          item.row && hub.haystackOf(item.row), hub.pathwayLabel(item.pathway)].join(' ').toLowerCase();
+        return query.split(/\s+/).every(word => hay.includes(word));
+      });
+      const weeks = [...new Set(matches.map(item => item.week))];
+      const first = weeks.find(w => params.get('week') === selected + ' · Week ' + w) ||
+        (hospitality && weeks.includes(4) ? 4 : weeks[0]);
+      summary.textContent = selected + ' · ' + matches.length + (matches.length === 1 ? ' lesson' : ' lessons');
+      rows.replaceChildren();
+      if (!weeks.length) {
+        const clear = make('button', 'Clear search', 'btn');
+        clear.type = 'button';
+        clear.onclick = () => { search.value = ''; renderView(); search.focus(); };
+        rows.append(make('p', 'No matching lessons in this half-term.'), clear);
+        return;
+      }
+      for (const week of weeks) {
+        const part = make('details', null, 'subject-week');
+        part.open = week === first || !!query;
+        const note = hospitality && week < 4 ? ' · Earlier plan' : '';
+        const heading = make('summary', selected + ' · Week ' + week + note);
+        const items = matches.filter(item => item.week === week);
+        heading.append(make('span', items.length + (items.length === 1 ? ' lesson' : ' lessons')));
+        const ol = make('ol', null, 'lesson-list');
+        for (const item of items) {
+          const li = make('li', null, 'lesson-group');
+          const label = item.pathway === 'ALL' ? 'All pathways' : hub.pathwayLabel(item.pathway);
+          li.append(make('div', [label, item.unit, item.board && 'Lesson ' + item.board.sequence].filter(Boolean).join(' · '), 'lesson-position'));
+          const ul = make('ul', null, 'lrows');
+          const row = item.row || {title: item.title, desc: item.board?.outcome || '', type: 'lesson',
+            _card: view.parent, _tier: item.pathway === 'ALL' ? '' : item.pathway, _path: item.path};
+          ul.innerHTML = hub.lessonCard(row, view.parent);
+          if (!item.row) ul.querySelector('[data-save]')?.remove();
+          if (item.board) ul.querySelector('a.go').dataset.board = item.board.code;
+          li.append(ul);
+          ol.append(li);
+        }
+        part.append(heading, ol);
+        rows.append(part);
+      }
+    }
+    search.addEventListener('input', e => { e.stopImmediatePropagation(); renderView(); }, true);
+    search.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && search.value) {
+        e.preventDefault();
+        search.value = '';
+        renderView();
+      }
+    });
+    renderView();
+  }
+
+  const chooser = document.getElementById('chooser');
+  if (!cards && chooser) {
+    const slug = hub.slugForQuery(new URLSearchParams(location.search).get('subject') || '');
+    const view = views.find(v => v.slug === slug);
+    if (view || !slug) {
+      const ready = () => {
+        if (chooser.hidden || !hub.state.rows.length) return;
+        waiting.disconnect();
+        if (view) return openSubject(view, chooser);
+        for (const other of views.filter(v => v.intro && viewLessons(v).length)) {
+          const link = make('a', other.name);
+          link.href = viewURL(other);
+          chooser.append(link);
+        }
+      };
+      const waiting = new MutationObserver(ready);
+      waiting.observe(chooser, {childList: true});
+      ready();
+      return;
+    }
+    const related = views.filter(v => v.parent === slug);
+    if (related.length) {
+      const links = make('nav', null, 'suites');
+      links.setAttribute('aria-label', 'Related subjects');
+      for (const v of related) {
+        const link = make('a', v.intro ? v.name : 'All ' + v.name + ' weeks →');
+        link.href = viewURL(v);
+        links.append(link);
+      }
+      const options = document.querySelector('.subject-options');
+      if (related.length === 1) options.before(links);
+      else {
+        const more = make('details', null, 'browse-options subject-options');
+        more.append(make('summary', 'Browse individual subjects'), links);
+        options.before(more);
+      }
+    }
+  }
+
+  function addHubLinks() {
+    for (const card of cards.querySelectorAll('.scard[data-card]')) {
+      const slug = card.dataset.card;
+      const body = card.querySelector('.body');
+      if (!body || body.querySelector('[data-browse-term]')) continue;
+      const links = make('div', null, 'spring-subject-links');
+      const records = hub.state.rows.filter(r => r._card === slug);
+      for (const link of termLinks(slug, records)) {
+        if (link.dataset.browseTerm === 'Spring 1') link.dataset.springHub = slug;
+        link.setAttribute('aria-label', card.querySelector('h3').textContent + ' · ' + link.textContent);
+        links.append(link);
+      }
+      if (links.children.length) body.append(links);
+      if (slug === 'lifeskills') {
+        const topics = make('div', null, 'spring-subject-links spring-topics');
+        topics.append(make('strong', 'Spring 1 subjects'));
+        for (const topic of ['Challenge', 'Hospitality', 'PSHE', 'Vocational']) {
+          const part = boards.filter(b => b.routes.includes(slug) && b.subject === topic);
+          if (part.length) topics.append(subjectLink(slug, part, topic));
+        }
+        body.append(topics);
+      }
+    }
+    addSubjects();
+  }
+  if (cards) {
+    new MutationObserver(addHubLinks).observe(cards, {childList: true});
+    addHubLinks();
+    return;
+  }
+
   const panel = make('section');
   panel.id = 'spring-boards';
   panel.hidden = true;
@@ -233,9 +734,12 @@
     title.href = board.href;
     title.title = board.title;
     title.textContent = board.title;
+    const outcome = card.querySelector('.lcard-outcome');
+    if (outcome) outcome.textContent = hub.relabel(board.outcome);
     for (const a of [open, prior, title]) {
       if (a.closest('.acc-body[hidden]')) a.tabIndex = -1;
     }
+    return true;
   }
 
   // The catalogue re-creates these controls when a filter or a tab changes.
@@ -267,37 +771,255 @@
     if (weeks.length) bar.hidden = false;
   }
 
+  const termId = 'unit|Spring 1';
+  const nav = document.getElementById('term-nav');
+  // Show the existing term controls before the featured week and long
+  // week picker. Keep a way back from filtered or cross-pathway views.
+  if (nav) panel.before(nav);
+  function restoreTermLinks(slug, pathway) {
+    if (!nav) return;
+    const records = hub.state.rows.filter(r => r._card === slug);
+    for (const link of termLinks(slug, records, pathway)) {
+      const label = link.dataset.browseTerm;
+      if (nav.querySelector('[data-term-open="unit|' + label + '"]')) continue;
+      const later = Array.from(nav.children).find(el => {
+        const other = el.dataset.browseTerm || el.dataset.termOpen?.slice(5);
+        return hub.HALF_TERMS.indexOf(other) > hub.HALF_TERMS.indexOf(label);
+      });
+      nav.insertBefore(link, later || null);
+    }
+  }
+
+  // The catalogue redraws the whole list when opening an Autumn term.
+  // Look up the new controls, then reveal a week if none is already open.
+  nav?.addEventListener('click', event => {
+    const key = event.target.closest('button[data-term-open]')?.dataset.termOpen;
+    if (!['unit|Autumn 1', 'unit|Autumn 2'].includes(key)) return;
+    requestAnimationFrame(() => {
+      const selector = '[data-group="' + key + '"]';
+      const group = rows.querySelector(selector);
+      if (!group || group.lastElementChild.hidden) return;
+      if (!group.querySelector('.teaching-week > button[aria-expanded="true"]')) {
+        group.querySelector('.teaching-week > button, .retained-collection > button')?.click();
+      }
+      const heading = rows.querySelector(selector + ' > button');
+      heading?.focus({preventScroll: true});
+      heading?.scrollIntoView({block: 'start'});
+    });
+  });
+
+  // Older links used the search box for Spring. Honour their destination
+  // without letting a stale search cancel an Autumn week selection.
+  const initial = new URLSearchParams(location.search);
+  let landing = initial.get('term');
+  let legacy = initial.get('q') === 'Spring 1' && initial.has('pathway');
+  document.addEventListener('click', event => {
+    const week = event.target.closest('[data-week-filter]')?.dataset.weekFilter;
+    if (!week || week.startsWith('Spring 1 · ')) return;
+    const p = new URLSearchParams(location.search);
+    if (!/^Spring 1 · (Challenge|Hospitality|PSHE|Vocational)$/.test(p.get('q'))) return;
+    p.delete('q');
+    document.getElementById('search').value = '';
+    history.replaceState(history.state, '', location.pathname + '?' + p + location.hash);
+  }, true);
+
+  const expanded = new Map();
+  let lastView;
+
+  // The subject page replaces the catalogue rows on every filter change.
+  // Use its classes and labels even where the catalogue has no Spring group.
+  function group(id, label, classes) {
+    const section = make('section', null, classes);
+    section.dataset.group = id;
+    const body = make('div', null, 'acc-body');
+    body.id = 'panel-' + hub.slugify(id);
+    const button = make('button');
+    button.type = 'button';
+    button.dataset.toggle = id;
+    button.setAttribute('aria-controls', body.id);
+    const arrow = make('span', '▾', 'chev');
+    arrow.setAttribute('aria-hidden', 'true');
+    button.append(arrow, make('span', label), make('span', null, 'n'));
+    section.append(button, body);
+    return section;
+  }
+
+  // Only own the Spring controls. Other terms, downloads, saves and alternative
+  // versions still use the catalogue's handlers and survive its redraws.
+  function wire(section, count, initial, shortcut) {
+    const button = section.firstElementChild;
+    const body = button.nextElementSibling;
+    const key = section.dataset.group;
+    button.querySelector('.n').textContent = count;
+    function show(open) {
+      expanded.set(key, open);
+      button.setAttribute('aria-expanded', String(open));
+      if (shortcut) shortcut.setAttribute('aria-pressed', String(open));
+      body.hidden = !open;
+      for (const el of body.querySelectorAll('button,a[href]')) {
+        if (el.closest('.acc-body[hidden]')) el.tabIndex = -1;
+        else if (el.tabIndex === -1) el.removeAttribute('tabindex');
+      }
+    }
+    show(expanded.get(key) ?? initial);
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      show(body.hidden);
+    });
+    if (shortcut) shortcut.addEventListener('click', event => {
+      event.stopPropagation();
+      show(true);
+      button.focus({preventScroll: true});
+      button.scrollIntoView({block: 'start'});
+    });
+  }
+
+  function lesson(board, slug) {
+    const item = make('li', null, 'lesson-group');
+    item.dataset.lessonIdentity = board.href;
+    const list = make('ul', null, 'lrows');
+    // Use the catalogue's own accessible card, with no save action for a
+    // Site-only URL that the Lessons saved-items registry cannot resolve.
+    const record = {title: board.title, desc: board.outcome, type: 'lesson',
+      _path: board.href, _tier: board.pathway === 'ALL' ? '' : board.pathway, _card: slug};
+    list.innerHTML = hub.lessonCard(record, slug);
+    list.querySelector('[data-save]')?.remove();
+    list.querySelector('a.go').dataset.board = board.code;
+    item.append(make('div', null, 'lesson-position'), list);
+    return item;
+  }
+
+  function insertTerm(slug, matches, filtered) {
+    if (!matches.length || !nav) return;
+    let term = rows.querySelector('[data-group="unit|Spring 1"]');
+    let shortcut = nav.querySelector('[data-term-open="unit|Spring 1"]');
+    if (!term) {
+      term = group(termId, 'Spring 1', 'acc term-group');
+      shortcut = make('button', 'Spring 1');
+      shortcut.type = 'button';
+      shortcut.dataset.termOpen = termId;
+      const later = el => !['unit|Autumn 1','unit|Autumn 2'].includes(el.dataset.group || el.dataset.termOpen);
+      nav.insertBefore(shortcut, Array.from(nav.children).find(later) || null);
+      rows.querySelector(':scope > p.status')?.remove();
+      rows.insertBefore(term, Array.from(rows.children).find(later) || null);
+    }
+    const body = term.lastElementChild;
+    const catalogue = new Map(Array.from(body.querySelectorAll('.lrow[data-resource-path]'),
+      el => [el.dataset.resourcePath, el]));
+    const weeks = Array.from(new Set(matches.map(b => b.week)));
+    const first = weeks.includes(current) ? current : weeks[0];
+    const when = hub.halfTermWindow(hub.state.spine, hub.today());
+    const open = filtered || when?.label === 'Spring 1' || rows.children.length === 1;
+    const nativeOpen = term.firstElementChild.getAttribute('aria-expanded') === 'true';
+    let added = 0;
+    for (const week of weeks) {
+      const id = 'week|' + termId + '|' + week;
+      const items = matches.filter(b => b.week === week);
+      let part = Array.from(body.children).find(el => el.dataset.group === id);
+      if (!part) {
+        part = group(id, week, 'week-group teaching-week');
+        const after = Array.from(body.children).find(el => {
+          const label = el.dataset.group || '';
+          return !label.startsWith('week|' + termId + '|Spring 1 · Week ') ||
+            Number(label.split(' ').pop()) > items[0].wk;
+        });
+        body.insertBefore(part, after || null);
+      }
+      const content = part.lastElementChild;
+      const original = content.querySelector(':scope > .lesson-list');
+      const list = make('ol', null, 'lesson-list');
+      for (const board of items) {
+        const card = catalogue.get(board.previous);
+        let item;
+        if (card && original?.contains(card) && pairCard(card, board)) {
+          item = card.closest('.lesson-group');
+        } else {
+          item = lesson(board, slug);
+          added++;
+        }
+        const number = board.reserve ? 'Reserve' : 'Lesson ' + board.sequence;
+        item.querySelector('.lesson-position').textContent = board.subject + ' · ' + number +
+          (board.pathway === 'ALL' ? ' · All pathways' : '');
+        list.append(item);
+      }
+      if (original?.children.length) {
+        const extra = make('details', null, 'spring-other');
+        extra.append(make('summary', 'Other lessons and downloads'), original);
+        content.append(extra);
+      } else original?.remove();
+      content.prepend(list);
+      wire(part, items.length, week === first);
+    }
+    wire(term, matches.length, open || nativeOpen, shortcut);
+    const summary = document.getElementById('summary');
+    const status = document.getElementById('status');
+    if (added && summary) {
+      const label = added === 1 ? '1 Spring 1 board' : added + ' Spring 1 boards';
+      if (!rows.querySelector('.lrow:not([data-resource-path^="/spring-1/"])')) {
+        summary.textContent = label;
+        if (status?.firstChild?.nodeType === 3) status.firstChild.nodeValue = 'Showing ' + label + '. ';
+        const rescue = document.getElementById('search-rescue');
+        if (rescue) rescue.hidden = true;
+      } else {
+        summary.append(' · Plus ' + label);
+        if (status?.firstChild?.nodeType === 3) status.firstChild.nodeValue += 'Plus ' + label + '. ';
+      }
+    }
+    return shortcut;
+  }
+
   function render() {
     const active = tabs.querySelector('[data-pathway][aria-selected="true"]');
-    if (!active) { panel.hidden = true; return; }
+    panel.hidden = true;
+    panel.replaceChildren();
+    if (!active) return;
     const pathway = active.dataset.pathway;
     const p = new URLSearchParams(location.search);
     const slug = hub.slugForQuery(p.get('subject') || '');
-    const pool = boards.filter(b => b.routes.includes(slug) && (b.pathway === pathway || b.pathway === 'ALL'));
+    const view = location.search + '|' + pathway;
+    if (view !== lastView) { expanded.clear(); lastView = view; }
+    const subject = boards.filter(b => b.routes.includes(slug));
+    if (!subject.length) return;
+    // The catalogue's All tab holds unassigned resources. Community's
+    // Autumn 2 sequence lives there, so keep its TRACK follow-on visible.
+    const community = slug === 'x-community-projects' && pathway === 'ALL';
+    const pool = subject.filter(b => b.pathway === pathway || b.pathway === 'ALL' ||
+      (community && b.pathway === 'GROW'));
     const selected = p.get('week');
     weekButton(Array.from(new Set(pool.map(b => b.week))), selected);
-    const week = selected || current;
-    const allowed = !p.get('format') || p.get('format') === 'html';
-    const eligible = allowed ? pool.filter(b => b.week === week).filter(b => {
+    if (p.get('format') && p.get('format') !== 'html') return;
+    if (!pool.length && !['week','unit','strand','q'].some(k => p.get(k))) {
+      const options = make('div', null, 'spring-subject-links');
+      for (const pw of hub.PATHWAYS) {
+        const available = subject.filter(b => b.pathway === pw);
+        if (!available.length) continue;
+        const a = subjectLink(slug, available);
+        a.textContent = 'Spring 1 · ' + hub.pathwayLabel(pw) + ' →';
+        options.append(a);
+      }
+      panel.append(options);
+      panel.removeAttribute('aria-labelledby');
+      panel.hidden = false;
+      return;
+    }
+    const eligible = pool.filter(b => {
+      if (selected && b.week !== selected) return false;
+      if (!p.get('unit') && !p.get('strand')) return true;
       const old = b.previous && hub.state.rows.find(r => r._path === b.previous);
       return (!p.get('unit') || old?.unit === p.get('unit')) &&
         (!p.get('strand') || old?.strand === p.get('strand'));
-    }) : [];
+    });
     const matches = hub.searchFilter(eligible, p.get('q') || '');
-    const editions = new Map(eligible.filter(b => b.previous).map(b => [b.previous, b]));
-    for (const card of rows.querySelectorAll('.lrow[data-resource-path]')) {
-      const board = editions.get(card.dataset.resourcePath);
-      if (board) pairCard(card, board);
-    }
-    panel.hidden = !matches.length;
-    if (!matches.length) { panel.replaceChildren(); return; }
-
+    if (!matches.length) return;
+    const shortcut = insertTerm(slug, matches, !!(selected || p.get('q') || p.get('unit') || p.get('strand')));
+    if (community && !selected && !p.get('q')) return;
+    const week = matches.some(b => b.week === current) ? current : matches[0].week;
     const heading = make('h2', week);
     heading.id = 'spring-boards-heading';
-    const label = pathway === 'ALL' ? 'All pathways' : hub.pathwayLabel(pathway);
+    const label = community ? hub.pathwayLabel('GROW') : pathway === 'ALL' ? 'All pathways' : hub.pathwayLabel(pathway);
     heading.append(make('span', label + ' · Full lesson boards'));
     const list = make('div', null, 'spring-links');
-    for (const board of matches) {
+    for (const board of matches.filter(b => b.week === week)) {
       const a = linkTo(board);
       const marker = board.reserve ? 'Reserve' : board.pathway === 'ALL' ? 'All pathways' : 'Lesson ' + board.sequence;
       a.append(make('span', board.subject + ' · ' + marker), make('strong', board.title));
@@ -306,19 +1028,42 @@
       a.append(arrow);
       list.append(a);
     }
-    panel.replaceChildren(heading, list);
-    if (!rows.querySelector('.lrow')) {
-      const empty = rows.querySelector('p.status');
-      if (empty) empty.textContent = 'No additional catalogue resources match these filters.';
-      const status = document.getElementById('status');
-      if (status?.firstChild?.nodeType === 3) status.firstChild.nodeValue = 'Showing the matching boards above. ';
-      const summary = document.getElementById('summary');
-      if (summary) summary.textContent = matches.length === 1 ? '1 full lesson board' : matches.length + ' full lesson boards';
+    panel.setAttribute('aria-labelledby', heading.id);
+    panel.append(heading);
+    if (week === weekLabel(1)) panel.append(make('p', 'Monday 4 January is staff training. Teaching starts Tuesday 5 January 2027.'));
+    panel.append(list);
+    if (shortcut && matches.some(b => b.week !== week)) {
+      const jump = make('button', 'Browse Spring 1 weeks ↓', 'spring-browse');
+      jump.type = 'button';
+      jump.addEventListener('click', () => shortcut.click());
+      panel.append(jump);
     }
+    panel.hidden = false;
   }
 
-  // Observe the top-level list only. Card action changes are descendants,
-  // and the subject controls live outside it, so this cannot trigger itself.
-  new MutationObserver(render).observe(rows, { childList: true });
-  render();
+  const observer = new MutationObserver(update);
+  function update() {
+    observer.disconnect();
+    try {
+      const active = tabs.querySelector('[data-pathway][aria-selected="true"]');
+      if (!active) return;
+      const p = new URLSearchParams(location.search);
+      if (legacy) {
+        legacy = false;
+        if (!p.has('week')) landing = 'Spring 1';
+        const search = document.getElementById('search');
+        search.value = '';
+        search.dispatchEvent(new Event('input', {bubbles: true}));
+      }
+      render();
+      const slug = hub.slugForQuery(p.get('subject') || '');
+      restoreTermLinks(slug, active.dataset.pathway);
+      if (terms.includes(landing)) {
+        const target = nav?.querySelector('[data-term-open="unit|' + landing + '"]');
+        landing = null;
+        if (target) queueMicrotask(() => target.click());
+      }
+    } finally { observer.observe(rows, {childList: true}); }
+  }
+  update();
 })();

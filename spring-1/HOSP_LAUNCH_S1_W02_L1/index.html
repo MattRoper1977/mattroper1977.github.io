@@ -544,7 +544,112 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
 </style>
 
 <style id="mbm-public">#nsTopBtn,#packsTopBtn,#playbookBtn{display:none!important}#allLessons,.topbar a.pdfLink{color:inherit;text-decoration:none}.topbar a.pdfLink{display:inline-flex;align-items:center}</style>
-</head>
+<style>/* The first minute is part of Arrival. */
+.mstart,.mtools{background:#ffe09a;color:#162936;border:1px solid #ffe09a;border-radius:9px;min-height:36px;padding:6px 13px;font:700 15px/1.25 system-ui;cursor:pointer;white-space:nowrap}
+.mtools{display:none;background:#294652;border-color:#74909d;color:white}
+body:has(#minute[open]){overflow:hidden!important}
+#minute{--qm:#075d54;--qd:#102f3d;--ql:#dff0e7;--qs:#b2c8c4;box-sizing:border-box;position:fixed;inset:0;width:min(1120px,96vw);height:fit-content;max-height:94vh;max-height:94dvh;margin:auto;border:none;border-radius:24px;padding:0;background:var(--paper,#fffefa);color:var(--qd);font:500 clamp(17px,1.34vw,24px)/1.4 system-ui,sans-serif;text-align:left;box-shadow:0 22px 68px #00141f55;overflow:auto;overscroll-behavior:contain}
+#minute::backdrop{background:rgb(9 32 43 / .86)}
+#minute *{box-sizing:border-box}
+#minute [hidden]{display:none!important}
+#minute p,#minute h2{margin:0;text-transform:none;max-width:none;color:inherit}
+#minute button,.mstart,.mtools{touch-action:manipulation}
+#minute button{cursor:pointer;font:inherit;font-weight:700;line-height:1.27;text-transform:none;letter-spacing:normal;white-space:normal;border:1.5px solid var(--qs);padding:.7em 1em;border-radius:13px;color:var(--qd);background:var(--paper,#fffefa);box-shadow:none;min-height:46px;text-align:left}
+#minute button:hover{border-color:var(--qm);box-shadow:inset 0 0 0 1px var(--qm)}
+#minute button:focus-visible,header.topbar .mstart:focus-visible,header.topbar .mtools:focus-visible{outline:4px solid #de7b24;outline-offset:3px}
+#minute .mqback{position:sticky;top:0;z-index:3;padding:.72em 1.45em;display:flex;align-items:center;gap:1em;background:#112f3c;color:white;justify-content:space-between}
+#minute .mqback strong{font-size:.9em;display:flex;align-items:center;gap:.65em;min-width:0}
+#minute .mqback small{color:#ffdf98;white-space:nowrap;font-size:.92em;letter-spacing:.08em;text-transform:uppercase}
+#minute .mqback span{font-size:1em;font-weight:550;border-left:1px solid #98b2af;padding-left:.78em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#minute .mqback button{min-width:max-content;background:#214954;color:white;border-color:#769196;font-size:.91em;min-height:42px}
+#minute .mqbody{display:grid;grid-template-columns:30% 1fr}
+#minute .mqleft{display:flex;flex-direction:column;align-items:start;justify-content:center;background:var(--ql);padding:1.3em 1.5em;gap:.68em}
+#minute .mqleft>svg{width:100%;height:auto;max-height:230px;align-self:center}
+#minute .mqleft strong{font-size:1.1em;font-weight:800;line-height:1.18}
+#minute .mqleft p{font-size:.96em;line-height:1.42}
+#minute .mqleft small{font-size:.74em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--qm)}
+#minute .mqwork{padding:clamp(17px,2.5vw,37px);display:flex;min-width:0;flex-direction:column;align-items:stretch;gap:1.05em;justify-content:center}
+#minute .mqkind{font-size:.78em;letter-spacing:.12em;font-weight:800;text-transform:uppercase;color:var(--qm)}
+#minute h2{font-size:clamp(25px,2.35vw,39px);line-height:1.2;letter-spacing:-.028em;font-weight:760}
+#minute .mqoptions{display:flex;gap:.55em;flex-direction:column}
+#minute .mqoption{display:flex;align-items:center;gap:.76em;flex:1 1 auto;min-width:0;font-size:1.1em;padding:.56em .78em}
+#minute .mqletter{flex:0 0 1.88em;display:inline-grid;place-items:center;margin:0;height:1.88em;background:#e6efef;border-radius:9px;color:#143e49;font-weight:800;font-size:.9em}
+#minute .mqoption[aria-pressed=true]{background:#e6f3ec;color:#123d39;border-color:#107566;box-shadow:inset 0 0 0 1px #107566}
+#minute .mqoption[aria-pressed=true] .mqletter{background:#0c6057;color:white}
+#minute .mqhint,#minute .mqfeed{border-left:4px solid #128070;border-radius:4px 12px 12px 4px;padding:.65em .9em;background:#e4f3ef;line-height:1.4}
+#minute .mqhint,#minute .mqfeed[data-ask=yes]{border-color:#c07712;background:#fff3d8}
+#minute .mqstep{display:flex;align-items:baseline;gap:.7em;font-size:1.12em;padding:.7em .88em;border:1px solid #bacdc8;border-radius:14px;font-weight:600}
+#minute .mqcontrols{display:flex;align-items:center;gap:.45em;flex-wrap:wrap}
+#minute .mqcontrols button{font-size:.9em;padding:.68em .9em}
+#minute button.mqnext{background:var(--qm);color:#fff;border-color:var(--qm);margin-left:auto}
+#minute .mqcontrols button[aria-expanded=true]{color:#654315;background:#fff3d8;border-color:#c07712}
+#minute .mqcontrols button:disabled{opacity:.55;cursor:default}
+#minute .mqback button:hover{background:#345c66}
+#minute .mqcontrols .mqnext:hover{background:#16483f}
+#minute .mqcolour{width:2.3em;height:1.4em;flex-shrink:0;border-radius:6px;border:1px solid #132e3873;margin-left:auto}
+@media(min-width:1650px){#minute{width:min(1450px,93vw)}}
+@media(max-width:850px){
+#minute{width:96vw;max-height:96dvh;border-radius:17px;font-size:16px}
+#minute .mqback{padding:.7em .9em;gap:.6em}
+#minute .mqback strong{font-size:.8em}
+#minute .mqback span{display:none}
+#minute .mqback button{min-height:42px;font-size:.92em}
+#minute .mqbody{grid-template-columns:1fr}
+#minute .mqleft{display:grid;grid-template-columns:80px minmax(0,1fr);align-content:center;justify-content:start;padding:.6em 1em;column-gap:.95em;row-gap:.1em}
+#minute .mqleft>svg{grid-row:1/4;width:80px;max-height:80px}
+#minute .mqleft p{font-size:.88em}
+#minute .mqleft strong{font-size:1em}
+#minute .mqleft small{font-size:.68em}
+#minute .mqwork{gap:.78em}
+#minute .mqoption,#minute .mqstep{font-size:1.025em}
+#minute .mqcontrols button{font-size:.9em}
+}
+@media(max-width:760px){
+header.topbar .mtools{display:inline-flex;align-items:center;min-height:40px}
+header.topbar .top-tools.mcollapsed{display:none!important}
+header.topbar .mstart{margin-left:auto;min-height:40px}
+header.topbar .brand{display:none}
+header.topbar{gap:6px}
+header.topbar .ttl-wrap{order:3}
+header.topbar .top-tools{order:4}
+header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:14px;padding:6px 8px}
+}
+@media(max-width:374px){header.topbar .mstart,header.topbar .mtools,header.topbar a#allLessons{font-size:12px;padding:5px}#minute .mqback{padding:.5em .7em}#minute .mqwork{padding:14px}#minute .mqleft{grid-template-columns:60px 1fr}#minute .mqleft>svg{width:60px}#minute h2{font-size:22px}}
+@media(max-height:610px) and (min-width:760px){#minute{font-size:16px}#minute .mqwork{padding:1em;gap:.6em}#minute h2{font-size:24px}}
+@media print{#minute,.mtools,.mstart{display:none!important}}</style><style>.cue-stage {max-width:1100px; margin:clamp(10px,4vh,50px) auto; border-radius:22px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.cue-stage .cue-body{padding:clamp(18px,4vh,48px) clamp(14px,4vw,64px);border-top:6px solid var(--ac)}
+.cue-stage h1,.quiet-start h2{font:800 clamp(30px,4.2vw,58px)/1.12 system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0;color:var(--ac-dark)}
+.cue-stage .cue-task,.quiet-start .cue-task{font-size:clamp(21px,2.4vw,35px);line-height:1.35;font-weight:600;margin:12px auto 0;max-width:37em;color:var(--ink);text-wrap:balance}
+.cue-stage .cue-meta,.quiet-start .cue-meta{font-size:clamp(16px,1.5vw,21px);font-weight:750;color:var(--ac);display:flex;align-items:center;justify-content:center;gap:.7em}
+.cue-num{background:var(--ac);color:#fff;font-size:1.1em;display:inline-grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%}
+.cue-stage svg.taskIcon,.quiet-start svg.taskIcon{display:block;width:78px;height:78px;color:var(--ac);background:var(--ac-soft);margin:0 auto 16px;border-radius:21px;padding:13px}
+.cue-actions{padding:12px clamp(10px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line)}
+.cue-actions button,.case-tools button,.quiet-start button,.case-tools a{border:1.5px solid var(--line);font:700 1rem/1.2 system-ui;padding:.72em 1em;background:var(--paper);border-radius:12px;color:var(--ac-dark);min-height:45px}
+.cue-actions button:last-child,.quiet-start button{background:var(--ac);color:white;border-color:var(--ac)}
+.cue-stage .cue-actions button:focus-visible,.case-tools button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.cue-stage.shared{margin:6px auto 0;max-width:1180px}
+.shared .cue-body{padding:12px 14px}
+.shared h1{font:750 clamp(20px,2vw,32px)/1.2 system-ui;margin:4px auto 12px}
+.shared .source-panel{background:#fffdf7;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:48vh;margin:0 auto;color:#172b3a}
+.shared .source-panel>svg{display:block;max-width:100%;width:100%;max-height:46vh;height:auto;margin:auto}
+.shared .source-panel p{font:600 clamp(21px,2.5vw,34px)/1.45 system-ui;text-align:left;max-width:36em;margin:auto;padding:clamp(16px,3vw,46px)}
+.shared .case-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:10px}
+.case-tools button[aria-pressed=true]{background:var(--ac);color:white}
+.cue-stage .pen-pad.show{display:block;min-height:122px}
+.quiet-start{background:var(--paper);color:var(--ink);text-align:center;border:none;border-radius:22px;padding:clamp(18px,4vw,55px);width:min(710px,92vw)}
+.quiet-start::backdrop{background:rgba(11,28,47,.62)}
+.quiet-start button{margin-top:22px}
+#mqbar .sheets-entry{background:#d0f3e5;color:#103e37;border-color:#86c8b1}
+body[data-size=lg] .cue-task,body[data-size=lg] .source-panel p{font-size:clamp(24px,3vw,42px)}
+@media(max-width:700px){.shared .source-panel>svg{min-width:530px;max-height:none}.shared .source-panel{max-height:46vh}.cue-stage .cue-actions button{padding:.65em;font-size:.93rem}.cue-stage{margin:9px auto}.shared .cue-body{padding:9px}.cue-stage svg.taskIcon{width:62px;height:62px}.case-tools button{font-size:.9rem}.cue-actions{gap:6px}.cue-stage .cue-body{border-top-width:4px}}
+@media(max-height:780px) and (min-width:701px){.shared .source-panel>svg{max-height:37vh}.shared .source-panel{max-height:39vh}.cue-stage .cue-body{padding-top:12px;padding-bottom:10px}.cue-stage.shared .cue-meta{font-size:15px}.shared .cue-num{height:1.7em;width:1.7em}.shared .cue-actions{padding:6px 15px}.shared .case-tools button{min-height:38px;padding:.4rem .8rem}}
+.cue-stage .case-tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#workGo{background:var(--ac);color:white}#workPrev:disabled{opacity:.45}#scr-solo svg.taskIcon{display:none}
+#scr-solo h1{font-size:clamp(25px,3vw,43px)}
+.shared .pen-pad{min-height:135px}
+#loDrawer .sc{display:flex;flex-wrap:wrap}#loDrawer .sc label{flex:1 1 270px}
+
+.topbar a.printlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:white;background:#156052;white-space:nowrap;padding:.5em .75em;border:1px solid #b3ddd3;border-radius:9px;font-weight:700;font-size:15px;min-height:40px} .source-panel[hidden]{display:none!important} .cue-stage .source-panel svg{visibility:visible!important} @media(max-width:700px){.topbar a.printlink{font-size:13px;padding:6px}.topbar{flex-wrap:wrap;gap:5px}.topbar .ttl-wrap{flex-basis:53%}}</style></head>
 <body class="noteach" data-mbm-adult-features="off">
 
 <header class="topbar noprint">
@@ -554,18 +659,16 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
     <span class="ttl">Spot the route from risk to food</span>
     <span class="meta">Hospitality · SUMMIT · Spring 1 · Week 2</span>
   </div>
-  <div class="top-tools">
+  <a class="mstart printlink" href="sheets.html" target="_blank" rel="noopener" title="Teacher preparation · open off the board">Print cards</a><button class="mstart" id="mstart" type="button" aria-haspopup="dialog" aria-controls="minute">First minute</button>
+  <button class="mtools" id="mtools" type="button" aria-controls="mqbar" aria-expanded="false">Tools</button>
+  <div class="top-tools mcollapsed" id="mqbar">
     <button id="timer" class="tbtn timer" title="Click to start/pause · Double-click to reset">▶ 5:00</button>
     <button id="ruleBtn" class="tbtn" title="Show or hide Rule Rail (R)">Rule</button>
     <button id="kwBtn" class="tbtn" title="Desk Reference: Word help, sources &amp; analogy (K)">Desk Ref</button>
     <button id="typeBtn" class="tbtn" title="Temporary typing pad visible on this screen">Type pad</button>
-    <button id="nsTopBtn" class="tbtn accent-btn" title="Open Next Step &amp; Next Step Plus Studio">Next Step+</button>
-    <button id="packsTopBtn" class="tbtn accent-btn" title="Choose a task card, adjust its layout and print">Print cards</button>
+    <button id="nsTopBtn" class="tbtn accent-btn" title="Choose a feedback focus">Next step</button>
     <button id="dispBtn" class="tbtn" title="Visual-stress tints, back-row text, calm motion &amp; focus">Aa Display</button>
 
-    <button id="playbookBtn" class="tbtn" title="40-min plan, Prompt Ladder, Adaptive Playbook &amp; Run Sheet">Staff notes</button>
-    <a class="tbtn pdfLink" href="cards.pdf" target="_blank" rel="noopener" title="Give-out task cards, three levels, print double-sided">Cards (PDF)</a>
-    <a class="tbtn pdfLink" href="staff-sheet.pdf" target="_blank" rel="noopener" title="Staff sheet: who gets which card, question chain, answers">Staff sheet (PDF)</a>
     <button id="clearAll" class="tbtn" title="Reset everything for the next class">Reset</button>
   </div>
   <div class="timer-bar" id="timerBar"></div>
@@ -602,10 +705,10 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
     <button><span>7 · Check</span><small>33–36m</small></button>
     <button><span>8 · Exit</span><small>36–40m</small></button>
   </nav>
-  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/3)</button>
+  <button id="loToggle" class="lo-toggle" aria-expanded="true">🎯 Objective &amp; I can (<span id="scCount">0</span>/2)</button>
 </div>
 
-<div id="goalline"><b>Goal</b>I can mark presentation and hygiene risks in a scene and pair each fix with its reason.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj"><b>Look for</b> Check your own work privately.</div><div class="sc"><label><input type="checkbox" data-sc="0"><span>I can mark presentation and hygiene risks in a scene and pair each fix with its reason.</span></label><label><input type="checkbox" data-sc="1"><span>I matched each risk I found to a fix and a reason.</span></label><label><input type="checkbox" data-sc="2"><span>I can tell a hygiene change from an appearance change.</span></label></div></div>
+<div id="goalline"><b>Goal</b>I can mark presentation and hygiene risks in a scene and pair each fix with its reason.</div><div class="lo-drawer noprint" id="loDrawer"><div class="obj">I can · Check these two points in your own work.</div><div class="sc"><label><input type="checkbox" data-sc="1"><span>I can match each risk I found to a fix and a reason.</span></label><label><input type="checkbox" data-sc="2"><span>I can tell a hygiene change from an appearance change.</span></label></div></div>
 <div class="rule-rail noprint" id="ruleRail" aria-label="Core rule on the board">
   <span class="rr-tag">Board Rule</span>
   <div class="rr-steps"><span class="rr-step" data-rstep="0">Mark the scene </span> → <span class="rr-step" data-rstep="1"> Match each fix </span> → <span class="rr-step" data-rstep="2"> Explain the protection</span></div>
@@ -613,129 +716,19 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
 
 <main class="deck">
 
-<section class="screen on" id="scr-arrival">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>1 · Arrive · Sleeper train · café car refit</h1>
-      <span class="pill">0–5 min · silent · on your own</span>
-      <span class="pill muted">Your card</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="arrClueBtn">Recall clues</button>
-      <button class="mini-btn gold" id="arrPlusBtn">★+ Early finisher</button>
-      <button class="mini-btn" id="arrRevAll">Reveal all (4 min)</button>
-      <button class="next-btn" data-next>Next: Starter →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Open your hospitality book. Start with what you remember.</span>
-    <span class="pill ok">Quiet thinking time</span>
-  </div>
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Look closely</h2>
-          <button class="mini-btn enlarge-btn" data-enlarge="arrSvg">🔍 Enlarge</button>
-        </div>
-        <div class="stage-canvas" id="arrSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 295" role="img" aria-label="Sleeper train crew brief" font-family="Arial,sans-serif"><title>Sleeper train crew brief</title><rect x="2" y="2" width="666" height="38" rx="5" fill="#d5e6dd" stroke="#50656a" stroke-width="2"/><text x="16" y="28" font-size="20" font-weight="700" fill="#19333a">Sleeper train crew brief</text><g transform="translate(12 46) scale(1)"><g transform="translate(12.0 3) scale(0.88)"><rect x="3" y="19" width="124" height="50" rx="5" fill="#82aea3" stroke="#50656a" stroke-width="2"/><rect x="13" y="29" width="18" height="20" rx="5" fill="#e5f1ed" stroke="#50656a" stroke-width="2"/><rect x="39" y="29" width="18" height="20" rx="5" fill="#e5f1ed" stroke="#50656a" stroke-width="2"/><rect x="65" y="29" width="18" height="20" rx="5" fill="#e5f1ed" stroke="#50656a" stroke-width="2"/><rect x="91" y="29" width="18" height="20" rx="5" fill="#e5f1ed" stroke="#50656a" stroke-width="2"/><circle cx="27" cy="75" r="7" fill="#4c6263" stroke="#425b5d" stroke-width="2"/><circle cx="99" cy="75" r="7" fill="#4c6263" stroke="#425b5d" stroke-width="2"/><path d="M0 86h132" fill="none" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g><text x="7.0" y="109" font-size="14" font-weight="700" fill="#19333a">Café car refit</text></g><rect x="6" y="168" width="320" height="118" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="14" y="189" fill="#19333a" font-size="16" font-weight="700">This shift</text><text x="14" y="212" fill="#19333a" font-size="16" font-weight="400">I can mark presentation</text><text x="14" y="232" fill="#19333a" font-size="16" font-weight="400">and hygiene risks in a</text><text x="14" y="252" fill="#19333a" font-size="16" font-weight="400">scene and pair each fix</text><text x="14" y="272" fill="#19333a" font-size="16" font-weight="400">with its reason.</text><rect x="331" y="168" width="320" height="118" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="339" y="189" fill="#19333a" font-size="16" font-weight="700">Starting point</text><text x="339" y="212" fill="#19333a" font-size="16" font-weight="400">A worker returns from a</text><text x="339" y="232" fill="#19333a" font-size="16" font-weight="400">break and reaches for a</text><text x="339" y="252" fill="#19333a" font-size="16" font-weight="400">tray.</text></svg></div>
-        <div class="canvas-bar"><span>Sleeper train · café car refit</span></div>
-        <div class="catch-card" id="catchCard">
-          <div class="cc-top">
-            <h3>Joining now?</h3>
-            <button class="mini-btn" id="coverCatchBtn">Cover &amp; retry</button>
-          </div>
-          <ul><li>Use the short-sequence card if you missed the previous shift.</li></ul>
-          <div class="cc-foot">Return to the current stage when ready.</div>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="arrQWrap">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Open your hospitality book or use the type pad.</li><li class="dim">Try each recall question.</li><li class="dim">Think about the lead-in.</li></ol>
-      </div>
-      <div class="qrow"><div class="qtop"><span class="qnum">1</span><div class="qtxt">Who takes over a food question the crew cannot resolve?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Think of the refer step.</div><div class="ans">The adult in charge</div></div><div class="qrow"><div class="qtop"><span class="qnum">2</span><div class="qtxt">What follows listening in the four-step service move?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Think about the guest's immediate concern.</div><div class="ans">Apologise and offer a fix</div></div><div class="qrow"><div class="qtop"><span class="qnum">3</span><div class="qtxt">Which part of a plan line says what the crew will actually do?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">Find where an action belongs.</div><div class="ans">The words after “by”</div></div><div class="qrow lead"><div class="qtop"><span class="qnum">Lead-in</span><div class="qtxt">Which moment at this basin needs a check before the tray is touched?</div><button class="rbtn" data-lab="Reveal">Reveal</button></div><div class="clue">What can already be seen in the brief?</div><div class="ans">Check what happened between the break and the tray.</div></div><div class="book-frame">The worker touched ___. Before the next job I would check ___.</div>
-      <div class="stretch-box" id="arrPlusBox">Find a detail you correctly left alone.</div>
-      <div class="late-tip">Use your short-sequence card.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-starter">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>2 · Starter · spot the fault</h1>
-      <span class="pill">5–8 min · on your own · write then show</span>
-      <span class="pill gold">First response</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" id="stCompareBtn">Compare choices</button>
-      <button class="mini-btn" id="stResetBtn">Clear picks</button>
-      <button class="next-btn" data-next>Next: I do →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Work on your own first. Save the detail that decided it.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Spot the fault</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="stSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="stSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 173" role="img" aria-label="Opening decision" font-family="Arial,sans-serif"><title>Opening decision</title><rect x="2" y="2" width="666" height="38" rx="5" fill="#d5e6dd" stroke="#50656a" stroke-width="2"/><text x="16" y="28" font-size="20" font-weight="700" fill="#19333a">Opening decision</text><rect x="6" y="46" width="645" height="118" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="14" y="67" fill="#19333a" font-size="16" font-weight="700">Opening record</text><text x="14" y="90" fill="#19333a" font-size="16" font-weight="400">A server looks smart but</text><text x="14" y="110" fill="#19333a" font-size="16" font-weight="400">has touched a phone.</text><text x="14" y="130" fill="#19333a" font-size="16" font-weight="400">Which part of readiness</text><text x="14" y="150" fill="#19333a" font-size="16" font-weight="400">now needs checking?</text></svg></div>
-      <div class="canvas-bar"><span>Make a first choice.</span></div>
-      <div class="catch-card" style="border-left-color:var(--ac);border-color:var(--line);background:var(--panel);">
-        <div class="cc-top"><h3 style="color:var(--ac-dark);">How to inspect the case</h3></div>
-        <ul><li>Trace what touched the phone.</li><li>Point to one feature before you compare answers.</li></ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Read the case.</li><li class="dim">Record your choice and reason.</li><li class="dim">Show it quietly or pass.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">A server looks smart but has touched a phone. Which part of readiness now needs checking?</p>
-      <div class="opt-list" id="stOpts"><button class="opt-btn" data-ok="1" data-idx="0"><div><b>A ·</b> The hand-washing routine</div><div class="opt-why">✓ The hands made contact. A uniform change or badge check alone would miss that contact.</div></button><button class="opt-btn" data-ok="0" data-idx="1"><div><b>B ·</b> The clean uniform issue</div><div class="opt-why">↻ Trace what touched the phone.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>C ·</b> The name badge position</div><div class="opt-why">↻ Trace what touched the phone.</div></button></div>
-      <div class="tally-bar noprint">
-        <b>Silent tally:</b>
-
-
-
-
-      </div>
-      <div class="book-frame">
-        <b>In your hospitality book · one response</b>
-        <div class="tier-switch" data-fgroup="stFrame">
-          <button class="on" data-tier="sup">Frame</button>
-          <button data-tier="ind">Starter</button>
-          <button data-tier="asp">Own words</button>
-        </div>
-        <div data-fshow="stFrame" data-ft="sup">Mark the last thing the smartly dressed server touched.</div>
-        <div data-fshow="stFrame" data-ft="ind" hidden>Trace that contact to the next food job at the bench.</div>
-        <div data-fshow="stFrame" data-ft="asp" hidden>Name the readiness check for the phone case and justify it.</div>
-      </div>
-      <div class="late-tip">Start with one choice. Tell an adult quietly if you prefer.</div>
-
-    </div>
-  </div>
-</section>
-
-
+<section id="scr-arrival" class="screen on"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta"><span class="cue-num">1</span>Arrival · 0–5 min</div><h1>Start with your card</h1><p class="cue-task">Use the Arrival box. Work quietly at your own pace.</p></div><div class="cue-actions"><span></span><button type="button" data-stage="1">Starter →</button></div></div></section>
+<section id="scr-starter" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3 M10 8l6 4-6 4z"></path></svg><div class="cue-meta"><span class="cue-num">2</span>Starter · 5–8 min</div><h1>Make your first choice</h1><p class="cue-task">Use the Starter on your card. Keep your first idea.</p></div><div class="cue-actions"><button type="button" data-stage="0">← Arrival</button><button type="button" data-stage="2">I do →</button></div></div></section>
 <section class="screen" id="scr-ido">
   <div class="stage-head">
     <div class="sh-left">
       <h1>3 · I do · Watch the model</h1>
       <span class="pill">8–13 min · teacher models → fade to you</span>
-      <span class="pill muted">Watch, then try</span>
+      <span class="pill muted">Watch the worked example</span>
     </div>
     <div class="sh-right">
       <button class="mini-btn" id="idoAnalogyBtn">📖 Everyday analogy</button>
       <button class="mini-btn" id="idoPenBtn">✎ Pen space</button>
-      <button class="mini-btn" id="idoRevStep">Reveal step boxes</button>
+      <button class="mini-btn" id="idoRevStep">Show working</button>
       <button class="next-btn" data-next>Next: We do →</button>
     </div>
   </div>
@@ -748,147 +741,26 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
         <h2 id="idoVisTitle">Trace the contact</h2>
         <button class="mini-btn enlarge-btn" data-enlarge="idoSvg">🔍 Enlarge</button>
       </div>
-      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 275" role="img" aria-label="Trace the contact" font-family="Arial,sans-serif"><title>Trace the contact</title><rect x="2" y="2" width="666" height="38" rx="5" fill="#d5e6dd" stroke="#50656a" stroke-width="2"/><text x="16" y="28" font-size="20" font-weight="700" fill="#19333a">Trace the contact</text><g transform="translate(12 46) scale(1)"><g transform="translate(12.0 3) scale(0.88)"><path d="M4 8h43l-4 36H10Z" fill="#e0edf1" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M46 14q24 -2 12 18q-6 7 -14 2" fill="none" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M2 51h53" fill="none" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g><text x="7.0" y="109" font-size="14" font-weight="700" fill="#19333a">Tray and cup</text><g transform="translate(222.0 3) scale(0.88)"><path d="M26 86l-7-17-12-16q-4-7 1-8l11 9-7-34q-1-6 4-7l10 28-4-34q0-6 5-5l7 37 1-35q2-5 6-1l2 35 6-29q4-4 7 0l-3 36 6-12q4-6 8-2l-7 29-8 20v16H28Z" fill="#e5bea2" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g><text x="217.0" y="109" font-size="14" font-weight="700" fill="#19333a">Hand</text><g transform="translate(432.0 3) scale(0.88)"><path d="M30 8l12 8 13-8 20 13 13 28-17 7-8-15v53H22V41l-8 15-14-9 12-26Z" fill="#dfebe9" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M35 20q7 8 15 0l3 19 8 8 3 41H23l3-41 7-8Z" fill="#9ab9ad" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g><text x="427.0" y="109" font-size="14" font-weight="700" fill="#19333a">Clean apron</text></g><rect x="6" y="168" width="645" height="98" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="14" y="189" fill="#19333a" font-size="16" font-weight="700">Training record</text><text x="14" y="212" fill="#19333a" font-size="16" font-weight="400">A worker coughs into a</text><text x="14" y="232" fill="#19333a" font-size="16" font-weight="400">hand while carrying an</text><text x="14" y="252" fill="#19333a" font-size="16" font-weight="400">empty tray.</text></svg></div>
-      <div class="canvas-bar"><span id="idoVisCap">A worker coughs into a hand while carrying an empty tray.</span></div>
+      <div class="stage-canvas" id="idoSvg"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 670 275" role="img" aria-label="Trace the contact" font-family="Arial,sans-serif"><title>Trace the contact</title><rect x="2" y="2" width="666" height="38" rx="5" fill="#d5e6dd" stroke="#50656a" stroke-width="2"></rect><text x="16" y="28" font-size="20" font-weight="700" fill="#19333a">Trace the contact</text><g transform="translate(12 46) scale(1)"><g transform="translate(12.0 3) scale(0.88)"><path d="M4 8h43l-4 36H10Z" fill="#e0edf1" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M46 14q24 -2 12 18q-6 7 -14 2" fill="none" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M2 51h53" fill="none" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path></g><text x="7.0" y="109" font-size="14" font-weight="700" fill="#19333a">Tray and cup</text><g transform="translate(222.0 3) scale(0.88)"><path d="M26 86l-7-17-12-16q-4-7 1-8l11 9-7-34q-1-6 4-7l10 28-4-34q0-6 5-5l7 37 1-35q2-5 6-1l2 35 6-29q4-4 7 0l-3 36 6-12q4-6 8-2l-7 29-8 20v16H28Z" fill="#e5bea2" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path></g><text x="217.0" y="109" font-size="14" font-weight="700" fill="#19333a">Hand</text><g transform="translate(432.0 3) scale(0.88)"><path d="M30 8l12 8 13-8 20 13 13 28-17 7-8-15v53H22V41l-8 15-14-9 12-26Z" fill="#dfebe9" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M35 20q7 8 15 0l3 19 8 8 3 41H23l3-41 7-8Z" fill="#9ab9ad" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path></g><text x="427.0" y="109" font-size="14" font-weight="700" fill="#19333a">Clean apron</text></g><rect x="6" y="168" width="645" height="98" rx="5" fill="#f9f7ee" stroke="#50656a"></rect><text x="14" y="189" fill="#19333a" font-size="16" font-weight="700">Training record</text><text x="14" y="212" fill="#19333a" font-size="16" font-weight="400">A worker coughs into a</text><text x="14" y="232" fill="#19333a" font-size="16" font-weight="400">hand while carrying an</text><text x="14" y="252" fill="#19333a" font-size="16" font-weight="400">empty tray.</text></svg></div>
+      <div class="canvas-bar"><span id="idoVisCap">I find the detail I need.</span></div>
       <div class="analogy-box" id="idoAnalogy">A worker coughs into a hand while carrying an empty tray.</div>
       <div class="pen-pad" id="idoPen"><small>Board pen space</small></div>
     </div>
     <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 3</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Watch the first example.</li><li class="dim">Anticipate the next move.</li><li class="dim">Try the last step before the reveal.</li></ol>
-      </div>
       <div class="tabs-row" id="idoTabs"><button class="tab-btn on" data-idotab="0">1 · Trace the contact</button><button class="tab-btn" data-idotab="1">2 · Make a full wash</button><button class="tab-btn" data-idotab="2">3 · Separate appearance from hygiene</button><button class="tab-btn" data-idotab="3">4 · Set a return condition</button></div>
-      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Trace the contact</b></p><p>A worker coughs into a hand while carrying an empty tray.</p><div class="wo"><span class="wl">Why stop before collecting rolls?</span><span class="wp">Think, then reveal</span><span class="wa">I stop because coughing can put contamination on the hand that will touch the tray.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Make a full wash</b></p><p>At the basin there is soap, warm running water and disposable towels.</p><div class="wo"><span class="wl">What sequence do I demonstrate?</span><span class="wp">Think, then reveal</span><span class="wa">I wash with soap and warm running water for at least 20 seconds, then dry with a disposable towel because damp hands can transfer contamination.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Separate appearance from hygiene</b></p><p>The worker puts on a clean apron after drying their hands.</p><div class="wo"><span class="wl">Why was the apron change insufficient on its own?</span><span class="wp">Think, then reveal</span><span class="wa">The apron covers clothes. I still needed to wash because the cough affected my hand.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Try the last move · Set a return condition</b></p><p>The worker says they have had diarrhoea and asks to start the shift.</p><div class="wo"><span class="wl">What does the supervisor need to know?</span><span class="wp">Think, then reveal</span><span class="wa">I tell the supervisor and do no food work until 48 hours after sickness or diarrhoea stop because infection can spread after symptoms end.</span></div></div></div>
+      <div id="idoPanels"><div class="ido-panel on" data-idopanel="0"><p><b>Worked example · Trace the contact</b></p><p>A worker coughs into a hand while carrying an empty tray.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">I stop because coughing can put contamination on the hand that will touch the tray.</span></div></div><div class="ido-panel" data-idopanel="1"><p><b>Worked example · Make a full wash</b></p><p>At the basin there is soap, warm running water and disposable towels.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">I wash with soap and warm running water for at least 20 seconds, then dry with a disposable towel because damp hands can transfer contamination.</span></div></div><div class="ido-panel" data-idopanel="2"><p><b>Worked example · Separate appearance from hygiene</b></p><p>The worker puts on a clean apron after drying their hands.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">The apron covers clothes. I still needed to wash because the cough affected my hand.</span></div></div><div class="ido-panel" data-idopanel="3"><p><b>Worked example · Set a return condition</b></p><p>The worker says they have had diarrhoea and asks to start the shift.</p><div class="wo"><span class="wl">My working</span><span class="wp">Teacher model</span><span class="wa">I tell the supervisor and do no food work until 48 hours after sickness or diarrhoea stop because infection can spread after symptoms end.</span></div></div></div>
 
     </div>
   </div>
 </section>
 
 
-<section class="screen" id="scr-wedo">
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>4 · We do · find the missing step</h1>
-      <span class="pill">13–17 min · together · decide privately or pass</span>
-      <span class="pill gold">Think together</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="wd1PenBtn">✎ Pen space</button>
-      <button class="next-btn" data-next>Next: We do 2 →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Think, compare with a partner, then volunteer a reason.</span>
-    <span class="pill ok" id="wd1Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Find the missing step</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd1Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd1Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 224" role="img" aria-label="Read the two slips" font-family="Arial,sans-serif"><title>Read the two slips</title><rect x="2" y="2" width="666" height="38" rx="5" fill="#d5e6dd" stroke="#50656a" stroke-width="2"/><text x="16" y="28" font-size="20" font-weight="700" fill="#19333a">Read the two slips</text><rect x="6" y="46" width="320" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="14" y="67" fill="#19333a" font-size="16" font-weight="700">Source</text><text x="14" y="90" fill="#19333a" font-size="16" font-weight="400">At the pot wash a worker</text><text x="14" y="110" fill="#19333a" font-size="16" font-weight="400">has emptied a bin. Which</text><text x="14" y="130" fill="#19333a" font-size="16" font-weight="400">record shows what must</text><text x="14" y="150" fill="#19333a" font-size="16" font-weight="400">happen before returning</text><text x="14" y="170" fill="#19333a" font-size="16" font-weight="400">to food?</text><rect x="331" y="46" width="320" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="339" y="67" fill="#19333a" font-size="16" font-weight="700">Second observation</text><text x="339" y="90" fill="#19333a" font-size="16" font-weight="400">At the same sink a</text><text x="339" y="110" fill="#19333a" font-size="16" font-weight="400">reusable drying cloth</text><text x="339" y="130" fill="#19333a" font-size="16" font-weight="400">hangs beside disposable</text><text x="339" y="150" fill="#19333a" font-size="16" font-weight="400">towels. What belongs at</text><text x="339" y="170" fill="#19333a" font-size="16" font-weight="400">the end of the wash?</text><text x="20" y="208" id="stamp-3-0" font-size="15">Item 1</text><text x="190" y="208" id="stamp-3-1" font-size="15">Item 2</text></svg></div>
-      <div class="canvas-bar"><span id="wd1Cap">Use the evidence before hearing another reason.</span></div>
-      <div class="pen-pad" id="wd1Pen"><small>Board pen space</small></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Look for the deciding detail.</li><li class="dim">Compare your reasons.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd1-0"><div class="wd-head"><span class="wd-code">First case</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-0">Deciding clue</button></div><div class="wd-text">At the pot wash a worker has emptied a bin. Which record shows what must happen before returning to food?</div><div class="wd-clue" id="clue-wd1-0">Follow the bin contact to the next job.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="0">A fresh apron issue record</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="1">A fresh floor check record</button><button class="wd-btn" data-wdg="wd1" data-wdi="0" data-wdo="2">A fresh hand-wash record</button></div><div class="wd-fb" id="fb-wd1-0"></div></div><div class="wd-item" id="wdi-wd1-1"><div class="wd-head"><span class="wd-code">Second case</span><button class="mini-btn wd-clue-btn" data-target="clue-wd1-1">Deciding clue</button></div><div class="wd-text">At the same sink a reusable drying cloth hangs beside disposable towels. What belongs at the end of the wash?</div><div class="wd-clue" id="clue-wd1-1">Look at what finishes the hand routine.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="0">The running water used to rinse</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="1">The disposable towel used to dry</button><button class="wd-btn" data-wdg="wd1" data-wdi="1" data-wdo="2">The soap used at the beginning</button></div><div class="wd-fb" id="fb-wd1-1"></div></div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-wedo2"><div class="newunit" id="newHinge"><div class="newbar"><span class="eyebrow">We do 2   /   Predict together</span><button type="button" id="againHinge" class="" >Start again</button><button type="button" id="useMore" class="" >More practice</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">The case</span><h2>A worker empties the bin, straightens a crooked badge and reaches for bread. The apron is spotless. Where should a supervisor stop the action?</h2><p class="">Point to the last contact before the bread. Trace a route for germs using the drawing only.</p><p class="cue">Think first. Point, talk it through or pass.</p></div><div class="newtile alt"><span class="eyebrow" id="hingeNum"></span><div aria-live="polite"><div class="hingeStep" ><p class="">Make a first choice. Show the detail that helped you decide.</p><div class="pencil"></div></div><div class="hingeStep" hidden><p class="">Stop before the bread. The worker must wash and dry their hands after handling waste. A straight badge helps appearance but leaves that route open.</p></div><div class="hingeStep" hidden><p class="">After washing and drying, the worker pushes loose hair back by hand. Which part of the check must happen again?</p></div><div class="hingeStep" hidden><p class="">Secure the hair away from food, then wash and dry hands again before food handling. The worker touched their hair after the first wash.</p></div></div><button type="button" id="hingeBack" class="" >Back</button><button type="button" id="hingeNext" class="primary" >Check the first idea</button></div></div><div class="newbar"><p class="cue">Keep your first idea. Try the change without a clue.</p><button type="button" id="myWork" class="" data-next>My task →</button></div></div><div id="extraHinge" hidden>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>5 · We do 2 · Test the decision</h1>
-      <span class="pill">17–20 min · hinge and retry</span>
-      <span class="pill gold">Decision and reason</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn gold" id="parToggleBtn">🔄 Parallel recheck (no menu)</button>
-      <button class="next-btn" data-next>Next: My task →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Keep your first decision. Check it against a second case.</span>
-    <span class="pill ok" id="wd2Score">0 / 2 resolved</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Test the decision</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="wd2Svg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="wd2Svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 204" role="img" aria-label="Inspect the next case" font-family="Arial,sans-serif"><title>Inspect the next case</title><rect x="2" y="2" width="666" height="38" rx="5" fill="#d5e6dd" stroke="#50656a" stroke-width="2"/><text x="16" y="28" font-size="20" font-weight="700" fill="#19333a">Inspect the next case</text><rect x="6" y="46" width="320" height="118" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="14" y="67" fill="#19333a" font-size="16" font-weight="700">New source</text><text x="14" y="90" fill="#19333a" font-size="16" font-weight="400">A runner prepares to go</text><text x="14" y="110" fill="#19333a" font-size="16" font-weight="400">outside in a food apron.</text><text x="14" y="130" fill="#19333a" font-size="16" font-weight="400">Which item needs a</text><text x="14" y="150" fill="#19333a" font-size="16" font-weight="400">transition rule?</text><rect x="331" y="46" width="320" height="118" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="339" y="67" fill="#19333a" font-size="16" font-weight="700">Second observation</text><text x="339" y="90" fill="#19333a" font-size="16" font-weight="400">On returning, the runner</text><text x="339" y="110" fill="#19333a" font-size="16" font-weight="400">touches their hair.</text><text x="339" y="130" fill="#19333a" font-size="16" font-weight="400">Which point should the</text><text x="339" y="150" fill="#19333a" font-size="16" font-weight="400">supervisor recheck?</text><text x="20" y="188" id="stamp-4-0" font-size="15">Item 1</text><text x="190" y="188" id="stamp-4-1" font-size="15">Item 2</text></svg></div>
-      <div class="canvas-bar"><span id="wd2Cap">Use the evidence before hearing another reason.</span></div>
-      <div class="parallel-box" id="parallelBox"><h4>Parallel check</h4><p>A worker has handled raw food and will handle a clean serving tray. What interrupts that route?</p><button class="mini-btn" id="parRevBtn">Reveal after your try</button><div class="wd-fb ok" id="parAns">Stop and wash hands fully before the next job.</div></div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Try each case.</li><li class="dim">Keep your first answer before checking.</li></ol>
-      </div>
-      <div class="wd-item active" id="wdi-wd2-0"><div class="wd-head"><span class="wd-code">Rehearse</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-0">Deciding clue</button></div><div class="wd-text">A runner prepares to go outside in a food apron. Which item needs a transition rule?</div><div class="wd-clue" id="clue-wd2-0">Consider which outer layer may bring dirt back.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="0">The apron over the runner’s clothes</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="1">The clean top underneath the apron</button><button class="wd-btn" data-wdg="wd2" data-wdi="0" data-wdo="2">The badge pinned to the front top</button></div><div class="wd-fb" id="fb-wd2-0"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="0">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-0"></div></div><div class="wd-item" id="wdi-wd2-1"><div class="wd-head"><span class="wd-code">Hinge</span><button class="mini-btn wd-clue-btn" data-target="clue-wd2-1">Deciding clue</button></div><div class="wd-text">On returning, the runner touches their hair. Which point should the supervisor recheck?</div><div class="wd-clue" id="clue-wd2-1">Follow the last contact.</div><div class="wd-choices"><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="0">Badge before greeting guests</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="1">Footwear before crossing tiles</button><button class="wd-btn" data-wdg="wd2" data-wdi="1" data-wdo="2">Hands before handling food</button></div><div class="wd-fb" id="fb-wd2-1"></div><button class="mini-btn wd-fix-btn" data-wdg="wd2" data-wdi="1">Show reasoning</button><div class="wd-fb ok wd-fix-out" id="fix-wd2-1"></div></div>
-
-    </div>
-  </div>
-</div></section>
-
-
-<section class="screen" id="scr-solo"><div class="newunit"><div class="newbar"><span class="eyebrow">My task   /   One step at a time</span><div><button data-pstep="0">1</button><button data-pstep="1">2</button><button data-pstep="2">3</button><button type="button" id="taskNext" class="primary" >Next step →</button></div></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">Source</span><div class="source" tabindex="0"><div class="benchArt picBack"><div id="soloSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 459" role="img" aria-label="Crew workbench" font-family="Arial,sans-serif"><title>Crew workbench</title><rect x="2" y="2" width="666" height="38" rx="5" fill="#d5e6dd" stroke="#50656a" stroke-width="2"/><text x="16" y="28" font-size="20" font-weight="700" fill="#19333a">Crew workbench</text><g transform="translate(12 46) scale(1)"><rect x="5" y="2" width="632" height="97" rx="5" fill="#f4e9d8" stroke="#50656a" stroke-width="2"/><path d="M20 55q18-35 50-8l-4 27H17Z" fill="#69483b" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 61q-8 24-17 22m34-27q1 24 13 32m-20-29q-1 23-12 27" fill="none" stroke="#634937" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(92 7) scale(0.82)"><path d="M30 8l12 8 13-8 20 13 13 28-17 7-8-15v53H22V41l-8 15-14-9 12-26Z" fill="#dfebe9" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M35 20q7 8 15 0l3 19 8 8 3 41H23l3-41 7-8Z" fill="#9ab9ad" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M41 53q10-9 14 5l-5 9-11-5Z" fill="#8e6849" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(209 4) scale(0.88)"><path d="M26 86l-7-17-12-16q-4-7 1-8l11 9-7-34q-1-6 4-7l10 28-4-34q0-6 5-5l7 37 1-35q2-5 6-1l2 35 6-29q4-4 7 0l-3 36 6-12q4-6 8-2l-7 29-8 20v16H28Z" fill="#e5bea2" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="25" y="77" width="30" height="9" rx="5" fill="#796354" stroke="#50656a" stroke-width="2"/><circle cx="40" cy="81" r="7" fill="#e1e3df" stroke="#425b5d" stroke-width="2"/><path d="M40 77v5l3 1" fill="none" stroke="#3f5b62" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 48l7-2" fill="none" stroke="#9d5a50" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="12" y="13" width="5" height="7" rx="5" fill="#b75d65" stroke="#50656a" stroke-width="2"/></g><path d="M227 58l15-4 3 9-15 4Z" fill="#e9ccb6" stroke="#a78164" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><path d="M319 67h93q-4 24-48 24-38-1-45-24Z" fill="#bdcec9" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M333 66V39q1-22 18-12l6 8" fill="none" stroke="#3f5b62" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="377" y="35" width="19" height="25" rx="5" fill="#f0ead0" stroke="#50656a" stroke-width="2"/><path d="M387 35v-8h14" fill="none" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="430" y="19" width="27" height="48" rx="5" fill="#eeeae0" stroke="#50656a" stroke-width="2"/><path d="M439 58v19l16-4V58" fill="#fff" stroke="#3f5b62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="503" y="36" width="24" height="29" rx="5" fill="#ceb8ca" stroke="#50656a" stroke-width="2"/><rect x="510" y="24" width="9" height="12" rx="5" fill="#87979a" stroke="#50656a" stroke-width="2"/><path d="M533 27q9-5 14-1m-12-7q10-6 19-2" fill="none" stroke="#3f5b62" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="555" y="70" width="51" height="11" rx="5" fill="#dcb1b1" stroke="#50656a" stroke-width="2"/><text x="563" y="79" font-size="9" font-weight="700" fill="#19333a">GUM</text><text x="12" y="116" font-size="14" font-weight="400" fill="#19333a">Collar and apron</text><text x="210" y="116" font-size="14" font-weight="400" fill="#19333a">Hand and wrist</text><text x="328" y="116" font-size="14" font-weight="400" fill="#19333a">Wash area</text><text x="499" y="116" font-size="14" font-weight="400" fill="#19333a">Front desk</text></g><rect x="6" y="168" width="211" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="14" y="189" fill="#19333a" font-size="16" font-weight="700">Preparation bench scene</text><text x="14" y="212" fill="#19333a" font-size="16" font-weight="400">A worker has just</text><text x="14" y="232" fill="#19333a" font-size="16" font-weight="400">returned from a break.</text><text x="14" y="252" fill="#19333a" font-size="16" font-weight="400">The soap dispenser and</text><text x="14" y="272" fill="#19333a" font-size="16" font-weight="400">disposable towels are by</text><text x="14" y="292" fill="#19333a" font-size="16" font-weight="400">the basin.</text><rect x="222" y="168" width="211" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="230" y="189" fill="#19333a" font-size="16" font-weight="700">Preparation bench scene</text><text x="230" y="212" fill="#19333a" font-size="16" font-weight="400">The worker is reaching</text><text x="230" y="232" fill="#19333a" font-size="16" font-weight="400">for a tray.</text><rect x="438" y="168" width="211" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="446" y="189" fill="#19333a" font-size="16" font-weight="700">Sleeve and hand detail</text><text x="446" y="212" fill="#19333a" font-size="16" font-weight="400">A watch is visible. One</text><text x="446" y="232" fill="#19333a" font-size="16" font-weight="400">nail has varnish. A</text><text x="446" y="252" fill="#19333a" font-size="16" font-weight="400">small cut has a clear</text><text x="446" y="272" fill="#19333a" font-size="16" font-weight="400">ordinary plaster.</text><rect x="6" y="312" width="320" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="14" y="333" fill="#19333a" font-size="16" font-weight="700">Head and apron detail</text><text x="14" y="356" fill="#19333a" font-size="16" font-weight="400">Hair is loose at the</text><text x="14" y="376" fill="#19333a" font-size="16" font-weight="400">collar. The apron has an</text><text x="14" y="396" fill="#19333a" font-size="16" font-weight="400">old stain from the last</text><text x="14" y="416" fill="#19333a" font-size="16" font-weight="400">shift.</text><rect x="331" y="312" width="320" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="339" y="333" fill="#19333a" font-size="16" font-weight="700">Front desk detail</text><text x="339" y="356" fill="#19333a" font-size="16" font-weight="400">The server has a clean</text><text x="339" y="376" fill="#19333a" font-size="16" font-weight="400">badge but strong</text><text x="339" y="396" fill="#19333a" font-size="16" font-weight="400">perfume. Gum is visible</text><text x="339" y="416" fill="#19333a" font-size="16" font-weight="400">by the mouth. The food</text><text x="339" y="436" fill="#19333a" font-size="16" font-weight="400">area begins at the rail.</text></svg></div><button class="enlarge-btn" data-enlarge="soloSvg">Enlarge picture</button></div><p><b>Preparation bench scene</b> · A worker has just returned from a break. The soap dispenser and disposable towels are by the basin. The worker is reaching for a tray.</p><p><b>Sleeve and hand detail</b> · A watch is visible. One nail has varnish. A small cut has a clear ordinary plaster.</p><p><b>Head and apron detail</b> · Hair is loose at the collar. The apron has an old stain from the last shift.</p><p><b>Front desk detail</b> · The server has a clean badge but strong perfume. Gum is visible by the mouth. The food area begins at the rail.</p></div></div><div class="newtile alt"><div class="mainStep" ><span class="eyebrow">Step 1 of 3</span><h2>Mark the scene</h2><p class="">Circle each risk on the scene or point while an adult marks it. Leave features you can justify as suitable.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 2 of 3</span><h2>Match each fix</h2><p class="">Write or dictate a practical correction beside every risk. Use the hygiene reference strip to check the exact routine.</p></div><div class="mainStep" hidden><span class="eyebrow">Step 3 of 3</span><h2>Explain the protection</h2><p class="">Give a reason for each correction and distinguish hygiene from guest-facing appearance.</p></div><p class="cue">Use the format marked on your card. Keep your first attempt.</p><label><input type="checkbox" class="privateTick" data-tick="1"><span>I matched each risk I found to a fix and a reason.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can tell a hygiene change from an appearance change.</span></label><details><summary>Test the same work</summary><p class="">Choose a feature you left alone. What visible detail justifies keeping it? Compare it with a risk you marked.</p></details></div></div></div></section><section class="screen" id="scr-check"><div class="ngrid"><details><summary>Check my work privately • two things to look for</summary><label><input type="checkbox" class="privateTick" data-tick="1"><span>I matched each risk I found to a fix and a reason.</span></label><label><input type="checkbox" class="privateTick" data-tick="2"><span>I can tell a hygiene change from an appearance change.</span></label></details></div>
-  <div class="stage-head">
-    <div class="sh-left">
-      <h1>7 · Check · A fresh case</h1>
-      <span class="pill">33–36 min · everyone answers · 1 / 2 / 3 or pass</span>
-      <span class="pill gold">Evidence check</span>
-    </div>
-    <div class="sh-right">
-      <button class="mini-btn" data-think="10">⏱ 10s Think</button>
-      <button class="mini-btn" id="chkCompareBtn">Compare choices</button>
-      <button class="mini-btn gold" data-open-ns="feedback">🎯 Next Step Studio</button>
-      <button class="next-btn" data-next>Next: Exit →</button>
-    </div>
-  </div>
-  <div class="bridge-bar">
-    <span>Use the new evidence to make your own decision.</span>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Inspect the choices</h2>
-        <button class="mini-btn enlarge-btn" data-enlarge="chkSvg">🔍 Enlarge</button>
-      </div>
-      <div class="stage-canvas" id="chkSvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 193" role="img" aria-label="Fresh check" font-family="Arial,sans-serif"><title>Fresh check</title><rect x="2" y="2" width="666" height="38" rx="5" fill="#d5e6dd" stroke="#50656a" stroke-width="2"/><text x="16" y="28" font-size="20" font-weight="700" fill="#19333a">Fresh check</text><rect x="6" y="46" width="320" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="14" y="67" fill="#19333a" font-size="16" font-weight="700">Check record</text><text x="14" y="90" fill="#19333a" font-size="16" font-weight="400">At a sandwich hatch the</text><text x="14" y="110" fill="#19333a" font-size="16" font-weight="400">tap runs warm and a</text><text x="14" y="130" fill="#19333a" font-size="16" font-weight="400">fresh towel is ready.</text><text x="14" y="150" fill="#19333a" font-size="16" font-weight="400">The soap dispenser is</text><text x="14" y="170" fill="#19333a" font-size="16" font-weight="400">empty.</text><rect x="331" y="46" width="320" height="138" rx="5" fill="#f9f7ee" stroke="#50656a"/><text x="339" y="67" fill="#19333a" font-size="16" font-weight="700">Check record</text><text x="339" y="90" fill="#19333a" font-size="16" font-weight="400">Which supply needs</text><text x="339" y="110" fill="#19333a" font-size="16" font-weight="400">attention before the</text><text x="339" y="130" fill="#19333a" font-size="16" font-weight="400">next hand wash?</text></svg></div>
-      <div class="canvas-bar">
-        <span id="chkScanNote">Read the three possibilities.</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="mini-btn chk-scan-btn" data-scan="0">Inspect 1</button><button class="mini-btn chk-scan-btn" data-scan="1">Inspect 2</button><button class="mini-btn chk-scan-btn" data-scan="2">Inspect 3</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="donow" data-donow>
-        <div class="donow-top"><b>Do now · <span class="dn-step">Step 1 of 2</span></b><button class="pnext noprint">Next step ▸</button></div>
-        <ol><li class="cur">Decide on your own.</li><li class="dim">Point to your evidence.</li></ol>
-      </div>
-      <p style="font-size:16px;font-weight:750;margin:4px 0 8px;">At a sandwich hatch the tap runs warm and a fresh towel is ready. The soap dispenser is empty. Which supply needs attention before the next hand wash?</p>
-      <div class="opt-list" id="chkOpts"><button class="opt-btn" data-ok="0" data-idx="0"><div><b>1 ·</b> The supply of warm running water</div><div class="opt-why">↻ Compare the tap, dispenser and towel with the washing routine.</div></button><button class="opt-btn" data-ok="1" data-idx="1"><div><b>2 ·</b> The supply of liquid hand soap</div><div class="opt-why">✓ Soap is missing. The tap and drying towel are already available. Refill the dispenser or use another properly equipped hand-wash basin before handling food.</div></button><button class="opt-btn" data-ok="0" data-idx="2"><div><b>3 ·</b> The supply of disposable towels</div><div class="opt-why">↻ Compare the tap, dispenser and towel with the washing routine.</div></button></div>
-      <div class="book-frame">My deciding detail was ___.</div>
-      <div class="late-tip">Join this case wherever you got to on your card.</div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="screen" id="scr-signoff"><div class="newunit"><div class="newbar"><span class="eyebrow">Exit   /   One last decision</span><button type="button" id="restartExit" class="" >Cover the follow-up</button></div><div class="newgrid"><div class="newtile blu"><span class="eyebrow">A   /   Try on your own</span><p class="">A cashier handles coins, puts on a clean apron and moves to garnish open sandwiches. What should happen before touching the food?</p><button type="button" id="showB" class="primary" >Show part B →</button></div><div class="newtile alt" id="partB" hidden><span class="eyebrow">B   /   Check your thinking</span><p class="">Which part of the cashier’s change of job makes the apron alone insufficient?</p><button type="button" id="respond" class="primary" >After feedback →</button></div></div><div id="reply" hidden><div class="record"><b>Keep your first answer.</b> Listen to one next step. Make your change in the same colour, on the same page, or in your usual way. Show an adult what you changed and why.</div><p class="cue">Optional private check • Tell an adult which step still feels hard. You can say red, amber or green, point to your card, or pass. Agree what will help and check it together.</p></div></div></section></main>
+<section id="scr-wedo" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">4</span>We do · Use your card · 13–17 min</div><h1>Put the bin task and the next hygiene step in order.</h1><div class="source-panel" data-source="0"><svg viewbox="0 0 984 228" role="img" aria-label="Pot wash · Staff record"><rect width="100%" height="100%" fill="#f4f8fa"></rect><path d="M0 0H984V55H0Z" fill="#123b4d"></path><text x="492" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#ffffff">Pot wash · Staff record</text><rect x="16" y="70" width="468" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="250" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">Task just finished</text><text x="250" y="165" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">Emptying a bin</text><rect x="500" y="70" width="468" height="143" rx="13" fill="#ffffff" stroke="#aac7ca" stroke-width="1.4"></rect><text x="734" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0a675d">Next duty</text><text x="734" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">Returning to food</text><text x="734" y="186" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="400" fill="#163445">preparation</text></svg></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen3" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen3" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="2">← I do</button><button type="button" data-stage="4">We do 2 →</button></div></div></section>
+<section id="scr-wedo2" class="screen"><div class="cue-stage shared"><div class="cue-body"><div class="cue-meta"><span class="cue-num">5</span>We do 2 · 17–20 min</div><h1>Try the new case on your card</h1><div class="source-panel" data-source="0"><p>A worker empties the bin, straightens a crooked badge and reaches for bread. The apron is spotless.</p></div><div class="case-tools"><button type="button" data-expand>Enlarge</button><button type="button" data-pen="pen4" aria-pressed="false">Pen space</button><button type="button" data-think>10s think</button></div><div id="pen4" class="pen-pad"><small>Board pen space</small></div></div><div class="cue-actions"><button type="button" data-stage="3">← We do</button><button type="button" data-stage="5">My task →</button></div></div></section>
+<section id="scr-solo" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l1-5L17 4l4 4L9 20z M14 7l4 4M5 16l4 4"></path></svg><div class="cue-meta"><span class="cue-num">6</span>My task · 20–33 min</div><h1>My task</h1><p class="cue-task">Follow the three steps on your card. Keep your first try.</p><div id="stagesOfWork"><div class="case-tools"><button type="button" id="workPrev">Back</button><button type="button" id="workGo">Try this step</button></div><div class="pen-pad show" style="min-height:85px"><small>Board pen space</small></div></div></div><div class="cue-actions"><button type="button" data-stage="4">← We do 2</button><button type="button" data-stage="6">Check →</button></div></div></section>
+<section id="scr-check" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-8 M20 11v9H4V4h10"></path></svg><div class="cue-meta"><span class="cue-num">7</span>Check · 33–36 min</div><h1>Check your work</h1><p class="cue-task">Use the Check on your card. Mark one place that shows your learning.</p></div><div class="cue-actions"><button type="button" data-stage="5">← My task</button><button type="button" data-stage="7">Exit →</button></div></div></section>
+<section id="scr-signoff" class="screen"><div class="cue-stage"><div class="cue-body"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3h10v4 M14 17v4H4 M9 12h12 M17 8l4 4-4 4"></path></svg><div class="cue-meta"><span class="cue-num">8</span>Exit · 36–40 min</div><h1>Finish with the exit ticket</h1><p class="cue-task">Use the Exit box on your card. Keep your response private.</p></div><div class="cue-actions"><button type="button" data-stage="6">← Check</button><button type="button" data-stage="0">Back to Arrival</button></div></div></section>
+</main>
 
 <dialog class="aaa-dlg noprint" id="aaaModal" aria-labelledby="aaaModalTitle">
   <div class="dlg-head">
@@ -898,12 +770,12 @@ body[data-size="lg"] .newunit,body[data-size="lg"] .ngrid{font-size:clamp(24px,2
   <div class="dlg-body" id="aaaModalBody"></div>
 </dialog>
 
-<dialog id="privateTools"><button id="closePriv" class="newbtn" style="float:right">Close</button><div id="privContent"></div></dialog><dialog id="tkaPace" aria-labelledby="tkaPaceT"><h2 id="tkaPaceT">Pace by the clock</h2>
+<dialog id="tkaPace" aria-labelledby="tkaPaceT"><h2 id="tkaPaceT">Pace by the clock</h2>
 <p>Type the time this lesson finishes. The stage tabs then show real clock times, and the button tells you if you are on time. If you are running late it names what to trim first, so Check and Exit always happen.</p>
 <label>Lesson finishes at <input type="time" id="tkaEnd"></label>
 <div><button type="button" class="tka-go" id="tkaPaceGo">Start</button><button type="button" id="tkaPaceOff">Turn off</button><button type="button" id="tkaPaceClose">Close</button></div>
-</dialog><script id="aaa-cfg" type="application/json">{"code":"HOSP_LAUNCH_S1_W02_L1","title":"Spot the route from risk to food","world":"Sleeper train · café car refit","subject":"Hospitality","pathway":"SUMMIT","slot":"Date: ____ · Next","lo":"I can mark presentation and hygiene risks in a scene and pair each fix with its reason.","sc":["I can mark presentation and hygiene risks in a scene and pair each fix with its reason.","I matched each risk I found to a fix and a reason.","I can tell a hygiene change from an appearance change."],"rule":"Mark the scene → Match each fix → Explain the protection","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[1,2],"7":[2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"Trace the contact","caption":"Why stop before collecting rolls?","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 275\" role=\"img\" aria-label=\"Trace the contact\" font-family=\"Arial,sans-serif\"><title>Trace the contact<\/title><rect x=\"2\" y=\"2\" width=\"666\" height=\"38\" rx=\"5\" fill=\"#d5e6dd\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"16\" y=\"28\" font-size=\"20\" font-weight=\"700\" fill=\"#19333a\">Trace the contact<\/text><g transform=\"translate(12 46) scale(1)\"><g transform=\"translate(12.0 3) scale(0.88)\"><path d=\"M4 8h43l-4 36H10Z\" fill=\"#e0edf1\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M46 14q24 -2 12 18q-6 7 -14 2\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M2 51h53\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"7.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Tray and cup<\/text><g transform=\"translate(222.0 3) scale(0.88)\"><path d=\"M26 86l-7-17-12-16q-4-7 1-8l11 9-7-34q-1-6 4-7l10 28-4-34q0-6 5-5l7 37 1-35q2-5 6-1l2 35 6-29q4-4 7 0l-3 36 6-12q4-6 8-2l-7 29-8 20v16H28Z\" fill=\"#e5bea2\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"217.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Hand<\/text><g transform=\"translate(432.0 3) scale(0.88)\"><path d=\"M30 8l12 8 13-8 20 13 13 28-17 7-8-15v53H22V41l-8 15-14-9 12-26Z\" fill=\"#dfebe9\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 20q7 8 15 0l3 19 8 8 3 41H23l3-41 7-8Z\" fill=\"#9ab9ad\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"427.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Clean apron<\/text><\/g><rect x=\"6\" y=\"168\" width=\"645\" height=\"98\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/><text x=\"14\" y=\"189\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\">Training record<\/text><text x=\"14\" y=\"212\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">A worker coughs into a<\/text><text x=\"14\" y=\"232\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">hand while carrying an<\/text><text x=\"14\" y=\"252\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">empty tray.<\/text><\/svg>","rsteps":[0]},{"title":"Make a full wash","caption":"What sequence do I demonstrate?","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 275\" role=\"img\" aria-label=\"Make a full wash\" font-family=\"Arial,sans-serif\"><title>Make a full wash<\/title><rect x=\"2\" y=\"2\" width=\"666\" height=\"38\" rx=\"5\" fill=\"#d5e6dd\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"16\" y=\"28\" font-size=\"20\" font-weight=\"700\" fill=\"#19333a\">Make a full wash<\/text><g transform=\"translate(12 46) scale(1)\"><g transform=\"translate(12.0 3) scale(0.88)\"><path d=\"M4 8h43l-4 36H10Z\" fill=\"#e0edf1\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M46 14q24 -2 12 18q-6 7 -14 2\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M2 51h53\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"7.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Tray and cup<\/text><g transform=\"translate(222.0 3) scale(0.88)\"><path d=\"M26 86l-7-17-12-16q-4-7 1-8l11 9-7-34q-1-6 4-7l10 28-4-34q0-6 5-5l7 37 1-35q2-5 6-1l2 35 6-29q4-4 7 0l-3 36 6-12q4-6 8-2l-7 29-8 20v16H28Z\" fill=\"#e5bea2\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"217.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Hand<\/text><g transform=\"translate(432.0 3) scale(0.88)\"><path d=\"M30 8l12 8 13-8 20 13 13 28-17 7-8-15v53H22V41l-8 15-14-9 12-26Z\" fill=\"#dfebe9\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 20q7 8 15 0l3 19 8 8 3 41H23l3-41 7-8Z\" fill=\"#9ab9ad\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"427.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Clean apron<\/text><\/g><rect x=\"6\" y=\"168\" width=\"645\" height=\"98\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/><text x=\"14\" y=\"189\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\">Training record<\/text><text x=\"14\" y=\"212\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">At the basin there is<\/text><text x=\"14\" y=\"232\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">soap, warm running water<\/text><text x=\"14\" y=\"252\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">and disposable towels.<\/text><\/svg>","rsteps":[1]},{"title":"Separate appearance from hygiene","caption":"Why was the apron change insufficient on its own?","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 275\" role=\"img\" aria-label=\"Appearance and hygiene\" font-family=\"Arial,sans-serif\"><title>Appearance and hygiene<\/title><rect x=\"2\" y=\"2\" width=\"666\" height=\"38\" rx=\"5\" fill=\"#d5e6dd\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"16\" y=\"28\" font-size=\"20\" font-weight=\"700\" fill=\"#19333a\">Appearance and hygiene<\/text><g transform=\"translate(12 46) scale(1)\"><g transform=\"translate(12.0 3) scale(0.88)\"><path d=\"M4 8h43l-4 36H10Z\" fill=\"#e0edf1\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M46 14q24 -2 12 18q-6 7 -14 2\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M2 51h53\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"7.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Tray and cup<\/text><g transform=\"translate(222.0 3) scale(0.88)\"><path d=\"M26 86l-7-17-12-16q-4-7 1-8l11 9-7-34q-1-6 4-7l10 28-4-34q0-6 5-5l7 37 1-35q2-5 6-1l2 35 6-29q4-4 7 0l-3 36 6-12q4-6 8-2l-7 29-8 20v16H28Z\" fill=\"#e5bea2\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"217.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Hand<\/text><g transform=\"translate(432.0 3) scale(0.88)\"><path d=\"M30 8l12 8 13-8 20 13 13 28-17 7-8-15v53H22V41l-8 15-14-9 12-26Z\" fill=\"#dfebe9\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 20q7 8 15 0l3 19 8 8 3 41H23l3-41 7-8Z\" fill=\"#9ab9ad\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"427.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Clean apron<\/text><\/g><rect x=\"6\" y=\"168\" width=\"645\" height=\"98\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/><text x=\"14\" y=\"189\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\">Training record<\/text><text x=\"14\" y=\"212\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">The worker puts on a<\/text><text x=\"14\" y=\"232\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">clean apron after drying<\/text><text x=\"14\" y=\"252\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">their hands.<\/text><\/svg>","rsteps":[2]},{"title":"Set a return condition","caption":"What does the supervisor need to know?","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 275\" role=\"img\" aria-label=\"Set a return condition\" font-family=\"Arial,sans-serif\"><title>Set a return condition<\/title><rect x=\"2\" y=\"2\" width=\"666\" height=\"38\" rx=\"5\" fill=\"#d5e6dd\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"16\" y=\"28\" font-size=\"20\" font-weight=\"700\" fill=\"#19333a\">Set a return condition<\/text><g transform=\"translate(12 46) scale(1)\"><g transform=\"translate(12.0 3) scale(0.88)\"><path d=\"M4 8h43l-4 36H10Z\" fill=\"#e0edf1\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M46 14q24 -2 12 18q-6 7 -14 2\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M2 51h53\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"7.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Tray and cup<\/text><g transform=\"translate(222.0 3) scale(0.88)\"><path d=\"M26 86l-7-17-12-16q-4-7 1-8l11 9-7-34q-1-6 4-7l10 28-4-34q0-6 5-5l7 37 1-35q2-5 6-1l2 35 6-29q4-4 7 0l-3 36 6-12q4-6 8-2l-7 29-8 20v16H28Z\" fill=\"#e5bea2\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"217.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Hand<\/text><g transform=\"translate(432.0 3) scale(0.88)\"><path d=\"M30 8l12 8 13-8 20 13 13 28-17 7-8-15v53H22V41l-8 15-14-9 12-26Z\" fill=\"#dfebe9\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 20q7 8 15 0l3 19 8 8 3 41H23l3-41 7-8Z\" fill=\"#9ab9ad\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"427.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Clean apron<\/text><\/g><rect x=\"6\" y=\"168\" width=\"645\" height=\"98\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/><text x=\"14\" y=\"189\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\">Training record<\/text><text x=\"14\" y=\"212\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">The worker says they<\/text><text x=\"14\" y=\"232\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">have had diarrhoea and<\/text><text x=\"14\" y=\"252\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">asks to start the shift.<\/text><\/svg>","rsteps":[2]}],"wd1":[{"text":"At the pot wash a worker has emptied a bin. Which record shows what must happen before returning to food?","choices":["A fresh apron issue record","A fresh floor check record","A fresh hand-wash record"],"ok_idx":2,"clue":"Follow the bin contact to the next job.","why_ok":"The hands touched the bin. Apron and floor records concern other routes.","why_no":"The hands touched the bin. Apron and floor records concern other routes.","code":"First case"},{"text":"At the same sink a reusable drying cloth hangs beside disposable towels. What belongs at the end of the wash?","choices":["The running water used to rinse","The disposable towel used to dry","The soap used at the beginning"],"ok_idx":1,"clue":"Look at what finishes the hand routine.","why_ok":"The disposable towel dries the hands. Soap and running water are essential earlier in the wash.","why_no":"Running water rinses the soap off. Soap is used before rinsing. Neither dries the hands.","code":"Second case"}],"wd2":[{"text":"A runner prepares to go outside in a food apron. Which item needs a transition rule?","choices":["The apron over the runner’s clothes","The clean top underneath the apron","The badge pinned to the front top"],"ok_idx":0,"clue":"Consider which outer layer may bring dirt back.","why_ok":"The food-facing apron must be removed before going outside. A clean top or badge does not remove that apron.","why_no":"The food-facing apron must be removed before going outside. A clean top or badge does not remove that apron.","code":"Rehearse","fixed_line":"The apron over the runner’s clothes"},{"text":"On returning, the runner touches their hair. Which point should the supervisor recheck?","choices":["Badge before greeting guests","Footwear before crossing tiles","Hands before handling food"],"ok_idx":2,"clue":"Follow the last contact.","why_ok":"Hair contact requires a wash before food work. Neither greeting nor footwear addresses it.","why_no":"Hair contact requires a wash before food work. Neither greeting nor footwear addresses it.","code":"Hinge","fixed_line":"Hands before handling food"}],"chkScans":[{"label":"Inspect option 1","note":"Which detail in the source fits this choice?","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 193\" role=\"img\" aria-label=\"Fresh check\" font-family=\"Arial,sans-serif\"><title>Fresh check<\/title><rect x=\"2\" y=\"2\" width=\"666\" height=\"38\" rx=\"5\" fill=\"#d5e6dd\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"16\" y=\"28\" font-size=\"20\" font-weight=\"700\" fill=\"#19333a\">Fresh check<\/text><rect x=\"6\" y=\"46\" width=\"211\" height=\"138\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/><text x=\"14\" y=\"67\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\">Source to inspect<\/text><text x=\"14\" y=\"90\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">At a sandwich hatch the<\/text><text x=\"14\" y=\"110\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">tap runs warm and a<\/text><text x=\"14\" y=\"130\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">fresh towel is ready.<\/text><text x=\"14\" y=\"150\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">The soap dispenser is<\/text><text x=\"14\" y=\"170\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">empty.<\/text><rect x=\"222\" y=\"46\" width=\"211\" height=\"138\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/><text x=\"230\" y=\"67\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\">Source to inspect<\/text><text x=\"230\" y=\"90\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">Which supply needs<\/text><text x=\"230\" y=\"110\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">attention before the<\/text><text x=\"230\" y=\"130\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">next hand wash?<\/text><rect x=\"438\" y=\"46\" width=\"211\" height=\"138\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/><text x=\"446\" y=\"67\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\">Option under review<\/text><text x=\"446\" y=\"90\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">The supply of warm<\/text><text x=\"446\" y=\"110\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">running water<\/text><\/svg>"},{"label":"Inspect option 2","note":"Which detail in the source fits this choice?","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 193\" role=\"img\" aria-label=\"Fresh check\" font-family=\"Arial,sans-serif\"><title>Fresh check<\/title><rect x=\"2\" y=\"2\" width=\"666\" height=\"38\" rx=\"5\" fill=\"#d5e6dd\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"16\" y=\"28\" font-size=\"20\" font-weight=\"700\" fill=\"#19333a\">Fresh check<\/text><rect x=\"6\" y=\"46\" width=\"211\" height=\"138\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/><text x=\"14\" y=\"67\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\">Source to inspect<\/text><text x=\"14\" y=\"90\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">At a sandwich hatch the<\/text><text x=\"14\" y=\"110\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">tap runs warm and a<\/text><text x=\"14\" y=\"130\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">fresh towel is ready.<\/text><text x=\"14\" y=\"150\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">The soap dispenser is<\/text><text x=\"14\" y=\"170\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">empty.<\/text><rect x=\"222\" y=\"46\" width=\"211\" height=\"138\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/><text x=\"230\" y=\"67\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\">Source to inspect<\/text><text x=\"230\" y=\"90\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">Which supply needs<\/text><text x=\"230\" y=\"110\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">attention before the<\/text><text x=\"230\" y=\"130\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">next hand wash?<\/text><rect x=\"438\" y=\"46\" width=\"211\" height=\"138\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/><text x=\"446\" y=\"67\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\">Option under review<\/text><text x=\"446\" y=\"90\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">The supply of liquid<\/text><text x=\"446\" y=\"110\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">hand soap<\/text><\/svg>"},{"label":"Inspect option 3","note":"Which detail in the source fits this choice?","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 193\" role=\"img\" aria-label=\"Fresh check\" font-family=\"Arial,sans-serif\"><title>Fresh check<\/title><rect x=\"2\" y=\"2\" width=\"666\" height=\"38\" rx=\"5\" fill=\"#d5e6dd\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"16\" y=\"28\" font-size=\"20\" font-weight=\"700\" fill=\"#19333a\">Fresh check<\/text><rect x=\"6\" y=\"46\" width=\"211\" height=\"138\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/><text x=\"14\" y=\"67\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\">Source to inspect<\/text><text x=\"14\" y=\"90\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">At a sandwich hatch the<\/text><text x=\"14\" y=\"110\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">tap runs warm and a<\/text><text x=\"14\" y=\"130\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">fresh towel is ready.<\/text><text x=\"14\" y=\"150\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">The soap dispenser is<\/text><text x=\"14\" y=\"170\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">empty.<\/text><rect x=\"222\" y=\"46\" width=\"211\" height=\"138\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/><text x=\"230\" y=\"67\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\">Source to inspect<\/text><text x=\"230\" y=\"90\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">Which supply needs<\/text><text x=\"230\" y=\"110\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">attention before the<\/text><text x=\"230\" y=\"130\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">next hand wash?<\/text><rect x=\"438\" y=\"46\" width=\"211\" height=\"138\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/><text x=\"446\" y=\"67\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\">Option under review<\/text><text x=\"446\" y=\"90\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">The supply of disposable<\/text><text x=\"446\" y=\"110\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">towels<\/text><\/svg>"}],"deskRef":{"words":[["hygiene","preventing contamination"],["risk","something that could cause harm"],["disposable","used once and discarded"],["presentation","how crew appear to guests"]],"sources":["Preparation bench scene · A worker has just returned from a break. The soap dispenser and disposable towels are by the basin. The worker is reaching for a tray.","Sleeve and hand detail · A watch is visible. One nail has varnish. A small cut has a clear ordinary plaster.","Head and apron detail · Hair is loose at the collar. The apron has an old stain from the last shift.","Front desk detail · The server has a clean badge but strong perfume. Gum is visible by the mouth. The food area begins at the rail.","Hand routine · Wash hands with soap and warm running water for at least 20 seconds, then dry with a disposable towel.","When to wash · Before starting, after the toilet, after breaks, raw food, bins or cleaning, and after touching your face, hair or phone or coughing.","Hair, hands and cuts · Tie back and cover hair. Keep nails short and clean, with no varnish or false nails. No jewellery or watch. Cover cuts with a blue waterproof plaster. Blue shows up if it falls in food.","Start and stop · Use a clean apron or uniform each shift. Tell the supervisor if ill. Do no food work until 48 hours after sickness or diarrhoea stop. No eating or gum in food areas.","Out front · Be neat and clean, wear a name badge and avoid strong perfume. For pictures use a blank badge and show no names."],"analogy":"A worker coughs into a hand while carrying an empty tray.","prompt_ladder":["Point to preparation bench scene.","What could touch food or affect a guest?","Write or dictate a practical correction beside every risk. Use the hygiene reference strip to check the exact routine.","Change ___ by ___.","Model only the first move on a separate sample. Hand the new case back."],"kit":["Apron, hairnet, blue waterproof plaster, ring, watch, tissues, printed figures and a school camera or tablet.","Your hospitality book and an exact-word scribe if needed."],"safety":"Use clean props and drawings. No real food in the risk scene. School-device photos of props or hands only. No faces or names. Keep in school storage.","timing":"Arrival 0–5 · Starter 5–8 · I do 8–13 · We do 13–17 · Hinge 17–20 · Practical 20–33 · Check 33–36 · Exit 36–40."},"nextStep":{"feedback":[{"label":"Mark the scene","look":"My marks point to visible details or the written scene note.","next":"What could touch food or affect a guest?","edit":"Find a detail you correctly left alone.","fresh":"An assistant brushes soil from a bag of carrots, then reaches for clean sandwich wrappers. What contact would you mark on the scene before the next job starts?","expected":"Mark the hands that handled the soil. The assistant must wash and dry them before handling clean wrappers."},{"label":"Match each fix","look":"Every risk I marked has a specific correction.","next":"Which correction removes the route to food?","edit":"Which action must happen before food work resumes?","fresh":"At a bread bench, a worker’s hair is tied but a loose lock falls forward each time they bend. What adjustment would fix the visible risk, and how could the adult check it?","expected":"Secure and cover the loose hair. Ask the worker to bend as they would at the bench and check that no hair falls forward."},{"label":"Explain the protection","look":"Another crew member can follow each reason and fix.","next":"Who or what does this change protect?","edit":"Which two actions solve different risks at the same bench?","fresh":"A clean dessert trolley has been prepared. A worker rubs their eye while reading the order. A colleague offers to wipe the trolley again. What would still need attention?","expected":"The worker’s hands touched their face. Wash and dry the hands before food work. Wiping the already clean trolley does not address that contact."},{"label":"Check the reason","look":"Another crew member can follow each reason and fix.","next":"Who or what does this change protect?","edit":"Which two actions solve different risks at the same bench?","fresh":"After loading trays, a helper takes off used disposable gloves. They say their hands are now ready to portion salad. What hygiene step still needs doing before the new job?","expected":"Wash and dry hands before handling the ready-to-eat salad. Taking off the used gloves does not clean hands."}],"plus":{"before":"A runner has just washed and dried their hands. They carry an untouched stack of clean napkins straight to a clean service bench.","after":"Between the wash and the carry, the runner now empties a waste bin.","question":"What extra action is needed before picking up the napkins, and what introduced it?","expected":"In the first version there is no new dirty contact. Emptying the bin introduces one. Wash and dry hands again before touching the clean napkins."}}}</script><script id="newData" type="application/json">{"e":{"wonder":"A worker empties the bin, straightens a crooked badge and reaches for bread. The apron is spotless. Where should a supervisor stop the action?","move":"Point to the last contact before the bread. Trace a route for germs using the drawing only.","reveal":"Stop before the bread. The worker must wash and dry their hands after handling waste. A straight badge helps appearance but leaves that route open.","twist":"After washing and drying, the worker pushes loose hair back by hand. Which part of the check must happen again?","key":"Secure the hair away from food, then wash and dry hands again before food handling. The worker touched their hair after the first wash.","cue":"Draw two boxes for hands and food. Let the pupil trace the contact and insert the missing action. Erase the line for the retry.","proof":"Inspect the marked scene. Ask the pupil to trace a hygiene risk from source to food and explain a separate guest-facing change.","tick1":"I matched each risk I found to a fix and a reason.","tick2":"I can tell a hygiene change from an appearance change.","deepen":"Choose a feature you left alone. What visible detail justifies keeping it? Compare it with a risk you marked.","warning":"Use a picture of a bin only. Keep every risk on paper. Use the hygiene reference for the full handwashing routine."},"pages":["<div class=\"pg r0 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>Spot the route from risk to food<\/h1><p class=\"lead\"><b>Goal<\/b>  I can mark presentation and hygiene risks in a scene and pair each fix with its reason.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1. Who takes over a food question the crew cannot resolve? The crew taking the order / The crew carrying the tray / The adult in charge<\/p><p class=\"\">2. What follows listening in the four-step service move? Apologise and offer a fix / Refer the concern to the adult / Hand over the exact details<\/p><p class=\"\">3. Which part of a plan line says what the crew will actually do? The agreed when-by line / The words after “by” / The skill after “show”<\/p><p class=\"cue\">Which moment at this basin needs a check before the tray is touched?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">A server looks smart but has touched a phone. Which part of readiness now needs checking?<\/p><p class=\"options\">A · The hand-washing routine   /   B · The clean uniform issue   /   C · The name badge position<\/p><p class=\"cue\">Mark the last thing the smartly dressed server touched.<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">At the pot wash a worker has emptied a bin. Which record shows what must happen before returning to food?<\/p><p class=\"options\">A fresh apron issue record    /    A fresh floor check record    /    A fresh hand-wash record<\/p><p class=\"\">At the same sink a reusable drying cloth hangs beside disposable towels. What belongs at the end of the wash?<\/p><p class=\"options\">The running water used to rinse    /    The disposable towel used to dry    /    The soap used at the beginning<\/p><\/div><div class=\"slab\"><h2>Source<\/h2><p><b>Preparation bench scene<\/b> · A worker has just returned from a break. The soap dispenser and disposable towels are by the basin. The worker is reaching for a tray.<\/p><p><b>Sleeve and hand detail<\/b> · A watch is visible. One nail has varnish. A small cut has a clear ordinary plaster.<\/p><p><b>Head and apron detail<\/b> · Hair is loose at the collar. The apron has an old stain from the last shift.<\/p><p><b>Front desk detail<\/b> · The server has a clean badge but strong perfume. Gum is visible by the mouth. The food area begins at the rail.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r0 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>Spot the route from risk to food<\/h1><p class=\"lead\"><b>Goal<\/b>  I can mark presentation and hygiene risks in a scene and pair each fix with its reason.<\/p><div class=\"slab\"><h2>1   Mark the scene<\/h2><p class=\"\">Circle each risk on the scene or point while an adult marks it. Leave features you can justify as suitable.<\/p><p class=\"cue\">I marked ___ beside ___.  •  Example from practice — In a sketch of a worker leaving the toilet, the basin is relevant even if the hands look clean.<\/p><\/div><div class=\"stripe\"><h2>2   Match each fix<\/h2><p class=\"\">Write or dictate a practical correction beside every risk. Use the hygiene reference strip to check the exact routine.<\/p><p class=\"cue\">Change ___ by ___.<\/p><\/div><div class=\"stripe\"><h2>3   Explain the protection<\/h2><p class=\"\">Give a reason for each correction and distinguish hygiene from guest-facing appearance.<\/p><p class=\"cue\">This matters because ___.<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>Marked sketch<\/p><p><i class=\"flag\"><\/i>Spoken explanation<\/p><p><i class=\"flag\"><\/i>Bullet brief<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I matched each risk I found to a fix and a reason.<\/p><p><i class=\"flag\"><\/i>I can tell a hygiene change from an appearance change.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   A cashier handles coins, puts on a clean apron and moves to garnish open sandwiches. What should happen before touching the food?<\/p><p class=\"\">B   Which part of the cashier’s change of job makes the apron alone insufficient?<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r1 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>Spot the route from risk to food<\/h1><p class=\"lead\"><b>Goal<\/b>  I can mark presentation and hygiene risks in a scene and pair each fix with its reason.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1.  Who takes over a food question the crew cannot resolve?<\/p><p class=\"\">2.  What follows listening in the four-step service move?<\/p><p class=\"\">3.  Which part of a plan line says what the crew will actually do?<\/p><p class=\"cue\">Which moment at this basin needs a check before the tray is touched?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">A server looks smart but has touched a phone. Which part of readiness now needs checking?<\/p><p class=\"options\">A · The hand-washing routine   /   B · The clean uniform issue   /   C · The name badge position<\/p><p class=\"cue\">Trace that contact to the next food job at the bench.<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">At the pot wash a worker has emptied a bin. Which record shows what must happen before returning to food?<\/p><p class=\"options\">A fresh apron issue record    /    A fresh floor check record    /    A fresh hand-wash record<\/p><p class=\"\">At the same sink a reusable drying cloth hangs beside disposable towels. What belongs at the end of the wash?<\/p><p class=\"options\">The running water used to rinse    /    The disposable towel used to dry    /    The soap used at the beginning<\/p><\/div><div class=\"slab\"><h2>Source<\/h2><p><b>Preparation bench scene<\/b> · A worker has just returned from a break. The soap dispenser and disposable towels are by the basin. The worker is reaching for a tray.<\/p><p><b>Sleeve and hand detail<\/b> · A watch is visible. One nail has varnish. A small cut has a clear ordinary plaster.<\/p><p><b>Head and apron detail<\/b> · Hair is loose at the collar. The apron has an old stain from the last shift.<\/p><p><b>Front desk detail<\/b> · The server has a clean badge but strong perfume. Gum is visible by the mouth. The food area begins at the rail.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r1 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>Spot the route from risk to food<\/h1><p class=\"lead\"><b>Goal<\/b>  I can mark presentation and hygiene risks in a scene and pair each fix with its reason.<\/p><div class=\"slab\"><h2>1   Mark the scene<\/h2><p class=\"\">Circle each risk on the scene or point while an adult marks it. Leave features you can justify as suitable.<\/p><p class=\"cue\">What could touch food or affect a guest?<\/p><\/div><div class=\"stripe\"><h2>2   Match each fix<\/h2><p class=\"\">Write or dictate a practical correction beside every risk. Use the hygiene reference strip to check the exact routine.<\/p><p class=\"cue\">Which correction removes the route to food?<\/p><\/div><div class=\"stripe\"><h2>3   Explain the protection<\/h2><p class=\"\">Give a reason for each correction and distinguish hygiene from guest-facing appearance.<\/p><p class=\"cue\">Who or what does this change protect?<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>Marked sketch<\/p><p><i class=\"flag\"><\/i>Spoken explanation<\/p><p><i class=\"flag\"><\/i>Bullet brief<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I matched each risk I found to a fix and a reason.<\/p><p><i class=\"flag\"><\/i>I can tell a hygiene change from an appearance change.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   A cashier handles coins, puts on a clean apron and moves to garnish open sandwiches. What should happen before touching the food?<\/p><p class=\"\">B   Which part of the cashier’s change of job makes the apron alone insufficient?<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r2 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>Start here<span class=\"side\">Date  __________________<\/span><\/div><h1>Spot the route from risk to food<\/h1><p class=\"lead\"><b>Goal<\/b>  I can mark presentation and hygiene risks in a scene and pair each fix with its reason.<\/p><div class=\"slab\"><h2>Arrival   /   Think first<\/h2><p class=\"\">1.  Who takes over a food question the crew cannot resolve?<\/p><p class=\"\">2.  What follows listening in the four-step service move?<\/p><p class=\"\">3.  Which part of a plan line says what the crew will actually do?<\/p><p class=\"cue\">Which moment at this basin needs a check before the tray is touched?<\/p><\/div><div class=\"stripe\"><h2>Starter<\/h2><p class=\"\">A server looks smart but has touched a phone. Which part of readiness now needs checking?<\/p><p class=\"options\">A · The hand-washing routine   /   B · The clean uniform issue   /   C · The name badge position<\/p><p class=\"cue\">Name the readiness check for the phone case and justify it.<\/p><\/div><div class=\"box\"><h2>We do   /   Try before you compare<\/h2><p class=\"\">At the pot wash a worker has emptied a bin. Which record shows what must happen before returning to food?<\/p><p class=\"options\">A fresh apron issue record    /    A fresh floor check record    /    A fresh hand-wash record<\/p><p class=\"\">At the same sink a reusable drying cloth hangs beside disposable towels. What belongs at the end of the wash?<\/p><p class=\"options\">The running water used to rinse    /    The disposable towel used to dry    /    The soap used at the beginning<\/p><\/div><div class=\"slab\"><h2>Source<\/h2><p><b>Preparation bench scene<\/b> · A worker has just returned from a break. The soap dispenser and disposable towels are by the basin. The worker is reaching for a tray.<\/p><p><b>Sleeve and hand detail<\/b> · A watch is visible. One nail has varnish. A small cut has a clear ordinary plaster.<\/p><p><b>Head and apron detail<\/b> · Hair is loose at the collar. The apron has an old stain from the last shift.<\/p><p><b>Front desk detail<\/b> · The server has a clean badge but strong perfume. Gum is visible by the mouth. The food area begins at the rail.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Turn over for your task   •   1 / 2<\/strong><\/div><\/div>","<div class=\"pg r2 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>My task<span class=\"side\">Use your book or agreed format<\/span><\/div><h1>Spot the route from risk to food<\/h1><p class=\"lead\"><b>Goal<\/b>  I can mark presentation and hygiene risks in a scene and pair each fix with its reason.<\/p><div class=\"slab\"><h2>1   Mark the scene<\/h2><p class=\"\">Circle each risk on the scene or point while an adult marks it. Leave features you can justify as suitable.<\/p><\/div><div class=\"stripe\"><h2>2   Match each fix<\/h2><p class=\"\">Write or dictate a practical correction beside every risk. Use the hygiene reference strip to check the exact routine.<\/p><\/div><div class=\"stripe\"><h2>3   Explain the protection<\/h2><p class=\"\">Give a reason for each correction and distinguish hygiene from guest-facing appearance.<\/p><\/div><div class=\"box\"><h2>Take it further<\/h2><p class=\"\">Choose a feature you left alone. What visible detail justifies keeping it? Compare it with a risk you marked.<\/p><\/div><div class=\"box\"><h2>How to show it   /   Your teacher ticks one<\/h2><p><i class=\"flag\"><\/i>Marked sketch<\/p><p><i class=\"flag\"><\/i>Spoken explanation<\/p><p><i class=\"flag\"><\/i>Bullet brief<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I matched each risk I found to a fix and a reason.<\/p><p><i class=\"flag\"><\/i>I can tell a hygiene change from an appearance change.<\/p><\/div><div class=\"stripe\"><h2>At the end   /   Keep covered until asked<\/h2><p class=\"\">A   A cashier handles coins, puts on a clean apron and moves to garnish open sandwiches. What should happen before touching the food?<\/p><p class=\"\">B   Which part of the cashier’s change of job makes the apron alone insufficient?<\/p><\/div><p class=\"cue\">Keep your first try. After feedback, make one change or explain what you kept. Tell an adult privately what helped. You can pass.<\/p><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Help used  ____________________      •      2 / 2<\/strong><\/div><\/div>","<div class=\"pg r3 \"><div class=\"core\"><div class=\"band\"><span class=\"mark\"><\/span>One step at a time<span class=\"side\">Date  __________________<\/span><\/div><h1>Spot the route from risk to food<\/h1><p class=\"lead\"><b>Goal<\/b>  I can mark presentation and hygiene risks in a scene and pair each fix with its reason.<\/p><div class=\"slab\"><h2>1   Watch<\/h2><p class=\"\">A stained name badge affects presentation. I replace it so guests can read it.<\/p><\/div><div class=\"stripe\"><h2>2   Together<\/h2><p class=\"\">A dirty work surface needs attention before use. What kind of risk does it pose?<\/p><\/div><div class=\"stripe\"><h2>3   Your turn<\/h2><p class=\"\">A crooked badge and an unclean tray are visible. Mark the difference and suggest who should act.<\/p><\/div><div class=\"box\"><h2>Build on your first try<\/h2><p class=\"\">1.  Name the risk that affects food hygiene.<\/p><p class=\"\">2.  Link each correction to its reason.<\/p><p class=\"\">3.  Mark the actual scene. Explain each fix separately.<\/p><\/div><div class=\"slab\"><h2>Back to your task<\/h2><p class=\"\">Circle each risk on the scene or point while an adult marks it. Leave features you can justify as suitable.<\/p><p class=\"cue\">Keep your first try. Show the next step on the card your teacher gave you.<\/p><\/div><div class=\"split\"><p><i class=\"flag\"><\/i>I matched each risk I found to a fix and a reason.<\/p><p><i class=\"flag\"><\/i>I can tell a hygiene change from an appearance change.<\/p><\/div><\/div><div class=\"ft\"><span>Made by Matt<\/span><strong>Use alongside your main card   •   Single side<\/strong><\/div><\/div>"],"sensitive":"","subjectCodes":["hospitality","hosp"],"plan":"Student adaptations • HOSP_LAUNCH_S1_W02_L1\nCheck the current target and last evidence privately. Barrier observed: ______\nDraw two boxes for hands and food. Let the pupil trace the contact and insert the missing action. Erase the line for the retry.\nEvidence: Inspect the marked scene. Ask the pupil to trace a hygiene risk from source to food and explain a separate guest-facing change.\nRecord book/folder or evidence reference, independent action, exact support and one next step. After the pupil responds, log action taken and check again.","css":"@page {size:A4 portrait;margin:0}\n*{box-sizing:border-box}\nbody{margin:0;background:#e0e7ec;font-family:Arial,\"Liberation Sans\",sans-serif;color:#172f43;print-color-adjust:exact;-webkit-print-color-adjust:exact}\n.pg{width:210mm;height:296.5mm;background:var(--paper,#fff);padding:10mm 12mm 10mm;position:relative;break-after:page;margin:0 auto 10px;font-size:18px;line-height:1.26;overflow-wrap:anywhere;--accent:#10639a}\n.pg:last-child{break-after:auto}.pg.r1{--accent:#a44c09}.pg.r2{--accent:#714591}.pg.r3{--accent:#106a58}\n.band{display:flex;gap:14px;align-items:center;border-bottom:3px solid var(--accent);padding-bottom:10px;font-size:14px;font-weight:700;letter-spacing:.09em;color:var(--accent);text-transform:uppercase}\n.band .side{margin-left:auto;color:#456075;font-size:13px}\n.mark{display:inline-block;width:21px;height:21px;background:var(--accent);flex-shrink:0}.r0 .mark{border-radius:50%}.r2 .mark{clip-path:polygon(33% 0%,67% 0%,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}.r3 .mark{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0% 50%)}\nh1,h2,p{margin:0}h1{font-size:1.46em;line-height:1.12;letter-spacing:-.026em;margin:.42em 0 .22em}h2{font-size:1.07em;color:var(--accent);margin-bottom:.26em}\np+p{margin-top:.28em}.lead{font-size:1.02em;color:#214b62}.lead b,.cap{color:var(--accent)}\n.cap{font-size:.8em;font-weight:bold;letter-spacing:.07em;text-transform:uppercase}.stripe,.slab,.box{margin-top:.7em;padding:.62em .75em;border-radius:7px;break-inside:avoid}\n.slab{border-left:4px solid var(--accent);background:rgba(15,94,119,.055);border-radius:0 8px 8px 0}\n.stripe{border:1px solid #c2d1da}.box{padding-left:0;padding-right:0;border-top:1px solid #b6c8d2;border-radius:0}\n.source{font-size:.96em;white-space:pre-line}.cue{color:#36546c;font-size:.95em}.options{font-size:.93em;line-height:1.22;color:#334e63}\n.split{display:grid;grid-template-columns:1fr 1fr;gap:.9em}.flag{display:inline-block;border:1.4px solid #465e70;width:.88em;height:.88em;vertical-align:baseline;margin-right:.45em;background:#fff}\n.ft{position:absolute;bottom:8mm;left:12mm;right:12mm;display:flex;justify-content:space-between;border-top:1px solid #a8bfc9;padding-top:7px;color:#48657a;font-size:13px}\n.ref{text-align:center;margin-top:.55em;break-inside:avoid}.ref svg{max-width:100%;width:100%;max-height:278px;height:auto;display:block;margin:0 auto}\n.alt .ref svg{max-height:235px}.compact .slab,.compact .stripe,.compact .box{padding-top:.34em;padding-bottom:.34em;margin-top:.38em}.compact h1{font-size:1.23em}.compact .ref svg{max-height:190px}\n.flow .pg{height:auto;min-height:0;margin:0;break-before:page;padding:12mm;font-size:22px!important}.flow .ft{position:static;margin-top:1em}.flow .ref svg{max-height:none}\n.big .pg{font-size:25px!important}.mono .pg *{color:#142936!important}.mono .slab{background:none}.mono .mark {background:#142936}.flow h1,.flow h2{break-after:avoid}.flow .box,.flow .slab,.flow .stripe{break-inside:auto}.flow .pg p{break-inside:avoid}\n@media print{body{background:white}.pg{margin:0}}\n"}</script><script>
-
+</dialog><script id="aaa-cfg" type="application/json">{"code":"HOSP_LAUNCH_S1_W02_L1","title":"Spot the route from risk to food","world":"Sleeper train · café car refit","subject":"Hospitality","pathway":"SUMMIT","slot":"Date: ____ · Next","lo":"I can mark presentation and hygiene risks in a scene and pair each fix with its reason.","sc":["I can match each risk I found to a fix and a reason.","I can tell a hygiene change from an appearance change."],"rule":"Mark the scene → Match each fix → Explain the protection","ruleActive":{"0":[0],"1":[0],"2":[0,1,2],"3":[0,1],"4":[1,2],"5":[0,1,2],"6":[1,2],"7":[2]},"stageTimes":[5,3,5,4,3,13,3,4],"idoSteps":[{"title":"Trace the contact","caption":"I find the detail I need.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 275\" role=\"img\" aria-label=\"Trace the contact\" font-family=\"Arial,sans-serif\"><title>Trace the contact<\/title><rect x=\"2\" y=\"2\" width=\"666\" height=\"38\" rx=\"5\" fill=\"#d5e6dd\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"16\" y=\"28\" font-size=\"20\" font-weight=\"700\" fill=\"#19333a\">Trace the contact<\/text><g transform=\"translate(12 46) scale(1)\"><g transform=\"translate(12.0 3) scale(0.88)\"><path d=\"M4 8h43l-4 36H10Z\" fill=\"#e0edf1\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M46 14q24 -2 12 18q-6 7 -14 2\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M2 51h53\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"7.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Tray and cup<\/text><g transform=\"translate(222.0 3) scale(0.88)\"><path d=\"M26 86l-7-17-12-16q-4-7 1-8l11 9-7-34q-1-6 4-7l10 28-4-34q0-6 5-5l7 37 1-35q2-5 6-1l2 35 6-29q4-4 7 0l-3 36 6-12q4-6 8-2l-7 29-8 20v16H28Z\" fill=\"#e5bea2\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"217.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Hand<\/text><g transform=\"translate(432.0 3) scale(0.88)\"><path d=\"M30 8l12 8 13-8 20 13 13 28-17 7-8-15v53H22V41l-8 15-14-9 12-26Z\" fill=\"#dfebe9\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 20q7 8 15 0l3 19 8 8 3 41H23l3-41 7-8Z\" fill=\"#9ab9ad\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"427.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Clean apron<\/text><\/g><rect x=\"6\" y=\"168\" width=\"645\" height=\"98\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/><text x=\"14\" y=\"189\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\">Training record<\/text><text x=\"14\" y=\"212\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">A worker coughs into a<\/text><text x=\"14\" y=\"232\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">hand while carrying an<\/text><text x=\"14\" y=\"252\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">empty tray.<\/text><\/svg>","rsteps":[0]},{"title":"Make a full wash","caption":"I use the detail to choose my next move.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 275\" role=\"img\" aria-label=\"Make a full wash\" font-family=\"Arial,sans-serif\"><title>Make a full wash<\/title><rect x=\"2\" y=\"2\" width=\"666\" height=\"38\" rx=\"5\" fill=\"#d5e6dd\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"16\" y=\"28\" font-size=\"20\" font-weight=\"700\" fill=\"#19333a\">Make a full wash<\/text><g transform=\"translate(12 46) scale(1)\"><g transform=\"translate(12.0 3) scale(0.88)\"><path d=\"M4 8h43l-4 36H10Z\" fill=\"#e0edf1\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M46 14q24 -2 12 18q-6 7 -14 2\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M2 51h53\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"7.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Tray and cup<\/text><g transform=\"translate(222.0 3) scale(0.88)\"><path d=\"M26 86l-7-17-12-16q-4-7 1-8l11 9-7-34q-1-6 4-7l10 28-4-34q0-6 5-5l7 37 1-35q2-5 6-1l2 35 6-29q4-4 7 0l-3 36 6-12q4-6 8-2l-7 29-8 20v16H28Z\" fill=\"#e5bea2\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"217.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Hand<\/text><g transform=\"translate(432.0 3) scale(0.88)\"><path d=\"M30 8l12 8 13-8 20 13 13 28-17 7-8-15v53H22V41l-8 15-14-9 12-26Z\" fill=\"#dfebe9\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 20q7 8 15 0l3 19 8 8 3 41H23l3-41 7-8Z\" fill=\"#9ab9ad\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"427.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Clean apron<\/text><\/g><rect x=\"6\" y=\"168\" width=\"645\" height=\"98\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/><text x=\"14\" y=\"189\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\">Training record<\/text><text x=\"14\" y=\"212\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">At the basin there is<\/text><text x=\"14\" y=\"232\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">soap, warm running water<\/text><text x=\"14\" y=\"252\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">and disposable towels.<\/text><\/svg>","rsteps":[1]},{"title":"Separate appearance from hygiene","caption":"I check what changed.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 275\" role=\"img\" aria-label=\"Appearance and hygiene\" font-family=\"Arial,sans-serif\"><title>Appearance and hygiene<\/title><rect x=\"2\" y=\"2\" width=\"666\" height=\"38\" rx=\"5\" fill=\"#d5e6dd\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"16\" y=\"28\" font-size=\"20\" font-weight=\"700\" fill=\"#19333a\">Appearance and hygiene<\/text><g transform=\"translate(12 46) scale(1)\"><g transform=\"translate(12.0 3) scale(0.88)\"><path d=\"M4 8h43l-4 36H10Z\" fill=\"#e0edf1\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M46 14q24 -2 12 18q-6 7 -14 2\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M2 51h53\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"7.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Tray and cup<\/text><g transform=\"translate(222.0 3) scale(0.88)\"><path d=\"M26 86l-7-17-12-16q-4-7 1-8l11 9-7-34q-1-6 4-7l10 28-4-34q0-6 5-5l7 37 1-35q2-5 6-1l2 35 6-29q4-4 7 0l-3 36 6-12q4-6 8-2l-7 29-8 20v16H28Z\" fill=\"#e5bea2\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"217.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Hand<\/text><g transform=\"translate(432.0 3) scale(0.88)\"><path d=\"M30 8l12 8 13-8 20 13 13 28-17 7-8-15v53H22V41l-8 15-14-9 12-26Z\" fill=\"#dfebe9\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 20q7 8 15 0l3 19 8 8 3 41H23l3-41 7-8Z\" fill=\"#9ab9ad\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"427.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Clean apron<\/text><\/g><rect x=\"6\" y=\"168\" width=\"645\" height=\"98\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/><text x=\"14\" y=\"189\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\">Training record<\/text><text x=\"14\" y=\"212\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">The worker puts on a<\/text><text x=\"14\" y=\"232\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">clean apron after drying<\/text><text x=\"14\" y=\"252\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">their hands.<\/text><\/svg>","rsteps":[2]},{"title":"Set a return condition","caption":"I check the result against the example.","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 275\" role=\"img\" aria-label=\"Set a return condition\" font-family=\"Arial,sans-serif\"><title>Set a return condition<\/title><rect x=\"2\" y=\"2\" width=\"666\" height=\"38\" rx=\"5\" fill=\"#d5e6dd\" stroke=\"#50656a\" stroke-width=\"2\"/><text x=\"16\" y=\"28\" font-size=\"20\" font-weight=\"700\" fill=\"#19333a\">Set a return condition<\/text><g transform=\"translate(12 46) scale(1)\"><g transform=\"translate(12.0 3) scale(0.88)\"><path d=\"M4 8h43l-4 36H10Z\" fill=\"#e0edf1\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M46 14q24 -2 12 18q-6 7 -14 2\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M2 51h53\" fill=\"none\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"7.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Tray and cup<\/text><g transform=\"translate(222.0 3) scale(0.88)\"><path d=\"M26 86l-7-17-12-16q-4-7 1-8l11 9-7-34q-1-6 4-7l10 28-4-34q0-6 5-5l7 37 1-35q2-5 6-1l2 35 6-29q4-4 7 0l-3 36 6-12q4-6 8-2l-7 29-8 20v16H28Z\" fill=\"#e5bea2\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"217.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Hand<\/text><g transform=\"translate(432.0 3) scale(0.88)\"><path d=\"M30 8l12 8 13-8 20 13 13 28-17 7-8-15v53H22V41l-8 15-14-9 12-26Z\" fill=\"#dfebe9\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 20q7 8 15 0l3 19 8 8 3 41H23l3-41 7-8Z\" fill=\"#9ab9ad\" stroke=\"#3f5b62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/g><text x=\"427.0\" y=\"109\" font-size=\"14\" font-weight=\"700\" fill=\"#19333a\">Clean apron<\/text><\/g><rect x=\"6\" y=\"168\" width=\"645\" height=\"98\" rx=\"5\" fill=\"#f9f7ee\" stroke=\"#50656a\"/><text x=\"14\" y=\"189\" fill=\"#19333a\" font-size=\"16\" font-weight=\"700\">Training record<\/text><text x=\"14\" y=\"212\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">The worker says they<\/text><text x=\"14\" y=\"232\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">have had diarrhoea and<\/text><text x=\"14\" y=\"252\" fill=\"#19333a\" font-size=\"16\" font-weight=\"400\">asks to start the shift.<\/text><\/svg>","rsteps":[2]}],"deskRef":{"words":[["hygiene","preventing contamination"],["risk","something that could cause harm"],["disposable","used once and discarded"],["presentation","how crew appear to guests"]],"sources":["Use the source beside the current task on your card. Keep the first attempt."],"analogy":"A worker coughs into a hand while carrying an empty tray."},"nextStep":{"feedback":[{"label":"First try","look":"You did ______ independently. Next, ______."},{"label":"After a prompt","look":"You used ______ to help with ______. Try the same step with the prompt covered."},{"label":"Respond","look":"Keep your first try. Respond in the same colour, on the same page, or usual mode."}]},"work":["Mark the scene","Match each fix","Explain the protection"]}</script><dialog id="minute" class="quiet-start" aria-labelledby="quietStart" style="border:0;padding:clamp(20px,5vw,48px);max-width:680px;width:91vw;box-sizing:border-box"><svg class="taskIcon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 13l3 3 5-6"></path></svg><div class="cue-meta">First minute · Arrival</div><h2 id="quietStart">Find your card</h2><p class="cue-task">Start in the Arrival box on your own.</p><button type="button" id="mqnext">Open board →</button></dialog>
+<script>
 (function(){
 'use strict';
 const CFG = JSON.parse(document.getElementById('aaa-cfg').textContent);
@@ -970,7 +842,7 @@ function go(idx){
   cur = Math.max(0, Math.min(screens.length - 1, idx));
   screens.forEach((s, i) => s.classList.toggle('on', i === cur));
   stageBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
-  const autoOpenLo = false;
+  const autoOpenLo = cur === 6;
   $('loDrawer').classList.toggle('open', autoOpenLo);
   $('loToggle').setAttribute('aria-expanded', String(autoOpenLo));
   syncRuleRail(cur);
@@ -1036,48 +908,6 @@ $('focusBtn').addEventListener('click', () => {
   $('focusBtn').classList.toggle('on', on);
 });
 
-// ---- DO NOW STEPPERS ----
-document.querySelectorAll('[data-donow]').forEach(box => {
-  const items = Array.from(box.querySelectorAll('ol li'));
-  const lbl = box.querySelector('.dn-step');
-  const btn = box.querySelector('.pnext');
-  let step = 0;
-  function upd(){
-    items.forEach((li, i) => {
-      li.classList.toggle('cur', i === step);
-      li.classList.toggle('dim', i > step);
-    });
-    lbl.textContent = 'Step ' + (step + 1) + ' of ' + items.length;
-    btn.textContent = step === items.length - 1 ? 'Restart ↺' : 'Next step ▸';
-  }
-  btn.addEventListener('click', () => { step = (step + 1) % items.length; upd(); });
-  box._reset = () => { step = 0; upd(); };
-});
-
-// ---- ARRIVAL INTERACTIONS ----
-$('coverCatchBtn').addEventListener('click', () => {
-  const cov = $('catchCard').classList.toggle('covered');
-  $('coverCatchBtn').textContent = cov ? 'Show reset again' : 'Cover & retry';
-});
-$('arrClueBtn').addEventListener('click', () => {
-  const on = $('arrQWrap').classList.toggle('show-clues');
-  $('arrClueBtn').classList.toggle('on', on);
-});
-$('arrPlusBtn').addEventListener('click', () => {
-  const on = $('arrPlusBox').classList.toggle('show');
-  $('arrPlusBtn').classList.toggle('on', on);
-});
-$('arrRevAll').addEventListener('click', () => {
-  const rows = Array.from($('arrQWrap').querySelectorAll('.qrow'));
-  const allShown = rows.every(r => r.classList.contains('shown'));
-  rows.forEach(r => {
-    r.classList.toggle('shown', !allShown);
-    const b = r.querySelector('.rbtn');
-    if (b) b.textContent = !allShown ? 'Hide' : 'Reveal';
-  });
-  $('arrRevAll').textContent = allShown ? 'Reveal all (4 min)' : 'Hide all';
-});
-
 // ---- REVEAL BUTTONS & WRITE-ON BOXES ----
 document.addEventListener('click', e => {
   const r = e.target.closest('.rbtn');
@@ -1107,39 +937,11 @@ document.addEventListener('click', e => {
   }
 });
 
-// ---- STARTER & CHECK NON-DESTRUCTIVE OPTIONS ----
-function wireOptGroup(containerId, compareBtnId, resetBtnId){
-  const wrap = $(containerId);
-  if (!wrap) return;
-  const opts = Array.from(wrap.querySelectorAll('.opt-btn'));
-  opts.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ok = btn.dataset.ok === '1';
-      btn.classList.toggle(ok ? 'picked-ok' : 'picked-no');
-      btn.classList.toggle('show-why');
-    });
-  });
-  if (compareBtnId && $(compareBtnId)){
-    $(compareBtnId).addEventListener('click', () => {
-      opts.forEach(btn => {
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'picked-ok' : 'picked-no', 'show-why');
-      });
-    });
-  }
-  if (resetBtnId && $(resetBtnId)){
-    $(resetBtnId).addEventListener('click', () => {
-      opts.forEach(btn => btn.classList.remove('picked-ok', 'picked-no', 'show-why'));
-    });
-  }
-}
-wireOptGroup('stOpts', 'stCompareBtn', 'stResetBtn');
-wireOptGroup('chkOpts', 'chkCompareBtn', null);
-
 // ---- I DO INTERACTIVE STEP SWITCHER ----
 let curIdo = 0;
 function selectIdo(idx){
   curIdo = idx;
+  $('idoRevStep').textContent=$('idoPanels').children[idx].querySelector('.wo.shown')?'Hide working':'Show working';
   document.querySelectorAll('#idoTabs .tab-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
   document.querySelectorAll('#idoPanels .ido-panel').forEach((p, i) => p.classList.toggle('on', i === idx));
   const step = CFG.idoSteps[idx];
@@ -1166,80 +968,11 @@ $('idoRevStep').addEventListener('click', () => {
   if (!panel) return;
   const wos = Array.from(panel.querySelectorAll('.wo'));
   const all = wos.every(w => w.classList.contains('shown'));
+  $('idoRevStep').textContent=all?'Show working':'Hide working';
   wos.forEach(w => w.classList.toggle('shown', !all));
 });
 
-// ---- WE DO 1 & WE DO 2 INTERACTIVE RESOLUTION ----
-const wdSolved = { wd1: new Set(), wd2: new Set() };
-document.addEventListener('click', e => {
-  const cb = e.target.closest('.wd-clue-btn');
-  if (cb){
-    const t = $(cb.dataset.target);
-    if (t){ const s = t.classList.toggle('show'); cb.classList.toggle('on', s); }
-    return;
-  }
-  const fx = e.target.closest('.wd-fix-btn');
-  if (fx){
-    const g = fx.dataset.wdg, i = Number(fx.dataset.wdi);
-    const it = CFG[g][i];
-    const out = $('fix-' + g + '-' + i);
-    if (out && it.fixed_line){
-      out.textContent = '✓ Repaired wording: ' + it.fixed_line;
-      out.classList.toggle('show');
-      if (window.__aaaOnFix) window.__aaaOnFix(g, i, it);
-    }
-    return;
-  }
-  const wb = e.target.closest('.wd-btn');
-  if (wb){
-    const g = wb.dataset.wdg, i = Number(wb.dataset.wdi), o = Number(wb.dataset.wdo);
-    const it = CFG[g][i];
-    const card = $('wdi-' + g + '-' + i);
-    const fb = $('fb-' + g + '-' + i);
-    card.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-    const ok = (o === it.ok_idx);
-    wb.classList.add(ok ? 'right' : 'wrong');
-    fb.className = 'wd-fb show ' + (ok ? 'ok' : 'no');
-    fb.textContent = ok ? ('✓ ' + it.why_ok) : ('Try again. ' + (it.clue || 'Look at the detail in the source.'));
-    if (ok){
-      card.classList.add('solved');
-      card.classList.remove('active');
-      const nxt = $('wdi-' + g + '-' + (i + 1));
-      if (nxt && !nxt.classList.contains('solved')) nxt.classList.add('active');
-      wdSolved[g].add(i);
-      const sc = $(g + 'Score');
-      if (sc) sc.textContent = wdSolved[g].size + ' / ' + CFG[g].length + ' resolved';
-      if (window.__aaaOnWeDoSolve) window.__aaaOnWeDoSolve(g, i, o, it);
-    }
-  }
-});
-if ($('wd1PenBtn')) $('wd1PenBtn').addEventListener('click', () => {
-  const on = $('wd1Pen').classList.toggle('show');
-  $('wd1PenBtn').classList.toggle('on', on);
-});
-$('parToggleBtn').addEventListener('click', () => {
-  const on = $('parallelBox').classList.toggle('show');
-  $('parToggleBtn').classList.toggle('on', on);
-});
-$('parRevBtn').addEventListener('click', () => {
-  const on = $('parAns').classList.toggle('show');
-  $('parRevBtn').textContent = on ? 'Hide parallel answer' : 'Reveal parallel check';
-});
-
-// ---- CHECK SCANS ----
-document.querySelectorAll('.chk-scan-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scan);
-    const sc = CFG.chkScans[idx];
-    document.querySelectorAll('.chk-scan-btn').forEach(x => x.classList.toggle('on', x === b));
-    if (sc){
-      $('chkScanNote').textContent = sc.note;
-      if (sc.svg) $('chkSvg').innerHTML = sc.svg;
-    }
-  });
-});
-
-// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD, TEACHER PLAYBOOK) ----
+// ---- SHARED MODAL ENGINE (DESK REF, ENLARGE, TYPE PAD) ----
 const modal = $('aaaModal'), mTitle = $('aaaModalTitle'), mBody = $('aaaModalBody');
 $('aaaModalClose').addEventListener('click', () => modal.close());
 function openModal(title, htmlStr){
@@ -1307,96 +1040,64 @@ $('typeBtn').addEventListener('click', () => {
   $('padClear').addEventListener('click', () => { typedDraft = ''; ta.value = ''; $('padMsg').textContent = 'Cleared.'; });
 });
 
-// ---- INTERACTIVE NEXT STEP & NEXT STEP PLUS STUDIO ----
-let nsSel = 0;
-function openNextStepStudio(mode){
-  const ns = CFG.nextStep;
-  function showMenu(){
-    let h = '<p style="margin:0 0 8px;">Match what you see or hear in the pupil’s first response to ONE next step — then edit on the same page and test on a fresh card.</p><div class="ns-picks">';
-    ns.feedback.forEach((f, i) => {
-      h += '<button class="ns-pick" data-nsi="' + i + '"><strong>' + (i+1) + ' · ' + hEsc(f.label) + '</strong><span><b>Notice:</b> ' + hEsc(f.look) + '</span></button>';
-    });
-    h += '</div><div class="ns-actions"><button class="next-btn" id="nsGoPlus">★+ Open Next Step Plus (One-Variable Test)</button></div>'
-      + '<p style="font-size:13px;color:var(--soft);margin-top:10px;">Record privately: independent / after cue / not yet observed.</p>';
-    openModal('Next Step Studio · Choose One Move', h);
-    mBody.querySelectorAll('[data-nsi]').forEach(b => b.addEventListener('click', () => { nsSel = Number(b.dataset.nsi); showMove(); }));
-    $('nsGoPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showMove(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block"><h3>Step 1 · Say this next step</h3><p style="margin:0;font-weight:750;">' + hEsc(f.next) + '</p></div>'
-      + '<p>Keep your first answer visible. Make ONE edit on the same page in your usual way.</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsTryFresh">Step 2 · Try Fresh Transfer Card →</button><button class="mini-btn" id="nsShowEdit">See example edit</button><button class="mini-btn" id="nsBackMenu">← Choose another step</button></div>'
-      + '<div class="ns-block ans" id="nsEditPane" hidden><h3>Example edit</h3><p style="margin:0;">' + hEsc(f.edit) + '</p></div>';
-    openModal('Improve Your First Decision · ' + f.label, h);
-    $('nsTryFresh').addEventListener('click', showFresh);
-    $('nsShowEdit').addEventListener('click', () => { const p = $('nsEditPane'); p.hidden = !p.hidden; $('nsShowEdit').textContent = p.hidden ? 'See example edit' : 'Cover example'; });
-    $('nsBackMenu').addEventListener('click', showMenu);
-  }
-  function showFresh(){
-    const f = ns.feedback[nsSel];
-    const h = '<div class="ns-block counter"><h3>Fresh Transfer Card (no earlier prompts)</h3><p style="margin:0;font-weight:750;">' + hEsc(f.fresh) + '</p></div>'
-      + '<p>Give your decision and the exact clue that supports it (write, point, sketch or explain quietly).</p>'
-      + '<div class="ns-actions"><button class="next-btn" id="nsCheckFresh">Check after pupil answers</button><button class="mini-btn" id="nsBackMove">← Back to edit</button><button class="mini-btn gold" id="nsToPlus">★+ Next Step Plus</button></div>'
-      + '<div class="ns-block ans" id="nsFreshAns" hidden><h3>Defensible response</h3><p style="margin:0;">' + hEsc(f.expected) + '</p></div>';
-    openModal('Fresh Transfer Check · Card ' + (nsSel + 1), h);
-    $('nsCheckFresh').addEventListener('click', () => { const p = $('nsFreshAns'); p.hidden = !p.hidden; $('nsCheckFresh').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-    $('nsBackMove').addEventListener('click', showMove);
-    $('nsToPlus').addEventListener('click', () => showPlus(false));
-  }
-  function showPlus(changed){
-    const pl = ns.plus;
-    let h = '<div class="ns-block"><h3>Version 1 · Starting facts</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.before) + '</p></div>';
-    if (!changed){
-      h += '<p>Decide your verdict for Version 1 first — and name the exact clue your verdict depends on.</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plFlip">Change ONE detail →</button><button class="mini-btn" id="plMenu">← Feedback menu</button></div>';
-      openModal('★+ Next Step Plus · One-Variable Test', h);
-      $('plFlip').addEventListener('click', () => showPlus(true));
-      $('plMenu').addEventListener('click', showMenu);
-    } else {
-      h += '<div class="ns-block counter"><h3>Version 2 · Exactly ONE detail changes</h3><p style="margin:0;font-weight:700;">' + hEsc(pl.after) + '</p></div>'
-        + (pl.svg_opt ? '<div class="stage-canvas" style="margin:8px 0;">' + pl.svg_opt + '</div>' : '')
-        + '<p style="font-weight:750;">' + hEsc(pl.question) + '</p>'
-        + '<div class="ns-actions"><button class="next-btn" id="plRev">Check after pupil answers</button><button class="mini-btn" id="plCover">← Cover the change</button><button class="mini-btn" id="plMenu">Feedback menu</button></div>'
-        + '<div class="ns-block ans" id="plAns" hidden><h3>Defensible comparison</h3><p style="margin:0;">' + hEsc(pl.expected) + '</p></div>';
-      openModal('★+ Next Step Plus · Compare Both Verdicts', h);
-      $('plRev').addEventListener('click', () => { const p = $('plAns'); p.hidden = !p.hidden; $('plRev').textContent = p.hidden ? 'Check after pupil answers' : 'Cover response'; });
-      $('plCover').addEventListener('click', () => showPlus(false));
-      $('plMenu').addEventListener('click', showMenu);
-    }
-  }
-  if (mode === 'plus') showPlus(false); else showMenu();
+document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.stage))));
+function setCase(btn) {
+  const root = btn.closest('.shared');
+  root.querySelectorAll('[data-source]').forEach(el=>{el.hidden=el.dataset.source!==btn.dataset.case});
+  root.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
 }
-document.querySelectorAll('[data-open-ns]').forEach(b => {
-  b.addEventListener('click', () => openNextStepStudio(b.dataset.openNs));
+document.querySelectorAll('[data-case]').forEach(btn=>btn.onclick=()=>setCase(btn));
+document.querySelectorAll('[data-pen]').forEach(btn=>btn.onclick=()=>{
+  const on=$(btn.dataset.pen).classList.toggle('show');
+  btn.setAttribute('aria-pressed',String(on));
 });
-$('nsTopBtn').addEventListener('click', () => openNextStepStudio('feedback'));
-
-// ---- FULL RESET (#clearAll) ----
-$('clearAll').addEventListener('click', () => {
-  ruleManual = false;
-  document.querySelectorAll('.shown').forEach(el => el.classList.remove('shown'));
-  document.querySelectorAll('.rbtn').forEach(b => { b.textContent = b.dataset.lab || 'Reveal'; });
-  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-ok', 'picked-no', 'show-why'));
-  ['stA','stB','stC','stP','vcA','vcB','vcP'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
-  typedDraft=""; if ($("padInput")) $("padInput").value="";
-  document.querySelectorAll('.wd-item').forEach((it, idx) => { it.classList.remove('solved', 'active'); });
-  ['wd1','wd2'].forEach(g => {
-    wdSolved[g].clear();
-    const first = $('wdi-' + g + '-0'); if (first) first.classList.add('active');
-    const sc = $(g + 'Score'); if (sc) sc.textContent = '0 / ' + CFG[g].length + ' resolved';
+document.querySelectorAll('[data-expand]').forEach(btn=>btn.onclick=()=>{
+  const el=btn.closest('.shared').querySelector('[data-source]:not([hidden])');
+  openModal('Shared example', '<div class="source-panel" style="overflow:auto;font-size:1.4rem">'+el.innerHTML+'</div>');
+});
+$('nsTopBtn').onclick=()=>{
+  const tasks=CFG.nextStep.feedback;
+  openModal('Next step', '<p>Pick one focus for feedback. Use the same piece of work.</p>'+tasks.map((f,i)=>'<button class="ns-pick" data-focus="'+i+'">'+hEsc(f.label)+'</button>').join('')+'<div id="feedbackMove"></div>');
+  mBody.querySelectorAll('[data-focus]').forEach(btn=>btn.onclick=()=>{
+    const move=tasks[Number(btn.dataset.focus)];
+    $('feedbackMove').innerHTML='<div class="ns-block"><strong>'+hEsc(move.label)+'</strong><p>'+hEsc(move.look)+'</p></div>';
   });
-  document.querySelectorAll('.wd-btn').forEach(b => b.classList.remove('right', 'wrong'));
-  document.querySelectorAll('.wd-fb,.wd-clue,.analogy-box,.pen-pad,.parallel-box,.mark-pts,.stretch-box,.ref-reply').forEach(x => x.classList.remove('show'));
-  $('arrQWrap').classList.remove('show-clues');
-  $('catchCard').classList.remove('covered'); $('coverCatchBtn').textContent = 'Cover & retry';
-  $('arrRevAll').textContent = 'Reveal all (4 min)';
-  for (let i = 0; i < 3; i++) syncSc(i, false);
-  document.querySelectorAll('[data-donow]').forEach(b => { if (b._reset) b._reset(); });
-  selectIdo(0);
-  if (window.__aaaOnReset) window.__aaaOnReset();
-  go(0);
+};
+$('clearAll').addEventListener('click',()=>{
+  ruleManual=false;
+  document.querySelectorAll('.shown').forEach(el=>el.classList.remove('shown'));
+  document.querySelectorAll('.pen-pad:not(#stagesOfWork .pen-pad),.analogy-box').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-case="0"]').forEach(setCase);
+  if($('padInput'))$('padInput').value='';
+  typedDraft='';
+  for(let i=0;i<3;i++)syncSc(i,false);
+  selectIdo(0);showWork(0);go(0);
 });
+$('mtools').onclick=()=>{
+  const off=$('mqbar').classList.toggle('mcollapsed');
+  $('mtools').setAttribute('aria-expanded',String(!off));
+  $('mtools').textContent=off?'Tools':'Hide tools';
+};
+$('mstart').onclick=()=>{go(0);$('minute').showModal()};
+$('mqnext').onclick=()=>$('minute').close();
+if(location.hash==='#first-minute')$('mstart').click();
+let workIndex=0;
+function showWork(n){
+  workIndex=Math.min(8,Math.max(0,n));
+  const part=Math.floor(workIndex/3),step=workIndex%3;
+  $('scr-solo').querySelector('h1').textContent='Step '+(part+1)+' · '+CFG.work[part];
+  $('scr-solo').querySelector('.cue-task').textContent=[
+    'Watch the first move. Keep the source in view.',
+    'Use step '+(part+1)+' on your card. Keep your first try.',
+    'Check your work against the source before moving on.'
+  ][step];
+  $('workPrev').disabled=workIndex===0;
+  $('workGo').textContent=['Try this step','Check this step',part===2?'Go to Check':'Next step'][step];
+}
+$('workPrev').onclick=()=>showWork(workIndex-1);
+$('workGo').onclick=()=>workIndex===8?go(6):showWork(workIndex+1);
+showWork(0);
 
 // ---- KEYBOARD SHORTCUTS ----
 document.addEventListener('keydown', e => {
@@ -1409,48 +1110,10 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f'){ $('focusBtn').click(); }
 });
 
-// Init
+
 selectIdo(0);go(0);
 })();
-
 </script><script>
-(function(){
-  function mark(group,index,done){
-    const stage=group==='wd1'?3:4;
-    const item=document.getElementById('stamp-'+stage+'-'+index);
-    if(item){item.textContent=done?'Checked':'Case '+(index+1);item.setAttribute('fill',done?'#24684c':'#48334e');}
-  }
-  window.__aaaOnWeDoSolve=function(group,index){mark(group,index,true);};
-  window.__aaaOnFix=function(group,index){mark(group,index,true);};
-  window.__aaaOnReset=function(){['wd1','wd2'].forEach(function(g){[0,1].forEach(function(i){mark(g,i,false);});});};
-})();
-
-window.addEventListener('beforeprint',function(){
-  const pack=document.getElementById('ldPrint'); if(!pack)return;
-  const marks={Supported:'◆',Independent:'▲',Aspire:'★'};
-  pack.querySelectorAll('.ld-foot span,.ld-topline,h1,.ld-lane b').forEach(function(el){
-    const t=el.textContent; let m;
-    if(el.classList.contains('ld-topline'))el.textContent='Hospitality · your hospitality book';
-    else if(t==='Made by Matt')el.textContent='';
-    else if(m=t.match(/^My task · (Supported|Independent|Aspire) route$/))el.textContent='My task '+marks[m[1]];
-    else if(m=t.match(/^(Pupil [0-9]+) · (Supported|Independent|Aspire)$/))el.textContent=m[1]+' '+marks[m[2]];
-    else if(t.startsWith('Your focus ('))el.textContent='Your focus';
-  });
-});</script><script>function fitSheets(root) {
- const stats=[];
- root.querySelectorAll(".pg").forEach(p=>{
-  const inner=p.querySelector(".core"),foot=p.querySelector(".ft");
-  function measure(n){p.style.fontSize=n+"px";return inner.getBoundingClientRect().bottom + 10 - foot.getBoundingClientRect().top;}
-  if(measure(15)>0)p.classList.add("compact");
-  let lo=10,hi=20;
-  for(let j=0;j<9;j++){let n=(hi+lo)/2;if(measure(n)>0)hi=n;else lo=n}
-  lo=Math.floor(lo*10)/10;
-  stats.push([lo,measure(lo),p.scrollWidth-p.clientWidth]);
- });
- return stats;
-}
-
-
 (function(){
 'use strict';
 var CFG; try { CFG = JSON.parse(document.getElementById('aaa-cfg').textContent); } catch (err) { return; }
@@ -1485,7 +1148,7 @@ function layout(follow){
     return;
   }
   Array.prototype.forEach.call(s.querySelectorAll('.tkaf-hide'), function(e){ e.classList.remove('tkaf-hide'); });
-  if (s.id==='scr-wedo2' && $('extraHinge').hidden) return; var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
+   var g = s.querySelector('.grid2'); if (!g || g.children.length < 2) return;
   var rc = cardIn(g.children[g.children.length - 1]), lc = cardIn(g.children[0]); if (!rc) return;
   var bar = fitBar(rc), svg = lc && lc.querySelector('.stage-canvas svg');
   if (svg) svg.style.maxHeight = '';
@@ -1601,88 +1264,5 @@ setInterval(pace, 15000);
 
 stageChanged();
 window.addEventListener('load', function(){ later(); });
-})();
-
-
-(function(){
-'use strict';
-const Q=x=>document.getElementById(x), all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
-const D=JSON.parse(Q('newData').textContent),e=D.e, cfg=JSON.parse(Q('aaa-cfg').textContent);
-function go(n){document.querySelectorAll('nav.stages button')[n].click()}
-function triple(cls,k){all('.'+cls).forEach((el,i)=>el.hidden=i!==k)}
-function togg(b,element){const on=element.hidden;element.hidden=!on;b.setAttribute('aria-expanded',String(on))}
-function attempt(){
- all('.wd-item').forEach(el=>{
- const group=el.querySelector('.wd-choices');if(!group)return;
- group.hidden=true;
- let b=el.querySelector('.letTry');
- if(!b){
-  b=document.createElement('button');b.className='mini-btn letTry';b.textContent='Compare options';b.type='button';group.before(b);
-  b.addEventListener('click',()=>{group.hidden=false;b.hidden=true});
- }
- b.hidden=false;
- });
-}
-attempt();
-const turn=(idx)=>{triple('hingeStep',idx);Q('hingeBack').disabled=idx===0;Q('hingeBack').dataset.step=idx;Q('hingeNext').textContent=['Check the first idea','Change one detail','Check the new case','Go to my task →'][idx];
- Q('hingeNum').textContent=['Predict','Compare','Try again','Check'][idx]+'   /   '+(idx+1)+' of 4';
-};
-Q('hingeBack').onclick=()=>turn(Math.max(0,Number(Q('hingeBack').dataset.step)-1));
-Q('hingeNext').onclick=()=>{let i=Number(Q('hingeBack').dataset.step);if(i===3)go(5);else turn(i+1)};
-Q('againHinge').onclick=()=>turn(0);
-Q('useMore').onclick=function(){togg(this,Q('extraHinge'));this.textContent=Q('extraHinge').hidden?'More practice':'Hide extra practice';};
-function step(i){
- triple('mainStep',i);
- all('[data-pstep]').forEach(b=>b.setAttribute('aria-pressed', String(i===Number(b.dataset.pstep))));
- Q('taskNext').dataset.step=i;Q('taskNext').textContent=i===2?'Check my work →':'Next step →';
-}
-all('[data-pstep]').forEach(b=>b.onclick=()=>step(+b.dataset.pstep));
-Q('taskNext').onclick=()=>{let i=Number(Q('taskNext').dataset.step);if(i===2)go(6);else step(i+1)};
-function showB(){Q('partB').hidden=false;Q('showB').hidden=true;Q('respond').hidden=false;}
-Q('showB').onclick=showB;
-Q('respond').onclick=()=>{Q('reply').hidden=false;Q('respond').hidden=true;Q('reply').scrollIntoView({block:'nearest'})};
-Q('restartExit').onclick=restart;
-function restart(){Q('partB').hidden=true;Q('showB').hidden=false;Q('respond').hidden=true;Q('reply').hidden=true;}
-all('.privateTick').forEach(x=>x.onchange=()=>all('.privateTick').filter(y=>x.dataset.tick===y.dataset.tick).forEach(y=>y.checked=x.checked));
-const priv=Q('privateTools'),area=Q('privContent');
-function esc(s){let d=document.createElement('div');d.textContent=s;return d.innerHTML}
-function openTools(mode){
- if(!priv.open)priv.showModal();
- area.innerHTML='<h2>Staff preparation</h2><p>Pause the projection or use a private display before opening this panel.</p><button class="newbtn primary" id="continuePrivate">Continue privately</button>';
- Q('continuePrivate').onclick=()=>mode==='print'?printConfig():guide();
-}
-function guide(){
- area.innerHTML='<h2>'+esc(cfg.title)+'</h2><p>Use the current plan and a private first response. Allocate one card and tick one valid response format. Keep the outcome the same.</p><p>● Core · model and frame &nbsp; ■ Extend · a cue &nbsp; ✚ Challenge · independent first try. The green hexagon links a short model and practice back to the task.</p><p><strong>On a missed check</strong> '+esc(e.cue)+'</p><p><strong>Look for</strong> '+esc(e.proof)+'</p><p>'+esc(e.warning||'')+'</p><p>'+esc(D.sensitive)+'</p><h3>Weekly plan · adapt before using</h3><textarea id="planCopy" readonly></textarea><p>Use the two-page staff sheet for the answers, recording space and next check. Do not project the record.</p><button type="button" id="markPlan" class="newbtn primary">Select plan text</button>';
- Q('planCopy').value=D.plan;
- Q('markPlan').onclick=()=>{Q('planCopy').select();Q('planCopy').focus()};
-}
-function printConfig(){
- area.innerHTML='<h2>Print one assigned card</h2><label>Card <select id="copyRoute"><option value="">Select a marker</option><option value="0">● Blue circle · Core / Supported</option><option value="1">■ Orange square · Extend / Guided</option><option value="2">✚ Purple plus · Challenge / Independent</option><option value="3">⬡ Green hexagon · Short sequence</option></select></label><label>Paper <select id="paperTone"><option value="#fff">White</option><option value="#e8f4fe">Blue</option><option value="#ffeef3">Pink</option><option value="#fff6d9">Cream</option><option value="#edf6eb">Sage</option></select></label><label><input type="checkbox" id="lgPrint"> Larger print · may use extra pages</label><label><input type="checkbox" id="simplePrint"> High contrast</label><label><input type="checkbox" id="showSteps"> Add a visual reminder strip</label><label><input type="checkbox" id="litePrint"> Extra time or fewer questions · one recall and the lead-in</label><p>All three steps and both Exit prompts stay. Cover the Exit until needed. For a standard pair print double-sided, long edge. Enable background graphics for tints.</p><p role="status" id="pMsg"></p><button id="printView" class="newbtn primary">Preview</button>';
- const choose=Q('copyRoute'), msg=Q('pMsg');
- Q('printView').onclick=()=>{
- if(choose.value===''){msg.textContent='Assign a marker first.';return}
- const route=+choose.value, big=Q('lgPrint').checked, simple=Q('simplePrint').checked, few=Q('litePrint').checked, steps=Q('showSteps').checked, paper=Q('paperTone').value;
- let tpl=document.createElement('template');
- tpl.innerHTML=route===3?D.pages[6]:D.pages.slice(route*2,route*2+2).join('');
- if(few&&route<3){let rows=tpl.content.querySelectorAll('.slab p');const first=tpl.content.querySelector('.slab');if(first)all('p',first).slice(1,-1).forEach(p=>p.remove())}
- if(steps)all('.core',tpl.content).forEach(el=>el.querySelector('.lead').insertAdjacentHTML('afterend','<p class="cue">① Look　 →　 ② Try　 →　 ③ Check</p>'));
- area.innerHTML='<div><button class="newbtn" id="backPrint">Settings</button><button class="newbtn primary" id="paperGo">Print this card</button></div><iframe title="Pupil card preview" class="previewSurface" id="cardView"></iframe>';
- Q('backPrint').onclick=printConfig;
- const frame=Q('cardView');Q('paperGo').disabled=true;
- frame.onload=()=>{if(!frame.isConnected||!frame.contentDocument||!frame.contentDocument.querySelector('.pg'))return;if(!big)fitSheets(frame.contentDocument);Q('paperGo').disabled=false;};
- frame.srcdoc='<!doctype html><html lang="en-GB"><meta charset="utf-8"><title>My card</title><style>'+D.css+'</style><body style="--paper:'+paper+'" class="'+(big?'big flow ':'')+(simple?'mono':'')+'">'+tpl.innerHTML+'</body></html>';
- Q('paperGo').onclick=()=>frame.contentWindow.print();
- };
-}
-Q('packsTopBtn').onclick=()=>openTools('print');
-Q('playbookBtn').onclick=()=>openTools('guide');
-Q('closePriv').onclick=()=>priv.close();priv.addEventListener('close',()=>{if(!priv.open)area.textContent=''});
-function reset(){
- restart();step(0);turn(0);attempt();
- all('.privateTick').forEach(x=>x.checked=false);all('.newunit details').forEach(x=>x.open=false);
- Q('extraHinge').hidden=true;Q('useMore').textContent='More practice';
- if(Q('tkaPaceOff'))Q('tkaPaceOff').click();
-}
-Q('clearAll').addEventListener('click',reset);reset();
 })();
 </script></body></html>

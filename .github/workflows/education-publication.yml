@@ -234,7 +234,12 @@ jobs:
           # published-completion-verify.yml, domain-split-verify.yml) and WITH the Apps pin below, per L31: the Lessons pin 1611f8f4 -> e6fdd516d940db060bfadd7ce611fa3f3b201e8e, the merge of
           # Lessons #958 on Lessons main (a publisher pin move only; no published Lessons path moved), so this move changes no admission row.
           # Derived with git rev-parse on the Lessons checkout, never typed.
-          ref: ${{ github.repository == 'MattRoper1977/Lessons' && github.sha || 'e6fdd516d940db060bfadd7ce611fa3f3b201e8e' }}
+          # Lessons 18b9e996 keeps the verified Apps b7f1a86d pair and upgrades
+          # My Tools to v4.0 (250-entry hot sync journal with IndexedDB vault
+          # and v4.0 desk receipt bar). All three Lessons pins advance together.
+          # Lessons #1154 at 1066cd1e includes the five reviewed Community Projects titles,
+          # My Tools, and corrected exports. The three Lessons references stay together.
+          ref: ${{ github.repository == 'MattRoper1977/Lessons' && github.sha || '3039bd34f9675b5ea19684cfed4891f5db17b5b4' }}
           path: .sources/Lessons
           persist-credentials: false
       - uses: actions/checkout@v4

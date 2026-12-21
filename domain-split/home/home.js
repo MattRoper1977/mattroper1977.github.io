@@ -6,6 +6,22 @@
   'use strict';
 
   function init() {
+    // Keep search in Resources and point to the same control as the header.
+    var actions = document.querySelector('.home-masthead-actions');
+    if (actions && !document.getElementById('home-lesson-search')) {
+      var choices = document.createElement('div');
+      choices.className = 'home-lesson-lookup';
+      var search = document.createElement('a');
+      search.id = 'home-lesson-search';
+      search.href = '/resources/#rxSearch';
+      search.textContent = 'Find a lesson or pack';
+      var spring = document.createElement('a');
+      spring.href = '/spring-1/';
+      spring.textContent = 'Spring 1 boards';
+      choices.append(search, spring);
+      actions.before(choices);
+    }
+
     var sw = document.querySelector('[data-pathway-switch]');
     if (!sw) return;
 
