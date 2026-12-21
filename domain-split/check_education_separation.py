@@ -639,6 +639,12 @@ COMPANION_PAIR = {
     CLASS_ROOT + 'My_tools.html': 'ab9af323953c5308585c4d8179745d8a79f232e8c4610b6a94fc1c731f03617d',
     CLASS_ROOT + 'my_tools_sw.js': '21aad8d700efbd1e7638b9f4bf81ee284318fc38d788d0149fb20aa90ca44e1e',
 }
+# Lessons 3039bd34 changes setup export only. Both exact pages require all twelve other files.
+SETUP_PAGE_SHA = '12ea7ebf746806b255f4443ed4f44d0dbeabbda5d09f56d772e3d02b91dbaaad'
+def companion_pair_for(page_digest):
+    route = CLASS_ROOT + 'My_tools.html'
+    return {**COMPANION_PAIR, route: SETUP_PAGE_SHA} if page_digest == SETUP_PAGE_SHA else COMPANION_PAIR
+
 COMPANION_PAGES = {
     # Frozen on 21 Dec 2026 against the live HTML responses. Keep this independent of the worker.
     CLASS_ROOT + 'Award_tracker.html': '3852b151221335b992bb5a17f6d04c8bb0d385e32566a69b8650cb7d7dc2e705',
@@ -657,16 +663,18 @@ COMPANION_PAGES = {
 
 def companion_mismatches(found):
     # Seeing either reviewed half requires both halves and all eleven siblings.
-    if not any(found.get(route) == value for route, value in COMPANION_PAIR.items()):
+    pair = companion_pair_for(found.get(CLASS_ROOT + 'My_tools.html'))
+    if not any(found.get(route) == value for route, value in pair.items()):
         return []
-    return [route for route, value in {**COMPANION_PAIR, **COMPANION_PAGES}.items()
+    return [route for route, value in {**pair, **COMPANION_PAGES}.items()
             if found.get(route) != value]
 
 
 def offline_cache_unreviewed(route,data,worker=None,page=None):
     """True when these bytes at this route register a service worker or open a cache outside the reviewed exception."""
     if worker is None and page is None and route in COMPANION_PAIR:
-        if sha256(data).hexdigest() == COMPANION_PAIR[route]:
+        digest = sha256(data).hexdigest()
+        if digest == companion_pair_for(digest)[route]:
             return False
     worker=REVIEWED_OFFLINE_WORKER if worker is None else worker; page=REVIEWED_OFFLINE_PAGE if page is None else page
     text=data.decode('utf-8',errors='replace')
@@ -871,6 +879,13 @@ def self_test():
     passed = (set(COMPANION_PAIR) == set(REVIEWED_OFFLINE_WORKER) | set(REVIEWED_OFFLINE_PAGE)
               and len(complete) == 13 and len(set(complete.values())) == 13
               and not companion_mismatches(complete) and not companion_mismatches(REVIEWED_OFFLINE_WORKER))
+    updated = {**complete, CLASS_ROOT + 'My_tools.html': SETUP_PAGE_SHA}
+    passed = passed and not companion_mismatches(updated) and len(set(updated.values())) == 13 and updated != complete
+    for route in updated:
+        missing = updated.copy()
+        del missing[route]
+        passed = (passed and companion_mismatches(missing) == [route]
+                  and companion_mismatches({**updated, route: '0' * 64}) == [route])
     for route in complete:
         missing = complete.copy()
         del missing[route]
