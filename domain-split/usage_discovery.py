@@ -107,7 +107,10 @@ def registry(output, lessons, site_source, play_only=False):
         # each new shared measurement ID without importing device-local totals.
         search=read(site_source/'data/mbm-search-index.json')
         for row in search['entries']:
-            if row.get('category')=='lesson': add('education',row['route'],row['title'],'lesson_open',row.get('id',''))
+            # The Spring 1 boards joined the page search on 21 Dec 2026 for finding only; whether they
+            # are measured as lessons is a separate decision, so their registry rows stay as they were.
+            if row.get('category')=='lesson' and not re.fullmatch(r'/spring-1/[A-Z0-9_]+/',row['route']):
+                add('education',row['route'],row['title'],'lesson_open',row.get('id',''))
         for row in read(lessons/'resources.json'):
             if row.get('type')=='lesson':
                 add('education','/Lessons/'+row['file'],row['title'],'lesson_open',row.get('id',''))
