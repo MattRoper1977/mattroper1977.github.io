@@ -1,0 +1,24 @@
+name: Review both homepages in disposable profiles
+on:
+  push:
+    branches: [review/screen-tests-20261221]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            domain-split/home/home.js
+            domain-split/home/home.css
+            domain-split/play/play.js
+            domain-split/play/play.css
+            domain-split/review-mobile.cjs
+          sparse-checkout-cone-mode: false
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.54.2
+      - run: npx playwright install --with-deps chromium
+      - run: node domain-split/review-mobile.cjs

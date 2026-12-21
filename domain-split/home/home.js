@@ -6,6 +6,35 @@
   'use strict';
 
   function init() {
+    // Use the same catalogue as Resources. Nothing is stored on shared devices.
+    var actions = document.querySelector('.home-masthead-actions');
+    if (actions && !document.getElementById('home-lesson-search')) {
+      var form = document.createElement('form');
+      form.className = 'home-lesson-lookup';
+      form.action = '/resources/';
+      form.method = 'get';
+      form.setAttribute('role', 'search');
+      form.setAttribute('aria-label', 'Classroom resources');
+      var label = document.createElement('label');
+      label.htmlFor = 'home-lesson-search';
+      label.textContent = 'Find a lesson or pack';
+      var field = document.createElement('input');
+      field.id = label.htmlFor;
+      field.type = 'search';
+      field.name = 'q';
+      field.maxLength = 200;
+      field.autocomplete = 'off';
+      field.placeholder = 'Title or subject';
+      var submit = document.createElement('button');
+      submit.type = 'submit';
+      submit.textContent = 'Search';
+      var spring = document.createElement('a');
+      spring.href = '/spring-1/';
+      spring.textContent = 'Spring 1 boards';
+      form.append(label, spring, field, submit);
+      actions.before(form);
+    }
+
     var sw = document.querySelector('[data-pathway-switch]');
     if (!sw) return;
 

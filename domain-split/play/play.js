@@ -222,9 +222,44 @@
   }
 
   /* ---- Play again: up to three recent launches, then Saved ---- */
+  // Jump to the existing shelves. No new history, storage or duplicate game links.
+  const shelfNav = document.createElement('nav');
+  shelfNav.className = 'shelf-links';
+  shelfNav.setAttribute('aria-label', 'Your games on this device');
+  shelfNav.hidden = true;
+  function shelfLink(target, heading) {
+    const link = document.createElement('a');
+    link.href = '#' + target;
+    link.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
+      const section = $(target);
+      if (!section || section.hidden) return;
+      e.preventDefault();
+      const title = $(heading);
+      title.tabIndex = -1;
+      title.focus({preventScroll:true});
+      section.scrollIntoView({block:'start'});
+    });
+    shelfNav.append(link);
+    return link;
+  }
+  const againLink = shelfLink('again-section', 'again-heading');
+  const savedLink = shelfLink('saved-block', 'saved-heading');
+  $('trust-strip').after(shelfNav);
+
   function renderAgain() {
     const rec = recent.map(id => byId.get(id)).filter(g => g && g.group === 'games').slice(0, 3), fav = favourites.map(id => byId.get(id)).filter(g => g && g.group === 'games');
     $('again-section').hidden = !rec.length && !fav.length;
+    shelfNav.hidden = $('again-section').hidden;
+    againLink.hidden = !rec.length;
+    savedLink.hidden = !fav.length;
+    if (rec.length) {
+      againLink.textContent = 'Play again';
+      const last = document.createElement('span');
+      last.textContent = title(rec[0]);
+      againLink.append(last);
+    }
+    if (fav.length) savedLink.textContent = 'Saved (' + fav.length + ')';
     $('recent-block').hidden = !rec.length; $('clear-again-btn').hidden = !rec.length; paint($('recent-grid'), rec.map(g => cardHTML(g, 'sm')).join(''));
     $('saved-block').hidden = !fav.length; paint($('saved-grid'), fav.map(g => cardHTML(g, 'sm')).join(''));
   }
