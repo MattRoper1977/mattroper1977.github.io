@@ -30,7 +30,6 @@ const cases=[
   ['/stats/on-this-device/','device statistics','.sx-card'],['/asdan/','ASDAN','.card'],['/uas/','UAS','.card'],
   ['/commission/','commission','.subject-card'],['/Lessons/Science/','science catalogue','.card'],
   ['/Lessons/Humanities/','humanities catalogue','.card'],
-  ['/Lessons/Humanities/David_Cover_Autumn1_W3-W7/','humanities packs','.lesson-card'],
   ['/Lessons/Science/Teaching_Packs/','science packs','.lesson'],
   ['/Lessons/subject.html','subject chooser','#chooser a'],
 ];

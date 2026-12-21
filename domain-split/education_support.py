@@ -21,7 +21,6 @@ SITE_ADULT = {
     '/uas/app.html', '/evidence-binder/moderator-pro/',
 }
 LESSON_ADULT = {
-    '/Lessons/Humanities/David_Cover_Autumn1_W3-W7/',
     '/Lessons/Science/Teaching_Packs/',
 }
 # HC3 §8. The Lessons index and the Science / Humanities hubs are where a pupil

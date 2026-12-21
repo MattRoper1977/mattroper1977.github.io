@@ -76,7 +76,7 @@ def collections():
             '<a href="/asdan/">Course credits register</a>.</p></article>'
             '<article class="collection-card"><h3>Worksheets, packs &amp; downloads</h3>'
             '<p>Open a subject collection for its existing teaching sheets and downloads.</p>'
-            '<a href="/Lessons/Humanities/David_Cover_Autumn1_W3-W7/index.html">Humanities &amp; RE teaching packs</a>'
+            '<a href="/Lessons/Humanities/Teaching_Packs/index.html">Humanities &amp; RE teaching packs</a>'
             '<a href="/Lessons/Science/index.html">Science resources &amp; packs</a>'
             '<a href="/resources/?q=worksheet">Find worksheets</a>'
             '<a href="/resources/?type=Support">Browse support packs</a>'

@@ -309,8 +309,7 @@ def refresh(output, site_source):
     # Auth controls remain server-side. These mixed teaching catalogues are not
     # declared adult surfaces, so they take the privacy-only drawer, as the
     # subject pages do: undeclared = privacy-only.
-    for relative in ['Science/index.html','Humanities/index.html',
-                     'Humanities/David_Cover_Autumn1_W3-W7/index.html']:
+    for relative in ['Science/index.html','Humanities/index.html']:
         pages.append((output/'education-lessons'/relative,'/Lessons/'+relative.removesuffix('index.html'),False))
     inserted = {'/asdan/','/uas/'}
     pages += [(site/route.strip('/')/'index.html',route,route.strip('/')+'/index.html' in adult_pages) for route in sorted(inserted)]

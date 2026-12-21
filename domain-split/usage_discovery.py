@@ -21,7 +21,9 @@ EDUCATION_HOSTS = {'madebymatt.uk', 'www.madebymatt.uk', 'mattroper1977.github.i
 PLAY_HOSTS = {'madebymatt-play.uk', 'www.madebymatt-play.uk'}
 # Confirmed complete teaching packs. A poster bundle or a generic ZIP is a
 # resource, not automatically a lesson pack. Extend this reviewed set explicitly.
-LESSON_PACK_ROUTES = {'/Lessons/Humanities/David_Cover_Autumn1_W3-W7/David_'+pathway+'_Humanities_RE_Pack.zip' for pathway in ['BUILD','GROW','LAUNCH']}
+# RULING 21 Dec 2026 (option C): the Humanities cover pack, the first reviewed set, left the site.
+# The three complete Humanities pathway packs for the same weeks take its place.
+LESSON_PACK_ROUTES = {'/Lessons/Humanities/Teaching_Packs/'+pathway+'/downloads/'+pathway+'_Humanities_Autumn1_W3-W7_Complete_Pack.zip' for pathway in ['BUILD','GROW','LAUNCH']}
 
 
 def read(path):
@@ -119,16 +121,6 @@ def registry(output, lessons, site_source, play_only=False):
                 for row in read(shelf).get('lessons',[]):
                     if row.get('resourceType','lesson')=='lesson':
                         add('education','/Lessons/'+row['path'],row['title'],'lesson_open',row.get('id',''))
-        # David's completed cover sequence is catalogued at hub level. Its
-        # authored lesson-card links are the authority for these 25 lessons.
-        david=lessons/'Humanities/David_Cover_Autumn1_W3-W7/index.html'
-        if david.is_file():
-            parser=Links();parser.feed(david.read_text())
-            for link in parser.rows:
-                child=link['href']
-                if re.fullmatch(r'(?:BH|BR|GH|GR|LH)_W[3-7]\.html',child):
-                    add('education','/Lessons/Humanities/David_Cover_Autumn1_W3-W7/'+child,
-                        link['title'] or link['text'],'lesson_open')
         # Primary is its own classification; only the real sequence lessons,
         # never a year/unit hub or a scheme, count as lesson destinations.
         primary=output/'education-lessons/primary/catalogue.json'

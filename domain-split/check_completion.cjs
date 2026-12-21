@@ -123,12 +123,13 @@ fs.mkdirSync(output, { recursive: true });
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Commission page overflow');
         await page.locator('#custom-resources').screenshot({path: path.join(output, `requests-${width}-${theme}.png`)});
       }
-      // The cover teaching packs stay reachable within two taps of /: the Resources
-      // place on the homepage, then the pack link on /resources/ (a unit card after B4).
+      // RULING 21 Dec 2026 (site re-check, option C): the Humanities cover pack left the site with
+      // no redirects. /resources/ still lists the Humanities teaching packs and links no cover pack.
       assert.equal((await page.goto(origin + '/resources/')).status(), 200);
-      const cover = page.locator('a[href*="David_Cover_Autumn1_W3-W7"]').first();
-      await cover.waitFor();
-      assert((await page.request.get(new URL(await cover.getAttribute('href'), page.url()).href)).ok(), 'Cover teaching packs destination resolves');
+      const humanitiesPack = page.locator('a[href*="Humanities/Teaching_Packs/index.html"]').first();
+      await humanitiesPack.waitFor();
+      assert((await page.request.get(new URL(await humanitiesPack.getAttribute('href'), page.url()).href)).ok(), 'Humanities teaching packs destination resolves');
+      assert.equal(await page.locator('a[href*="_Cover_Autumn1_W3-W7"]').count(), 0, 'The retired cover pack is linked again');
       assert.equal((await page.goto(origin + '/for/pupils/')).status(), 200);
       assert.equal(await page.locator('[data-mbm-support-footer],a[href*="ko-fi.com"]').count(), 0);
       assert.equal((await page.goto(origin + '/Lessons/Science/Build/SCI_B_W3_Backbones.html')).status(), 200);
