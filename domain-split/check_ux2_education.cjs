@@ -76,6 +76,8 @@
 //                           no longer follows the calendar → Term dates from the calendar
 //   home-finder-loose-week  lets "week 3" match any lesson with a 3 in its details → Lesson finder
 //   home-finder-all-or-none hides the whole finder when one hub tile is unreadable → Lesson finder
+//   spring-hub-hidden       hides the Spring 1 list from search engines → Spring 1 boards are findable and joined up
+//   spring-board-no-next    takes the next-lesson link off one board → the same
 //   home-links-my-tools     puts the owner's class tool back in the finder's shortcuts → My tools is not linked
 //   drop-pupil-spring-card  points the pupils' Spring 1 card away from /spring-1/ → Pupils' route to Spring 1
 //
@@ -172,6 +174,9 @@ const MUTATIONS = {
   // Ruling 21 Dec (22:10): the finder's week words and its one-bad-tile behaviour.
   'home-finder-loose-week': { target: 'Lesson finder', route: '/assets/home.js', contentType: 'text/javascript; charset=utf-8', apply: js => js.replace('(!asked || b.week===asked[1]) &&', '').replace("const q = asked ? typed.replace(asked[0],' ').replace(/ +/g,' ').trim() : typed;", 'const q = typed;') },
   'home-finder-all-or-none': { target: 'Lesson finder', route: '/assets/home.js', contentType: 'text/javascript; charset=utf-8', apply: js => js.replace("'/index.html') continue;", "'/index.html') return;") },
+  // Owner, 21 Dec 23:04: a board that hides from search, or loses its next lesson, must red.
+  'spring-hub-hidden': { target: 'Spring 1 boards are findable and joined up', route: '/spring-1/', apply: html => html.replace('content="index, follow"', 'content="noindex, nofollow"') },
+  'spring-board-no-next': { target: 'Spring 1 boards are findable and joined up', route: '/spring-1/SCI_BUILD_S1_W02/', apply: html => html.replace('lesson-link noprint next', 'noprint') },
   // Owner, 21 Dec 22:41: My tools is for him only, so no public page links it.
   'home-links-my-tools': { target: 'My tools is not linked', route: '/assets/home.js', contentType: 'text/javascript; charset=utf-8', apply: js => js.replace('<a href="/resources/#rxSearch">Print packs</a>', '<a href="/resources/#rxSearch">Print packs</a><a href="/Lessons/kits/class_tools/My_tools.html">My Tools</a>') },
   // Ruling 21 Dec (evening (3)): the pupils' static Spring 1 card stops linking the boards.
@@ -186,6 +191,24 @@ async function plant(context, mutation) {
     const mutated = mutation.apply(html); assert.notEqual(mutated, html, 'The planted mutation must change the served page');
     await route.fulfill({ response, body: mutated, headers: { ...response.headers(), 'content-type': mutation.contentType || 'text/html; charset=utf-8' } });
   });
+}
+
+// The published board table, read as data. One parser for every case that needs it.
+function springRows() {
+  const table = fs.readFileSync(path.join(siteRoot, 'spring-1/subject-boards.js'), 'utf8');
+  const marker = 'const boards = ';
+  assert.equal(table.split(marker).length, 2, 'MEASUREMENT INVALID: one Spring 1 board table');
+  // The literal ends at its matching bracket (the table is followed by .map), so scan for it.
+  const rest = table.split(marker)[1];
+  let depth = 0, inString = false, end = -1;
+  for (let i = 0; i < rest.length && end < 0; i++) {
+    const c = rest[i];
+    if (inString) { if (c === '\\') i++; else if (c === '"') inString = false; }
+    else if (c === '"') inString = true;
+    else if (c === '[') depth++;
+    else if (c === ']' && --depth === 0) end = i + 1;
+  }
+  return JSON.parse(rest.slice(0, end));
 }
 
 // ---------- the suite ----------
@@ -740,20 +763,7 @@ async function suite(browser, mutation, cases = report.cases) {
   // labelled list, from the Quick find rows. The board and title are read from the committed table
   // (spring-1/subject-boards.js), never typed here. Empty and nonsense queries show no list.
   await check('Spring 1 boards beside the hub search', async () => {
-    const table = fs.readFileSync(path.join(siteRoot, 'spring-1/subject-boards.js'), 'utf8');
-    const marker = 'const boards = ';
-    assert.equal(table.split(marker).length, 2, 'MEASUREMENT INVALID: one Spring 1 board table');
-    // The literal ends at its matching bracket (the table is followed by .map), so scan for it.
-    const rest = table.split(marker)[1];
-    let depth = 0, inString = false, end = -1;
-    for (let i = 0; i < rest.length && end < 0; i++) {
-      const c = rest[i];
-      if (inString) { if (c === '\\') i++; else if (c === '"') inString = false; }
-      else if (c === '"') inString = true;
-      else if (c === '[') depth++;
-      else if (c === ']' && --depth === 0) end = i + 1;
-    }
-    const rows = JSON.parse(rest.slice(0, end));
+    const rows = springRows();
     assert(rows.length > 0 && Array.isArray(rows[0]), 'MEASUREMENT INVALID: the Spring 1 table has rows');
     const [code, , , , , title] = rows[0];
     const route = '/spring-1/' + code + '/';
@@ -894,6 +904,49 @@ async function suite(browser, mutation, cases = report.cases) {
       assert.equal(await count(''), tiles.length - 1, 'One unreadable tile leaves the rest');
       return { boards: tiles.length };
     } finally { await finder.close(); }
+  });
+
+  // Owner, 21 Dec 23:04: the 174 boards can be found, and each one leads to the lesson before and after it.
+  // The order comes from the board table (spring-1/subject-boards.js), never typed here.
+  await check('Spring 1 boards are findable and joined up', async () => {
+    const rows = springRows();
+    const units = new Map();
+    for (const row of rows) {
+      const [, unit, week, part] = /^([A-Z_]+)_S1_W0(\d)(?:_[PL](\d))?$/.exec(row[0]);
+      if (!units.has(unit)) units.set(unit, []);
+      units.get(unit).push({ code: row[0], order: week * 10 + Number(part || 1) });
+    }
+    const want = {};
+    for (const line of units.values()) {
+      line.sort((a, b) => a.order - b.order);
+      line.forEach((b, i) => { want[b.code] = [line[i - 1], line[i + 1]].map(x => x ? '../' + x.code + '/index.html' : null); });
+    }
+    const joined = await context.newPage(); joined.setDefaultTimeout(20000);
+    try {
+      await joined.goto(origin + '/for/pupils/');
+      const faults = await joined.evaluate(async ({ want, site }) => {
+        const read = async route => new DOMParser().parseFromString(await (await fetch(route)).text(), 'text/html');
+        const found = (doc, route) => [
+          !/noindex/i.test(doc.querySelector('meta[name=robots]')?.content || 'noindex') || route + ' is hidden from search',
+          (doc.querySelector('meta[name=description]')?.content || '').length >= 60 || route + ' has no description',
+          doc.querySelector('link[rel=canonical]')?.getAttribute('href') === site + route || route + ' has the wrong address of record',
+        ].filter(x => x !== true);
+        const bad = found(await read('/spring-1/'), '/spring-1/');
+        for (const [code, [last, next]] of Object.entries(want)) {
+          const route = '/spring-1/' + code + '/', doc = await read(route);
+          bad.push(...found(doc, route));
+          const link = where => doc.querySelector(where + ' .lesson-link a')?.getAttribute('href') || null;
+          if (link('#scr-arrival') !== last) bad.push(route + ' missed-lesson link');
+          if (link('#scr-signoff') !== next) bad.push(route + ' next-lesson link');
+        }
+        return bad;
+      }, { want, site: 'https://madebymatt.uk' });
+      assert.deepEqual(faults, []);
+    } finally { await joined.close(); }
+    const map = fs.readFileSync(path.join(siteRoot, 'sitemap.xml'), 'utf8');
+    const missing = ['', ...Object.keys(want).map(c => c + '/')].filter(c => !map.includes('/spring-1/' + c + '</loc>'));
+    assert.deepEqual(missing, [], 'Boards missing from the sitemap');
+    return { boards: rows.length, sequences: units.size };
   });
 
   // Owner, 21 Dec 22:41: My tools is for him only. The main public pages carry no link to it, scripts included.
