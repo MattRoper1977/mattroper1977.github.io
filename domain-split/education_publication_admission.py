@@ -15,7 +15,7 @@ TREES = ('education-site', 'education-lessons', 'education-apps')
 REVIEWED = {'.html', '.htm', '.js', '.mjs', '.wasm', '.svg', '.json', '.webmanifest',
             '.css', '.xml', '.txt', '.bin', '.map', '.md', '.csv'}
 INERT = {'.png', '.jpg', '.jpeg', '.webp', '.gif', '.ico', '.woff', '.woff2', '.ttf',
-         '.mp4', '.webm', '.mp3', '.wav', '.ogg', '.pdf', '.zip', '.docx', '.pptx', '.xlsx'}
+         '.mp4', '.webm', '.mp3', '.wav', '.ogg', '.pdf', '.zip', '.docx', '.pptx', '.xlsx', '.sb3'}
 SPECIAL = {'.nojekyll', 'CNAME', 'LICENSE'}
 
 
