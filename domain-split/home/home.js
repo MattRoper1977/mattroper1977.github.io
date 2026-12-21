@@ -86,7 +86,9 @@
     for (const l of ['BASE','TRACK','SUMMIT']) lane.add(new Option(l[0]+l.slice(1).toLowerCase(),l));
     // Follow the existing home Science feature without changing the teacher's timetable.
     const featured = document.querySelector('#pathways[data-feature="spring-1"] .home-start-btn');
-    const current = featured?.pathname.match(/_S1_W0([1-6])_/)?.[1] || '1';
+    // Ruling 21 Dec (evening (1)): Week 2 BASE is SCI_BUILD_S1_W02 with no suffix, so the week
+    // number may end at an underscore, a slash or the end of the path.
+    const current = featured?.pathname.match(/_S1_W0([1-6])(?:_|\/|$)/)?.[1] || '1';
     const sample = ['SCI_GROW_S1_W0'+current+'_P1','ART_BUILD_S1_W0'+current+'_P1','SCI_LAUNCH_S1_W0'+current+'_L1'];
     const rank = b => sample.includes(b.code) ? sample.indexOf(b.code) : 3;
     boards.sort((a,b)=>rank(a)-rank(b) || Number(a.week)-Number(b.week));
@@ -148,7 +150,38 @@
     if (anchored) anchor.scrollIntoView({block:'start'});
   }
 
+  // Ruling 21 Dec (evening (2)): mark the half-term that has started most recently on each
+  // subject card. The first days come from the calendar spine (data-term-start, set by the
+  // build); with no script the static mark is Spring 1. Dates are compared in UK time.
+  function markCurrentTerm() {
+    var today;
+    try {
+      today = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
+    } catch (e) {
+      today = new Date().toISOString().slice(0, 10);
+    }
+    var strips = document.querySelectorAll('ul.home-halfterm-strip');
+    for (var s = 0; s < strips.length; s++) {
+      var items = strips[s].querySelectorAll('li[data-term-start]');
+      var pick = null;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].getAttribute('data-term-start') <= today) pick = items[i];
+      }
+      if (!pick) pick = items[0];
+      for (var j = 0; j < items.length; j++) {
+        if (items[j] === pick) {
+          items[j].setAttribute('data-current-term', 'true');
+          items[j].setAttribute('aria-current', 'step');
+        } else {
+          items[j].removeAttribute('data-current-term');
+          items[j].removeAttribute('aria-current');
+        }
+      }
+    }
+  }
+
   function init() {
+    markCurrentTerm();
     lessonPicker().catch(()=>{}); // The original Resources and Spring links also work without the picker.
     // Keep search in Resources and point to the same control as the header.
     var actions = document.querySelector('.home-masthead-actions');

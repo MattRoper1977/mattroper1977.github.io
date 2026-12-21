@@ -404,6 +404,13 @@ def render(kind, origin, bp):
                 '<section class="fd-section wrap" id="pupil-search"><h2>Find your activity</h2>' + search(kind)
                 + '<div class="fd-topic-picks" role="group" aria-label="Try a topic">' + pupil_picks + '</div>'
                 + '<p class="fd-muted">Nothing to install. Ask your teacher if you are not sure where to start.</p></section>'
+                # Ruling 21 Dec (evening (3)): pupil search leaves out the Spring 1 boards, so one static
+                # card, readable with no script, is the pupils' route to them.
+                '<section class="fd-section wrap" id="pupil-spring" aria-labelledby="pupil-spring-title">'
+                '<h2 id="pupil-spring-title">Spring 1</h2><div class="fd-shortcuts">'
+                '<a class="fd-shortcut" href="/spring-1/"><h3>Spring 1 lessons</h3>'
+                '<p>Every Spring 1 lesson board, week by week. Open the one your teacher names.</p>'
+                '<span class="fd-shortcut-arrow" aria-hidden="true">→</span></a></div></section>'
                 '<section class="fd-section wrap" id="pupil-recent" hidden aria-labelledby="pupil-recent-title">'
                 '<div class="fd-section-head"><h2 id="pupil-recent-title">Continue your recent lesson</h2></div>'
                 '<div class="fd-recent-grid" id="pupil-recent-list"></div></section>'

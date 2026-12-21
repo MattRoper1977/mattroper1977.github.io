@@ -187,6 +187,10 @@ TEXT_SLOT = re.compile(r'(<(\w+)\b([^>]*?)\sdata-slot="([^"]+)"([^>]*)>)([^<]*)(
 START_TAG = re.compile(r'<(\w+)\b[^>]*>')
 ATTR_SLOT = re.compile(r'\sdata-slot-attr="([^"]+)"')
 CURRENT_TERM = ' data-current-term="true" aria-current="step"'
+# Ruling 21 Dec 2026 (evening re-check (2)): the page marks the current half-term from the
+# date (assets/home.js reads each strip item's data-term-start, which this build copies from
+# the calendar spine). With no script the static mark is Spring 1, the next teaching half-term.
+STATIC_CURRENT_HALF_TERM = 'Spring 1'
 SAMPLE = ' data-sample="none"'
 # vd-1 (b): the stamped SEO-1 line, and the keys a contact detail would use (none may appear).
 HOME_CSS_LINK = '<link rel="stylesheet" href="/assets/home.css">\n'
@@ -292,6 +296,15 @@ def half_terms(lessons_root, hub_terms):
     return labels
 
 
+def term_starts(lessons_root, labels):
+    """Each half-term's first day (YYYY-MM-DD) from the calendar spine, in strip order."""
+    blocks = json.loads((Path(lessons_root) / SPINE).read_text(encoding='utf-8'))['blocks']
+    starts = [blocks.get(k, {}).get('start') for k in labels]
+    if not all(isinstance(s, str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', s) for s in starts) or starts != sorted(set(starts)):
+        raise ValueError('The calendar spine has no rising start date per half-term')
+    return starts
+
+
 def teacher_tools(site_root, hub_links):
     """{card: (route, label) or None}; None = the route is not served, so the card is omitted."""
     by_label = {label: route for route, label in hub_links}
@@ -388,6 +401,7 @@ def gather(origin, site_root, lessons_root, subject_cards, hub_links, play):
                      'pathways': dict(view.get('pathways', {}).get(slug) or {})})
     return {'origin': origin, 'credit': chrome_credit(site_root), 'doors': audience_doors(site_root),
             'hubs': hubs, 'halfTerms': half_terms(lessons_root, view['halfTerms']),
+            'termStarts': term_starts(lessons_root, view['halfTerms']),
             'flagship': flagship(view, lessons_root, hubs),
             'tools': teacher_tools(site_root, hub_links), 'play': play}
 
@@ -530,6 +544,8 @@ def bind(template, sources, check_digest=True):
     current = sources['flagship']['weekLabel'].split(' · ', 1)[0]
     if current not in sources['halfTerms']:
         raise ValueError('The flagship week names no half-term of the spine: ' + current)
+    if STATIC_CURRENT_HALF_TERM not in sources['halfTerms'] or len(sources.get('termStarts') or ()) != len(sources['halfTerms']):
+        raise ValueError('The static current half-term or the term start dates do not match the spine')
 
     def flagship_span(page):
         return re.search(r'<section class="home-section home-flagship".*?</section>', page, re.S).span()
@@ -557,9 +573,11 @@ def bind(template, sources, check_digest=True):
                 raise ValueError('A path slot needs data-derive: ' + key)
             found = found[1][0 if derive_kind.group(1) == 'ext' else 1]
         start = start.replace(SAMPLE, '')
-        if re.fullmatch(r'subjects\.hubs\.\d+\.halfTermLabels\.\d+', key) and found == current:
-            # vj-3 (d): the current half-term in each strip.
-            start = start[:-1] + CURRENT_TERM + '>'
+        term = re.fullmatch(r'subjects\.hubs\.\d+\.halfTermLabels\.(\d+)', key)
+        if term:
+            # vj-3 (d), ruling 21 Dec: each item carries its first day; the static mark is Spring 1.
+            start = (start[:-1] + ' data-term-start="' + sources['termStarts'][int(term.group(1))] + '"'
+                     + (CURRENT_TERM if found == STATIC_CURRENT_HALF_TERM else '') + '>')
         return start + esc_text(found) + end
 
     text = TEXT_SLOT.sub(text_slot, text)
@@ -637,6 +655,7 @@ def neutral(text):
     text = WHATS_NEW.sub('', text)
     text = LD_LINE.sub('', text)
     text = text.replace(CURRENT_TERM, '')
+    text = re.sub(r' data-term-start="[0-9-]+"', '', text)
     text = PACK_LIST.sub(lambda m: m.group(1) + m.group(3).splitlines(keepends=True)[0] + '§PACK§\n' + m.group(4), text)
     text = TEXT_SLOT.sub(lambda m: m.group(1).replace(SAMPLE, '') + '§' + m.group(7), text)
 
@@ -718,6 +737,7 @@ def self_test(lessons_root=None):
                                                       'title': 'supplement', 'desc': 'x', 'weekLabel': 'x'})
             src = {'origin': origin, 'credit': chrome_credit(site_root), 'doors': audience_doors(site_root),
                    'hubs': hubs, 'halfTerms': ['Autumn 1', 'Autumn 2', 'Spring 1', 'Spring 2', 'Summer 1', 'Summer 2'],
+                   'termStarts': ['2026-08-31', '2026-11-02', '2027-01-04', '2027-02-22', '2027-04-12', '2027-06-07'],
                    'flagship': flagship(view, temp, hubs),
                    'tools': teacher_tools(over.pop('site_root', site_root), shared_navigation.HUB_LINKS), 'play': play}
             over.pop('term_label', None)
@@ -769,9 +789,14 @@ def self_test(lessons_root=None):
         bare_split = bind(template, fake_sources(no_pathways=(2,)))
         control('vj-3 (c): a hub with no pathway counts gets an empty line, never a typed one',
                 'data-slot="subjects.hubs.2.pathwaySplit"></p>' in bare_split)
-        marked = re.findall(r'<li data-slot="subjects\.hubs\.\d\.halfTermLabels\.(\d)"' + re.escape(CURRENT_TERM) + r'>([^<]*)</li>', page)
-        control('vj-3 (d): the current half-term (the flagship week\'s) is marked once per strip, data-current-term and aria-current',
-                len(marked) == 4 and {lab for _, lab in marked} == {'Autumn 2'} and page.count('aria-current="step"') == 4, str(len(marked)))
+        marked = re.findall(r'<li data-slot="subjects\.hubs\.\d\.halfTermLabels\.(\d)" data-term-start="[0-9-]+"' + re.escape(CURRENT_TERM) + r'>([^<]*)</li>', page)
+        control('vj-3 (d), ruling 21 Dec: the static current half-term is Spring 1, marked once per strip, data-current-term and aria-current',
+                len(marked) == 4 and {lab for _, lab in marked} == {STATIC_CURRENT_HALF_TERM} and page.count('aria-current="step"') == 4, str(len(marked)))
+        dated = re.findall(r'data-slot="subjects\.hubs\.0\.halfTermLabels\.\d" data-term-start="([0-9-]+)"', page)
+        control('ruling 21 Dec: every strip item carries its half-term start date, in strip order',
+                dated == base['termStarts'] and page.count('data-term-start="') == 24, '/'.join(dated[:3]))
+        control('ruling 21 Dec plant: term start dates that do not match the strip are refused',
+                'term start dates' in refusal(bind, template, fake_sources(termStarts=base['termStarts'][:5])))
         control('vj-3 (d) plant: a flagship week naming no spine half-term is refused',
                 'no half-term' in refusal(bind, template, fake_sources(term_label='Aut2')))
         starts = re.findall(r'<a class="home-btn home-btn-primary home-start-btn" data-slot-attr="href:flagship\.(\d)\.lessonPath" href="([^"]+)"', page)
