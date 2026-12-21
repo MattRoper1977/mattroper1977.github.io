@@ -135,7 +135,7 @@
       first = i===0;
       view.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
       for (const card of list.children) {
-        card.hash = first?'first-minute':'';
+        card.setAttribute('href',card.pathname+(first?'#first-minute':''));
         card.querySelector('b').textContent = first?'First minute →':'Open board →';
       }
     });
