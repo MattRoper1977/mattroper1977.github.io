@@ -51,74 +51,82 @@ jobs:
           print(matched,'of 31 public downloads match approved SHA-256 and size')
           assert matched==31
           PY
-  transfer:
+  live-education:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 6bce44ffec1b05301d275124a5d66f8cd1930c13
-          path: site
+          ref: 684b7d78c7a38babd343107d0d27e73bb885e1c4
           persist-credentials: false
+          path: site
           sparse-checkout: |
-            townlife
-      - uses: actions/setup-node@v4
+            domain-split
+      - uses: actions/checkout@v4
         with:
-          node-version: '22'
-      - run: |
-          npm install --no-save --no-package-lock playwright@1.56.1
-          npx playwright install --with-deps chromium webkit
-      - name: Verify transfer and reset in disposable profiles
-        env:
-          GAME_URL: http://127.0.0.1:8787/townlife/
+          repository: MattRoper1977/Lessons
+          ref: 52e9986e4eec3f70d72bc1c8b262b6bdd3d66478
+          persist-credentials: false
+          path: lessons
+          sparse-checkout: |
+            kits/class_tools
+      - name: Read live classroom pages without saving user data
         run: |
-          python -m http.server 8787 -b 127.0.0.1 -d site &
-          node <<'JS'
-          const pw=require('playwright'), assert=require('node:assert/strict'), fs=require('fs'), crypto=require('crypto');
-          const url=process.env.GAME_URL+'?qa=1&splash=skip', key="mbm_town_life_v10";
-          const sha=x=>crypto.createHash("sha256").update(x).digest("hex");
-          (async()=>{
-           for(const name of ["chromium","webkit"]){
-            const browser=await pw[name].launch();
-            try {
-             const errors=[];
-             async function profile(label){
-              const p=await browser.newPage({viewport:{width:1280,height:800},serviceWorkers:'block'});
-              p.on("pageerror",e=>errors.push(e.message));
-              const response=await p.goto(url.replace('qa=1&',''));assert.equal(response.status(),200);
-              assert.equal(sha(await response.body()),sha(fs.readFileSync('site/townlife/index.html')));
-              await p.waitForFunction(()=>window.__MBM_TOWN_LIFE_READY__);
-              await p.locator('#profileName').fill(label);
-              await p.locator('#startBtn').click();
-              await p.waitForFunction(k=>localStorage.getItem(k)!==null,key);
-              await p.goto(url);
-              await p.waitForFunction(()=>window.MBMTownLifeQA?.ready());
-              return p;
-             }
-             const src=await profile('Test-A');
-             await src.evaluate(()=>{window.MBMTownLifeQA.claimPlot(1,'modern');window.MBMTownLifeQA.teleport(1400,1420)});
-             const file=src.waitForEvent('download');
-             await src.evaluate(()=>document.getElementById('exportBtn').click());
-             const payload=fs.readFileSync(await (await file).path()), snap=JSON.parse(payload);
-             assert.equal(snap.plots[1].house,'modern');assert.equal(snap.position.x,1400);
-             const dst=await profile('Test-B');
-             const read=()=>dst.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
-             const upload=buffer=>dst.locator('#importFile').setInputFiles({name:'transfer.json',mimeType:'application/json',buffer});
-             await upload(Buffer.from('{"profile":"unrelated"}'));await dst.waitForTimeout(550);assert.equal((await read()).profile,'Test-B');
-             await Promise.all([dst.waitForEvent('load'),upload(payload)]);
-             await dst.waitForFunction(()=>window.MBMTownLifeQA?.ready());
-             await dst.waitForTimeout(1100);
-             const imported=await read();
-             assert.equal(imported.profile,snap.profile);assert.deepEqual(imported.plots[1],snap.plots[1]);assert.deepEqual(imported.position,snap.position);
-             const reset=()=>dst.evaluate(()=>document.getElementById('resetBtn').click());
-             dst.once('dialog',d=>d.dismiss());await reset();assert.equal((await read()).profile,'Test-A');
-             dst.once('dialog',d=>d.accept());await Promise.all([dst.waitForEvent('load'),reset()]);
-             await dst.waitForFunction(()=>window.MBMTownLifeQA?.ready());await dst.reload();await dst.waitForFunction(()=>window.MBMTownLifeQA?.ready());
-             assert.notEqual((await read()).profile,'Test-A');assert.ok(!(await read()).plots[1]?.house);
-             assert.equal((await src.evaluate(k=>JSON.parse(localStorage.getItem(k)),key)).profile,'Test-A');
-             assert.deepEqual(errors,[]);
-             console.log(name,'PASS exact game, separate profiles, export, unrelated file refused, home and location transfer, cancel, confirmed reset, reload, original preserved');
-            } finally {await browser.close()}
-           }
-          })().catch(e=>{console.error(e);process.exitCode=1});
-          JS
+          python -u - <<'PY'
+          import json, re, html, hashlib, subprocess, sys, time
+          from pathlib import Path
+          from urllib.request import Request,urlopen
+          from urllib.parse import quote,urljoin
+          from concurrent.futures import ThreadPoolExecutor
+          sys.path.insert(0,'site/domain-split')
+          from art_publication import REVIEW
+          host='https://madebymatt.uk'
+          def get(route):
+              addr=urljoin(host,route)
+              assert addr.startswith(host+'/')
+              for n in range(3):
+                  try:
+                      with urlopen(Request(addr,headers={'User-Agent':'MadeByMatt-Publication-Check/1.0 (+https://madebymatt.uk/)'}),timeout=30) as r:
+                          assert r.status==200 and r.url.startswith(host+'/')
+                          return r.read()
+                  except Exception as e:
+                      if n==2: raise RuntimeError(type(e).__name__+' reading '+hashlib.sha256(addr.encode()).hexdigest()[:10]) from None
+                      time.sleep(2+n)
+          idx=json.loads(get('/data/mbm-unified-search.json'))['entries']
+          quick=[x['route'] for x in idx if x.get('meta','').startswith('Spring 1 · Week ') and x.get('route','').startswith('/spring-1/')]
+          res=get('/resources/').decode().split('const boardLessons=',1)[1]
+          routes=[x['_href'] for x in json.JSONDecoder().raw_decode(res)[0]]
+          print('Live Quick find and Resources',len(quick),len(routes))
+          assert len(quick)==len(set(quick))==174 and routes==quick
+          def board(r):
+              page=get(r)
+              assert len(page)>10000 and b'<html' in page.lower()
+              return hashlib.sha256(page).hexdigest()
+          with ThreadPoolExecutor(4) as pool:
+              assert len(set(pool.map(board,routes)))==174
+          print('174 distinct boards opened')
+          for f in ['My_tools.html','Catch_up_Tracker.html','Requests.html']:
+              rel='kits/class_tools/'+f
+              source=Path('lessons',rel).read_text()
+              live=get('/Lessons/'+rel).decode()
+              scripts=lambda s:[x for x in re.findall(r'<script[^>]*>(.*?)</script>',s,re.S|re.I) if len(x)>1000]
+              parts=scripts(source)
+              matches=[x in live for x in parts]
+              print(f,len(parts),sum(matches),'matching scripts')
+              assert parts and all(matches)
+          paths=subprocess.check_output(['git','-C','lessons','ls-tree','-r','--name-only','-z','HEAD','--','Art/']).decode().split(chr(0))
+          art=[x for x in paths if hashlib.sha256(x.encode()).hexdigest() in REVIEW]
+          assert len(art)==8
+          urls=[]
+          for path in art:
+              addr=host+'/Lessons/'+quote(path)
+              doc=get(addr).decode()
+              assert '<html' in doc.lower()
+              if REVIEW[hashlib.sha256(path.encode()).hexdigest()][2]:
+                  links=re.findall(r'<a href="([^"]+\.(?:pdf|pptx|docx))" aria-label="[^"]+">',doc,re.I)
+                  assert len(links)==14,len(links)
+                  urls.extend(urljoin(addr,html.unescape(link)) for link in links)
+          assert len(set(urls))==28
+          for u in urls: assert get(u).startswith((b'PK',b'%PDF'))
+          print('All 8 Art pages and 28 distinct linked downloads opened')
+          PY
