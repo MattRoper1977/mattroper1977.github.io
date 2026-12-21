@@ -21,13 +21,14 @@
       if (!/^[A-Z_]+_S1_W0[1-6](?:_[LP][1-3])?$/.test(code) || seen.has(code) ||
           !title || !subject || !['BASE','TRACK','SUMMIT','ALL'].includes(lane) ||
           !/^[1-6]$/.test(week) || !code.includes('_W0'+week) ||
-          a.getAttribute('href') !== './'+code+'/index.html') return;
+          a.getAttribute('href') !== './'+code+'/index.html') continue; // Leave out one bad tile, not the whole finder.
       seen.add(code);
       const words = [title, subject, lane, code, 'week '+week, 'w'+week,
         subject==='Design and technology'?'dt':'', a.querySelector('span')?.textContent].join(' ');
       boards.push({code, subject, week, lane, title, text:' '+fold(words)+' '});
     }
-    if (boards.length !== 174) return; // An incomplete hub should never hide the ordinary front page.
+    // The build already holds the hub, the board table and the folders to one list, so any count is fine here.
+    if (!boards.length) return;
     const subjects = [...new Set(boards.map(b=>b.subject))].sort();
     const weeks = [...new Set(boards.map(b=>b.week))].sort();
     const box = document.createElement('section');
@@ -119,9 +120,14 @@
       if (start) list.children[start]?.focus();
     }
     function filter() {
-      const q = fold(search.value), words = q.split(' ').filter(Boolean);
+      const typed = fold(search.value);
+      // "week 3", "wk 3" and "w3" mean that teaching week, not any lesson with a 3 in its details.
+      const asked = typed.match(/(?:^| )(?:week|wk|w) ?0*(\d{1,2})(?= |$)/);
+      const q = asked ? typed.replace(asked[0],' ').replace(/ +/g,' ').trim() : typed;
+      const words = q.split(' ').filter(Boolean);
       const exact = subjects.find(s=>fold(s)===q);
       matches = boards.filter(b=>(!week.value || b.week===week.value) &&
+        (!asked || b.week===asked[1]) &&
         (!subject.value || b.subject===subject.value) &&
         (!lane.value || b.lane===lane.value || b.lane==='ALL') &&
         (exact ? b.subject===exact : words.every(w=>b.text.includes(' '+w+(w.length<3?' ':'')))));

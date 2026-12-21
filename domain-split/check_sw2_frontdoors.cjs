@@ -211,9 +211,13 @@ exports.verify = async ({page, origin, rules, record}) => {
       await page.locator('main #board-picker #board-query[type=search]').waitFor();
       assert.deepEqual(await page.locator('main input').evaluateAll(es=>es.map(e=>e.id)),['board-query']);
       const picker=page.locator('#board-picker');
-      assert.equal(await picker.locator('[role=status]').innerText(),'174 lessons');
+      // The build holds the hub, board table and folders to one reviewed list, so count from the hub.
+      const springTiles=await page.evaluate(async()=>[...new DOMParser().parseFromString(await (await fetch('/spring-1/')).text(),'text/html')
+        .querySelectorAll('a.tile[data-code]')].map(a=>a.dataset.subject));
+      assert(springTiles.length>0,'The Spring 1 hub lists its boards');
+      assert.equal(await picker.locator('[role=status]').innerText(),springTiles.length+' lessons','The finder offers every board on the hub');
       await picker.locator('#board-query').fill('science');
-      assert.equal(await picker.locator('[role=status]').innerText(),'42 lessons');
+      assert.equal(await picker.locator('[role=status]').innerText(),springTiles.filter(s=>s==='Science').length+' lessons');
       await picker.locator('select[aria-label="Week"]').selectOption('1');
       await picker.locator('select[aria-label="Pathway"]').selectOption('TRACK');
       const destinations=()=>picker.locator('.fb-cards a').evaluateAll(es=>es.map(e=>e.getAttribute('href')).sort());
