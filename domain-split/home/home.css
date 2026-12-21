@@ -1552,3 +1552,160 @@ body[data-theme="highlumen"] .home-flagship-board {
     break-inside: avoid;
   }
 }
+
+/* Classroom landing page. The original page and links work without the script. */
+@media screen {
+  .home-masthead {
+    padding-block: clamp(1rem, 2vw, 1.75rem);
+    background-image: linear-gradient(110deg, var(--mbm-card) 42%, var(--mbm-bg));
+  }
+  .home-hero-main { gap: .85rem; }
+  .home-hero-lead { line-height: 1.45; text-wrap: pretty; }
+  .home-descriptor { text-wrap: balance; }
+  .home-title-detail {
+    display: block;
+    margin-top: .45rem;
+    font-size: 1rem;
+    line-height: 1.45;
+    letter-spacing: normal;
+    font-weight: 600;
+  }
+  .home-main .home-hero-card {
+    color: var(--mbm-card);
+    background: var(--mbm-primary);
+    border-color: var(--mbm-primary);
+    border-radius: 1.25rem;
+    box-shadow: var(--mbm-card-shadow);
+  }
+  .home-hero-card .home-hero-card-kicker,
+  .home-hero-card .home-hero-card-title { color: inherit; }
+  .home-hero-card-head { border-color: currentColor; }
+  .home-main .home-hero-tier {
+    color: var(--mbm-primary);
+    background: var(--mbm-card);
+    border-inline-start: .35rem solid var(--mbm-pathway-build-bg);
+    padding: .8rem .9rem;
+  }
+  .home-main .home-hero-tier:nth-child(2) { border-inline-start-color: var(--mbm-pathway-grow-bg); }
+  .home-main .home-hero-tier:nth-child(3) { border-inline-start-color: var(--mbm-pathway-launch-bg); }
+  .home-lesson-lookup {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem 1rem;
+  }
+  .home-lesson-lookup a {
+    display: inline-flex;
+    gap: .55rem;
+    align-items: center;
+    min-height: max(44px, var(--mbm-tap));
+    font-weight: 750;
+    color: var(--mbm-accent);
+    text-underline-offset: .22em;
+  }
+  .home-lesson-lookup a:first-child {
+    background-color: var(--mbm-primary);
+    color: var(--mbm-card);
+    border-radius: var(--mbm-card-radius);
+    padding: .7rem 1rem;
+    text-decoration: none;
+  }
+  .home-lesson-lookup a:first-child::after { content: '→'; }
+  .home-lesson-lookup a:hover { text-decoration: underline; }
+  .home-lesson-lookup :focus-visible { outline: 3px solid var(--mbm-accent); outline-offset: 3px; }
+  .home-masthead-actions .home-btn { min-height: 3rem; }
+}
+@media screen and (max-width: 40rem) {
+  .home-hero-main { gap: .75rem; }
+  .home-brand-row { gap: .65rem; }
+  /* The same mark and wordmark are already in the shared header. */
+  body[data-page="home"]:has(.mbm-unified-header) .home-brand-row .home-emblem,
+  body[data-page="home"]:has(.mbm-unified-header) .home-brand-credit { display: none; }
+  .home-hero-lead { font-size: 1rem; }
+  .home-main .home-trust-pills { gap: .25rem .65rem; }
+  .home-main .home-trust-pill { padding: .15rem 0; background: none; border: 0; box-shadow: none; color: var(--mbm-primary); }
+  .home-masthead-actions { gap: .5rem; }
+  .home-masthead-actions .home-btn { flex: 1 1 auto; padding-inline: .65rem; }
+  .home-lesson-lookup { gap: .25rem .75rem; }
+  .home-lesson-lookup a:first-child { padding-inline: .75rem; }
+}
+@media print { .home-lesson-lookup { display: none; } }
+
+/* Search the public Spring 1 boards. The original masthead, pathways and
+   printable packs remain available with or without the catalogue. */
+.find-board { display:none }
+@media screen {
+  .find-board {
+    --fb-ink:#162042; --fb-muted:#475470; --fb-green:#075c42;
+    --fb-card:#fff; --fb-tint:#def1e3; --fb-border:#b8c9bf;
+    display:block; margin-block:20px 28px; color:var(--fb-ink);
+  }
+  [data-theme=dark] .find-board {
+    --fb-ink:#f5f8ff; --fb-muted:#c4d3e7; --fb-green:#91f2cd;
+    --fb-card:#16283f; --fb-tint:#133b39; --fb-border:#587588;
+  }
+  [data-theme=highlumen] .find-board { --fb-ink:#000; --fb-muted:#000; --fb-green:#000; --fb-border:#000; --fb-tint:#fff }
+  .find-board [hidden] { display:none!important }
+  .find-board :is(button,input,select) { font:inherit; cursor:pointer; min-width:0; max-width:100%; color:inherit }
+  .find-board :is(a,button,select,input) { min-height:46px; min-width:44px; border-radius:13px }
+  .find-board :is(a,button,select) { display:inline-flex; align-items:center; justify-content:center; text-decoration:none; background:var(--fb-card); border:1px solid var(--fb-border); padding:7px 14px; line-height:1.3; font-size:.94rem; font-weight:700; color:inherit }
+  .find-board :is(a,button,select):hover { border-color:var(--fb-green); box-shadow:0 2px 0 var(--fb-green) }
+  .find-board :focus-visible,.fb-search:focus-within { outline:3px solid var(--fb-green); outline-offset:3px }
+  .fb-banner { background-color:var(--fb-tint); border:1px solid var(--fb-border); padding:28px 4%; border-radius:26px; isolation:isolate; position:relative }
+  .fb-label { color:var(--fb-green); font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; font-weight:800 }
+  .fb-label:before { content:''; display:inline-block; height:.68em; width:.68em; background:currentColor; border-radius:50%; margin-right:9px }
+  .fb-banner h2 { margin:10px 0 19px; font-size:clamp(2rem,4.45vw,3.4rem); line-height:1.1; letter-spacing:-.05em; font-weight:800; color:inherit; max-width:64% }
+  .fb-banner h2 span { color:var(--fb-green) }
+  .fb-art { position:absolute; z-index:-1; right:1%; top:0; width:38%; height:100%; pointer-events:none }
+  .fb-search { width:60%; display:flex; gap:10px; align-items:center; background:var(--fb-card); border:1px solid var(--fb-border); padding:2px 14px; border-radius:15px; box-shadow:0 4px 0 #15573425 }
+  .fb-search svg { flex:none; width:23px; height:23px }
+  .fb-search input[type=search] { cursor:text; flex:1; min-width:0; width:100%; padding:0; border:0; background:transparent; font-size:1rem; outline:0 }
+  .fb-search input::placeholder { color:var(--fb-muted); opacity:1 }
+  .fb-shortcuts,.fb-controls,.fb-end,.fb-line,.fb-filters,.fb-view { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+  .fb-shortcuts { margin-top:17px; max-width:62% }
+  .fb-shortcuts a:last-child { background:var(--fb-ink); color:var(--fb-card); gap:6px }
+  .fb-controls { justify-content:space-between; margin:18px 0 0 }
+  .fb-filters select { min-width:0; max-width:240px; text-overflow:ellipsis; padding-inline:10px }
+  .fb-view { border-radius:15px; background:var(--fb-tint); gap:3px; padding:3px }
+  .fb-view button[aria-pressed=false] { background:transparent; border-color:transparent }
+  .fb-view button[aria-pressed=true] { color:var(--fb-green); box-shadow:0 2px 4px #0c16301a }
+  .fb-line { min-height:50px; font-weight:700; font-size:.93rem; justify-content:space-between; color:var(--fb-muted) }
+  .fb-clear,.fb-end a { border:0!important; color:var(--fb-green)!important; background:transparent!important; text-decoration:underline!important; text-underline-offset:4px }
+  .fb-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px }
+  .fb-cards a { padding:17px; flex-direction:column; align-items:stretch; gap:13px; border-radius:19px; box-shadow:0 3px 0 #0a372610; overflow-wrap:anywhere }
+  .fb-cards h3 { color:inherit; margin:0; font-size:1.3rem; line-height:1.23; letter-spacing:-.03em }
+  .fb-cards a div { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap }
+  .fb-cards a div:first-child span { padding:5px 9px; font-size:.75rem; border-radius:8px; color:#392c83; background:#ede6ff }
+  .fb-cards a div:first-child .fb-BASE { color:#724115; background:#ffedc5 }
+  .fb-cards a div:first-child .fb-TRACK { color:#09513b; background:#d7f3df }
+  .fb-cards a div:last-child { margin-top:auto; font-size:.91rem; font-weight:500; border-top:1px solid var(--fb-border); padding-top:10px; color:var(--fb-muted) }
+  .fb-cards b { color:var(--fb-green); font-weight:700 }
+  .fb-end { margin:18px 0 0; justify-content:center }
+}
+@media screen and (max-width:940px) {
+  .fb-cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .fb-banner h2 span { display:block }
+  .fb-banner { padding-block:21px }
+  .fb-filters { flex:1; display:grid; grid-template-columns:1.18fr 1fr 1fr; gap:7px }
+  .fb-filters select { width:100%; padding-inline:7px; font-size:.87rem }
+  .fb-view button { font-size:.88rem; padding-inline:10px }
+}
+@media screen and (max-width:710px) {
+  .find-board { margin-block:12px 24px }
+  .fb-banner { border-radius:21px; padding:19px 14px 14px }
+  .fb-banner h2 { font-size:clamp(1.65rem,7.8vw,2.6rem); margin:9px 0 18px }
+  .fb-label { font-size:.68rem; letter-spacing:.055em; width:65% }
+  .fb-art { top:5px; right:0; width:39%; height:clamp(100px,30vw,144px) }
+  .fb-search,.fb-shortcuts { width:100%; max-width:none }
+  .fb-search { padding:1px 10px; gap:7px }
+  .fb-shortcuts { margin-top:14px; gap:6px }
+  .fb-shortcuts a { flex:auto; padding-inline:5px; font-size:.82rem }
+  .fb-controls { margin-top:14px; display:grid; grid-template-columns:minmax(0,1fr); gap:9px }
+  .fb-view button { flex:1 }
+  .fb-cards { grid-template-columns:1fr; gap:10px }
+  .fb-cards a { padding:14px; gap:10px }
+  .fb-cards h3 { font-size:1.19rem }
+  .fb-filters select { max-width:100%; padding-inline:3px; font-size:.79rem }
+  .fb-end { gap:6px; margin-top:14px }
+  .fb-end a,.fb-end button { font-size:.84rem; padding-inline:7px }
+}

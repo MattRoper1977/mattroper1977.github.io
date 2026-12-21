@@ -543,11 +543,14 @@ def check(output):
                     counts['references']+=1
                     if game(item,base) or asset(item,base): fail(path,'Excluded catalogue/manifest destination: '+field+'='+item)
                 records(item,path,base)
+    offline_digests = {}
     for part,prefix in [('site','/'),('lessons','/Lessons/'),('apps','/Matt-s-Apps-/')]:
         root=output/('education-'+part)
         for path in sorted(root.rglob('*')):
             if not path.is_file(): continue
             counts['files']+=1; route=prefix+path.relative_to(root).as_posix()
+            if route in COMPANION_PAIR or route in COMPANION_PAGES:
+                offline_digests[route] = sha256(path.read_bytes()).hexdigest()
             if asset(route,'/'): fail(route,'Recreational asset deployed on Education')
             if path.relative_to(root).as_posix() == 'data/game-storage-allowlist.json':
                 if path.read_bytes() != (HERE/'game-storage-allowlist.json').read_bytes(): fail(route,'Save-transfer rules changed')
@@ -591,6 +594,8 @@ def check(output):
                 for loc in etree.fromstring(path.read_bytes()).xpath('//*[local-name()="loc"]/text()'):
                     counts['sitemap_urls']+=1
                     if game(loc,'/'): fail(route,'Recreational sitemap URL: '+loc)
+    for route in companion_mismatches(offline_digests):
+        fail(route, 'Offline tools require the reviewed page, worker and all eleven public HTML copies together')
     for route in RETAINED:
         part='education-lessons' if route.startswith('/Lessons/') else 'education-apps'
         relative=route.split('/',2)[2]; path=output/part/relative
@@ -623,8 +628,55 @@ REVIEWED_OFFLINE_WORKER={'/Lessons/kits/class_tools/my_tools_sw.js':'47bbc1ae16d
 REVIEWED_OFFLINE_PAGE={'/Lessons/kits/class_tools/My_tools.html':"navigator.serviceWorker.register('my_tools_sw.js', { scope: './My_tools.html' })"}
 
 
+# 21 Dec 2026, Lessons #1168. Keep the original single-page rules for rollback.
+# Only the two exact new files may register or implement optional offline tools.
+# An opt-in saves the eleven public HTML responses with separate exact scopes.
+# The worker omits credentials, rejects redirects, verifies SHA-256 on save and
+# read, and respects 404s. No pupil records, downloads or query strings are saved.
+# Check emitted bytes independently of both the worker and the admission file.
+CLASS_ROOT = '/Lessons/kits/class_tools/'
+# Pin the emitted page and worker from the 21 Dec 2026 review of Lessons 12244a96.
+COMPANION_PAIR = {
+    CLASS_ROOT + 'My_tools.html': 'ab9af323953c5308585c4d8179745d8a79f232e8c4610b6a94fc1c731f03617d',
+    CLASS_ROOT + 'my_tools_sw.js': '21aad8d700efbd1e7638b9f4bf81ee284318fc38d788d0149fb20aa90ca44e1e',
+}
+# Lessons 3039bd34 changes setup export only. Both exact pages require all twelve other files.
+SETUP_PAGE_SHA = '12ea7ebf746806b255f4443ed4f44d0dbeabbda5d09f56d772e3d02b91dbaaad'
+def companion_pair_for(page_digest):
+    route = CLASS_ROOT + 'My_tools.html'
+    return {**COMPANION_PAIR, route: SETUP_PAGE_SHA} if page_digest == SETUP_PAGE_SHA else COMPANION_PAIR
+
+COMPANION_PAGES = {
+    # Frozen on 21 Dec 2026 against the live HTML responses. Keep this independent of the worker.
+    CLASS_ROOT + 'Award_tracker.html': '3852b151221335b992bb5a17f6d04c8bb0d385e32566a69b8650cb7d7dc2e705',
+    CLASS_ROOT + 'Catch_up_Tracker.html': 'f08d3a4364333a828b9ae352613154332a1059090bcafc5652aa4906364a1f9d',
+    CLASS_ROOT + 'Class_names.html': '660e8f2333c7b3a4cd8bca18195f2624835044593cc1d1e10d40245af74de894',
+    CLASS_ROOT + 'Class_record.html': 'b0aa19dea23eaa71ea55899fb22c0c73b931d07e8bc4ca46d2bec36a96908e0d',
+    CLASS_ROOT + 'Coverage_map.html': '5dc75deba24237cc6f931ae9aa0c838bc53de750ac9c73919b219bc59914da06',
+    CLASS_ROOT + 'Missed_last_week.html': 'addf9477509bb35cbccf220d68f4ebec0418594bd7147d8b34fcddcb19086211',
+    CLASS_ROOT + 'Practical_log.html': 'c0158a029acdf23497d6ef77dae7e7339cb2c62c4295948cbf52d797cd18318b',
+    CLASS_ROOT + 'Pupil_overview.html': '43a323899ff3790f3455c5a084d0087420e4665dbeef94dbc070291bcc287563',
+    CLASS_ROOT + 'Quick_capture.html': 'dee95b1839919b840ec8847be15815bbae221e9f15d52a1442ed31091527b0a2',
+    CLASS_ROOT + 'Requests.html': 'efb365952faf8a1e095bf02a0ceb4b3ce5249440e9e399af7df80519db6f46ef',
+    CLASS_ROOT + 'Retrieval_builder.html': '56a22a7d0a6b285091c62e5419cb123f96fa7714dcc56961a62121d5f921c592',
+}
+
+
+def companion_mismatches(found):
+    # Seeing either reviewed half requires both halves and all eleven siblings.
+    pair = companion_pair_for(found.get(CLASS_ROOT + 'My_tools.html'))
+    if not any(found.get(route) == value for route, value in pair.items()):
+        return []
+    return [route for route, value in {**pair, **COMPANION_PAGES}.items()
+            if found.get(route) != value]
+
+
 def offline_cache_unreviewed(route,data,worker=None,page=None):
     """True when these bytes at this route register a service worker or open a cache outside the reviewed exception."""
+    if worker is None and page is None and route in COMPANION_PAIR:
+        digest = sha256(data).hexdigest()
+        if digest == companion_pair_for(digest)[route]:
+            return False
     worker=REVIEWED_OFFLINE_WORKER if worker is None else worker; page=REVIEWED_OFFLINE_PAGE if page is None else page
     text=data.decode('utf-8',errors='replace')
     if not re.search(OFFLINE_CACHE_RE,text): return False
@@ -824,6 +876,24 @@ def self_test():
             and not offline_cache_unreviewed('/Lessons/kits/class_tools/My_tools.html',('<script>'+real_page+'</script>').encode()))
     ok=ok and passed
     print(f"  [{'ok' if passed else 'FAIL'}] the real exception is two My tools routes, the worker pinned at 47bbc1ae; CONTROL: the real call on another page and other worker bytes are red")
+    complete = {**COMPANION_PAIR, **COMPANION_PAGES}
+    passed = (set(COMPANION_PAIR) == set(REVIEWED_OFFLINE_WORKER) | set(REVIEWED_OFFLINE_PAGE)
+              and len(complete) == 13 and len(set(complete.values())) == 13
+              and not companion_mismatches(complete) and not companion_mismatches(REVIEWED_OFFLINE_WORKER))
+    updated = {**complete, CLASS_ROOT + 'My_tools.html': SETUP_PAGE_SHA}
+    passed = passed and not companion_mismatches(updated) and len(set(updated.values())) == 13 and updated != complete
+    for route in updated:
+        missing = updated.copy()
+        del missing[route]
+        passed = (passed and companion_mismatches(missing) == [route]
+                  and companion_mismatches({**updated, route: '0' * 64}) == [route])
+    for route in complete:
+        missing = complete.copy()
+        del missing[route]
+        passed = (passed and companion_mismatches(missing) == [route]
+                  and companion_mismatches({**complete, route: '0' * 64}) == [route])
+    ok = ok and passed
+    print(f"  [{'ok' if passed else 'FAIL'}] offline tools accept the complete set and reject each missing or altered file")
     for markup,expected in cases:
         p=Refs(); p.feed(markup)
         named=any('madebymatt-play.uk' in v for (t,a,v) in p.automatic)

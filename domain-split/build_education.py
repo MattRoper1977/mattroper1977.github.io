@@ -609,6 +609,9 @@ def build(output, lessons, apps=None, allow_sparse=False):
                 route = str(entry.get('route') or '').strip()
                 if not route or is_game(route) or entry.get('category') == 'external' or entry.get('external'):
                     continue
+                # Spring 1 board rows come from index_spring_boards below (same table, Quick find wording).
+                if re.fullmatch(r'/spring-1/[A-Z0-9_]+/', route):
+                    continue
                 kind = 'packs' if 'pack' in str(entry.get('contentType', '')).lower() else ('tools' if route.startswith(('/tools/', '/Matt-s-Apps-/', '/uas/', '/asdan/', '/artsaward/', '/evidence-binder/')) else 'lessons')
                 unified[route] = {
                     'title': str(entry.get('title') or route),

@@ -222,9 +222,44 @@
   }
 
   /* ---- Play again: up to three recent launches, then Saved ---- */
+  // Jump to the existing shelves. No new history, storage or duplicate game links.
+  const shelfNav = document.createElement('nav');
+  shelfNav.className = 'shelf-links';
+  shelfNav.setAttribute('aria-label', 'Your games on this device');
+  shelfNav.hidden = true;
+  function shelfLink(target, heading) {
+    const link = document.createElement('a');
+    link.href = '#' + target;
+    link.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
+      const section = $(target);
+      if (!section || section.hidden) return;
+      e.preventDefault();
+      const title = $(heading);
+      title.tabIndex = -1;
+      title.focus({preventScroll:true});
+      section.scrollIntoView({block:'start'});
+    });
+    shelfNav.append(link);
+    return link;
+  }
+  const againLink = shelfLink('again-section', 'again-heading');
+  const savedLink = shelfLink('saved-block', 'saved-heading');
+  $('trust-strip').after(shelfNav);
+
   function renderAgain() {
     const rec = recent.map(id => byId.get(id)).filter(g => g && g.group === 'games').slice(0, 3), fav = favourites.map(id => byId.get(id)).filter(g => g && g.group === 'games');
     $('again-section').hidden = !rec.length && !fav.length;
+    shelfNav.hidden = $('again-section').hidden;
+    againLink.hidden = !rec.length;
+    savedLink.hidden = !fav.length;
+    if (rec.length) {
+      againLink.textContent = 'Play again';
+      const last = document.createElement('span');
+      last.textContent = title(rec[0]);
+      againLink.append(last);
+    }
+    if (fav.length) savedLink.textContent = 'Saved (' + fav.length + ')';
     $('recent-block').hidden = !rec.length; $('clear-again-btn').hidden = !rec.length; paint($('recent-grid'), rec.map(g => cardHTML(g, 'sm')).join(''));
     $('saved-block').hidden = !fav.length; paint($('saved-grid'), fav.map(g => cardHTML(g, 'sm')).join(''));
   }
@@ -246,23 +281,81 @@
     if (synonyms[q] && [q, ...synonyms[q]].some(v => v && has(v))) return true;
     return q.split(' ').every(t => has(t) || (synonyms[t] || []).some(has));
   }
+  // Both rows use the original A–Z cards and the same live search. Unlabelled
+  // durations stay out of the short list. Saved uses the current device list.
+  const choices = new Map([
+    ['all',   {label:'All games', icon:icon('all'), keep:()=>true}],
+    ['quick', {label:'Under 5 min', icon:'<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l4 2"/></svg>', keep:g=>g.sessionBand==='quick'}],
+    ['pair',  {label:'2 players', icon:icon('mates'), keep:g=>Boolean(d(g).twoPlayer)}],
+    ['saved', {label:'Saved', icon:HEART, keep:g=>favourites.includes(g.id)}]
+  ]);
+  let filter = 'all';
+  function filters(jump) {
+    const row = document.createElement('div');
+    row.className = 'game-choices' + (jump ? ' game-jump' : '');
+    row.setAttribute('role','group');
+    row.setAttribute('aria-label',jump ? 'Jump to games' : 'Filter games');
+    for (const [key, info] of choices) {
+      if (jump && key === 'saved') continue; // Saved already has its own shelf shortcut.
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.showGames = key;
+      button.innerHTML = info.icon;
+      button.append(document.createTextNode(info.label));
+      button.setAttribute('aria-controls','game-grid');
+      button.addEventListener('click', () => {
+        if (jump) query.value = '';
+        filter = key;
+        renderGrid();
+        if (jump) {
+          $('all-games').scrollIntoView({block:'start'});
+          gridFilters.querySelector('[data-show-games="'+key+'"]').focus({preventScroll:true});
+        }
+      });
+      row.append(button);
+    }
+    return row;
+  }
+  const gridFilters = filters(false);
+  $('discovery-form').after(gridFilters);
+  shelfNav.before(filters(true));
+  function clearSearch() {
+    filter = 'all';
+    query.value = '';
+    renderGrid();
+  }
   let expanded = false;
   function renderGrid({url = true} = {}) {
-    const q = query.value.slice(0, 100), searching = Boolean(fold(q));
+    const q = query.value.slice(0, 100), searching = Boolean(fold(q)) || filter !== 'all';
+    for (const button of gridFilters.children) {
+      button.setAttribute('aria-pressed',String(button.dataset.showGames === filter));
+    }
     let shown = 0, listed = 0;
     for (const card of grid.querySelectorAll('[data-card]')) {
-      const ok = matches(byId.get(card.dataset.card), q);
+      const game = byId.get(card.dataset.card);
+      const ok = choices.get(filter).keep(game) && matches(game,q);
       if (ok) listed++;
       card.hidden = !ok || (!searching && !expanded && listed > data.collapsed);
       if (!card.hidden) shown++;
     }
     status.textContent = searching ? listed + ' of ' + catalogue.length + ' games' : catalogue.length + ' games';
-    $('query-clear').hidden = !q;
+    $('query-clear').hidden = !q && filter === 'all';
+    const reset = filter === 'all' ? 'Clear search' : 'Clear search and filter';
+    $('query-clear').setAttribute('aria-label',reset);
+    $('empty-reset').textContent = reset;
+    $('empty-description').textContent = filter === 'saved' && !q ?
+      'Tap the heart on a game to save it on this device.' :
+      filter === 'all' ? 'No games matched that word.' : 'No matching games. Try a different filter.';
     $('empty-state').hidden = listed > 0;
     $('expand-wrap').hidden = searching || listed <= data.collapsed;
     $('expand-btn').textContent = expanded ? 'Show fewer' : 'Show all ' + catalogue.length;
     $('expand-btn').setAttribute('aria-expanded', String(expanded));
-    if (url) { const u = new URL(location.href); if (searching) u.searchParams.set('q', q); else u.searchParams.delete('q'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }
+    if (url) {
+      const u = new URL(location.href);
+      if (fold(q)) u.searchParams.set('q',q); else u.searchParams.delete('q');
+      if (filter !== 'all') u.searchParams.set('show',filter); else u.searchParams.delete('show');
+      history.replaceState(history.state,'',u.pathname + u.search + u.hash);
+    }
     return shown;
   }
   function paintFavourites() {
@@ -434,9 +527,9 @@
   });
   $('discovery-form').addEventListener('submit', e => { e.preventDefault(); renderGrid(); });
   query.addEventListener('input', () => renderGrid());
-  query.addEventListener('keydown', e => { if (e.key === 'Escape' && query.value && !dialog.open) { e.preventDefault(); e.stopPropagation(); query.value = ''; renderGrid(); } });
-  $('query-clear').addEventListener('click', () => { query.value = ''; renderGrid(); query.focus(); });
-  $('empty-reset').addEventListener('click', () => { query.value = ''; renderGrid(); $('all-games-title').focus(); });
+  query.addEventListener('keydown', e => { if (e.key === 'Escape' && (query.value || filter !== 'all') && !dialog.open) { e.preventDefault(); e.stopPropagation(); clearSearch(); } });
+  $('query-clear').addEventListener('click', () => { clearSearch(); query.focus(); });
+  $('empty-reset').addEventListener('click', () => { clearSearch(); $('all-games-title').focus(); });
   $('expand-btn').addEventListener('click', () => { expanded = !expanded; renderGrid({url: false}); });
   document.addEventListener('click', e => {
     if (e.target.closest('#dialog-share')) { share(); return; }
@@ -447,6 +540,8 @@
     if (fav && byId.has(fav.dataset.favourite)) {
       const id = fav.dataset.favourite; favourites = favourites.includes(id) ? favourites.filter(x => x !== id) : [...favourites, id];
       saveList('favourites', favourites); renderAgain(); paintFavourites(); storageNotice();
+      if (filter === 'saved') renderGrid({url:false});
+      if (fav.isConnected && fav.closest('#game-grid [hidden]')) focusResults();
       if (!fav.isConnected) { const twin = document.querySelector('#game-grid [data-favourite="' + CSS.escape(id) + '"]'); (twin && twin.getClientRects().length ? twin : $('all-games-title')).focus(); }
       return;
     }
@@ -481,6 +576,7 @@
   initCalm();
   initHeroMotion();
   const params = new URLSearchParams(location.search);
+  if (choices.has(params.get('show'))) filter = params.get('show');
   if (params.get('q')) query.value = params.get('q').slice(0, 100);
   renderPick();
   activeMood = moodFromHash(); renderMoods();

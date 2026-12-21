@@ -68,6 +68,7 @@
 //                           (/privacy/ and the teacher page's account area)   → reachability
 //   empty-flagship-byline   blanks the GROW flagship card's owner byline on /  → pathways
 //   hide-maker-note         sets hidden on the byte-equal maker's note on /   → copy
+//   drop-spring-board-links stops the hub's Spring 1 list matching board routes → Spring 1 boards
 //
 // env: MBM_EDUCATION_ORIGIN (default http://127.0.0.1:4173), MBM_DISCOVERY_SITE (repo root),
 //      MBM_UX2_OUTPUT (report dir). Exit 1 on any FAIL.
@@ -152,6 +153,8 @@ const MUTATIONS = {
   'drop-flagship-badge': { target: 'pathways', route: '/', apply: html => html.replace(/<li class="home-pack-badge home-format-[^"]*"><a data-slot-attr="href:flagship\.0\.packMembers\.0\.path[^\n]*\n/, '') },
   // R3-1: the maker's note stays byte-equal but is hidden; the copy case must red on it (rendered, not just present).
   'hide-maker-note': { target: 'copy', route: '/', apply: html => html.replace(/<p(\b[^>]*data-slot="owner\.makerNote")/, '<p hidden$1') },
+  // Ruling 21 Dec: the hub's Spring 1 list stops matching board routes; the Spring 1 case must red on it.
+  'drop-spring-board-links': { target: 'Spring 1 boards beside the hub search', route: '/assets/shared-navigation.js', contentType: 'text/javascript; charset=utf-8', apply: js => js.replace('&& /^\\/spring-1\\/[A-Z0-9_]+\\/$/.test(item.route)', '&& /^\\/spring-1-retired\\/$/.test(item.route)') },
 };
 async function plant(context, mutation) {
   if (!mutation) return;
@@ -159,7 +162,7 @@ async function plant(context, mutation) {
   await context.route(u => new URL(u).origin === origin && routes.includes(new URL(u).pathname), async route => {
     const response = await route.fetch(); const html = await response.text();
     const mutated = mutation.apply(html); assert.notEqual(mutated, html, 'The planted mutation must change the served page');
-    await route.fulfill({ response, body: mutated, headers: { ...response.headers(), 'content-type': 'text/html; charset=utf-8' } });
+    await route.fulfill({ response, body: mutated, headers: { ...response.headers(), 'content-type': mutation.contentType || 'text/html; charset=utf-8' } });
   });
 }
 
@@ -709,6 +712,59 @@ async function suite(browser, mutation, cases = report.cases) {
       assert(hub.rows > 0, 'A shown hub rail has rows');
     }
     return { home, hub: { hidden: hub.hidden, rows: hub.rows } };
+  });
+
+  // Ruling 21 Dec (option A): the Lessons hub search also lists matching Spring 1 boards in their own
+  // labelled list, from the Quick find rows. The board and title are read from the committed table
+  // (spring-1/subject-boards.js), never typed here. Empty and nonsense queries show no list.
+  await check('Spring 1 boards beside the hub search', async () => {
+    const table = fs.readFileSync(path.join(siteRoot, 'spring-1/subject-boards.js'), 'utf8');
+    const marker = 'const boards = ';
+    assert.equal(table.split(marker).length, 2, 'MEASUREMENT INVALID: one Spring 1 board table');
+    // The literal ends at its matching bracket (the table is followed by .map), so scan for it.
+    const rest = table.split(marker)[1];
+    let depth = 0, inString = false, end = -1;
+    for (let i = 0; i < rest.length && end < 0; i++) {
+      const c = rest[i];
+      if (inString) { if (c === '\\') i++; else if (c === '"') inString = false; }
+      else if (c === '"') inString = true;
+      else if (c === '[') depth++;
+      else if (c === ']' && --depth === 0) end = i + 1;
+    }
+    const rows = JSON.parse(rest.slice(0, end));
+    assert(rows.length > 0 && Array.isArray(rows[0]), 'MEASUREMENT INVALID: the Spring 1 table has rows');
+    const [code, , , , , title] = rows[0];
+    const route = '/spring-1/' + code + '/';
+    await goto(page, '/Lessons/');
+    await page.waitForSelector('#hub-spring-boards', { state: 'attached' });
+    assert.equal(await page.locator('#search').count(), 1, 'The hub keeps its one #search control');
+    const body = page.locator('#hub-spring-boards .hub-spring-body');
+    await page.fill('#search', title);
+    const link = page.locator('#hub-spring-list a[href="' + route + '"]');
+    await link.waitFor({ state: 'visible' });
+    const shown = await page.evaluate(() => ({
+      heading: (document.getElementById('hub-spring-heading') || {}).textContent,
+      label: document.getElementById('hub-spring-list').getAttribute('aria-label'),
+      live: document.getElementById('hub-spring-status').getAttribute('aria-live'),
+      status: document.getElementById('hub-spring-status').textContent.trim(),
+      items: document.querySelectorAll('#hub-spring-list li').length,
+    }));
+    assert.equal(shown.heading, 'Spring 1 boards', 'The list has its own heading');
+    assert(shown.label, 'The list is labelled');
+    assert.equal(shown.live, 'polite', 'Results are announced politely');
+    assert(shown.status, 'The result count is announced');
+    assert(shown.items >= 1 && shown.items <= 8, 'At most eight boards are listed');
+    await link.focus();
+    assert(await link.evaluate(a => document.activeElement === a), 'The board link takes keyboard focus');
+    assert.equal((await page.request.get(origin + route)).status(), 200, 'The board answers 200: ' + route);
+    await page.fill('#search', '');
+    await body.waitFor({ state: 'hidden' });
+    assert.equal(await page.locator('#hub-spring-list li').count(), 0, 'An empty query shows no list');
+    await page.fill('#search', 'zzqx nonesuch board');
+    await page.waitForTimeout(900);
+    assert(await body.isHidden(), 'A query with no match shows no list');
+    assert.equal(await page.locator('#hub-spring-list li').count(), 0, 'A query with no match lists nothing');
+    return { code, items: shown.items, status: shown.status };
   });
 
   await check('sitemap carries the overlay routes', async () => {
