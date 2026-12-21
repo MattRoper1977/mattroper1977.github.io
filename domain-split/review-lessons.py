@@ -9,23 +9,36 @@ logging.disable(logging.CRITICAL)
 warnings.filterwarnings('ignore')
 rules = gate.load_house_rules()
 tree = json.loads(Path('domain-split/education-publication-admission.json').read_text())['trees']['education-lessons']
-paths = [p for p in tree if p.lower().endswith(gate.OFFICE+('.pdf',))]
+paths = [p for p in gate.git('ls-files','-z').decode().split('\0') if p.lower().endswith(gate.OFFICE+('.pdf',))]
 def scan(p):
     ext = Path(p).suffix.lower()
+    if p not in tree:ext = 'other '+ext
     try:
         f = Path('lessons') / p
         if not f.is_file():return ext,['unavailable']
         data = f.read_bytes()
-        allowed = tree[p]
-        if hashlib.sha256(data).hexdigest() not in (allowed if isinstance(allowed,list) else [allowed]):
+        allowed = tree.get(p,[])
+        if p in tree and hashlib.sha256(data).hexdigest() not in (allowed if isinstance(allowed,list) else [allowed]):
             return ext,['different_bytes']
         text = gate.pdf_text(data) if ext=='.pdf' else gate.office_read(data)[2]
         flags = set()
         if not text.strip():flags.add('no_extractable_text')
-        if gate.staff_hits(text,rules['staff'],capital=True):flags.add('staff_key_candidate')
+        if gate.staff_hits(text,rules['staff'],capital=True):
+            flags.add('staff_key_candidate')
+            family = 'cover' if gate.path_findings(p,rules,'item') else 'worksheet' if p.startswith('Science/Grow/resources/GS_W') else 'other'
+            flags.add('candidate_'+family)
+            if family=='other' and p in tree:
+                flags.add('review_'+hashlib.sha256(p.encode()).hexdigest()[:16])
+        if ext.endswith('.pdf') and text.strip()=='':
+            import pypdf,io
+            if any(len(page.images) for page in pypdf.PdfReader(io.BytesIO(data)).pages):flags.add('image_only')
         findings = gate.text_findings(text,rules,'item')
         flags.update('slot' if ': T ' in f else 'working_trace' for f in findings)
-        if findings:flags.add('slot_or_trace')
+        if findings:
+            flags.add('slot_or_trace')
+            for family in ['slots','leftovers']:
+                for k,rx in rules[family]:
+                    if rx.search(text):flags.add('type_'+k)
         return ext,['read',*flags]
     except Exception as err:
         return ext,['unreadable_'+type(err).__name__]
