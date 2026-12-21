@@ -1,79 +1,95 @@
-const {chromium} = require('playwright');
-const assert = require('node:assert/strict');
-const path = require('node:path');
+const {chromium}=require('playwright');
+const path=require('node:path'),assert=require('node:assert/strict');
 (async()=>{
  const browser=await chromium.launch();
- let failures=0;
+ let issues=[];
  try{
- for(const width of [390,1366,320,360,375,385,414,441,680,768])for(const kind of ['home','play']){
- const p=await browser.newPage({viewport:{width,height:width===1366?768:844},serviceWorkers:'block'});
- const errors=[],seen=[];
- try{
- p.on('pageerror',e=>errors.push(e.message));
- const play=kind==='play';
- const base=play?'https://www.madebymatt-play.uk/':'https://madebymatt.uk/';
- for(const ext of ['css','js']){
- const name=kind+'.'+ext;
- await p.route('**/'+name+'*',r=>{
-  if(!new URL(r.request().url()).pathname.endsWith('/'+name))return r.continue();
-  seen.push(name);return r.fulfill({path:path.resolve(__dirname,kind,name)});
- });
- }
- await p.goto(base,{waitUntil:'domcontentloaded',timeout:40000});
- await p.waitForSelector(play?'.shelf-links':'#home-lesson-search',{state:'attached',timeout:10000});
- assert.equal(new Set(seen).size,2);
- const fit=async()=>{const d=await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth,document.querySelector('main').scrollWidth]);assert(d[1]<=d[0]+1&&d[2]<=d[0]+1,JSON.stringify(d));};
- await fit();
- if(play){
- assert(await p.locator('.shelf-links').isHidden());
- const header = await p.evaluate(()=>{
- const rect=s=>document.querySelector(s).getBoundingClientRect();
- return {brand:rect('.brand-text span').right, find:rect('#search-jump').left, bottom:rect('.brand-text strong').bottom};
- });
- assert(header.brand<=header.find && header.bottom<=56,JSON.stringify(header));
- const init=await p.evaluate(()=>{
- const ids=JSON.parse(document.getElementById('play-data').textContent).games.filter(x=>x.group==='games').map(x=>x.id);
- localStorage.setItem('mbm_play_recently_opened_v1',JSON.stringify(ids.slice(0,2)));
- localStorage.setItem('mbm_play_favourites_v1',JSON.stringify(ids.slice(2,4)));
- localStorage.setItem('untouched_save','fictional');
- return ids.length;
- });
- assert.equal(init,70); await p.reload({waitUntil:'domcontentloaded'});await p.locator('.shelf-links').waitFor();
- await fit();
- }
- if([390,1366].includes(width)){
- const bytes=await p.screenshot({type:'jpeg',quality:62});
- const b=bytes.toString('base64');
- for(let i=0;i<b.length;i+=6000)console.log('shot-'+kind+'-'+width+' '+b.slice(i,i+6000));
- }
- if(play){
- for(const [idx,id] of [[0,'again-heading'],[1,'saved-heading']]){
- const link=p.locator('.shelf-links a').nth(idx);assert((await link.boundingBox()).height>=44);
- await link.focus();await link.press('Enter');
- assert.equal(await p.evaluate(()=>document.activeElement.id),id);
- assert((await p.locator('#'+id).boundingBox()).y>=55);
- }
- await p.locator('#clear-again-btn').click();
- assert(await p.locator('.shelf-links a').first().isHidden());
- assert.equal(await p.locator('#saved-grid [data-favourite]').count(),2);
- assert.equal(await p.evaluate(()=>localStorage.getItem('untouched_save')),'fictional');
- await p.locator('#search-jump').click();await p.keyboard.type('Town Life');
- assert(await p.locator('#game-grid [data-card]:visible').count()>=1);
- }else{
- const gap=await p.evaluate(()=>{
- const rect=s=>document.querySelector(s).getBoundingClientRect();
- return rect('.mbm-unified-search').top>=rect('.mbm-unified-brand').bottom || rect('.mbm-unified-brand strong').right<=rect('.mbm-unified-search').left;
- });
- assert(gap,'Education brand overlap');
- assert.equal(await p.locator('.home-lesson-lookup a').getAttribute('href'),'/spring-1/');
- await p.fill('#home-lesson-search','colour of waiting');await p.press('#home-lesson-search','Enter');
- await p.waitForURL('**/resources/?q=*');
- await p.locator('#lessonList a[href*="spring-1/"]').first().waitFor({timeout:12000});
- }
- assert.deepEqual(errors,[]);console.log('PASS',kind,width);
- }catch(e){console.log('FAIL',kind,width,String(e).slice(0,360),errors.slice(0,3),seen);failures++}
- finally{await p.close()}
- }
+  for(const kind of ['play','home']){
+   const isPlay=kind==='play';
+   const base=isPlay?'https://www.madebymatt-play.uk/':'https://madebymatt.uk/';
+   const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block'});
+   const p=await ctx.newPage(), injected=new Set();
+   p.on('pageerror',()=>issues.push('app-error-'+kind));
+   await p.route('**/*',r=>{
+     const req=r.request(),u=new URL(req.url());
+     if(!['GET','HEAD'].includes(req.method()))return r.abort();
+     for(const suffix of ['.css','.js'])if(u.origin===new URL(base).origin&&u.pathname.endsWith('/'+kind+suffix)){
+       injected.add(suffix);return r.fulfill({path:path.resolve(__dirname,kind,kind+suffix)});
+     }
+     return r.continue();
+   });
+   await p.goto(base,{waitUntil:'domcontentloaded'});
+   await p.locator(isPlay?'#query':'#home-lesson-search').waitFor({state:'attached'});
+   assert.equal(injected.size,2);
+   let routes=[];
+   if(isPlay){
+     const results=await p.evaluate(async()=>{
+       const games=JSON.parse(document.getElementById('play-data').textContent).games.filter(g=>g.group==='games');
+       const fails=[],q=document.getElementById('query');
+       const calm=document.documentElement.classList.contains('calm');
+       for(const [i,g] of games.entries()){
+         q.value=g.displayTitle||g.title;
+         q.dispatchEvent(new Event('input'));
+         const card=document.querySelector('#game-grid [data-card="'+CSS.escape(g.id)+'"]');
+         if(!card||card.hidden||card.querySelector('a[data-play]').href!==new URL(g.route,location.href).href)fails.push(i);
+       }
+       q.value='';q.dispatchEvent(new Event('input'));
+       return {fails,calm,routes:games.map(g=>g.route)};
+     });
+     routes=results.routes;assert.equal(routes.length,70);
+     console.log('Play title matches',routes.length-results.fails.length,'of',routes.length,'Calm',results.calm);
+     if(!results.calm||results.fails.length)issues.push(['Play',results.fails]);
+     await p.locator('#expand-btn').click();
+     const sizes=await p.evaluate(async()=>{
+       const list=[...document.querySelectorAll('#game-grid [data-card] img')];
+       for(const img of list)img.loading='eager';
+       return (await Promise.all(list.map(async img=>{try{await img.decode();return img.naturalWidth>0}catch(e){return false}}))).filter(Boolean).length;
+     });
+     console.log('Play pictures decoded',sizes);if(sizes!==70)issues.push(['art',sizes]);
+   }else{
+     await p.fill('#home-lesson-search','Spring 1');await p.press('#home-lesson-search','Enter');
+     await p.waitForURL('**/resources/?q=*');
+     await p.locator('#lessonList a[href*="/spring-1/"]').first().waitFor();
+     const tiles=await p.evaluate(async()=>{
+       const page=new DOMParser().parseFromString(await (await fetch('/spring-1/')).text(),'text/html');
+       return [...page.querySelectorAll('a[data-code]')].map(a=>[a.dataset.code,a.querySelector('strong').textContent.trim()]);
+     });
+     assert.equal(tiles.length,174);
+     routes=tiles.map(([code])=>'/spring-1/'+code+'/');
+     const fails=[];
+     for(let i=0;i<tiles.length;i+=12){
+       const res=await p.evaluate(entries=>{
+         const q=document.getElementById('rxSearch');
+         return entries.filter(([code,title])=>{
+           q.value=title;q.dispatchEvent(new Event('input'));
+           return !document.querySelector('#lessonList a[href="/spring-1/'+code+'/"]');
+         }).map(x=>x[0]);
+       },tiles.slice(i,i+12));
+       fails.push(...res);
+       await p.waitForTimeout(350);
+     }
+     console.log('Spring title matches',tiles.length-fails.length,'of',tiles.length);
+     if(fails.length)issues.push(['spring',fails]);
+   }
+   let count=0;
+   for(const [i,route] of routes.entries()){
+     const u=new URL(route,base); assert.equal(u.origin,new URL(base).origin);
+     let hit=false;
+     for(let attempt=0;attempt<2&&!hit;attempt++){
+       try{
+         const r=await ctx.request.get(u.href,{timeout:15000});
+         const url=new URL(r.url());
+         hit=r.status()===200&&url.origin===u.origin&&url.pathname!=='/'&&/text\/html/i.test(r.headers()['content-type'])&&(await r.body()).length>1200;
+         await r.dispose();
+       }catch{}
+       if(!hit)await p.waitForTimeout(1300);
+     }
+     if(hit)count++;else issues.push([kind,'destination',i]);
+     await p.waitForTimeout(120);
+   }
+   console.log(kind,'live HTML routes',count,'of',routes.length);
+   await ctx.close();
+  }
  }finally{await browser.close()}
- assert.equal(failures,0);
+ assert.deepEqual(issues,[]);
 })().catch(e=>{console.error(e);process.exitCode=1});
