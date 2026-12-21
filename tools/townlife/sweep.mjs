@@ -294,6 +294,8 @@ async function sweepCombination(browser, origin, engine, viewport) {
     }
     await page.waitForFunction(({ key, value }) => JSON.parse(localStorage.getItem(key)).profile === value, { key: SAVE_KEY, value: renamed }, { timeout: 5000 });
 
+    const idleStart = performance.now();
+    page.once('crash', () => console.error(`Browser crash: ${engine} ${viewport.width}x${viewport.height}, ${Math.round(performance.now()-idleStart)} ms since idle started`));
     evidence.idleWallMs = await waitForIdle(page);
     assertIdleWall(evidence.idleWallMs);
     await assertHealthy(page, 'after idle');
@@ -395,16 +397,23 @@ try {
   const controlBrowser = await playwright.chromium.launch(launchOptions('chromium'));
   try { report.controls = await positiveControls(controlBrowser, origin); }
   finally { await controlBrowser.close(); }
+  // Each viewport has always used a separate profile. Give it a separate
+  // process too, so an earlier profile cannot leak browser state into it.
+  // Keep the same serial order, controls, interactions and full idle duration.
   for (const engine of ENGINES) {
-    const browser = await playwright[engine].launch(launchOptions(engine));
-    try {
-      report.engineVersion = report.engineVersion || {};
-      report.engineVersion[engine] = browser.version();
-      for (const viewport of VIEWPORTS) report.combinations.push(await sweepCombination(browser, origin, engine, viewport));
-    } finally {
-      await browser.close();
+    for (const viewport of VIEWPORTS) {
+      const browser = await playwright[engine].launch(launchOptions(engine));
+      try {
+        report.engineVersion = report.engineVersion || {};
+        report.engineVersion[engine] ??= browser.version();
+        assert.equal(browser.version(), report.engineVersion[engine], 'browser build changed between viewports');
+        report.combinations.push(await sweepCombination(browser, origin, engine, viewport));
+      } finally {
+        await browser.close();
+      }
     }
   }
+  assert.equal(report.combinations.length, ENGINES.length * VIEWPORTS.length, 'incomplete serial sweep');
 } finally {
   await new Promise(resolveClose => server.close(resolveClose));
 }

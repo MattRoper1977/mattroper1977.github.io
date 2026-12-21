@@ -1157,10 +1157,21 @@ const dynamicEntityGrid=new SpatialHashGrid(128);
 let spatialFrameCandidates=0;
 const ContextSteeringStats={evaluations:0,rays:0,avoidances:0,deadlocksResolved:0,lastFrameAvoidances:0};
 const gridSparks=[];
-const skidCanvas = document.createElement('canvas');
-const skidCtx = skidCanvas.getContext('2d');
-skidCanvas.width = WORLD.w;
-skidCanvas.height = WORLD.h;
+// The persistent world-sized layer is transparent until the first tyre marks.
+let skidCtx=null;
+function drawTyreMarks(left,right){
+  if(!skidCtx){
+    const layer=document.createElement('canvas');
+    layer.width=WORLD.w;layer.height=WORLD.h;
+    skidCtx=layer.getContext('2d');
+    skidCtx.lineWidth=3;skidCtx.lineCap='round';
+  }
+  skidCtx.strokeStyle=`rgba(5,10,18,${Math.min(.34,.12+car.slip*.24)})`;
+  skidCtx.beginPath();
+  skidCtx.moveTo(car.lastSkidLeft.x,car.lastSkidLeft.y);skidCtx.lineTo(left.x,left.y);
+  skidCtx.moveTo(car.lastSkidRight.x,car.lastSkidRight.y);skidCtx.lineTo(right.x,right.y);
+  skidCtx.stroke();
+}
 const tyreSmoke=[];
 function emitTyreSmoke(x,y,intensity){
   const driftSetup=state.vehicleTune?.tyres==='drift'&&state.heat>=3;const colour=driftSetup?'100,216,212':'225,232,235';const count=Math.min(3,1+Math.floor(intensity*2));
@@ -1205,8 +1216,17 @@ class AudioEngine{
     const settings=zone==='bank'?{cutoff:11500,wet:[.15,.10,.06]}:zone==='indoor'?{cutoff:12500,wet:[.10,.065,.035]}:zone==='garage'?{cutoff:9000,wet:[.12,.085,.045]}:zone==='cabin'?{cutoff:3600,wet:[.018,.01,.004]}:{cutoff:state.weatherEffects&&WeatherSystem.type()==='rain'?9000:16000,wet:[.045,.025,.012]};
     this.dryFilter.frequency.setTargetAtTime(settings.cutoff,t,.12);this.wetGains.forEach((g,i)=>g.gain.setTargetAtTime(settings.wet[i],t,.12));
   }
+  // Repeating a target every tick restarts the same exponential approach.
+  // Keep following the surroundings while on foot. Driving re-arms the fade.
+  updateOnFoot(){
+    if(!this.initialised)return;
+    if(this.onFoot){this.updateAcousticZone();return}
+    this.updateEngine(0,false,false,1,0);
+    this.updateSkid(0);
+    this.onFoot=true;
+  }
   updateEngine(rpm,driving,throttle,gear=1,load=1){
-    if(!this.initialised)return;this.updateAcousticZone();const t=this.ctx.currentTime;if(!driving){this.engine.gain.gain.setTargetAtTime(0,t,.08);this.lastThrottle=false;return}
+    if(!this.initialised)return;this.onFoot=false;this.updateAcousticZone();const t=this.ctx.currentTime;if(!driving){this.engine.gain.gain.setTargetAtTime(0,t,.08);this.lastThrottle=false;return}
     const normalRpm=clamp(rpm,0,1.12),base=40+Math.pow(normalRpm,1.22)*(150+Math.max(1,gear)*22);this.engine.o1.frequency.setTargetAtTime(base,t,.025);this.engine.o2.frequency.setTargetAtTime(base*1.014,t,.025);this.engine.sub.frequency.setTargetAtTime(base*.5,t,.03);
     this.engine.filter.frequency.setTargetAtTime(250+normalRpm*1900+(throttle?720:0),t,.04);this.engine.gain.gain.setTargetAtTime(.055+normalRpm*.10+clamp(load,0,1)*.025,t,.045);
     if(this.lastThrottle&&!throttle&&normalRpm>.62)this.exhaustPop();this.lastThrottle=throttle;
@@ -1227,7 +1247,7 @@ class AudioEngine{
   heartbeat(){this.beep(86,.06,.13,'sine');setTimeout(()=>this.beep(64,.08,.09,'sine'),90)}
   scanPing(success=true){this.beep(success?880:170,success?.08:.14,success?.14:.18,success?'sine':'sawtooth')}
   repair(){this.beep(420,.08,.09,'square');setTimeout(()=>this.beep(620,.12,.10,'triangle'),90)}
-  setGridHum(loadRatio,powered){if(!this.initialised||!this.grid.gain)return;const target=powered&&loadRatio>.38?clamp((loadRatio-.38)*.085,0,.065):0;this.grid.gain.gain.setTargetAtTime(target,this.ctx.currentTime,.08)}
+  setGridHum(loadRatio,powered){if(!this.initialised||!this.grid.gain)return;const target=powered&&loadRatio>.38?clamp((loadRatio-.38)*.085,0,.065):0;if(this.grid.target===target)return;this.grid.gain.gain.setTargetAtTime(target,this.ctx.currentTime,.08);this.grid.target=target}
   switchClick(){this.beep(760,.032,.11,'sine');this.noiseBurst(.018,.025,1200)}
   breakerTrip(){this.beep(118,.09,.27,'sawtooth');this.noiseBurst(.055,.15,2100);setTimeout(()=>this.beep(2300,.026,.12,'triangle'),16)}
   powerRestore(){this.beep(440,.05,.12,'triangle');setTimeout(()=>this.beep(680,.08,.10,'sine'),55)}
@@ -1353,7 +1373,17 @@ const WeatherSystem={
     for(const splash of this.splashes)splash.life--;this.splashes=this.splashes.filter(s=>s.life>0).slice(-40);
   },
   drawWorld(c){if(this.type()!=='fog')return;c.save();const stride=RenderBudget.profile().fogStride;for(let i=0;i<this.fog.length;i+=stride){const fog=this.fog[i];if(!pointInCamera(fog.x,fog.y,fog.r+80))continue;const g=c.createRadialGradient(fog.x,fog.y,0,fog.x,fog.y,fog.r);g.addColorStop(0,`rgba(210,225,230,${fog.a})`);g.addColorStop(1,'rgba(210,225,230,0)');c.fillStyle=g;c.beginPath();c.arc(fog.x,fog.y,fog.r,0,Math.PI*2);c.fill()}c.restore()},
-  drawScreen(c){if(this.type()!=='rain')return;c.save();c.setTransform(DPR,0,0,DPR,0,0);c.globalCompositeOperation='screen';c.strokeStyle=skyAlpha()>.1?'rgba(185,220,235,.34)':'rgba(145,180,198,.24)';c.lineWidth=1.15;c.beginPath();const stride=RenderBudget.profile().rainStride;for(let i=0;i<this.rain.length;i+=stride){const drop=this.rain[i];c.moveTo(drop.x,drop.y);c.lineTo(drop.x-drop.drift,drop.y-drop.len)}c.stroke();c.strokeStyle='rgba(185,220,235,.28)';for(let i=0;i<this.splashes.length;i+=stride){const splash=this.splashes[i];c.globalAlpha=splash.life/18;c.beginPath();c.ellipse(splash.x,splash.y,splash.r*(1-splash.life/18+.2),splash.r*.35,0,0,Math.PI*2);c.stroke()}c.restore()}
+  drawScreen(c){if(this.type()!=='rain')return;c.save();c.setTransform(DPR,0,0,DPR,0,0);c.globalCompositeOperation='screen';c.strokeStyle=skyAlpha()>.1?'rgba(185,220,235,.34)':'rgba(145,180,198,.24)';c.lineWidth=1.15;c.beginPath();const stride=RenderBudget.profile().rainStride;for(let i=0;i<this.rain.length;i+=stride){const drop=this.rain[i];c.moveTo(drop.x,drop.y);c.lineTo(drop.x-drop.drift,drop.y-drop.len)}
+    // Bound the temporary stroke mask. Three clips replay the same path,
+    // meeting on a backing-pixel boundary even at fractional display scales.
+    const split=Math.max(1,Math.ceil(c.canvas.width/3));
+    for(let x=0;x<c.canvas.width;x+=split){
+      const band=new Path2D();
+      band.rect(x,0,split,c.canvas.height);
+      c.save();c.setTransform(1,0,0,1,0,0);c.clip(band);
+      c.setTransform(DPR,0,0,DPR,0,0);c.stroke();c.restore();
+    }
+    c.strokeStyle='rgba(185,220,235,.28)';for(let i=0;i<this.splashes.length;i+=stride){const splash=this.splashes[i];c.globalAlpha=splash.life/18;c.beginPath();c.ellipse(splash.x,splash.y,splash.r*(1-splash.life/18+.2),splash.r*.35,0,0,Math.PI*2);c.stroke()}c.restore()}
 };
 window.__MBM_WEATHER_RESIZE__=()=>WeatherSystem.reset();
 WeatherSystem.reset();
@@ -1378,7 +1408,9 @@ const RenderBudget={
     if(this.samples.length<45||this.frameIndex%45!==0)return;
     const recent=this.samples.slice(-45).sort((a,b)=>a-b),trim=Math.min(5,Math.floor(recent.length*.1)),windowed=recent.slice(trim,recent.length-trim||recent.length),average=windowed.reduce((sum,value)=>sum+value,0)/Math.max(1,windowed.length);
     this.measuredFps=1000/Math.max(1,average);
-    if(this.forced||performance.now()-this.lastSwitch<1500)return;
+    // Cheap idle frames should not increase active graphics quality. Keep
+    // counting every frame and measuring its actual interval as usual.
+    if(this.forced||nextRestPaint||performance.now()-this.lastSwitch<1500)return;
     let next=this.level;
     if(average>22.5)next='performance';
     else if(average>19&&this.level==='high')next='balanced';
@@ -2841,11 +2873,11 @@ function updateVehicle(){
   if(car.collisionCooldown>0)car.collisionCooldown--;if(car.nitroTimer>0)car.nitroTimer--;if(car.nitroCooldown>0)car.nitroCooldown--;car.nitroCharge=car.nitroCooldown>0?1-car.nitroCooldown/480:1;
   if(state.cargo?.fragile&&car.slip>.43&&speed>3){const loss=(car.slip-.43)*.05*(speed-2);state.cargo.integrity=clamp(Number(state.cargo.integrity||100)-loss,0,100);saveDirty=true;if(Math.random()<.025)audio.glassRattle();updateCargoHUD()}
   const rearX=car.x-Math.cos(car.angle)*31,rearY=car.y-Math.sin(car.angle)*31,lateral=13,left={x:rearX-Math.sin(car.angle)*lateral,y:rearY+Math.cos(car.angle)*lateral},right={x:rearX+Math.sin(car.angle)*lateral,y:rearY-Math.cos(car.angle)*lateral};
-  if(car.slip>.24&&speed>2){skidCtx.strokeStyle=`rgba(5,10,18,${Math.min(.34,.12+car.slip*.24)})`;skidCtx.lineWidth=3;skidCtx.lineCap='round';if(car.lastSkidLeft&&car.lastSkidRight){skidCtx.beginPath();skidCtx.moveTo(car.lastSkidLeft.x,car.lastSkidLeft.y);skidCtx.lineTo(left.x,left.y);skidCtx.moveTo(car.lastSkidRight.x,car.lastSkidRight.y);skidCtx.lineTo(right.x,right.y);skidCtx.stroke()}car.lastSkidLeft=left;car.lastSkidRight=right;if(Math.random()<clamp(car.slip*.34,0,.42))emitTyreSmoke(rearX,rearY,car.slip)}else{car.lastSkidLeft=null;car.lastSkidRight=null}
+  if(car.slip>.24&&speed>2){if(car.lastSkidLeft&&car.lastSkidRight)drawTyreMarks(left,right);car.lastSkidLeft=left;car.lastSkidRight=right;if(Math.random()<clamp(car.slip*.34,0,.42))emitTyreSmoke(rearX,rearY,car.slip)}else{car.lastSkidLeft=null;car.lastSkidRight=null}
   car.lastForwardVelocity=forwardVelocity;car.lastThrottle=throttle;updatePowertrainHUD(speed);
 }
 function updatePlayer(){
-  audio.updateEngine(0,false,false,1,0);audio.updateSkid(0);updatePowertrainHUD(0);
+  audio.updateOnFoot();updatePowertrainHUD(0);
   if(player.seatedOn||buildMode){player.moving=false;return}
   let dx=0,dy=0;
   if(keys.w||keys.arrowup)dy--;
@@ -2875,28 +2907,33 @@ function updateWorldStep(){
   updateMissionProgress();
   currentInteraction=findInteraction();
   const prompt=$('interactionPrompt');
-  if(currentInteraction&&!buildMode){$('interactionText').textContent=currentInteraction.label;prompt.style.display='flex'}else prompt.style.display='none';
+  if(currentInteraction&&!buildMode){setHUDText('interactionText',currentInteraction.label);prompt.style.display='flex'}else prompt.style.display='none';
   uiTimer++;
   if(uiTimer>=6){uiTimer=0;updateUI(false)}
 }
 
+// Preserve existing text nodes when a fixed update has no new information.
+function setHUDText(id,value){
+  const node=$(id);
+  if(node.textContent!==value)node.textContent=value;
+}
 function updateUI(force=false){
-  $('profileLabel').textContent=state.profile;
-  $('cashLabel').textContent=`£${Math.round(state.cash)}`;
-  $('roleLabel').textContent=state.role;
-  $('timeLabel').textContent=fmtTime(state.time);$('dayLabel').textContent=String(state.day);
-  $('vehicleLabel').textContent=car.inCar?'Driving':car.active?'Nearby':'On foot';
-  $('jobsLabel').textContent=String(Number(state.stats.jobsCompleted||0));$('heatLabel').textContent=`${state.heat.toFixed(1)} / 5`;$('bondsLabel').textContent=`£${Math.floor(state.dirtyBonds)}`;$('prosperityLabel').textContent=`${Math.round(state.governance.prosperity)} / 100`;$('heatBondsLabel').textContent=`£${Math.floor(state.dirtyBonds)}`;$('heatStars').textContent=heatStars();$('heatStars').setAttribute('aria-label',`Heat ${state.heat.toFixed(1)} out of five`);$('weatherLabel').textContent=WeatherSystem.label();
-  $('missionLabel').textContent=missionText(state.mission);
+  setHUDText('profileLabel',state.profile);
+  setHUDText('cashLabel',`£${Math.round(state.cash)}`);
+  setHUDText('roleLabel',state.role);
+  setHUDText('timeLabel',fmtTime(state.time));setHUDText('dayLabel',String(state.day));
+  setHUDText('vehicleLabel',car.inCar?'Driving':car.active?'Nearby':'On foot');
+  setHUDText('jobsLabel',String(Number(state.stats.jobsCompleted||0)));setHUDText('heatLabel',`${state.heat.toFixed(1)} / 5`);setHUDText('bondsLabel',`£${Math.floor(state.dirtyBonds)}`);setHUDText('prosperityLabel',`${Math.round(state.governance.prosperity)} / 100`);setHUDText('heatBondsLabel',`£${Math.floor(state.dirtyBonds)}`);setHUDText('heatStars',heatStars());$('heatStars').setAttribute('aria-label',`Heat ${state.heat.toFixed(1)} out of five`);setHUDText('weatherLabel',WeatherSystem.label());
+  setHUDText('missionLabel',missionText(state.mission));
   $('roleSelect').value=state.role;
   $('sirenBtn').classList.toggle('active',car.siren);
   $('buildBtn').classList.toggle('active',buildMode);
-  $('lightsBtn').classList.toggle('active',car.lights);$('nitroBtn').disabled=!state.vehicleTune.nitrous;$('nitroBtn').classList.toggle('active',car.nitroTimer>0);$('nitroLabel').textContent=!state.vehicleTune.nitrous?'Locked':car.nitroCooldown>0?`${Math.ceil(car.nitroCooldown/60)}s`:'Ready';$('nitroFill').style.width=`${Math.round((car.nitroCharge||0)*100)}%`;updateUnlocks();
+  $('lightsBtn').classList.toggle('active',car.lights);$('nitroBtn').disabled=!state.vehicleTune.nitrous;$('nitroBtn').classList.toggle('active',car.nitroTimer>0);setHUDText('nitroLabel',!state.vehicleTune.nitrous?'Locked':car.nitroCooldown>0?`${Math.ceil(car.nitroCooldown/60)}s`:'Ready');$('nitroFill').style.width=`${Math.round((car.nitroCharge||0)*100)}%`;updateUnlocks();
   document.body.classList.toggle('high-contrast',state.highContrast);updateUtilityHUD();
   if(force)updateCargoHUD();
 }
 
-function updateUtilityHUD(){const panel=$('utilityPanel'),plot=ownedPlot(),inside=plot?.house&&!car.inCar&&rectContains(houseShell(plot),player.x,player.y),visible=state.utilityTelemetry!==false&&inside&&!isAnyModalOpen();panel.style.display=visible?'block':'none';if(!visible){audio.setGridHum(0,false);return}const util=UtilityManager.evaluate(plot,0,true),ratio=clamp(util.loadWatts/Math.max(1,util.availableWatts),0,1);$('utilityStatusLabel').textContent=util.breakerTripped?'TRIPPED':util.powered?'ONLINE':'OFFLINE';$('utilityLed').classList.toggle('tripped',!util.powered);$('utilitySourceLabel').textContent=SOURCE_LABELS[util.source];$('utilityLoadLabel').textContent=`${util.loadWatts} / ${util.availableWatts} W`;$('utilityLoadFill').style.width=`${ratio*100}%`;$('utilityLoadFill').style.background=util.breakerTripped?'var(--danger)':ratio>.82?'var(--gold)':'var(--lime)';$('utilityBatteryLabel').textContent=util.batteryInstalled?`${Math.round(util.batteryCharge)}%`:'Not installed';$('utilityFuelLabel').textContent=util.generatorInstalled?`${Math.round(util.generatorFuel)}%`:'Not installed';UtilityManager.updateHum()}
+function updateUtilityHUD(){const panel=$('utilityPanel'),plot=ownedPlot(),inside=plot?.house&&!car.inCar&&rectContains(houseShell(plot),player.x,player.y),visible=state.utilityTelemetry!==false&&inside&&!isAnyModalOpen();panel.style.display=visible?'block':'none';if(!visible){audio.setGridHum(0,false);return}const util=UtilityManager.evaluate(plot,0,true),ratio=clamp(util.loadWatts/Math.max(1,util.availableWatts),0,1);setHUDText('utilityStatusLabel',util.breakerTripped?'TRIPPED':util.powered?'ONLINE':'OFFLINE');$('utilityLed').classList.toggle('tripped',!util.powered);setHUDText('utilitySourceLabel',SOURCE_LABELS[util.source]);setHUDText('utilityLoadLabel',`${util.loadWatts} / ${util.availableWatts} W`);$('utilityLoadFill').style.width=`${ratio*100}%`;$('utilityLoadFill').style.background=util.breakerTripped?'var(--danger)':ratio>.82?'var(--gold)':'var(--lime)';setHUDText('utilityBatteryLabel',util.batteryInstalled?`${Math.round(util.batteryCharge)}%`:'Not installed');setHUDText('utilityFuelLabel',util.generatorInstalled?`${Math.round(util.generatorFuel)}%`:'Not installed');UtilityManager.updateHum()}
 
 function skyAlpha(){
   const hour=state.time;
@@ -3096,7 +3133,7 @@ function drawDebugColliders(c){
   if(!QA_MODE||!window.MBMTownLifeQA?.showColliders)return;ensureColliders();c.save();c.strokeStyle='rgba(255,77,109,.75)';c.lineWidth=2;for(const rect of playerColliders)c.strokeRect(rect.x,rect.y,rect.w,rect.h);c.strokeStyle='rgba(100,216,212,.6)';for(const rect of vehicleColliders)c.strokeRect(rect.x,rect.y,rect.w,rect.h);if(roadblock.active&&roadblock.rect)c.strokeRect(roadblock.rect.x,roadblock.rect.y,roadblock.rect.w,roadblock.rect.h);c.restore();
 }
 function drawWorld(c){
-  drawGround(c);for(const plot of plots)if(rectInCamera(plot,140))drawPlot(c,plot);for(const location of locations)if(rectInCamera(location,140))drawCivicBuilding(c,location);if(rectInCamera({x:760,y:1580,w:300,h:380},120))drawPark(c);drawWetDynamicReflections(c);c.drawImage(skidCanvas,0,0);drawTyreSmoke(c);
+  drawGround(c);for(const plot of plots)if(rectInCamera(plot,140))drawPlot(c,plot);for(const location of locations)if(rectInCamera(location,140))drawCivicBuilding(c,location);if(rectInCamera({x:760,y:1580,w:300,h:380},120))drawPark(c);drawWetDynamicReflections(c);if(skidCtx)c.drawImage(skidCtx.canvas,0,0);drawTyreSmoke(c);
   traffic.forEach(entity=>{if(pointInCamera(entity.x,entity.y,100))entity.draw(c)});pedestrians.forEach(entity=>{if(pointInCamera(entity.x,entity.y,90))entity.draw(c)});Object.values(anchorCitizens).forEach(entity=>{if(pointInCamera(entity.x,entity.y,140))entity.draw(c)});drawPoliceResponse(c);WeatherSystem.drawWorld(c);
   drawGridSparks(c);drawNightBase(c,skyAlpha());
   const marker=missionPoint();if(marker&&pointInCamera(marker.x,marker.y,160))drawMarker(c,marker.x,marker.y);if(car.active&&pointInCamera(car.x,car.y,100))drawCar(c);if(!car.inCar&&pointInCamera(player.x,player.y,100))drawPlayer(c);drawDebugColliders(c);
@@ -3120,8 +3157,38 @@ function renderLighting(){
   if(updatePass){lightCtx.setTransform(1,0,0,1,0,0);lightCtx.clearRect(0,0,lightCanvas.width,lightCanvas.height);lightCtx.save();Camera.apply(lightCtx,DPR*profile.lightScale);drawEmissivePass(lightCtx,Math.max(.12,skyAlpha()));lightCtx.restore();lastLightingLevel=profile.level}
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='screen';ctx.imageSmoothingEnabled=true;ctx.drawImage(lightCanvas,0,0,canvas.width,canvas.height);ctx.restore();
 }
-function render(){
-  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.save();Camera.apply(ctx);drawWorld(ctx);drawBuildOverlay(ctx);ctx.restore();renderLighting();WeatherSystem.drawScreen(ctx);CCTVManager.update();if(RenderBudget.frameIndex%RenderBudget.profile().miniEvery===0)renderMini();if(PulseStabiliser.active)PulseStabiliser.render();
+// Only the large world canvas rests. The simulation, sound, save timers,
+// camera feeds, minimap and other interface work retain their own cadence.
+const REST_AFTER_MS=60000, REST_PAINT_MS=500;
+let lastTownActivity=performance.now(), nextRestPaint=0;
+function wakeTownView(){lastTownActivity=performance.now()}
+function townViewAtRest(now){
+  if(now-lastTownActivity<REST_AFTER_MS)return false;
+  if(player.moving||car.inCar||car.siren||buildMode||isAnyModalOpen()||
+     state.mission||state.cargo||state.heat>0||state.bankAlarm||state.cctv.pipOpen||
+     interceptors.length||roadblock.active||colliderDirty||Object.values(keys).some(Boolean))return false;
+  // A nearby citizen can start a conversation. Powered furnishings include
+  // in-world monitors with independent live buffers and utility state.
+  if(Object.values(anchorCitizens).some(p=>p.visible&&Math.hypot(player.x-p.x,player.y-p.y)<125))return false;
+  return !plots.some(plot=>plot.props.some(item=>PROP[item.type]?.watts||item.type==='cctvMonitor'));
+}
+function render(now){
+  const resting=townViewAtRest(now);
+  if(!resting||now>=nextRestPaint){
+    // Never reuse stale lighting across an idle repaint or the first input.
+    if(resting||nextRestPaint){
+      lastLightingLevel='';
+      if(resting!==Boolean(nextRestPaint))document.body.classList.toggle('town-view-resting',resting);
+    }
+    // Resume adaptation with a fresh window of full-rate frames.
+    if(!resting&&nextRestPaint)RenderBudget.samples.length=0;
+    nextRestPaint=resting?now+REST_PAINT_MS:0;
+    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.save();Camera.apply(ctx);drawWorld(ctx);drawBuildOverlay(ctx);ctx.restore();renderLighting();WeatherSystem.drawScreen(ctx);
+  }else{
+    // Drawing a visible home also normalises its saved utility record.
+    for(const plot of plots)if(plot.house&&rectInCamera(plot,140))utilityFor(plot);
+  }
+  CCTVManager.update();if(RenderBudget.frameIndex%RenderBudget.profile().miniEvery===0)renderMini();if(PulseStabiliser.active)PulseStabiliser.render();
 }
 
 function applyImportedState(data){
@@ -3149,7 +3216,11 @@ function setRole(role){
 
 function wireInterface(){
   document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>closeModal(button.dataset.close)));
-  $('startBtn').onclick=()=>{state.profile=($('profileName').value.trim()||'Player').slice(0,18);$('welcome').style.display='none';$('welcome').setAttribute('aria-hidden','true');state.firstRun=false;saveSoon();updateUI(true);wakeAudio();notify(`Welcome to Town Life, ${state.profile}`)};
+  $('startBtn').onclick=()=>{state.profile=($('profileName').value.trim()||'Player').slice(0,18);$('welcome').style.display='none';$('welcome').setAttribute('aria-hidden','true');state.firstRun=false;
+    // A periodic save may already exist after a long first visit. Commit the
+    // chosen profile before leaving the welcome screen, retrying if needed.
+    if(!saveNow())saveSoon();
+    updateUI(true);wakeAudio();notify(`Welcome to Town Life, ${state.profile}`)};
   $('openHelpFromWelcome').addEventListener('keydown',event=>{
     if(event.key!=='Tab'||event.shiftKey||$('welcome').style.display!=='grid')return;
     const exit=$('mbmexit-back');
@@ -3226,6 +3297,12 @@ function handleKeyboardDown(event){
 function handleKeyboardUp(event){keys[event.key.toLowerCase()]=false}
 
 function wireInput(){
+  const passiveCapture={capture:true,passive:true};
+  for(const type of ['keydown','keyup','pointerdown','pointerup','pointermove','pointercancel',
+    'wheel','click','input','change','focus','resize','pageshow']){
+    addEventListener(type,wakeTownView,passiveCapture);
+  }
+  document.addEventListener('visibilitychange',wakeTownView,passiveCapture);
   addEventListener('keydown',trapModalFocus,true);
   addEventListener('keydown',handleKeyboardDown);
   addEventListener('keyup',handleKeyboardUp);
@@ -3250,7 +3327,7 @@ let accumulator=0;
 function frame(now){
   const elapsed=Math.min(120,now-lastFrame);lastFrame=now;accumulator+=elapsed;RenderBudget.observe(elapsed);
   while(accumulator>=FIXED_STEP){updateWorldStep();accumulator-=FIXED_STEP}
-  render();requestAnimationFrame(frame);
+  render(now);requestAnimationFrame(frame);
 }
 
 function installQAInterface(){
@@ -3431,6 +3508,10 @@ button,.swatch,.btn-select-grid button{min-width:44px;min-height:44px}
 }
 body.v6-town-calm #v6TownClutch,body.v6-town-calm #v6TownFinish{display:none}
 body.v6-town-calm #v6TownDirector{transition:none}
+/* Stop continuously resampling the world underneath stationary controls. */
+body.town-view-resting .hud,
+body.town-view-resting .dpad button,
+body.town-view-resting .actionPad button{-webkit-backdrop-filter:none;backdrop-filter:none}
 </style>
 <canvas id="v6TownAdvisory" aria-hidden="true"></canvas>
 <div id="v6TownTray" aria-hidden="true"></div>
@@ -3458,7 +3539,7 @@ body.v6-town-calm #v6TownDirector{transition:none}
 (function(){
 'use strict';
 var GAME_ID='town-life',VERSION='6.0.0',PROFILE_KEY='mbm_v6_town_life_profile';
-var AUTHORITY_SHA='fd06cd07cf25cea31ca48a6e983241fd4696bd1490ae0d688cfe741395c31e7d';
+var AUTHORITY_SHA='9d7b01dc322e171df064dd78c93028aa5ab39face955232fdd9526baf4266ccd';
 var LEGACY_KEYS=['mbm_town_life_v10','mbm_town_life_v09','mbm_town_life_v08','mbm_town_life_v07','mbm_town_life_v06','mbm_town_life_v05','mbm_town_life_v04','mbm_town_life_v03','mbm_town_life_v02','mbm_town_life_v01'];
 var migration={legacyUntouched:true,profileReady:false,sourcePresent:[]};
 function raw(key){try{return localStorage.getItem(key);}catch(e){return null;}}
