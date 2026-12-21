@@ -379,6 +379,71 @@ def clean_shell(text, is_game, prefix):
         inp.set('placeholder',inp.get('placeholder').replace('subject, game, pathway','subject, pathway'))
     return lhtml.tostring(doc,encoding='unicode',doctype='<!doctype html>')
 
+def index_spring_boards(site, ordered):
+    """Add the same reviewed board routes to Resources and Quick find, without creating pack rows."""
+    from collections import Counter
+
+    hub = site / 'spring-1'
+    tiles = lhtml.fromstring((hub / 'index.html').read_text(encoding='utf-8')).xpath('//a[@data-code]')
+    by_code = {a.get('data-code'): a for a in tiles}
+    if (hub.is_symlink() or len(tiles) != 174 or len(by_code) != len(tiles)
+            or Counter(a.get('data-week') for a in tiles) != {str(n): 29 for n in range(1, 7)}
+            or set(by_code) != {p.parent.name for p in hub.glob('*/index.html')}):
+        raise ValueError('The published Spring 1 board list and six-week hub must agree')
+
+    # Read only the declarative board data. Do not execute the subject script.
+    data = (hub / 'subject-boards.js').read_text(encoding='utf-8')
+    marker = 'const boards = '
+    if data.count(marker) != 1:
+        raise ValueError('Expected one Spring 1 board table')
+    rows, _ = json.JSONDecoder().raw_decode(data.split(marker, 1)[1])
+    if len(rows) != len(tiles) or {row[0] for row in rows} != set(by_code):
+        raise ValueError('The Spring 1 subject links and hub must list the same boards')
+
+    lessons, quick = [], []
+    lanes = {'BUILD': 'BASE', 'GROW': 'TRACK', 'LAUNCH': 'SUMMIT', 'ALL': 'ALL'}
+    for code, cards, subject, pathway, part, title, _, reserve, summary, week in rows:
+        tile = by_code[code]
+        lane = tile.get('data-lane')
+        match = re.fullmatch(r'[A-Z_]+_S1_W0([1-6])(?:_[PL][1-3])?', code)
+        if (not match or int(match[1]) != week or tile.get('data-week') != str(week)
+                or tile.get('href') != f'./{code}/index.html' or lane != lanes[pathway]
+                or tile.findtext('strong') != title or tile.findtext('span') != summary
+                or not isinstance(cards, list) or not cards
+                or not all(isinstance(card, str) and card for card in cards)
+                or (hub / code).is_symlink() or (hub / code / 'index.html').is_symlink()
+                or not (hub / code / 'index.html').is_file()):
+            raise ValueError('Invalid Spring 1 search entry or destination')
+        keys = [code, subject, tile.get('data-subject'), pathway, lane, f'Lesson {part}',
+                f'Week {week}', 'Spring 1', summary]
+        if reserve:
+            keys.append('Reserve')
+        route = f'/spring-1/{code}/'
+        lessons.append(dict(type='lesson', title=f'{title} · Spring 1 · Week {week}', subject=subject,
+                            keywords=keys, _href=route, _fmt='html', _tier=pathway, _cards=cards))
+        quick.append(dict(title=title, route=route, kind='lessons',
+                          meta=f'Spring 1 · Week {week} · {subject} · {lane}',
+                          hay=' '.join([title, *keys]).lower()))
+
+    # Leave the first twelve header suggestions and the existing sort order intact.
+    if len(ordered) < 12 or {row['route'] for row in ordered} & {row['route'] for row in quick}:
+        raise ValueError('Quick find defaults or Spring 1 routes have changed')
+    page = (site / 'resources/index.html').read_text(encoding='utf-8')
+    render = 'function render(){'
+    selector = ('  const lessons=(q||unit)?S.rows.filter(r=>isLesson(r)&&(!sub||r._card===sub)'
+                '&&(!pw||r._tier===pw)&&(!unit||r.unit===unit)&&matches(r,q)):[];')
+    if page.count(render) != 1 or page.count(selector) != 1 or 'const boardLessons=' in page:
+        raise ValueError('Review the Resources filters before adding Spring 1 search')
+    payload = json.dumps(lessons, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+    page = page.replace(render, 'const boardLessons=' + payload + ';\n' + render)
+    # Search only. Keep the catalogue's default view and unit filters unchanged.
+    extra = ("  if(q&&!unit) lessons.unshift(...boardLessons.filter(r=>(!sub||r._cards.includes(sub))"
+             "&&(!pw||r._tier===pw||r._tier==='ALL')&&matches(r,q)));")
+    write(site, 'resources/index.html', page.replace(selector, selector + '\n' + extra))
+    ordered[12:12] = quick
+    return len(quick)
+
+
 def build(output, lessons, apps=None, allow_sparse=False):
     games, game_dirs, is_game=make_classifier(lessons)
     roots={'site':(ROOT,''),'lessons':(lessons,'/Lessons/')}
@@ -582,7 +647,8 @@ def build(output, lessons, apps=None, allow_sparse=False):
         except OSError:
             pass
         ordered = [unified[k] for k in sorted(unified)]
-        write(output / 'education-site', 'data/mbm-unified-search.json', json.dumps({'schema': 1, 'entries': ordered}, ensure_ascii=False) + '\n')
+        report['spring_board_count'] = index_spring_boards(output / 'education-site', ordered)
+        write(output / 'education-site', 'data/mbm-unified-search.json', json.dumps({'schema': 1, 'entries': ordered}, ensure_ascii=False))
         report['unified_search_count'] = len(ordered)
     # Enrichment must never reintroduce excluded discovery records. Run after
     # every generator, including overlays, Apps, audiences and usage metadata.
