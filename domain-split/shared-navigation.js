@@ -473,6 +473,68 @@
     }
   });
 
+  // Spring 1 boards beside the Lessons hub search (21 Dec 2026, ruling item 4 option A).
+  // The hub's own search reads the Lessons catalogue, which holds no /spring-1/ board, so on
+  // /Lessons/ only, and only while a query is typed, a separate labelled list shows the
+  // matching boards from the same rows and matching (tokensMatch) as Quick find. The hub's
+  // own results and the #search control are never touched; with no script nothing changes.
+  if (['/Lessons/', '/Lessons/index.html'].includes(location.pathname)) {
+    const hubSearch = document.getElementById('search');
+    const hubBar = hubSearch && hubSearch.closest('.hub-bar');
+    if (hubSearch && hubBar && hubBar.parentNode) {
+      const SPRING_CAP = 8;
+      const box = document.createElement('section');
+      box.id = 'hub-spring-boards';
+      box.className = 'hub-spring-boards';
+      box.setAttribute('aria-labelledby', 'hub-spring-heading');
+      box.innerHTML =
+        '<p class="edu-cmd-status hub-spring-status" id="hub-spring-status" aria-live="polite" aria-atomic="true"></p>' +
+        '<div class="hub-spring-body" hidden>' +
+        '<h2 class="hub-spring-heading" id="hub-spring-heading">Spring 1 boards</h2>' +
+        '<ul class="edu-cmd-list" id="hub-spring-list" aria-label="Spring 1 boards that match your search"></ul>' +
+        '<p class="hub-spring-more"><a href="/spring-1/">All Spring 1 lessons, week by week</a></p>' +
+        '</div>';
+      hubBar.parentNode.insertBefore(box, hubBar.nextSibling);
+      const statusEl = box.querySelector('#hub-spring-status');
+      const body = box.querySelector('.hub-spring-body');
+      const list = box.querySelector('#hub-spring-list');
+      let springTimer = 0;
+      let springTurn = 0;
+      const clearSpring = () => { body.hidden = true; list.replaceChildren(); statusEl.textContent = ''; };
+      const renderSpring = () => {
+        const q = (hubSearch.value || '').trim();
+        const turn = ++springTurn;
+        if (!q) { clearSpring(); return; }
+        loadUnifiedEntries().then(entries => {
+          if (turn !== springTurn) return;
+          const rows = (entries || []).filter(item => typeof item.route === 'string'
+            && /^\/spring-1\/[A-Z0-9_]+\/$/.test(item.route)
+            && tokensMatch(item.hay || (item.title + ' ' + (item.meta || '')), q));
+          if (!rows.length) { clearSpring(); return; }
+          list.replaceChildren(...rows.slice(0, SPRING_CAP).map(item => {
+            const li = document.createElement('li');
+            li.className = 'edu-cmd-item';
+            const a = document.createElement('a');
+            a.href = item.route;
+            const strong = document.createElement('strong');
+            strong.textContent = item.title;
+            const small = document.createElement('small');
+            small.textContent = item.meta || '';
+            a.append(strong, small);
+            li.append(a);
+            return li;
+          }));
+          body.hidden = false;
+          statusEl.textContent = rows.length === 1 ? '1 Spring 1 board matches'
+            : rows.length + ' Spring 1 boards match' + (rows.length > SPRING_CAP ? ' (showing the first ' + SPRING_CAP + ')' : '');
+        }).catch(clearSpring);
+      };
+      hubSearch.addEventListener('input', () => { clearTimeout(springTimer); springTimer = setTimeout(renderSpring, 150); });
+      hubSearch.addEventListener('search', renderSpring);
+      if ((hubSearch.value || '').trim()) renderSpring();
+    }
+  }
+
   // Collapsible Snake-Side Wayfinder Rail on workspace/catalogue surfaces.
   const normPath = location.pathname.replace(/index\.html$/i, '');
   const RAIL_ROUTES = ['/Lessons/', '/Lessons/subject.html', '/resources/', '/tools/', '/teach/'];

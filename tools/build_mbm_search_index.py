@@ -69,6 +69,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFESTS = ROOT / "data" / "source-manifests"
+SPRING_HUB = ROOT / "spring-1"
 EDITORIAL = ROOT / "data" / "mbm-search-editorial.json"
 INDEX = ROOT / "data" / "mbm-search-index.json"
 
@@ -149,6 +150,8 @@ def source_hashes() -> dict[str, str]:
         "apps.json": MANIFESTS / "apps.json",
         "provenance.json": MANIFESTS / "provenance.json",
         "mbm-search-editorial.json": EDITORIAL,
+        "spring-1/subject-boards.js": SPRING_HUB / "subject-boards.js",
+        "spring-1/index.html": SPRING_HUB / "index.html",
     }
     return {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in files.items()}
 
@@ -468,6 +471,77 @@ def build_pages(hubs: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return entries
 
 
+SPRING_LANES = {"BUILD": "BASE", "GROW": "TRACK", "LAUNCH": "SUMMIT", "ALL": "ALL"}
+SPRING_TILE = re.compile(
+    r'<a class="tile [a-z]+" href="\./(?P<code>[A-Z_0-9]+)/index\.html" data-code="(?P=code)" '
+    r'data-lane="(?P<lane>[A-Z]+)" data-subject="(?P<subject>[^"]+)" data-week="(?P<week>[1-6])">'
+    r'<small>[^<]*</small><strong>(?P<title>[^<]*)</strong><span>(?P<summary>[^<]*)</span>')
+
+
+def build_spring_boards(rules) -> list[dict[str, Any]]:
+    """The Spring 1 lesson boards, one lesson entry each (r1257, 21 Dec 2026).
+
+    The source is the published board table in spring-1/subject-boards.js,
+    read as data and never executed, cross-checked against the six-week hub
+    spring-1/index.html: the same 174 codes, 29 a week, the same title,
+    summary, lane and week on both, and a board page on disk for every code.
+    Any disagreement stops the build rather than indexing a half-true list.
+    The hub itself is a page entry declared in the editorial file.
+    """
+    import html as _html
+    from collections import Counter
+    data = (SPRING_HUB / "subject-boards.js").read_text(encoding="utf-8")
+    marker = "const boards = "
+    if data.count(marker) != 1:
+        raise SystemExit("spring-1/subject-boards.js: expected one board table")
+    rows, _ = json.JSONDecoder().raw_decode(data.split(marker, 1)[1])
+    tiles = {m["code"]: m for m in SPRING_TILE.finditer((SPRING_HUB / "index.html").read_text(encoding="utf-8"))}
+    codes = [row[0] for row in rows]
+    if (len(rows) != 174 or len(set(codes)) != len(codes) or set(codes) != set(tiles)
+            or Counter(row[9] for row in rows) != {n: 29 for n in range(1, 7)}):
+        raise SystemExit("spring-1: the board table and the six-week hub must list the same 174 boards, 29 a week")
+    entries = []
+    for row in rows:
+        if len(row) != 10:
+            raise SystemExit(f"spring-1: board row {row[:1]} does not have ten fields")
+        code, cards, subject, pathway, part, title, _previous, reserve, summary, week = row
+        tile = tiles[code]
+        match = re.fullmatch(r"[A-Z_]+_S1_W0([1-6])(?:_[PL][1-3])?", code)
+        if (not match or int(match[1]) != week or tile["week"] != str(week)
+                or tile["lane"] != SPRING_LANES.get(pathway) or _html.unescape(tile["title"]) != title
+                or _html.unescape(tile["summary"]) != summary
+                or not (SPRING_HUB / code / "index.html").is_file()
+                or (SPRING_HUB / code).is_symlink()):
+            raise SystemExit(f"spring-1: board {code} disagrees with its hub tile or has no page")
+        text = " ".join([title, summary, subject]).lower()
+        entry = {
+            "id": "lesson-spring-1-" + slug(code),
+            "sourceId": code,
+            "title": f"{title} · Spring 1 · Week {week}",
+            "description": summary,
+            "route": f"/spring-1/{code}/",
+            "category": "lesson",
+            "contentType": "Lesson",
+            "subject": subject,
+            "family": subject,
+            "year": "2026-27",
+            "pathway": [pathway] if pathway in ("BUILD", "GROW", "LAUNCH") else None,
+            "format": "HTML resource",
+            # Ruling (21 Dec 2026, option A): the boards are found from /Lessons/ only, so they stay
+            # out of the pupil front door's search (/for/pupils/) and keep a teacher audience.
+            "audience": ["teachers"],
+            "source": "Spring 1",
+            "tasks": tasks_for(text, rules),
+            "keywords": keywords_for(subject, code, "Spring 1", f"Week {week}", f"Lesson {part}",
+                                     "Reserve" if reserve else None),
+            "action": f"Open lesson: {title}",
+            "safeForPupils": False,
+            "external": False,
+        }
+        entries.append(finalise(entry))
+    return entries
+
+
 def serialise(index: dict[str, Any]) -> str:
     return json.dumps(index, ensure_ascii=False, indent=2) + "\n"
 
@@ -623,6 +697,12 @@ def main() -> None:
     produced: dict[str, list[dict[str, Any]]] = {c: [] for c in CATEGORY_ORDER}
     for entry in build_lessons_and_resources(records, rules, reclassify, dropped):
         produced[entry["category"]].append(entry)
+    spring = build_spring_boards(rules)
+    clash = {e["route"] for e in spring} & {e["route"] for c in produced.values() for e in c}
+    if clash:
+        raise SystemExit(f"spring-1 routes already indexed from another source: {sorted(clash)[:5]}")
+    produced["lesson"].extend(spring)
+    print(f"  spring-1   {len(spring):>4} boards    table and hub agree")
     overrides = editorial.get("gameIdOverrides", {})
     aliases = editorial.get("canonicalAliases", {})
     games = load_json(MANIFESTS / "games.json")["games"]
