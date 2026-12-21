@@ -634,11 +634,13 @@ REVIEWED_OFFLINE_PAGE={'/Lessons/kits/class_tools/My_tools.html':"navigator.serv
 # read, and respects 404s. No pupil records, downloads or query strings are saved.
 # Check emitted bytes independently of both the worker and the admission file.
 CLASS_ROOT = '/Lessons/kits/class_tools/'
+# Pin the emitted page and worker from the 21 Dec 2026 review of Lessons 12244a96.
 COMPANION_PAIR = {
     CLASS_ROOT + 'My_tools.html': 'ab9af323953c5308585c4d8179745d8a79f232e8c4610b6a94fc1c731f03617d',
     CLASS_ROOT + 'my_tools_sw.js': '21aad8d700efbd1e7638b9f4bf81ee284318fc38d788d0149fb20aa90ca44e1e',
 }
 COMPANION_PAGES = {
+    # Frozen on 21 Dec 2026 against the live HTML responses. Keep this independent of the worker.
     CLASS_ROOT + 'Award_tracker.html': '3852b151221335b992bb5a17f6d04c8bb0d385e32566a69b8650cb7d7dc2e705',
     CLASS_ROOT + 'Catch_up_Tracker.html': 'f08d3a4364333a828b9ae352613154332a1059090bcafc5652aa4906364a1f9d',
     CLASS_ROOT + 'Class_names.html': '660e8f2333c7b3a4cd8bca18195f2624835044593cc1d1e10d40245af74de894',
