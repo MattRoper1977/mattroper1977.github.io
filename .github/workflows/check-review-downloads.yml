@@ -164,7 +164,7 @@ jobs:
           const url=process.env.GAME_URL+'?qa=1&splash=skip', key="mbm_town_life_v10";
           const sha=x=>crypto.createHash("sha256").update(x).digest("hex");
           (async()=>{
-           for(const name of ["chromium","webkit"]){
+           for(const name of ["chromium","webkit","webkit","webkit"]){
             const browser=await pw[name].launch();
             try {
              const errors=[];
@@ -175,11 +175,19 @@ jobs:
               assert.equal(sha(await response.body()),sha(fs.readFileSync('site/townlife/index.html')));
               console.log(name,'live URL and SHA',response.url(),sha(await response.body()));
               await p.waitForFunction(()=>window.__MBM_TOWN_LIFE_READY__);
+              await p.locator('#profileName').click();
               await p.locator('#profileName').fill(label);
+              assert.equal(await p.locator('#profileName').inputValue(),label,'name after filling');
+              await p.waitForTimeout(260);
+              assert.equal(await p.locator('#profileName').inputValue(),label,'name before entry');
               await p.locator('#startBtn').click();
-              await p.waitForFunction(k=>localStorage.getItem(k)!==null,key);
-              await p.goto(url);
+              await p.waitForFunction(([k,v])=>JSON.parse(localStorage.getItem(k))?.profile===v,[key,label],{timeout:5000});
+              console.log(name,label,'entered with correct name');
+              const second=await p.goto(url);assert.equal(second.status(),200);
+              assert.equal(sha(await second.body()),sha(fs.readFileSync('site/townlife/index.html')));
               await p.waitForFunction(()=>window.MBMTownLifeQA?.ready());
+              assert.equal(await p.evaluate(k=>JSON.parse(localStorage.getItem(k)).profile,key),label,'original name after navigation');
+              assert.equal(await p.evaluate(()=>window.MBMTownLifeQA.getState().profile),label,'loaded name');
               return p;
              }
              const src=await profile('Test-A');
@@ -187,10 +195,11 @@ jobs:
              const file=src.waitForEvent('download');
              await src.evaluate(()=>document.getElementById('exportBtn').click());
              const payload=fs.readFileSync(await (await file).path()), snap=JSON.parse(payload);
-             assert.equal(snap.plots[1].house,'modern');assert.equal(snap.position.x,1400);
+             assert.equal(snap.profile,'Test-A');assert.equal(snap.plots[1].house,'modern');assert.equal(snap.position.x,1400);
              const dst=await profile('Test-B');
              const read=()=>dst.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
              const upload=buffer=>dst.locator('#importFile').setInputFiles({name:'transfer.json',mimeType:'application/json',buffer});
+             assert.equal((await read()).profile,'Test-B','before invalid file');
              await upload(Buffer.from('{"profile":"unrelated"}'));await dst.waitForTimeout(550);assert.equal((await read()).profile,'Test-B');
              await Promise.all([dst.waitForEvent('load'),upload(payload)]);
              await dst.waitForFunction(()=>window.MBMTownLifeQA?.ready());
