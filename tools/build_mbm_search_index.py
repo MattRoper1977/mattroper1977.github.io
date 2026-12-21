@@ -527,13 +527,15 @@ def build_spring_boards(rules) -> list[dict[str, Any]]:
             "year": "2026-27",
             "pathway": [pathway] if pathway in ("BUILD", "GROW", "LAUNCH") else None,
             "format": "HTML resource",
-            "audience": ["teachers", "pupils"],
+            # Ruling (21 Dec 2026, option A): the boards are found from /Lessons/ only, so they stay
+            # out of the pupil front door's search (/for/pupils/) and keep a teacher audience.
+            "audience": ["teachers"],
             "source": "Spring 1",
             "tasks": tasks_for(text, rules),
             "keywords": keywords_for(subject, code, "Spring 1", f"Week {week}", f"Lesson {part}",
                                      "Reserve" if reserve else None),
             "action": f"Open lesson: {title}",
-            "safeForPupils": True,
+            "safeForPupils": False,
             "external": False,
         }
         entries.append(finalise(entry))
