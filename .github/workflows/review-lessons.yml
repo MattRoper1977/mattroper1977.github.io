@@ -1,0 +1,26 @@
+name: Count issues across admitted classroom downloads
+on:
+  push:
+    branches: [review/download-audit-20261221]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            domain-split/education-publication-admission.json
+            domain-split/review-lessons.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: MattRoper1977/Lessons
+          ref: 81ac058174132b43bd588323bc29a1a85729d79d
+          persist-credentials: false
+          path: lessons
+      - run: python -m pip install pypdf==6.17.0
+      - run: python -u domain-split/review-lessons.py
