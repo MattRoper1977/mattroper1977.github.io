@@ -72,6 +72,11 @@ const path = require('node:path');
  const atHome=await shape();assert.equal(atHome.length,3);
  await p.locator('#home-lesson-search').press('Enter');await p.waitForURL('**/resources/#rxSearch');
  await p.locator('nav[data-mbm-hub-links] a').first().waitFor();await p.waitForLoadState('networkidle');
+ assert.equal(await p.evaluate(()=>location.hash),'#rxSearch');
+ // The fragment scrolls the search field into view. Compare both headers at the top.
+ await p.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+ await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ assert.equal(await p.evaluate(()=>scrollY),0);
  assert.deepEqual(await shape(),atHome);
  await p.fill('#rxSearch','colour of waiting');await p.press('#rxSearch','Enter');
  await p.locator('#lessonList a[href*="spring-1/"]').first().waitFor({timeout:12000});
