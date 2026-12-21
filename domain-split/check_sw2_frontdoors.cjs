@@ -211,9 +211,13 @@ exports.verify = async ({page, origin, rules, record}) => {
       await page.locator('main #board-picker #board-query[type=search]').waitFor();
       assert.deepEqual(await page.locator('main input').evaluateAll(es=>es.map(e=>e.id)),['board-query']);
       const picker=page.locator('#board-picker');
-      assert.equal(await picker.locator('[role=status]').innerText(),'174 lessons');
+      // The build holds the hub, board table and folders to one reviewed list, so count from the hub.
+      const springTiles=await page.evaluate(async()=>[...new DOMParser().parseFromString(await (await fetch('/spring-1/')).text(),'text/html')
+        .querySelectorAll('a.tile[data-code]')].map(a=>a.dataset.subject));
+      assert(springTiles.length>0,'The Spring 1 hub lists its boards');
+      assert.equal(await picker.locator('[role=status]').innerText(),springTiles.length+' lessons','The finder offers every board on the hub');
       await picker.locator('#board-query').fill('science');
-      assert.equal(await picker.locator('[role=status]').innerText(),'42 lessons');
+      assert.equal(await picker.locator('[role=status]').innerText(),springTiles.filter(s=>s==='Science').length+' lessons');
       await picker.locator('select[aria-label="Week"]').selectOption('1');
       await picker.locator('select[aria-label="Pathway"]').selectOption('TRACK');
       const destinations=()=>picker.locator('.fb-cards a').evaluateAll(es=>es.map(e=>e.getAttribute('href')).sort());
@@ -305,12 +309,18 @@ exports.verify = async ({page, origin, rules, record}) => {
       assert.equal(await page.locator('main #pathways [aria-live]').count(),0,'No live announcements');
       // Subject tiles (rewritten): the four groups, each with its icon, the hub's own count and the hub's six half-terms.
       const subjects=await page.locator('main a.home-subject-tile').evaluateAll(es=>es.map(e=>({href:e.getAttribute('href'),icons:e.querySelectorAll('.home-subject-icon svg').length,width:e.getBoundingClientRect().width,count:e.querySelector('.home-subject-count strong')?.textContent.trim(),terms:[...e.querySelectorAll('ul.home-halfterm-strip > li')].map(li=>li.textContent.trim()),
-        split:e.querySelector('.home-pathway-split')?.textContent.trim()??null,current:[...e.querySelectorAll('ul.home-halfterm-strip > li')].filter(li=>li.hasAttribute('data-current-term')||li.hasAttribute('aria-current')).map(li=>[li.textContent.trim(),li.getAttribute('data-current-term'),li.getAttribute('aria-current')])})));
+        split:e.querySelector('.home-pathway-split')?.textContent.trim()??null,current:[...e.querySelectorAll('ul.home-halfterm-strip > li')].filter(li=>li.hasAttribute('data-current-term')||li.hasAttribute('aria-current')).map(li=>[li.textContent.trim(),li.getAttribute('data-current-term'),li.getAttribute('aria-current')]),
+        starts:[...e.querySelectorAll('ul.home-halfterm-strip > li')].map(li=>[li.textContent.trim(),li.getAttribute('data-term-start')])})));
       assert.deepEqual(subjects.map(s=>s.href.split('subject=')[1]),['science','humanities-re','art-studio','lifeskills'].filter(slug=>rows.some(r=>rules.cardOf(r)===slug)),'Homepage features the four actual subject groups');
       for(const s of subjects){const slug=s.href.split('subject=')[1];assert.equal(s.icons,1,'Each featured subject has a vector icon');assert(s.width<=page.viewportSize().width,'Subject tile fits the viewport');
         assert.equal(s.count,String(hub.counts[slug]),'Tile count is the hub distinctLessons: '+slug);assert.deepEqual(s.terms,hub.terms,'Tile half-terms are the hub HALF_TERMS: '+slug);
         assert.equal(s.split,hub.splits[slug].filter(([,n])=>n>0).map(([t,n])=>publicPathwayText(t)+' '+n).join(' · '),'vj-3 (c): the tile pathway split is the hub distinct lessons per tier: '+slug);
-        assert.deepEqual(s.current,[[weekLabel.split(' · ')[0],'true','step']],'vj-3 (d): the one current half-term is the flagship week\'s, marked data-current-term and aria-current=step: '+slug);}
+        // Ruling 21 Dec (evening (2)): the mark follows the date, not the flagship week. Each item carries its
+        // half-term's first day; the current one is the latest that has started (UK date), else the first.
+        assert(s.starts.length===hub.terms.length&&s.starts.every(([,d])=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')),'Each half-term item carries its first day: '+slug);
+        const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+        const started=s.starts.filter(([,d])=>d<=today);
+        assert.deepEqual(s.current,[[(started.length?started[started.length-1]:s.starts[0])[0],'true','step']],'vj-3 (d): the one current half-term is the one the date is in, marked data-current-term and aria-current=step: '+slug);}
       // J93 (previews / "no unproven pictures"): the one picture is the approved emblem at its provenance bytes.
       const imgs=await page.locator('main img').evaluateAll(es=>es.map(e=>({src:e.getAttribute('src'),alt:e.getAttribute('alt'),complete:e.complete,w:e.naturalWidth})));
       assert.deepEqual(imgs.map(i=>[i.src,i.alt]),[['/assets/brand/'+EMBLEM.file,'']],'The one homepage picture is the approved emblem, decorative');

@@ -69,6 +69,14 @@
 //   empty-flagship-byline   blanks the GROW flagship card's owner byline on /  → pathways
 //   hide-maker-note         sets hidden on the byte-equal maker's note on /   → copy
 //   drop-spring-board-links stops the hub's Spring 1 list matching board routes → Spring 1 boards
+//   home-week-needs-suffix  puts back the week pattern that needed a trailing "_" (Week 2 BASE
+//                           is SCI_BUILD_S1_W02), so the finder falls back to Week 1 → Front page by date
+//   home-term-fixed         stops home.js marking the half-term by date → Front page by date
+//   home-week-own-date      types the Spring 1 start back into shared-navigation.js, so the front page
+//                           no longer follows the calendar → Term dates from the calendar
+//   home-finder-loose-week  lets "week 3" match any lesson with a 3 in its details → Lesson finder
+//   home-finder-all-or-none hides the whole finder when one hub tile is unreadable → Lesson finder
+//   drop-pupil-spring-card  points the pupils' Spring 1 card away from /spring-1/ → Pupils' route to Spring 1
 //
 // env: MBM_EDUCATION_ORIGIN (default http://127.0.0.1:4173), MBM_DISCOVERY_SITE (repo root),
 //      MBM_UX2_OUTPUT (report dir). Exit 1 on any FAIL.
@@ -154,6 +162,17 @@ const MUTATIONS = {
   // R3-1: the maker's note stays byte-equal but is hidden; the copy case must red on it (rendered, not just present).
   'hide-maker-note': { target: 'copy', route: '/', apply: html => html.replace(/<p(\b[^>]*data-slot="owner\.makerNote")/, '<p hidden$1') },
   // Ruling 21 Dec: the hub's Spring 1 list stops matching board routes; the Spring 1 case must red on it.
+  // Ruling 21 Dec (evening (1)): the old week pattern; Week 2 must red on it.
+  'home-week-needs-suffix': { target: 'Front page by date', route: '/assets/home.js', contentType: 'text/javascript; charset=utf-8', apply: js => js.replace('/_S1_W0([1-6])(?:_|\\/|$)/', '/_S1_W0([1-6])_/') },
+  // Ruling 21 Dec (evening (2)): the half-term mark stays at its static value whatever the date.
+  'home-term-fixed': { target: 'Front page by date', route: '/assets/home.js', contentType: 'text/javascript; charset=utf-8', apply: js => js.replace('    markCurrentTerm();\n', '') },
+  // Ruling 21 Dec (22:10): one source for term dates. A typed date must red.
+  'home-week-own-date': { target: 'Term dates from the calendar', route: '/assets/shared-navigation.js', contentType: 'text/javascript; charset=utf-8', apply: js => js.replace("Date.parse(spring + 'T00:00:00Z')", 'Date.UTC(2027, 0, 4)') },
+  // Ruling 21 Dec (22:10): the finder's week words and its one-bad-tile behaviour.
+  'home-finder-loose-week': { target: 'Lesson finder', route: '/assets/home.js', contentType: 'text/javascript; charset=utf-8', apply: js => js.replace('(!asked || b.week===asked[1]) &&', '').replace("const q = asked ? typed.replace(asked[0],' ').replace(/ +/g,' ').trim() : typed;", 'const q = typed;') },
+  'home-finder-all-or-none': { target: 'Lesson finder', route: '/assets/home.js', contentType: 'text/javascript; charset=utf-8', apply: js => js.replace("'/index.html') continue;", "'/index.html') return;") },
+  // Ruling 21 Dec (evening (3)): the pupils' static Spring 1 card stops linking the boards.
+  'drop-pupil-spring-card': { target: "Pupils' route to Spring 1", route: '/for/pupils/', apply: html => html.replace('<a class="fd-shortcut" href="/spring-1/">', '<a class="fd-shortcut" href="/spring-1-retired/">') },
   'drop-spring-board-links': { target: 'Spring 1 boards beside the hub search', route: '/assets/shared-navigation.js', contentType: 'text/javascript; charset=utf-8', apply: js => js.replace('&& /^\\/spring-1\\/[A-Z0-9_]+\\/$/.test(item.route)', '&& /^\\/spring-1-retired\\/$/.test(item.route)') },
 };
 async function plant(context, mutation) {
@@ -765,6 +784,125 @@ async function suite(browser, mutation, cases = report.cases) {
     assert(await body.isHidden(), 'A query with no match shows no list');
     assert.equal(await page.locator('#hub-spring-list li').count(), 0, 'A query with no match lists nothing');
     return { code, items: shown.items, status: shown.status };
+  });
+
+  // Ruling 21 Dec (evening (1), (2)): on / and /main/, with the clock pinned to each teaching week,
+  // the Science feature (#pathways), the lesson finder's first board and the subject cards' half-term
+  // all follow the date. Week 2 BASE (SCI_BUILD_S1_W02, no suffix) is the case that once fell back.
+  await check('Front page by date', async () => {
+    const dated = await context.newPage(); dated.setDefaultTimeout(20000);
+    const weeks = [], terms = [];
+    const termMarks = p => p.locator('main ul.home-halfterm-strip').evaluateAll(us => us.map(u => [...u.querySelectorAll('li')]
+      .filter(li => li.hasAttribute('data-current-term') || li.hasAttribute('aria-current'))
+      .map(li => [li.textContent.trim(), li.getAttribute('data-current-term'), li.getAttribute('aria-current')])));
+    try {
+      const wednesdays = ['2027-01-06', '2027-01-13', '2027-01-20', '2027-01-27', '2027-02-03', '2027-02-10'];
+      for (const route of ['/', '/main/']) {
+        for (let i = 0; i < wednesdays.length; i++) {
+          const week = String(i + 1);
+          await dated.clock.setFixedTime(new Date(wednesdays[i] + 'T10:00:00Z'));
+          await dated.goto(origin + route);
+          await dated.locator('main #pathways[data-feature="spring-1"]').waitFor({ state: 'attached' });
+          const stamps = await dated.locator('main #pathways .home-pathway-week').evaluateAll(es => es.map(e => e.textContent.trim()));
+          assert.deepEqual(stamps, Array(3).fill('Spring 1 · Week ' + week), '#pathways shows the teaching week: ' + route + ' ' + wednesdays[i]);
+          const first = dated.locator('.fb-cards a').first();
+          await first.waitFor({ state: 'visible' });
+          const lead = await first.evaluate(a => ({ code: a.pathname.split('/')[2], week: (a.querySelector('div:last-child span') || {}).textContent }));
+          assert.equal(lead.week, 'Week ' + week, 'The lesson finder leads with the #pathways week: ' + route + ' week ' + week + ' (' + lead.code + ')');
+          assert.match(lead.code, new RegExp('_S1_W0' + week + '(?:_|$)'), 'The first board is from week ' + week + ': ' + route);
+          weeks.push(route + ' W' + week + ' ' + lead.code);
+        }
+      }
+      for (const [day, term] of [['2026-12-20', 'Autumn 2'], ['2027-01-05', 'Spring 1'], ['2027-01-20', 'Spring 1'], ['2027-02-24', 'Spring 2']]) {
+        for (const route of ['/', '/main/']) {
+          await dated.clock.setFixedTime(new Date(day + 'T10:00:00Z'));
+          await dated.goto(origin + route);
+          const marks = await termMarks(dated);
+          assert.equal(marks.length, 4, 'Four subject cards carry a half-term strip: ' + route);
+          assert.deepEqual(marks, Array(4).fill([[term, 'true', 'step']]), 'On ' + day + ' each subject card marks ' + term + ' only: ' + route);
+          terms.push(route + ' ' + day + ' ' + term);
+        }
+      }
+    } finally { await dated.close(); }
+    for (const route of ['/', '/main/']) {
+      await fallback.goto(origin + route);
+      assert.deepEqual(await termMarks(fallback), Array(4).fill([['Spring 1', 'true', 'step']]), 'With no script each subject card marks Spring 1: ' + route);
+    }
+    return { weeks: weeks.length, terms };
+  });
+
+  // Ruling 21 Dec (22:10): the calendar spine is the one source of term dates. The build writes each start on
+  // the page; the scripts read it. Moving the written start moves the week, no script types its own Spring date,
+  // and the hub's own boundary (subject-boards.js) must agree with the calendar.
+  await check('Term dates from the calendar', async () => {
+    const start = await fallback.goto(origin + '/').then(() => fallback.locator('main ul.home-halfterm-strip').first()
+      .locator('li', { hasText: 'Spring 1' }).getAttribute('data-term-start'));
+    assert.match(start, /^\d{4}-\d{2}-\d{2}$/, 'The page carries the Spring 1 start');
+    const day = 86400000, first = Date.parse(start + 'T00:00:00Z');
+    const iso = ms => new Date(ms).toISOString().slice(0, 10);
+    const typed = async path => [...(await (await fallback.request.get(origin + path)).text())
+      .matchAll(/Date\.UTC\((\d{4}), ?(\d{1,2}), ?(\d{1,2})\)/g)].map(m => iso(Date.UTC(+m[1], +m[2], +m[3])));
+    for (const path of ['/assets/shared-navigation.js', '/assets/home.js']) assert.deepEqual(await typed(path), [], 'No typed term date: ' + path);
+    const hub = await typed('/spring-1/subject-boards.js');
+    assert(hub.length > 0 && hub.every(d => d === start || d === iso(first + day)), 'The hub week boundary is the calendar start or the first teaching day: ' + hub);
+    const moved = await context.newPage(); moved.setDefaultTimeout(20000);
+    const stamp = async () => (await moved.locator('main #pathways[data-feature="spring-1"] .home-pathway-week').first().textContent()).trim();
+    try {
+      await moved.clock.setFixedTime(new Date(first + 16 * day + 36000000));
+      await moved.goto(origin + '/');
+      assert.equal(await stamp(), 'Spring 1 · Week 3', 'Sixteen days in is Week 3');
+      await moved.route(u => u.origin === origin && u.pathname === '/', async route => {
+        const response = await route.fetch();
+        await route.fulfill({ response, body: (await response.text()).split('data-term-start="' + start + '"').join('data-term-start="' + iso(first + 7 * day) + '"') });
+      });
+      await moved.goto(origin + '/');
+      assert.equal(await stamp(), 'Spring 1 · Week 2', 'A start one week later moves the front page back one week');
+    } finally { await moved.close(); }
+    return { start, hub };
+  });
+
+  // Ruling 21 Dec (22:10): "week 3" means Week 3, and one unreadable tile costs one lesson, not the finder.
+  await check('Lesson finder', async () => {
+    const finder = await context.newPage(); finder.setDefaultTimeout(20000);
+    const box = finder.locator('#board-picker'), status = box.locator('[role=status]');
+    const count = async text => { await box.locator('#board-query').fill(text); return Number((await status.innerText()).match(/^(\d+) lessons?$/)?.[1] || 0); };
+    try {
+      await finder.goto(origin + '/');
+      await box.waitFor();
+      const tiles = await finder.evaluate(async () => [...new DOMParser().parseFromString(await (await fetch('/spring-1/')).text(), 'text/html')
+        .querySelectorAll('a.tile[data-code]')].map(a => ({ week: a.dataset.week, subject: a.dataset.subject })));
+      assert.equal(await count(''), tiles.length, 'With nothing typed the finder offers every board on the hub');
+      for (const n of ['1', '2', '3', '4', '5', '6']) {
+        const due = tiles.filter(t => t.week === n).length;
+        for (const text of ['week ' + n, 'Week ' + n, 'wk ' + n, 'w' + n, 'W0' + n]) {
+          assert.equal(await count(text), due, '"' + text + '" finds that week only');
+          const weeks = await box.locator('.fb-cards a > div:last-child span').allInnerTexts();
+          assert(weeks.length && weeks.every(w => w === 'Week ' + n), '"' + text + '" shows ' + weeks);
+        }
+        assert.equal(await count('science week ' + n), tiles.filter(t => t.week === n && t.subject === 'Science').length, 'Subject and week together: ' + n);
+      }
+      assert.equal(await count('week 7'), 0, 'There is no Week 7');
+      await finder.route(u => u.origin === origin && u.pathname === '/spring-1/', async route => {
+        const response = await route.fetch();
+        await route.fulfill({ response, body: (await response.text()).replace(/(<a\b[^>]*data-code=")[^"]+"/, '$1not a code"') });
+      });
+      await finder.goto(origin + '/');
+      await box.waitFor();
+      assert.equal(await count(''), tiles.length - 1, 'One unreadable tile leaves the rest');
+      return { boards: tiles.length };
+    } finally { await finder.close(); }
+  });
+
+  // Ruling 21 Dec (evening (3)): pupil search leaves out the Spring 1 boards, so /for/pupils/ carries one
+  // static card to /spring-1/, readable with no script, and the boards answer 200.
+  await check("Pupils' route to Spring 1", async () => {
+    await fallback.goto(origin + '/for/pupils/');
+    const card = fallback.locator('main a.fd-shortcut[href="/spring-1/"]');
+    assert.equal(await card.count(), 1, 'One Spring 1 card on the pupils page');
+    assert(await card.isVisible(), 'The card shows with no script');
+    assert.equal((await card.locator('h3').textContent()).trim(), 'Spring 1 lessons', 'The card is named Spring 1 lessons');
+    assert.equal((await fallback.request.get(origin + '/spring-1/')).status(), 200, '/spring-1/ answers 200');
+    return { href: '/spring-1/' };
   });
 
   await check('sitemap carries the overlay routes', async () => {
