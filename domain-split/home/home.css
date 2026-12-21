@@ -1552,3 +1552,105 @@ body[data-theme="highlumen"] .home-flagship-board {
     break-inside: avoid;
   }
 }
+
+/* Classroom landing page. The original page and links work without the script. */
+@media screen {
+  .home-masthead {
+    padding-block: clamp(1rem, 2vw, 1.75rem);
+    background-image: linear-gradient(110deg, var(--mbm-card) 42%, var(--mbm-bg));
+  }
+  .home-hero-main { gap: .85rem; }
+  .home-hero-lead { line-height: 1.45; text-wrap: pretty; }
+  .home-descriptor { text-wrap: balance; }
+  .home-title-detail {
+    display: block;
+    margin-top: .45rem;
+    font-size: 1rem;
+    line-height: 1.45;
+    letter-spacing: normal;
+    font-weight: 600;
+  }
+  .home-main .home-hero-card {
+    color: var(--mbm-card);
+    background: var(--mbm-primary);
+    border-color: var(--mbm-primary);
+    border-radius: 1.25rem;
+    box-shadow: var(--mbm-card-shadow);
+  }
+  .home-hero-card .home-hero-card-kicker,
+  .home-hero-card .home-hero-card-title { color: inherit; }
+  .home-hero-card-head { border-color: currentColor; }
+  .home-main .home-hero-tier {
+    color: var(--mbm-primary);
+    background: var(--mbm-card);
+    border-inline-start: .35rem solid var(--mbm-pathway-build-bg);
+    padding: .8rem .9rem;
+  }
+  .home-main .home-hero-tier:nth-child(2) { border-inline-start-color: var(--mbm-pathway-grow-bg); }
+  .home-main .home-hero-tier:nth-child(3) { border-inline-start-color: var(--mbm-pathway-launch-bg); }
+  .home-lesson-lookup {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .25rem .5rem;
+    min-width: 0;
+    color: var(--mbm-primary);
+  }
+  .home-lesson-lookup label { font-weight: 800; }
+  .home-lesson-lookup a {
+    color: var(--mbm-accent);
+    text-underline-offset: .22em;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: end;
+    min-height: var(--mbm-tap);
+  }
+  .home-lesson-lookup input, .home-lesson-lookup button {
+    min-height: 3.25rem;
+    min-width: 0;
+    width: 100%;
+    border: 2px solid var(--mbm-primary);
+    border-radius: var(--mbm-card-radius);
+    font: inherit;
+    padding: .45rem .9rem;
+    background-color: var(--mbm-card);
+    color: var(--mbm-primary);
+  }
+  .home-lesson-lookup input::placeholder { color: inherit; opacity: .78; }
+  .home-lesson-lookup button {
+    cursor: pointer;
+    font-weight: 800;
+    background: var(--mbm-primary);
+    color: var(--mbm-card);
+  }
+  .home-lesson-lookup :focus-visible {
+    outline: 3px solid var(--mbm-accent);
+    outline-offset: 3px;
+  }
+  .home-lesson-lookup button:hover { background: var(--mbm-accent); border-color: var(--mbm-accent); }
+  .home-masthead-actions .home-btn { min-height: 3rem; }
+}
+@media screen and (max-width: 40rem) {
+  .home-hero-main { gap: .75rem; }
+  .home-brand-row { gap: .65rem; }
+  /* The same mark and wordmark are already in the shared header. */
+  body[data-page="home"]:has(.mbm-unified-header) .home-brand-row .home-emblem,
+  body[data-page="home"]:has(.mbm-unified-header) .home-brand-credit { display: none; }
+  .home-hero-lead { font-size: 1rem; }
+  .home-main .home-trust-pills { gap: .25rem .65rem; }
+  .home-main .home-trust-pill { padding: .15rem 0; background: none; border: 0; box-shadow: none; color: var(--mbm-primary); }
+  .home-masthead-actions { gap: .5rem; }
+  .home-masthead-actions .home-btn { flex: 1 1 auto; padding-inline: .65rem; }
+  .home-lesson-lookup { grid-template-columns: minmax(0,1fr) auto; }
+  .home-lesson-lookup a { grid-row: 3; grid-column: 1 / -1; justify-content: start; }
+  .home-lesson-lookup label { grid-column: 1 / -1; }
+}
+@media screen and (min-width: 24rem) and (max-width: 42.5rem) {
+  body[data-page="home"] .mbm-unified-bar .mbm-unified-brand { flex: 1 0 auto; }
+}
+@media screen and (max-width: 21rem) {
+  .home-lesson-lookup { grid-template-columns: minmax(0,1fr); }
+  .home-lesson-lookup a { grid-row: 4; }
+}
+@media print { .home-lesson-lookup { display: none; } }

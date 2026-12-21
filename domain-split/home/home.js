@@ -6,6 +6,47 @@
   'use strict';
 
   function init() {
+    // Use the same catalogue as Resources. Nothing is stored on shared devices.
+    var actions = document.querySelector('.home-masthead-actions');
+    if (actions && !document.getElementById('home-lesson-search')) {
+      var form = document.createElement('form');
+      form.className = 'home-lesson-lookup';
+      form.action = '/resources/';
+      form.method = 'get';
+      form.setAttribute('role', 'search');
+      form.setAttribute('aria-label', 'Classroom resources');
+      var label = document.createElement('label');
+      label.htmlFor = 'home-lesson-search';
+      label.textContent = 'Find a lesson or pack';
+      var field = document.createElement('input');
+      field.id = label.htmlFor;
+      field.type = 'search';
+      field.name = 'q';
+      field.maxLength = 200;
+      field.autocomplete = 'off';
+      field.placeholder = 'Title or subject';
+      var submit = document.createElement('button');
+      submit.type = 'submit';
+      submit.textContent = 'Search';
+      var spring = document.createElement('a');
+      spring.href = '/spring-1/';
+      spring.textContent = 'Spring 1 boards';
+      form.append(label, spring, field, submit);
+      var lead = document.querySelector('.home-hero-lead');
+      (lead || actions).before(form);
+      // Give the existing title a quieter second line. Preserve every character.
+      var heading = document.getElementById('home-title');
+      if (heading && heading.childNodes.length === 1 && heading.firstChild.nodeType === 3) {
+        var split = heading.textContent.indexOf(' — ');
+        if (split > 0) {
+          var subtitle = document.createElement('span');
+          subtitle.className = 'home-title-detail';
+          subtitle.append(heading.firstChild.splitText(split));
+          heading.append(subtitle);
+        }
+      }
+    }
+
     var sw = document.querySelector('[data-pathway-switch]');
     if (!sw) return;
 
