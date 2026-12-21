@@ -5,7 +5,7 @@ const path = require('node:path');
  const browser=await chromium.launch();
  let failures=0;
  try{
- for(const width of [390,1366,320,768])for(const kind of ['home','play']){
+ for(const width of [390,1366,320,360,375,385,414,441,680,768])for(const kind of ['home','play']){
  const p=await browser.newPage({viewport:{width,height:width===1366?768:844},serviceWorkers:'block'});
  const errors=[],seen=[];
  try{
@@ -26,6 +26,11 @@ const path = require('node:path');
  await fit();
  if(play){
  assert(await p.locator('.shelf-links').isHidden());
+ const header = await p.evaluate(()=>{
+ const rect=s=>document.querySelector(s).getBoundingClientRect();
+ return {brand:rect('.brand-text span').right, find:rect('#search-jump').left, bottom:rect('.brand-text strong').bottom};
+ });
+ assert(header.brand<=header.find && header.bottom<=56,JSON.stringify(header));
  const init=await p.evaluate(()=>{
  const ids=JSON.parse(document.getElementById('play-data').textContent).games.filter(x=>x.group==='games').map(x=>x.id);
  localStorage.setItem('mbm_play_recently_opened_v1',JSON.stringify(ids.slice(0,2)));
@@ -55,6 +60,11 @@ const path = require('node:path');
  await p.locator('#search-jump').click();await p.keyboard.type('Town Life');
  assert(await p.locator('#game-grid [data-card]:visible').count()>=1);
  }else{
+ const gap=await p.evaluate(()=>{
+ const rect=s=>document.querySelector(s).getBoundingClientRect();
+ return rect('.mbm-unified-search').top>=rect('.mbm-unified-brand').bottom || rect('.mbm-unified-brand strong').right<=rect('.mbm-unified-search').left;
+ });
+ assert(gap,'Education brand overlap');
  assert.equal(await p.locator('.home-lesson-lookup a').getAttribute('href'),'/spring-1/');
  await p.fill('#home-lesson-search','colour of waiting');await p.press('#home-lesson-search','Enter');
  await p.waitForURL('**/resources/?q=*');

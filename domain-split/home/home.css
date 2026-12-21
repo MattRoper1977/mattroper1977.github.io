@@ -1562,6 +1562,14 @@ body[data-theme="highlumen"] .home-flagship-board {
   .home-hero-main { gap: .85rem; }
   .home-hero-lead { line-height: 1.45; text-wrap: pretty; }
   .home-descriptor { text-wrap: balance; }
+  .home-title-detail {
+    display: block;
+    margin-top: .45rem;
+    font-size: 1rem;
+    line-height: 1.45;
+    letter-spacing: normal;
+    font-weight: 600;
+  }
   .home-main .home-hero-card {
     color: var(--mbm-card);
     background: var(--mbm-primary);
@@ -1626,7 +1634,9 @@ body[data-theme="highlumen"] .home-flagship-board {
 @media screen and (max-width: 40rem) {
   .home-hero-main { gap: .75rem; }
   .home-brand-row { gap: .65rem; }
-  .home-brand-row .home-emblem { width: 44px; height: 44px; }
+  /* The same mark and wordmark are already in the shared header. */
+  body[data-page="home"]:has(.mbm-unified-header) .home-brand-row .home-emblem,
+  body[data-page="home"]:has(.mbm-unified-header) .home-brand-credit { display: none; }
   .home-hero-lead { font-size: 1rem; }
   .home-main .home-trust-pills { gap: .25rem .65rem; }
   .home-main .home-trust-pill { padding: .15rem 0; background: none; border: 0; box-shadow: none; color: var(--mbm-primary); }
@@ -1635,6 +1645,9 @@ body[data-theme="highlumen"] .home-flagship-board {
   .home-lesson-lookup { grid-template-columns: minmax(0,1fr) auto; }
   .home-lesson-lookup a { grid-row: 3; grid-column: 1 / -1; justify-content: start; }
   .home-lesson-lookup label { grid-column: 1 / -1; }
+}
+@media screen and (min-width: 24rem) and (max-width: 42.5rem) {
+  body[data-page="home"] .mbm-unified-bar .mbm-unified-brand { flex: 1 0 auto; }
 }
 @media screen and (max-width: 21rem) {
   .home-lesson-lookup { grid-template-columns: minmax(0,1fr); }

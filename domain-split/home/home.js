@@ -32,7 +32,19 @@
       spring.href = '/spring-1/';
       spring.textContent = 'Spring 1 boards';
       form.append(label, spring, field, submit);
-      actions.before(form);
+      var lead = document.querySelector('.home-hero-lead');
+      (lead || actions).before(form);
+      // Give the existing title a quieter second line. Preserve every character.
+      var heading = document.getElementById('home-title');
+      if (heading && heading.childNodes.length === 1 && heading.firstChild.nodeType === 3) {
+        var split = heading.textContent.indexOf(' — ');
+        if (split > 0) {
+          var subtitle = document.createElement('span');
+          subtitle.className = 'home-title-detail';
+          subtitle.append(heading.firstChild.splitText(split));
+          heading.append(subtitle);
+        }
+      }
     }
 
     var sw = document.querySelector('[data-pathway-switch]');
