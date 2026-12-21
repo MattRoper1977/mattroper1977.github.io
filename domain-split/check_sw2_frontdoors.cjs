@@ -207,7 +207,23 @@ exports.verify = async ({page, origin, rules, record}) => {
       assert.equal(squash(await page.locator('main .home-masthead .home-brand-credit strong').textContent()),draft.credit,'The masthead credit is the chrome header credit');
       // J93 (home search input -> the header search control; still no in-page form).
       assert.equal(await page.locator('main form').count(),0,'Homepage has no in-page form');
-      assert.equal(await page.locator('main input').count(),0,'Homepage search is the header control, not an in-page input');
+      // Only the term-specific board picker belongs here. Site-wide search stays in the header.
+      await page.locator('main #board-picker #board-query[type=search]').waitFor();
+      assert.deepEqual(await page.locator('main input').evaluateAll(es=>es.map(e=>e.id)),['board-query']);
+      const picker=page.locator('#board-picker');
+      assert.equal(await picker.locator('[role=status]').innerText(),'174 lessons');
+      await picker.locator('#board-query').fill('science');
+      assert.equal(await picker.locator('[role=status]').innerText(),'42 lessons');
+      await picker.locator('select[aria-label="Week"]').selectOption('1');
+      await picker.locator('select[aria-label="Pathway"]').selectOption('TRACK');
+      const destinations=()=>picker.locator('.fb-cards a').evaluateAll(es=>es.map(e=>e.getAttribute('href')).sort());
+      const weekOne=[1,2].map(p=>'/spring-1/SCI_GROW_S1_W01_P'+p+'/index.html');
+      assert.deepEqual(await destinations(),weekOne.map(p=>p+'#first-minute'));
+      await picker.locator('.fb-view button').last().click();
+      assert.deepEqual(await destinations(),weekOne);
+      await picker.locator('.fb-clear').click();
+      await picker.locator('.fb-view button').first().click();
+      assert.equal((await destinations()).length,3,'Reset restores the three starting choices');
       assert.deepEqual(await page.locator('[data-mbm-navigation="education"] a.mbm-unified-search').evaluateAll(es=>es.map(e=>e.getAttribute('href'))),['/resources/#rxSearch'],'The header search control targets /resources/#rxSearch');
       // J93 (hero data-hero-source / data-hero-sha -> the four door cards, from the record by key).
       const doors=await page.locator('main #doors a.home-door-card').evaluateAll(es=>es.map(e=>{const b=e.getBoundingClientRect();

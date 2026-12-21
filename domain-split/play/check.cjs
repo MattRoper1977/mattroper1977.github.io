@@ -391,6 +391,26 @@ for(const width of [320,390,768,1280,1440]){
   // Retired addresses still open the page whole: the old filters are ignored, never an error.
   for(const old of ['?genre=Sport','?list=favourites','?mood=Calm','?mood=Together&genre=Sport']){await page.goto(base+old);await ready(page);assert.equal(await page.locator('#result-count').innerText(),catalogue.length+' games','retired filter address opens the full page: '+old);assert.equal(await visible(page).count(),Math.min(served.collapsed,expectedCards));}
   return{search:{hook:hooked.w,catalogueName:renamed&&renamed.w,words:worded&&worded.w,mood:race.label,twoPlayer:two.length,synonym:syn&&syn.w},moods:moodProof,coarsePointer:coarse,retiredAddressesOpen:4};});
+ await test(width+'-catalogue-shortcuts',async()=>{
+  await page.goto(base); await ready(page);
+  const ids=()=>visible(page).evaluateAll(es=>es.map(e=>e.dataset.card).sort());
+  const choose=k=>page.locator('.game-choices:not(.game-jump) [data-show-games="'+k+'"]');
+  const quick=catalogue.filter(g=>g.sessionBand==='quick').map(g=>g.id).sort();
+  const pair=catalogue.filter(g=>spec(g).two_player).map(g=>g.id).sort();
+  const before=await page.evaluate(()=>[localStorage.getItem('mbm_play_favourites_v1'),localStorage.getItem('mbm_play_recently_opened_v1')]);
+  await page.locator('.game-jump [data-show-games="quick"]').click();
+  assert(await isFocused(choose('quick'))); assert.deepEqual(await ids(),quick);
+  await page.reload(); await ready(page); assert.deepEqual(await ids(),quick);
+  await choose('pair').click(); assert.deepEqual(await ids(),pair);
+  await page.locator('#query').fill('qzx nonexistent'); assert.deepEqual(await ids(),[]);
+  await page.locator('#query').press('Escape');
+  assert.equal(await choose('all').getAttribute('aria-pressed'),'true');
+  assert.equal(await visible(page).count(),Math.min(served.collapsed,expectedCards));
+  await choose('saved').click(); assert.deepEqual(await ids(),[]);
+  await page.locator('#empty-reset').click();
+  assert.deepEqual(await page.evaluate(()=>[localStorage.getItem('mbm_play_favourites_v1'),localStorage.getItem('mbm_play_recently_opened_v1')]),before);
+  return {quick:quick.length,pair:pair.length};
+ });
  await test(width+'-favourites-recent-persistence-save-safety',async()=>{await page.goto(base);await ready(page);await page.evaluate(()=>localStorage.setItem('apexkick.v1','PLAY-QA-SENTINEL'));await page.locator('#query').fill('Emberwild');const heart=page.locator('#game-grid [data-favourite="'+EMBER+'"]');assert(await heart.isVisible(),'the card heart shows with JavaScript');await heart.click();assert.equal(await heart.getAttribute('aria-pressed'),'true','Favourite toggled from the card');assert(!await page.locator('#game-dialog').isVisible(),'the card heart opens nothing');assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('mbm_play_favourites_v1'))),[EMBER],'Favourite storage');assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage).sort()),['apexkick.v1','mbm_play_favourites_v1'],'no new storage keys');
   assert(await page.locator('#again-section').isVisible(),'Play again shows once a game is saved');assert.equal(await page.locator('#saved-grid [data-pick="'+EMBER+'"]').count(),1,'Saved lists the favourite');assert(await page.locator('#recent-block').isHidden());assert(await page.locator('#clear-again-btn').isHidden(),'Clear this list only shows with a recent list');
   await page.reload();await ready(page);assert.equal(await heart.getAttribute('aria-pressed'),'true','favourite persists');assert.equal(await page.locator('#saved-grid [data-pick]').count(),1,'Saved renders from the favourites key');
