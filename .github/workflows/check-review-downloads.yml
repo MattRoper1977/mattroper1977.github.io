@@ -16,6 +16,14 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             _glv3/tools
+      - uses: actions/checkout@v4
+        with:
+          repository: MattRoper1977/Lessons
+          ref: a78151f8cd510437bbeeca384c85abef1c00d5df
+          path: comparison-base
+          persist-credentials: false
+          sparse-checkout: |
+            _glv3/tools
       - name: Check current and former public addresses against the reviewed digests
         run: |
           python - <<'PY'
@@ -24,8 +32,8 @@ jobs:
           tree = ast.parse(Path('_glv3/tools/verify_change_boundary.py').read_text())
           rows = next(ast.literal_eval(a.value) for a in tree.body if isinstance(a,ast.Assign) and getattr(a.targets[0],'id','')=='PRIVACY_REPLACEMENTS')
           assert len(rows)==23
-          url = "https://api.github.com/repos/MattRoper1977/Lessons/compare/a78151f8cd510437bbeeca384c85abef1c00d5df...32d4a8025729b8c28963b9f4a2a1d403f16c7de4"
-          files = json.load(urllib.request.urlopen(url,timeout=40))['files']
+          import subprocess
+          files = [{'filename':p} for root in ('.','comparison-base') for p in subprocess.check_output(['git','-C',root,'ls-tree','-rz','--name-only','HEAD']).decode().split(chr(0)) if p]
           paths = {hashlib.sha256(f['filename'].encode()).hexdigest():f['filename'] for f in files}
           class Direct(urllib.request.HTTPRedirectHandler):
               def redirect_request(self,req,fp,code,msg,headers,newurl):
