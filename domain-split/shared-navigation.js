@@ -175,9 +175,12 @@
         ["LAUNCH", "SCI_LAUNCH_S1_W06_L1", "Two broad groups of disease", "Use clues to sort diseases by how they spread and explain why a symptom alone is not enough."]
       ]
     ];
-    // As on the subject hub, preview Week 1 before Tuesday 5 January.
-    // Week 2 starts Monday 11 January. Keep the last available week at half-term.
-    const elapsed = Math.floor((Date.now() - Date.UTC(2027, 0, 4)) / 604800000);
+    // The first day of Spring 1 comes from the page, where the build writes it from the
+    // Lessons calendar. No date is typed here. Preview Week 1 before term, and keep the last
+    // available week from half-term until the next half-term has boards of its own.
+    const spring = [...document.querySelectorAll('ul.home-halfterm-strip li[data-term-start]')]
+      .find(item => item.textContent.trim() === 'Spring 1')?.getAttribute('data-term-start');
+    const elapsed = spring ? Math.floor((Date.now() - Date.parse(spring + 'T00:00:00Z')) / 604800000) : 0;
     const week = Math.max(1, Math.min(scienceWeeks.length, elapsed + 1));
     const picks = scienceWeeks[week - 1];
     const cards = picks.map(([key]) => section?.querySelector('[data-pathway-card="' + key + '"]'));

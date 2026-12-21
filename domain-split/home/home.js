@@ -21,13 +21,14 @@
       if (!/^[A-Z_]+_S1_W0[1-6](?:_[LP][1-3])?$/.test(code) || seen.has(code) ||
           !title || !subject || !['BASE','TRACK','SUMMIT','ALL'].includes(lane) ||
           !/^[1-6]$/.test(week) || !code.includes('_W0'+week) ||
-          a.getAttribute('href') !== './'+code+'/index.html') return;
+          a.getAttribute('href') !== './'+code+'/index.html') continue; // Leave out one bad tile, not the whole finder.
       seen.add(code);
       const words = [title, subject, lane, code, 'week '+week, 'w'+week,
         subject==='Design and technology'?'dt':'', a.querySelector('span')?.textContent].join(' ');
       boards.push({code, subject, week, lane, title, text:' '+fold(words)+' '});
     }
-    if (boards.length !== 174) return; // An incomplete hub should never hide the ordinary front page.
+    // The build already holds the hub, the board table and the folders to one list, so any count is fine here.
+    if (!boards.length) return;
     const subjects = [...new Set(boards.map(b=>b.subject))].sort();
     const weeks = [...new Set(boards.map(b=>b.week))].sort();
     const box = document.createElement('section');
@@ -86,7 +87,9 @@
     for (const l of ['BASE','TRACK','SUMMIT']) lane.add(new Option(l[0]+l.slice(1).toLowerCase(),l));
     // Follow the existing home Science feature without changing the teacher's timetable.
     const featured = document.querySelector('#pathways[data-feature="spring-1"] .home-start-btn');
-    const current = featured?.pathname.match(/_S1_W0([1-6])_/)?.[1] || '1';
+    // Ruling 21 Dec (evening (1)): Week 2 BASE is SCI_BUILD_S1_W02 with no suffix, so the week
+    // number may end at an underscore, a slash or the end of the path.
+    const current = featured?.pathname.match(/_S1_W0([1-6])(?:_|\/|$)/)?.[1] || '1';
     const sample = ['SCI_GROW_S1_W0'+current+'_P1','ART_BUILD_S1_W0'+current+'_P1','SCI_LAUNCH_S1_W0'+current+'_L1'];
     const rank = b => sample.includes(b.code) ? sample.indexOf(b.code) : 3;
     boards.sort((a,b)=>rank(a)-rank(b) || Number(a.week)-Number(b.week));
@@ -117,9 +120,14 @@
       if (start) list.children[start]?.focus();
     }
     function filter() {
-      const q = fold(search.value), words = q.split(' ').filter(Boolean);
+      const typed = fold(search.value);
+      // "week 3", "wk 3" and "w3" mean that teaching week, not any lesson with a 3 in its details.
+      const asked = typed.match(/(?:^| )(?:week|wk|w) ?0*(\d{1,2})(?= |$)/);
+      const q = asked ? typed.replace(asked[0],' ').replace(/ +/g,' ').trim() : typed;
+      const words = q.split(' ').filter(Boolean);
       const exact = subjects.find(s=>fold(s)===q);
       matches = boards.filter(b=>(!week.value || b.week===week.value) &&
+        (!asked || b.week===asked[1]) &&
         (!subject.value || b.subject===subject.value) &&
         (!lane.value || b.lane===lane.value || b.lane==='ALL') &&
         (exact ? b.subject===exact : words.every(w=>b.text.includes(' '+w+(w.length<3?' ':'')))));
@@ -148,7 +156,38 @@
     if (anchored) anchor.scrollIntoView({block:'start'});
   }
 
+  // Ruling 21 Dec (evening (2)): mark the half-term that has started most recently on each
+  // subject card. The first days come from the calendar spine (data-term-start, set by the
+  // build); with no script the static mark is Spring 1. Dates are compared in UK time.
+  function markCurrentTerm() {
+    var today;
+    try {
+      today = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
+    } catch (e) {
+      today = new Date().toISOString().slice(0, 10);
+    }
+    var strips = document.querySelectorAll('ul.home-halfterm-strip');
+    for (var s = 0; s < strips.length; s++) {
+      var items = strips[s].querySelectorAll('li[data-term-start]');
+      var pick = null;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].getAttribute('data-term-start') <= today) pick = items[i];
+      }
+      if (!pick) pick = items[0];
+      for (var j = 0; j < items.length; j++) {
+        if (items[j] === pick) {
+          items[j].setAttribute('data-current-term', 'true');
+          items[j].setAttribute('aria-current', 'step');
+        } else {
+          items[j].removeAttribute('data-current-term');
+          items[j].removeAttribute('aria-current');
+        }
+      }
+    }
+  }
+
   function init() {
+    markCurrentTerm();
     lessonPicker().catch(()=>{}); // The original Resources and Spring links also work without the picker.
     // Keep search in Resources and point to the same control as the header.
     var actions = document.querySelector('.home-masthead-actions');
