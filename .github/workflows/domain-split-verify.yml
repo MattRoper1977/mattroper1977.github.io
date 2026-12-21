@@ -2,7 +2,6 @@ name: Domain split publication
 on:
   pull_request:
     branches: [main]
-    paths: ['domain-split/**', 'supabase/**', '.github/workflows/domain-split-verify.yml', 'data/featured-lines.json', 'tools/render_featured_lines.py', 'data/source-manifests/games.json']
   push:
     branches: [main]
     paths: ['domain-split/**', 'supabase/**', '.github/workflows/domain-split-verify.yml', 'data/featured-lines.json', 'tools/render_featured_lines.py', 'data/source-manifests/games.json']
@@ -13,38 +12,66 @@ concurrency:
   group: domain-split-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
-  publications:
-    name: Complete separated publications
+  # One 53-minute job became parts that run side by side (21 Dec 2026). Every step of the old job is
+  # still here, once, in one of the parts. The last job keeps the old name and is green only when
+  # every part is, so that name can be required before a merge.
+  #
+  # A required check must always report, so the pull request trigger has no path filter. This first
+  # job applies the same list instead: with none of those files touched, the parts are skipped and
+  # the last job says so.
+  scope:
+    name: Does this change touch the publications?
     runs-on: ubuntu-24.04
-    # NAV-2 expands the owner/header matrix; the preceding full run took 24m09s.
-    # Retain every assertion and allow the complete matrix to finish.
-    #
-    # RAISED 2026-09-22, 35 -> 60, APPROVED IN ADVANCE as a CONFIG-ONLY change: it asserts
-    # nothing, loosens no gate, and changes no step, threshold or scope. It buys wall-clock and
-    # nothing else. Measured trend, every figure observed rather than estimated:
-    #     recorded reference (the comment above)  24m09s   10m51s of headroom
-    #     Site #430, job 106783786108             31m47s    3m13s
-    #     Site #431, job 106803396986             32m05s    2m55s
-    # Two consecutive runs within three minutes of the ceiling is a trend, and on present growth
-    # the next fold stops on the clock rather than on a verdict.
-    #
-    # THIS IS NOT THE FIX, and it must not be allowed to stand in for it. The duration grew
-    # because the education tree is now 5,739 files and the browser mount walks all of them.
-    # The next-order item is to SPLIT THE BROWSER MOUNT INTO ITS OWN JOB, so that all-file
-    # admission (the named step, check_education_publication_admission.py --build-control) and
-    # the mount return SEPARATE verdicts. Today a mount slowdown and an admission failure are
-    # indistinguishable from outside: one job, one clock, one conclusion. Split, the admission
-    # verdict stays fast and legible, and the mount can have whatever clock it needs without
-    # hiding behind it.
-    timeout-minutes: 60
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      run: ${{ steps.files.outputs.run }}
+    steps:
+      - name: Compare the changed files with the list
+        id: files
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PULL: ${{ github.event.pull_request.number }}
+          TOTAL: ${{ github.event.pull_request.changed_files }}
+        run: |
+          set -euo pipefail
+          if [ -z "$PULL" ]; then echo 'run=true' >> "$GITHUB_OUTPUT"; echo 'Not a pull request: every part runs.'; exit 0; fi
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PULL/files?per_page=100" > files.json
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import fnmatch, json, os, sys
+          LIST = ['domain-split/**', 'supabase/**', '.github/workflows/domain-split-verify.yml', 'data/featured-lines.json', 'tools/render_featured_lines.py', 'data/source-manifests/games.json']
+          text, at, rows, decoder = open('files.json').read(), 0, [], json.JSONDecoder()
+          while text[at:].strip():
+              page, end = decoder.raw_decode(text[at:].lstrip())
+              at = len(text) - len(text[at:].lstrip()) + end
+              rows += page
+          names = {row[key] for row in rows for key in ('filename', 'previous_filename') if row.get(key)}
+          hits = sorted(n for n in names if any(fnmatch.fnmatchcase(n, p.replace('/**', '/*')) for p in LIST))
+          # The files list stops at 3,000. A change it cannot show in full is always checked in full.
+          whole = len(rows) == int(os.environ['TOTAL'])
+          print('%d changed files, %d on the list, list complete: %s' % (len(rows), len(hits), whole), file=sys.stderr)
+          print('run=' + ('true' if hits or not whole else 'false'))
+          PY
+
+  build:
+    name: Build the publications
+    needs: scope
+    if: needs.scope.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
     outputs:
       input_digest: ${{ steps.fault_inputs.outputs.digest }}
     steps:
-      - uses: actions/checkout@v4
+      - &site
+        uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - &lessons
+        uses: actions/checkout@v4
         with:
           repository: MattRoper1977/Lessons
           # Re-pinned 2026-09-19 (ORDER SX3-PASSES): BUILDER-PIN MOVE under
@@ -259,7 +286,8 @@ jobs:
           ref: 3039bd34f9675b5ea19684cfed4891f5db17b5b4
           path: .sources/Lessons
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - &apps
+        uses: actions/checkout@v4
         with:
           repository: MattRoper1977/Matt-s-Apps-
           # Pinned 2026-09-16 (CX2 §5 EDU-D3, documented pin move under SW2_LEDGER.md
@@ -368,18 +396,63 @@ jobs:
           ref: b7f1a86d7d93a0b660e2535412a85d6d25194746
           path: .sources/Apps
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - &python
+        uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - uses: actions/setup-node@v4
+      - &node
+        uses: actions/setup-node@v4
         with: {node-version: '22'}
-      - name: Install publication HTML parser
+      - &parser
+        name: Install publication HTML parser
         run: python -m pip install lxml==6.0.1
-      - name: Build all games with local dependencies
+      - &games
+        name: Build all games with local dependencies
         run: python domain-split/build_publications.py --lessons .sources/Lessons
       - name: Top Picks lines equal the play shelf's own lines (ruling ug-4)
         run: |
           python tools/render_featured_lines.py --self-test
           python tools/render_featured_lines.py --discovery domain-split/output/games/data/play-discovery.json --check
+      - name: Build education trees from complete source checkouts
+        run: |
+          python domain-split/build_education.py --self-test
+          python domain-split/build_education.py --lessons .sources/Lessons --apps .sources/Apps
+      - name: Fingerprint the education files and archive used by the browser checks
+        id: fault_inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s .sources/Lessons/tools/catalogue/PUBLICATION_ARCHIVE.json
+          digest=$(
+            find domain-split/output/education-{site,lessons,apps} .sources/Lessons/tools/catalogue/PUBLICATION_ARCHIVE.json -type f -print0 \
+              | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1
+          )
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ux2-inputs-${{ github.run_id }}
+          path: .sources/Lessons/tools/catalogue/PUBLICATION_ARCHIVE.json
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: domain-split-publications
+          path: domain-split/output
+          include-hidden-files: true
+          retention-days: 30
+
+  revisions:
+    name: Released revisions and save handoff
+    needs: scope
+    if: needs.scope.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - *site
+      - *lessons
+      - *python
+      - *node
+      - *parser
+      - *games
       - name: Check out the previously released Lessons pin for independent-release controls
         uses: actions/checkout@v4
         with:
@@ -432,10 +505,61 @@ jobs:
           cmp domain-split/game-saves.html game-saves/index.html
           cmp domain-split/game-saves.js assets/game-saves.js
           cmp domain-split/game-storage-allowlist.json data/game-storage-allowlist.json
-      - name: Build education trees from complete source checkouts
+      - &browser_runtime
+        name: Install the established education browser test runtime
         run: |
-          python domain-split/build_education.py --self-test
-          python domain-split/build_education.py --lessons .sources/Lessons --apps .sources/Apps
+          npm install --no-save --no-package-lock playwright@1.54.2 linkedom@0.18.12
+          npx playwright install --with-deps chromium
+      - name: Prove the native save handoff and its planted preservation failures
+        run: |
+          node domain-split/check_stub_handoff.cjs
+          python3 domain-split/stub_handoff.py --fixture-output .receiver-play-output
+          python3 tools/hc3_handoff_publications.py --control .receiver-play-output
+          node domain-split/check_stub_handoff_browser.cjs .receiver-play-output audit-output/hc3-handoff
+      - name: Retain native handoff controls on every outcome
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: domain-split-native-handoff-${{ github.run_id }}-${{ github.run_attempt }}
+          path: audit-output/hc3-handoff/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-revisions-${{ github.run_id }}
+          path: audit-output/source-revisions/
+          retention-days: 30
+
+  separation:
+    name: Publication separation and retained education
+    needs: [scope, build]
+    if: needs.scope.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - *site
+      - *lessons
+      - *apps
+      - *python
+      - *node
+      - *parser
+      - &built
+        uses: actions/download-artifact@v4
+        with:
+          name: domain-split-publications
+          path: domain-split/output
+      - &same_bytes
+        name: The files under test are the files that were built
+        shell: bash
+        env:
+          EXPECTED: ${{ needs.build.outputs.input_digest }}
+        run: |
+          set -euo pipefail
+          actual=$(
+            find domain-split/output/education-{site,lessons,apps} .sources/Lessons/tools/catalogue/PUBLICATION_ARCHIVE.json -type f -print0 \
+              | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1
+          )
+          test "$actual" = "$EXPECTED"
       - name: Prove AS1 authoring files cannot leak into education
         run: python tools/as1/education-input-controls.py
       - name: Verify publication separation and retained education
@@ -494,28 +618,43 @@ jobs:
           npm test
       - name: Verify current-source lesson discovery and audience preservation
         run: python domain-split/check_lesson_discovery.py --lessons .sources/Lessons
-      - name: Install the established education browser test runtime
-        run: |
-          npm install --no-save --no-package-lock playwright@1.54.2 linkedom@0.18.12
-          npx playwright install --with-deps chromium
-      - name: Prove the native save handoff and its planted preservation failures
-        run: |
-          node domain-split/check_stub_handoff.cjs
-          python3 domain-split/stub_handoff.py --fixture-output .receiver-play-output
-          python3 tools/hc3_handoff_publications.py --control .receiver-play-output
-          node domain-split/check_stub_handoff_browser.cjs .receiver-play-output audit-output/hc3-handoff
-      - name: Retain native handoff controls on every outcome
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: domain-split-native-handoff-${{ github.run_id }}-${{ github.run_attempt }}
-          path: audit-output/hc3-handoff/
-          if-no-files-found: warn
+
+  catalogue:
+    name: Lesson catalogue and its preservation controls
+    needs: scope
+    if: needs.scope.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - *site
+      - *lessons
+      - *apps
+      - *python
+      - *node
+      - *parser
+      - *browser_runtime
       - name: Check lesson catalogue and its preservation controls
         run: |
           python .sources/Lessons/tools/catalogue/check_catalogue_static.py
           node .sources/Lessons/tools/catalogue/check_catalogue_dom.cjs
           python .sources/Lessons/tools/catalogue/verify_catalogue_contract_controls.py --lessons .sources/Lessons --apps .sources/Apps --canonical .
+
+  browser:
+    name: Browser checks on the education publication
+    needs: [scope, build]
+    if: needs.scope.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - *site
+      - *lessons
+      - *apps
+      - *python
+      - *node
+      - *parser
+      - *built
+      - *same_bytes
+      - *browser_runtime
       - name: Mount and exercise the actual education publication
         shell: bash
         env:
@@ -566,18 +705,6 @@ jobs:
           name: education-navigation-${{ github.run_id }}
           path: audit-output/education-navigation/
           retention-days: 30
-      - name: Fingerprint the education files and archive used by the browser checks
-        id: fault_inputs
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -s .sources/Lessons/tools/catalogue/PUBLICATION_ARCHIVE.json
-          cp .sources/Lessons/tools/catalogue/PUBLICATION_ARCHIVE.json audit-output/ux2-education/
-          digest=$(
-            find domain-split/output/education-{site,lessons,apps} .sources/Lessons/tools/catalogue/PUBLICATION_ARCHIVE.json -type f -print0 \
-              | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1
-          )
-          echo "digest=$digest" >> "$GITHUB_OUTPUT"
       - name: Save UX2 education gate evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -605,18 +732,12 @@ jobs:
             audit-output/usage-discovery/
             audit-output/print-navigation/
             audit-output/completion/
-            audit-output/source-revisions/
-          retention-days: 30
-      - uses: actions/upload-artifact@v4
-        with:
-          name: domain-split-publications
-          path: domain-split/output
-          include-hidden-files: true
           retention-days: 30
 
   ux2_faults:
     name: Detect all nine planted education faults
-    needs: publications
+    needs: [scope, build]
+    if: needs.scope.outputs.run == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -626,7 +747,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          name: ux2-education-${{ github.run_id }}
+          name: ux2-inputs-${{ github.run_id }}
           path: ${{ runner.temp }}/ux2-inputs
       - uses: actions/download-artifact@v4
         with:
@@ -635,7 +756,7 @@ jobs:
       - name: Verify the previous job's exact education inputs
         shell: bash
         env:
-          EXPECTED: ${{ needs.publications.outputs.input_digest }}
+          EXPECTED: ${{ needs.build.outputs.input_digest }}
         run: |
           set -euo pipefail
           mkdir -p .sources/Lessons/tools/catalogue
@@ -682,3 +803,28 @@ jobs:
           path: audit-output/ux2-education/ux2-education-red.json
           if-no-files-found: error
           retention-days: 30
+
+  publications:
+    name: Complete separated publications
+    needs: [scope, build, revisions, separation, catalogue, browser, ux2_faults]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Every part passed, or none of its files changed
+        shell: bash
+        env:
+          PARTS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          parts = json.loads(os.environ['PARTS'])
+          scope = parts.pop('scope')
+          run = scope['outputs'].get('run')
+          for name, part in parts.items():
+              print(name + ': ' + part['result'])
+          want = {'true': 'success', 'false': 'skipped'}.get(run)
+          assert scope['result'] == 'success' and want and len(parts) == 6, 'The change could not be read, so nothing is proved.'
+          assert all(part['result'] == want for part in parts.values()), 'Not every part passed.'
+          print('Every part passed.' if run == 'true' else 'None of the listed files changed, so there was nothing to check.')
+          PY
