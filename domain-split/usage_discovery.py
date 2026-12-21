@@ -21,9 +21,9 @@ EDUCATION_HOSTS = {'madebymatt.uk', 'www.madebymatt.uk', 'mattroper1977.github.i
 PLAY_HOSTS = {'madebymatt-play.uk', 'www.madebymatt-play.uk'}
 # Confirmed complete teaching packs. A poster bundle or a generic ZIP is a
 # resource, not automatically a lesson pack. Extend this reviewed set explicitly.
-# RULING 21 Dec 2026 (option C): the Humanities cover pack, the first reviewed set, left the site.
-# The three complete Humanities pathway packs for the same weeks take its place.
-LESSON_PACK_ROUTES = {'/Lessons/Humanities/Teaching_Packs/'+pathway+'/downloads/'+pathway+'_Humanities_Autumn1_W3-W7_Complete_Pack.zip' for pathway in ['BUILD','GROW','LAUNCH']}
+# RULING 21 Dec 2026 (option C): the Humanities cover pack, the only reviewed set, left the site.
+# The set is empty until a new one is reviewed; the Teaching_Packs downloads keep their own reviewed rows.
+LESSON_PACK_ROUTES = frozenset()
 
 
 def read(path):

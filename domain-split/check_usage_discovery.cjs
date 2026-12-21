@@ -8,8 +8,8 @@ const education=new URL(process.env.MBM_EDUCATION_ORIGIN||'http://127.0.0.1:4173
 const play=new URL(process.env.MBM_PLAY_ORIGIN||'http://127.0.0.1:4174').origin;
 const output=path.resolve(process.env.MBM_USAGE_OUTPUT||'audit-output/usage-discovery');
 const lessons=path.resolve(process.env.MBM_USAGE_LESSONS_SOURCE||'.sources/Lessons');
-// RULING 21 Dec 2026 (option C): the cover pack left the site; the complete Humanities pathway packs
-// for the same weeks are the reviewed packs now, so the real-download proof uses one of them.
+// RULING 21 Dec 2026 (option C): the cover pack left the site, so the real-download proof uses the
+// complete Humanities BUILD pathway pack for the same weeks, and a lesson that pack links.
 const hub='/Lessons/Humanities/Teaching_Packs/index.html';
 const lesson='/Lessons/Humanities/BUILD_W1-W8_2026-27/BUILD_HUM_W3_Places_In_My_Community.html';
 const zip='BUILD/downloads/BUILD_Humanities_Autumn1_W3-W7_Complete_Pack.zip';
