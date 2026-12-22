@@ -642,9 +642,12 @@ COMPANION_PAIR = {
 }
 # Lessons 3039bd34 changes setup export only. Both exact pages require all twelve other files.
 SETUP_PAGE_SHA = '12ea7ebf746806b255f4443ed4f44d0dbeabbda5d09f56d772e3d02b91dbaaad'
+# Lessons #1174 (keep, tweak or fix, 22 Dec 2026) adds 122 lines and changes no worker, cache or storage-manager line.
+KEEP_TWEAK_PAGE_SHA = 'f62677fd86c3c16e1015ed4cc79595309f2a26d72dd8882a60663c4cb2248f48'
+REVIEWED_PAGE_SHAS = (SETUP_PAGE_SHA, KEEP_TWEAK_PAGE_SHA)
 def companion_pair_for(page_digest):
     route = CLASS_ROOT + 'My_tools.html'
-    return {**COMPANION_PAIR, route: SETUP_PAGE_SHA} if page_digest == SETUP_PAGE_SHA else COMPANION_PAIR
+    return {**COMPANION_PAIR, route: page_digest} if page_digest in REVIEWED_PAGE_SHAS else COMPANION_PAIR
 
 COMPANION_PAGES = {
     # Frozen on 21 Dec 2026 against the live HTML responses. Keep this independent of the worker.
@@ -880,13 +883,14 @@ def self_test():
     passed = (set(COMPANION_PAIR) == set(REVIEWED_OFFLINE_WORKER) | set(REVIEWED_OFFLINE_PAGE)
               and len(complete) == 13 and len(set(complete.values())) == 13
               and not companion_mismatches(complete) and not companion_mismatches(REVIEWED_OFFLINE_WORKER))
-    updated = {**complete, CLASS_ROOT + 'My_tools.html': SETUP_PAGE_SHA}
-    passed = passed and not companion_mismatches(updated) and len(set(updated.values())) == 13 and updated != complete
-    for route in updated:
-        missing = updated.copy()
-        del missing[route]
-        passed = (passed and companion_mismatches(missing) == [route]
-                  and companion_mismatches({**updated, route: '0' * 64}) == [route])
+    for page_sha in REVIEWED_PAGE_SHAS:
+        updated = {**complete, CLASS_ROOT + 'My_tools.html': page_sha}
+        passed = passed and not companion_mismatches(updated) and len(set(updated.values())) == 13 and updated != complete
+        for route in updated:
+            missing = updated.copy()
+            del missing[route]
+            passed = (passed and companion_mismatches(missing) == [route]
+                      and companion_mismatches({**updated, route: '0' * 64}) == [route])
     for route in complete:
         missing = complete.copy()
         del missing[route]
