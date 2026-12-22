@@ -93,7 +93,10 @@ const RELEASE_VERSION = '6.0.2';
 // WebP textures into WebGL2 FS_MESH and 2D fallback, removes desynchronized:true
 // 2D-over-WebGL compositor bug, and fixes top-left HUD clearance. Previous pin
 // 8b3f6b7731923a832488aaf5e18535c7997da48fc44ed6470007ec13df1b0fe9 (164785 bytes). 201277 bytes.
-const AUTHORITY_SHA = 'b7224efda9df10bddd17e7c7bae01a1fbcc2f6b5812ff257bcf57d483d916ffa';
+// Re-pinned 2026-12-22: the fight now waits while the opening card covers it
+// (it used to run, and could be lost, behind the card). Previous pin
+// b7224efda9df10bddd17e7c7bae01a1fbcc2f6b5812ff257bcf57d483d916ffa (201277 bytes). 201428 bytes.
+const AUTHORITY_SHA = '78f0e537679e64ef86a8c4d1adc659b3c06c530fbf259d978cf1920fc4976d7b';
 const FROZEN_SOURCE_BYTES = 208310;
 
 // ---------------------------------------------------------------------------
@@ -578,7 +581,11 @@ async function browserGates(gameDir) {
     };
     const playFrames = async (pg) => {
       await pg.evaluate(() => { const b = document.getElementById('startBtn'); if (b) b.click(); });
-      await pg.evaluate(() => new Promise((resolve) => { let n = 0; const tick = () => { n += 1; if (n >= 90) resolve(); else requestAnimationFrame(tick); }; requestAnimationFrame(tick); }));
+      // The fight is held while the opening card is up, so close it the way a player does.
+      await pg.evaluate(() => { const card = document.getElementById('v6CyberIntro'), skip = document.getElementById('v6CyberSkip'); if (card && !card.hidden && skip) skip.click(); });
+      // 90 frames at least, then on until something that glows has been drawn: the first
+      // enemies arrive on a timer, so frame 90 can come while the lane is still empty.
+      await pg.evaluate(() => new Promise((resolve) => { let n = 0; const tick = () => { n += 1; const seen = window.__blur.zero + window.__blur.nonZero > 0; if ((n >= 90 && seen) || n >= 600) resolve(); else requestAnimationFrame(tick); }; requestAnimationFrame(tick); }));
       return pg.evaluate(() => ({ ...window.__blur, badge: (document.getElementById('rendererStatus') || {}).textContent, mode: document.body.className }));
     };
     const blurPage = await context.newPage();

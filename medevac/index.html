@@ -1529,7 +1529,7 @@ function initTextures(){
           const pat = ctx ? ctx.createPattern(c, 'repeat') : null;
           TEX['cc0_' + k] = { img: c, ready: true, pat };
           if(typeof PROC !== 'undefined' && PROC.mats) {
-            PROC.ready = true;
+            if(ctx) procMakeMaterials(); /* build every swatch first, so runway and olive always exist */
             if(k === 'sandstone') { PROC.mats.sandstone = c; PROC.mats.sandstone.pat = pat; }
             if(k === 'scree') { PROC.mats.scree = c; PROC.mats.scree.pat = pat; }
             if(k === 'valley' && TEX.dirt) { TEX.arid = { img: c, ready: true, pat }; }
@@ -3926,6 +3926,10 @@ init();
   document.querySelectorAll('canvas').forEach(canvas=>{canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();recovery.classList.add('show')});canvas.addEventListener('webglcontextrestored',()=>recovery.classList.remove('show'))});
 })();
 </script>
+<style id="mbm-badge-clear">
+/* Centre the mission buttons under the title. */
+@media (min-width:761px){.missionStrip{align-self:center}}
+</style>
 <script defer src="/hud.js"></script>
 </body>
 </html>

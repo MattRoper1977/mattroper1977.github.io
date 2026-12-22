@@ -2312,7 +2312,7 @@ class Tournament{
    if(rank===0)team.medals.gold++;else if(rank===1)team.medals.silver++;else if(rank===2)team.medals.bronze++;
   });
   const playerResult=results.find(r=>r.teamId==='player');
-  const oldPB=this.save.records[eventId],newPB=isBetter(eventId,playerScore,oldPB);
+  const oldPB=this.save.records[eventId],newPB=playerScore>0&&isBetter(eventId,playerScore,oldPB);
   if(newPB)this.save.records[eventId]=round(playerScore,m.decimals);
   if(playerResult.rank===1)this.save.eventWins[eventId]=(this.save.eventWins[eventId]||0)+1;
   const beatArcade=isBetter(eventId,playerScore,m.arcadeRecord);
@@ -2788,9 +2788,9 @@ class SkiJumpEvent extends BaseEvent{
   }else if(this.phase==='FLIGHT'){
    if(this.input.isHeld('ArrowUp')||this.input.isHeld('KeyW'))this.pitch+=dt*.48;if(this.input.isHeld('ArrowDown')||this.input.isHeld('KeyS'))this.pitch-=dt*.48;this.pitch=clamp(this.pitch,rad(-8),rad(43));
    const v=Math.max(.1,Math.hypot(this.vx,this.vy)),ux=this.vx/v,uy=this.vy/v,gamma=Math.atan2(this.vy,this.vx),alpha=this.pitch-gamma;
-   const cl=1.15*Math.sin(2*alpha),cd=.055+.42*Math.sin(alpha)**2,lift=.0125*v*v*cl,drag=.0062*v*v*cd;
+   const cl=1.15*Math.sin(2*alpha),cd=.055+.42*Math.sin(alpha)**2,lift=.0043*v*v*cl,drag=.008*v*v*cd;/* lift tuned so a jump comes down: at .0125 the skier glided on for ever */
    this.vx+=(-drag*ux-lift*uy)*dt;this.vy+=(-9.81-drag*uy+lift*ux)*dt;this.x+=this.vx*dt;this.y+=this.vy*dt;
-   const hill=this.hillY(this.x);if(this.x>8&&this.y<=hill){this.y=hill;this.land()}
+   const hill=this.hillY(this.x);if((this.x>8&&this.y<=hill)||this.x>=150){this.y=hill;this.land()}
    const sweet=clamp(1-Math.abs(deg(alpha)-25)/25,0,1);this.setStatus(`${this.x.toFixed(1)} m`,`${deg(this.pitch).toFixed(0)}° pitch · aero ${Math.round(sweet*100)}% · hold L+R for telemark`);
   }else{this.delay-=dt;if(this.delay<=0)this.complete(this.distance+this.style*.45,{distance:round(this.distance,1),style:round(this.style,1),landing:this.landing,takeoff:round(this.takeoffEff*100,0)},1.2)}
  }
