@@ -583,7 +583,9 @@ async function browserGates(gameDir) {
       await pg.evaluate(() => { const b = document.getElementById('startBtn'); if (b) b.click(); });
       // The fight is held while the opening card is up, so close it the way a player does.
       await pg.evaluate(() => { const card = document.getElementById('v6CyberIntro'), skip = document.getElementById('v6CyberSkip'); if (card && !card.hidden && skip) skip.click(); });
-      await pg.evaluate(() => new Promise((resolve) => { let n = 0; const tick = () => { n += 1; if (n >= 90) resolve(); else requestAnimationFrame(tick); }; requestAnimationFrame(tick); }));
+      // 90 frames at least, then on until something that glows has been drawn: the first
+      // enemies arrive on a timer, so frame 90 can come while the lane is still empty.
+      await pg.evaluate(() => new Promise((resolve) => { let n = 0; const tick = () => { n += 1; const seen = window.__blur.zero + window.__blur.nonZero > 0; if ((n >= 90 && seen) || n >= 600) resolve(); else requestAnimationFrame(tick); }; requestAnimationFrame(tick); }));
       return pg.evaluate(() => ({ ...window.__blur, badge: (document.getElementById('rendererStatus') || {}).textContent, mode: document.body.className }));
     };
     const blurPage = await context.newPage();
