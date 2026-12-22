@@ -78,6 +78,7 @@
 //   home-finder-all-or-none hides the whole finder when one hub tile is unreadable → Lesson finder
 //   spring-hub-hidden       hides the Spring 1 list from search engines → Spring 1 boards are findable and joined up
 //   spring-board-no-next    takes the next-lesson link off one board → the same
+//   older-lessons-faint     drops the shared rule that darkens the older decks' accent colours → Older lesson text is dark enough
 //   home-links-my-tools     puts the owner's class tool back in the finder's shortcuts → My tools is not linked
 //   drop-pupil-spring-card  points the pupils' Spring 1 card away from /spring-1/ → Pupils' route to Spring 1
 //
@@ -177,6 +178,8 @@ const MUTATIONS = {
   // Owner, 21 Dec 23:04: a board that hides from search, or loses its next lesson, must red.
   'spring-hub-hidden': { target: 'Spring 1 boards are findable and joined up', route: '/spring-1/', apply: html => html.replace('content="index, follow"', 'content="noindex, nofollow"') },
   'spring-board-no-next': { target: 'Spring 1 boards are findable and joined up', route: '/spring-1/SCI_BUILD_S1_W02/', apply: html => html.replace('lesson-link noprint next', 'noprint') },
+  // Owner, 21 Dec 23:04: white or tinted text in the older decks must stay readable.
+  'older-lessons-faint': { target: 'Older lesson text is dark enough', route: '/assets/usage.css', contentType: 'text/css; charset=utf-8', apply: css => css.replace('@supports (color:oklch(from red min(l,.5) c h))', '@supports (color:retired(red))') },
   // Owner, 21 Dec 22:41: My tools is for him only, so no public page links it.
   'home-links-my-tools': { target: 'My tools is not linked', route: '/assets/home.js', contentType: 'text/javascript; charset=utf-8', apply: js => js.replace('<a href="/resources/#rxSearch">Print packs</a>', '<a href="/resources/#rxSearch">Print packs</a><a href="/Lessons/kits/class_tools/My_tools.html">My Tools</a>') },
   // Ruling 21 Dec (evening (3)): the pupils' static Spring 1 card stops linking the boards.
@@ -948,6 +951,62 @@ async function suite(browser, mutation, cases = report.cases) {
     const missing = ['', ...Object.keys(want).map(c => c + '/')].filter(c => !map.includes('/spring-1/' + c + '</loc>'));
     assert.deepEqual(missing, [], 'Boards missing from the sitemap');
     return { boards: rows.length, sequences: units.size };
+  });
+
+  // Owner, 21 Dec 23:04: the older decks share one theme (ten accent colours) and the publisher gives every one of
+  // them /assets/usage.css. That sheet darkens each accent until white text on it, and the accent as text on white,
+  // reach 7:1. Measured on three real decks as published, then on every accent of the three palettes they use.
+  await check('Older lesson text is dark enough', async () => {
+    const deck = await context.newPage(); deck.setDefaultTimeout(20000);
+    const measure = () => {
+      const pen = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+      const light = colour => {
+        pen.clearRect(0, 0, 1, 1); pen.fillStyle = colour; pen.fillRect(0, 0, 1, 1);
+        const [r, g, b] = [...pen.getImageData(0, 0, 1, 1).data].map(v => v / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const ratio = (a, b) => { const [x, y] = [light(a), light(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+      return [...document.querySelectorAll('[data-measure], .controls > button')].map(el => {
+        const style = getComputedStyle(el);
+        const back = el.dataset.measure === 'text' ? '#fff' : el.dataset.measure === 'dark' ? '#1e293b' : style.backgroundColor;
+        return { name: el.dataset.name || el.textContent.trim().slice(0, 30), ratio: Math.round(ratio(style.color, back) * 100) / 100, dark: el.dataset.measure === 'dark' };
+      });
+    };
+    try {
+      const catalogue = await (await page.request.get(origin + '/Lessons/resources.json')).json();
+      const decks = [];
+      for (const row of catalogue.filter(r => String(r.type || '').toLowerCase() === 'lesson')) {
+        const route = origin + '/Lessons/' + (row.file || row.url || '');
+        const answer = await page.request.get(route); if (!answer.ok()) continue;
+        const html = await answer.text();
+        if (html.includes('--btn-bg:') && html.includes('class="controls"') && html.includes('/assets/usage.css')) decks.push(route);
+        if (decks.length === 3) break;
+      }
+      assert.equal(decks.length, 3, 'MEASUREMENT INVALID: three older decks to read');
+      for (const route of decks) {
+        await deck.goto(route, { waitUntil: 'load' });
+        const buttons = await deck.evaluate(measure);
+        assert(buttons.length > 0, 'MEASUREMENT INVALID: no deck buttons on ' + route);
+        const faint = buttons.filter(b => b.ratio < 7);
+        assert.deepEqual(faint, [], 'Faint buttons on ' + route);
+      }
+      const names = ['lo-border', 'task-border', 'scaffold-border', 'aspire-border', 'sc-border', 'ido-border', 'wedo-border', 'btn-bg', 'success', 'error'];
+      const palettes = [
+        ['#9c27b0', '#eab308', '#38bdf8', '#22c55e', '#f97316', '#7c3aed', '#db2777', '#3b82f6', '#16a34a', '#dc2626'],
+        ['#4F869C', '#E1AB32', '#38bdf8', '#22c55e', '#f97316', '#D06438', '#16877A', '#4F869C', '#16a34a', '#dc2626'],
+        ['#7a5c9e', '#d8a63b', '#38bdf8', '#4E7A9B', '#D8A63B', '#c9803b', '#4d82a0', '#7a5c9e', '#16a34a', '#dc2626'],
+      ];
+      for (const palette of palettes) {
+        await deck.setContent('<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Accents</title><style>:root{' +
+          names.map((n, i) => '--' + n + ':' + palette[i]).join(';') + '}</style><link rel="stylesheet" href="' + origin + '/assets/usage.css"></head><body><div class="slide">' +
+          names.map(n => '<p data-measure="fill" data-name="white on ' + n + '" style="color:#fff;background:var(--' + n + ')">x</p><p data-measure="text" data-name="' + n + ' on white" style="color:var(--' + n + ')">x</p>').join('') +
+          '<div class="timer-widget"><p data-measure="dark" data-name="timer on its dark panel" style="color:var(--task-border)">x</p></div></div></body></html>', { waitUntil: 'load' });
+        const read = await deck.evaluate(measure);
+        assert.equal(read.length, names.length * 2 + 1, 'MEASUREMENT INVALID: every accent is read');
+        assert.deepEqual(read.filter(r => r.ratio < (r.dark ? 4.5 : 7)), [], 'Faint accents');
+      }
+      return { decks: decks.length, accents: names.length * palettes.length };
+    } finally { await deck.close(); }
   });
 
   // Owner, 21 Dec 22:41: My tools is for him only. The main public pages carry no link to it, scripts included.
