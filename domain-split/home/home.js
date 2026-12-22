@@ -59,7 +59,6 @@
         <div class="fb-shortcuts">
           <a href="/Lessons/">All terms</a>
           <a href="/resources/#rxSearch">Print packs</a>
-          <a href="/Lessons/kits/class_tools/My_tools.html">My Tools</a>
         </div>
       </div>
       <div class="fb-controls">
