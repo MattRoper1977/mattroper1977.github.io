@@ -14,8 +14,8 @@
  *   the legacy h1                                -> the one J93 h1 (main h1#home-title, the masthead of record)
  *   [data-subject-tiles] row, "Explore a subject" -> #subjects .home-subjects-grid, "Subjects" (#subjects-heading)
  *   [data-subject-tiles] a.fd-subject            -> #subjects a.home-subject-tile (exactly 4)
- * The four subject names and destinations, the retired shortcut bar, the saved/recommended views, the cover
- * packs, the Art Studio click-through and every other case are unchanged.
+ * The four subject names and destinations, the retired shortcut bar, the saved/recommended views, the
+ * Humanities packs, the Art Studio click-through and every other case are unchanged.
  */
 const { chromium } = require('playwright');
 const fs = require('node:fs');
@@ -339,16 +339,21 @@ async function educationJourneyTests(browser) {
         if (view === 'saved') assert.match(await page.locator('#cards').innerText(), /No saved lessons/, 'Fresh browser saved state is misleading');
         else assert(await page.locator('#cards .card').count() > 0, 'The recommended view has no lessons');
       }
-      // Cover teaching packs relocate to a Resources card. Found by searching rather
-      // than by a typed href, so the card has to be genuinely discoverable.
+      // Humanities teaching packs are found by searching Resources rather than by a typed
+      // href, so the card has to be genuinely discoverable. RULING 21 Dec 2026 (option C): the
+      // cover pack this case used to find left the site, so the same search must not offer it.
       await publicationPage(page, '/resources/');
-      await page.locator('#rxSearch').fill('cover pack');
+      await page.locator('#rxSearch').fill('humanities teaching pack');
       await page.waitForFunction(() => document.querySelectorAll('#rxOut .rx-cardx').length > 0);
-      const cover = page.locator('#rxOut .rx-cardx a').filter({ hasText: 'cover pack' });
-      assert(await cover.count() >= 1, 'Finished cover teaching packs are not discoverable from Resources');
-      const coverURL = new URL(await cover.first().getAttribute('href'), page.url());
-      assert.equal(coverURL.origin, origin);
-      assert((await page.request.get(coverURL.href)).ok(), 'The relocated cover teaching-pack link is broken');
+      const packs = page.locator('#rxOut .rx-cardx a[href*="/Lessons/Humanities/Teaching_Packs/"]');
+      assert(await packs.count() >= 1, 'Humanities teaching packs are not discoverable from Resources');
+      const packURL = new URL(await packs.first().getAttribute('href'), page.url());
+      assert.equal(packURL.origin, origin);
+      assert((await page.request.get(packURL.href)).ok(), 'The Humanities teaching-pack link is broken');
+      await page.locator('#rxSearch').fill('cover pack');
+      assert.equal(await page.locator('#rxOut a').filter({ hasText: 'cover pack' }).count(), 0, 'The retired cover pack is offered by the Resources search');
+      assert.equal(await page.locator('a[href*="_Cover_Autumn1_W3-W7"]').count(), 0, 'The retired cover pack is linked from Resources');
+      await page.locator('#rxSearch').fill('');
       // The Art Studio tile reaches the subject page, which is where the Art lessons
       // now live. The pre-UX2 ?subject= query means an exact record subject, so it is
       // exercised with the record's own string in the storage case below rather than
@@ -358,7 +363,7 @@ async function educationJourneyTests(browser) {
       await page.waitForFunction(() => /\d+ lessons/.test(document.querySelector('#summary')?.textContent || ''));
       assert.equal(new URL(page.url()).pathname, '/Lessons/subject.html');
       assert.equal(new URL(page.url()).searchParams.get('subject'), 'art-studio');
-      return { subjects: links, cover: coverURL.pathname, screenshots: [subjectsImage, await shot(page, name + '-home-subject-page')] };
+      return { subjects: links, humanitiesPack: packURL.pathname, screenshots: [subjectsImage, await shot(page, name + '-home-subject-page')] };
     });
     await checkCase(name + '-tools-finder-before-features-and-filtering', page, async () => {
       await publicationPage(page, '/tools/');

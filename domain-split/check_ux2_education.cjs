@@ -280,7 +280,8 @@ async function suite(browser, mutation, cases = report.cases) {
       if (seen.has(href)) continue; seen.add(href);
       const k = key(href);
       // Match the exact pre-order href before URL normalisation. Keep private URLs out of the ledger and reports.
-      const digest = 'sha256:' + sha256(href);
+      // Ruling 21 Dec 2026 (d): a retired href whose path held a staff name is kept in the fixture only as its digest.
+      const digest = href.startsWith('sha256:') ? href : 'sha256:' + sha256(href);
       const retirement = retired[href] || retired[digest];
       const replacement = renamedPacks[digest];
       const reference = isExternal(href) || replacement ? digest : href;
