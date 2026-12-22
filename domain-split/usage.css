@@ -18,3 +18,19 @@ html[data-theme="dark"] .usage-bar button[data-usage-choice="allow"]{background:
 html[data-theme="dark"] .usage-bar button[aria-pressed="true"]{outline-color:#8ee6cb}
 .usage-bar [data-usage-choice-status]{margin:0;font-size:.875rem;color:var(--edu-muted,#343b57)}
 .usage-bar [data-usage-choice-status]:empty{display:none}
+/* Older lesson decks: white or tinted text sits on (or is written in) the deck's own accent
+   colours. Each accent keeps its hue and is darkened only as far as AAA contrast needs
+   (greens read lighter than they look, so they go a touch further). */
+@supports (color:oklch(from red min(l,.5) c h)){
+body:has(.slide){--mbm-lo:var(--lo-border);--mbm-task:var(--task-border);--mbm-scaffold:var(--scaffold-border);--mbm-aspire:var(--aspire-border);--mbm-sc:var(--sc-border);--mbm-ido:var(--ido-border);--mbm-wedo:var(--wedo-border);--mbm-btn:var(--btn-bg);--mbm-ok:var(--success);--mbm-no:var(--error)}
+body:has(.slide)>*{--lo-border:oklch(from var(--mbm-lo) min(l,.44) c h);--task-border:oklch(from var(--mbm-task) min(l,.44) c h);--scaffold-border:oklch(from var(--mbm-scaffold) min(l,.44) c h);--aspire-border:oklch(from var(--mbm-aspire) min(l,.42) c h);--sc-border:oklch(from var(--mbm-sc) min(l,.44) c h);--ido-border:oklch(from var(--mbm-ido) min(l,.44) c h);--wedo-border:oklch(from var(--mbm-wedo) min(l,.44) c h);--btn-bg:oklch(from var(--mbm-btn) min(l,.44) c h);--success:oklch(from var(--mbm-ok) min(l,.42) c h);--error:oklch(from var(--mbm-no) min(l,.44) c h)}
+}
+html .classic-print-tools button[data-level="supported"],.tier-btn[data-tier="Supported"],button[style*="background:#22c55e"]{background:#166534!important}
+html .classic-print-tools button[data-level="standard"],.tier-btn[data-tier="Standard"],button[style*="background:#f97316"]{background:#9a3412!important}
+html .mbm-bandtag{background:#9a3412}
+html .exam-tip-box::before{background:#92400e;color:#fff}
+:is(h3,strong)[style*="color:#22c55e"]{color:#166534!important}
+:is(h3,strong)[style*="color:#f97316"]{color:#9a3412!important}
+.timer-widget,.fact-carousel{--task-border:var(--mbm-task)}
+html .midpoint-modal .mp-tag{color:#fff}
+html .lundy-box>h3{color:#1f2937}
