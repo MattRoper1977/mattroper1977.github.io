@@ -91,11 +91,24 @@ function declinedOwnScreen(root) {
     : { route: item.route, selector: item.selector || '#splash,#v6Fly', reason: item.reason || '' }));
 }
 
-function makeServer({ stripRoute = null, slowReducedRoute = null, prematureWriteRoute = null } = {}) {
+/* A page holding nothing but one route's real generated card, a button and one
+ * planted script, so a timing control is decided by the plant and not by how
+ * busy that route happens to be on this runner. */
+function cardOnlyPage(route, plant) {
+  const region = fs.readFileSync(routeFile(route), 'utf8').match(REGION)?.[0];
+  if (!region) throw new Error(`${route} carries no generated splash region for the timing controls`);
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Card timing control</title></head><body>${region}<main><button id="startBtn">Start</button></main><script>${plant}</script></body></html>`;
+}
+
+function makeServer({ stripRoute = null, slowReducedRoute = null, prematureWriteRoute = null, cardOnly = null } = {}) {
   const server = http.createServer((req, res) => {
     let pathname;
     try { pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname); }
     catch { res.writeHead(400); return res.end('bad path'); }
+    if (cardOnly?.route === pathname) {
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+      return res.end(cardOnlyPage(pathname, cardOnly.plant));
+    }
     let file = routeFile(pathname);
     if (!file) {
       const root = pathname.startsWith('/Lessons/') ? LESSONS : SITE;
@@ -154,6 +167,13 @@ async function newContext(browser, options = {}) {
   return context;
 }
 
+/* How long the card was really on screen. A card still up when the page is read
+ * counts to its last sampled frame; its presence fails the route separately. */
+function cardVisibleMs(probe) {
+  if (probe?.first == null || !Number.isFinite(probe.visibleMs)) return null;
+  return probe.visibleMs + (probe.visibleSince === null ? 0 : Math.max(0, probe.last - probe.visibleSince));
+}
+
 async function settleProbeFrames(page) {
   await page.evaluate(() => {
     const probe = window.__makerProbe || (window.__makerProbe = {});
@@ -181,7 +201,24 @@ async function pageProbe(context, origin, route, { action = 'none', waitAbsent =
       writeEvents: [], additions: [],
       quickSeen: false, fullAnimSeen: false,
       firstAttachAt: null, firstFrameAt: null, detachAt: null, loadAt: null,
+      visibleMs: 0, visibleSince: null, goneAt: null,
     };
+    // Time on screen runs from the first frame that carries the card to the
+    // moment it is found gone. The last sampled frame is not that moment: a game
+    // that holds the main thread while it starts stops the samples, and the card
+    // stays on screen until the thread is free to take it down.
+    const CARD = '[data-mbm-maker-splash],#mbmSplash,.mbm-splash,[data-mbm-splash]';
+    function cardOnScreen() {
+      const p = window.__makerProbe;
+      if (p.visibleSince === null) p.visibleSince = performance.now();
+    }
+    function cardGone() {
+      const p = window.__makerProbe;
+      if (p.visibleSince === null) return;
+      p.goneAt = performance.now();
+      p.visibleMs += p.goneAt - p.visibleSince;
+      p.visibleSince = null;
+    }
     const makerIds = new WeakMap(); let nextMakerId = 1;
     function inspectMaker(el) {
       if (!el || !el.matches?.('[data-mbm-maker-splash]')) return;
@@ -258,20 +295,24 @@ async function pageProbe(context, origin, route, { action = 'none', waitAbsent =
           if (removed && window.__makerProbe.detachAt === null) window.__makerProbe.detachAt = performance.now();
         }
       }
+      if (!document.querySelector(CARD)) cardGone();
     }).observe(document, { childList: true, subtree: true });
     function sample() {
       const p = window.__makerProbe;
-      const el = document.querySelector('[data-mbm-maker-splash],#mbmSplash,.mbm-splash,[data-mbm-splash]');
+      const el = document.querySelector(CARD);
+      let visible = false;
       if (el) {
         const rect = el.getBoundingClientRect(), css = getComputedStyle(el);
         const label = `${el.getAttribute('aria-label') || ''} ${el.textContent || ''}`;
         if (/made\s+by\s+matt/i.test(label) && rect.width > 0 && rect.height > 0 && css.display !== 'none' && css.visibility !== 'hidden') {
+          visible = true;
           p.seen = true; if (p.first === null) p.first = performance.now(); p.last = performance.now();
           if (el.matches('[data-mbm-maker-splash]') && p.firstFrameAt === null) p.firstFrameAt = performance.now();
           inspectMaker(el);
           p.geometry = { width: rect.width, height: rect.height, role: el.getAttribute('role'), modal: el.getAttribute('aria-modal'), z: css.zIndex };
         }
       }
+      if (visible) cardOnScreen(); else cardGone();
       requestAnimationFrame(sample);
     }
     requestAnimationFrame(sample);
@@ -922,8 +963,9 @@ async function controls(browser, origin) {
     'RL4 stable-content geometry mutation control turns the equality predicate red', JSON.stringify({ shifted: shifted.probe?.contentGeometry, control: skippedControl.probe?.contentGeometry }));
   check(forced.probe?.focus?.t != null && skippedControl.probe?.focus?.t != null,
     'time-to-interactive is measured with the splash shown and suppressed', JSON.stringify({ shownMs: forced.probe?.focus?.t, suppressedMs: skippedControl.probe?.focus?.t }));
-  check(forced.probe?.focus?.t <= (forced.probe?.last ?? 0) + 350,
-    'shown time-to-interactive does not extend beyond the visible splash', JSON.stringify({ interactiveMs: forced.probe?.focus?.t, splashLastMs: forced.probe?.last }));
+  const forcedGoneAt = forced.probe?.goneAt ?? forced.probe?.last ?? 0;
+  check(forced.probe?.focus?.t <= forcedGoneAt + 350,
+    'shown time-to-interactive does not extend beyond the visible splash', JSON.stringify({ interactiveMs: forced.probe?.focus?.t, splashGoneMs: forcedGoneAt }));
   const reduced = await reducedMotionProbe(browser, origin, reducedRoute);
   check(reducedMotionClearsWithinDeadline(reduced), 'SS8 reduced motion paints and clears within 500 ms', JSON.stringify(reduced));
   check(reduced.local && Math.abs(Number(reduced.local) - reduced.wall) <= 5000, 'SS8 reduced motion still writes the daily timestamp', reduced.local);
@@ -942,7 +984,7 @@ async function controls(browser, origin) {
       ctx = await newContext(browser, { viewport });
       const result = await pageProbe(ctx, origin, `${siteRoute}?splash=force`, { action, waitAbsent: 700 });
       await ctx.close();
-      const duration = result.probe?.first == null ? null : result.probe.last - result.probe.first;
+      const duration = cardVisibleMs(result.probe);
       check(result.probe?.seen, `${action} path paints at ${viewport.width}x${viewport.height}`);
       check(duration !== null && duration >= 280, `${action} path stays visible at least 300 ms (two-frame tolerance)`, String(duration));
       check(!result.makerPresent && !result.anySplashPresent, `${action} path leaves no pointer or accessibility-tree overlay at ${viewport.width}x${viewport.height}`);
@@ -950,6 +992,26 @@ async function controls(browser, origin) {
       check(result.errors.length === 0 && result.external.length === 0, `${action} path has zero error/external request`, result.errors.concat(result.external).join(' | '));
     }
   }
+  // The two sides of the same measurement, on the real card. Taken down 60 ms
+  // after its first frame it must read as too short; taken down at the end of a
+  // 900 ms hold on the main thread it was on screen throughout and must not,
+  // although the last frame anyone could sample came before the hold.
+  const card = "document.querySelector('[data-mbm-maker-splash]')";
+  const afterFirstFrame = work => `requestAnimationFrame(function(){requestAnimationFrame(function(){${work}});});`;
+  const timedCard = async plant => {
+    const timingServer = await makeServer({ cardOnly: { route: siteRoute, plant } });
+    const timingContext = await newContext(browser);
+    const result = await pageProbe(timingContext, `http://127.0.0.1:${timingServer.address().port}`, `${siteRoute}?splash=force`, { action: 'auto', waitAbsent: 700 });
+    await timingContext.close();
+    await new Promise(resolve => timingServer.close(resolve));
+    return { visibleMs: cardVisibleMs(result.probe), sampledMs: result.probe?.last - result.probe?.first, seen: result.probe?.seen, makerPresent: result.makerPresent };
+  };
+  const shortCard = await timedCard(afterFirstFrame(`setTimeout(function(){${card}.remove();},60);`));
+  check(shortCard.seen && !shortCard.makerPresent && shortCard.visibleMs !== null && shortCard.visibleMs < 280,
+    'RL4 short-card control turns the time-on-screen predicate red', JSON.stringify(shortCard));
+  const heldCard = await timedCard(afterFirstFrame(`setTimeout(function(){var t=performance.now();while(performance.now()-t<900);${card}.remove();},60);`));
+  check(heldCard.seen && !heldCard.makerPresent && heldCard.sampledMs < 280 && heldCard.visibleMs >= 900,
+    'a card held on screen by a busy page counts the whole time it was up, not up to the last sampled frame', JSON.stringify(heldCard));
   const wayOut = await wayOutProbe(browser, origin, siteRoute, 'Enter');
   check(wayOut.handoff?.ready && wayOut.reached && wayOut.tabs <= 30, 'focused handoff is ready and the way out is reachable within 30 Tab presses', JSON.stringify(wayOut));
   check(wayOut.navigated, 'Enter activates the focused way-out control', JSON.stringify(wayOut));
@@ -1007,7 +1069,7 @@ async function verify(browser, origin) {
       const skipContext = await newContext(browser, { viewport });
       const skipped = await pageProbe(skipContext, origin, `${route}${route.includes('?') ? '&' : '?'}splash=skip`, { waitAbsent: 700 });
       await skipContext.close();
-      const duration = result.probe?.first == null ? null : result.probe.last - result.probe.first;
+      const duration = cardVisibleMs(result.probe);
       const addedErrors = addedFrom(result.errors, skipped.errors);
       const addedExternal = addedFrom(result.external, skipped.external);
       observations.push({ viewport, seen: !!result.probe?.seen, duration, detached: result.detached, makerPresent: result.makerPresent, active: result.active, primary: result.primaryRect,
@@ -1060,7 +1122,7 @@ async function lessonTiming(browser, origin) {
     const skipContext = await newContext(browser, { viewport: VIEWPORTS[0] });
     const skipped = await pageProbe(skipContext, origin, `${route}?splash=skip`, { waitAbsent: 700 });
     await skipContext.close();
-    const duration = shown.probe?.first == null ? null : shown.probe.last - shown.probe.first;
+    const duration = cardVisibleMs(shown.probe);
     const shownSlide = shown.probe?.contentFirst;
     const suppressedSlide = skipped.probe?.contentFirst;
     const delay = Number.isFinite(shownSlide) && Number.isFinite(suppressedSlide) ? shownSlide - suppressedSlide : null;
@@ -1071,10 +1133,10 @@ async function lessonTiming(browser, origin) {
       second.probe?.fullAnimSeen === false && second.detached && !second.makerPresent &&
       secondElapsed !== null && secondElapsed <= 2200 &&
       second.local === written && (second.probe?.writeEvents || []).length === 0;
-    const pass = !!shown.probe?.seen && duration >= 280 && Number.isFinite(shownSlide) && shownSlide <= shown.probe.last + 250 &&
+    const pass = !!shown.probe?.seen && duration >= 280 && Number.isFinite(shownSlide) && shownSlide <= (shown.probe.goneAt ?? shown.probe.last) + 250 &&
       secondQuickOk && !skipped.probe?.seen && skipped.local === null;
     rows.push({ route, secondRoute: nextRoute, class: pass ? 'LESSON TIMING OK' : 'LESSON TIMING BROKEN',
-      shown: { slideMs: shownSlide, interactiveMs: shown.probe?.focus?.t ?? null, splashDurationMs: duration, splashLastMs: shown.probe?.last ?? null },
+      shown: { slideMs: shownSlide, interactiveMs: shown.probe?.focus?.t ?? null, splashDurationMs: duration, splashLastMs: shown.probe?.goneAt ?? shown.probe?.last ?? null },
       suppressed: { slideMs: suppressedSlide, interactiveMs: skipped.probe?.focus?.t ?? null },
       delayMs: delay, secondRouteQuick: secondQuickOk, secondRouteElapsedMs: secondElapsed, keyUnchanged: second.local === written });
     if ((i + 1) % 25 === 0) console.log(`lesson timing ${i + 1}/${routes.length}`);
