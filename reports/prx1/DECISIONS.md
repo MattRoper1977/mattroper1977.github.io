@@ -175,7 +175,7 @@ Sources and measurement identities:
 | `education-apps/index.html` | header | `2beb61904e52ee2ff6dd89f61f4b9308afa2814da7ff551225c2de777eb38e43` | `f5aa7d4bd9e35edac6f429aeaa071a1135f3ba9d4425f31f806f36010d27a292` |
 | `education-lessons/Science_Teesside/index.html` | header | `b202df6db7e3db1ed8eb3daef33dbc0db9bbb4f9c8b0116374b1b1fc1b79a5cd` | `36bc4eca0dd25390888c1c44bb2dde7e1e6366a55a04f5d4e4d60896f7275063` |
 | `education-lessons/Humanities_Teesside/index.html` | header | `7022d0543d5aaefc8f8acc4db75b4bf434ca7aad956603a6754f1b16d59f94b7` | `4a2ba8424939b3820ae7bb66fbf652b1275751d98e6e21ca27b6e5fb748f642c` |
-| `education-lessons/Humanities_Teesside/David_Cover_Autumn1_W3-W7/index.html` | header | `3aa7363dcbad2913d756fbee6368101d119628de06b11cbe6a4036843623f687` | `6371cc85b524dcb9ae8bf37ee26e653eea25d572e860c29ada8adafd0d3662c7` |
+| `education-lessons/Humanities_Teesside/Staff_Cover_Autumn1_W3-W7/index.html` | header | `3aa7363dcbad2913d756fbee6368101d119628de06b11cbe6a4036843623f687` | `6371cc85b524dcb9ae8bf37ee26e653eea25d572e860c29ada8adafd0d3662c7` |
 
 ### Multiple closing headers at the actual execution point
 

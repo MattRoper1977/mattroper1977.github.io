@@ -806,7 +806,7 @@ Lessons/Art_Teesside/GROW_SILVER_W1-W7_2026-27/GROW_Art_Silver_W7_Find_The_Evide
 Lessons/Art_Teesside/GROW_SILVER_W1-W7_2026-27/START_HERE.html — none
 Lessons/Science_Teesside/index.html — shared_src
 Lessons/Humanities_Teesside/index.html — shared_src
-Lessons/Humanities_Teesside/David_Cover_Autumn1_W3-W7/index.html — none
+Lessons/Humanities_Teesside/Staff_Cover_Autumn1_W3-W7/index.html — none
 Lessons/Humanities_Teesside/Teaching_Packs/index.html — none
 Lessons/Science_Teesside/Teaching_Packs/index.html — none
 Lessons/Careers/Teaching_Packs/index.html — none

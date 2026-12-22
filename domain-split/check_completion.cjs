@@ -1,5 +1,10 @@
 'use strict';
 const { chromium } = require('playwright');
+// The hidden-names gate's staff key (Lessons tools/download_metadata/staff_name_keys.txt): FNV-1a of the
+// lower-cased word with two bases, as in tools/check_public_words.py. Only the key is kept.
+const STAFF_NAME_KEYS = new Set(['b645a05da3ae389f']);
+const fnvHex = (s, basis) => { let h = basis >>> 0; for (const ch of s) { h = (h ^ ch.codePointAt(0)) >>> 0; h = Math.imul(h, 16777619) >>> 0; } return h.toString(16).padStart(8, '0'); };
+const staffNameKey = w => fnvHex(w.toLowerCase(), 2166136261) + fnvHex(w.toLowerCase(), 3735928559);
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -146,7 +151,8 @@ fs.mkdirSync(output, { recursive: true });
       // name; the record key stays in the class. Same chip, same count, now pinned by key and label.
       assert.equal(await scienceCard.locator('.chips .tier.BUILD').filter({hasText: /^BASE$/}).count(), 1, 'BASE chip (record key BUILD) on the Science card');
       assert.equal(new URL(await scienceCard.locator('a.browse').getAttribute('href'), page.url()).searchParams.get('subject'), 'science');
-      assert.equal(await page.locator('nav,h1,h2,h3').filter({hasText: /David[’']s/}).count(), 0);
+      // Ruling 21 Dec 2026 (d): no staff name in the page chrome, matched by keyed word so none is spelled here.
+      assert.equal((await page.locator('nav,h1,h2,h3').allTextContents()).flatMap(t => t.match(/[A-Za-z][A-Za-z0-9]*/g) || []).filter(w => STAFF_NAME_KEYS.has(staffNameKey(w))).length, 0);
       await scienceCard.screenshot({path: path.join(output, `lesson-shortcuts-${width}.png`)});
       await page.goto(origin + '/Lessons/subject.html?subject=science&pathway=BUILD');
       await page.waitForFunction(() => document.querySelectorAll('#suites a[href], #rows a[href]').length > 0);
