@@ -417,16 +417,16 @@ if(document.body)go();else document.addEventListener("DOMContentLoaded",go);
       </button>
     </div>
 
-    <div class="section-label">MadeByMatt pathway</div>
+    <div class="section-label">Choose your challenge</div>
     <div class="choice-grid" id="path-choice-grid">
       <button class="choice-card" data-path="build" style="--card-accent:rgba(78,230,168,.24)">
-        <div class="choice-icon">▣</div><div class="choice-title">Build</div><div class="choice-sub">Supported mastery</div><div class="choice-copy">Full guidance, clearer map markers, more forgiving combat and precise diagnostic ranges.</div>
+        <div class="choice-icon">▣</div><div class="choice-title">Base</div><div class="choice-sub">Supported mastery</div><div class="choice-copy">Full guidance, clearer map markers, more forgiving combat and precise diagnostic ranges.</div>
       </button>
       <button class="choice-card selected" data-path="grow" style="--card-accent:rgba(255,200,87,.24)">
-        <div class="choice-icon">△</div><div class="choice-title">Grow</div><div class="choice-sub">Guided independence</div><div class="choice-copy">Balanced challenge, selective hints and standard progression. The intended first-play experience.</div>
+        <div class="choice-icon">△</div><div class="choice-title">Track</div><div class="choice-sub">Guided independence</div><div class="choice-copy">Balanced challenge, selective hints and standard progression. The intended first-play experience.</div>
       </button>
       <button class="choice-card" data-path="launch" style="--card-accent:rgba(255,83,112,.24)">
-        <div class="choice-icon">✧</div><div class="choice-title">Launch</div><div class="choice-sub">Independent mastery</div><div class="choice-copy">Minimal hints, stronger enemies, tighter diagnostics and improved rare-loot odds.</div>
+        <div class="choice-icon">✧</div><div class="choice-title">Summit</div><div class="choice-sub">Independent mastery</div><div class="choice-copy">Minimal hints, stronger enemies, tighter diagnostics and improved rare-loot odds.</div>
       </button>
     </div>
     <div class="config-actions">
@@ -442,7 +442,7 @@ if(document.body)go();else document.addEventListener("DOMContentLoaded",go);
     <button id="hud-pause-btn" type="button" aria-label="Pause Game" title="Pause (Esc)">Ⅱ Pause</button>
   </div>
   <div id="player-hud" class="hud-card">
-    <div class="hero-line"><span id="hero-name" class="hero-name">Forgeguard</span><span id="hero-meta" class="hero-meta">Level 1 · Grow</span></div>
+    <div class="hero-line"><span id="hero-name" class="hero-name">Forgeguard</span><span id="hero-meta" class="hero-meta">Level 1 · Track</span></div>
     <div class="stat-row"><span class="stat-label">Health</span><div class="bar-track"><div id="hp-fill" class="bar-fill"></div></div><span id="hp-text" class="stat-value">100 / 100</span></div>
     <div class="stat-row"><span class="stat-label">Focus</span><div class="bar-track"><div id="stamina-fill" class="bar-fill"></div></div><span id="stamina-text" class="stat-value">100 / 100</span></div>
     <div class="stat-row"><span class="stat-label">XP</span><div class="bar-track"><div id="xp-fill" class="bar-fill"></div></div><span id="xp-text" class="stat-value">0 / 100</span></div>
@@ -632,9 +632,9 @@ const CLASS_DEFS = {
 };
 
 const PATH_DEFS = {
-  build: { name: 'Build', enemyHealth: 0.86, enemyDamage: 0.72, loot: 1.0, hint: 2, rare: 0.95, revive: true },
-  grow: { name: 'Grow', enemyHealth: 1.0, enemyDamage: 1.0, loot: 1.0, hint: 1, rare: 1.0, revive: false },
-  launch: { name: 'Launch', enemyHealth: 1.18, enemyDamage: 1.22, loot: 1.28, hint: 0, rare: 1.45, revive: false }
+  build: { name: 'Base', enemyHealth: 0.86, enemyDamage: 0.72, loot: 1.0, hint: 2, rare: 0.95, revive: true },
+  grow: { name: 'Track', enemyHealth: 1.0, enemyDamage: 1.0, loot: 1.0, hint: 1, rare: 1.0, revive: false },
+  launch: { name: 'Summit', enemyHealth: 1.18, enemyDamage: 1.22, loot: 1.28, hint: 0, rare: 1.45, revive: false }
 };
 
 const ZONE_DEFS = [
@@ -3289,7 +3289,7 @@ function damagePlayer(rawDamage, source = null) {
   if (game.hero.hp <= 0) {
     if (PATH_DEFS[game.pathway].revive && !game.hero.buildReviveUsed) {
       game.hero.buildReviveUsed = true; game.hero.hp = currentStats.maxHp * 0.36; playerInvulnerable = 2.2;
-      showToast('Build Pathway Rescue', 'MATT Core rekindled 36% health. This support triggers once per realm.', 'green');
+      showToast('Base Rescue', 'MATT Core rekindled 36% health. This support triggers once per realm.', 'green');
       createShockwave(playerGroup.position.x, playerGroup.position.y + 0.1, playerGroup.position.z, 0x4ee6a8, 7, 0.8);
     } else {
       handlePlayerDeath();
@@ -3437,7 +3437,7 @@ function updatePauseSummary() {
   const zone = ZONE_DEFS[game.zoneIndex];
   const rows = [
     ['Hero', `${CLASS_DEFS[game.classType].name} · Level ${game.hero.level}`],
-    ['Pathway', PATH_DEFS[game.pathway].name],
+    ['Challenge', PATH_DEFS[game.pathway].name],
     ['Realm', zone.name],
     ['Kills', Math.round(game.kills)],
     ['Play time', formatTime(game.elapsed)],
@@ -3533,10 +3533,10 @@ function openDiagnostic(index) {
   $('diagnostic-log').textContent = '[MATT] Diagnostic probes ready. Isolate polarity, frequency and flux errors.';
   const hintLevel = PATH_DEFS[game.pathway].hint;
   $('diagnostic-hint').textContent = hintLevel === 2
-    ? `Build support: target ${target.polarity} polarity, frequency ${target.frequency}, flux ${target.flux}% ±5.`
+    ? `Base support: target ${target.polarity} polarity, frequency ${target.frequency}, flux ${target.flux}% ±5.`
     : hintLevel === 1
-      ? 'Grow support: use the waveform and probe feedback to determine whether each channel is high, low or inverted.'
-      : 'Launch mode: no target values are supplied. Restore a clean, phase-locked signal from the waveform alone.';
+      ? 'Track support: use the waveform and probe feedback to determine whether each channel is high, low or inverted.'
+      : 'Summit mode: no target values are supplied. Restore a clean, phase-locked signal from the waveform alone.';
   updateDiagnosticLabels();
   openModal('diagnostic-panel', 'playing', true);
   drawDiagnosticCanvas();
@@ -4178,7 +4178,7 @@ function exportChronicle() {
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MadeByMatt Relicforge Chronicle</title>
 <style>
 :root{--bg:#07101a;--panel:#101c2b;--line:#29435d;--text:#edf7ff;--muted:#9ab0c5;--cyan:#55d8ff;--gold:#ffc857}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#173252,#07101a 55%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:32px}.page{max-width:900px;margin:auto}.brand{color:var(--cyan);font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:12px}.hero{background:linear-gradient(135deg,#152a41,#0d1725);border:1px solid var(--line);border-radius:22px;padding:26px;margin-top:12px;box-shadow:0 22px 70px #0007}.hero h1{font-size:clamp(34px,7vw,70px);line-height:.88;margin:8px 0 14px;letter-spacing:-.05em}.hero h1 span{display:block;color:var(--cyan);font-size:.32em;letter-spacing:.12em;margin-top:12px}.meta{display:flex;gap:10px;flex-wrap:wrap}.pill{padding:7px 10px;border-radius:999px;background:#ffffff0a;border:1px solid #ffffff16;color:#c9daea;font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.stat b{display:block;font-size:23px;color:#fff}.stat span{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.11em}section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:14px}h2{margin:0 0 12px;font-size:20px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:10px;border-bottom:1px solid #ffffff10;vertical-align:top}th{color:var(--cyan);font-size:9px;text-transform:uppercase;letter-spacing:.1em}ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}li{padding:10px;border-radius:10px;background:#ffffff06}li strong{display:block;color:var(--gold)}li span{font-size:11px;color:var(--muted)}footer{text-align:center;color:#71869b;font-size:10px;margin:22px}@media(max-width:650px){body{padding:14px}.grid{grid-template-columns:1fr 1fr}table{font-size:10px}.hero{padding:18px}}</style></head>
-<body><div class="page"><div class="brand">MadeByMatt Adventure Chronicle</div><div class="hero"><h1>Relicforge<span>Fracture Engine</span></h1><div class="meta"><span class="pill">${escapeHTML(def.name)}</span><span class="pill">${escapeHTML(path.name)} Pathway</span><span class="pill">Level ${game.hero.level}</span><span class="pill">Exported ${escapeHTML(generated)}</span></div></div>
+<body><div class="page"><div class="brand">MadeByMatt Adventure Chronicle</div><div class="hero"><h1>Relicforge<span>Fracture Engine</span></h1><div class="meta"><span class="pill">${escapeHTML(def.name)}</span><span class="pill">${escapeHTML(path.name)}</span><span class="pill">Level ${game.hero.level}</span><span class="pill">Exported ${escapeHTML(generated)}</span></div></div>
 <div class="grid"><div class="stat"><b>${Math.round(game.kills)}</b><span>Hostiles defeated</span></div><div class="stat"><b>${formatTime(game.elapsed)}</b><span>Adventure time</span></div><div class="stat"><b>${game.lootFound}</b><span>Relics recovered</span></div><div class="stat"><b>${Object.keys(game.progress.achievements).length}</b><span>Achievements</span></div></div>
 <section><h2>Realm Progress</h2><table><thead><tr><th>Realm</th><th>Status</th><th>Primary evidence</th><th>Relic caches</th></tr></thead><tbody>${zoneRows}</tbody></table></section>
 <section><h2>Equipped Relics</h2><table><thead><tr><th>Slot</th><th>Relic</th><th>Rarity</th><th>Modifiers</th></tr></thead><tbody>${equippedRows}</tbody></table></section>

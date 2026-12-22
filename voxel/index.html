@@ -396,7 +396,7 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
 
 <div id="overlay">
  <div id="panel">
-  <div class="version">V4 · Roadmap Milestone 2</div>
+  <div class="version">Made by Matt</div>
   <h1>VOXEL <span>FRONTIER</span><small>Beaconfall</small></h1>
   <p class="tag" id="tag">Choose Creative freedom or opt into Beacon contracts.</p>
   <div class="mode-picker" aria-label="Choose game mode">
@@ -443,10 +443,9 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
   <div class="passport-card" id="passport-card" aria-live="polite"><b>ARCADE PASSPORT V4</b><span id="passport-status">Checking local artefacts…</span></div>
   <div id="r2-voxel-medals" aria-live="polite"></div>
   <details id="v4notes">
-    <summary>V4 M2 changelog &amp; limits</summary>
-    <ul><li>Slice-based greedy terrain meshing reports raw faces and merged quads.</li><li>Player-placed water flows on a bounded fixed sub-tick; natural oceans stay static. No lava or water-to-stone simulation is claimed.</li><li>Visual quality adapts pixel density and view LOD only—world simulation never changes.</li><li>Nearby/LAN play is not implemented in this milestone.</li></ul>
+    <summary>Good to know</summary>
+    <ul><li>Water you place flows and settles. The big oceans stay still.</li><li>If your device slows down, the game trims the view distance to keep things smooth. Your world never changes.</li><li>This is a one-player game. Your world is saved on this device.</li></ul>
   </details>
-  <div class="roadmap-card" aria-disabled="true"><span class="roadmap-lock" aria-hidden="true">⌁</span><span><b>Nearby co-op · roadmap locked</b>LAN play is planned for a later milestone and is not active in this build.</span></div>
  </div>
   <div class="credit"><a href="https://madebymatt.uk/games/">← Made by Matt · Arcade</a></div>
 </div>
@@ -821,7 +820,7 @@ if(typeof THREE==='undefined' || !webglAvailable()){
   ov.style.cursor='default';
   // Mirrors the title design above. Without the horizon and the same type scale,
   // every device without WebGL would keep the old title screen for ever.
-  ov.innerHTML='<div id="panel"><div class="version">V4 · Roadmap Milestone 2</div><h1>VOXEL <span>FRONTIER</span><small>Beaconfall</small></h1>'+
+  ov.innerHTML='<div id="panel"><div class="version">Made by Matt</div><h1>VOXEL <span>FRONTIER</span><small>Beaconfall</small></h1>'+
     '<p class="tag">This game needs WebGL, and this browser has it turned off or unavailable.</p>'+
     '<svg class="horizon" viewBox="0 0 320 64" aria-hidden="true" focusable="false">'+
       '<rect x="42" y="8" width="18" height="18" fill="#f2a24a"/>'+
@@ -2303,10 +2302,9 @@ function loop(now){
     const locomotion=fly?'<span class="mode fly">FLY</span>':headUnder?'<span class="mode swim">SWIM</span>':'<span class="mode">WALK</span>';
     const gameBadge=gameMode==='frontier'?'<span class="mode">FRONTIER</span>':'<span class="mode fly">CREATIVE</span>';
     const raw=Math.max(0,meshTotals.rawVisibleFaces|0),quads=Math.max(0,meshTotals.mergedQuads|0),mergeSave=raw?Math.max(0,Math.round((1-quads/raw)*100)):0;
-    hud.innerHTML='<b>Beaconfall · V4 M2</b> '+gameBadge+' '+locomotion+'<br>'+
+    hud.innerHTML='<b>Beaconfall</b> '+gameBadge+' '+locomotion+'<br>'+
       'Time '+String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')+' · seed '+SEED+
-      '<br>Mesh '+raw+' visible faces → '+quads+' greedy quads · '+mergeSave+'% merged · '+visualTier.name+
-      (DEBUG?'<br>'+fps+' fps · '+renderer.getPixelRatio().toFixed(2)+'× DPR · view '+renderDist+' · water '+activeFluid.length+'/'+FLUID_MAX_ACTIVE+' · edits '+editCount+' · XYZ '+p.x.toFixed(1)+' '+p.y.toFixed(1)+' '+p.z.toFixed(1):'');
+      (DEBUG?'<br>Mesh '+raw+' visible faces → '+quads+' greedy quads · '+mergeSave+'% merged · '+visualTier.name+'<br>'+fps+' fps · '+renderer.getPixelRatio().toFixed(2)+'× DPR · view '+renderDist+' · water '+activeFluid.length+'/'+FLUID_MAX_ACTIVE+' · edits '+editCount+' · XYZ '+p.x.toFixed(1)+' '+p.y.toFixed(1)+' '+p.z.toFixed(1):'');
   }
   renderer.render(scene,camera);
 }
@@ -2314,6 +2312,13 @@ requestAnimationFrame(loop);
 
 })();
 </script>
+<style id="mbm-exit-clear">
+/* Keeps this game's own readouts and buttons clear of the back arrow in the top-left corner. */
+html:has(#mbmexit-back,#mbmhud-back){--exit-gap:58px}
+html:has(#mbmexit-back):has(#mbmexit-home),html:has(#mbmhud-back):has(#mbmhud-home){--exit-gap:108px}
+#hud{margin-left:max(0px,calc(var(--exit-gap,0px) - 8px))!important}
+#v6VoxelBadge{display:none!important}
+</style>
 <script defer src="/hud.js"></script>
 </body>
 </html>
