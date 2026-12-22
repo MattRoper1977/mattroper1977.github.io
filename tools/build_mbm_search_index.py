@@ -95,7 +95,80 @@ def finalise(entry: dict[str, Any]) -> dict[str, Any]:
     unknown = set(entry) - set(CANONICAL_KEYS)
     if unknown:
         raise SystemExit(f"entry {entry.get('id')!r} has keys outside the canonical order: {sorted(unknown)}")
-    return {k: entry[k] for k in CANONICAL_KEYS if entry.get(k) is not None}
+    return public_words({k: entry[k] for k in CANONICAL_KEYS if entry.get(k) is not None})
+
+
+# Public words at the source (ruling 21 Dec 2026). The index is a public file:
+# anyone can fetch it, and the search page reads it before the browser mapper
+# runs. So every field a person reads or types against is written already
+# mapped, with the same rules the page uses (assets/mbm-public-words.js through
+# tools/check_public_words.Mapper), and the build stops if any listed name or
+# school pathway word is left. What a person sees does not change: the page
+# would have mapped the same text on screen. Fields that are addresses or
+# filter values (id, sourceId, route, image, pathway) are not text and keep
+# their spelling; served paths and ids are named by the Lessons tree.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_public_words import MAPPER as _PW_MAPPER, Mapper as _PWMapper, load_rules as _pw_rules  # noqa: E402
+
+PUBLIC_WORDS = _PWMapper(_pw_rules((ROOT / _PW_MAPPER).read_text(encoding="utf-8")))
+NOT_TEXT_KEYS = {"id", "sourceId", "route", "image", "pathway"}
+
+
+def public_text(text: str, mapper: Any = None, pathway: bool = True) -> str:
+    """Map one string. Lower-case strings (keywords) are mapped too: the page
+    mapper skips them because it only acts on what is shown, but a keyword is
+    still published. Keywords keep the school pathway words (pathway=False):
+    they are what a teacher types, and the screen never shows a keyword."""
+    m = mapper or PUBLIC_WORDS
+    if pathway:
+        out = m.map(text)
+    else:
+        out = text
+        for rx, rep in m.phrases:
+            out = rx.sub(rep, out)
+        out = m.names_map(out)
+    hits = m.name_hits(out)
+    if not hits:
+        return out
+    res, pos = "", 0
+    for s, e, _n, value, _first in hits:
+        res += out[pos:s]
+        if not value:
+            if e < len(out) and out[e] == " ":
+                e += 1
+            elif res.endswith(" "):
+                res = res[:-1]
+        res += value
+        pos = e
+    return (res + out[pos:]).strip() if not out[:1].isspace() else res + out[pos:]
+
+
+def public_words(entry: dict[str, Any], mapper: Any = None) -> dict[str, Any]:
+    m = mapper or PUBLIC_WORDS
+    out: dict[str, Any] = {}
+    for k, v in entry.items():
+        if k in NOT_TEXT_KEYS:
+            out[k] = v
+        elif isinstance(v, str):
+            out[k] = public_text(v, m)
+        elif isinstance(v, list) and all(isinstance(x, str) for x in v):
+            mapped = [public_text(x, m, pathway=k != "keywords") for x in v]
+            if k == "keywords":
+                mapped = sorted({x for x in mapped if x})
+            out[k] = mapped
+        else:
+            out[k] = v
+    for k, v in out.items():
+        if k in NOT_TEXT_KEYS:
+            continue
+        for s in (v if isinstance(v, list) else [v]):
+            left = [x for x in m.leaks(s) if k != "keywords" or not x.startswith("pathway word")] \
+                if isinstance(s, str) else []
+            if left:
+                # The entry is named by a digest: its id can itself hold a name.
+                ref = hashlib.sha256(str(entry.get("id")).encode()).hexdigest()[:12]
+                raise SystemExit(f"public words: entry {ref} field {k} still shows {left[0]}")
+    return out
 
 # Pathway names are short and collide with ordinary English - "growth" is not
 # GROW, "Building" is not BUILD - so these match on word boundaries.
