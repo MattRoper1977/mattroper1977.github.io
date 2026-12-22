@@ -683,6 +683,10 @@ async function smokeHouse(page) {
     localStorage.setItem(runtime.constants.PASSPORT_KEY, runtime.stableStringify(state));
     return runtime.olympiadPoints('global-games:100m', { seconds: 12 });
   });
+  // The opening flight covers the page for a moment. Pass it the way a player does before pressing Refresh.
+  const skipFlight = page.locator('#v6FlySkip');
+  if (await skipFlight.isVisible()) await skipFlight.click({ timeout: 2000 }).catch(() => {});
+  await page.locator('#v6Fly').waitFor({ state: 'hidden', timeout: 15000 });
   await page.locator('#refreshBtn').click();
   await page.waitForFunction(expected => Number.parseInt(document.querySelector('#compositeValue').textContent, 10) >= expected, points);
   await page.locator('a[href="#games"]').click();
@@ -778,7 +782,7 @@ async function smokeVoxel(page, mobile) {
   // longer the wrong instrument and a second gesture the right one.
   const hudReports = () => {
     const hud = document.querySelector('#hud');
-    return !!hud && hud.textContent.includes('Beaconfall · V4 M2');
+    return !!hud && hud.textContent.includes('Beaconfall') && hud.textContent.includes('seed');
   };
   // Either the world reports, or the game has offered the way back. The tell is
   // #start: startGame() hides it for the whole build and only restores it, reading
@@ -787,7 +791,7 @@ async function smokeVoxel(page, mobile) {
   // loader is also on screen and #loadfill also reaches 100% on the last chunk.
   await page.waitForFunction(() => {
     const hud = document.querySelector('#hud');
-    if (hud && hud.textContent.includes('Beaconfall · V4 M2')) return true;
+    if (hud && hud.textContent.includes('Beaconfall') && hud.textContent.includes('seed')) return true;
     const overlay = document.querySelector('#overlay');
     const start = document.querySelector('#start');
     if (!overlay || !start) return false;
@@ -818,7 +822,7 @@ async function smokeVoxel(page, mobile) {
   try {
     await page.waitForFunction((isTouch) => {
       const hud = document.querySelector('#hud');
-      const reporting = !!hud && hud.textContent.includes('Beaconfall · V4 M2');
+      const reporting = !!hud && hud.textContent.includes('Beaconfall') && hud.textContent.includes('seed');
       if (isTouch) return reporting;
       if (document.pointerLockElement) return true;
       const overlay = document.querySelector('#overlay');
@@ -1051,7 +1055,7 @@ async function runPointerLockRefusal(browser, origin) {
     await page.locator('#start').click();
     await page.waitForFunction(() => {
       const hud = document.querySelector('#hud');
-      if (hud && hud.textContent.includes('Beaconfall \u00b7 V4 M2')) return true;
+      if (hud && hud.textContent.includes('Beaconfall') && hud.textContent.includes('seed')) return true;
       const overlay = document.querySelector('#overlay');
       const start = document.querySelector('#start');
       if (!overlay || !start) return false;
