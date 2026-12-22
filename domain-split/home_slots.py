@@ -909,7 +909,7 @@ def self_test(lessons_root=None):
 
         # With a real Lessons checkout: the sources of record, end to end.
         if lessons_root:
-            lessons_root = Path(lessons_root)
+            lessons_root = Path(lessons_root).resolve()  # absolute: the plants below symlink into it from a temp folder
             reads = []
             real_open = builtins.open
             def watched(file, *a, **k):
