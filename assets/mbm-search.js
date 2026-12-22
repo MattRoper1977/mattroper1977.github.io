@@ -185,7 +185,7 @@
     var h=el('h3','',entry.title);article.appendChild(h);
     var metaParts=[];
     if(entry.subject)metaParts.push(entry.subject);
-    if(array(entry.pathway).length)metaParts.push(array(entry.pathway).join(' · '));
+    if(array(entry.pathway).length)metaParts.push(array(entry.pathway).map(shownWords).join(' · '));
     if(entry.jurisdiction)metaParts.push(entry.jurisdiction);
     if(entry.source&&entry.category!=='external')metaParts.push(entry.source);
     if(metaParts.length)article.appendChild(el('p','mbm-result-meta',metaParts.join(' · ')));
@@ -306,16 +306,23 @@
     var scope=root.ownerDocument||doc;
     return Array.prototype.slice.call(scope.querySelectorAll('[data-mbm-task-query],[data-mbm-task-reset]'));
   }
-  function fillSelect(select,values,label){
+  // Ruling 21 Dec 2026 (c): pathway values are filter keys and stay as the index spells them; what a person
+  // reads is the public word (assets/mbm-public-words.js), mapped here rather than left to the page observer.
+  function shownWords(value){
+    var map=typeof window!=='undefined'&&window.MBM_PUBLIC_WORDS;
+    var shown=map?map(String(value)):String(value);
+    return map?(shown&&shown.trim()?shown:'Other pathway'):String(value);
+  }
+  function fillSelect(select,values,label,show){
     if(!select||select.options.length>1)return;
     unique(values).sort(function(a,b){return a.localeCompare(b,'en-GB',{sensitivity:'base'});}).forEach(function(value){
-      var option=el('option','',value);option.value=value;select.appendChild(option);
+      var option=el('option','',show?show(value):value);option.value=value;select.appendChild(option);
     });
     if(label)select.setAttribute('aria-label',label);
   }
   function populateFilters(root,entries){
     fillSelect(root.querySelector('[data-mbm-filter="subject"]'),entries.map(function(e){return e.subject;}),'Filter by subject');
-    fillSelect(root.querySelector('[data-mbm-filter="pathway"]'),entries.flatMap(function(e){return array(e.pathway); }),'Filter by pathway');
+    fillSelect(root.querySelector('[data-mbm-filter="pathway"]'),entries.flatMap(function(e){return array(e.pathway); }),'Filter by pathway',shownWords);
     fillSelect(root.querySelector('[data-mbm-filter="format"]'),entries.map(function(e){return e.format;}),'Filter by format');
     fillSelect(root.querySelector('[data-mbm-filter="audience"]'),entries.flatMap(function(e){return array(e.audience); }),'Filter by audience');
     fillSelect(root.querySelector('[data-mbm-filter="source"]'),entries.map(function(e){return e.source;}),'Filter by source');

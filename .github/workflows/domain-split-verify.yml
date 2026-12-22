@@ -283,8 +283,9 @@ jobs:
           # and v4.0 desk receipt bar). All three Lessons pins advance together.
           # Use the reviewed classroom and Planning versions with the 23 private replacements.
           # All three source references advance together.
-          # The Humanities cover pack retirement (21 Dec 2026, option C), Lessons #1165 at 080c26a5. All three source references advance together.
-          ref: 3d5a120e18f802109ef45cf4c831d36dcf71de6e
+          # Lesson source records (r1262, ruling 21 Dec 2026), Lessons #1173 at ae179cd8. All three source references advance together.
+          # The Humanities cover pack retirement (21 Dec 2026, option C), Lessons #1165 at 9c22f7d8. All three source references advance together.
+          ref: 9c22f7d8a28b94f50720c00ead8c099f1b122372
           path: .sources/Lessons
           persist-credentials: false
       - &apps
@@ -574,6 +575,8 @@ jobs:
           # UX2 B5 (s16): the homepage's audience rows and extra subject tiles follow a planted record
           python domain-split/check_ux2_home.py --self-test
           python domain-split/check_pathway_definitions.py --self-test --lessons .sources/Lessons
+          # Ruling 21 Dec 2026 (e): the front page slot builder, end to end against the pinned Lessons tree
+          python domain-split/home_slots.py --self-test --lessons .sources/Lessons
       # HC3 §8.2: the one Ko-fi URL the estate links must resolve. ko-fi.com
       # answers 200 for unknown pages too (measured: a nonsense slug came back
       # 200 on the first run), so the status line proves nothing on its own. The

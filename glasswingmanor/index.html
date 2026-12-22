@@ -4041,7 +4041,7 @@ window.GM_ASSETS={"pbr":{"parquet":{"id":"herringbone_parquet","diff":"data:imag
         'Rigged Brass Clockwork Spring Trap',
         'Nightshade Drops in Vintage Port',
         'Tampered Brass Gas Valve'
-      ]).filter(function (v, i, arr) { return arr.indexOf(v) === i; }).slice(0, 5);
+      ]).filter(function (v, i, arr) { return arr.indexOf(v) === i; }).slice(0, 5).sort();
 
       var motSet = [c.motive].concat([
         'Concealing Embezzled Clinic Endowment',
@@ -4049,7 +4049,7 @@ window.GM_ASSETS={"pbr":{"parquet":{"id":"herringbone_parquet","diff":"data:imag
         'Covering Up Forged Art Provenance',
         'Destroying an Unfavourable Will Codicil',
         'Preventing Immediate Disinheritance'
-      ]).filter(function (v, i, arr) { return arr.indexOf(v) === i; }).slice(0, 5);
+      ]).filter(function (v, i, arr) { return arr.indexOf(v) === i; }).slice(0, 5).sort();
 
       var sOpts = C.SUSPECTS.map(function (s) { return '<option value="' + s.id + '">' + s.name + ' (' + s.role + ')</option>'; }).join('');
       var mOpts = methSet.map(function (m) { return '<option value="' + m + '">' + m + '</option>'; }).join('');
@@ -4058,9 +4058,9 @@ window.GM_ASSETS={"pbr":{"parquet":{"id":"herringbone_parquet","diff":"data:imag
       openModal([
         '<div class="gm-modal-head"><h2>🔔 PARLOUR SUMMATION</h2><button class="gm-btn" id="btn-acc-back">CANCEL</button></div>',
         '<p style="margin:0 0 14px;color:#cbd5e1;font-size:14px">Every guest has assembled by the Grand Foyer hearth. Deliver your formal accusation:</p>',
-        '<div class="accuse-sec"><label>1. The Culprit</label><select class="accuse-select" id="acc-culprit">' + sOpts + '</select></div>',
-        '<div class="accuse-sec"><label>2. The Method</label><select class="accuse-select" id="acc-method">' + mOpts + '</select></div>',
-        '<div class="accuse-sec"><label>3. The Motive</label><select class="accuse-select" id="acc-motive">' + motOpts + '</select></div>',
+        '<div class="accuse-sec"><label>1. The Culprit</label><select class="accuse-select" id="acc-culprit">' + '<option value="">Choose…</option>' + sOpts + '</select></div>',
+        '<div class="accuse-sec"><label>2. The Method</label><select class="accuse-select" id="acc-method">' + '<option value="">Choose…</option>' + mOpts + '</select></div>',
+        '<div class="accuse-sec"><label>3. The Motive</label><select class="accuse-select" id="acc-motive">' + '<option value="">Choose…</option>' + motOpts + '</select></div>',
         '<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px">',
         '  <button class="gm-btn primary" id="btn-acc-submit">DELIVER SUMMATION</button>',
         '</div>'
@@ -4071,7 +4071,9 @@ window.GM_ASSETS={"pbr":{"parquet":{"id":"herringbone_parquet","diff":"data:imag
         var cul = document.getElementById('acc-culprit').value;
         var met = document.getElementById('acc-method').value;
         var mot = document.getElementById('acc-motive').value;
-        if (cul === c.culprit && met === c.method && mot === c.motive) {
+        if (!cul || !met || !mot) {
+          showToast('Choose a culprit, a method and a motive first.', 2600);
+        } else if (cul === c.culprit && met === c.method && mot === c.motive) {
           showVerdictSolved();
         } else {
           state.wrongAccusations++;

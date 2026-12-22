@@ -311,6 +311,29 @@ async function browserGates(browser, origin) {
     await ctx.close();
   }
 
+  // ---- TG1 Space pressed at the press conference, before the match engine exists.
+  // It used to throw and leave the page believing it was paused, so the first
+  // Pause press in the match did nothing.
+  {
+    const { ctx, page, errors } = await boot(browser, origin, { viewport: { width: 1280, height: 800 } });
+    const tap = sel => page.evaluate(q => { const b = [...document.querySelectorAll(q)].find(x => x.checkVisibility() && !x.disabled); if (b) b.click(); return !!b; }, sel);
+    const read = () => page.evaluate(() => ({ button: document.getElementById('pause').textContent, status: document.getElementById('engine-status').textContent }));
+    await page.click('#kickoff'); await page.waitForTimeout(1500);
+    await tap('#career-primary-action');
+    const early = await page.waitForSelector('#press-modal', { state: 'visible', timeout: 8000 }).then(() => true, () => false);
+    await page.evaluate(() => document.activeElement && document.activeElement.blur());
+    await page.keyboard.press('Space');
+    await tap('.press-choice'); await page.waitForTimeout(300); await tap('#press-continue');
+    await page.waitForSelector('#pregame-skip', { state: 'visible', timeout: 8000 }).catch(() => {});
+    await tap('#pregame-skip');
+    await page.waitForFunction(() => /LIVE/.test(document.getElementById('engine-status').textContent), null, { timeout: 15000 }).catch(() => {});
+    const live = await read(); await tap('#pause'); await page.waitForTimeout(500); const after = await read();
+    gate('TG1g', 'Space before kick-off is ignored, and the first Pause press in the match pauses it',
+      early && /LIVE/.test(live.status) && after.status === 'PAUSED' && after.button === '▶' && errors.length === 0,
+      `press conference=${early}, match="${live.status}", after one press="${after.status}" ${after.button}, errors=${errors.slice(0, 1).join('') || 'none'}`);
+    await ctx.close();
+  }
+
   // ---- TG3 career round trip, BY VALUE, in both storage modes.
   for (const [label, killIDB] of [['IndexedDB (default)', false], ['localStorage fallback', true]]) {
     const { ctx, page } = await boot(browser, origin, { killIDB });
