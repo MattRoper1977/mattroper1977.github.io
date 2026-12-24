@@ -12,7 +12,7 @@ permissions:
 jobs:
   handoff:
     name: Native old-origin sender and receiver with preservation controls
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -22,8 +22,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: MattRoper1977/Lessons
-          # Pinned 2026-09-07: exact reviewed native receiver for isolated fixture evidence.
-          ref: 95146202d7f876800605b489de4231efe28928b9
+          # Same isolated handoff fixture as domain-split-verify. Includes the
+          # Block_Builder rename and the original reviewed Glitch receiver.
+          ref: 357d841fbb3e7da9fb6bde1eab2e18e0650637b4
           path: .sources/Receiver-Lessons
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -39,7 +40,7 @@ jobs:
         run: node domain-split/check_stub_handoff.cjs
       - name: Assemble the isolated fixture from the exact reviewed receiver publication
         run: |
-          python3 domain-split/build_publications.py --lessons .sources/Receiver-Lessons --output .handoff-fixture
+          python3 domain-split/build_publications.py --lessons .sources/Receiver-Lessons --output .handoff-fixture --publication games
           python3 domain-split/stub_handoff.py --fixture-output .handoff-fixture
           python3 tools/hc3_native_publication.py --control .handoff-fixture/games
           python3 tools/hc3_handoff_publications.py --control .handoff-fixture
@@ -60,7 +61,7 @@ jobs:
           if-no-files-found: error
   live-receiver:
     name: Exact Play publication and real-origin native import at phone and desktop
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       GITHUB_TOKEN: ${{ github.token }}
@@ -102,8 +103,8 @@ jobs:
   live-handoff:
     if: github.event_name != 'pull_request'
     name: Exact three-publication handoff through the real progress button
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
     env:
       GITHUB_TOKEN: ${{ github.token }}
     steps:
@@ -135,6 +136,22 @@ jobs:
         with: {node-version: '22'}
       - name: Prepare the existing publication parser
         run: python3 -m pip install lxml==6.0.1
+      # The same push starts a full Education build. Wait for the exact
+      # successful publication before downloading any of the three archives.
+      - name: Wait for the matching Site deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          revision=$(git -C .sources/Live-Site rev-parse HEAD)
+          [[ "$revision" == "$GITHUB_SHA" ]]
+          deadline=$((SECONDS + 2100))
+          until gh run list --workflow education-publication.yml --branch main --commit "$revision" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty' | grep -Eq '^[0-9]+$'; do
+            if (( SECONDS >= deadline )); then
+              echo "::error::No successful Site publication for $revision"
+              exit 1
+            fi
+            sleep 30
+          done
       - name: Bind all three exact live publication components
         run: python3 tools/hc3_handoff_publications.py --site .sources/Live-Site --lessons .sources/Live-Lessons --games .sources/Games --output audit-output/hc3-live-handoff
       - name: Install the existing build-only browser runtime
@@ -148,5 +165,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: hc3-live-handoff-${{ github.run_id }}-${{ github.run_attempt }}
-          path: audit-output/hc3-live-handoff/
+          path: |
+            audit-output/hc3-live-handoff/handoff-publications.json
+            audit-output/hc3-live-handoff/proof/
           if-no-files-found: error

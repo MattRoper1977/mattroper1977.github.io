@@ -13,9 +13,18 @@ ROOT = Path(__file__).resolve().parents[1]
 PAYLOAD = 'Lessons/Games/Glitch_Clash.html'
 
 
-def reviewed():
+# The isolated regression fixture retains its original reviewed receiver.
+# Live checks require the revised Glitch file shipped by Play, independently
+# matched to the December release artifact. Never accept an arbitrary revision.
+LIVE_RECEIVER = 'play-games-check-2026-12-22'
+
+
+def reviewed(*, live=False):
     record = json.loads((ROOT/'domain-split/play/source-revisions.json').read_text())['payloads'][PAYLOAD]
-    return next(row for row in record['revisions'] if row['id'] == record['current'])
+    wanted = LIVE_RECEIVER if live else record['current']
+    matches = [row for row in record['revisions'] if row['id'] == wanted]
+    require(len(matches) == 1, 'Missing or ambiguous reviewed receiver: ' + wanted)
+    return matches[0]
 
 
 def verify_bytes(data, revision):
@@ -29,7 +38,7 @@ def main():
     parser.add_argument('--output', type=Path)
     parser.add_argument('--control', type=Path)
     args = parser.parse_args()
-    revision = reviewed()
+    revision = reviewed(live=not args.control)
     if args.control:
         original = (args.control/PAYLOAD).read_bytes()
         verify_bytes(original, revision)
