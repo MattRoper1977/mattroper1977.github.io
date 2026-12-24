@@ -64,14 +64,18 @@ const moodMembers=id=>catalogue.filter(g=>spec(g).primary===id||spec(g).secondar
 const packs=moodSpec.packs.map(p=>({slug:p.slug,name:p.name,games:p.routes.map(idOfRoute)}));
 const todayPool=moodSpec.today_pool.map(idOfRoute);
 // PLAY-D5: the game of the week comes from hero-week.json, read here and not from the build.
-const heroWeek=JSON.parse(fs.readFileSync(path.join(__dirname,'hero-week.json'),'utf8'));assert(/^[a-z0-9-]+$/.test(heroWeek.slug)&&typeof heroWeek.line==='string'&&heroWeek.line.length>0&&heroWeek.line.length<=90,'hero-week.json shape');const heroId=idOfRoute('/'+heroWeek.slug+'/');
+const heroWeek=JSON.parse(fs.readFileSync(path.join(__dirname,'hero-week.json'),'utf8'));assert(/^[a-z0-9-]+$/.test(heroWeek.slug)&&typeof heroWeek.line==='string'&&heroWeek.line.length>0&&heroWeek.line.length<=90,'hero-week.json shape');const staticHero=idOfRoute('/'+heroWeek.slug+'/');
+const weekly=JSON.parse(fs.readFileSync(path.join(__dirname,'weekly.json'),'utf8'));
+const stamp=new Date(), monday=new Date(Date.UTC(stamp.getFullYear(),stamp.getMonth(),stamp.getDate()-((stamp.getDay()+6)%7)));
+const elapsed=Math.round((monday-Date.parse(weekly[0].monday))/604800000);
+const heroId=elapsed<0?staticHero:weekly[elapsed%weekly.length].id;
 // Start here (23 Nov): the committed easy first games, minus the game of the week.
-const startWant=(moodSpec.start_here||[]).map(idOfRoute).filter(id=>id!==heroId);
+const startWant=(moodSpec.start_here||[]).map(idOfRoute).filter(id=>id!==staticHero), liveStart=startWant.filter(id=>id!==heroId);
 const azSort=rows=>[...rows].sort((a,b)=>shown(a).localeCompare(shown(b),'en',{sensitivity:'base'}));
 // Independent date maths for the Pick-a-game schedule (ISO 8601 week; local calendar day).
 function isoWeekOf(y,m,d){const t=new Date(Date.UTC(y,m-1,d)),wd=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-wd);const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y0)/86400000+1)/7);}
 assert.equal(isoWeekOf(2026,11,21),47,'ISO week anchor');assert.equal(isoWeekOf(2027,1,1),53,'ISO week anchor across the year end');assert.equal(isoWeekOf(2027,1,4),1,'ISO week anchor');
-function expectedSchedule(iso){const[y,m,d]=iso.split('-').map(Number),week=isoWeekOf(y,m,d),pack=packs[week%packs.length],di=Math.floor(Date.UTC(y,m-1,d)/86400000),n=todayPool.length;
+function expectedSchedule(iso){const[y,m,d]=iso.split('-').map(Number),week=isoWeekOf(y,m,d),pack=packs[((Math.floor((Date.UTC(y,m-1,d)-Date.UTC(2026,10,23))/604800000)%packs.length)+packs.length)%packs.length],di=Math.floor(Date.UTC(y,m-1,d)/86400000),n=todayPool.length;
  let today=todayPool[((di%n)+n)%n];for(const s of [0,18,12,24,6,30]){const c=todayPool[(((di+s)%n)+n)%n];if(!pack.games.includes(c)){today=c;break;}}return{week,pack:pack.slug,packGames:pack.games,today};}
 // More to play = this week's pack without the game of the week, topped up from the Today pool (every fifth
 // entry from today's index), then Today's pick last. If Today's pick is the game of the week, the last top-up takes the Today slot.
@@ -217,7 +221,7 @@ for(const width of [320,390,768,1280,1440]){
    if(width>=1280)assert(t.h<=64,'the strip stays one row at '+width+' ('+label+'): '+t.h);
    if(width===390||width>=1280)assert(t.picTop<height,'More to play still starts on the first screen under the strip at '+width+' ('+label+'): '+t.picTop);
    assert.equal(t.start,0,'a Start here mood chip leaves its picture ('+label+')');}
-  assert.equal(await page.locator('#start-grid > .card').count(),startWant.length,'Start here shows the committed games');
+  assert.equal(await page.locator('#start-grid > .card').count(),liveStart.length,'Start here shows the committed games');
   if(width===1280){
    const posters=await page.evaluate(async()=>{document.querySelector('#expand-btn').click();const imgs=[...document.querySelectorAll('#game-grid .game-card .card-media img, #pick-grid .card-media img')];for(const img of imgs){img.loading='eager';if(!img.complete)await img.decode().catch(()=>{});}const out={imgs:imgs.length,failed:document.querySelectorAll('#game-grid .card-media.failed, #pick-grid .card-media.failed').length,bad:imgs.filter(i=>!i.complete||!i.naturalWidth).map(i=>i.getAttribute('src')),covers:imgs.filter(i=>/\/assets\/play2\/covers\//.test(i.getAttribute('src'))).filter(i=>i.naturalWidth!==640||i.naturalHeight!==360).map(i=>i.getAttribute('src'))};document.querySelector('#expand-btn').click();return out;});
    assert.equal(posters.failed,0,'every card shows its picture rather than the fallback');assert.equal(posters.imgs,expectedCards+4,'every grid and Pick-a-game card has a picture');assert.deepEqual(posters.bad,[],'every card picture decodes');assert.deepEqual(posters.covers,[],'every cover decodes at 640x360');
@@ -305,6 +309,12 @@ for(const width of [320,390,768,1280,1440]){
   const page_=await page.evaluate(ds=>ds.map(d=>window.__playSchedule(d)),days);let prev=null;const weeks=new Set();
   for(const s of page_){const w=expectedSchedule(s.date);assert.deepEqual({week:s.week,pack:s.pack,packGames:s.packGames,today:s.today},{week:w.week,pack:w.pack,packGames:w.packGames,today:w.today},'schedule drift on '+s.date);assert(!s.packGames.includes(s.today),'Today\'s pick repeats a pack game on '+s.date);assert.notEqual(s.today,prev,'the same Today\'s pick two days running on '+s.date);prev=s.today;weeks.add(s.pack);}
   assert.equal(weeks.size,packs.length,'every pack comes round within the year');
+  for(const item of weekly) {
+    const row=page_.find(s=>s.date===item.monday);
+    assert.equal(row.feature,item.id,'feature on '+item.monday);
+    assert.equal(page_[page_.indexOf(row)+6].feature,item.id,'Sunday feature for '+item.monday);
+  }
+  assert.equal(new Set(page_.filter(r=>r.date>='2026-12-14'&&r.date<'2027-02-08').map(r=>r.pack)).size,8,'no skipped pack crossing New Year');
   const other=packs.find(p=>p.slug!==pack.slug);await page.goto(base+'?pack='+other.slug);await ready(page);{const og=other.games.filter(id=>id!==heroId);assert.deepEqual((await shownIds()).slice(0,og.length),og,'?pack= forces that pack');assert(!(await shownIds()).includes(heroId),'the game of the week is not repeated under ?pack=');}assert.equal(await page.locator('#pack-tag').innerText(),'This week: '+other.name);
   const layout=await page.evaluate(()=>{const cs=[...document.querySelectorAll('#pick-grid > .card')].map(c=>c.getBoundingClientRect());return{cols:new Set(cs.map(r=>Math.round(r.left))).size,widths:cs.map(r=>Math.round(r.width))};});
   if(width<700)assert.equal(layout.cols,2,'two Pick-a-game columns on a phone');else assert(layout.cols>=2,'Pick-a-game spreads across the page');

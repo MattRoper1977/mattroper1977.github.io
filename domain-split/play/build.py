@@ -542,6 +542,15 @@ def refresh(output, review=False, source_revisions=None):
                               + '"><span class="mood-ic" aria-hidden="true">' + icon_svg(m['id']) + '</span><span class="mood-label">' + esc(m['label'])
                               + '</span><span class="mood-count" aria-hidden="true">' + str(mood_counts[m['id']]) + '</span></button>' for m in discovery['moods']))
     classroom = ''.join(activity_item(r) for r in activities)
+    # Validate every date, card and image up front, including weeks without a clip.
+    rota = read('weekly.json', [])
+    if not rota or len({w['monday'] for w in rota}) != len(rota):
+        raise ValueError('Missing or repeated Play week')
+    for i, week in enumerate(rota):
+        stamp = date.fromisoformat(week['monday'])
+        if stamp.weekday() or (stamp-date.fromisoformat(rota[0]['monday'])).days != i*7:
+            raise ValueError('The Play rota must run on consecutive Mondays')
+        _resolve_hero_entry(games, discovery['rows'], target, week['id'], week['line'])
     hero_data = {'id': hero['row']['id'], 'slug': hero['slug']}
     if hero['video']:
         hero_data.update(video=hero['video'], poster=hero['poster'], duration=hero['duration'])
@@ -556,7 +565,7 @@ def refresh(output, review=False, source_revisions=None):
             'series': series, 'moods': [{'id': m['id'], 'label': m['label'], 'icon': m['icon'], 'count': mood_counts[m['id']]} for m in discovery['moods']],
             'allLabel': discovery['all_label'], 'allIcon': discovery['all_icon'], 'packs': discovery['packs'], 'todayPool': discovery['today_pool'],
             'synonyms': discovery['synonyms'], 'eager': EAGER_CARDS, 'collapsed': COLLAPSED_CARDS,
-            'hero': hero_data,
+            'hero': hero_data, 'weekly': rota,
             'games': [{**slim(r), **({'discovery': discovery['rows'][r['id']]} if r['group'] == 'games' else {})} for r in pupil_rows]}
     substitutions = {'@@SPRITE@@': sprite(discovery), '@@LOGO@@': logo, '@@FOOTERLOGO@@': footer_logo, '@@HERO@@': hero_section(hero), '@@START@@': ''.join(start_cards), '@@STARTCOUNT@@': str(len(start_cards)),
                      '@@MOODS@@': mood_buttons, '@@ALLTITLE@@': esc(discovery['all_label']) + ' games',
