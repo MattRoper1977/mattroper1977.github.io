@@ -86,6 +86,7 @@
 //      MBM_UX2_OUTPUT (report dir). Exit 1 on any FAIL.
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
+const studioMove = require('./check_studio_move.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -285,6 +286,10 @@ async function suite(browser, mutation, cases = report.cases) {
       const retirement = retired[href] || retired[digest];
       const replacement = renamedPacks[digest];
       const reference = isExternal(href) || replacement ? digest : href;
+      if (href === studioMove.oldRoute) {
+        await studioMove.verifyStudioMove(page, origin, twoTap);
+        continue;
+      }
       if (twoTap.has(k)) { if (relocated[href] || retirement || replacement) stale.push(reference); continue; }
       if (replacement) {
         // A rename must carry the same pack ID, a reachable primary link and the approved bytes.
@@ -1043,7 +1048,21 @@ async function suite(browser, mutation, cases = report.cases) {
     const robots = fs.readFileSync(path.join(siteRoot, 'robots.txt'), 'utf8');
     const files = [...robots.matchAll(/^Sitemap:\s*(\S+)/gm)].map(m => new URL(m[1]).pathname.replace(/^\//, ''));
     assert(files.length >= 1, 'robots.txt names at least one sitemap');
-    const locs = files.flatMap(f => [...fs.readFileSync(path.join(siteRoot, f), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname));
+    const locs = [];
+    for (const file of files) {
+      // Lessons is its own Pages project. Read the tree served by this test,
+      // including during a planted fault run without a full Lessons checkout.
+      let xml;
+      if (file === 'Lessons/sitemap.xml') {
+        const result = await page.request.get(origin + '/' + file, { maxRedirects: 0 });
+        assert.equal(result.status(), 200, 'Missing published Lessons sitemap');
+        xml = await result.text();
+        assert(xml.includes('<loc>https://madebymatt.uk/Lessons/</loc>'), 'Wrong Lessons sitemap');
+      } else {
+        xml = fs.readFileSync(path.join(siteRoot, file), 'utf8');
+      }
+      for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) locs.push(new URL(m[1]).pathname);
+    }
     const missing = fixtures.appendix.overlayRoutes.filter(r => !locs.includes(r));
     assert.deepEqual(missing, [], 'Overlay routes missing from the authored sitemap');
     return { sitemaps: files, locs: locs.length };

@@ -639,30 +639,31 @@ CLASS_ROOT = '/Lessons/kits/class_tools/'
 # Pin the emitted page and worker from the 21 Dec 2026 review of Lessons 12244a96.
 COMPANION_PAIR = {
     CLASS_ROOT + 'My_tools.html': 'ab9af323953c5308585c4d8179745d8a79f232e8c4610b6a94fc1c731f03617d',
-    CLASS_ROOT + 'my_tools_sw.js': '21aad8d700efbd1e7638b9f4bf81ee284318fc38d788d0149fb20aa90ca44e1e',
+    CLASS_ROOT + 'my_tools_sw.js': 'bc28294271d5a7d69f1394abaecc0c59a208a87e1b7bd2a765b4096547f27831',
 }
 # Lessons 3039bd34 changes setup export only. Both exact pages require all twelve other files.
 SETUP_PAGE_SHA = '12ea7ebf746806b255f4443ed4f44d0dbeabbda5d09f56d772e3d02b91dbaaad'
 # Lessons #1174 (keep, tweak or fix, 22 Dec 2026) adds 122 lines and changes no worker, cache or storage-manager line.
 KEEP_TWEAK_PAGE_SHA = 'f62677fd86c3c16e1015ed4cc79595309f2a26d72dd8882a60663c4cb2248f48'
-REVIEWED_PAGE_SHAS = (SETUP_PAGE_SHA, KEEP_TWEAK_PAGE_SHA)
+STANDALONE_PAGE_SHA = 'f6e22ecac119df5349c648e696860e6ed088edc0aeb628cdc1d5365276e89859'
+REVIEWED_PAGE_SHAS = (SETUP_PAGE_SHA, KEEP_TWEAK_PAGE_SHA, STANDALONE_PAGE_SHA)
 def companion_pair_for(page_digest):
     route = CLASS_ROOT + 'My_tools.html'
     return {**COMPANION_PAIR, route: page_digest} if page_digest in REVIEWED_PAGE_SHAS else COMPANION_PAIR
 
 COMPANION_PAGES = {
-    # Frozen on 21 Dec 2026 against the live HTML responses. Keep this independent of the worker.
-    CLASS_ROOT + 'Award_tracker.html': '3852b151221335b992bb5a17f6d04c8bb0d385e32566a69b8650cb7d7dc2e705',
-    CLASS_ROOT + 'Catch_up_Tracker.html': 'f08d3a4364333a828b9ae352613154332a1059090bcafc5652aa4906364a1f9d',
-    CLASS_ROOT + 'Class_names.html': '660e8f2333c7b3a4cd8bca18195f2624835044593cc1d1e10d40245af74de894',
-    CLASS_ROOT + 'Class_record.html': 'b0aa19dea23eaa71ea55899fb22c0c73b931d07e8bc4ca46d2bec36a96908e0d',
-    CLASS_ROOT + 'Coverage_map.html': '5dc75deba24237cc6f931ae9aa0c838bc53de750ac9c73919b219bc59914da06',
-    CLASS_ROOT + 'Missed_last_week.html': 'addf9477509bb35cbccf220d68f4ebec0418594bd7147d8b34fcddcb19086211',
-    CLASS_ROOT + 'Practical_log.html': 'c0158a029acdf23497d6ef77dae7e7339cb2c62c4295948cbf52d797cd18318b',
-    CLASS_ROOT + 'Pupil_overview.html': '43a323899ff3790f3455c5a084d0087420e4665dbeef94dbc070291bcc287563',
-    CLASS_ROOT + 'Quick_capture.html': 'dee95b1839919b840ec8847be15815bbae221e9f15d52a1442ed31091527b0a2',
-    CLASS_ROOT + 'Requests.html': 'efb365952faf8a1e095bf02a0ceb4b3ce5249440e9e399af7df80519db6f46ef',
-    CLASS_ROOT + 'Retrieval_builder.html': '56a22a7d0a6b285091c62e5419cb123f96fa7714dcc56961a62121d5f921c592',
+    # Frozen 24 Dec 2026. Expected output without the blocked external navigation script. Keep this independent of the worker.
+    CLASS_ROOT + 'Award_tracker.html': '707e892e1e377154287d962d6f51a72e424445dc8d15039e7c9360deb0d320c8',
+    CLASS_ROOT + 'Catch_up_Tracker.html': '00bef8715fa9492c724057005d8759ecc7a77b071eec0bff808c7c391502e72f',
+    CLASS_ROOT + 'Class_names.html': '998aa885d518f97ccf06b10663f570a44bf15d17f39051806c95375ab472e39c',
+    CLASS_ROOT + 'Class_record.html': '1a177cb26f569c3ae4718718ed1e5cad4570f961a1e7e46accccf2d46b906324',
+    CLASS_ROOT + 'Coverage_map.html': '02593f2a21cca71265ac57daa8fba2a48651eb000d544db44aa5373f7d174c3c',
+    CLASS_ROOT + 'Missed_last_week.html': 'ac2e28476e9a02c519b2983c728ff70fbe776af70da56b3dc9bd9d47eea010b3',
+    CLASS_ROOT + 'Practical_log.html': 'cc5b36c5c13b483890a59edcf2ff712500fbf022bf0b1d4f3e263ede3ff654d3',
+    CLASS_ROOT + 'Pupil_overview.html': 'c00c35d3351e5897077c198e865ac607af3980ab9fdfac882dc3abb220e957c7',
+    CLASS_ROOT + 'Quick_capture.html': 'd2e82ee231d200db45a53f943b50bfd1afea3580edc36f3085902685fa7446dd',
+    CLASS_ROOT + 'Requests.html': 'bc4e8307fcd7fe6b14258d12bec5b406de2032096be03a626c3f6bf12f6f8bf3',
+    CLASS_ROOT + 'Retrieval_builder.html': 'caeb0771af9339b512217b4b07df32ec21a500c4e76b55d0f4f72c2df6e297c0',
 }
 
 

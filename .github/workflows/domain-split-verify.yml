@@ -285,7 +285,8 @@ jobs:
           # All three source references advance together.
           # Lesson source records (r1262, ruling 21 Dec 2026), Lessons #1173 at ae179cd8. All three source references advance together.
           # The Humanities cover pack retirement (21 Dec 2026, option C), Lessons #1165 at 769c42a5. All three source references advance together.
-          ref: 769c42a53cb42ce23d0d7ee4d09e47730dae9856
+          # Pinned 24 December classroom changes for the linked project publications.
+          ref: 6e5d3e4234298369ceef4a5ad0dfead0efc8a86c
           path: .sources/Lessons
           persist-credentials: false
       - &apps
@@ -395,7 +396,8 @@ jobs:
           # f16d1bc1 -> b7f1a86d7d93a0b660e2535412a85d6d25194746, the merge of Apps #250 on Apps main (the BASE v4 card title). The Apps page, apps.json and the five Site
           # files that carry the card title are admitted at their BASE v4 digests by Site #778, so this pin publishes them on the Site tree.
           # Derived with git rev-parse on the Apps checkout, never typed.
-          ref: b7f1a86d7d93a0b660e2535412a85d6d25194746
+          # Pinned 24 December classroom changes for the linked project publications.
+          ref: ebdbf577bc55acf91ba42d19311a0889b57b73c8
           path: .sources/Apps
           persist-credentials: false
       - &python
@@ -418,6 +420,22 @@ jobs:
         run: |
           python domain-split/build_education.py --self-test
           python domain-split/build_education.py --lessons .sources/Lessons --apps .sources/Apps
+      - name: Report every changed digest for review if the build was rejected
+        if: failure()
+        run: |
+          PYTHONPATH=domain-split python - <<'PY'
+          from education_publication_admission import load_registry, admitted, census, HERE, TREES
+          expected = load_registry()['trees']
+          for tree in TREES:
+              folder = HERE / 'output' / tree
+              if not folder.is_dir():
+                  continue
+              actual = census(folder)
+              for path in sorted(set(expected[tree]) & set(actual)):
+                  if actual[path] not in admitted(expected[tree][path]):
+                      print('REVIEW', tree, actual[path], path)
+              print('Tree totals', tree, len(actual), 'extra', len(actual.keys()-expected[tree].keys()), 'absent', len(expected[tree].keys()-actual.keys()))
+          PY
       - name: Fingerprint the education files and archive used by the browser checks
         id: fault_inputs
         shell: bash
@@ -741,7 +759,9 @@ jobs:
     needs: [scope, build]
     if: needs.scope.outputs.run == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # Nine complete browser runs took 29m31s on 22 December. Keep every
+    # negative control and its own limits, allowing time for runner setup.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
