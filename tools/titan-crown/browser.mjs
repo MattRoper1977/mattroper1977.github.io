@@ -101,6 +101,9 @@ function playwrightChromium() {
 function sha(buffer) { return createHash('sha256').update(buffer).digest('hex'); }
 function visible(box) { return !!box && box.width > 0 && box.height > 0; }
 async function stableElementScreenshot(page, selector, label) {
+  // The start message casts a shadow onto the map at some viewport sizes.
+  // Wait for it to leave before comparing either frame or the negative control.
+  await page.waitForFunction(() => document.querySelector('#toastLayer')?.childElementCount === 0, null, { timeout: 10000 });
   let previous = null;
   for (let sample = 1; sample <= 8; sample += 1) {
     const current = await page.locator(selector).screenshot();

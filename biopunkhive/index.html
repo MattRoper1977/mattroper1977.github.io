@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Biopunk Hive — Made by Matt</title>
+<title>Biopunk Hive · Made by Matt</title>
 <link rel="canonical" href="https://madebymatt.uk/biopunkhive/">
 <meta name="description" content="Grow a forbidden containment hive, manage toxicity, stabilise breaches and distil cryo-stasis condensate in a single-file biopunk idle game.">
 <meta name="theme-color" content="#031008">
@@ -423,6 +423,96 @@ if(document.body)mount();else document.addEventListener("DOMContentLoaded",mount
 }catch(e){}
 })();</script>
 <!-- MBM-INLINE-EXIT:END -->
+
+<!-- Play display detail. Keeps the original controls, simulation and saves intact. -->
+<style id="mbm-display-style">
+#mbm-view {display:inline-flex;align-items:center;flex:none;gap:2px;padding:2px;background:#0b1826;border:1px solid #537188;border-radius:13px;pointer-events:auto;box-sizing:border-box}
+#mbm-view button {display:inline-flex;justify-content:center;align-items:center;min-height:44px!important;min-width:44px!important;padding:0 10px;box-sizing:border-box;touch-action:manipulation;cursor:pointer;border:0;border-radius:10px;font:750 14px/1 system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#d8eaff;background:transparent}
+#mbm-view button[aria-pressed=true] {background:var(--mbm-accent,#9ae7ff);color:#07131f}
+#mbm-view button:focus-visible {outline:3px solid white;outline-offset:1px;position:relative;z-index:1}
+@media(max-width:500px){#mbm-view button{font-size:13px;padding-inline:6px}}
+
+#mbm-view{--mbm-accent:#6dfb97;background:#061b11;border-color:#31794a}
+html[data-mbm-view] .brandbar{padding-left:max(12px,var(--exit-gap,0px))!important;align-items:center}
+html[data-mbm-view] .hud-card .label,html[data-mbm-view] .hud-card .sub,
+html[data-mbm-view] .navbtn,html[data-mbm-view] .tab,html[data-mbm-view] .buybtn .price,html[data-mbm-view] .shop-meta{font-size:12px;line-height:1.25;letter-spacing:.02em}
+html[data-mbm-view=simple] .hud{grid-template-columns:repeat(4,minmax(0,1fr))}
+html[data-mbm-view=simple] .hud-card{min-height:72px;padding:9px}
+html[data-mbm-view=simple] .hud-card .big{margin-top:4px;font-size:clamp(16px,1.8vw,23px)}
+html[data-mbm-view=simple] .hud-card .sub:has(#incomeValue) br,
+html[data-mbm-view=simple] .hud-card:has(#mutagenValue),html[data-mbm-view=simple] .hud-card .sub:not(:has(#incomeValue)),
+html[data-mbm-view=simple] .panel-head small,html[data-mbm-view=simple] .vat-hint,
+html[data-mbm-view=simple] .shop-row p,html[data-mbm-view=simple] .lab-grid .panel:has(#labLog){display:none}
+html[data-mbm-view=simple] .hud-card.pod-card{grid-column:auto}
+html[data-mbm-view=simple] .pod-card svg{width:56px;height:69px}
+html[data-mbm-view=simple] .pod-card .pod-copy{width:calc(100% - 46px)}
+html[data-mbm-view=simple] .vat-action{font-size:13px;line-height:1.4;letter-spacing:.05em}
+html[data-mbm-view=simple] .vat-action:after{content:"Keep a steady rhythm";display:block;text-transform:none;letter-spacing:0}
+html[data-mbm-view=simple] .shop-row{grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:9px}
+html[data-mbm-view=simple] .shop-row h3{font-size:14px;line-height:1.3}
+html[data-mbm-view=simple] .shop-meta{gap:5px;flex-wrap:wrap}
+html[data-mbm-view=simple] .shop-meta span{font-size:12px}
+@media(max-width:900px){
+ html[data-mbm-view=simple] .hud{grid-template-columns:1fr 1fr;gap:5px}
+}
+@media(max-width:600px){
+ html[data-mbm-view] .brandbar{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:3px;padding-block:6px;margin-bottom:6px}
+ html[data-mbm-view] .brandbar .brandmark,html[data-mbm-view] .brandbar .eyebrow{display:none}
+ html[data-mbm-view] .brandcopy{grid-column:1/-1}
+ html[data-mbm-view] .brandcopy h1{font-size:19px;line-height:1.35}
+ html[data-mbm-view] .brandbar .status-pill{position:static;max-width:none;font-size:11px;padding:5px;white-space:normal}
+ html[data-mbm-view] .brandbar #mbm-view{justify-self:end}
+ html[data-mbm-view] .hud{margin-top:0}
+ html[data-mbm-view=simple] .navbar{gap:4px}
+ html[data-mbm-view=simple] .navbar .nav-controls{display:flex;flex-wrap:wrap;width:100%;gap:4px}
+ html[data-mbm-view=simple] .navbar .nav-controls button{padding:3px 5px;flex:1 1 auto;min-height:44px;font-size:11px}
+ html[data-mbm-view=simple] .navbar .autosave{min-height:16px;font-size:11px;margin:auto}
+ html[data-mbm-view=simple] .vat-button{min-height:220px;height:clamp(220px,30dvh,330px)}
+ html[data-mbm-view=simple] .hud-card .label{font-size:11px}
+ html[data-mbm-view=simple] .hud-card{padding:7px}
+ html[data-mbm-view=simple] .hud-card .big{font-size:15px}
+ html[data-mbm-view=simple] .shop-row .buybtn{min-width:75px;max-width:115px}
+}
+</style>
+<script id="mbm-display-script">
+(() => {
+  const key='mbm.biopunkhive.view.v1', root=document.documentElement;
+  let view='simple';
+  try { if(localStorage.getItem(key)==='pro') view='pro'; } catch (_) {}
+  const group=document.createElement('div');
+  group.id='mbm-view';
+  group.setAttribute('role','group');
+  group.setAttribute('aria-label','Display detail');
+  function paint(){
+    root.dataset.mbmView=view;
+    for(const b of group.children) b.setAttribute('aria-pressed',String(b.value===view));
+  }
+  for(const [id,label] of [['simple','Simple'],['pro','Pro']]){
+    const b=document.createElement('button');
+    b.type='button'; b.value=id; b.textContent=label;
+    b.title=id==='simple'?'Show the essentials':'Show all readings and statistics';
+    b.addEventListener('click',e=>{
+      e.stopPropagation(); view=id; paint();
+      try { localStorage.setItem(key,id); } catch (_) {}
+    });
+    group.append(b);
+  }
+  for(const event of ['keydown','keyup']) group.addEventListener(event,e=>{
+    if(e.key==='Enter'||e.key===' ')e.stopPropagation();
+  });
+  function mount(){
+    const host=document.querySelector('.brandbar');
+    if(!host) return false;
+    host.append(group);
+    paint();
+    return true;
+  }
+  if(!mount()){
+    const observer=new MutationObserver(()=>{if(mount())observer.disconnect()});
+    observer.observe(document.body,{childList:true,subtree:true});
+  }
+})();
+</script>
 <!-- sentinel: biopunkhive-build-2026-08-04 -->
 </body>
 </html>

@@ -12,6 +12,8 @@ const ROOT = resolve(HERE, '..', '..');
 const ROUTE = join(ROOT, 'townlife', 'index.html');
 const CARD = join(ROOT, 'assets', 'cards', 'town-life.svg');
 const MIRROR = join(ROOT, 'data', 'source-manifests', 'games.json');
+// The source manifest still describes the original preview. The game opens on the new player guidance.
+const GUIDE = 'Pick a role, build a home or sort parcels for a quick payday.';
 const STATUS = 'Gold Master v1.0 preview — verified in Chromium, Firefox and WebKit. Physical device checks (Chromebook, phone) are still pending.';
 const SAVE_KEY = 'mbm_town_life_v10';
 const VIEWPORT = { width: 390, height: 844 };
@@ -46,7 +48,7 @@ function loadPlaywright() {
 function staticContract(html, svg) {
   assert.equal((html.match(/<h1\b/gi) || []).length, 1, 'route must contain exactly one h1');
   assert.match(html, /<h1>Town Life<\/h1>/, 'h1 must use the authored title');
-  assert.equal(html.split(STATUS).length - 1, 1, 'status sentence must occur exactly once on the game route');
+  assert.equal(html.split(GUIDE).length - 1, 1, 'status sentence must occur exactly once on the game route');
   assert.match(html, /const SAVE_KEY\s*=\s*['"]mbm_town_life_v10['"]/, 'v1.0 save key changed');
   assert.match(html, /MBM-INLINE-EXIT:BEGIN/, 'generated exit region missing');
   assert.doesNotMatch(html, /<script\b[^>]*\bsrc\s*=/i, 'Town Life gained an external script dependency');
@@ -173,7 +175,7 @@ async function verifyGame(browser, origin, engine) {
     await page.waitForFunction(() => window.__MBM_TOWN_LIFE_READY__ === true, null, { timeout: 30_000 });
     const headingBox = await assertHeading(page);
 
-    const status = page.getByText(STATUS, { exact: true });
+    const status = page.getByText(GUIDE, { exact: true });
     const statusBox = await visibleBox(status, 'preview status');
     const start = page.locator('#startBtn');
     const startBox = await visibleBox(start, 'Enter Town');
