@@ -7,6 +7,7 @@ const { chromium } = require('playwright');
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
+const studioMove = require('./check_studio_move.cjs');
 const { execFileSync } = require('node:child_process');
 const origin = new URL(process.env.MBM_EDUCATION_ORIGIN || 'http://127.0.0.1:4173').origin;
 const siteRoot = path.resolve(process.env.MBM_DISCOVERY_SITE || path.join(__dirname, '..'));
@@ -333,6 +334,10 @@ async function catalogueChecks(browser, expected) {
     const missing = [];
     for (const entry of expected.values()) {
       entry.rendered = cards.get(entry.route) || (entry.hub && navigation.has(entry.route) ? { navigation: true } : null);
+      if (entry.route === studioMove.oldRoute) {
+        const studio = await studioMove.verifyStudioMove(page, origin, cards);
+        entry.rendered = { ...cards.get(studio), renamedTo: studio };
+      }
       if (!entry.rendered) missing.push({ route: entry.route, title: entry.sources[0].label });
     }
     assert.deepEqual(missing, [], 'Working old/current education destinations are absent from rendered discovery');

@@ -759,7 +759,9 @@ jobs:
     needs: [scope, build]
     if: needs.scope.outputs.run == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # Nine complete browser runs took 29m31s on 22 December. Keep every
+    # negative control and its own limits, allowing time for runner setup.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
