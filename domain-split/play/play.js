@@ -23,6 +23,7 @@
     ['game-apexrally','game-apex-tennis']
   ]);
   const shelfCount = catalogue.length - editionLeads.size;
+  document.querySelector('#mood-grid [data-mood="all"] .mood-label').textContent = 'All ' + shelfCount;
   const keys = {favourites: 'mbm_play_favourites_v1', recent: 'mbm_play_recently_opened_v1', position: 'mbm_play_browse_position_v1', calm: 'mbm_play_calm_v1'};
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));

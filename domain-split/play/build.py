@@ -579,7 +579,7 @@ def refresh(output, review=False, source_revisions=None):
             'games': [{**slim(r), **({'discovery': discovery['rows'][r['id']]} if r['group'] == 'games' else {})} for r in pupil_rows]}
     substitutions = {'@@SPRITE@@': sprite(discovery), '@@LOGO@@': logo, '@@FOOTERLOGO@@': footer_logo, '@@HERO@@': hero_section(hero), '@@START@@': ''.join(start_cards), '@@STARTCOUNT@@': str(len(start_cards)),
                      '@@ADDITIONS@@': ''.join(added_cards), '@@MOODS@@': mood_buttons, '@@ALLTITLE@@': esc(discovery['all_label']) + ' games',
-                     '@@COUNT@@': str(len(games)) + ' games', '@@SHOWALL@@': 'Show all ' + str(len(games)), '@@GRID@@': ''.join(cards),
+                     '@@COUNT@@': str(discovery['listed']) + ' games', '@@SHOWALL@@': 'Show all ' + str(discovery['listed']), '@@GRID@@': ''.join(cards),
                      '@@CLASSROOM@@': classroom, '@@ACTIVITIES@@': str(len(activities)), '@@NOSCRIPT@@': noscript_list(pupil_rows),
                      '@@DATA@@': json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')}
     for a, b in substitutions.items():
@@ -686,6 +686,8 @@ def shelf_join(out, by_key, rows_by_route):
             if field not in item: raise ValueError('shelf.json item needs time, first30 and blurb: ' + item['title'])
         out[row['id']].update(time=item['time'], first30=list(item['first30']), blurb=item['blurb'])
 
+RETIRED_ID = 'game-lessons-games-trekkers-trail-runner-tees-coast-html'
+
 def discovery_join(games, target, additions=()):
     """Join discovery-moods.json to the catalogue by route and prove every rule the
     D2 brief sets for it. Raises on the first broken rule; returns the joined data."""
@@ -741,8 +743,9 @@ def discovery_join(games, target, additions=()):
             kind = 'card'
         else:
             raise ValueError('Picture must be a cover, a screen, an accepted poster or a published card: ' + picture)
-        counts[primary] += 1
-        if secondary: counts[secondary] += 1
+        if row['id'] != RETIRED_ID:
+            counts[primary] += 1
+            if secondary: counts[secondary] += 1
         out[row['id']] = {'primary': primary, 'secondary': secondary, 'hook': hook, 'picture': picture, 'pictureKind': kind,
                           'wholeClass': spec_row['whole_class'] is True, 'twoPlayer': spec_row['two_player'] is True,
                           'keysOnly': needs_keys(row), 'words': ' '.join(str(spec_row.get('words', '')).split())}
@@ -779,8 +782,9 @@ def discovery_join(games, target, additions=()):
     if bad: raise ValueError('start_here games must be touch-ready, not whole-class, not keys-only and pictured: ' + json.dumps(bad))
     synonyms = spec['synonyms']
     if not all(isinstance(v, list) and all(isinstance(s, str) for s in v) for v in synonyms.values()): raise ValueError('synonyms must map a word to a list of words')
-    all_label = spec['all_label'].replace('{n}', str(len(games)))
-    return {'rows': out, 'counts': {m: counts[m] for m in MOOD_IDS}, 'moods': moods, 'all_label': all_label, 'all_icon': spec['all_icon'],
+    listed = sum(row['id'] != RETIRED_ID for row in games)
+    all_label = spec['all_label'].replace('{n}', str(listed))
+    return {'rows': out, 'listed': listed, 'counts': {m: counts[m] for m in MOOD_IDS}, 'moods': moods, 'all_label': all_label, 'all_icon': spec['all_icon'],
             'packs': packs, 'today_pool': pool, 'start_here': start, 'synonyms': synonyms, 'covers': covers}
 
 def by_id_of(rows):

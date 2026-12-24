@@ -285,9 +285,12 @@ def limbs(page: dict, out: Path, manifest: list, discovery: dict, moods: dict) -
             errors.append('card mood differs from the committed primary: ' + c['id'])
     if [m['id'] for m in page['moods']] != ['all'] + mood_ids:
         errors.append('mood buttons differ from the committed moods: ' + json.dumps([m['id'] for m in page['moods']]))
+    listed = [g for g in catalogue if g['id'] != 'game-lessons-games-trekkers-trail-runner-tees-coast-html']
+    if len(listed) != len(catalogue) - 1:
+        errors.append('Missing legacy route for the retired runner')
     counts = {}
     for m in moods['moods']:
-        n = sum(1 for g in catalogue if spec.get(key(g['route']), {}).get('primary') == m['id'] or spec.get(key(g['route']), {}).get('secondary') == m['id'])
+        n = sum(1 for g in listed if spec.get(key(g['route']), {}).get('primary') == m['id'] or spec.get(key(g['route']), {}).get('secondary') == m['id'])
         b = next((x for x in page['moods'] if x['id'] == m['id']), None)
         counts[m['id']] = n
         if not n:
