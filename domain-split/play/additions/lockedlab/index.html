@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101d31">
+<title>Locked Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#101d31;--ink:#f7f9f9;--dim:#b2c8de;--pane:#1c324d;--line:#3a536e;--acid:#d9fc7a;--hot:#ffbc66;--theme:#83dfea}
+body{margin:0;background:radial-gradient(ellipse at 50% 40%,#183956 0,transparent 70%),linear-gradient(105deg,#111e35,#0f1c2e);min-height:100svh;color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif}
+button,a{touch-action:manipulation;color:inherit;font:inherit;text-decoration:none;cursor:pointer;border:0;padding:0;background:none;font-weight:750;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px;z-index:4}
+button:disabled{opacity:.5;cursor:default}
+svg{display:block;width:100%;height:auto;pointer-events:none}
+p,h1,h2,h3{margin:0}
+[hidden]{display:none!important}
+header{width:min(92vw,1160px);margin:auto;height:66px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff26}
+#back,.btn{background:#1d3550;border:1px solid #49627a;border-radius:13px;padding:11px 17px;font-size:15px;color:#f1f7fb}
+.mark,#modes,.bar,.legend,.stat,.code,.btn,.console,.dials,.actions,.row{display:flex;align-items:center;justify-content:center;gap:10px}
+.mark{font-size:19px;letter-spacing:-.7px;font-weight:900}.mark svg{width:32px;height:32px}
+main{width:min(1080px,92vw);margin:clamp(16px,6vh,64px) auto 12px}
+.intro,.roomIntro{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:26px}
+h1{font-size:clamp(39px,6vw,72px);line-height:1.02;letter-spacing:-.067em;font-weight:900}
+h1 span{color:var(--acid)}
+.sub{font-size:clamp(15px,1.5vw,19px);color:var(--dim);line-height:1.4;margin-top:12px}
+#modes{gap:4px;background:#0c192c;border-radius:15px;padding:4px}
+#modes button{border-radius:11px;padding:10px 18px;font-size:15px;color:#b1ccdf}
+#modes [aria-pressed=true],.btn.main{background:var(--acid);color:#122a32;border-color:transparent}
+#rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.room{position:relative;display:block;border-radius:24px;overflow:hidden;border:1px solid #52708c;text-align:left;box-shadow:0 10px 18px #0003;background:#152840;transition:transform .17s}
+.room svg{width:100%;height:clamp(155px,31vh,285px);object-fit:cover}
+.room .copy{display:block;padding:20px}
+.eyebrow{font-family:ui-monospace,monospace;font-weight:800;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--theme)}
+.room strong{display:block;font-size:clamp(22px,2.35vw,30px);font-weight:850;letter-spacing:-.05em;margin-top:5px}
+.room .enter{display:flex;align-items:center;justify-content:space-between;font-size:15px;margin-top:15px;font-weight:700}
+.arrow{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;background:var(--theme);color:#0e2136;font-size:20px;line-height:1}
+#local{color:var(--dim);font-size:13px;text-align:center;margin-top:22px}
+.roomIntro{margin-bottom:16px}
+.roomIntro h1{font-size:clamp(33px,4.5vw,52px);margin-top:4px}
+.legend{font-size:15px;color:var(--dim);font-weight:650}
+#explore{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+#explore svg{height:clamp(260px,53vh,535px);object-fit:cover}
+.hot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;align-items:center;gap:9px;padding:7px 13px 7px 7px;border-radius:17px;font-size:16px;color:#fff;background:#0b1a2ef2;border:1px solid var(--theme);box-shadow:0 5px 14px #07162580}
+.hot i,.token{background:var(--theme);font-weight:900;color:#102a39;font-style:normal;border-radius:11px;display:inline-grid;place-items:center;width:33px;height:33px}
+.hot.complete,.hot.complete i{border-color:var(--acid);color:var(--acid)}.hot.complete i{background:var(--acid);color:#173433}
+.console{justify-content:space-between;margin-top:15px;gap:18px}
+#goal{font-size:17px;letter-spacing:-.02em;line-height:1.35;flex:auto}
+#digits{display:flex;gap:6px}
+#digits .token{background:var(--pane);border:1px solid #56738b;color:#fff;width:53px;height:42px;display:flex;justify-content:space-around;font-size:20px;padding:0 6px}
+#digits .token b{font-size:12px;color:var(--theme)}
+#lock{flex-shrink:0}
+dialog{width:min(490px,94vw);border-radius:24px;color:var(--ink);background:#162a42;border:1px solid #58768f;max-height:94svh;padding:20px;box-shadow:0 20px 70px #07132790}
+dialog::backdrop{background:#061322ce;backdrop-filter:blur(5px)}
+.bar{justify-content:space-between}
+#close{font-size:22px;background:#344b65;border-radius:50%;width:36px;height:36px;flex-shrink:0}
+h2{font-size:27px;letter-spacing:-.04em;line-height:1.15;margin-top:3px}
+#brief{font-size:16px;line-height:1.42;color:#daeffb;margin:12px 0}
+#puzzle{background:#0e1f33;border-radius:18px;padding:15px 10px}
+#note{font-size:15px;color:var(--theme);font-weight:650;min-height:42px;line-height:1.32;margin:11px 0 4px}
+.actions{justify-content:space-between;gap:7px}
+.actions .btn{flex:1;white-space:nowrap;padding:11px 8px}
+.grid{display:grid;margin:auto;gap:6px;width:min(100%,32svh,290px);grid-template-columns:repeat(var(--n),1fr)}
+.grid button{aspect-ratio:1;border-radius:11px;background:#263f5e;color:#deedf9;display:grid;place-items:center;position:relative;font-size:clamp(17px,3.5vh,26px);font-weight:800;min-width:0}
+.grid .on{background:var(--theme);color:#0c2731}
+.grid .off{visibility:hidden}
+.grid .marked:after{content:"";position:absolute;right:8%;top:8%;width:9px;height:9px;background:#fff;border-radius:50%}
+.grid svg{width:100%}
+#puzzle .line{overflow-wrap:anywhere;font-family:ui-monospace,monospace;font-size:clamp(15px,min(4.4vw,3.6vh),22px);font-weight:800;color:var(--hot);text-align:center;letter-spacing:2px;margin:0 0 12px}
+.row{align-items:flex-end;gap:8px;height:175px;padding:3px}
+.vessel{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;border-bottom:5px solid #5b819a;border-radius:9px;padding:0 1px 7px}
+.vessel .stem{position:absolute;bottom:0;left:47%;width:6%;height:84%;background:#617b92;border-radius:10px}
+.vessel .disk{position:relative;height:22px;line-height:22px;background:var(--tone);color:#0a2034;font-size:14px;font-weight:800;border-radius:7px}
+.vessel.chosen{outline:3px solid var(--hot);background:#ffcd7c19}
+.glass{position:relative;border:3px solid #7ea2b6;border-top:0;border-radius:0 0 12px 12px;overflow:hidden;width:85%;display:flex;justify-content:center;align-items:center;background:#354d6d}
+.glass i{position:absolute;bottom:0;left:0;right:0;background:#1e84a6;border-top:2px solid #9adde0}
+.glass b{position:relative;font-size:18px;letter-spacing:-1px}
+.vessel small{font-size:14px}
+.dials button{width:28%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-size:32px;background:#244261;border:4px solid #557b91;position:relative}
+.dials button.on{background:var(--theme);color:#12263a}
+.dials button i{position:absolute;inset:4px;transform:rotate(var(--angle))}
+.dials button i:before{content:"";display:block;width:8px;height:8px;background:#fff;border-radius:50%;margin:auto}
+.code{font-size:31px;font-weight:850;letter-spacing:.15em;color:var(--theme);margin-bottom:12px}
+.grid.keys{width:min(100%,260px)}
+.grid.keys button{aspect-ratio:auto;height:44px}
+.success{text-align:center;font-size:21px;font-weight:800;letter-spacing:-.03em;padding:12px 4px}
+.success strong{display:block;font-size:54px;color:var(--acid);letter-spacing:-.03em;line-height:1.15;margin-bottom:9px}
+@media(hover:hover){
+.room:hover{transform:translateY(-5px);border-color:var(--theme)}
+.hot:hover,.btn:not(:disabled):hover,#back:hover,.grid button:hover,.vessel:hover,.dials button:hover{outline:2px solid #eefbff;outline-offset:1px}
+}
+@media(max-width:710px) and (orientation:portrait),(max-width:580px){
+header{height:55px}.mark{font-size:17px}
+main{margin-top:20px}.intro,.roomIntro{display:block;margin-bottom:14px}
+.sub{margin-top:7px}#modes{margin-top:13px}
+#modes button{flex:1;padding:8px 10px}
+#rooms{grid-template-columns:1fr;gap:12px}
+.room{display:flex;align-items:center;border-radius:18px}
+.room svg{width:39%;height:clamp(118px,17svh,170px)}
+.room .copy{padding:9px 12px;flex:auto}.room strong{font-size:clamp(19px,5.4vw,26px)}
+.room .enter{margin-top:7px;font-size:14px}.eyebrow{font-size:12px;letter-spacing:1px}
+.arrow{width:28px;height:28px}
+#local{margin-top:15px}
+.legend{justify-content:flex-start;margin-top:7px;font-size:14px}
+#explore svg{height:clamp(236px,43svh,430px)}
+.hot{font-size:13px;gap:5px;padding:5px 8px 5px 5px;left:var(--mx);top:var(--my);border-radius:14px}
+.hot i{width:28px;height:28px}
+.console{display:grid;grid-template-columns:1fr auto;gap:10px 5px}
+#goal{grid-column:1/-1;font-size:16px}
+#digits .token{width:47px}
+#lock{padding:11px 12px}
+dialog{padding:15px}
+}
+@media(max-height:525px) and (min-width:581px){
+header{height:45px}#back{padding:6px 10px}
+main{margin-top:10px}
+.intro,.roomIntro{margin-bottom:10px}
+h1{font-size:36px}.sub{margin-top:4px;font-size:14px}
+#rooms{gap:12px}.room{border-radius:17px}
+.room svg{height:clamp(79px,calc(100svh - 260px),170px)}
+.room .copy{padding:10px}.room strong{font-size:20px;margin:1px 0}
+.room .enter{margin-top:4px}.arrow{width:27px;height:27px}
+#local{margin-top:8px;font-size:12px}
+.roomIntro h1{font-size:24px}.eyebrow{font-size:11px}
+#explore svg{height:calc(100svh - 195px)}
+.console{margin-top:8px}#goal{font-size:14px}
+.hot{font-size:14px;padding:5px 10px 5px 5px}
+dialog{width:min(92vw,790px);display:none;padding:15px;gap:7px 18px}
+dialog[open]{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+#puzzle{grid-row:1/5;grid-column:2;align-self:center;padding:9px}
+.grid{width:min(59svh,95%);gap:5px}
+#puzzle .line{margin-bottom:6px}
+.grid.keys button{height:35px}
+#brief{margin:0;font-size:15px}#note{margin:0;font-size:14px}
+h2{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><a href="/" id="back">← Play</a>
+<div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 15V9a7 7 0 0114 0v6" fill="none" stroke="#d9fc7a" stroke-width="4"/><rect x="3" y="12" width="26" height="19" fill="#d9fc7a" rx="5"/><path d="M13 15h6v2h-1v4l4 6H10l4-6v-4h-1z" fill="#132a37"/></svg>Locked Lab</div></header>
+<main>
+<section id="menu">
+<div class="intro"><div><h1>Find the <span>way out.</span></h1><p class="sub">Three rooms. Three locks in each. No time limit.</p></div>
+<div id="modes"><button id="solo" aria-pressed="true">Solo</button><button id="group" aria-pressed="false">Class</button></div></div>
+<div id="rooms"></div>
+</section>
+<section id="room" hidden>
+<div class="roomIntro"><div><div id="number" class="eyebrow"></div><h1 id="title"></h1></div><div class="legend" id="legend"></div></div>
+<div id="explore"></div>
+<div class="console"><p id="goal"></p><div id="digits"></div><button class="btn main" id="lock">Exit panel →</button></div>
+</section>
+<p id="local"></p>
+</main>
+<dialog id="modal" aria-labelledby="heading"><div class="bar"><div><p id="step" class="eyebrow"></p><h2 id="heading"></h2></div><button id="close" aria-label="Close">×</button></div>
+<p id="brief"></p><div id="puzzle"></div><p id="note" aria-live="polite"></p><div class="actions" id="actions"></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), all=n=>Array.from({length:n},(_,i)=>i), loop=(n,f)=>all(n).map(f).join('');
+const key='mbm.lockedlab.v1', modal=$('modal');
+const rooms=[
+ ['Observatory','#9de7ff',['Signal','Star map','Relay'],[7,1,4],[2,0,1],'Restore the sky link to open the roof hatch.'],
+ ['Glasshouse','#a5f494',['Water','Grow lights','Samples'],[8,5,2],[1,2,0],'Bring the seed vault back to life.'],
+ ['Tide station','#fcb874',['Sonar','Pressure','Cargo'],[3,9,6],[2,1,0],'Get the dive lift running before you surface.']
+];
+function scene(r,wide=false){
+ const accent=rooms[r][1],sky=['#43579a','#448e84','#1d6882'][r];
+ const backdrop=r===0?
+ loop(62,i=>'<circle cx="'+(35+(i*73)%735)+'" cy="'+(32+(i*i*37)%190)+'" r="'+(i%4?1.3:2.5)+'" fill="#e7f5ff"/>')+
+ '<circle cx="482" cy="113" r="72" fill="#f7d8b6"/><circle cx="455" cy="96" r="68" fill="#585b99"/><ellipse transform="rotate(-17 482 117)" cx="482" cy="117" rx="114" ry="14" stroke="#ffbdaa" stroke-width="7" fill="none"/><path d="M0 200l105-52 102 48 101-45 119 74 134-68 78 39 161-93v192H0Z" fill="#29335e"/>':
+ r===1?
+ '<circle cx="498" cy="110" r="67" fill="#ffe3a3"/>'+loop(19,i=>'<path d="M'+(i*45)+' 237q-70 -111 7 -'+(80+i*23%104)+'q64 55 22 160z" fill="'+(i%2?'#438e6a':'#317864')+'"/>')+
+ '<path d="M220 20L106 244M402 20v224M583 20l104 224" stroke="#244b4f" stroke-width="13"/>':
+ '<path d="M0 36q200-56 390 0t410 0v54q-200 66-386 0T0 90Z" fill="#88e6dd" opacity=".45"/>'+
+ loop(14,i=>'<path transform="translate('+(80+(i*57)%625)+' '+(64+(i*i*21)%140)+') scale('+(i%3?1:1.5)+')" d="M0 0Q20-14 36 0Q20 14 0 0L-9 8V-8Z" fill="#0a415f" opacity=".8"/>')+
+ loop(30,i=>'<circle cx="'+(i*127%800)+'" cy="'+(i*37%220)+'" r="'+(i%5+2)+'" fill="none" stroke="#a5fcf9" opacity=".5"/>');
+ const device=(x,i)=>'<g transform="translate('+x+' '+(i===1?203:234)+')"><rect x="-84" y="-18" width="168" height="106" rx="12" fill="#0a1728" stroke="#58718a" stroke-width="5"/><rect x="-70" y="-5" width="140" height="78" rx="6" fill="#163950"/>'+
+ (i===0?'<circle cy="32" r="31" fill="none" stroke="'+accent+'" stroke-width="2"/><path d="M-60 32H-26L-9 56 12 8 28 32H60" fill="none" stroke="'+accent+'" stroke-width="4"/>':
+ i===1?loop(8,j=>'<rect x="'+(-62+16*j)+'" y="'+(56-(17+j*25%50))+'" width="10" height="'+(17+j*25%50)+'" fill="'+accent+'" opacity="'+(.52+j*.06)+'"/>'):
+ '<g stroke="'+accent+'" fill="none" stroke-width="3">'+loop(3,j=>'<circle cx="'+(-42+j*42)+'" cy="33" r="16"/><path d="M'+(-42+j*42)+' 33l'+(j*9-9)+'-13"/>')+'</g>')+
+ '<path d="M-86 83H86L112 136H-112Z" fill="#40536b"/><path d="M-112 136H112V172H-112Z" fill="#101f30"/>'+loop(6,j=>'<rect x="'+(-75+j*26)+'" y="103" width="20" height="10" rx="3" fill="'+(j%2===1?accent:'#101f30')+'"/>')+'</g>';
+ return '<svg aria-hidden="true" viewBox="0 0 800 450" preserveAspectRatio="'+(wide?'none':'xMidYMid slice')+'"><defs><linearGradient id="sky'+r+'" x1="0" x2="0" y1="0" y2="1"><stop stop-color="'+sky+'"/><stop offset="1" stop-color="'+accent+'"/></linearGradient><clipPath id="glass'+r+'"><path d="M63 235V89Q63 23 130 23H670Q737 23 737 89V235Z"/></clipPath></defs><rect width="800" height="450" fill="#172c42"/><path d="M54 245V89Q54 13 130 13H670Q746 13 746 89V245Z" fill="#61758b" stroke="#091b2d" stroke-width="10"/><g clip-path="url(#glass'+r+')"><rect width="800" height="250" fill="url(#sky'+r+')"/>'+backdrop+'<path d="M0 70H800M130 0l-20 250M670 0l20 250" stroke="#e0faff" stroke-width="3" opacity=".29"/></g><path d="M45 20L97 242M755 20L703 242M266 10L235 240M534 10L565 240" stroke="#183145" stroke-width="12"/><path d="M0 375L212 241H588L800 375V450H0Z" fill="#293f55"/><path d="M260 250L50 450M540 250L750 450M400 250V450M0 409H800M0 341H800" fill="none" stroke="#526980" stroke-width="3"/><path d="M16 82v120M784 82v120M310 11h180" stroke="'+accent+'" stroke-width="8" stroke-linecap="round"/>'+device(400,1)+device(151,0)+device(649,2)+
+ (r===1?loop(3,i=>'<g transform="translate('+(83+i*308)+' 260)"><path d="M0 0Q-53-28-24-88Q2-70 0 0Q-5-72 32-63Q39-21 0 0" fill="#85dd80"/><path d="M-27 0h54l-6 39h-42z" fill="#d47855"/></g>'):'')+'</svg>';
+}
+const path=[0,4,8,12,13,9,5,1,2,6,10,14,15,11,7,3];
+const sides=all(16).map(i=>{
+ const n=path.indexOf(i),dir=d=>[-4,1,4,-1].indexOf(d);
+ return [n===0?3:dir(path[n-1]-i),n===15?1:dir(path[n+1]-i)];
+});
+const stars=[12,13,9,8,4,5,6,10,11,7,3,2,1];
+const caps=[8,5,3],switched=[1,3,4,5,7,10,12,13,15],wrecks=[3,15,23];
+const scramble=[7,4,1,0,3,4,5,2,1,4,7,8,5,4,3,6,7,4];
+const swap=(s,i)=>{const a=s.slice(),j=a.indexOf(0);a[j]=a[i];a[i]=0;return a};
+const solvedSlide=[1,2,3,4,5,6,7,8,0];
+const labels=['Signal routing','Star chart','Relay towers','Water supply','Grow lights','Sample rack','Sonar sweep','Pressure dials','Cargo lift'];
+const briefs=[
+ 'Rotate the tiles to make one continuous cable from the upper left to the upper right. Use all 16 tiles.',
+ 'Start at the gold star. Follow each arrow one square at a time. Touch every star on the route.',
+ 'Move the stack onto the right tower. Pick a tower, then a destination. Move only one disc at a time. A big disc cannot sit on a smaller one.',
+ 'Split eight litres into two equal lots. Choose a jug, then another. Pour until the first is empty or the second is full.',
+ 'Turn on every lamp. Each switch changes its own lamp and those directly above, below and beside it.',
+ 'Group the samples by letter. Move one top sample at a time to an empty tube or onto a matching letter. Each tube holds three.',
+ 'Locate three lost sensors. A ping shows the distance to the nearest sensor in steps across or down. Diagonals count as two.',
+ 'Set the dials to 4, 1, 3. Each turn adds one to that dial and the next. The last links to the first. After four comes zero.',
+ 'Slide a crate next to the gap. Put 1 to 8 in order, left to right, with the gap last.'
+];
+const tips=[
+ 'Follow the bright cable. Start at the upper left and work down first.',
+ 'Each arrow moves from the last star you touched. Start in the lower left.',
+ 'Move the three smaller discs onto the middle tower first.',
+ 'Use the small jug to measure the spare space in the middle jug.',
+ 'Each switch only needs pressing once at most. Try the top corners last.',
+ 'Choose one empty tube for each of the first two letters you move.',
+ 'A 1 means a sensor is one square away. Look directly beside the number.',
+ 'Count round the dial from 0 to 4. The first and last controls both change the first number.',
+ 'Try to fix the top row first. Look for the gap, then slide a neighbour into it.'
+];
+function initial(k){
+ return [
+ [1,2,3,1,1,0,1,0,0,1,1,1,2,1,3,1],
+ [],[[4,3,2,1],[],[]],[8,0,0],all(16).map(i=>+switched.includes(i)),
+ [[0,1,2],[1,2,0],[2,0,1],[],[]],[],[0,0,0],scramble.reduce(swap,solvedSlide)
+ ][k];
+}
+const neighbours=(i,j,n)=>Math.abs(i%n-j%n)+Math.abs(Math.floor(i/n)-Math.floor(j/n));
+const lit=(s,i)=>s.reduce((sum,on,j)=>sum+(neighbours(i,j,4)<=1?on:0),0)%2===0;
+const wires=(s,i)=>sides[i].map(d=>(d+s[i])%4);
+function liveWire(s){
+ let i=0,d=3;const on=[];
+ while(i>=0&&i<16&&!on.includes(i)){
+  const w=wires(s,i);if(!w.includes(d))break;
+  on.push(i);const out=w.find(v=>v!==d);
+  if((out===1&&i%4===3)||(out===3&&i%4===0))break;
+  i+=[-4,1,4,-1][out];d=(out+2)%4;
+ }
+ return on;
+}
+function done(k,s){
+ switch(k){
+ case 0:return liveWire(s).length===16&&wires(s,3).includes(1);
+ case 1:return s.length===stars.length;
+ case 2:return s[2].length===4;
+ case 3:return s[0]===4&&s[1]===4;
+ case 4:return all(16).every(i=>lit(s,i));
+ case 5:return s.every(t=>!t.length||t.length===3&&t.every(v=>v===t[0]));
+ case 6:return wrecks.every(i=>s.includes(i));
+ case 7:return s.join('')==='413';
+ case 8:return s.join('')==='123456780';
+ }}
+function move(k,s,i){
+ if(!Number.isInteger(i)||i<0||i>49)return null;
+ const a=s.slice();
+ if(k===0&&i<16)a[i]=(a[i]+1)%4;
+ else if(k===1&&stars[s.length]===i)a.push(i);
+ else if([2,3,5].includes(k)){
+  const x=Math.floor(i/10),y=i%10;
+  if(x===y||x>=s.length||y>=s.length)return null;
+  if(k===3){
+   const pour=Math.min(s[x],caps[y]-s[y]);if(!pour)return null;
+   a[x]-=pour;a[y]+=pour;
+  }else{
+   const v=s[x].at(-1),t=s[y].at(-1);
+   if(v==null||t!=null&&(k===2?v>t:v!==t||s[y].length>=3))return null;
+   a[x]=s[x].slice(0,-1);a[y]=s[y].concat(v);
+  }
+ }else if(k===4&&i<16)a[i]=1-a[i];
+ else if(k===6&&i<25&&!s.includes(i))a.push(i);
+ else if(k===7&&i<3){a[i]=(a[i]+1)%5;a[(i+1)%3]=(a[(i+1)%3]+1)%5}
+ else if(k===8&&i<9&&neighbours(i,s.indexOf(0),3)===1)return swap(s,i);
+ else return null;
+ return a;
+}
+function restore(k,history){
+ let s=initial(k);
+ if(!Array.isArray(history)||history.length>4096)return null;
+ for(const i of history){if(done(k,s))return null;s=move(k,s,i);if(!s)return null}
+ return s;
+}
+function load(){
+ const x={moves:all(9).map(()=>[]),open:[false,false,false]};
+ try{
+  const raw=localStorage.getItem(key);
+  if(!raw)return x;
+  if(raw.length>150000)throw Error('size');
+  const data=JSON.parse(raw);
+  for(let i=0;i<9;i++){
+   if(restore(i,data?.moves?.[i]))x.moves[i]=data.moves[i];
+   else skipped=true;
+  }
+  x.open=x.open.map((_,i)=>data?.open?.[i]===true&&all(3).every(j=>done(i*3+j,restore(i*3+j,x.moves[i*3+j]))));
+ }catch(e){if(e.name==='SecurityError')storage=false;else skipped=true}
+ return x;
+}
+let storage=true,skipped=false;
+let data=load(),r=-1,k=-1,group=false,sel=-1,hints=0,code='',s=null;
+function store(){
+ try{localStorage.setItem(key,JSON.stringify(data));storage=true;skipped=false}catch{storage=false}
+ status();
+}
+function status(){
+ $('local').textContent=skipped?'Unreadable progress skipped.':storage?'Progress saved on this device':'Progress kept in this tab only';
+}
+const wins=i=>all(3).map(j=>done(3*i+j,restore(3*i+j,data.moves[3*i+j])));
+function home(){
+ r=-1;k=-1;document.title='Locked Lab';$('back').textContent='← Play';
+ $('menu').hidden=false;$('room').hidden=true;$('explore').innerHTML='';
+ $('rooms').innerHTML=rooms.map((room,i)=>{
+  const n=wins(i).filter(Boolean).length;
+  const state=data.open[i]?'Escaped ✓':n?n+' of 3 solved':all(3).some(j=>data.moves[i*3+j].length)?'Continue':'Enter room';
+  return '<button class="room" data-room="'+i+'" style="--theme:'+room[1]+'">'+scene(i)+'<span class="copy"><span class="eyebrow">Room 0'+(i+1)+'</span><strong>'+room[0]+'</strong><span class="enter">'+state+'<span class="arrow">→</span></span></span></button>';
+ }).join('');
+ $('solo').setAttribute('aria-pressed',!group);$('group').setAttribute('aria-pressed',group);
+ status();
+}
+function enter(i){
+ r=i;const room=rooms[r],ok=wins(r);
+ document.documentElement.style.setProperty('--theme',room[1]);
+ document.title=room[0]+' · Locked Lab';$('back').textContent='← Rooms';
+ $('menu').hidden=true;$('room').hidden=false;$('rooms').innerHTML='';
+ $('number').textContent='Room 0'+(r+1);$('title').textContent=room[0];
+ $('legend').textContent=group?'Take turns. Pick one station per team.':room[5];
+ $('explore').innerHTML=scene(r,true)+room[2].map((name,j)=>
+  '<button class="hot'+(ok[j]?' complete':'')+'" style="--x:'+([20,50,80][j])+'%;--y:'+([74,45,74][j])+'%;--mx:'+([24,50,76][j])+'%;--my:'+([76,38,76][j])+'%" data-station="'+j+'"><i>'+(ok[j]?'✓':'ABC'[j])+'</i>'+name+'</button>').join('');
+ $('digits').innerHTML=ok.map((win,j)=>'<span class="token"><b>'+'ABC'[j]+'</b>'+(win?room[3][j]:'?')+'</span>').join('');
+ $('goal').textContent=data.open[r]?'Door unlocked. You made it out.':ok.every(Boolean)?'Use the three digits on the exit panel.':'Find a digit at each station. Start anywhere.';
+ $('lock').textContent=data.open[r]?'Play again':'Exit panel →';
+ status();
+}
+function button(id,label,primary=false,disabled=false){
+ return '<button class="btn'+(primary?' main':'')+'" data-action="'+id+'"'+(disabled?' disabled':'')+'>'+label+'</button>';
+}
+function tiles(n,count,item){
+ return '<div class="grid" style="--n:'+n+'">'+loop(count,i=>{
+  const [caption,cls,label]=item(i);
+  return '<button data-x="'+i+'" class="'+cls+'" aria-label="'+label+'">'+caption+'</button>';
+ })+'</div>';
+}
+const tone=['#8ae9f4','#fccc75','#daadef','#ff987d'];
+const line=t=>'<div class="line">'+t+'</div>';
+function paint(){
+ if(k===0){
+  const live=liveWire(s);
+  return line('IN → · · · → OUT')+tiles(4,16,i=>{
+   const direction=wires(s,i);
+   return ['<svg viewBox="0 0 64 64" aria-hidden="true"><path d="'+direction.map(d=>'M32 32L'+['32 0','64 32','32 64','0 32'][d]).join('')+'" stroke="currentColor" stroke-width="9" stroke-linejoin="round" fill="none"/><circle cx="32" cy="32" r="7" fill="currentColor"/></svg>',live.includes(i)?'on':'','Cable '+(i+1)+' '+direction.map(x=>['north','east','south','west'][x]).join(' to ')];
+  });
+ }
+ if(k===1){
+  const arrows=stars.slice(1).map((v,i)=>'<span style="color:'+(i<s.length-1?'#7893ac':i===s.length-1?'#ffbc66':'#e7f5ff')+'">'+({'1':'→','-1':'←','4':'↓','-4':'↑'}[v-stars[i]])+'</span>').join('');
+  return line(arrows)+tiles(4,16,i=>[s.includes(i)?s.indexOf(i)+1:i===stars[0]?'<span style="color:#ffbc66">★</span>':'✧',(s.includes(i)?'on ':'')+(s.at(-1)===i?'marked':''),'Star '+(i+1)]);
+ }
+ if([2,3,5].includes(k))return '<div class="row">'+s.map((container,i)=>{
+  const content=k===3?'<span class="glass" style="height:'+(caps[i]*13+33)+'px"><i style="height:'+(100*container/caps[i])+'%"></i><b>'+container+'/'+caps[i]+'</b></span>':
+   (k===2?'<span class="stem"></span>':'')+container.slice().reverse().map(v=>'<span class="disk" style="--tone:'+tone[k===2?v-1:v]+';width:'+(k===2?22+v*18:92)+'%">'+(k===2?v:'ABC'[v])+'</span>').join('');
+  return '<button class="vessel'+(sel===i?' chosen':'')+'" data-x="'+i+'" aria-label="'+['Tower','Jug','','Tube'][k-2]+' '+(i+1)+', '+(k===3?container+' of '+caps[i]:container.length?container.map(v=>k===2?v:'ABC'[v]).join(', '):'empty')+'">'+content+'</button>';
+ }).join('')+'</div><div style="display:flex;justify-content:space-around;margin-top:5px;color:var(--hot);font-weight:800">'+loop(s.length,i=>'<span>'+(i+1)+'</span>')+'</div>';
+ if(k===4)return tiles(4,16,i=>[lit(s,i)?'✦':'○',lit(s,i)?'on':'','Lamp '+(i+1)+(lit(s,i)?' lit':' unlit')]);
+ if(k===6)return line(wrecks.filter(i=>s.includes(i)).length+' / 3 found')+tiles(5,25,i=>{
+  const dist=Math.min(...wrecks.map(j=>neighbours(i,j,5)));
+  return [s.includes(i)?dist||'◆':'·',s.includes(i)&&!dist?'on':'','Sector '+(i+1)+(s.includes(i)?', '+(dist||'found'):'')];
+ });
+ if(k===7)return line('4 · 1 · 3')+'<div class="dials">'+s.map((n,i)=>'<button data-x="'+i+'" class="'+(n===[4,1,3][i]?'on':'')+'" aria-label="Dial '+(i+1)+', '+n+'"><i style="--angle:'+(n*72)+'deg"></i>'+n+'</button>').join('')+'</div>';
+ return tiles(3,9,i=>[s[i],!s[i]?'off':s[i]===i+1?'on':'','Crate '+s[i]]);
+}
+// Every hint refers to the current position, including a partially solved rack.
+const slidePath=new Map([['123456780',-1]]),queue=['123456780'];
+let searched=0;
+function slideHint(){
+ const target=s.join('');
+ while(!slidePath.has(target)&&searched<queue.length){
+  const x=queue[searched++],j=x.indexOf('0');
+  for(const i of [j-3,j-1,j+1,j+3]){
+   if(i<0||i>=9||neighbours(i,j,3)!==1)continue;
+   const y=swap(x.split('').map(Number),i).join('');
+   if(!slidePath.has(y)){slidePath.set(y,j);queue.push(y)}
+  }
+ }
+ return slidePath.get(target);
+}
+function nextAction(){
+ const states=[[s,null]],seen=new Set([JSON.stringify(s)]),actions=k===7?[0,1,2]:s.flatMap((_,i)=>s.map((_,j)=>10*i+j));
+ for(let index=0;index<states.length;index++){
+  const [state,first]=states[index];
+  for(const action of actions){
+   const next=move(k,state,action);if(!next)continue;
+   const token=JSON.stringify(next);
+   if(seen.has(token))continue;
+   if(done(k,next))return first??action;
+   seen.add(token);states.push([next,first??action]);
+  }
+ }
+ return null;
+}
+const cell=(i,n)=>'row '+(Math.floor(i/n)+1)+', column '+(i%n+1);
+function hint(){
+ if(!hints++)return tips[k];
+ if(k===0)return 'Turn the tile at '+cell(path.find(i=>!wires(s,i).every(d=>sides[i].includes(d))),4)+' clockwise once.';
+ if(k===1)return 'Touch the star at '+cell(stars[s.length],4)+'.';
+ if(k===4)return 'Switch the lamp at '+cell(s.indexOf(1),4)+'.';
+ if(k===6)return 'Look in '+cell(wrecks.find(i=>!s.includes(i)),5)+'.';
+ if(k===8)return 'Slide crate '+s[slideHint()]+' into the gap.';
+ const n=nextAction();
+ if(n===null)return 'This position is stuck. Try Undo or Reset.';
+ return k===7?'Turn dial '+(n+1)+' once.':'Move from '+(Math.floor(n/10)+1)+' to '+(n%10+1)+'.';
+}
+function draw(message=''){
+ $('step').textContent=(group?'Team ':'Station ')+'ABC'[k%3];
+ $('heading').textContent=labels[k];
+ if(done(k,s)){
+  $('brief').textContent='Station restored. Your digit is saved on the exit panel.';
+  $('puzzle').innerHTML='<div class="success"><strong>'+'ABC'[k%3]+' = '+rooms[r][3][k%3]+'</strong>Lock released</div>';
+  const remaining=wins(r).filter(v=>!v).length;
+  $('note').textContent=remaining?remaining+' more '+(remaining===1?'station':'stations')+' to solve.':'The exit panel is ready.';
+  $('actions').innerHTML=button('back','Back to room',true);return;
+ }
+ $('brief').textContent=briefs[k];$('puzzle').innerHTML=paint();
+ $('note').textContent=message||(sel>=0?'Now choose where to move it.':group?'Decide together. Take turns to make a move.':'Use Hint at any time. Tap again for a move.');
+ $('actions').innerHTML=button('reset','Reset',false,!data.moves[k].length)+button('undo','Undo',false,!data.moves[k].length)+button('hint','Hint',true);
+}
+function station(j){
+ k=r*3+j;sel=-1;hints=0;s=restore(k,data.moves[k]);draw();modal.showModal();
+}
+function input(i){
+ if(k===-1){keypad(i);return}
+ if(done(k,s))return;
+ const original=i,previousGap=k===8?s.indexOf(0):-1;
+ if([2,3,5].includes(k)){
+  if(sel<0){
+   if(k===3?!s[i]:!s[i].length){$('note').textContent='Choose a place that has something to move.';return}
+   sel=i;draw();$('puzzle').querySelector('[data-x="'+i+'"]').focus({preventScroll:true});return;
+  }
+  if(sel===i){sel=-1;draw();return}
+  i=sel*10+i;sel=-1;
+ }
+ const next=move(k,s,i);
+ if(!next){
+  draw(({1:'Check the next gold arrow and try again.',2:'Only smaller discs can go on larger ones.',3:'There is no space in that jug.',5:'Choose an empty tube or a matching top letter with space.',6:'That sector has already been searched.',8:'Only a crate beside the gap can slide.'})[k]||'Try another move.');
+  return;
+ }
+ s=next;data.moves[k].push(i);
+ store();draw();
+ if(done(k,s)){enter(r);$('actions').querySelector('button').focus({preventScroll:true})}
+ else $('puzzle').querySelector('[data-x="'+(k===8?previousGap:original)+'"]:not(.off)')?.focus({preventScroll:true});
+}
+function lock(){
+ k=-1;code='';const ok=wins(r).every(Boolean);
+ $('step').textContent=rooms[r][0];$('heading').textContent='Exit panel';
+ if(data.open[r]){
+  $('brief').textContent='You escaped this room. Play again to reset just these three stations.';
+  $('puzzle').innerHTML='<div class="success"><strong>✓</strong>Room complete</div>';
+  $('note').textContent='Your other rooms stay saved.';
+  $('actions').innerHTML=button('back','Keep result')+button('again','Play again',true);
+ }else if(!ok){
+  $('brief').textContent='Every station gives you one digit. Solve all three to open the keypad.';
+  $('puzzle').innerHTML='<div class="success">'+wins(r).map((v,i)=>'ABC'[i]+' '+(v?'✓':'?')).join('   ')+'</div>';
+  $('note').textContent='Tap a station in the room.';
+  $('actions').innerHTML=button('back','Back to room',true);
+ }else{
+  const order=rooms[r][4].map(i=>'ABC'[i]).join(' → ');
+  $('brief').textContent='Enter the digits in this order. '+order+'.';
+  $('puzzle').innerHTML=line(rooms[r][3].map((n,i)=>'ABC'[i]+'='+n).join(' · '))+'<div class="code" id="code">_ _ _</div><div class="grid keys" style="--n:3">'+loop(12,i=>'<button data-x="'+i+'">'+[1,2,3,4,5,6,7,8,9,'⌫',0,'Go'][i]+'</button>')+'</div>';
+  $('note').textContent='Choose three digits, then Go.';
+  $('actions').innerHTML=button('keyhint','Hint');
+ }
+ modal.showModal();
+}
+function answer(){return rooms[r][4].map(i=>rooms[r][3][i]).join('')}
+function keypad(i){
+ if(!$('code'))return;
+ if(i===9)code=code.slice(0,-1);
+ else if(i===11){
+  if(code===answer()){
+   data.open[r]=true;store();enter(r);
+   $('heading').textContent='Door unlocked';
+   $('brief').textContent=rooms[r][0]+' complete.';
+   $('puzzle').innerHTML='<div class="success"><strong>'+data.open.filter(Boolean).length+' / 3</strong>Rooms escaped</div>';
+   $('note').textContent=data.open.every(Boolean)?'Every room is open. The lab is back online.':'Choose another room when you are ready.';
+   $('actions').innerHTML=button('home','Choose a room',true);
+   $('actions').querySelector('button').focus();return;
+  }
+  code='';$('note').textContent='Check the order of the letters and try again.';
+ }else if(code.length<3)code+=i===10?'0':String(i+1);
+ $('code').textContent=code.padEnd(3,'_').split('').join(' ');
+}
+$('actions').onclick=e=>{
+ const action=e.target.dataset.action;
+ if(action==='back')modal.close();
+ if(action==='home'){modal.close();home()}
+ if(action==='again'){for(let j=0;j<3;j++)data.moves[3*r+j]=[];data.open[r]=false;store();modal.close();enter(r)}
+ if(action==='hint')$('note').textContent=hint();
+ if(action==='keyhint')$('note').textContent='Try '+answer().split('').join(' then ')+'.';
+ if(action==='undo'||action==='reset'){
+  if(action==='undo')data.moves[k].pop();else data.moves[k]=[];
+  s=restore(k,data.moves[k]);sel=-1;store();draw();
+ }
+};
+$('puzzle').onclick=e=>{const b=e.target.closest('[data-x]');if(b)input(+b.dataset.x)};
+$('back').onclick=e=>{if(r>=0){e.preventDefault();home()}};
+$('close').onclick=()=>modal.close();
+$('rooms').onclick=e=>{const b=e.target.closest('[data-room]');if(b)enter(+b.dataset.room)};
+$('explore').onclick=e=>{const b=e.target.closest('[data-station]');if(b)station(+b.dataset.station)};
+$('lock').onclick=lock;$('group').onclick=()=>{group=true;home()};$('solo').onclick=()=>{group=false;home()};
+modal.addEventListener('keydown',e=>{
+ if(k===-1&&$('code')&&(/^[0-9]$/.test(e.key)||e.key==='Backspace')){
+  e.preventDefault();keypad(e.key==='Backspace'?9:e.key==='0'?10:+e.key-1);
+ }
+});
+home();
+</script>
+</body>
+</html>

@@ -23,8 +23,10 @@ import re
 import shutil
 from urllib.parse import unquote, urlparse, quote
 if __package__:
+    from .addition_payloads import publish as publish_additions
     from .source_revisions import registry, validate_report, review_lessons
 else:
+    from addition_payloads import publish as publish_additions
     from source_revisions import registry, validate_report, review_lessons
 
 HERE = Path(__file__).resolve().parent
@@ -480,7 +482,12 @@ def refresh(output, review=False, source_revisions=None):
             assert hashlib.sha256(source.read_bytes()).hexdigest()==expected
             (assets/'media').mkdir(exist_ok=True)
             shutil.copyfile(source,assets/'media'/name)
-    (target/'data/play-discovery.json').write_text(json.dumps({'counts':counts,'games':rows},ensure_ascii=False))
+    # The cross-site catalogue and all of its checks stay at 70 + 7.
+    # Play-only titles join the public grid after those records are verified.
+    additions = read('additions.json', {})['items']
+    standalone = publish_additions(target, HERE/'additions', additions, rows, band_labels)
+    (target/'data/play-discovery.json').write_text(json.dumps(
+        {'counts':counts,'games':rows,'additions':standalone},ensure_ascii=False))
 
     # --- Render (PLAY-D2, 2026-11-21) ---------------------------------------
     # The front page is the D2 "front door": four Pick-a-game cards, the mood
@@ -498,7 +505,9 @@ def refresh(output, review=False, source_revisions=None):
     if len(spot_lead) > 1:
         raise ValueError('more than one spotlight row: ' + ', '.join(r['title'] for r in spot_lead))
     featured = spot_lead + [r for r in games if r['featured'] and not r.get('spotlight')]
-    discovery = discovery_join(games, target)
+    games += standalone
+    pupil_rows += standalone
+    discovery = discovery_join(games, target, additions)
     genre_counts = Counter(r['genre'] for r in games)
     genres = sorted(genre_counts, key=lambda g: (-genre_counts[g], g))
     az = sorted(games, key=lambda r: shown_title(r).casefold())
@@ -517,6 +526,7 @@ def refresh(output, review=False, source_revisions=None):
     if len(start_ids) < START_MIN: raise ValueError('Start here shows fewer than four games once the game of the week is left out')
     by_id = by_id_of(games)
     start_cards = [start_card(by_id[gid], discovery['rows'][gid], mood_by_id) for gid in start_ids]
+    added_cards = [start_card(r, discovery['rows'][r['id']], mood_by_id, marker='added') for r in standalone]
     template = (HERE/'index.html').read_text()
     # Use the exact supplied mark approved by the user, with a checked file hash.
     brand = read('brand.json', {})
@@ -568,7 +578,7 @@ def refresh(output, review=False, source_revisions=None):
             'hero': hero_data, 'weekly': rota,
             'games': [{**slim(r), **({'discovery': discovery['rows'][r['id']]} if r['group'] == 'games' else {})} for r in pupil_rows]}
     substitutions = {'@@SPRITE@@': sprite(discovery), '@@LOGO@@': logo, '@@FOOTERLOGO@@': footer_logo, '@@HERO@@': hero_section(hero), '@@START@@': ''.join(start_cards), '@@STARTCOUNT@@': str(len(start_cards)),
-                     '@@MOODS@@': mood_buttons, '@@ALLTITLE@@': esc(discovery['all_label']) + ' games',
+                     '@@ADDITIONS@@': ''.join(added_cards), '@@MOODS@@': mood_buttons, '@@ALLTITLE@@': esc(discovery['all_label']) + ' games',
                      '@@COUNT@@': str(len(games)) + ' games', '@@SHOWALL@@': 'Show all ' + str(len(games)), '@@GRID@@': ''.join(cards),
                      '@@CLASSROOM@@': classroom, '@@ACTIVITIES@@': str(len(activities)), '@@NOSCRIPT@@': noscript_list(pupil_rows),
                      '@@DATA@@': json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')}
@@ -586,7 +596,7 @@ def refresh(output, review=False, source_revisions=None):
     assert (target/'data/domain-catalogue.json').read_bytes() == original
     report={'counts':counts,'total':len(rows),'catalogue_sha256':hashlib.sha256(original).hexdigest(),
             'brand_status':brand.get('status','original-asset-unresolved'), 'accepted_clips':len(clips_by_route),
-            'grid_cards':len(cards),'series':{k:len(v) for k,v in series.items()},'genres':genres,
+            'grid_cards':len(cards),'play_additions':[g['route'] for g in standalone],'series':{k:len(v) for k,v in series.items()},'genres':genres,
             'featured':[r['route'] for r in featured],
             'moods':mood_counts,'packs':[p['slug'] for p in discovery['packs']],'today_pool':len(discovery['today_pool']),
             'covers':sorted(discovery['covers']),'pictures':dict(Counter(v['pictureKind'] for v in discovery['rows'].values())),
@@ -638,6 +648,7 @@ def needs_keys(row):
     return bool(row['controls']) and 'touch' not in row['controls']
 
 SHELF = HERE / 'shelf.json'
+ADDITIONS = HERE / 'additions.json'
 LINTER = HERE / 'play_catalogue_lint.py'
 
 def shelf_join(out, by_key, rows_by_route):
@@ -654,13 +665,16 @@ def shelf_join(out, by_key, rows_by_route):
         if lint.run_selftests() != 0: raise ValueError('play_catalogue_lint.py self-test failed: ' + err.getvalue())
     import os
     if os.environ.get('PLAY_NAMES_TERMS_FILE'): lint.set_extra_terms(lint.load_terms_file(Path(os.environ['PLAY_NAMES_TERMS_FILE'])))
-    report = lint.lint_catalogue_file(SHELF)
-    if not report.ok or report.warn_count:
-        raise ValueError('shelf.json fails play_catalogue_lint.py:\n' + '\n'.join(f'{f.severity} {f.code} {f.item_id}: {f.message}' for f in report.findings))
-    shelf = json.loads(SHELF.read_text(encoding='utf-8'))
-    if shelf.get('schema') != 1: raise ValueError('Unsupported shelf.json schema')
+    notes = []
+    for source in (SHELF, ADDITIONS):
+        report = lint.lint_catalogue_file(source)
+        if not report.ok or report.warn_count:
+            raise ValueError(source.name + ' fails play_catalogue_lint.py:\n' + '\n'.join(f'{f.severity} {f.code} {f.item_id}: {f.message}' for f in report.findings))
+        shelf = json.loads(source.read_text(encoding='utf-8'))
+        if shelf.get('schema') != 1: raise ValueError('Unsupported schema for ' + source.name)
+        notes.extend(shelf['items'])
     seen = set()
-    for item in shelf['items']:
+    for item in notes:
         k = key(item['url'])
         if k not in by_key: raise ValueError('shelf.json names a url that is not a catalogue game: ' + item['url'])
         if k in seen: raise ValueError('shelf.json repeats a game: ' + item['url'])
@@ -672,7 +686,7 @@ def shelf_join(out, by_key, rows_by_route):
             if field not in item: raise ValueError('shelf.json item needs time, first30 and blurb: ' + item['title'])
         out[row['id']].update(time=item['time'], first30=list(item['first30']), blurb=item['blurb'])
 
-def discovery_join(games, target):
+def discovery_join(games, target, additions=()):
     """Join discovery-moods.json to the catalogue by route and prove every rule the
     D2 brief sets for it. Raises on the first broken rule; returns the joined data."""
     spec = json.loads(DISCOVERY.read_text(encoding='utf-8'))
@@ -685,6 +699,10 @@ def discovery_join(games, target):
     by_key = {key(r['route']): r for r in games}
     rows_by_route = {key(k): v for k, v in spec['games'].items()}
     if len(rows_by_route) != len(spec['games']): raise ValueError('discovery-moods.json repeats a route')
+    for item in additions:
+        k = key(item['url'])
+        if k in rows_by_route: raise ValueError('Play addition repeats catalogue route: ' + k)
+        rows_by_route[k] = item
     missing = sorted(set(by_key) - set(rows_by_route)); extra = sorted(set(rows_by_route) - set(by_key))
     if missing or extra: raise ValueError('discovery-moods.json must hold every catalogue game once: missing ' + json.dumps(missing) + ' extra ' + json.dumps(extra))
     covers = spec['covers']
@@ -801,13 +819,13 @@ def card_time(d):
     """Shelf notes time badge (shelf.json), outside .card-hook so the hook stays one sentence."""
     return ('<span class="card-time">' + esc(d['time']) + '</span>') if d.get('time') else ''
 
-def start_card(row, d, moods):
+def start_card(row, d, moods, marker='start'):
     """Start here card: the grid card's picture, title and hook as ONE Play link, with no
     heart and no Updated ribbon (the grid card keeps the one release marker per game).
     data-start, not data-card, so the grid stays exactly one card per catalogue game."""
     title = shown_title(row)
     mood = d['primary']
-    return ('<article class="card card-sm start-card" data-start="' + esc(row['id']) + '" data-mood="' + esc(mood) + '">'
+    return ('<article class="card card-sm start-card" data-' + marker + '="' + esc(row['id']) + '" data-mood="' + esc(mood) + '">'
             '<a class="card-link" href="' + esc(row['route']) + '" data-play="' + esc(row['id']) + '" aria-label="Play ' + esc(title) + '">'
             '<span class="card-media thumb"><img src="' + esc(d['picture']) + '" alt="" width="640" height="360" loading="lazy" decoding="async">'
             '<span class="thumb-title" aria-hidden="true">' + esc(title) + '</span>'

@@ -63,6 +63,7 @@ class Page(HTMLParser):
         self.skip_href = None
         self.hero = {'hrefs': [], 'img_alt': None, 'img_alts': [], 'text': ''}
         self.in_start = self.in_trust = 0
+        self.added = []
         self.start = []          # Start here cards: {'id','hrefs'}
         self.trust_hrefs = []    # Play links inside the Safe for schools strip (there must be none)
         self.main_ids = []       # ids of <main>'s direct children, in page order
@@ -99,6 +100,8 @@ class Page(HTMLParser):
             self.in_start = len(self.stack)
         if a.get('id') == 'trust-strip':
             self.in_trust = len(self.stack)
+        if 'data-added' in a and self.inside('id', 'added-grid'):
+            self.added.append({'id': a['data-added'], 'hrefs': []})
         if 'data-start' in a and self.in_start:
             self.start.append({'id': a['data-start'], 'hrefs': []})
         if a.get('id') == 'classroom':
@@ -122,6 +125,8 @@ class Page(HTMLParser):
                     self.hero['hrefs'].append(a['href'])
                 if self.in_trust:
                     self.trust_hrefs.append(a['href'])
+                if self.added and self.inside('data-added'):
+                    self.added[-1]['hrefs'].append(a['href'])
                 if self.in_start and self.start and self.inside('data-start'):
                     self.start[-1]['hrefs'].append(a['href'])
                 if self.in_grid and self.cards and self.inside('data-card'):
@@ -171,7 +176,7 @@ def parse(html: str) -> dict:
     p.feed(html)
     return {'cards': p.cards, 'activities': p.activities, 'moods': p.moods, 'hrefs': p.hrefs,
             'main_first_id': p.main_first_id, 'h1_count': p.h1_count, 'skip_href': p.skip_href,
-            'hero': p.hero, 'start': p.start, 'trust_hrefs': p.trust_hrefs, 'main_ids': p.main_ids, 'data': json.loads(p.data) if p.data else {}, 'html': html}
+            'hero': p.hero, 'start': p.start, 'added': p.added, 'trust_hrefs': p.trust_hrefs, 'main_ids': p.main_ids, 'data': json.loads(p.data) if p.data else {}, 'html': html}
 
 
 def on_disk(out: Path, href: str) -> bool:
@@ -182,12 +187,22 @@ def on_disk(out: Path, href: str) -> bool:
 
 
 def limbs(page: dict, out: Path, manifest: list, discovery: dict, moods: dict) -> dict:
-    games = discovery['games']
+    additions = json.loads(MOODS.with_name('additions.json').read_text(encoding='utf-8'))['items']
+    games = discovery['games'] + discovery['additions']
     catalogue = [g for g in games if g['group'] == 'games']
     activities = [g for g in games if g['group'] == 'activities']
     staff = [g for g in games if g['group'] == 'staff']
     by_route = {key(g['route']): g for g in catalogue}
     errors = []
+
+    # Every original route remains. The standalone set is checked independently.
+    if len(discovery['games']) != 77 or len(manifest) != 70:
+        errors.append('canonical coverage must include all 70 games and seven activities')
+    expected = [{'id': 'game-' + item['id'], 'hrefs': [item['url']]} for item in additions]
+    if len(additions) != 10 or page['added'] != expected:
+        errors.append('Just added differs from the ten committed games and their direct links')
+    if [r['route'] for r in discovery['additions']] != [item['url'] for item in additions]:
+        errors.append('Play discovery is missing a standalone game')
 
     # 1. every card, activity, pack and pool href resolves on disk
     data = page['data'] or {}
@@ -203,7 +218,7 @@ def limbs(page: dict, out: Path, manifest: list, discovery: dict, moods: dict) -
 
     # 2. every manifest game exactly once, one link to itself; activities once, in the Teacher corner; no staff
     game_hrefs = [key(h) for c in page['cards'] for h in c['hrefs']]
-    want = [key(g['href']) for g in manifest]
+    want = [key(g['href']) for g in manifest] + [key(item['url']) for item in additions]
     seen = {}
     for h in game_hrefs:
         seen[h] = seen.get(h, 0) + 1
@@ -235,6 +250,10 @@ def limbs(page: dict, out: Path, manifest: list, discovery: dict, moods: dict) -
     if len(lead) > 1:
         errors.append('the manifest flags more than one spotlight game: %s' % lead)
     spec = {key(r): v for r, v in moods['games'].items()}
+    for item in additions:
+        if key(item['url']) in spec:
+            errors.append('Play addition collides with catalogue mood row: ' + item['id'])
+        spec[key(item['url'])] = item
 
     def ready(gid):
         g = next((x for x in catalogue if x['id'] == gid), None)
@@ -359,7 +378,7 @@ def limbs(page: dict, out: Path, manifest: list, discovery: dict, moods: dict) -
             errors.append('a Start here card does not hold exactly one valid Play link to its own game: ' + c['id'])
         elif not ready(c['id']):
             errors.append('a Start here game is not touch-ready: ' + c['id'])
-    return {'errors': errors, 'cards': len(page['cards']), 'start': len(page.get('start') or []), 'activities': len(page['activities']), 'moods': counts,
+    return {'errors': errors, 'cards': len(page['cards']), 'added': len(page['added']), 'start': len(page.get('start') or []), 'activities': len(page['activities']), 'moods': counts,
             'packs': len(packs), 'todayPool': len(pool), 'hrefsChecked': len(hrefs)}
 
 
@@ -405,6 +424,8 @@ def self_test(page, out, manifest, discovery, moods):
     bites('trust-strip-moved', lambda p, m: p.__setitem__('main_ids', [i for i in p['main_ids'] if i != 'trust-strip']), 'straight under the game of the week')
     bites('trust-strip-play-link', lambda p, m: p['trust_hrefs'].append(p['cards'][0]['hrefs'][0]), 'carries a Play link')
     bites('start-after-moods', lambda p, m: p.__setitem__('main_ids', [i for i in p['main_ids'] if i != 'start-section'] + ['start-section']), 'between More to play')
+    bites('added-dropped', lambda p, m: p['added'].pop(), 'Just added differs')
+    bites('added-wrong-link', lambda p, m: p['added'][0]['hrefs'].__setitem__(0, '/no-such-game/'), 'Just added differs')
     bites('start-dropped', lambda p, m: p['start'].pop(), 'committed list')
     bites('start-shows-hero', lambda p, m: p['start'].insert(0, {'id': p['data']['hero']['id'], 'hrefs': list(p['hero']['hrefs'])}), 'committed list')
     bites('start-broken-href', lambda p, m: p['start'][0]['hrefs'].__setitem__(0, '/no-such-game/'), 'one valid Play link')
