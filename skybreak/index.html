@@ -2748,7 +2748,7 @@ if(document.body)mount();else document.addEventListener("DOMContentLoaded",mount
  }
  late.observe(document.body,{childList:true,subtree:true});bind();
  setTimeout(()=>{late.disconnect();if(!controls.length)finish();},15000);
- window.addEventListener('resize',measure);window.addEventListener('resize',()=>{if(!finished){requestAnimationFrame(measure);setTimeout(measure,110);}});document.addEventListener('scroll',measure,{capture:true,passive:true});
+ window.addEventListener('resize',measure);window.addEventListener('resize',()=>{if(!finished){setTimeout(measure,110);}});document.addEventListener('scroll',measure,{capture:true,passive:true});
  measure();[100,350,700,1200,2000,2600,3700,5000].forEach(n=>setTimeout(measure,n));
 })();
 </script>
