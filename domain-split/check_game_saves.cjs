@@ -69,3 +69,108 @@ console.log('PASS: game-only export, dynamic-key bounds, profile scoping, confli
  assert.equal(target.getItem(added[0]),'current');
  for(const k of added.slice(1))assert.equal(target.getItem(k),'value-'+k);
 }
+
+// Explicit game-only keys. Exercise the real backup, merge and conflict path.
+{
+ const added=[
+  "mbm_slipstream_cups_v1",
+  "mbm_slipstream_gp_replays_v1",
+  "mbm_r2_streak_axiom-shift",
+  "mbm_daily_optin_axiom-shift",
+  "mbm_r2_onehand_axiom-shift",
+  "mbm_r2_streak_charcoal",
+  "mbm_daily_optin_charcoal",
+  "mbm_r2_streak_oneguy",
+  "mbm_daily_optin_oneguy",
+  "mbm_r2_onehand_oneguy",
+  "mbm_r2_streak_crownbadge",
+  "mbm_daily_optin_crownbadge",
+  "mbm_r2_streak_housegames",
+  "mbm_daily_optin_housegames",
+  "mbm_r2_streak_vector-overdrive-nova-siege",
+  "mbm_daily_optin_vector-overdrive-nova-siege",
+  "mbm_r2_onehand_vector-overdrive-nova-siege",
+  "mbm_r2_streak_townlife",
+  "mbm_daily_optin_townlife",
+  "mbm_r2_streak_marble",
+  "mbm_daily_optin_marble",
+  "mbm_r2_streak_slipstream",
+  "mbm_daily_optin_slipstream",
+  "mbm_r2_onehand_slipstream",
+  "mbm_r2_streak_slipstream-gp",
+  "mbm_daily_optin_slipstream-gp",
+  "mbm_r2_onehand_slipstream-gp",
+  "mbm_r2_streak_vortex",
+  "mbm_daily_optin_vortex",
+  "mbm_r2_onehand_vortex",
+  "mbm_r2_streak_globe-snake-1",
+  "mbm_daily_optin_globe-snake-1",
+  "mbm_r2_onehand_globe-snake-1",
+  "mbm_r2_streak_neon-garden",
+  "mbm_daily_optin_neon-garden",
+  "mbm_r2_streak_neon-siege",
+  "mbm_daily_optin_neon-siege",
+  "mbm_r2_streak_orbital",
+  "mbm_daily_optin_orbital",
+  "mbm_r2_streak_grid-chase",
+  "mbm_daily_optin_grid-chase",
+  "mbm_r2_streak_cyberpulse",
+  "mbm_daily_optin_cyberpulse",
+  "mbm_r2_streak_hold-the-mark",
+  "mbm_daily_optin_hold-the-mark",
+  "mbm_r2_streak_grapple",
+  "mbm_daily_optin_grapple",
+  "mbm_r2_onehand_grapple",
+  "mbm.apexcurl.view.v1",
+  "mbm.apexvelodrome.view.v1",
+  "mbm.biopunkhive.view.v1",
+  "mbm.titanforge.view.v1"
+];
+ const input=new Storage(Object.fromEntries(added.map(k=>[k,'value-'+k])));
+ input.setItem('mbm.boardroom.v1.chess.names','private');
+ input.setItem('vir_pupil_number_v1','P1');
+ const snapshot=api.capture(input,rules);
+ assert.deepEqual(Object.keys(snapshot.localStorage).sort(),[...added].sort());
+ const target=new Storage({[added[0]]:'current'});
+ api.apply(target,api.planImport(target,snapshot,rules,false).writes);
+ assert.equal(target.getItem(added[0]),'current');
+ for(const k of added.slice(1))assert.equal(target.getItem(k),'value-'+k);
+}
+
+// Progress found outside the original transfer list. Do not widen matching
+// to related keys for private notes, device messages or session switches.
+{
+ const progress=[
+  "trek_coastguard_v1",
+  "grapple_nightline_v1",
+  "lumins_afterlight_journal",
+  "marble_skyway_journal_v1",
+  "orbital_signal_run_v1",
+  "og_last_signal_ghost_v1",
+  "glitchclash_save",
+  "vortex_quest_v7",
+  "vortex_ghosts_v7",
+  "vortex_settings_v7",
+  "mbm_v7_vortex_profile",
+  "mbm_rallyvector_as1_comfort"
+];
+ const outside=['mbm_static_afterlight_checkpoints_v1','mbm_titanforge_duel_signal',
+   'mbm_glitchclash_campaign_choice_v1','trek_coastguard_v1_names','vir_pupil_answers'];
+ const records=Object.fromEntries(progress.map((k,i)=>[k,JSON.stringify({wins:i+1})]));
+ const src=new Storage(records);
+ for(const k of outside)src.setItem(k,'private');
+ const data=api.capture(src,rules);
+ assert.deepEqual(data.localStorage,records);
+ const dest=new Storage({[progress[0]]:'already saved'});
+ const plan=api.planImport(dest,data,rules,false);
+ assert.deepEqual(plan.skipped,[progress[0]]);
+ api.apply(dest,plan.writes);
+ assert.deepEqual(Object.fromEntries(dest.values),{...records,[progress[0]]:'already saved'});
+ for(const fail of progress){
+   const backup=new Storage({[progress[0]]:'keep'});
+   backup.fail=fail;
+   assert.throws(()=>api.apply(backup,api.planImport(backup,data,rules,true).writes),/quota/);
+   assert.deepEqual(Object.fromEntries(backup.values),{[progress[0]]:'keep'});
+ }
+ console.log('PASS: legacy progress, privacy boundaries and partial-write rollback');
+}

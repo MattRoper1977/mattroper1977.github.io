@@ -29,8 +29,8 @@ const FILE = supplied || path.join(__dirname, '..', 'apexpool', 'index.html');
  * Verified before moving rather than re-pinned on sight: 8432492^ hashes to the
  * OLD pin exactly, and the whole delta is the generated exit block.
  * Previous: 4de1383f8ee029db438258bb239e4e7f3b7ffd9e603706a9fd145fd397af87ad (88751 B) */
-const EXPECTED_BYTES = 250849;
-const EXPECTED_SHA256 = 'daa6bab19c7e0fa681a33e199500967feff858598a721566c6e7e5a74a2c636c';
+const EXPECTED_BYTES = 254030; // 24 Dec 2026. Opening action and title, existing pool physics.
+const EXPECTED_SHA256 = 'f8217479ec5bb74fb2db8a1b08a2b3116b550065aabd7fa19404fee00de4b9cf';
 /* 22 Dec 2026: moved from c553e30446f1b425dcbd61e2bb50a7f025da99cbdf4403b13a917047816845c9
  * (250395 B) for a compact title row on laptop-height screens and a clearer note line.
  * No physics, storage or input code changed. */

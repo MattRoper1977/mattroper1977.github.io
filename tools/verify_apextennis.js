@@ -15,7 +15,7 @@ const sha=crypto.createHash('sha256').update(html).digest('hex');
 // Moved 2026-12-22 with the serve, bounce and shot-depth repairs, so a good
 // serve counts as in and every rally shot clears the net and lands in court.
 // Previous: 294639279985308277ec34859407737deddb3741de2f78a0839c9390d5694a84
-const EXPECTED_V6_SHA256='603eed94d343a7acb75ce21dcb3499e07591b552a7bf6f1b1cf27a5475fbdcb6';
+const EXPECTED_V6_SHA256='a0b974c9e8f080c4f1f8f6a314e84b96e25fda3fe17f6d8dc1df2fa605bf0620'; // 24 Dec 2026. Player-facing title and clean credit, tennis core unchanged.
 const results=[];
 function assert(x,m){if(!x)throw new Error(m)}
 function gate(id,name,fn){try{const d=fn()||'';results.push({id,name,status:'PASS',detail:d});console.log(`PASS ${id} ${name}${d?' — '+d:''}`)}catch(e){results.push({id,name,status:'FAIL',detail:e.message});console.error(`FAIL ${id} ${name} — ${e.message}`)}}
@@ -33,7 +33,7 @@ function sourceValidators(s){return{
  forbidden:!/(apex_coins|loot\s*box|gacha|crate\s*reel|RANK_TIERS|rarity\s*table)/i.test(s)
 }}
 
-gate('G1','identity, sentinel and metadata',()=>{const lines=html.trimEnd().split('\n'),n=(html.match(new RegExp(SENTINEL,'g'))||[]).length;assert(lines[0].includes(SENTINEL),'sentinel not first line');assert(lines.at(-1).includes(SENTINEL),'sentinel not last line');assert(n===2,`sentinel count ${n}`);assert(/<title>Apex Tennis V6 — Ascension Edition · Made by Matt<\/title>/.test(html),'title mismatch');assert(sha===EXPECTED_V6_SHA256,`V6 payload hash ${sha}`);assert(/rel="canonical" href="https:\/\/madebymatt\.uk\/apextennis\/"/.test(html),'canonical mismatch');assert(/property="og:url" content="https:\/\/madebymatt\.uk\/apextennis\/"/.test(html),'og:url mismatch');return `${bytes} bytes; sha256 ${sha}; sentinel ${n}`});
+gate('G1','identity, sentinel and metadata',()=>{const lines=html.trimEnd().split('\n'),n=(html.match(new RegExp(SENTINEL,'g'))||[]).length;assert(lines[0].includes(SENTINEL),'sentinel not first line');assert(lines.at(-1).includes(SENTINEL),'sentinel not last line');assert(n===2,`sentinel count ${n}`);assert(/<title>Apex Tennis · Made by Matt<\/title>/.test(html),'title mismatch');assert(sha===EXPECTED_V6_SHA256,`V6 payload hash ${sha}`);assert(/rel="canonical" href="https:\/\/madebymatt\.uk\/apextennis\/"/.test(html),'canonical mismatch');assert(/property="og:url" content="https:\/\/madebymatt\.uk\/apextennis\/"/.test(html),'og:url mismatch');return `${bytes} bytes; sha256 ${sha}; sentinel ${n}`});
 
 gate('G2','fixed-step determinism',()=>{assert(AT.C.DT===1/120,'DT mismatch');const rates=[30,60,120,144],states=rates.map(hz=>{const w=AT.makeWorld({surface:'hard',ball:{x:13,y:AT.C.PLAYER_Y,z:31}});AT.launch(w,{speed:788,angle:.22,loft:326,spinX:.41,spinY:.63});return AT.drive(w,16,hz)}),d=maxPair(states);assert(d===0,`state delta ${d}`);assert(/while\(G\.acc>=AT\.C\.DT/.test(html),'browser accumulator missing');return `30/60/120/144 Hz; max state delta ${d}`});
 
