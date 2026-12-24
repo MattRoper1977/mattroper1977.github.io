@@ -331,7 +331,12 @@ assert.deepEqual(manifestRoute.bytes, fs.readFileSync(path.join(ROOT, 'data/sour
 provenance.canonical = { gamesMergeSha: canonical.sha, bytes: canonical.bytes.length, sha256: sha256(canonical.bytes), match: true };
 
 const hashes = Object.fromEntries([gamesRoute, pupilsRoute, townRoute, mainRoute].map(r => [r.route, r.sha256]));
-const published = await observePublished(ESTATE, VIEWPORT, canonical.document.games, checkTown, hashes);
+// Only the deployed Play grid includes the extra games. Its hidden cards still
+// carry precise launch URLs, including grouped editions and saved Trekkers links.
+const additions = provenance.playAdditions;
+assert(Array.isArray(additions) && additions.length, 'Missing pinned Play additions');
+proveSurfaceControls(canonical.document.games, additions);
+const published = await observePublished(ESTATE, VIEWPORT, canonical.document.games, checkTown, hashes, additions);
 const count = canonical.document.games.length;
 // Ruling ug-4: both source Top Picks rails render from the featured flag, one card per featured game.
 const rail = canonical.document.games.filter(game => game.featured === true).length;

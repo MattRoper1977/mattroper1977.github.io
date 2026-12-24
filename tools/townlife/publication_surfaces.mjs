@@ -4,7 +4,6 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import http from 'node:http';
 import path from 'node:path';
-import { chromium } from 'playwright';
 
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
@@ -27,28 +26,35 @@ export async function sourceServer(root) {
   return { origin: 'http://127.0.0.1:' + server.address().port, close: () => server.close() };
 }
 
-function assertInventory(routes, games) {
+export function assertInventory(routes, games, additions = []) {
   const normal = route => decodeURIComponent(route);
   const actual = routes.map(normal).sort();
-  const expected = games.map(g => normal(g.href)).sort();
+  const expected = [...games.map(g => g.href), ...additions].map(normal).sort();
   assert(new Set(expected).size === expected.length && actual.length === expected.length
     && actual.every((route, i) => route === expected[i]),
-    'Play must render exactly one launch link per canonical game');
+    'Play must render exactly one launch link per canonical game and pinned addition');
 }
 
 function assertNoFetch(requests) {
   assert.equal(requests.length, 0, 'A static publication unexpectedly fetched a game manifest');
 }
 
-export function proveSurfaceControls(games) {
-  const routes = games.map(g => g.href);
-  assertInventory(routes, games);
-  assert.throws(() => assertInventory(routes.slice(1), games), /one launch link/);
-  assert.throws(() => assertInventory([routes[1], ...routes.slice(1)], games), /one launch link/);
+export function proveSurfaceControls(games, additions = []) {
+  const routes = [...games.map(g => g.href), ...additions];
+  const check = links => assertInventory(links, games, additions);
+  check(routes);
+  assert.throws(() => check(routes.slice(1)), /one launch link/);
+  assert.throws(() => check([routes[1], ...routes.slice(1)]), /one launch link/);
+  if (additions.length) {
+    assert.throws(() => check(routes.slice(0, -1)), /one launch link/);
+    assert.throws(() => check([...routes.slice(0, -1), routes[0]]), /one launch link/);
+    assert.throws(() => check([...routes, '/not-in-play/']), /one launch link/);
+  }
   assert.throws(() => assertNoFetch(['/games.json']), /unexpectedly fetched/);
 }
 
-export async function observePublished(map, viewport, games, checkTown, hashes) {
+export async function observePublished(map, viewport, games, checkTown, hashes, additions) {
+  const { chromium } = await import('playwright');
   const browser = await chromium.launch({ headless: true });
   try {
     const context = await browser.newContext({ viewport, hasTouch: true, serviceWorkers: 'block',
@@ -84,7 +90,7 @@ export async function observePublished(map, viewport, games, checkTown, hashes) 
       if (links.length !== 1) throw Error('Expected a single launch link per game card');
       return links[0].getAttribute('href');
     }));
-    assertInventory(links, games);
+    assertInventory(links, games, additions);
     await page.locator('#query').fill('Town Life');
     const launch = grid.locator('a[data-play][href="/townlife/"]');
     await launch.waitFor({ state: 'visible' });

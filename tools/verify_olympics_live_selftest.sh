@@ -56,6 +56,10 @@ cp "$GAMES_JSON" "$WORK/root/Games/games.json"
 cp "$GAMES_JSON" "$WORK/served/games.json"
 cp "$SITE/worldstage/index.html" "$WORK/served/worldstage.html"
 cp "$HERE/verify_olympics_live.mjs" "$WORK/run/"
+mkdir -p "$WORK/run/lib" "$WORK/domain-split/play"
+cp "$HERE/lib/play-edition-links.mjs" "$WORK/run/lib/"
+cp "$SITE/domain-split/play/additions.json" "$WORK/domain-split/play/"
+
 
 # THE VERIFIER'S DECLARED INPUTS TRAVEL WITH IT.
 # #127 stopped the verifier restating the NEW· holder and had it read that

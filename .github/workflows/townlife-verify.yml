@@ -274,6 +274,11 @@ jobs:
           python3 tools/render_audience_homepages.py --check | tee artifacts/townlife/audience-generator.log
           python3 tools/build_mbm_search_index.py --check | tee artifacts/townlife/search-index.log
 
+      - name: Prove the published game inventory and its negative controls
+        run: |
+          python3 tools/townlife/test_publication_bytes.py
+          node --test tools/townlife/publication_surfaces.test.mjs
+
       - name: Shelf and curation contracts
         run: |
           set -euo pipefail
