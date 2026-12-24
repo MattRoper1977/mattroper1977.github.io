@@ -669,6 +669,8 @@ COMPANION_PAGES = {
 
 # Revised Science prompts, tracker and worker. A partial transition must never pass.
 SCIENCE_UPDATES = {
+    # Frozen 24 Dec 2026 for the Spring Science update. Pin the three emitted classroom pages
+    # and their matching published worker independently of the admission file to prevent mixed releases.
     CLASS_ROOT + 'My_tools.html': 'f029b622375d80b726cb93c14cb591e7e2d07f0f28c901f2edcbf503a6331cc6',
     CLASS_ROOT + 'Award_tracker.html': '7b107a9b79a869285d85c9cb167ff53f7b27d61186f1e157fe9058298ff53696',
     CLASS_ROOT + 'Catch_up_Tracker.html': '3d553da4363fef1cd609c51e319707ac23ee3a424f2e4e055a0e06ffe3801aa4',
