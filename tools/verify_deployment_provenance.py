@@ -118,13 +118,10 @@ class Transport:
             "Accept": "application/vnd.github+json",
             "User-Agent": "mbm-deployment-provenance",
         })
-        # Use the workflow's read access for the two deployment lookups.
-        # Never forward the credential to a redirect or a public origin.
+        # Read the public Pages deployment only. Never forward a credential
+        # to another repository, a redirect or the public site.
         token = os.environ.get("GITHUB_TOKEN")
-        if token and url in {
-            f"https://api.github.com/repos/{DEFAULT_REPO}/pages/builds/latest",
-            f"https://api.github.com/repos/{DEFAULT_REPO}/deployments?environment=github-pages&per_page=1",
-        }:
+        if token and url == deployment_url(DEFAULT_REPO):
             request.add_unredirected_header("Authorization", "Bearer " + token)
         with urllib.request.urlopen(request, timeout=timeout) as response:
             if response.geturl() != url:
@@ -332,35 +329,28 @@ def witness_pair() -> tuple[str, str] | None:
     return None
 
 
+def deployment_url(repo: str) -> str:
+    return f"https://api.github.com/repos/{repo}/deployments?environment=github-pages&per_page=1"
+
+
 def deployed_sha(transport: Transport, repo: str) -> tuple[str | None, str]:
-    """What GitHub says is deployed, and where that answer came from.
+    """Read the Pages Actions deployment independently of the expected SHA.
 
-    Two sources are tried because access to them differs by token and by
-    environment. A source that errors is reported; it never silently becomes a
-    pass, and running out of sources is a failure, not an absence of opinion.
+    The old pages/builds/latest API still returns the last branch build from
+    September. It cannot attest an Actions deployment, even as a fallback.
+    The education receipt independently requires a successful deploy job.
     """
-    attempts = []
     try:
-        latest = transport.get_json(f"https://api.github.com/repos/{repo}/pages/builds/latest")
-        sha = (latest or {}).get("commit")
-        if re.fullmatch(r"[0-9a-f]{40}", sha or ""):
-            return sha, "pages/builds/latest"
-        attempts.append("pages/builds/latest returned no commit")
-    except Exception as error:  # noqa: BLE001 - the reason is reported, not swallowed
-        attempts.append(f"pages/builds/latest unavailable ({type(error).__name__})")
-
-    try:
-        deployments = transport.get_json(
-            f"https://api.github.com/repos/{repo}/deployments?environment=github-pages&per_page=1"
-        )
-        if (isinstance(deployments, list) and deployments
-                and re.fullmatch(r"[0-9a-f]{40}", deployments[0].get("sha") or "")):
-            return deployments[0]["sha"], "deployments?environment=github-pages"
-        attempts.append("deployments listed none")
-    except Exception as error:  # noqa: BLE001
-        attempts.append(f"deployments unavailable ({type(error).__name__})")
-
-    return None, "; ".join(attempts)
+        rows = transport.get_json(deployment_url(repo))
+    except Exception as error:
+        return None, f"deployments unavailable ({type(error).__name__})"
+    if not isinstance(rows, list) or len(rows) != 1 or not isinstance(rows[0], dict):
+        return None, "expected a single github-pages deployment"
+    row = rows[0]
+    sha = row.get("sha")
+    if row.get("environment") != "github-pages" or not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{40}", sha):
+        return None, "invalid github-pages deployment"
+    return sha, "deployments?environment=github-pages"
 
 
 def check_once(transport: Transport, expected: str, base_url: str, repo: str) -> list[tuple[str, str, str]]:
@@ -545,7 +535,7 @@ class FakeTransport(Transport):
     def get_json(self, url: str, timeout: float = 30.0):
         if "pages/builds/latest" in url:
             raise urllib.error.URLError("no pages access in the control")
-        return [{"sha": self.deployed}] if self.deployed else []
+        return [{"sha": self.deployed, "environment": "github-pages"}] if self.deployed else []
 
     def get_bytes(self, url: str, timeout: float = 30.0) -> tuple[int, bytes]:
         path = url.split("://", 1)[-1].split("/", 1)[-1]
