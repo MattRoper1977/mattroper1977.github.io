@@ -15,31 +15,62 @@ def publication_inputs(root=ROOT, builder_text=None, census_loader=None):
                              and any(isinstance(t, ast.Name) and t.id == 'CENSUS' for t in n.targets))
     census_path = next(n.value for n in ast.walk(census_assignment.value)
                        if isinstance(n, ast.Constant) and isinstance(n.value, str))
-    rows = (census_loader(census_path) if census_loader else json.loads((root / census_path).read_text()))['rows']
-    inputs = {'mattroper1977.github.io': {'files': set(), 'directories': set()},
-              'Lessons': {'files': set(), 'directories': set()}}
-    for row in rows:
-        source = row['source']
-        target = inputs['mattroper1977.github.io' if source['repository'] == 'Site' else 'Lessons']
+    def read(path):
+        return census_loader(path) if census_loader else json.loads((root / path).read_text())
+
+    rows = read(census_path)['rows']
+    inputs = {repo: {'files': set(), 'directories': set()} for repo in SOURCES.values()}
+    site = inputs['mattroper1977.github.io']
+    # Follow the actual builder in both checkouts. Old names are still copied
+    # as redirects. A change under a new game name must count as well.
+    loops = {}
+    for node in ast.walk(builder):
+        if not isinstance(node, ast.For):
+            continue
+        if isinstance(node.target, ast.Name) and node.target.id in {'directory', 'sibling', 'name'}:
+            if not isinstance(node.iter, (ast.List, ast.Tuple)):
+                raise ValueError('Play copied-input loop needs review')
+            loops[node.target.id] = ast.literal_eval(node.iter)
+        elif (isinstance(node.target, ast.Tuple) and ast.unparse(node.target) == '(name, source)'
+              and ast.unparse(node.iter) == 'root_assets.items()'):
+            assignments = [a for a in ast.walk(builder) if isinstance(a, ast.Assign)
+                           and any(isinstance(t, ast.Name) and t.id == 'root_assets' for t in a.targets)]
+            if len(assignments) != 1:
+                raise ValueError('Expected one Play root asset register')
+            call = assignments[0].value
+            if ast.unparse(call) != "json.loads((HERE / 'play/root-assets.json').read_text())":
+                raise ValueError('Play root asset register location changed')
+            register = 'domain-split/play/root-assets.json'
+            assets = read(register)
+            if not isinstance(assets, dict) or not assets:
+                raise ValueError('Missing Play root assets')
+            loops['name'] = list(assets.values())
+            site['files'].add(register)
+    if not {'directory', 'name'} <= loops.keys():
+        raise ValueError('Play copied-input loops changed; pin measurement needs review')
+    for values in loops.values():
+        if not values or any(not isinstance(v, str) or not v or Path(v).is_absolute()
+                             or '..' in Path(v).parts for v in values):
+            raise ValueError('Invalid Play input path')
+    site['directories'].update(v + '/' for v in loops['directory'])
+    site['files'].update(loops['name'])
+    sources = [row['source'] for row in rows]
+    if any(isinstance(n, ast.Call) and ast.unparse(n.func) == 'project_game_routes' for n in ast.walk(builder)):
+        register = 'domain-split/play/route-renames.json'
+        site['files'].add(register)
+        for move in read(register)['renames']:
+            if not any(s['repository'] == move['repository'] and s['path'] == move['old'] for s in sources):
+                raise ValueError('Play rename missing from census')
+            sources.append({'repository': move['repository'], 'path': move['new']})
+    for source in sources:
+        target = {'Site': site, 'Lessons': inputs['Lessons']}[source['repository']]
         path = Path(source['path'])
         target['files'].add(path.as_posix())
-        target['directories'].add((path.parent if source['repository'] == 'Site' else path.parent / 'vendor').as_posix() + '/')
-    # These two literal loops are the builder's copied shared assets. Read the
-    # call site, not a separate hand-maintained URL or dependency table.
-    found = set()
-    for node in ast.walk(builder):
-        if not isinstance(node, ast.For) or not isinstance(node.target, ast.Name):
-            continue
-        if node.target.id not in {'directory', 'name'} or not isinstance(node.iter, ast.List):
-            continue
-        values = [n.value for n in node.iter.elts if isinstance(n, ast.Constant) and isinstance(n.value, str)]
-        if len(values) != len(node.iter.elts):
-            raise ValueError('Play copied-input loop is no longer a literal list')
-        found.add(node.target.id)
-        field = 'directories' if node.target.id == 'directory' else 'files'
-        inputs['mattroper1977.github.io'][field].update(v + '/' if field == 'directories' else v for v in values)
-    if found != {'directory', 'name'}:
-        raise ValueError('Play copied-input loops changed; pin measurement needs review')
+        if source['repository'] == 'Site':
+            target['directories'].add(path.parent.as_posix() + '/')
+        else:
+            for sibling in loops.get('sibling', ['vendor']):
+                target['directories'].add((path.parent / sibling).as_posix() + '/')
     return inputs
 
 

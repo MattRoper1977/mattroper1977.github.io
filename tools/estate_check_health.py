@@ -29,7 +29,7 @@ Usage:
 HC3 §3.4: report game-touching commits behind each Play pin and the oldest
 unreleased game change. Pin staleness itself never fails this workflow.
 """
-import json, os, sys, urllib.request, datetime
+import json, os, sys, urllib.request, urllib.error, datetime
 
 REPOS = ['mattroper1977.github.io', 'Lessons', 'Games', 'Matt-s-Apps-', 'Games-']
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -43,6 +43,51 @@ def api(path):
         req.add_header('Authorization', 'Bearer ' + tok)
     with urllib.request.urlopen(req) as r:
         return json.load(r)
+
+def workflows(repo, read=api):
+    """Read every page, including workflows listed after retired entries."""
+    result = []
+    seen = set()
+    while True:
+        page = len(result) // 100 + 1
+        data = read(f'/repos/MattRoper1977/{repo}/actions/workflows?per_page=100&page={page}')
+        batch = data['workflows']
+        for item in batch:
+            if item['id'] in seen:
+                raise ValueError('Duplicate workflow across pages')
+            seen.add(item['id'])
+        result.extend(batch)
+        if len(result) == data['total_count']:
+            return result
+        if len(batch) != 100 or len(result) > data['total_count']:
+            raise ValueError('Incomplete workflow registry')
+
+
+def workflow_files(repo, read=api):
+    """A missing directory is evidence only if the full main tree confirms it."""
+    root = f'/repos/MattRoper1977/{repo}'
+    try:
+        listing = read(root + '/contents/.github/workflows?ref=main')
+    except urllib.error.HTTPError as error:
+        if error.code != 404:
+            raise
+        tree = read(root + '/git/trees/main?recursive=1')
+        if not isinstance(tree, dict):
+            raise ValueError('Unreadable main tree')
+        entries = tree.get('tree')
+        if (tree.get('truncated') is not False or not tree.get('sha')
+                or not isinstance(entries, list) or not entries
+                or not all(isinstance(e.get('path'), str) and e['path'] for e in entries)):
+            raise ValueError('Incomplete main tree cannot prove absence of workflows')
+        if any(e['path'] == '.github/workflows' or e['path'].startswith('.github/workflows/')
+               for e in entries):
+            raise ValueError('Workflow directory exists but could not be listed')
+        print(f"  {repo}: complete main tree {tree['sha']} confirms no workflow directory")
+        return set()
+    if not isinstance(listing, list) or not listing or len(listing) >= 1000:
+        raise ValueError('Incomplete workflow directory listing')
+    return {e['name'] for e in listing if e['type'] == 'file'}
+
 
 def age(ts, now):
     if not ts:
@@ -181,6 +226,30 @@ def self_test():
           ', '.join(r['source'] for r in stale_pins) or '(none)')
     check(classify_pins(pins[:2], 2) == [], 'and with no such pin the pin verdict is CLEAR')
     check(not gate_failure([], [], [], None), 'stale pins alone cannot fail the workflow')
+    def read_tree(tree, status=404):
+        def read(path):
+            if path.endswith('/git/trees/main?recursive=1'):
+                return tree
+            raise urllib.error.HTTPError(path, status, 'fixture', {}, None)
+        return read
+
+    complete = dict(sha='a' * 40, truncated=False, tree=[{'path': 'README.md'}])
+    check(workflow_files('X', read_tree(complete)) == set(), 'verified tree without workflows')
+    check(workflow_files('X', lambda path: [{'name': 'live.yml', 'type': 'file'}]) == {'live.yml'},
+          'a live workflow remains in the census')
+    for tag, reader in [
+        ('access denied', read_tree(complete, 403)),
+        ('tree also unreadable', read_tree(None)),
+        ('truncated tree', read_tree(dict(complete, truncated=True))),
+        ('empty response', read_tree(dict(complete, tree=[]))),
+        ('contradictory tree', read_tree(dict(complete, tree=[{'path': '.github/workflows/live.yml'}]))),
+    ]:
+        try:
+            workflow_files('X', reader)
+        except (ValueError, urllib.error.HTTPError):
+            check(gate_failure([], [], [('X', tag)], None), tag + ' invalidates measurement')
+        else:
+            check(False, tag + ' was accepted')
     check(gate_failure([rows[1]], [], [], None), 'a genuine workflow failure still fails')
     print(f'\n  self-test {"passed" if ok else "FAILED"}')
     return 0 if ok else 1
@@ -227,7 +296,7 @@ def main():
     unreadable = []
     for repo in REPOS:
         try:
-            wfs = api(f'/repos/MattRoper1977/{repo}/actions/workflows?per_page=100')['workflows']
+            wfs = workflows(repo)
         except Exception as e:
             unreadable.append((repo, str(e)))
             continue
@@ -238,12 +307,12 @@ def main():
         # months ago. Without this the first run of this tool said "60 red",
         # 59 of which could never run again.
         try:
-            listing = api(f'/repos/MattRoper1977/{repo}/contents/.github/workflows')
-            live_files = {e['name'] for e in listing if e['type'] == 'file'}
-        except Exception:
-            live_files = None          # cannot tell - report everything rather than hide
+            live_files = workflow_files(repo)
+        except Exception as error:
+            unreadable.append((repo + '/.github/workflows', str(error)))
+            continue
         for w in wfs:
-            if live_files is not None and os.path.basename(w['path']) not in live_files:
+            if os.path.basename(w['path']) not in live_files:
                 orphans += 1
                 continue
             try:
@@ -251,8 +320,9 @@ def main():
                 # estate. HC5 D4: the 2026-09-07 re-run counted a PR-branch red
                 # (maker-splash-canon-verify on #216) as an estate red.
                 runs = api(f"/repos/MattRoper1977/{repo}/actions/workflows/{w['id']}/runs?per_page=20&branch=main")['workflow_runs']
-            except Exception:
-                runs = []
+            except Exception as error:
+                unreadable.append((repo + '/' + w['path'], str(error)))
+                continue
             # A registry entry whose workflow has been deleted keeps reporting
             # `active` for ever. It cannot run, so it is not a check.
             if not runs and w['state'] != 'active':
@@ -286,7 +356,8 @@ def main():
     ran = exist - len(never)
     green = sum(1 for r in rows if r['conclusion'] == 'success')
     print('ESTATE CHECK HEALTH')
-    print(f'  repos      {len(REPOS) - len(unreadable)} read of {len(REPOS)}')
+    failed_repos = {name.split('/')[0] for name, _ in unreadable}
+    print(f'  repos      {len(REPOS) - len(failed_repos)} read of {len(REPOS)}')
     print(f'  checks     {exist} live · {ran} have ever completed a run · {green} green'
           + (f' · {len(running)} in flight right now' if running else ''))
     if never:
@@ -333,7 +404,7 @@ def main():
         print('    A monitor that fails on its own red has no path back to green: the failed run')
         print('    becomes the evidence for the next failure. Every OTHER check decides the verdict.')
     if unreadable:
-        print(f'\n  MEASUREMENT INVALID — {len(unreadable)} of {len(REPOS)} repos could not be read:')
+        print(f'\n  MEASUREMENT INVALID — {len(failed_repos)} of {len(REPOS)} repos could not be read:')
         for repo, err in unreadable:
             print(f'    {repo}: {err}')
         print('    A repo this run could not read is not a repo with nothing wrong. In Actions,')
@@ -364,7 +435,7 @@ def main():
                        'pinMeasurementError': pin_error,
                        'gateFailed': gate_failure(red, stale, unreadable, pin_error)}, handle, indent=2)
     if gate and unreadable:
-        print(f'\nESTATE CHECK HEALTH: MEASUREMENT INVALID — {len(unreadable)} repo(s) unread')
+        print(f'\nESTATE CHECK HEALTH: MEASUREMENT INVALID — {len(failed_repos)} repo(s) unread')
         return 1
     if gate and pin_error:
         print('\nESTATE CHECK HEALTH: MEASUREMENT INVALID — the Play pins could not be read')
