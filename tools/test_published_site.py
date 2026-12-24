@@ -204,11 +204,11 @@ class DeploymentLookupControls(unittest.TestCase):
         import os
         import verify_deployment_provenance as p
         api = 'https://api.github.com/repos/' + p.DEFAULT_REPO
-        urls = (api + '/pages/builds/latest', api + '/deployments?environment=github-pages&per_page=1')
+        urls = (api + '/deployments?environment=github-pages&per_page=1',)
         with patch.dict(os.environ, {'GITHUB_TOKEN': 'fixture'}), patch('urllib.request.urlopen') as opened:
             response = opened.return_value.__enter__.return_value
             response.read.return_value = b'[]'
-            for url in (*urls, api + '/other', 'https://example.invalid/'):
+            for url in (*urls, api + '/pages/builds/latest', api + '/other', 'https://example.invalid/'):
                 response.geturl.return_value = url
                 p.Transport().get_json(url)
                 req = opened.call_args.args[0]
@@ -217,6 +217,24 @@ class DeploymentLookupControls(unittest.TestCase):
             response.geturl.return_value = 'https://example.invalid/'
             with self.assertRaises(ValueError):
                 p.Transport().get_json(urls[0])
+
+    def test_actions_deployment_wins_over_stale_branch_build(self):
+        import verify_deployment_provenance as p
+        current = 'a' * 40
+        url = 'https://api.github.com/repos/' + p.DEFAULT_REPO + '/deployments?environment=github-pages&per_page=1'
+        valid = {'sha': current, 'environment': 'github-pages'}
+        for response, wanted in [([valid], current), ([], None), ([{}], None),
+                                 ([dict(valid, environment='preview')], None),
+                                 ([dict(valid, sha='bad')], None), ([valid, valid], None),
+                                 (None, None), ({'commit': current}, None)]:
+            def read(endpoint):
+                return response if endpoint == url else {'commit': 'b' * 40}
+            with self.subTest(response=response), patch.object(p.Transport, 'get_json', side_effect=read) as reader:
+                self.assertEqual(p.deployed_sha(p.Transport(), p.DEFAULT_REPO)[0], wanted)
+                reader.assert_called_once_with(url)
+        with patch.object(p.Transport, 'get_json', side_effect=OSError('unavailable')) as reader:
+            self.assertIsNone(p.deployed_sha(p.Transport(), p.DEFAULT_REPO)[0])
+            reader.assert_called_once_with(url)
 
     def test_missing_or_invalid_api_answer_cannot_prove_a_negative(self):
         import verify_deployment_provenance as p
