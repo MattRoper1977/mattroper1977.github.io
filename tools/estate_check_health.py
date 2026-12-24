@@ -29,7 +29,7 @@ Usage:
 HC3 §3.4: report game-touching commits behind each Play pin and the oldest
 unreleased game change. Pin staleness itself never fails this workflow.
 """
-import json, os, sys, urllib.request, datetime
+import json, os, sys, urllib.request, urllib.error, datetime
 
 REPOS = ['mattroper1977.github.io', 'Lessons', 'Games', 'Matt-s-Apps-', 'Games-']
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -61,6 +61,32 @@ def workflows(repo, read=api):
             return result
         if len(batch) != 100 or len(result) > data['total_count']:
             raise ValueError('Incomplete workflow registry')
+
+
+def workflow_files(repo, read=api):
+    """A missing directory is evidence only if the full main tree confirms it."""
+    root = f'/repos/MattRoper1977/{repo}'
+    try:
+        listing = read(root + '/contents/.github/workflows?ref=main')
+    except urllib.error.HTTPError as error:
+        if error.code != 404:
+            raise
+        tree = read(root + '/git/trees/main?recursive=1')
+        if not isinstance(tree, dict):
+            raise ValueError('Unreadable main tree')
+        entries = tree.get('tree')
+        if (tree.get('truncated') is not False or not tree.get('sha')
+                or not isinstance(entries, list) or not entries
+                or not all(isinstance(e.get('path'), str) and e['path'] for e in entries)):
+            raise ValueError('Incomplete main tree cannot prove absence of workflows')
+        if any(e['path'] == '.github/workflows' or e['path'].startswith('.github/workflows/')
+               for e in entries):
+            raise ValueError('Workflow directory exists but could not be listed')
+        print(f"  {repo}: complete main tree {tree['sha']} confirms no workflow directory")
+        return set()
+    if not isinstance(listing, list) or not listing or len(listing) >= 1000:
+        raise ValueError('Incomplete workflow directory listing')
+    return {e['name'] for e in listing if e['type'] == 'file'}
 
 
 def age(ts, now):
@@ -200,6 +226,30 @@ def self_test():
           ', '.join(r['source'] for r in stale_pins) or '(none)')
     check(classify_pins(pins[:2], 2) == [], 'and with no such pin the pin verdict is CLEAR')
     check(not gate_failure([], [], [], None), 'stale pins alone cannot fail the workflow')
+    def read_tree(tree, status=404):
+        def read(path):
+            if path.endswith('/git/trees/main?recursive=1'):
+                return tree
+            raise urllib.error.HTTPError(path, status, 'fixture', {}, None)
+        return read
+
+    complete = dict(sha='a' * 40, truncated=False, tree=[{'path': 'README.md'}])
+    check(workflow_files('X', read_tree(complete)) == set(), 'verified tree without workflows')
+    check(workflow_files('X', lambda path: [{'name': 'live.yml', 'type': 'file'}]) == {'live.yml'},
+          'a live workflow remains in the census')
+    for tag, reader in [
+        ('access denied', read_tree(complete, 403)),
+        ('tree also unreadable', read_tree(None)),
+        ('truncated tree', read_tree(dict(complete, truncated=True))),
+        ('empty response', read_tree(dict(complete, tree=[]))),
+        ('contradictory tree', read_tree(dict(complete, tree=[{'path': '.github/workflows/live.yml'}]))),
+    ]:
+        try:
+            workflow_files('X', reader)
+        except (ValueError, urllib.error.HTTPError):
+            check(gate_failure([], [], [('X', tag)], None), tag + ' invalidates measurement')
+        else:
+            check(False, tag + ' was accepted')
     check(gate_failure([rows[1]], [], [], None), 'a genuine workflow failure still fails')
     print(f'\n  self-test {"passed" if ok else "FAILED"}')
     return 0 if ok else 1
@@ -257,8 +307,7 @@ def main():
         # months ago. Without this the first run of this tool said "60 red",
         # 59 of which could never run again.
         try:
-            listing = api(f'/repos/MattRoper1977/{repo}/contents/.github/workflows')
-            live_files = {e['name'] for e in listing if e['type'] == 'file'}
+            live_files = workflow_files(repo)
         except Exception as error:
             unreadable.append((repo + '/.github/workflows', str(error)))
             continue
