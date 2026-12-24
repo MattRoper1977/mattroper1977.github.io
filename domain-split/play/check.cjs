@@ -298,6 +298,8 @@ for(const width of [320,390,768,1280,1440]){
   await targets(page,'header');await page.locator('#search-jump').click();assert(await isFocused(page.locator('#query')),'Find moves focus to the search field');
   // The A-Z grid: every catalogue game once; twelve shown until Show all; nothing hidden from the DOM.
   const collapsed=Math.min(served.collapsed,expectedCards);assert.equal(await visible(page).count(),collapsed,'the grid opens collapsed');
+  assert.equal(await page.locator('#all-games-title').innerText(),'All games','heading does not repeat an ungrouped count');
+  assert.equal(await page.locator('#result-count').innerText(),shelfGames.length+' games');
   const expand=page.locator('#expand-btn');assert.equal(await expand.innerText(),'Show all '+shelfGames.length);assert.equal(await expand.getAttribute('aria-expanded'),'false');
   await expand.click();assert.equal(await visible(page).count(),shelfGames.length,'Show all shows every lead card');assert.equal(await expand.getAttribute('aria-expanded'),'true');assert.equal(await expand.innerText(),'Show fewer');
   assert.deepEqual((await visible(page).evaluateAll(nodes=>nodes.map(n=>n.dataset.card))).sort(),shelfGames.map(g=>g.id).sort(),'all and only the expected lead cards');
@@ -434,6 +436,11 @@ for(const width of [320,390,768,1280,1440]){
   return {mark:markBox,link:linkBox,focusRing,contrast,reducedMotion:true};});
  // Chips and the Filters drawer -> live search and the eight mood buttons.
  await test(width+'-search-moods-empty-reset',async()=>{await page.goto(base+'?q=Emberwild');await ready(page);assert.equal(await page.locator('#query').inputValue(),'Emberwild');assert.equal(await visible(page).count(),1);assert.match(await visible(page).innerText(),/Emberwild/);assert.equal(await page.locator('#result-count').innerText(),'1 of '+listedGames.length+' games');assert(await page.locator('#expand-wrap').isHidden(),'Show all hides while searching');
+  for (const term of ["Today's Five",'Todays Five','Today’s Five']) {
+    await page.locator('#query').fill(term);
+    assert.deepEqual(await visible(page).evaluateAll(ns=>ns.map(n=>n.dataset.card)),['game-todaysfive'],term);
+    assert.equal(await page.locator('#all-games-title').innerText(),'All editions');
+  }
   await page.locator('#query').fill('qzx nonexistent');assert.equal(await visible(page).count(),0);assert(await page.locator('#empty-state').isVisible());assert.equal(await page.locator('#result-count').innerText(),'0 of '+listedGames.length+' games');await page.locator('#empty-reset').click();assert.equal(await visible(page).count(),Math.min(served.collapsed,expectedCards));assert.equal(await page.locator('#result-count').innerText(),shelfGames.length+' games');assert(await isFocused(page.locator('#all-games-title')),'Clear search moves focus to the results');assert.equal(new URL(await addr(page)).searchParams.get('q'),null,'search cleared from the address');
   assert.equal(await page.locator('main input[type=search]').count(),1,'one search field on the page');assert.equal(await page.locator('main select').count(),0,'no stacked selects on the page');
   await page.locator('#query').fill('Emberwild');assert.equal(new URL(await addr(page)).searchParams.get('q'),'Emberwild','search kept in ?q=');assert(await page.locator('#query-clear').isVisible());await page.locator('#query-clear').click();assert.equal(await page.locator('#query').inputValue(),'');assert(await isFocused(page.locator('#query')));

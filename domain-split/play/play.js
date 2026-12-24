@@ -334,7 +334,7 @@
   for (const [word, list] of Object.entries(data.synonyms || {})) synonyms[fold(word)] = list.map(fold).filter(Boolean);
   const blobs = new Map(catalogue.map(g => {
     const x = d(g), m1 = moods.get(x.primary), m2 = x.secondary ? moods.get(x.secondary) : null;
-    return [g.id, ' ' + fold([title(g), g.title, g.series || '', x.hook, x.primary, x.secondary || '', m1 ? m1.label : '', m2 ? m2.label : '', x.words, x.twoPlayer ? '2p 2 player two player mates versus' : '', x.wholeClass ? 'class team quiz' : ''].join(' '))];
+    return [g.id, ' ' + fold([title(g), title(g).replace(/['’]/g, ''), g.title, g.series || '', x.hook, x.primary, x.secondary || '', m1 ? m1.label : '', m2 ? m2.label : '', x.words, x.twoPlayer ? '2p 2 player two player mates versus' : '', x.wholeClass ? 'class team quiz' : ''].join(' '))];
   }));
   function matches(g, raw) {
     const q = fold(raw); if (!q) return true;
@@ -401,6 +401,8 @@
       card.hidden = !ok || (!searching && !expanded && listed > data.collapsed);
       if (!card.hidden) shown++;
     }
+    // A search or filter expands the editions. Announce only the one count below.
+    $('all-games-title').textContent = searching ? 'All editions' : 'All games';
     const total = catalogue.length + Number(filter==='saved' && favourites.includes(retired));
     status.textContent = searching ? listed + ' of ' + total + ' games' : shelfCount + ' games';
     $('query-clear').hidden = !q && filter === 'all';
