@@ -117,3 +117,37 @@ except ValueError as error:
 else:
     raise AssertionError('Truncated history passed')
 print('Docs-only, rename/delete, change age, stale report-only and pagination controls PASS')
+
+# A topic branch caught up with the published main. Its first-parent diff
+# includes the published game and builder, even though neither moved again.
+def sync_api(path):
+    if '/compare/old...sync?' in path:
+        return delta
+    response = api(path)
+    if '/compare/old...head?' in path and '/mattroper1977.github.io/' in path:
+        response['commits'][-1]['parents'] = [{'sha': 'doc'}, {'sha': 'old'}]
+    return response
+
+
+asset = 'domain-split/play/site.webmanifest'
+payloads['sync'] = [{'filename': asset}, {'filename': 'domain-split/build_publications.py'}]
+delta = {'status': 'ahead', 'merge_base_commit': {'sha': 'old'}, 'files': payloads['doc']}
+synced = rows(sync_api, NOW, inputs)[0]
+assert synced['all_commits_behind'] == 2
+assert synced['game_commits_behind'] == 0 and not synced['publication_commits']
+for change in [{'filename': asset, 'status': 'modified'}, {'filename': asset, 'status': 'removed'},
+               {'filename': 'new-path.txt', 'previous_filename': asset, 'status': 'renamed'}]:
+    delta['files'] = [change]
+    fixed = rows(sync_api, NOW, inputs)[0]
+    assert fixed['game_commits_behind'] == 1 and fixed['game_commits'][0]['paths'] == [asset]
+    assert fixed['publication_commits'][0]['paths'] == [asset]
+delta['files'] = [{'filename': f'doc/{i}'} for i in range(300)]
+assert rows(sync_api, NOW, inputs)[0]['game_commits_behind'] == 1
+delta['merge_base_commit'] = {'sha': 'unexpected'}
+try:
+    rows(sync_api, NOW, inputs)
+except ValueError as error:
+    assert 'merge base' in str(error)
+else:
+    raise AssertionError('Unverified merge parent passed')
+print('Published merge, real edits, deletions, renames, file limit and wrong-base controls PASS')
