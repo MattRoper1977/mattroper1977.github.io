@@ -59,6 +59,8 @@ import argparse
 import ast
 import hashlib
 import json
+import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -116,7 +118,17 @@ class Transport:
             "Accept": "application/vnd.github+json",
             "User-Agent": "mbm-deployment-provenance",
         })
+        # Use the workflow's read access for the two deployment lookups.
+        # Never forward the credential to a redirect or a public origin.
+        token = os.environ.get("GITHUB_TOKEN")
+        if token and url in {
+            f"https://api.github.com/repos/{DEFAULT_REPO}/pages/builds/latest",
+            f"https://api.github.com/repos/{DEFAULT_REPO}/deployments?environment=github-pages&per_page=1",
+        }:
+            request.add_unredirected_header("Authorization", "Bearer " + token)
         with urllib.request.urlopen(request, timeout=timeout) as response:
+            if response.geturl() != url:
+                raise ValueError("Deployment lookup changed destination")
             return json.loads(response.read().decode("utf-8"))
 
     def get_bytes(self, url: str, timeout: float = 30.0) -> tuple[int, bytes]:
@@ -331,7 +343,7 @@ def deployed_sha(transport: Transport, repo: str) -> tuple[str | None, str]:
     try:
         latest = transport.get_json(f"https://api.github.com/repos/{repo}/pages/builds/latest")
         sha = (latest or {}).get("commit")
-        if sha:
+        if re.fullmatch(r"[0-9a-f]{40}", sha or ""):
             return sha, "pages/builds/latest"
         attempts.append("pages/builds/latest returned no commit")
     except Exception as error:  # noqa: BLE001 - the reason is reported, not swallowed
@@ -341,7 +353,8 @@ def deployed_sha(transport: Transport, repo: str) -> tuple[str | None, str]:
         deployments = transport.get_json(
             f"https://api.github.com/repos/{repo}/deployments?environment=github-pages&per_page=1"
         )
-        if isinstance(deployments, list) and deployments:
+        if (isinstance(deployments, list) and deployments
+                and re.fullmatch(r"[0-9a-f]{40}", deployments[0].get("sha") or "")):
             return deployments[0]["sha"], "deployments?environment=github-pages"
         attempts.append("deployments listed none")
     except Exception as error:  # noqa: BLE001
@@ -829,7 +842,7 @@ def main() -> int:
                   f"so it cannot serve as a negative control. Pass a commit that is not deployed.",
                   file=sys.stderr)
             return 1
-        if "expected" not in detail and "no source" not in detail:
+        if state != FAIL or not detail.startswith("deployed is ") or f", expected {expected[:7]} (via " not in detail:
             print(f"[FAIL] Layer 2 went red, but not because of the SHA - "
                   f"it did not reach the gate it tests ({detail})", file=sys.stderr)
             return 1

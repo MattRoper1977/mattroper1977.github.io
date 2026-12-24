@@ -358,27 +358,38 @@ jobs:
           {
             const c = await br.newContext(); const p = await c.newPage();
             // HC3 §1.1. The education homepage and pupil page carry no games by
-            // ruling; the games home is the play origin's home, and the pupil
-            // page reaches the games through a labelled link to that origin.
+            // design. The education home footer carries the labelled Play link.
+            // The pupil footer offers lessons, resources and privacy only.
             await p.goto(B+'/main/', {waitUntil:'networkidle', timeout:60000});
             const rel = await p.evaluate(()=>({
               nm: !!document.querySelector('a[href="/neonmeridian/"]'), rv: !!document.querySelector('a[href="/rallyvector3d/"]'),
               boxes: [...document.querySelectorAll('[data-release]')].map(e=>e.getAttribute('data-release')) }));
             t('games home carries both driving games', rel.nm && rel.rv, JSON.stringify(rel));
-            await p.goto(EDU+'/for/pupils/', {waitUntil:'networkidle', timeout:60000});
+            const eduHome = await p.goto(EDU+'/main/', {waitUntil:'networkidle', timeout:60000});
+            const play = await p.evaluate(() => [...document.querySelectorAll('a[href]')]
+              .filter(a => /(^|\.)madebymatt-play\.uk$/.test(a.hostname))
+              .map(a => ({href:a.href, footer:!!a.closest('footer'), label:a.innerText.trim(),
+                visible:a.getBoundingClientRect().width > 0 && a.getBoundingClientRect().height > 0})));
+            t('education home has one visible, labelled Play link in the footer',
+              eduHome?.status() === 200 && play.length === 1 && play[0].footer && play[0].visible &&
+              /Made by Matt Play/.test(play[0].label) && play[0].href === 'https://www.madebymatt-play.uk/',
+              JSON.stringify(play));
+            const response = await p.goto(EDU+'/for/pupils/', {waitUntil:'networkidle', timeout:60000});
             await p.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; }));
             await p.waitForTimeout(400);
             const pupil = await p.evaluate(() => {
-              const laid = (a) => { const r = a.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+              const laid = a => { const r = a.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
               const anchors = [...document.querySelectorAll('a[href]')];
-              const host = (u) => { try { return new URL(u, location.href).hostname; } catch (_) { return ''; } };
               return {
-                playLinks: anchors.filter(a => /madebymatt-play\.uk$/.test(host(a.href)) && laid(a)).length,
-                gameRoutes: anchors.filter(a => ['/neonmeridian/','/rallyvector3d/'].includes(a.getAttribute('href'))).length,
+                playLinks: anchors.filter(a => /(^|\.)madebymatt-play\.uk$/.test(a.hostname)).length,
+                gameRoutes: anchors.filter(a => /^\/(games|neonmeridian|rallyvector3d)(\/|$)/i.test(a.pathname)).length,
+                learning: ['/Lessons/', '/resources/', '/privacy/'].every(path =>
+                  anchors.some(a => a.closest('footer') && a.origin === location.origin && a.pathname === path && laid(a))),
               };
             });
-            t('pupil page links to the games origin and lists no game route itself',
-              pupil.playLinks >= 1 && pupil.gameRoutes === 0, JSON.stringify(pupil));
+            t('pupil page has its learning footer and no Play links or driving routes',
+              response?.status() === 200 && pupil.learning && pupil.playLinks === 0 && pupil.gameRoutes === 0,
+              JSON.stringify(pupil));
             await c.close();
           }
 

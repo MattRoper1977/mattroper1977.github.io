@@ -347,8 +347,8 @@ jobs:
     # skipped job is the worst way to lose it: it renders grey, reads as "not
     # applicable", and badges often score it as success.
     #
-    # It waits for the deployment itself (72 attempts, below), so the ordering
-    # bought nothing its own readiness loop does not already provide.
+    # Wait on the matching Site release before starting the short, bounded
+    # artifact retrieval. A build typically takes longer than retrieval allows.
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     steps:
@@ -357,6 +357,33 @@ jobs:
         run: |
           python3 -m pip install --disable-pip-version-check playwright==1.54.0
           python3 -m playwright install --with-deps chromium
+
+      - name: Wait for the main publication of this exact source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          deadline=$((SECONDS + 1800))
+          while (( SECONDS < deadline )); do
+            row=$(gh run list --workflow education-publication.yml --branch main \
+              --commit "$GITHUB_SHA" --event push --limit 1 \
+              --json databaseId,headSha,status,conclusion \
+              --jq '.[0] | select(. != null) | [.databaseId,.headSha,.status,.conclusion] | @tsv')
+            if [[ -n "$row" ]]; then
+              read -r run sha state result <<< "$row"
+              [[ "$sha" == "$GITHUB_SHA" && "$run" =~ ^[0-9]+$ ]] || exit 1
+              if [[ "$state" == completed ]]; then
+                echo "Publication $run for $sha completed with $result"
+                [[ "$result" == success ]] || exit 1
+                echo "Publication $run for $sha" > production-deployment.txt
+                exit 0
+              fi
+            fi
+            sleep 30
+          done
+          echo "::error::No completed main publication for $GITHUB_SHA within 30 minutes"
+          exit 1
 
       - name: Wait for and byte-compare the exact deployed publication pages
         env:
