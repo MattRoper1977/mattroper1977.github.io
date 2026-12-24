@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: MattRoper1977/Lessons
-          # Same isolated handoff fixture as domain-split-verify. Includes the
+          # Pinned 2026-12-24 to the domain-split-verify fixture. Includes the
           # Block_Builder rename and the original reviewed Glitch receiver.
           ref: 357d841fbb3e7da9fb6bde1eab2e18e0650637b4
           path: .sources/Receiver-Lessons
@@ -145,7 +145,9 @@ jobs:
           revision=$(git -C .sources/Live-Site rev-parse HEAD)
           [[ "$revision" == "$GITHUB_SHA" ]]
           deadline=$((SECONDS + 2100))
-          until gh run list --workflow education-publication.yml --branch main --commit "$revision" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty' | grep -Eq '^[0-9]+$'; do
+          while true; do
+            run=$(gh run list --workflow education-publication.yml --branch main --commit "$revision" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+            if [[ "$run" =~ ^[0-9]+$ ]]; then break; fi
             if (( SECONDS >= deadline )); then
               echo "::error::No successful Site publication for $revision"
               exit 1
