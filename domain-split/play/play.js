@@ -385,7 +385,7 @@
   /* ---- Pick for me: respects the mood and the device; no repeat of the last six ---- */
   let pickHistory = [], pickOpener = null;
   function pickPool() {
-    return catalogue.filter(g => { const x = d(g); if (coarse() && x.keysOnly) return false; if (activeMood !== 'mates' && x.wholeClass) return false; return activeMood === 'all' || x.primary === activeMood || x.secondary === activeMood; });
+    return catalogue.filter(g => { if (!choices.get(filter).keep(g) || !matches(g, query.value)) return false; const x = d(g); if (coarse() && x.keysOnly) return false; if (activeMood !== 'mates' && x.wholeClass) return false; return activeMood === 'all' || x.primary === activeMood || x.secondary === activeMood; });
   }
   function choose() {
     const pool = pickPool(); if (!pool.length) return null;
@@ -394,11 +394,11 @@
   }
   function paintPick(g) {
     const x = d(g), m = moods.get(x.primary);
-    $('pick-context').textContent = activeMood === 'all' ? 'From all ready games' : 'From ' + moods.get(activeMood).label;
+    $('pick-context').textContent = [activeMood === 'all' ? 'From all ready games' : 'From ' + moods.get(activeMood).label, filter === 'all' ? '' : choices.get(filter).label, query.value.trim()].filter(Boolean).join(' · ');
     paint($('pick-card'), '<div class="card pick-media" data-mood="' + esc(x.primary) + '"><span class="card-media thumb"><img src="' + esc(x.picture) + '" alt="" width="640" height="360"><span class="thumb-title" aria-hidden="true">' + esc(title(g)) + '</span><span class="mood-chip" aria-hidden="true">' + icon(m.id) + '<span>' + esc(m.label) + '</span></span></span></div><div class="pick-card-copy"><h3 class="pick-card-title" id="pick-card-title">' + esc(title(g)) + '</h3><p class="pick-card-hook">' + esc(x.hook) + '</p></div>');
     const play = $('pick-play'); play.href = g.route; play.dataset.play = g.id; play.setAttribute('aria-label', 'Play ' + title(g)); $('pick-dialog').dataset.picked = g.id;
   }
-  function openPick(trigger) { const g = choose(); if (!g) return; pickOpener = trigger; paintPick(g); if (!$('pick-dialog').open) $('pick-dialog').showModal(); $('pick-play').focus(); }
+  function openPick(trigger) { const g = choose(); if (!g) { status.textContent = 'No picks fit those filters on this device. Try All games.'; query.focus(); return; } pickOpener = trigger; paintPick(g); if (!$('pick-dialog').open) $('pick-dialog').showModal(); $('pick-play').focus(); }
   function closePick() { if ($('pick-dialog').open) $('pick-dialog').close(); if (pickOpener && pickOpener.isConnected) pickOpener.focus(); }
 
   /* ---- How to play guides: every game, each opening its game sheet ---- */

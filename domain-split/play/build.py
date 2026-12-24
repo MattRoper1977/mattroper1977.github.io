@@ -368,6 +368,9 @@ def refresh(output, review=False, source_revisions=None):
                            inputs=list(m.get('controls', [])), facets=list(m.get('classroom_facets', [])),
                            sessionBand=band if band in band_labels and band != 'unstated' else '')
                 row['sessionBandLabel'] = band_labels.get(row['sessionBand'], '') if row['sessionBand'] else ''
+            # Show fresh updates only, retaining the historical date in evidence.
+            if row.get('updated') and (date.today() - date.fromisoformat(row['updated']['date'])).days > 30:
+                row['updated'] = None
             actual_hash = hashlib.sha256(payload.read_bytes()).hexdigest()
             # Independent publishers intentionally use different approved game
             # revisions. Optional discovery assets may only describe their exact
@@ -387,6 +390,10 @@ def refresh(output, review=False, source_revisions=None):
                 if not reviewed['moods'] or not set(reviewed['moods']) <= {'Calm','Fast','Thinky','Together'}:
                     raise ValueError('Invalid reviewed mood: ' + entry['title'])
                 if reviewed['published_sha256'] == actual_hash:
+                    # A timed mode may be quicker than the full campaign.
+                    if 'band' in reviewed:
+                        row['sessionBand'] = reviewed['band']
+                        row['sessionBandLabel'] = band_labels[reviewed['band']]
                     row.update(moods=reviewed['moods'], moodReason=reviewed['reason'], details=reviewed.get('details', {}))
                 else:
                     omitted_discovery.append({'route':row['route'], 'kind':'selection', 'reason':'Different approved game revision'})
