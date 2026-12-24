@@ -639,7 +639,7 @@ CLASS_ROOT = '/Lessons/kits/class_tools/'
 # Pin the emitted page and worker from the 21 Dec 2026 review of Lessons 12244a96.
 COMPANION_PAIR = {
     CLASS_ROOT + 'My_tools.html': 'ab9af323953c5308585c4d8179745d8a79f232e8c4610b6a94fc1c731f03617d',
-    CLASS_ROOT + 'my_tools_sw.js': '13af4fc8fbeef178b68fd81b5953a89190bdabf79453a515bdf86f52cc4e8a45',
+    CLASS_ROOT + 'my_tools_sw.js': 'bc28294271d5a7d69f1394abaecc0c59a208a87e1b7bd2a765b4096547f27831',
 }
 # Lessons 3039bd34 changes setup export only. Both exact pages require all twelve other files.
 SETUP_PAGE_SHA = '12ea7ebf746806b255f4443ed4f44d0dbeabbda5d09f56d772e3d02b91dbaaad'
@@ -652,7 +652,7 @@ def companion_pair_for(page_digest):
     return {**COMPANION_PAIR, route: page_digest} if page_digest in REVIEWED_PAGE_SHAS else COMPANION_PAIR
 
 COMPANION_PAGES = {
-    # 24 Dec 2026. Reviewed outputs without the blocked external navigation script. Keep this independent of the worker.
+    # Frozen 24 Dec 2026. Expected output without the blocked external navigation script. Keep this independent of the worker.
     CLASS_ROOT + 'Award_tracker.html': '707e892e1e377154287d962d6f51a72e424445dc8d15039e7c9360deb0d320c8',
     CLASS_ROOT + 'Catch_up_Tracker.html': '00bef8715fa9492c724057005d8759ecc7a77b071eec0bff808c7c391502e72f',
     CLASS_ROOT + 'Class_names.html': '998aa885d518f97ccf06b10663f570a44bf15d17f39051806c95375ab472e39c',

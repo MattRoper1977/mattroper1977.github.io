@@ -6,7 +6,7 @@
 // Opt-in companion copies have one exact scope per page. No folder-wide
 // handler, background sync, URL parameters, record stores or third-party data.
 (() => {
-  const approved = {
+  const approved = /* Previous verified digests for saved copies only. */ {
   "Award_tracker.html": "3852b151221335b992bb5a17f6d04c8bb0d385e32566a69b8650cb7d7dc2e705",
   "Catch_up_Tracker.html": "f08d3a4364333a828b9ae352613154332a1059090bcafc5652aa4906364a1f9d",
   "Class_names.html": "660e8f2333c7b3a4cd8bca18195f2624835044593cc1d1e10d40245af74de894",
@@ -19,7 +19,7 @@
   "Requests.html": "efb365952faf8a1e095bf02a0ceb4b3ce5249440e9e399af7df80519db6f46ef",
   "Retrieval_builder.html": "56a22a7d0a6b285091c62e5419cb123f96fa7714dcc56961a62121d5f921c592"
 };
-  const current = {
+  const current = /* Expected new page digests, checked 24 December 2026. */ {
   "Award_tracker.html": "707e892e1e377154287d962d6f51a72e424445dc8d15039e7c9360deb0d320c8",
   "Catch_up_Tracker.html": "00bef8715fa9492c724057005d8759ecc7a77b071eec0bff808c7c391502e72f",
   "Class_names.html": "998aa885d518f97ccf06b10663f570a44bf15d17f39051806c95375ab472e39c",

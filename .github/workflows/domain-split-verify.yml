@@ -285,8 +285,8 @@ jobs:
           # All three source references advance together.
           # Lesson source records (r1262, ruling 21 Dec 2026), Lessons #1173 at ae179cd8. All three source references advance together.
           # The Humanities cover pack retirement (21 Dec 2026, option C), Lessons #1165 at 769c42a5. All three source references advance together.
-          # Reviewed 24 December baseline for the linked classroom corrections.
-          ref: a9173dd67543e24cd52a9a85c552fd434013b2d9
+          # Pinned 24 December classroom changes for the linked project publications.
+          ref: fd65c83a3bd9010143b15b9dff5b020a81cb74e1
           path: .sources/Lessons
           persist-credentials: false
       - &apps
@@ -396,8 +396,8 @@ jobs:
           # f16d1bc1 -> b7f1a86d7d93a0b660e2535412a85d6d25194746, the merge of Apps #250 on Apps main (the BASE v4 card title). The Apps page, apps.json and the five Site
           # files that carry the card title are admitted at their BASE v4 digests by Site #778, so this pin publishes them on the Site tree.
           # Derived with git rev-parse on the Apps checkout, never typed.
-          # Reviewed 24 December baseline for the linked classroom corrections.
-          ref: 416ca3c38555e8057fbb6d4254a963aee7fac00f
+          # Pinned 24 December classroom changes for the linked project publications.
+          ref: ebdbf577bc55acf91ba42d19311a0889b57b73c8
           path: .sources/Apps
           persist-credentials: false
       - &python
@@ -420,6 +420,22 @@ jobs:
         run: |
           python domain-split/build_education.py --self-test
           python domain-split/build_education.py --lessons .sources/Lessons --apps .sources/Apps
+      - name: Report every changed digest for review if the build was rejected
+        if: failure()
+        run: |
+          PYTHONPATH=domain-split python - <<'PY'
+          from education_publication_admission import load_registry, admitted, census, HERE, TREES
+          expected = load_registry()['trees']
+          for tree in TREES:
+              folder = HERE / 'output' / tree
+              if not folder.is_dir():
+                  continue
+              actual = census(folder)
+              for path in sorted(set(expected[tree]) & set(actual)):
+                  if actual[path] not in admitted(expected[tree][path]):
+                      print('REVIEW', tree, actual[path], path)
+              print('Tree totals', tree, len(actual), 'extra', len(actual.keys()-expected[tree].keys()), 'absent', len(expected[tree].keys()-actual.keys()))
+          PY
       - name: Fingerprint the education files and archive used by the browser checks
         id: fault_inputs
         shell: bash

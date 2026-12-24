@@ -87,7 +87,8 @@ def projected_census():
     from play.route_renames import project, RENAMES
     original=json.loads((ROOT/'reports/v6fin/V6FIN_W7_69_ROUTE_CENSUS_2026-09-03.json').read_text())['rows']
     current=project(original)
-    assert len(current)==77 and sum(r['populationClass']=='canonical-shelf' for r in current)==70
+    shelf=json.loads((ROOT/'data/source-manifests/games.json').read_text())['games']
+    assert len(current)==77 and sum(r['populationClass']=='canonical-shelf' for r in current)==len(shelf)
     assert {r['normalizedDecodedRoute'] for r in current} >= {m['route'] for m in RENAMES}
     return list(zip(original,current,strict=True))
 
