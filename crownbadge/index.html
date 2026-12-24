@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
   <meta name="theme-color" content="#071523">
   <meta name="description" content="Crown &amp; Badge AAA V6 — the complete offline 30-day frontier strategy game by Made by Matt.">
-  <title>Crown &amp; Badge · AAA V6 · Made by Matt</title>
+  <title>Frontier Watch · Made by Matt</title>
   <style>
 :root{--ink:#06131f;--ink2:#0b2133;--panel:#113048;--panel2:#18425e;--line:rgba(218,196,142,.22);--line-soft:rgba(184,220,241,.16);--cream:#fff5da;--muted:#b2cbda;--blue:#42aeff;--blue2:#1765ad;--gold:#ffd064;--gold2:#a86b1e;--teal:#48e5c6;--good:#67ebb0;--danger:#ff6d72;--warn:#f5ad52;--crest1:#2a93df;--crest2:#0c3b66;--shadow:0 20px 58px rgba(0,0,0,.52);font-family:Inter,ui-rounded,"Segoe UI",system-ui,sans-serif;color-scheme:dark;font-variant-numeric:tabular-nums}
 body[data-skin="royal"]{--blue:#6b8cff;--blue2:#2d47a8;--gold:#ffe082;--crest1:#4b5fd6;--crest2:#1b2568;--panel:#15284c;--panel2:#1f3868}
@@ -202,6 +202,106 @@ body.v6-fly #app{animation:v6Fly 1.05s cubic-bezier(.18,.8,.22,1) both}body.v6-c
 @media(prefers-reduced-motion:reduce){body.v6-fly #app,body.v6-clutch #app{animation:none!important}#v6CrownFx{display:none}}
 
 </style>
+<style>@media(max-height:520px){#intro .intro-crest,#intro .eyebrow{display:none}#intro h1{font-size:34px;margin-block:2px}#intro h1 small{display:none}#intro p{margin:6px auto}}</style>
+<!-- MBM-R2-KIT:BEGIN v1.0.1 shared play options (graphics tier, one-hand touch, gamepad, daily streak) -->
+<script>/* MBM R2 KIT (head): graphics tier. Device-only, no network. Keys: mbm_gfx_tier (shared), read before the game boots. */
+(function(){"use strict";
+var pref="auto";try{var v=localStorage.getItem("mbm_gfx_tier");if(v==="high"||v==="low"||v==="auto")pref=v;}catch(_){}
+var n=navigator,weak=false;
+try{var coarse=matchMedia("(pointer:coarse)").matches,small=Math.min(screen.width,screen.height)<=820;
+weak=(coarse&&small)||(n.deviceMemory&&n.deviceMemory<=2);}catch(_){}
+var low=pref==="low"||(pref==="auto"&&weak);
+window.__MBM_R2={pref:pref,low:low,tier:low?"low":"high",auto:pref==="auto"};
+if(low){try{var real=window.devicePixelRatio||1;Object.defineProperty(window,"devicePixelRatio",{configurable:true,get:function(){return Math.min(real,1);}});}catch(_){}}
+})();</script>
+<script>/* MBM R2 KIT (body): options panel, one-hand touch, gamepad, daily streak. Device-only, no network.
+   New keys only: mbm_gfx_tier, mbm_r2_onehand, mbm_r2_streak_<game>. Existing game saves are never read or written. */
+(function(){"use strict";
+var CFG={"id":"crownbadge","gear":{"left":8,"top":64,"small":{"left":8,"top":64}},"challenge":"Get through the first three days"};var R2=window.__MBM_R2||{pref:"auto",low:false,tier:"high",auto:true};
+var doc=document,LS={get:function(k){try{return localStorage.getItem(k);}catch(_){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(_){}}};
+var reduced=false;try{reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(_){}
+function key(type,code){try{var k=code==="Space"?" ":code.indexOf("Key")===0?code.slice(3).toLowerCase():code.indexOf("Arrow")===0?code:code.indexOf("Shift")===0?"Shift":code;window.dispatchEvent(new KeyboardEvent(type,{code:code,key:k,bubbles:true,cancelable:true}));}catch(_){}}
+var held={};function down(c){if(c&&!held[c]){held[c]=1;key("keydown",c);}}function up(c){if(c&&held[c]){delete held[c];key("keyup",c);}}
+function pulse(c,ms){if(!c)return;down(c);setTimeout(function(){up(c);},ms||350);}
+/* ---------- daily streak (one grace day) ---------- */
+var opted=LS.get("mbm_daily_optin_"+CFG.id)==="1";var SK="mbm_r2_streak_"+CFG.id;
+function dayNum(d){return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000);}
+function readStreak(){var s={last:0,n:0,best:0,grace:0};try{var o=JSON.parse(LS.get(SK)||"null");if(o&&typeof o.last==="number"&&typeof o.n==="number"){s.last=o.last;s.n=o.n;s.best=o.best||o.n;s.grace=o.grace||0;}}catch(_){}return s;}
+function markPlayed(){var s=readStreak(),t=dayNum(new Date());if(!opted||s.last===t)return s;s.n+=1;s.last=t;s.best=Math.max(s.n,s.best);LS.set(SK,JSON.stringify(s));return s;}
+function streakText(){var n=readStreak().n;return !opted?"Optional daily medals":n+" play days · "+(n>=10?"Gold":n>=5?"Silver":n>=1?"Bronze":"First medal at one day");}
+function dailyChallenge(){
+ var day=dayNum(new Date()),seed=day;
+ for(var i=0;i<CFG.id.length;i++)seed=(Math.imul(seed,31)+CFG.id.charCodeAt(i))>>>0;
+ return [CFG.challenge+".","Play a practice round, then try to beat it.","Try a different tactic on your second go.","Try for a clean first minute.",CFG.challenge+" in two tries.","Show someone the first move.","Take your time and aim for accuracy."][seed%7];
+}
+var active=0,lastAct=0,marked=false;
+function act(){var now=Date.now();if(panelOpen||doc.hidden)return;if(lastAct&&now-lastAct<5000)active+=Math.max(0,now-lastAct);lastAct=now;if(opted&&active>=45000&&(!marked||marked!==dayNum(new Date()))){marked=dayNum(new Date());active=0;markPlayed();refresh();}}
+["keydown","pointerdown","touchstart"].forEach(function(t){window.addEventListener(t,act,{capture:true,passive:true});});
+/* ---------- one-hand touch (opt-in) ---------- */
+var OH=CFG.oneHand||null,ohOn=LS.get("mbm_r2_onehand_"+CFG.id)==="1",touchDev=false;try{touchDev=("ontouchstart" in window)||matchMedia("(pointer:coarse)").matches;}catch(_){}
+var drag=null;
+function ohStart(e){if(drag||!ohOn||!OH||panelOpen||e.pointerType==="mouse")return;if(e.target&&e.target.closest&&e.target.closest("button,a,input,select,textarea,[role=button],#mbmr2-gear,#mbmr2-panel"))return;if(e.clientY<innerHeight*0.35)return;
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now(),dir:"",v:"",boost:false};(OH.hold||[]).forEach(down);}
+function ohMove(e){if(!drag||e.pointerId!==drag.id)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y,dead=14;
+ var dir=dx>dead?"R":dx<-dead?"L":"";if(dir!==drag.dir){up(OH.left);up(OH.right);if(dir==="L")down(OH.left);if(dir==="R")down(OH.right);drag.dir=dir;}
+ if(OH.stick){var v=dy>dead?"D":dy<-dead?"U":"";if(v!==drag.v){up(OH.up);up(OH.down);if(v==="U")down(OH.up);if(v==="D")down(OH.down);drag.v=v;}}
+ else if(OH.swipeUp&&!drag.boost&&dy<-60){drag.boost=true;pulse(OH.swipeUp,700);}
+ if(Math.abs(dx)>90)drag.x=e.clientX-(dx>0?90:-90);}
+function ohEnd(e){if(!drag||e.pointerId!==drag.id)return;up(OH.left);up(OH.right);up(OH.up);up(OH.down);(OH.hold||[]).forEach(up);drag=null;}
+window.addEventListener("pointerdown",ohStart,{capture:true,passive:true});window.addEventListener("pointermove",ohMove,{capture:true,passive:true});
+window.addEventListener("pointerup",ohEnd,{capture:true,passive:true});window.addEventListener("pointercancel",ohEnd,{capture:true,passive:true});
+window.addEventListener("blur",function(){Object.keys(held).forEach(up);drag=null;});
+/* ---------- gamepad ---------- */
+var GP=CFG.pad||null,padSeen=false,padState={};
+function padSet(name,on,code){if(!code)return;if(on&&!padState[name]){padState[name]=1;down(code);}else if(!on&&padState[name]){delete padState[name];up(code);}}
+function padPoll(){var pads=[];try{pads=navigator.getGamepads?navigator.getGamepads():[];}catch(_){}var p=null;for(var i=0;i<pads.length;i++)if(pads[i]&&pads[i].connected){p=pads[i];break;}
+ if(!p||panelOpen||doc.hidden){Object.keys(held).forEach(up);padState={};if(p)requestAnimationFrame(padPoll);else padPoll.on=0;return;}if(p&&GP){if(!padSeen){padSeen=true;refresh();}var ax=p.axes||[],b=p.buttons||[],pr=function(i){return !!(b[i]&&(b[i].pressed||b[i].value>0.5));};
+  padSet("l",(ax[0]||0)<-0.35||pr(14),GP.left);padSet("r",(ax[0]||0)>0.35||pr(15),GP.right);padSet("u",(ax[1]||0)<-0.5||pr(12),GP.up);padSet("d",(ax[1]||0)>0.5||pr(13),GP.down);
+  padSet("a",pr(0),GP.a);padSet("b",pr(1)||pr(7),GP.b);padSet("x",pr(2),GP.x);padSet("y",pr(3),GP.y);padSet("s",pr(9),GP.start);if(pr(0)||pr(9)||Math.abs(ax[0]||0)>0.35)act();}
+ requestAnimationFrame(padPoll);}
+if(GP&&navigator.getGamepads){window.addEventListener("gamepadconnected",function(){if(!padPoll.on){padPoll.on=1;padPoll();}});try{var g0=navigator.getGamepads();for(var gi=0;gi<g0.length;gi++)if(g0[gi]&&!padPoll.on){padPoll.on=1;padPoll();}}catch(_){}}
+/* ---------- panel ---------- */
+var css="#mbmr2-gear{position:fixed;left:8px;top:64px;z-index:2147481000;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(8,14,28,.62);color:#e8f6ff;font:700 18px/1 system-ui,sans-serif;cursor:pointer;opacity:.55;padding:0;touch-action:manipulation}#mbmr2-gear:hover,#mbmr2-gear:focus-visible{opacity:1;outline:2px solid #5fd3ff;outline-offset:2px}#mbmr2-gear[data-idle]{opacity:.18}"+
+"#mbmr2-panel{position:fixed;inset:0;z-index:2147481500;display:none;place-items:center;background:rgba(2,6,14,.72);font:500 15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;color:#e8f2fa}#mbmr2-panel[data-open]{display:grid}"+
+"#mbmr2-card{width:min(92vw,400px);max-height:88vh;overflow:auto;background:#0b1424;border:1px solid rgba(132,224,192,.35);border-radius:18px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}#mbmr2-card h2{margin:0 0 4px;font-size:19px;color:#84e0c0}#mbmr2-card p{margin:6px 0;color:#b4c5d4;font-size:13px}"+
+"#mbmr2-card .r2row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}#mbmr2-card button{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:#13233c;color:#e8f2fa;font:700 14px system-ui,sans-serif;cursor:pointer;touch-action:manipulation}#mbmr2-card button[aria-pressed=true]{background:#1d6e5a;border-color:#84e0c0}#mbmr2-card button[aria-pressed=true]::before{content:'\\2713 '}#mbmr2-card button:focus-visible{outline:2px solid #5fd3ff;outline-offset:2px}#mbmr2-card .r2lab{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#5fd3ff;margin-top:10px}#mbmr2-streak{font-weight:700;color:#ffe08a}";
+var st=doc.createElement("style");st.id="mbmr2-css";st.textContent=css;doc.head.appendChild(st);
+var gear=doc.createElement("button");gear.id="mbmr2-gear";gear.type="button";gear.setAttribute("aria-label","Play options: graphics and optional daily medals");gear.textContent="⚙";
+var panel=doc.createElement("div");panel.id="mbmr2-panel";panel.setAttribute("role","dialog");panel.setAttribute("aria-modal","true");panel.setAttribute("aria-label","Play options");
+var panelOpen=false,lastFocus=null;
+function btn(label,pressed,fn){var b=doc.createElement("button");b.type="button";b.textContent=label;if(pressed!==null)b.setAttribute("aria-pressed",pressed?"true":"false");b.addEventListener("click",fn);return b;}
+function refresh(){if(!panel||!panel.firstChild)return;build();}
+function build(){var c=doc.createElement("div");c.id="mbmr2-card";var h=doc.createElement("h2");h.textContent="Play options";c.appendChild(h);var mission=doc.createElement("p");mission.textContent="Today’s challenge · "+dailyChallenge();c.appendChild(mission);
+ var s=doc.createElement("p");s.id="mbmr2-streak";s.textContent=streakText();c.appendChild(s);
+ var sp=doc.createElement("p");sp.textContent="Play for 45 active seconds to earn a day. Breaks never cost a medal.";c.appendChild(sp);c.appendChild(btn(opted?"Daily medals on":"Daily medals off",opted,function(){opted=!opted;LS.set("mbm_daily_optin_"+CFG.id,opted?"1":"0");build();}));
+ var l1=doc.createElement("div");l1.className="r2lab";l1.textContent="Graphics";c.appendChild(l1);var r1=doc.createElement("div");r1.className="r2row";
+ [["auto","Auto"],["high","High"],["low","Low"]].forEach(function(o){r1.appendChild(btn(o[1],R2.pref===o[0],function(){LS.set("mbm_gfx_tier",o[0]);R2.pref=o[0];changed=true;build();}));});c.appendChild(r1);
+ var p1=doc.createElement("p");p1.textContent="Now running: "+(R2.low?"Low (smoother on older devices)":"High")+(R2.auto?", chosen automatically.":".")+(changed?" Your change applies when the game reloads.":"");c.appendChild(p1);
+ if(changed){var rr=doc.createElement("div");rr.className="r2row";rr.appendChild(btn("Reload now",null,function(){if(confirm("Reload this game? Finish or save your round first."))location.reload();}));c.appendChild(rr);}
+ if(OH&&touchDev){var l2=doc.createElement("div");l2.className="r2lab";l2.textContent="One-hand touch";c.appendChild(l2);var r2=doc.createElement("div");r2.className="r2row";
+  r2.appendChild(btn("On",ohOn,function(){ohOn=true;LS.set("mbm_r2_onehand_"+CFG.id,"1");build();}));r2.appendChild(btn("Off",!ohOn,function(){ohOn=false;LS.set("mbm_r2_onehand_"+CFG.id,"0");build();}));c.appendChild(r2);
+  var p2=doc.createElement("p");p2.textContent=OH.help;c.appendChild(p2);}
+ if(GP){var l3=doc.createElement("div");l3.className="r2lab";l3.textContent="Gamepad";c.appendChild(l3);var p3=doc.createElement("p");p3.textContent=(padSeen?"Connected. ":"Press any button on a gamepad to connect it. ")+GP.help;c.appendChild(p3);}
+ var r9=doc.createElement("div");r9.className="r2row";var cl=btn("Close",null,close);cl.id="mbmr2-close";r9.appendChild(cl);c.appendChild(r9);
+ var keep=doc.activeElement&&panel.contains(doc.activeElement)?doc.activeElement.textContent:null;panel.textContent="";panel.appendChild(c);
+ if(keep){var bs=c.querySelectorAll("button");for(var i=0;i<bs.length;i++)if(bs[i].textContent===keep){bs[i].focus();break;}}}
+var changed=false;
+function open(){lastFocus=doc.activeElement;Object.keys(held).forEach(up);drag=null;padState={};panelOpen=true;build();panel.setAttribute("data-open","");var b=panel.querySelector("button");if(b)b.focus();}
+function close(){panelOpen=false;panel.removeAttribute("data-open");try{(lastFocus&&lastFocus.focus?lastFocus:gear).focus();}catch(_){}}
+gear.addEventListener("click",function(e){e.stopPropagation();panelOpen?close():open();});
+panel.addEventListener("click",function(e){if(e.target===panel)close();});
+panel.addEventListener("keydown",function(e){e.stopPropagation();if(e.key==="Escape"){e.preventDefault();close();}else if(e.key==="Tab"){var bs=panel.querySelectorAll("button");if(!bs.length)return;var f=bs[0],l=bs[bs.length-1];if(e.shiftKey&&doc.activeElement===f){e.preventDefault();l.focus();}else if(!e.shiftKey&&doc.activeElement===l){e.preventDefault();f.focus();}}},true);
+["keyup","pointerdown","pointerup","touchstart","touchend","mousedown","click"].forEach(function(t){panel.addEventListener(t,function(e){e.stopPropagation();});});
+/* fade the gear while playing so it never hides the game */
+var idleT=0;function wake(){gear.removeAttribute("data-idle");clearTimeout(idleT);idleT=setTimeout(function(){if(!panelOpen)gear.setAttribute("data-idle","");},4000);}
+["pointermove","pointerdown","keydown"].forEach(function(t){window.addEventListener(t,function(e){if(t==="keydown"&&!/Escape|KeyP|Tab/.test(e.code||""))return;wake();},{capture:true,passive:true});});
+function place(){var g=CFG.gear||{},s=(innerWidth<=500&&g.small)||g;gear.style.left=gear.style.right=gear.style.top=gear.style.bottom="auto";if(s.right!=null)gear.style.right=s.right+"px";else gear.style.left=(s.left!=null?s.left:8)+"px";if(s.bottom!=null)gear.style.bottom=s.bottom+"px";else gear.style.top=(s.top!=null?s.top:64)+"px";}
+window.addEventListener("resize",place);
+function mount(){place();(doc.body||doc.documentElement).appendChild(gear);(doc.body||doc.documentElement).appendChild(panel);wake();}
+if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
+window.__MBM_R2_KIT__={version:"1.0.1",game:CFG.id,tier:R2.tier,streak:readStreak,markPlayed:markPlayed,open:open,close:close,selfTest:function(){var t=dayNum(new Date());return{ok:typeof t==="number"&&!!doc.getElementById("mbmr2-gear"),tier:R2.tier};}};
+})();</script>
+<!-- MBM-R2-KIT:END -->
 </head>
 <body>
 <!-- MBM-SPLASH:BEGIN generated by tools/render_splash.py, do not edit by hand -->
@@ -332,7 +432,7 @@ if(document.body)go();else document.addEventListener("DOMContentLoaded",go);
 
 <div id="app">
   <header class="topbar">
-    <div class="brand"><div class="brand-crest" id="brandCrest" aria-hidden="true">♛</div><div><strong>Crown &amp; Badge</strong><span>FRONTIER WATCH · MADE BY MATT</span></div><span class="v6-badge" aria-label="AAA version 6.0.0">AAA V6</span></div>
+    <div class="brand"><div class="brand-crest" id="brandCrest" aria-hidden="true">♛</div><div><strong>Frontier Watch</strong><span>FRONTIER WATCH · MADE BY MATT</span></div><span class="v6-badge" aria-label="AAA version 6.0.0">Made by Matt</span></div>
     <div class="campaign-chip"><span id="stateLabel">PLANNING</span><b id="dayCounter">Day 1 / 30</b><em id="mobileGoalProgress">0/3 secured</em></div>
     <div class="resource-row" aria-label="Campaign resources">
       <div class="resource gold" id="resGold"><span>◆</span><div><small>Gold</small><b id="goldVal">0</b></div></div>
@@ -419,9 +519,9 @@ if(document.body)go();else document.addEventListener("DOMContentLoaded",go);
   <div class="intro-panorama" id="introPanorama" aria-hidden="true"></div>
   <div class="intro-card">
     <div class="intro-crest" id="introCrest" aria-hidden="true">♛</div>
-    <span class="eyebrow">A COMPLETE 30-DAY STRATEGY CAMPAIGN</span>
-    <h1>Crown &amp; Badge<small>FRONTIER WATCH</small></h1>
-    <p>Command six border districts through raids, blizzards, unrest and hard choices. Every campaign chart shapes a new island, roster and frontier chronicle.</p>
+    <span class="eyebrow">Strategy campaign</span>
+    <h1>Frontier Watch<small>30 days on the border</small></h1>
+    <p>Protect six border districts through raids and blizzards.</p>
     <label class="seed-label" for="seedInput">Campaign chart code</label>
     <div class="seed-bar">
       <input id="seedInput" type="text" maxlength="24" value="SUNSPIRE" autocomplete="off" spellcheck="false">
@@ -2442,5 +2542,54 @@ if(document.body)mount();else document.addEventListener("DOMContentLoaded",mount
 }catch(e){}
 })();</script>
 <!-- MBM-INLINE-EXIT:END -->
+<script>
+/* Short screen entry. The existing action keeps its own validation and save handling. */
+(function(){
+ const actions=[["#continueBtn", "Continue"], ["#newCampaignBtn", "New campaign"]];
+ const dock=document.createElement('div');
+ dock.id='play-shortcuts';
+ dock.setAttribute('role','group');
+ dock.setAttribute('aria-label','Quick start');
+ const css=document.createElement('style');
+ css.textContent=`#play-shortcuts{display:flex;gap:6px;position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 9px);transform:translateX(-50%);z-index:2147479900;max-width:96vw;pointer-events:none}
+ #play-shortcuts button{all:unset;box-sizing:border-box;display:block;cursor:pointer;pointer-events:auto;background:#a1f6da;color:#10253a;box-shadow:0 3px 0 #147d6d,0 0 0 2px #112238,0 4px 18px #04122666;border-radius:16px;font:800 15px/1.15 system-ui,sans-serif;min-height:46px;min-width:112px;max-width:45vw;text-align:center;padding:10px 16px;touch-action:manipulation}
+ #play-shortcuts button+button{background:#ffde72;box-shadow:0 3px 0 #945014,0 0 0 2px #112238}
+ #play-shortcuts button:focus-visible{outline:3px solid white;outline-offset:4px}
+ #play-shortcuts button[hidden],#play-shortcuts[hidden]{display:none!important}`;
+ document.head.append(css);document.body.append(dock);
+ let finished=false;
+ const controls=[];
+ const late=new MutationObserver(bind);
+ let pending=actions.slice();
+ function measure(){
+   if(finished)return;
+   for(const [el,button] of controls){
+     const r=el.getBoundingClientRect();
+     button.hidden=Boolean(el.disabled||!r.width||!r.height||el.closest('[inert]')||r.top<0||r.bottom<=innerHeight-1||getComputedStyle(el).visibility!=='visible');
+   }
+ }
+ function finish(){finished=true;late.disconnect();dock.remove();observer.disconnect();sizes.disconnect();window.removeEventListener('resize',measure);document.removeEventListener('scroll',measure,true)}
+ const sizes=new ResizeObserver(measure);sizes.observe(document.documentElement);sizes.observe(document.body);
+ const observer=new IntersectionObserver(measure,{threshold:[0,0.1,0.95,1]});
+ function bind(){
+   if(finished)return;
+   const missing=[];
+   for(const [selector,label] of pending){
+   const el=document.querySelector(selector);if(!el){missing.push([selector,label]);continue;}
+   const button=document.createElement('button'); button.type='button';button.textContent=label;button.hidden=true;
+   button.addEventListener('click',event=>{event.stopPropagation();if(!el.disabled&&el.getClientRects().length){el.click();}});
+   el.addEventListener('click',finish,{once:true});
+   dock.append(button);controls.push([el,button]);observer.observe(el);sizes.observe(el);
+ }
+ pending=missing;
+   if(!pending.length)late.disconnect();
+   measure();
+ }
+ late.observe(document.body,{childList:true,subtree:true});bind();
+ setTimeout(()=>{late.disconnect();if(!controls.length)finish();},15000);
+ window.addEventListener('resize',measure);window.addEventListener('resize',()=>{if(!finished){requestAnimationFrame(measure);setTimeout(measure,110);}});document.addEventListener('scroll',measure,{capture:true,passive:true});
+ measure();[100,350,700,1200,2000,2600,3700,5000].forEach(n=>setTimeout(measure,n));
+})();
+</script>
 </body>
 </html>

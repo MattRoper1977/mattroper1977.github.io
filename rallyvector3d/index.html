@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Rally Vector 3D AAA V6 — Ascension Championship</title>
+<title>Rally Vector 3D · Made by Matt</title>
 <link rel="canonical" href="https://madebymatt.uk/rallyvector3d/">
 <meta property="og:url" content="https://madebymatt.uk/rallyvector3d/">
 <meta property="og:title" content="Rally Vector 3D AAA V6 — Ascension Championship">
@@ -196,7 +196,7 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
   <section id="menu" class="overlay" aria-labelledby="menuTitle">
     <div class="menuShell">
       <header class="menuHead">
-        <div class="brand"><div class="eyebrow">Made by Matt · AAA V6 Ascension Championship</div><h1 id="menuTitle">RALLY <span>VECTOR 3D</span><b class="v4Badge">V6</b></h1><p>Read the road, trust your co-driver and commit to the slide. V6 adds predictive route guidance, high-refresh presentation, portrait-first controls and cinematic race direction while preserving the complete V4 championship and works garage.</p></div>
+        <div class="brand"><div class="eyebrow">Made by Matt Ascension Championship</div><h1 id="menuTitle">RALLY <span>VECTOR 3D</span><b class="v4Badge">Made by Matt</b></h1><p>Read the road, trust your co-driver and commit to the slide. V6 adds predictive route guidance, high-refresh presentation, portrait-first controls and cinematic race direction while preserving the complete V4 championship and works garage.</p></div>
         <div class="progressBox"><div class="progressTop"><span id="levelText">Level 1</span><span id="xpText">0 / 100 XP</span></div><div class="progressBar"><i id="xpBar"></i></div><div class="hudSub"><span>Rally events <b id="winsText">0</b></span><span>Stages <b id="stagesText">0</b></span></div></div>
       </header>
       <main class="menuBody">
@@ -1730,7 +1730,7 @@ THE SOFTWARE.
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.MBMGameSaves=api;
 })(globalThis);
-window.MBMAS1Rules={"localStorageExactKeys":["mbm_rallyvector_3d_v1","mbm_rallyvector_3d_v4","mbm_rallyvector_3d_v6_data","mbm_rallyvector_ghosts_v2_alpine","mbm_rallyvector_ghosts_v2_canyon","mbm_rallyvector_ghosts_v2_coastal","mbm_rallyvector_ghosts_v2_desert","mbm_rallyvector_ghosts_v2_nordic","mbm_rallyvector_ghosts_v2_timber"],"localStorageDynamicFamilies":[],"sharedGameProfileSubtrees":[],"indexedDB":[{"path":"touchline/index.html","database":"TouchlineDynastyV2CareerDB","version":2,"stores":[{"name":"career_slots","keyPath":"slotId","allowedKeys":["slot_1","slot_2","slot_3","autosave"],"recordFormat":"touchline-dynasty-career","recordFormatVersion":2,"stateSchemaVersion":6,"integrity":"Preserve whole stored object and canonical CRC32 fields byte/structure exactly; game verify() validates payload. Do not mutate in-game player names."}],"sourceEvidence":{"databaseDeclarationLine":424,"storageClassLine":619},"fallbackLocalStorageKeys":["tdv2_slot_1","tdv2_slot_2","tdv2_slot_3","tdv2_autosave"],"readExportRule":"Do not call indexedDB.open with upgrade/write merely to probe old origin. Enumerate databases when supported; otherwise abort an unexpected onupgradeneeded and omit absent database."}],"formatVersion":1};
+window.MBMAS1Rules={"localStorageExactKeys":["mbm_rallyvector_3d_v1","mbm_rallyvector_3d_v4","mbm_rallyvector_3d_v6_data","mbm_rallyvector_ghosts_v2_alpine","mbm_rallyvector_ghosts_v2_canyon","mbm_rallyvector_ghosts_v2_coastal","mbm_rallyvector_ghosts_v2_desert","mbm_rallyvector_ghosts_v2_nordic","mbm_rallyvector_ghosts_v2_timber","mbm_rallyvector_as1_comfort"],"localStorageDynamicFamilies":[],"sharedGameProfileSubtrees":[],"indexedDB":[{"path":"touchline/index.html","database":"TouchlineDynastyV2CareerDB","version":2,"stores":[{"name":"career_slots","keyPath":"slotId","allowedKeys":["slot_1","slot_2","slot_3","autosave"],"recordFormat":"touchline-dynasty-career","recordFormatVersion":2,"stateSchemaVersion":6,"integrity":"Preserve whole stored object and canonical CRC32 fields byte/structure exactly; game verify() validates payload. Do not mutate in-game player names."}],"sourceEvidence":{"databaseDeclarationLine":424,"storageClassLine":619},"fallbackLocalStorageKeys":["tdv2_slot_1","tdv2_slot_2","tdv2_slot_3","tdv2_autosave"],"readExportRule":"Do not call indexedDB.open with upgrade/write merely to probe old origin. Enumerate databases when supported; otherwise abort an unexpected onupgradeneeded and omit absent database."}],"formatVersion":1};
 window.MBMAS1Sizing={"measured":true,"paper":89,"clipboard":16000,"qrMaximum":2000,"evidence":"AS1 ae624927 CI: three visible rows at 390px; one extra line red; 16000-character clipboard and selection fallback preserve the real code with accepted whitespace. Transport policy ceiling, not browser capacity."};
 /* AS1 codec library. No storage, DOM, boot action, or save authority. */
 (function(root){
@@ -1842,5 +1842,54 @@ window.MBMArcadeHooks.loadGhost();
 </script>
 <noscript><a href="/games/">Exit to the Arcade</a></noscript>
 <!-- MBM-AS1:END -->
+<script>
+/* Short screen entry. The existing action keeps its own validation and save handling. */
+(function(){
+ const actions=[["#startBtn", "Start stage"]];
+ const dock=document.createElement('div');
+ dock.id='play-shortcuts';
+ dock.setAttribute('role','group');
+ dock.setAttribute('aria-label','Quick start');
+ const css=document.createElement('style');
+ css.textContent=`#play-shortcuts{display:flex;gap:6px;position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 9px);transform:translateX(-50%);z-index:2147479900;max-width:96vw;pointer-events:none}
+ #play-shortcuts button{all:unset;box-sizing:border-box;display:block;cursor:pointer;pointer-events:auto;background:#a1f6da;color:#10253a;box-shadow:0 3px 0 #147d6d,0 0 0 2px #112238,0 4px 18px #04122666;border-radius:16px;font:800 15px/1.15 system-ui,sans-serif;min-height:46px;min-width:112px;max-width:45vw;text-align:center;padding:10px 16px;touch-action:manipulation}
+ #play-shortcuts button+button{background:#ffde72;box-shadow:0 3px 0 #945014,0 0 0 2px #112238}
+ #play-shortcuts button:focus-visible{outline:3px solid white;outline-offset:4px}
+ #play-shortcuts button[hidden],#play-shortcuts[hidden]{display:none!important}`;
+ document.head.append(css);document.body.append(dock);
+ let finished=false;
+ const controls=[];
+ const late=new MutationObserver(bind);
+ let pending=actions.slice();
+ function measure(){
+   if(finished)return;
+   for(const [el,button] of controls){
+     const r=el.getBoundingClientRect();
+     button.hidden=Boolean(el.disabled||!r.width||!r.height||el.closest('[inert]')||r.top<0||r.bottom<=innerHeight-1||getComputedStyle(el).visibility!=='visible');
+   }
+ }
+ function finish(){finished=true;late.disconnect();dock.remove();observer.disconnect();sizes.disconnect();window.removeEventListener('resize',measure);document.removeEventListener('scroll',measure,true)}
+ const sizes=new ResizeObserver(measure);sizes.observe(document.documentElement);sizes.observe(document.body);
+ const observer=new IntersectionObserver(measure,{threshold:[0,0.1,0.95,1]});
+ function bind(){
+   if(finished)return;
+   const missing=[];
+   for(const [selector,label] of pending){
+   const el=document.querySelector(selector);if(!el){missing.push([selector,label]);continue;}
+   const button=document.createElement('button'); button.type='button';button.textContent=label;button.hidden=true;
+   button.addEventListener('click',event=>{event.stopPropagation();if(!el.disabled&&el.getClientRects().length){el.click();}});
+   el.addEventListener('click',finish,{once:true});
+   dock.append(button);controls.push([el,button]);observer.observe(el);sizes.observe(el);
+ }
+ pending=missing;
+   if(!pending.length)late.disconnect();
+   measure();
+ }
+ late.observe(document.body,{childList:true,subtree:true});bind();
+ setTimeout(()=>{late.disconnect();if(!controls.length)finish();},15000);
+ window.addEventListener('resize',measure);window.addEventListener('resize',()=>{if(!finished){requestAnimationFrame(measure);setTimeout(measure,110);}});document.addEventListener('scroll',measure,{capture:true,passive:true});
+ measure();[100,350,700,1200,2000,2600,3700,5000].forEach(n=>setTimeout(measure,n));
+})();
+</script>
 </body>
 </html>

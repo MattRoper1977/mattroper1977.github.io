@@ -43,8 +43,11 @@ const GAME = process.env.NB_GAME_FILE || path.join(ROOT, 'neonbreach', 'index.ht
 // Moved 2026-12-22: the top bar now starts clear of the back arrow, which sat on
 // top of the first readout on narrower screens. Previous:
 //   91eab251b87f910e5f39ca7b820796fabcb8d540bfe378b56de935f7bf11ca8a / 166117 B
-const PINNED_SHA = '5116cc62fc823e6d9927cfb73895f50ab656373c63e7e1ff821c996d9ddc52a4';
-const PINNED_BYTES = 166495;
+// 2026-12-24: change only the browser title from MadeByMatt — Neon Breach FPS
+// to Neon Breach · Made by Matt. The disclosed Open Graph block agrees.
+// Previous 5116cc62fc823e6d9927cfb73895f50ab656373c63e7e1ff821c996d9ddc52a4 / 166495 B.
+const PINNED_SHA = '6b3b162a725c9cc28cc437bece0ac3ae02ad1e65c4ef268e35a72da689a1c74a';
+const PINNED_BYTES = 166497;
 // HC3 §1.1: the served copy on the play origin carries the rewritten host in
 // its canonical/og:url lines; the workflow passes NB_CANON for that run.
 const CANON = process.env.NB_CANON || 'https://madebymatt.uk/neonbreach/';
@@ -60,7 +63,7 @@ const HEAD_BLOCK =
   '  <!-- canonical/og added on landing; every other byte identical to the pinned source -->\n' +
   '  <link rel="canonical" href="' + CANON + '">\n' +
   '  <meta property="og:type" content="website">\n' +
-  '  <meta property="og:title" content="MadeByMatt — Neon Breach FPS">\n' +
+  '  <meta property="og:title" content="Neon Breach · Made by Matt">\n' +
   '  <meta property="og:url" content="' + CANON + '">\n' +
   '  <meta property="og:description" content="Survive escalating drone waves in a procedural neon arena. Three weapons, a perk draft after every wave clear, full touch controls, and nothing to download.">\n';
 

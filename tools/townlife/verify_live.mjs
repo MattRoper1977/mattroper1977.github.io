@@ -27,6 +27,8 @@ const GAMES_REPOSITORY = 'MattRoper1977/Games';
 // with, and estate-fetch.cjs raises OffOriginError *before* any content
 // assertion, so the next reader gets the cause rather than a symptom.
 const ESTATE = EstateMap.load();
+// The source manifest still describes the original preview. The game opens on the new player guidance.
+const GUIDE = 'Pick a role, build a home or sort parcels for a quick payday.';
 const STATUS = 'Gold Master v1.0 preview — verified in Chromium, Firefox and WebKit. Physical device checks (Chromebook, phone) are still pending.';
 const VIEWPORT = { width: 390, height: 844 };
 const POLL_LIMIT = 20;
@@ -204,7 +206,7 @@ async function checkTown(page) {
     assert.equal((await heading.innerText()).trim(), 'Town Life');
     const headingBox = await heading.boundingBox();
     assert(headingBox && headingBox.y >= 0 && headingBox.width > 0 && headingBox.height > 0, `live h1 geometry invalid: ${JSON.stringify(headingBox)}`);
-    const status = page.getByText(STATUS, { exact: true });
+    const status = page.getByText(GUIDE, { exact: true });
     assert.equal(await status.count(), 1, 'live Town Life must show the exact preview sentence once');
     const statusBox = await status.boundingBox();
     assert(statusBox && statusBox.y >= 0 && statusBox.y + statusBox.height <= VIEWPORT.height,
@@ -265,7 +267,7 @@ async function verifySource() {
   try {
     const source = {};
     for (const [route, file, marker] of [
-      ['/townlife/', 'townlife/index.html', STATUS],
+      ['/townlife/', 'townlife/index.html', GUIDE],
       ['/games/', 'games/index.html', 'id="genreSections"'],
       ['/for/pupils/', 'for/pupils/index.html', STATUS],
       ['/main/', 'main/index.html', '/Games/games.json'],
@@ -282,7 +284,7 @@ function verifyDeployed(root, routes, canonical) {
   const binding = JSON.parse(fs.readFileSync(path.join(root, 'binding.json')));
   const provenance = { ...binding };
   for (const [key, member, marker] of [
-    ['townlife', 'games/townlife/index.html', STATUS],
+    ['townlife', 'games/townlife/index.html', GUIDE],
     ['games', 'games/games/index.html', 'id="game-grid"'],
     ['pupils', 'site/for/pupils/index.html', 'id="pupil-search"'],
     ['main', 'site/main/index.html', 'id="home-title"'],

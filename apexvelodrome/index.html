@@ -7,7 +7,7 @@
 <meta name="mbm-game-id" content="apex-velodrome">
 <meta name="mbm-build" content="apex-velodrome-aaa-v6.0.0">
 <meta name="description" content="Apex Velodrome V6 — an offline deterministic 120 Hz tactical cycling simulation with Ghost, Sector Mastery, cinematic race direction and accessible touch controls.">
-<title>Apex Velodrome AAA V6 — Made by Matt</title>
+<title>Apex Velodrome · Made by Matt</title>
 <style>
 :root{
  --bg:#080d13;--panel:rgba(10,17,25,.91);--panel2:rgba(15,25,36,.95);--line:#314254;--text:#e9f0f5;--muted:#9eafbd;
@@ -206,7 +206,7 @@ if(document.body)go();else document.addEventListener("DOMContentLoaded",go);
 <div class="app">
 <canvas id="game" aria-label="Apex Velodrome tactical cycling simulation"></canvas>
 <div class="top">
- <div class="brand"><h1>APEX VELODROME <span aria-label="version 4">V4</span></h1><small>MADE BY MATT · AAA V4.2 · SECTOR MASTERY CHAMPIONSHIP · 120 Hz</small></div>
+ <div class="brand"><h1>APEX VELODROME <span aria-label="version 4">Made by Matt</span></h1><small>MADE BY MATT · AAA V4.2 · SECTOR MASTERY CHAMPIONSHIP · 120 Hz</small></div>
  <nav class="modes" aria-label="Race mode">
   <button data-mode="DUEL" class="active">SPRINT DUEL</button><button data-mode="KEIRIN">KEIRIN</button><button data-mode="PURSUIT">TEAM PURSUIT</button><button data-mode="GHOST">1 KM GHOST</button>
  </nav>
@@ -2145,6 +2145,150 @@ html.v4-reduced .v6CinemaCard::before,html.v4-reduced .v6Star{animation:none!imp
     the game, a later presentation handoff must not steal it back into a modal. */
  function handoffNeedsFocus(){var a=document.activeElement;return !a||a===document.body||a===document.documentElement||!a.isConnected||!!(a.closest&&a.closest('.mbm-splash'));}
  if(g){var initialFinished=g.raceFinished;g.raceFinished=true;var waited=0,waiter=setInterval(function(){waited+=100;if(!document.querySelector('.mbm-splash')||waited>=5200){clearInterval(waiter);if(!handoffNeedsFocus()){g.raceFinished=initialFinished;g.last=performance.now();return;}Director.start(initialFinished);}},100);}
+})();
+</script>
+
+<!-- Play display detail. Keeps the original controls, simulation and saves intact. -->
+<style id="mbm-display-style">
+#mbm-view {display:inline-flex;align-items:center;flex:none;gap:2px;padding:2px;background:#0b1826;border:1px solid #537188;border-radius:13px;pointer-events:auto;box-sizing:border-box}
+#mbm-view button {display:inline-flex;justify-content:center;align-items:center;min-height:44px!important;min-width:44px!important;padding:0 10px;box-sizing:border-box;touch-action:manipulation;cursor:pointer;border:0;border-radius:10px;font:750 14px/1 system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#d8eaff;background:transparent}
+#mbm-view button[aria-pressed=true] {background:var(--mbm-accent,#9ae7ff);color:#07131f}
+#mbm-view button:focus-visible {outline:3px solid white;outline-offset:1px;position:relative;z-index:1}
+@media(max-width:500px){#mbm-view button{font-size:13px;padding-inline:6px}}
+
+html[data-mbm-view] .app .brand{flex:0 1 auto!important;min-width:0!important}
+html[data-mbm-view] .app .brand small{display:none}
+html[data-mbm-view] .app .panel:is(.telemetry,.race,.score){top:var(--mbm-stat-top,130px)!important;max-height:min(42dvh,calc(100dvh - var(--mbm-stat-top,130px) - 185px));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#7095a8 #0b1826;pointer-events:auto}
+html[data-mbm-view] .panel:is(.telemetry,.race,.score)>.row{display:flex!important;gap:5px;align-items:center;font-size:clamp(12px,1.4vw,14px);line-height:1.25}
+html[data-mbm-view] .panel:is(.telemetry,.race,.score)>.row b{text-align:right}
+html[data-mbm-view=simple] .app .panel:is(.telemetry,.race,.score) {width:min(212px,calc(50% - 12px));padding:6px 10px;background:rgba(5,14,21,.87)}
+html[data-mbm-view=simple] .app #viewBadge{display:none!important}
+html[data-mbm-view=pro] .app #viewBadge{top:var(--mbm-stat-top,130px)!important}
+html[data-mbm-view] .app #physicsPanel.open{top:var(--mbm-stat-top,130px)!important;bottom:auto!important;transform:none!important;translate:none!important;max-height:max(90px,calc(100dvh - var(--mbm-stat-top,130px) - var(--mbm-stat-bottom,155px)));overflow:auto;overscroll-behavior:contain}
+@media(max-width:1100px){
+ html[data-mbm-view] .app .brand {position:absolute!important;clip-path:inset(50%);width:1px!important;height:1px!important;overflow:hidden;margin:0!important;padding:0!important;border:0!important}
+ html[data-mbm-view] .app #mbm-view{margin-left:98px}
+ html[data-mbm-view]:not(:has(#mbmexit-home,#mbmhud-home)) .app #mbm-view{margin-left:48px}
+ html[data-mbm-view] .app #viewBadge{display:none!important}
+}
+@media(max-width:620px){
+ html[data-mbm-view] .app .panel:is(.telemetry,.race,.score){max-height:clamp(74px,24dvh,205px);width:calc(50% - 12px);padding:6px 7px}
+ html[data-mbm-view] .app .panel:is(.telemetry,.race,.score)>.row{flex-wrap:wrap;gap:1px 5px}
+}
+@media(max-height:500px){
+ html[data-mbm-view] .app .panel:is(.telemetry,.race,.score){max-height:clamp(54px,calc(100dvh - var(--mbm-stat-top,68px) - 198px),138px);padding:5px 7px;width:min(196px,32vw)}
+ html[data-mbm-view] .app .panel:is(.telemetry,.race,.score)>.row{font-size:12px}
+}
+
+html[data-mbm-view] .app .top{gap:5px}
+@media(orientation:portrait) and (min-width:388px) and (max-width:1100px){
+ html[data-mbm-view]:not(:has(#mbmexit-home,#mbmhud-home)) .app .top .brand{position:static!important;width:auto!important;height:auto!important;clip-path:none;padding:6px 3px!important;margin-left:49px!important;background:none;box-shadow:none}
+ html[data-mbm-view] .app .top .brand h1{font-size:12px;letter-spacing:0}
+ html[data-mbm-view] .app .top .brand h1 span{display:none}
+ html[data-mbm-view]:not(:has(#mbmexit-home,#mbmhud-home)) .app .top #mbm-view{margin-left:auto}
+}
+@media(orientation:landscape) and (min-height:501px) and (min-width:870px){
+ html[data-mbm-view] .app .controls{grid-template-columns:minmax(145px,1fr) repeat(8,auto)!important;gap:4px;align-items:center}
+ html[data-mbm-view] .app .controls .ctrl{padding-inline:8px;min-width:44px}
+ html[data-mbm-view] #v4Launch,html[data-mbm-view] #v4RhythmHud{bottom:110px!important}
+}
+@media(orientation:landscape) and (max-width:870px) and (min-height:501px) {
+ html[data-mbm-view] .app .controls{grid-template-columns:minmax(100px,1fr) repeat(8,auto)!important;gap:3px;max-width:calc(100vw - 14px);overflow:auto;align-items:center}
+ html[data-mbm-view] .app .controls .ctrl{display:block!important;padding-inline:4px;font-size:11px!important;min-width:44px}
+ html[data-mbm-view] .app .controls .powerCtl{grid-column:auto!important}
+}
+html[data-mbm-view] .app .controls .powerCtl input{min-width:0;width:100%}
+
+html[data-mbm-view] .app .top .modes{justify-content:safe center!important;scrollbar-width:thin;scrollbar-color:#55728c transparent}
+html[data-mbm-view] .app .top .modes button{flex-shrink:0}
+html[data-mbm-view] .app .telemetry .row:has(#wVal) span{font-size:0}
+html[data-mbm-view=simple] .app .telemetry .row:has(#wVal) span::after{content:"ENERGY";font-size:12px}
+html[data-mbm-view=pro] .app .telemetry .row:has(#wVal) span{font-size:inherit}
+html[data-mbm-view=simple] .app .telemetry>.row:not(:has(#speedVal,#wVal)),
+html[data-mbm-view=simple] .app .race>.row:not(:has(#lapVal,#statusVal)){display:none!important}
+html[data-mbm-view=simple] .app .race>.row{min-height:26px}
+html[data-mbm-view] .app #v6-setup-sheet{max-height:calc(100dvh - 76px);overflow:auto}
+@media(max-width:870px) {
+ html[data-mbm-view] .app .topActions{display:none!important}
+ html[data-mbm-view] .app #v6-setup-btn{display:inline-flex;align-items:center;justify-content:center}
+}
+@media(orientation:portrait){
+ html[data-mbm-view] .app .top #v6-setup-btn{margin-left:auto;padding-inline:7px}
+ html[data-mbm-view] .app .panel:is(.telemetry,.race){max-height:max(65px,min(26dvh,calc(100dvh - var(--v6-tray-h) - 260px)))}
+}
+@media(max-height:500px){
+ html[data-mbm-view] .app .top .modes{justify-content:flex-start!important}
+ html[data-mbm-view] .app .controls{grid-template-columns:minmax(100px,1fr) repeat(8,auto)!important;max-width:calc(100vw - 12px);overflow-x:auto}
+ html[data-mbm-view] .app .controls .powerCtl{grid-column:auto!important}
+ html[data-mbm-view] .app .controls .ctrl{font-size:11px!important;padding-inline:4px!important}
+ html[data-mbm-view] #v4RhythmHud{bottom:88px!important}
+ html[data-mbm-view] #v4Launch{bottom:93px!important;right:8px!important}
+ html[data-mbm-view] .app .panel:is(.telemetry,.race){max-height:clamp(54px,calc(100dvh - var(--mbm-stat-top,68px) - 156px),123px)}
+}
+</style>
+<script id="mbm-display-script">
+(() => {
+  const key='mbm.apexvelodrome.view.v1', root=document.documentElement;
+  let view='simple';
+  try { if(localStorage.getItem(key)==='pro') view='pro'; } catch (_) {}
+  const group=document.createElement('div');
+  group.id='mbm-view';
+  group.setAttribute('role','group');
+  group.setAttribute('aria-label','Display detail');
+  function paint(){
+    root.dataset.mbmView=view;
+    for(const b of group.children) b.setAttribute('aria-pressed',String(b.value===view));
+  }
+  for(const [id,label] of [['simple','Simple'],['pro','Pro']]){
+    const b=document.createElement('button');
+    b.type='button'; b.value=id; b.textContent=label;
+    b.title=id==='simple'?'Show the essentials':'Show all readings and statistics';
+    b.addEventListener('click',e=>{
+      e.stopPropagation(); view=id; paint();
+      try { localStorage.setItem(key,id); } catch (_) {}
+    });
+    group.append(b);
+  }
+  for(const event of ['keydown','keyup']) group.addEventListener(event,e=>{
+    if(e.key==='Enter'||e.key===' ')e.stopPropagation();
+  });
+  function mount(){
+    const host=document.querySelector('.top .brand');
+    if(!host) return false;
+    host.after(group);
+    paint();
+    const bar=document.querySelector('.top');
+    const controls=document.querySelectorAll('.app .controls,#v6-race-tray');
+    function align(){
+      root.style.setProperty('--mbm-stat-top', Math.ceil(bar.getBoundingClientRect().bottom+6)+'px');
+      let top=window.innerHeight;
+      for(const control of controls) {
+        const rect=control.getBoundingClientRect();
+        if(rect.height>0 && rect.top>0)top=Math.min(top,rect.top);
+      }
+      root.style.setProperty('--mbm-stat-bottom', Math.ceil(window.innerHeight-top+6)+'px');
+    }
+    align();
+    if('ResizeObserver' in window){
+      const observer=new ResizeObserver(align);
+      observer.observe(bar);
+      for(const control of controls)observer.observe(control);
+    }
+    window.addEventListener('resize',align);
+    for(const panel of document.querySelectorAll('.panel.telemetry,.panel.score,.panel.race,#physicsPanel')){
+      panel.tabIndex=0;
+    }
+    const lensButton=document.getElementById('physicsBtn');
+    if(lensButton)lensButton.addEventListener('click',()=>{
+      const tools=document.getElementById('toolsMenuBtn');
+      if(tools&&tools.getAttribute('aria-expanded')==='true')tools.click();
+    });
+    return true;
+  }
+  if(!mount()){
+    const observer=new MutationObserver(()=>{if(mount())observer.disconnect()});
+    observer.observe(document.body,{childList:true,subtree:true});
+  }
 })();
 </script>
 </body>

@@ -168,8 +168,28 @@ await test('reviewed-discovery-and-real-screen-bindings',async()=>{
  const review=JSON.parse(fs.readFileSync('domain-split/play/discovery-review.json')),screens=JSON.parse(fs.readFileSync('domain-split/play/screens/manifest.json'));
  const key=r=>decodeURIComponent(r).replace(/index\.html$/,'').replace(/\/$/,'');
  const omitted=JSON.parse(fs.readFileSync(path.join(root,'play-discovery-report.json'))).omitted_discovery,expectedOmissions=[];
+ const earlierGuides=JSON.parse(fs.readFileSync('domain-split/play/previous-lessons-guides.json'));
+ const approved=JSON.parse(fs.readFileSync('domain-split/play/source-revisions.json')).payloads;
  let reviewedRoutes=0,realScreens=0;
- for(const [route,facts] of Object.entries(review.routes)){const g=data.games.find(g=>key(g.route)===key(route));assert(g);const payload=build.payloads.find(p=>key(p.route)===key(route));
+ for(const [route,current] of Object.entries(review.routes)){const g=data.games.find(g=>key(g.route)===key(route));assert(g);const payload=build.payloads.find(p=>key(p.route)===key(route));
+  // The Games release and capture jobs can select different Lessons revisions.
+  // A previous guide applies only to its own reviewed payload and exact successor.
+  let facts=current;
+  const earlier=earlierGuides[key(route)];
+  if(earlier&&earlier.successor===current.published_sha256){
+   const spec=approved[payload.path],previous=earlier.selection;
+   assert.equal(spec?.repository,'Lessons',route);
+   assert.equal(key(spec.route),key(route),route);
+   const hashes=new Set(spec.revisions.map(r=>r.published_sha256));
+   assert(hashes.has(previous.published_sha256)&&hashes.has(earlier.successor),'Unreviewed guide transition: '+route);
+   if(previous.published_sha256===payload.published_sha256){
+    assert.equal(selectedRevisions[payload.path]?.published_sha256,previous.published_sha256,route);
+    assert.deepEqual(g.controls,earlier.controls,route);
+    assert.equal(g.moodReason,previous.reason,route);
+    if('band' in previous)assert.equal(g.sessionBand,previous.band,route);
+    facts=previous;
+   }
+  }
   if(facts.published_sha256!==payload.published_sha256){assert(!g.moods?.length);assert(!Object.keys(g.details||{}).length);expectedOmissions.push({route:g.route,kind:'selection',reason:'Different approved game revision'});continue;}
   assert.deepEqual(g.moods,facts.moods);assert.deepEqual(g.details,facts.details||{});reviewedRoutes++;
  }

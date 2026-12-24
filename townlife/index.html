@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
-<meta name="description" content="Made by Matt: Town Life — Gold Master v1.0, an original local-first single-file emergent roleplay simulation with electrical utilities, powered CCTV, context-steering AI, civic governance, spatial partitioning and a closed progression economy.">
-<title>Made by Matt: Town Life — Gold Master v1.0</title>
+<meta name="description" content="Build a home, try a parcel shift, take on a role or explore Town Life at your own pace.">
+<title>Town Life · Made by Matt</title>
 <style>
 :root{
   --ink:#101827;
@@ -188,6 +188,106 @@ select,input[type="text"]{border:1px solid var(--line);background:var(--ink-2);c
 @media(pointer:coarse){#mobileControls{display:block}#cctvPipControls .btn,.btn-select-grid button{min-height:44px}.swatch{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
+
+<!-- MBM-R2-KIT:BEGIN v1.0.1 shared play options (graphics tier, one-hand touch, gamepad, daily streak) -->
+<script>/* MBM R2 KIT (head): graphics tier. Device-only, no network. Keys: mbm_gfx_tier (shared), read before the game boots. */
+(function(){"use strict";
+var pref="auto";try{var v=localStorage.getItem("mbm_gfx_tier");if(v==="high"||v==="low"||v==="auto")pref=v;}catch(_){}
+var n=navigator,weak=false;
+try{var coarse=matchMedia("(pointer:coarse)").matches,small=Math.min(screen.width,screen.height)<=820;
+weak=(coarse&&small)||(n.deviceMemory&&n.deviceMemory<=2);}catch(_){}
+var low=pref==="low"||(pref==="auto"&&weak);
+window.__MBM_R2={pref:pref,low:low,tier:low?"low":"high",auto:pref==="auto"};
+if(low){try{var real=window.devicePixelRatio||1;Object.defineProperty(window,"devicePixelRatio",{configurable:true,get:function(){return Math.min(real,1);}});}catch(_){}}
+})();</script>
+<script>/* MBM R2 KIT (body): options panel, one-hand touch, gamepad, daily streak. Device-only, no network.
+   New keys only: mbm_gfx_tier, mbm_r2_onehand, mbm_r2_streak_<game>. Existing game saves are never read or written. */
+(function(){"use strict";
+var CFG={"id":"townlife","gear":{"left":8,"top":64,"small":{"left":8,"top":64}},"pad":{"left":"ArrowLeft","right":"ArrowRight","up":"ArrowUp","down":"ArrowDown","a":"KeyE","b":"KeyF","x":"Space","y":"KeyN","start":"Escape","help":"Use the stick or D-pad to walk or drive. A interacts, B enters or leaves a vehicle, X drifts and Y uses nitro. Start closes a panel. Tap choices on screen."},"challenge":"Finish a parcel shift"};var R2=window.__MBM_R2||{pref:"auto",low:false,tier:"high",auto:true};
+var doc=document,LS={get:function(k){try{return localStorage.getItem(k);}catch(_){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(_){}}};
+var reduced=false;try{reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(_){}
+function key(type,code){try{var k=code==="Space"?" ":code.indexOf("Key")===0?code.slice(3).toLowerCase():code.indexOf("Arrow")===0?code:code.indexOf("Shift")===0?"Shift":code;window.dispatchEvent(new KeyboardEvent(type,{code:code,key:k,bubbles:true,cancelable:true}));}catch(_){}}
+var held={};function down(c){if(c&&!held[c]){held[c]=1;key("keydown",c);}}function up(c){if(c&&held[c]){delete held[c];key("keyup",c);}}
+function pulse(c,ms){if(!c)return;down(c);setTimeout(function(){up(c);},ms||350);}
+/* ---------- daily streak (one grace day) ---------- */
+var opted=LS.get("mbm_daily_optin_"+CFG.id)==="1";var SK="mbm_r2_streak_"+CFG.id;
+function dayNum(d){return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000);}
+function readStreak(){var s={last:0,n:0,best:0,grace:0};try{var o=JSON.parse(LS.get(SK)||"null");if(o&&typeof o.last==="number"&&typeof o.n==="number"){s.last=o.last;s.n=o.n;s.best=o.best||o.n;s.grace=o.grace||0;}}catch(_){}return s;}
+function markPlayed(){var s=readStreak(),t=dayNum(new Date());if(!opted||s.last===t)return s;s.n+=1;s.last=t;s.best=Math.max(s.n,s.best);LS.set(SK,JSON.stringify(s));return s;}
+function streakText(){var n=readStreak().n;return !opted?"Optional daily medals":n+" play days · "+(n>=10?"Gold":n>=5?"Silver":n>=1?"Bronze":"First medal at one day");}
+function dailyChallenge(){
+ var day=dayNum(new Date()),seed=day;
+ for(var i=0;i<CFG.id.length;i++)seed=(Math.imul(seed,31)+CFG.id.charCodeAt(i))>>>0;
+ return [CFG.challenge+".","Play a practice round, then try to beat it.","Try a different tactic on your second go.","Try for a clean first minute.",CFG.challenge+" in two tries.","Show someone the first move.","Take your time and aim for accuracy."][seed%7];
+}
+var active=0,lastAct=0,marked=false;
+function act(){var now=Date.now();if(panelOpen||doc.hidden)return;if(lastAct&&now-lastAct<5000)active+=Math.max(0,now-lastAct);lastAct=now;if(opted&&active>=45000&&(!marked||marked!==dayNum(new Date()))){marked=dayNum(new Date());active=0;markPlayed();refresh();}}
+["keydown","pointerdown","touchstart"].forEach(function(t){window.addEventListener(t,act,{capture:true,passive:true});});
+/* ---------- one-hand touch (opt-in) ---------- */
+var OH=CFG.oneHand||null,ohOn=LS.get("mbm_r2_onehand_"+CFG.id)==="1",touchDev=false;try{touchDev=("ontouchstart" in window)||matchMedia("(pointer:coarse)").matches;}catch(_){}
+var drag=null;
+function ohStart(e){if(drag||!ohOn||!OH||panelOpen||e.pointerType==="mouse")return;if(e.target&&e.target.closest&&e.target.closest("button,a,input,select,textarea,[role=button],#mbmr2-gear,#mbmr2-panel"))return;if(e.clientY<innerHeight*0.35)return;
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now(),dir:"",v:"",boost:false};(OH.hold||[]).forEach(down);}
+function ohMove(e){if(!drag||e.pointerId!==drag.id)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y,dead=14;
+ var dir=dx>dead?"R":dx<-dead?"L":"";if(dir!==drag.dir){up(OH.left);up(OH.right);if(dir==="L")down(OH.left);if(dir==="R")down(OH.right);drag.dir=dir;}
+ if(OH.stick){var v=dy>dead?"D":dy<-dead?"U":"";if(v!==drag.v){up(OH.up);up(OH.down);if(v==="U")down(OH.up);if(v==="D")down(OH.down);drag.v=v;}}
+ else if(OH.swipeUp&&!drag.boost&&dy<-60){drag.boost=true;pulse(OH.swipeUp,700);}
+ if(Math.abs(dx)>90)drag.x=e.clientX-(dx>0?90:-90);}
+function ohEnd(e){if(!drag||e.pointerId!==drag.id)return;up(OH.left);up(OH.right);up(OH.up);up(OH.down);(OH.hold||[]).forEach(up);drag=null;}
+window.addEventListener("pointerdown",ohStart,{capture:true,passive:true});window.addEventListener("pointermove",ohMove,{capture:true,passive:true});
+window.addEventListener("pointerup",ohEnd,{capture:true,passive:true});window.addEventListener("pointercancel",ohEnd,{capture:true,passive:true});
+window.addEventListener("blur",function(){Object.keys(held).forEach(up);drag=null;});
+/* ---------- gamepad ---------- */
+var GP=CFG.pad||null,padSeen=false,padState={};
+function padSet(name,on,code){if(!code)return;if(on&&!padState[name]){padState[name]=1;down(code);}else if(!on&&padState[name]){delete padState[name];up(code);}}
+function padPoll(){var pads=[];try{pads=navigator.getGamepads?navigator.getGamepads():[];}catch(_){}var p=null;for(var i=0;i<pads.length;i++)if(pads[i]&&pads[i].connected){p=pads[i];break;}
+ if(!p||panelOpen||doc.hidden){Object.keys(held).forEach(up);padState={};if(p)requestAnimationFrame(padPoll);else padPoll.on=0;return;}if(p&&GP){if(!padSeen){padSeen=true;refresh();}var ax=p.axes||[],b=p.buttons||[],pr=function(i){return !!(b[i]&&(b[i].pressed||b[i].value>0.5));};
+  padSet("l",(ax[0]||0)<-0.35||pr(14),GP.left);padSet("r",(ax[0]||0)>0.35||pr(15),GP.right);padSet("u",(ax[1]||0)<-0.5||pr(12),GP.up);padSet("d",(ax[1]||0)>0.5||pr(13),GP.down);
+  padSet("a",pr(0),GP.a);padSet("b",pr(1)||pr(7),GP.b);padSet("x",pr(2),GP.x);padSet("y",pr(3),GP.y);padSet("s",pr(9),GP.start);if(pr(0)||pr(9)||Math.abs(ax[0]||0)>0.35)act();}
+ requestAnimationFrame(padPoll);}
+if(GP&&navigator.getGamepads){window.addEventListener("gamepadconnected",function(){if(!padPoll.on){padPoll.on=1;padPoll();}});try{var g0=navigator.getGamepads();for(var gi=0;gi<g0.length;gi++)if(g0[gi]&&!padPoll.on){padPoll.on=1;padPoll();}}catch(_){}}
+/* ---------- panel ---------- */
+var css="#mbmr2-gear{position:fixed;left:8px;top:64px;z-index:2147481000;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(8,14,28,.62);color:#e8f6ff;font:700 18px/1 system-ui,sans-serif;cursor:pointer;opacity:.55;padding:0;touch-action:manipulation}#mbmr2-gear:hover,#mbmr2-gear:focus-visible{opacity:1;outline:2px solid #5fd3ff;outline-offset:2px}#mbmr2-gear[data-idle]{opacity:.18}"+
+"#mbmr2-panel{position:fixed;inset:0;z-index:2147481500;display:none;place-items:center;background:rgba(2,6,14,.72);font:500 15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;color:#e8f2fa}#mbmr2-panel[data-open]{display:grid}"+
+"#mbmr2-card{width:min(92vw,400px);max-height:88vh;overflow:auto;background:#0b1424;border:1px solid rgba(132,224,192,.35);border-radius:18px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}#mbmr2-card h2{margin:0 0 4px;font-size:19px;color:#84e0c0}#mbmr2-card p{margin:6px 0;color:#b4c5d4;font-size:13px}"+
+"#mbmr2-card .r2row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}#mbmr2-card button{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:#13233c;color:#e8f2fa;font:700 14px system-ui,sans-serif;cursor:pointer;touch-action:manipulation}#mbmr2-card button[aria-pressed=true]{background:#1d6e5a;border-color:#84e0c0}#mbmr2-card button[aria-pressed=true]::before{content:'\\2713 '}#mbmr2-card button:focus-visible{outline:2px solid #5fd3ff;outline-offset:2px}#mbmr2-card .r2lab{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#5fd3ff;margin-top:10px}#mbmr2-streak{font-weight:700;color:#ffe08a}";
+var st=doc.createElement("style");st.id="mbmr2-css";st.textContent=css;doc.head.appendChild(st);
+var gear=doc.createElement("button");gear.id="mbmr2-gear";gear.type="button";gear.setAttribute("aria-label","Play options: graphics and optional daily medals");gear.textContent="⚙";
+var panel=doc.createElement("div");panel.id="mbmr2-panel";panel.setAttribute("role","dialog");panel.setAttribute("aria-modal","true");panel.setAttribute("aria-label","Play options");
+var panelOpen=false,lastFocus=null;
+function btn(label,pressed,fn){var b=doc.createElement("button");b.type="button";b.textContent=label;if(pressed!==null)b.setAttribute("aria-pressed",pressed?"true":"false");b.addEventListener("click",fn);return b;}
+function refresh(){if(!panel||!panel.firstChild)return;build();}
+function build(){var c=doc.createElement("div");c.id="mbmr2-card";var h=doc.createElement("h2");h.textContent="Play options";c.appendChild(h);var mission=doc.createElement("p");mission.textContent="Today’s challenge · "+dailyChallenge();c.appendChild(mission);
+ var s=doc.createElement("p");s.id="mbmr2-streak";s.textContent=streakText();c.appendChild(s);
+ var sp=doc.createElement("p");sp.textContent="Play for 45 active seconds to earn a day. Breaks never cost a medal.";c.appendChild(sp);c.appendChild(btn(opted?"Daily medals on":"Daily medals off",opted,function(){opted=!opted;LS.set("mbm_daily_optin_"+CFG.id,opted?"1":"0");build();}));
+ var l1=doc.createElement("div");l1.className="r2lab";l1.textContent="Graphics";c.appendChild(l1);var r1=doc.createElement("div");r1.className="r2row";
+ [["auto","Auto"],["high","High"],["low","Low"]].forEach(function(o){r1.appendChild(btn(o[1],R2.pref===o[0],function(){LS.set("mbm_gfx_tier",o[0]);R2.pref=o[0];changed=true;build();}));});c.appendChild(r1);
+ var p1=doc.createElement("p");p1.textContent="Now running: "+(R2.low?"Low (smoother on older devices)":"High")+(R2.auto?", chosen automatically.":".")+(changed?" Your change applies when the game reloads.":"");c.appendChild(p1);
+ if(changed){var rr=doc.createElement("div");rr.className="r2row";rr.appendChild(btn("Reload now",null,function(){if(confirm("Reload this game? Finish or save your round first."))location.reload();}));c.appendChild(rr);}
+ if(OH&&touchDev){var l2=doc.createElement("div");l2.className="r2lab";l2.textContent="One-hand touch";c.appendChild(l2);var r2=doc.createElement("div");r2.className="r2row";
+  r2.appendChild(btn("On",ohOn,function(){ohOn=true;LS.set("mbm_r2_onehand_"+CFG.id,"1");build();}));r2.appendChild(btn("Off",!ohOn,function(){ohOn=false;LS.set("mbm_r2_onehand_"+CFG.id,"0");build();}));c.appendChild(r2);
+  var p2=doc.createElement("p");p2.textContent=OH.help;c.appendChild(p2);}
+ if(GP){var l3=doc.createElement("div");l3.className="r2lab";l3.textContent="Gamepad";c.appendChild(l3);var p3=doc.createElement("p");p3.textContent=(padSeen?"Connected. ":"Press any button on a gamepad to connect it. ")+GP.help;c.appendChild(p3);}
+ var r9=doc.createElement("div");r9.className="r2row";var cl=btn("Close",null,close);cl.id="mbmr2-close";r9.appendChild(cl);c.appendChild(r9);
+ var keep=doc.activeElement&&panel.contains(doc.activeElement)?doc.activeElement.textContent:null;panel.textContent="";panel.appendChild(c);
+ if(keep){var bs=c.querySelectorAll("button");for(var i=0;i<bs.length;i++)if(bs[i].textContent===keep){bs[i].focus();break;}}}
+var changed=false;
+function open(){lastFocus=doc.activeElement;Object.keys(held).forEach(up);drag=null;padState={};panelOpen=true;build();panel.setAttribute("data-open","");var b=panel.querySelector("button");if(b)b.focus();}
+function close(){panelOpen=false;panel.removeAttribute("data-open");try{(lastFocus&&lastFocus.focus?lastFocus:gear).focus();}catch(_){}}
+gear.addEventListener("click",function(e){e.stopPropagation();panelOpen?close():open();});
+panel.addEventListener("click",function(e){if(e.target===panel)close();});
+panel.addEventListener("keydown",function(e){e.stopPropagation();if(e.key==="Escape"){e.preventDefault();close();}else if(e.key==="Tab"){var bs=panel.querySelectorAll("button");if(!bs.length)return;var f=bs[0],l=bs[bs.length-1];if(e.shiftKey&&doc.activeElement===f){e.preventDefault();l.focus();}else if(!e.shiftKey&&doc.activeElement===l){e.preventDefault();f.focus();}}},true);
+["keyup","pointerdown","pointerup","touchstart","touchend","mousedown","click"].forEach(function(t){panel.addEventListener(t,function(e){e.stopPropagation();});});
+/* fade the gear while playing so it never hides the game */
+var idleT=0;function wake(){gear.removeAttribute("data-idle");clearTimeout(idleT);idleT=setTimeout(function(){if(!panelOpen)gear.setAttribute("data-idle","");},4000);}
+["pointermove","pointerdown","keydown"].forEach(function(t){window.addEventListener(t,function(e){if(t==="keydown"&&!/Escape|KeyP|Tab/.test(e.code||""))return;wake();},{capture:true,passive:true});});
+function place(){var g=CFG.gear||{},s=(innerWidth<=500&&g.small)||g;gear.style.left=gear.style.right=gear.style.top=gear.style.bottom="auto";if(s.right!=null)gear.style.right=s.right+"px";else gear.style.left=(s.left!=null?s.left:8)+"px";if(s.bottom!=null)gear.style.bottom=s.bottom+"px";else gear.style.top=(s.top!=null?s.top:64)+"px";}
+window.addEventListener("resize",place);
+function mount(){place();(doc.body||doc.documentElement).appendChild(gear);(doc.body||doc.documentElement).appendChild(panel);wake();}
+if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
+window.__MBM_R2_KIT__={version:"1.0.1",game:CFG.id,tier:R2.tier,streak:readStreak,markPlayed:markPlayed,open:open,close:close,selfTest:function(){var t=dayNum(new Date());return{ok:typeof t==="number"&&!!doc.getElementById("mbmr2-gear"),tier:R2.tier};}};
+})();</script>
+<!-- MBM-R2-KIT:END -->
 </head>
 <body>
 <!-- MBM-MAKER-SPLASH:BEGIN generated by tools/render_maker_splash.py, do not edit by hand -->
@@ -253,8 +353,8 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
 
 <div id="brandBlock" class="hud cut">
   <div class="eyebrow">Made by Matt</div>
-  <div class="brand">TOWN LIFE <span style="color:var(--coral)">v1.0</span></div>
-  <div class="tiny">Gold Master • Utilities, CCTV & Governance</div>
+  <div class="brand">TOWN LIFE</div>
+  <div class="tiny">Explore • Work • Build</div>
 </div>
 
 <div id="topbar" class="hud cut" aria-label="Town controls">
@@ -267,6 +367,7 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
     <option value="Mayor">Mayor</option>
     <option value="Mischief">Mischief</option>
   </select>
+  <button class="btn" id="parcelDeskBtn">Parcels</button>
   <button class="btn" id="avatarBtn">Wardrobe</button>
   <button class="btn" id="vehicleBtn">Vehicle</button>
   <button class="btn" id="sirenBtn">Siren</button>
@@ -395,20 +496,49 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
       <div>
         <div class="eyebrow">A Made by Matt original</div>
         <h1>Town Life</h1>
-        <p class="release-status">Gold Master v1.0 preview — verified in Chromium, Firefox and WebKit. Physical device checks (Chromebook, phone) are still pending.</p>
-        <p>An original local-first emergent roleplay simulation with household electrical grids, breaker failures, powered CCTV surveillance, context-steering traffic, civic governance, spatially partitioned AI, dynamic powertrain handling and a closed legacy economy.</p>
-        <div class="field"><label for="profileName">Player name</label><input id="profileName" type="text" maxlength="18" value="Player" autocomplete="off"></div>
+        <p class="release-status">Pick a role, build a home or sort parcels for a quick payday.</p>
+        <div class="field"><label for="profileName">Nickname · optional</label><input id="profileName" type="text" maxlength="18" value="Player" autocomplete="off"></div>
         <div class="actions"><button class="btn primary" id="startBtn">Enter Town</button><button class="btn" id="openHelpFromWelcome">Controls</button></div>
-        <div class="featureList">
-          <div class="feature"><b>Utility Grid</b><br>Mains, generator, solar and battery sources feed wired circuits with live wattage, overload trips and blackouts.</div>
-          <div class="feature"><b>Powered Surveillance</b><br>Place CCTV cameras and monitors, cycle low-resolution PiP feeds and lose signal when security power is cut.</div>
-          <div class="feature"><b>Context-Steering Town</b><br>Fifteen vehicles and flowing pedestrians use eight-ray obstacle avoidance to route around roadblocks and congestion.</div>
-          <div class="feature"><b>Civic Legacy</b><br>Mayor decrees, prosperity tiers, four-stage businesses, fleet expansion and dividends close the full economy loop.</div>
-        </div>
       </div>
-      <div class="logoMark">MBM</div>
+      <svg class="townPoster" viewBox="0 0 360 360" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="townSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#67ced8"/><stop offset="1" stop-color="#feefa7"/></linearGradient>
+          <g id="townTree"><path d="M-4-13h8V8h-8z" fill="#794b37"/><ellipse cy="-28" rx="21" ry="31" fill="#147a64"/><ellipse cx="-5" cy="-35" rx="15" ry="22" fill="#75c960"/></g>
+          <g id="townHouse"><path d="M0 0h95v81H0z" fill="#ffdfab"/><path d="M-7 0L17-34h61L101 0Z" fill="#e95c40"/><path d="M0 0h95v6H0z" fill="#bc4330"/><g fill="#21566c" stroke="#fef5d6" stroke-width="4"><path d="M9 18h23v24H9zM62 18h23v24H62zM34 36h25v45H34z"/></g><circle cx="54" cy="59" r="2" fill="#ffa945"/></g>
+        </defs>
+        <rect width="360" height="360" fill="url(#townSky)"/>
+        <circle cx="253" cy="84" r="49" fill="#fff0ad"/>
+        <path d="M0 98Q10 85 29 87Q43 48 79 77Q103 71 113 98ZM135 53Q149 34 166 43Q186 17 208 53Z" fill="#f9fce7"/>
+        <path d="M0 160Q104 64 225 169Q319 74 360 111V250H0Z" fill="#3f9784"/>
+        <path d="M0 139h58v36h38v-65h45v53h57v-40h62v38h56V99h44v142H0Z" fill="#397890"/>
+        <path d="M112 126h12m-12 17h12m86-6h32m-32 17h32m86-37h19m-19 16h19" stroke="#94d1bd" stroke-width="8" stroke-dasharray="7 5"/>
+        <path d="M0 204H360V360H0Z" fill="#99ce68"/>
+        <use href="#townHouse" x="5" y="161"/><use href="#townHouse" x="273" y="151"/>
+        <use href="#townTree" x="270" y="229"/><use href="#townTree" x="71" y="233"/>
+        <rect x="96" y="161" width="160" height="89" rx="3" fill="#ffbd68"/>
+        <rect x="88" y="128" width="176" height="37" rx="6" fill="#173b4e"/>
+        <text x="176" y="153" text-anchor="middle" fill="#fff3ce" font-family="system-ui" font-size="18" font-weight="900" letter-spacing="2">PARCELS</text>
+        <path d="M104 178h53v52h-53zM188 177h55v73h-55z" fill="#245976" stroke="#fff2cd" stroke-width="4"/>
+        <path d="M94 167h164v23H94z" fill="#fffae0"/><path d="M94 179h164" stroke="#ed5944" stroke-dasharray="15 15" stroke-width="25"/>
+        <use href="#townTree" x="20" y="237"/><use href="#townTree" x="340" y="239"/>
+        <path d="M0 249H360V360H0Z" fill="#425975"/><path d="M0 254H360" stroke="#f4dcc6" stroke-width="12"/><path d="M0 325H360" stroke="#ffd269" stroke-width="5" stroke-dasharray="26 20"/>
+        <g transform="translate(85 239)"><ellipse cx="84" cy="60" rx="90" ry="10" fill="#263c51"/><rect x="0" y="-2" width="109" height="58" rx="7" fill="#ffae40"/>
+          <path d="M110 9H141L166 37V56H110Z" fill="#fc6644"/><path d="M117 16H137L153 35H117Z" fill="#aaebed"/>
+          <path d="M38 26H73m-13-11 13 11-13 11" stroke="#fffddd" stroke-width="7" fill="none"/>
+          <g stroke="#142f40" fill="#aec2c3" stroke-width="10"><circle cx="28" cy="54" r="11"/><circle cx="136" cy="54" r="11"/></g>
+        </g>
+      </svg>
     </div>
   </div>
+</div>
+
+<div id="parcelDesk" class="modalWrap" aria-labelledby="parcelTitle">
+ <div class="modal cut">
+  <div class="row"><div><div class="eyebrow">Parcel depot</div><h2 id="parcelTitle">Quick shift</h2></div><button class="btn" type="button" data-close="parcelDesk">Close</button></div>
+  <div class="parcelOrder"><div id="parcelRequest" aria-live="polite"></div><strong id="parcelCount"></strong></div>
+  <div id="parcelBelt"></div>
+  <div class="row"><p id="parcelReport" role="status"></p><button class="btn" id="parcelHint">Hint</button></div>
+ </div>
 </div>
 
 <div id="plotModal" class="modalWrap">
@@ -533,7 +663,7 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
       <div class="card"><h3>Profile</h3><div class="field"><label for="settingsName">Player name</label><input id="settingsName" type="text" maxlength="18"></div><button class="btn secondary" id="saveNameBtn">Update name</button></div>
       <div class="card"><h3>Comfort</h3><label class="check"><input type="checkbox" id="audioToggle" checked> Procedural sound</label><label class="check"><input type="checkbox" id="motionToggle"> Reduced motion</label><label class="check"><input type="checkbox" id="contrastToggle"> High contrast</label><label class="check"><input type="checkbox" id="timeToggle"> Freeze town time</label><label class="check"><input type="checkbox" id="cameraToggle" checked> Cinematic camera effects</label><label class="check"><input type="checkbox" id="weatherToggle" checked> Weather particles</label><label class="check"><input type="checkbox" id="visionToggle" checked> Police vision cones</label><label class="check"><input type="checkbox" id="telemetryToggle" checked> Vehicle telemetry</label><label class="check"><input type="checkbox" id="cctvToggle" checked> CCTV picture-in-picture</label><label class="check"><input type="checkbox" id="utilityToggle" checked> Property utility telemetry</label><div class="field" style="margin-top:9px"><label for="weatherSelect">Weather mode</label><select id="weatherSelect"><option value="auto">Automatic</option><option value="clear">Clear</option><option value="rain">Rain</option><option value="fog">Fog</option></select></div></div>
       <div class="card"><h3>Save tools</h3><p>Export or import the complete versioned town state.</p><div class="actions"><button class="btn" id="exportBtn">Export JSON</button><button class="btn" id="importBtn">Import JSON</button><input type="file" id="importFile" accept="application/json" hidden></div></div>
-      <div class="card"><h3>Reset</h3><p>Clears this version’s progress. Legacy saves remain untouched.</p><button class="btn danger" id="resetBtn">Reset town</button></div>
+      <div class="card"><h3>Reset</h3><p>Clears the current town. Older saves are kept.</p><button class="btn danger" id="resetBtn">Reset town</button></div>
     </div>
     <div class="actions"><button class="btn" data-close="settingsModal">Close</button></div>
   </div>
@@ -546,7 +676,7 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
       <b>Walk or drive:</b> WASD or arrow keys. <b>Interact:</b> E. <b>Enter or exit vehicle:</b> F. <b>Spawn vehicle:</b> V. <b>Drift:</b> Space. <b>Siren:</b> H. <b>Headlights:</b> L. <b>Horn:</b> X. <b>Build:</b> B. <b>Rotate furniture:</b> R. <b>Remove:</b> right-click or use the Remove Tool.<br><br>
       Walk through marked door thresholds to enter buildings. Roofs dissolve only when the on-foot player is genuinely inside. Furniture such as sofas, beds, lamps and televisions can be used with E outside build mode.<br><br>
       Role jobs retain distinct mechanics: Courier cargo physics, Paramedic pulse timing, Officer sector scans, Builder contracts, Resident errands and Mischief safe cracking.<br><br>
-      <b>Gold systems:</b> approach named citizens and press E to talk; open the Town Ledger to manage affinity, businesses, operations, governance and tuning. Claim a home, place powered appliances, cameras and monitors, then open Utilities to select mains, generator or solar power. Build mode includes a Wire Circuits tool that assigns devices to lighting, appliance, security or workshop circuits. CCTV feeds depend on an online breaker and security circuit. Traffic, pedestrians and interceptors use context steering around roadblocks. Mayor decrees change patrols, deed prices, solar performance and commercial income.
+      <b>Town life</b> · Select Parcels to earn £24 for six orders. You can come back to a part-finished shift in this tab. Approach residents and press E to talk. Open the Town Ledger for relationships, businesses, operations, governance and tuning. Claim a home, place powered appliances, cameras and monitors, then open Utilities to select mains, generator or solar power. Build mode includes a Wire Circuits tool that assigns devices to lighting, appliance, security or workshop circuits. CCTV feeds depend on an online breaker and security circuit. Traffic, pedestrians and interceptors use context steering around roadblocks. Mayor decrees change patrols, deed prices, solar performance and commercial income.
     </div>
     <div class="actions"><button class="btn primary" data-close="helpModal">Got it</button></div>
   </div>
@@ -2647,6 +2777,72 @@ function abandonOperation(){
 }
 
 let jobDropAsked=-1e9;
+// A short local parcel shift can coexist with a role job. The existing town
+// cash and event ledger own the payout. An incomplete tray stays in this tab.
+const ParcelShift={
+  items:['Tools','Seeds','Mugs'],stops:['Cafe','Market','Garage'],tray:[],orders:[],count:0,paid:false,
+  mix(values){
+    const a=values.slice();
+    for(let i=a.length-1;i>0;i--){const n=Math.floor(Math.random()*(i+1));[a[i],a[n]]=[a[n],a[i]]}
+    return a;
+  },
+  fill(){
+    const offset=Math.floor(Math.random()*3);
+    const pool=Array.from({length:9},(_,i)=>i).filter(i=>(i%3+offset)%3!==Math.floor(i/3));
+    this.tray=this.mix(pool);this.orders=this.mix(pool).slice(0,3);
+  },
+  open(){
+    if(buildMode){notify('Finish building before taking a parcel shift.','gold');return}
+    if(this.paid||!this.tray.length){this.count=0;this.paid=false;this.fill()}
+    this.render();openModal('parcelDesk');
+  },
+  render(message='Match the item and destination. Six orders pay £24.'){
+    const target=this.orders[0];
+    $('parcelHint').textContent='Hint';
+    $('parcelRequest').textContent=this.items[target%3]+' → '+this.stops[Math.floor(target/3)];
+    $('parcelCount').textContent=this.count+' / 6';
+    $('parcelReport').textContent=message;
+    $('parcelBelt').innerHTML=this.tray.map((id,slot)=>{
+      const item=id%3,stop=Math.floor(id/3);
+      const colour=['#fc876b','#bde793','#80d8eb'][stop];
+      const diagram=[
+       '<path d="M56 30Q42 26 42 40L52 34L59 41L53 52Q68 54 68 42L86 55L92 48L68 35Q66 21 56 30Z" fill="#344966"/>',
+       '<path d="M65 56Q65 31 48 30Q46 47 65 47Q84 47 85 27Q63 30 65 45Z" fill="#14745b"/>',
+       '<path d="M49 30H76V50Q62 62 49 50Z" fill="#2b6382"/><path d="M76 34Q93 34 83 46H76" fill="none" stroke="#2b6382" stroke-width="4"/>'
+      ][item];
+      return '<button type="button" data-parcel="'+slot+'" class="parcelItem"><svg aria-hidden="true" viewBox="0 0 132 80">'+
+       '<ellipse cx="68" cy="69" rx="52" ry="8" fill="#0c1c3080"/><path d="M15 21L32 6H100L115 21V68H15Z" fill="#d78f48"/>'+
+       '<path d="M15 21L32 6H100L115 21Z" fill="#ffdf95"/><path d="M57 6H75L79 22H53Z" fill="#fff1be"/>'+
+       '<rect x="16" y="21" width="99" height="45" rx="3" fill="#f2b966"/><path d="M17 21H32V66H17Z" fill="'+colour+'"/>'+
+       '<rect x="38" y="25" width="58" height="35" rx="6" fill="#fff9e6"/>'+diagram+'</svg>'+this.items[item]+'<small>'+this.stops[stop]+'</small></button>';
+    }).join('');
+  },
+  choose(slot){
+    if(this.paid||$('parcelDesk').style.display!=='grid'||replacementPending)return;
+    const target=this.orders[0],got=this.tray[slot];
+    if(got!==target){
+      $('parcelReport').textContent=got%3===target%3?'Right item. Check the destination.':'Check the item on the order. Try again.';
+      return;
+    }
+    this.count++;this.orders.shift();
+    if(this.count===6){
+      this.paid=true;
+      const before=state.cash;
+      addMoney(24,'Parcel shift');
+      const payout=Math.round(state.cash-before);
+      recordTownEvent('parcels-sorted',{reward:payout});updateUI(true);
+      if(!saveNow())saveSoon();
+      $('parcelRequest').textContent='Van loaded';$('parcelCount').textContent='6 / 6';
+      $('parcelBelt').innerHTML='<div class="paySlip">Shift complete<strong>+£'+payout+'</strong>Town balance £'+Math.round(state.cash)+'</div>';
+      $('parcelReport').textContent=payout<24?'Your balance has reached its limit.':'Your town is waiting. Carry on or take another shift.';
+      $('parcelHint').textContent='Again';$('parcelHint').focus({preventScroll:true});
+      return;
+    }
+    if(!this.orders.length)this.fill();
+    this.render(this.count===3?'Second van. The new parcels are in.':'Loaded. Find the next parcel.');
+    $('parcelBelt').querySelector('button').focus({preventScroll:true});
+  }
+};
 function startRoleJob(){
   wakeAudio();
   if(state.mission){
@@ -2959,7 +3155,7 @@ const asphaltTile=document.createElement('canvas');asphaltTile.width=64;asphaltT
 const puddles=[{x:1110,y:760,rx:58,ry:13},{x:1670,y:1460,rx:72,ry:15},{x:820,y:1415,rx:52,ry:12},{x:1840,y:810,rx:64,ry:14},{x:1380,y:1040,rx:48,ry:11}];
 function hashNoise(x,y,seed=1){let n=(x*374761393+y*668265263+seed*1442695041)>>>0;n=(n^(n>>13))*1274126177>>>0;return((n^(n>>16))>>>0)/4294967295}
 function initialiseVisualAssets(){
-  asphaltCtx.fillStyle='#273241';asphaltCtx.fillRect(0,0,64,64);
+  asphaltCtx.fillStyle='#44566a';asphaltCtx.fillRect(0,0,64,64);
   for(let y=0;y<64;y+=2)for(let x=0;x<64;x+=2){const n=hashNoise(x,y,17);asphaltCtx.fillStyle=n>.72?`rgba(255,255,255,${.015+n*.025})`:`rgba(0,0,0,${.012+(1-n)*.024})`;asphaltCtx.fillRect(x,y,1,1)}
   asphaltCtx.strokeStyle='rgba(255,255,255,.018)';asphaltCtx.lineWidth=1;for(let i=0;i<6;i++){asphaltCtx.beginPath();asphaltCtx.moveTo(0,8+i*11);asphaltCtx.lineTo(64,5+i*11);asphaltCtx.stroke()}
   asphaltPattern=ctx.createPattern(asphaltTile,'repeat');
@@ -3021,8 +3217,8 @@ function drawZebra(c,x,y,w,h,horizontal){
   for(let i=0;i<length;i+=18){if(horizontal)c.fillRect(x+i,y,9,h);else c.fillRect(x,y+i,w,9)}
 }
 function drawGround(c){
-  c.fillStyle='#132033';c.fillRect(0,0,WORLD.w,WORLD.h);
-  c.fillStyle='#183525';c.fillRect(0,0,WORLD.w,640);c.fillRect(0,960,760,360);c.fillRect(2040,960,760,360);c.fillRect(0,1580,WORLD.w,620);
+  c.fillStyle='#294d48';c.fillRect(0,0,WORLD.w,WORLD.h);
+  c.fillStyle='#448266';c.fillRect(0,0,WORLD.w,640);c.fillRect(0,960,760,360);c.fillRect(2040,960,760,360);c.fillRect(0,1580,WORLD.w,620);
   c.fillStyle=asphaltPattern||'#273241';for(const road of roads)c.fillRect(road.x,road.y,road.w,road.h);drawKerbs(c);drawWetRoads(c);
   c.strokeStyle='rgba(255,200,87,.68)';c.lineWidth=3;c.setLineDash([24,22]);c.beginPath();c.moveTo(0,800);c.lineTo(WORLD.w,800);c.moveTo(0,1450);c.lineTo(WORLD.w,1450);c.moveTo(900,0);c.lineTo(900,WORLD.h);c.moveTo(1900,0);c.lineTo(1900,WORLD.h);c.stroke();c.setLineDash([]);
   drawZebra(c,1360,640,80,160,false);drawZebra(c,1360,1320,80,160,false);drawZebra(c,760,1080,280,80,true);drawZebra(c,1760,1080,280,80,true);
@@ -3072,7 +3268,7 @@ function drawPlacedProps(c,plot){
 }
 function drawPlot(c,plot){
   if(plot.house){const shell=houseShell(plot);c.fillStyle='rgba(4,9,18,.48)';c.fillRect(shell.x+11,shell.y+14,shell.w+5,shell.h+6)}
-  c.fillStyle=plot.owner===state.profile?'#233a2f':'#1d2d25';c.fillRect(plot.x,plot.y,plot.w,plot.h);
+  c.fillStyle=plot.owner===state.profile?'#31785d':'#2c604f';c.fillRect(plot.x,plot.y,plot.w,plot.h);
   c.strokeStyle=plot.owner?(plot.owner===state.profile?'#64d8d4':'#8b97aa'):'rgba(255,248,238,.16)';c.lineWidth=3;c.strokeRect(plot.x,plot.y,plot.w,plot.h);
   if(plot.house){drawHouseInterior(c,plot);drawPlacedProps(c,plot);drawHouseRoof(c,plot)}
   else{c.fillStyle='rgba(255,248,238,.58)';c.font='800 14px system-ui';c.textAlign='center';c.fillText(`PLOT ${plot.id} • VACANT`,plot.x+plot.w/2,plot.y+plot.h/2)}
@@ -3109,17 +3305,81 @@ function drawCivicRoof(c,location){
   if(location.interiorAlpha<=.01)return;const focusX=player.x-location.x,focusY=player.y-location.y;let seed=0;for(const ch of location.id)seed=seed*31+ch.charCodeAt(0);
   drawRoofBuffer(c,location.x,location.y,location.w,location.h,location.interiorAlpha,seed,focusX,focusY,(r,w,h)=>{
     r.fillStyle=location.colour;r.fillRect(0,0,w,h);r.fillStyle='rgba(255,255,255,.23)';r.fillRect(0,0,w,4);r.fillStyle='rgba(0,0,0,.36)';r.fillRect(0,h-6,w,6);r.strokeStyle='rgba(255,248,238,.23)';r.lineWidth=3;r.strokeRect(1.5,1.5,w-3,h-3);r.fillStyle='#d9eff0';r.fillRect(26,54,w-52,44);r.fillStyle='#101827';for(let wx=38;wx<w-38;wx+=58)r.fillRect(wx,63,34,26);r.fillStyle='#fff8ee';r.font='900 14px system-ui';r.textAlign='center';r.fillText(location.name,w/2,30);
+    decorateShop(r,w,h,location);
   },`civic-${location.id}`);
 }
 function drawCivicBuilding(c,location){c.fillStyle='rgba(4,9,18,.52)';c.fillRect(location.x+10,location.y+14,location.w+5,location.h+7);drawCivicInterior(c,location);drawCivicRoof(c,location)}
+// Cache the illustrated surfaces. The original collision, camera, weather,
+// interior cutaway and lighting passes continue to own the simulation.
+let parkCanvas;
+function parkArtwork(){
+  if(parkCanvas)return parkCanvas;
+  parkCanvas=document.createElement('canvas');parkCanvas.width=300;parkCanvas.height=380;
+  const r=parkCanvas.getContext('2d');
+  const dot=(x,y,rad,tint)=>{r.fillStyle=tint;r.beginPath();r.arc(x,y,rad,0,Math.PI*2);r.fill()};
+  const lawn=r.createLinearGradient(0,0,300,380);lawn.addColorStop(0,'#72b06c');lawn.addColorStop(1,'#347b56');
+  r.fillStyle=lawn;r.fillRect(0,0,300,380);
+  for(let i=0;i<520;i++){
+    const x=hashNoise(i,15)*300,y=hashNoise(17,i)*380;
+    r.fillStyle=i%3?'#b9da733f':'#12523f32';r.fillRect(x,y,3,4);
+  }
+  r.strokeStyle='#e4c693';r.lineWidth=23;r.beginPath();r.moveTo(150,0);r.lineTo(150,380);r.moveTo(0,160);r.lineTo(300,160);r.stroke();
+  dot(150,160,62,'#fff0c2');dot(150,160,52,'#b4cfb0');
+  for(const [x,y] of [[40,49],[94,80],[207,42],[260,92],[40,243],[76,315],[217,286],[264,231]]){
+    dot(x+8,y+13,34,'#12393068');dot(x,y,33,'#1b6650');dot(x-13,y-11,23,'#2e8b58');dot(x+11,y-6,18,'#50a35c');dot(x-8,y-20,14,'#91c86d');
+    for(let j=0;j<8;j++)dot(x+Math.cos(j)*21,y+Math.sin(j)*21,2.8,j%3?'#f6b964':'#ffe794');
+  }
+  r.fillStyle='#163f3b';r.fillRect(0,343,300,37);
+  return parkCanvas;
+}
+function decorateShop(r,w,h,location){
+  const details={
+    police:['#4273ba','★'],clinic:['#189a87','+'],bank:['#487193','£'],cafe:['#d57850','☕'],
+    market:['#538353','✿'],depot:['#db9041','→'],garage:['#336b87','⚙'],school:['#8161a9','✎'],
+    laundry:['#337f97','≈'],townhall:['#85714c','◆']
+  };
+  const [accent,symbol]=details[location.id]||[location.colour,'◆'];
+  const rect=(x,y,b,d,f,col)=>{r.fillStyle=col;r.beginPath();r.roundRect(x,y,b,d,f);r.fill()};
+  const roof=r.createLinearGradient(0,0,w*.4,h);roof.addColorStop(0,accent);roof.addColorStop(1,location.colour);
+  rect(0,0,w,h,9,roof);
+  for(let x=8;x<w-6;x+=13){r.fillStyle='#ffffff0c';r.fillRect(x,5,2,h-10)}
+  rect(4,7,w-8,43,7,'#102d43');rect(13,13,31,31,7,accent);
+  r.fillStyle='#fff5d1';r.textAlign='center';r.font='900 21px system-ui';r.fillText(symbol,28,36);
+  r.font='800 17px system-ui';r.fillText(location.name,w/2+12,35,w-70);
+  rect(12,57,w-24,52,5,'#d1e4d9');
+  const count=Math.floor((w-30)/46),stride=(w-38)/count;
+  for(let i=0;i<count;i++){
+    const x=19+stride*i;
+    rect(x,64,stride-5,38,3,'#1d3a50');rect(x+3,66,stride-11,26,2,'#6db6c0');
+    r.fillStyle='#c6f4ee9e';r.beginPath();r.moveTo(x+4,66);r.lineTo(x+stride-10,66);r.lineTo(x+4,85);r.fill();
+  }
+  rect(12,118,w-24,h-132,6,'#16283744');
+  for(let x=20;x<w-28;x+=34){r.fillStyle='#ebdbb841';r.fillRect(x,124,4,h-149)}
+  const dx=location.door.x-location.x;
+  rect(dx-53,h-65,106,65,5,'#f0d29c');
+  rect(dx-40,h-54,80,54,4,'#163849');
+  rect(dx-35,h-51,32,43,3,'#62b6c5');rect(dx+3,h-51,32,43,3,'#62b6c5');
+  rect(dx-59,h-80,118,20,4,'#fff4da');
+  for(let j=0;j<6;j++)rect(dx-58+j*19.5,h-80,10,23,2,accent);
+  rect(dx-45,h-5,90,5,2,'#f9d890');
+  for(const x of [24,w-73]){
+    rect(x,h-59,48,43,4,'#273d50');
+    for(let j=0;j<6;j++)rect(x+5,h-54+j*6,38,3,1,'#768d94');
+  }
+}
 function drawPark(c){
-  c.fillStyle='#214f34';c.fillRect(760,1580,300,380);c.fillStyle='#2e6c43';for(let i=0;i<7;i++){c.beginPath();c.arc(800+(i%3)*92,1630+Math.floor(i/3)*100,24,0,Math.PI*2);c.fill()}
+  c.drawImage(parkArtwork(),760,1580);
   c.fillStyle='#8b5d35';c.fillRect(835,1805,130,20);const tier=CivicManager.fountainTier();if(tier>0){c.fillStyle='rgba(100,216,212,.22)';c.beginPath();c.arc(910,1740,28+tier*8,0,Math.PI*2);c.fill();c.strokeStyle='#9fd6ec';c.lineWidth=2+tier;c.beginPath();c.arc(910,1740,20+tier*7,0,Math.PI*2);c.stroke();for(let i=0;i<tier*2;i++){const a=i/(tier*2)*Math.PI*2;c.beginPath();c.moveTo(910,1740);c.quadraticCurveTo(910+Math.cos(a)*28,1705-tier*5,910+Math.cos(a)*35,1740+Math.sin(a)*16);c.stroke()}}c.fillStyle='rgba(255,248,238,.7)';c.font='800 14px system-ui';c.textAlign='center';c.fillText(`NORTHSTAR PARK • PROSPERITY ${Math.round(state.governance.prosperity)}`,910,1940);
 }
 function drawCar(c){
   c.save();c.translate(car.x,car.y);c.rotate(car.angle);
   if(state.vehicleTune.underglow!=='off'){c.fillStyle='rgba(100,216,212,.10)';c.beginPath();c.ellipse(0,0,46,27,0,0,Math.PI*2);c.fill()}
   c.fillStyle='rgba(0,0,0,.35)';c.fillRect(-38+4,-20+4,76,40);c.fillStyle=roleVehicleColour();c.fillRect(-38,-20,76,40);c.fillStyle='#9fd6ec';c.fillRect(-6,-15,25,30);c.fillStyle=car.lights?'#fff3a6':'#626e7e';c.fillRect(34,-14,4,8);c.fillRect(34,6,4,8);
+  c.fillStyle='#172a3a';for(const tx of [-26,15])for(const ty of [-22,17])c.fillRect(tx,ty,15,5);
+  c.fillStyle='#f9ffd966';c.fillRect(-31,-18,60,3);
+  c.fillStyle='#263d54';c.fillRect(-28,-13,11,26);c.fillRect(6,-14,15,28);
+  c.fillStyle='#8acbd8';c.fillRect(8,-12,10,24);
+  c.fillStyle='#ffebaa';c.fillRect(-38,-16,3,7);c.fillRect(-38,9,3,7);
   if(state.cargo){c.fillStyle=state.cargo.fragile?'#d6eef2':'#b45309';c.fillRect(-31,-11,19,22);c.strokeStyle='#ffc857';c.strokeRect(-31,-11,19,22)}
   if(car.siren){const flash=Math.floor(performance.now()/140)%2;c.fillStyle=flash?'#ff4d6d':'#6aa8ff';c.fillRect(-4,-18,8,36)}
   c.restore();
@@ -3273,6 +3533,14 @@ function wireInterface(){
   $('buildBtn').onclick=()=>toggleBuild();
   $('lightsBtn').onclick=toggleLights;
   $('jobBtn').onclick=startRoleJob;
+  $('parcelDeskBtn').onclick=()=>ParcelShift.open();
+  $('parcelBelt').onclick=e=>{const b=e.target.closest('[data-parcel]');if(b)ParcelShift.choose(Number(b.dataset.parcel))};
+  $('parcelHint').onclick=()=>{
+    if(ParcelShift.paid){ParcelShift.paid=false;ParcelShift.count=0;ParcelShift.fill();ParcelShift.render();$('parcelBelt').querySelector('button').focus();return}
+    const slot=ParcelShift.tray.indexOf(ParcelShift.orders[0]);
+    const item=$('parcelBelt').querySelector('[data-parcel="'+slot+'"]');
+    if(item){item.classList.add('clue');item.focus({preventScroll:true});$('parcelReport').textContent='Try the outlined parcel.'}
+  };
   $('ledgerBtn').onclick=()=>TownLedger.open('citizens');$('utilityBtn').onclick=()=>UtilityConsole.open();$('cctvBtn').onclick=()=>CCTVManager.open('auto');$('nitroBtn').onclick=()=>VehicleTuning.activateNitro();document.querySelectorAll('[data-ledger-tab]').forEach(button=>button.onclick=()=>{TownLedger.tab=button.dataset.ledgerTab;TownLedger.render()});
   $('settingsBtn').onclick=()=>{$('settingsName').value=state.profile;openModal('settingsModal')};
   $('finishBuildBtn').onclick=()=>toggleBuild(false);
@@ -3287,7 +3555,7 @@ function wireInterface(){
   $('importBtn').onclick=()=>$('importFile').click();
   $('importFile').onchange=async event=>{const file=event.target.files?.[0];if(!file)return;event.target.value='';try{applyImportedState(JSON.parse(await file.text()))}catch(error){notify(`Import failed: ${error.message}`,'danger')}};
   $('resetBtn').onclick=()=>{
-    if(!confirm('Reset Town Life v1.0 progress in this browser?'))return;
+    if(!confirm('Reset Town Life progress in this browser?'))return;
     // A fresh current save prevents startup from importing a legacy save again.
     replaceProgress(defaultState());
   };
@@ -3566,9 +3834,9 @@ body.town-view-resting .actionPad button{-webkit-backdrop-filter:none;backdrop-f
 <div id="v6TownFinish" aria-hidden="true"><span>ROLE JOB COMPLETE</span></div>
 <section id="v6TownIntro" role="dialog" aria-modal="true" aria-labelledby="v6TownIntroTitle" aria-describedby="v6TownIntroCopy" hidden>
   <div class="v6-town-intro-card cut">
-    <div class="v6-town-intro-kicker">MADE BY MATT · TOWN LIFE · AAA V6</div>
-    <h2 class="v6-town-intro-title" id="v6TownIntroTitle">NORTHSTAR IS YOURS</h2>
-    <p class="v6-town-intro-copy" id="v6TownIntroCopy">Follow the cyan route intent, read the warm response arc, and choose a life in the town. The economy, residents, traffic, collisions, progression and saves remain the original Town Life simulation.</p>
+    <div class="v6-town-intro-kicker">MADE BY MATT · TOWN LIFE</div>
+    <h2 class="v6-town-intro-title" id="v6TownIntroTitle">Your town. Your way.</h2>
+    <p class="v6-town-intro-copy" id="v6TownIntroCopy">Walk with the arrow keys or the pad. Try Parcels to earn your first £24, or choose a role and press Job.</p>
     <button class="btn primary" id="v6TownSkip" type="button">SKIP INTRO</button>
   </div>
 </section>
@@ -3576,7 +3844,7 @@ body.town-view-resting .actionPad button{-webkit-backdrop-filter:none;backdrop-f
   <div class="modal cut">
     <div class="eyebrow">Town paused safely</div>
     <h2 id="v6TownVisibilityTitle">Welcome back to Northstar</h2>
-    <p>The fixed-step simulation is waiting. Resume when your controls are ready.</p>
+    <p>Your place is safe. Carry on when you’re ready.</p>
     <button class="btn primary" id="v6TownResume" type="button">Resume town</button>
   </div>
 </section>
@@ -3782,6 +4050,86 @@ sizeAdvisory();lastAdvisoryPaint=performance.now();drawAdvisory(lastAdvisoryPain
 </script>
 <!-- MBM-V6-TOWN:END -->
 
+<style id="town-streets">
+/* Keep the existing shell, movement controls and accessibility preferences. */
+.hud.cut,.modal.cut,.btn,.prop,select,input[type="text"],.dpad button,.actionPad button,.card{clip-path:none;border-radius:12px}
+#topbar{gap:6px;padding:7px;scrollbar-width:thin;scrollbar-color:#7397af #172235}
+#topbar .btn,#topbar select{font-size:14px;padding:8px 11px;flex-shrink:0}
+#parcelDeskBtn{background:#ffcf77;color:#12293c;border-color:#ffc857}
+#statusPanel{font-size:12px;line-height:1.5}
+#statusPanel strong{font-weight:750}
+#statusPanel .row:nth-child(2) strong{color:#c3ee97;font-size:15px}
+#statusPanel .row{border-bottom:1px solid #ffffff0d}
+#statusPanel .row:last-child{border:0}
+#welcome{background:linear-gradient(130deg,#061d2ddc,#0f304c99)}
+#welcome .modal{padding:0;border-radius:24px;max-height:94svh;border:1px solid #65808c;width:min(91vw,840px);color:#143545;background:#fff7e6}
+#welcome .hero{grid-template-columns:1.14fr 1fr;align-items:stretch;gap:0}
+#welcome .hero>div{padding:clamp(20px,3vw,40px);align-self:center}
+#welcome .eyebrow{font-size:12px;color:#196858;letter-spacing:1.5px}
+#welcome h1{font-size:clamp(39px,5.7vw,64px);letter-spacing:-.065em;font-weight:950;line-height:1.12;margin:5px 0}
+#welcome .release-status{font-weight:560;border:0;background:none;color:#335267;font-size:clamp(15px,1.4vw,18px);line-height:1.4;padding:0;margin:7px 0 18px}
+#welcome .field label{font-size:12px;color:#28505d;letter-spacing:.6px}
+#welcome .field input{background:#fffdf8;color:#1b384b;border:1px solid #a5bdbb;width:100%;font-size:16px}
+#welcome .btn{flex:1;padding:12px 8px;min-height:47px;font-size:15px;white-space:nowrap;border-radius:13px}
+#welcome .primary{background:#066854;color:white}
+#welcome :focus-visible,#parcelDesk :focus-visible{outline:3px solid #f27d43;outline-offset:2px}
+.townPoster{width:100%;height:100%;min-height:100%;align-self:stretch;display:block}
+#parcelDesk{background:#06182ecc}
+#parcelDesk .modal{width:min(90vw,590px);border-radius:22px;padding:18px 20px 12px}
+#parcelDesk h2{font-size:25px;letter-spacing:-.045em}
+#parcelDesk .eyebrow{font-size:12px;letter-spacing:1px}
+.parcelOrder{display:flex;align-items:center;justify-content:space-between;background:#ffdb94;color:#152d46;gap:12px;border-radius:14px;padding:15px;font-weight:850;font-size:20px;margin:10px 0 14px}
+#parcelCount{font-size:17px;white-space:nowrap}
+#parcelBelt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:13px}
+#parcelBelt .parcelItem{padding:6px 4px 9px;border:1px solid #4e738a;background:#23405e;color:#fdfff6;border-radius:14px;line-height:1.18;font-size:15px;font-weight:750;min-width:0}
+.parcelItem svg{display:block;width:100%;height:clamp(55px,11vh,89px);margin:auto}
+#parcelBelt .parcelItem:hover,#parcelBelt .parcelItem.clue{background:#31626f;outline:3px solid #b9f27c}
+#parcelBelt .parcelItem small{font-size:13px;font-weight:600;color:#c3d9ed;display:block;margin-top:3px}
+#parcelReport{font-size:15px;color:#deebff;margin:0;line-height:1.3}
+#parcelBelt .paySlip{grid-column:1/-1;text-align:center;padding:26px 10px;border:1px solid #75bba6;border-radius:18px;font-size:18px;line-height:1.5}
+#parcelBelt .paySlip strong{display:block;color:#b9f27c;font-size:42px}
+@media(max-width:680px) and (orientation:portrait){
+ #welcome .hero{display:flex;flex-direction:column-reverse}
+ #welcome .hero>div{align-self:stretch}
+ .townPoster{height:clamp(110px,26svh,220px);min-height:0}
+ #welcome h1{font-size:44px}
+ #welcome .btn{font-size:14px}
+ #parcelDesk .modal{padding:14px 12px}
+ #parcelBelt{gap:7px}
+ #parcelBelt .parcelItem{font-size:13px}
+ .parcelOrder{font-size:17px;padding:12px 9px}
+ #parcelReport{font-size:14px}
+ #topbar{max-width:none}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #welcome .modal{max-height:calc(100svh - 24px)}
+ #welcome .hero>div{padding:16px 18px}
+ #welcome .hero{grid-template-columns:1.35fr 1fr}
+ #welcome .release-status{font-size:15px;margin:4px 0 9px}
+ #welcome .actions{margin-top:9px}
+ #welcome .eyebrow{font-size:11px}
+ #welcome .field{gap:3px}
+ #welcome h1{font-size:36px;margin:0}
+ #parcelDesk .modal{width:min(91vw,780px);padding:12px;display:grid;grid-template-columns:.8fr 1.2fr;gap:8px 14px;align-items:center;max-height:92svh}
+ #parcelBelt{grid-column:2;grid-row:1/4;margin:0;gap:6px}
+ #parcelBelt .parcelItem{font-size:13px;padding:4px}
+ .parcelItem svg{height:48px}
+ #parcelDesk .row{gap:6px}
+ #parcelDesk h2{font-size:20px}
+ #parcelReport{font-size:13px}
+ .parcelOrder{font-size:16px;margin:0;padding:10px}
+}
+@media(min-width:681px) and (max-width:1300px){
+ #topbar{left:calc(16px + var(--exit-gap,54px));right:10px;max-width:none;transform:none}
+}
+@media(min-width:1301px) and (max-width:1559px){
+ #topbar{max-width:calc(100vw - 170px)}
+}
+@media(min-width:1560px){#topbar{max-width:calc(100vw - 680px)}}
+body.high-contrast #welcome .modal{background:#000;color:#fff}
+body.high-contrast #welcome :is(.release-status,.field label,.eyebrow){color:#fff}
+body.high-contrast #parcelDesk .parcelItem{background:#000;color:#fff}
+</style>
 <style id="mbm-exit-clear">
 /* Keeps this game's own readouts and buttons clear of the back arrow in the top-left corner. */
 html:has(#mbmexit-back,#mbmhud-back){--exit-gap:58px}

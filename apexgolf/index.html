@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Apex Golf V6 · Ascension Edition — Made by Matt</title>
+<title>Apex Golf · Made by Matt</title>
 <meta name="description" content="Apex Golf V6 Ascension Edition — nine deterministic seeded holes with honest wind and slope, advisory landing dispersion, terrain roll and Call Rating. Works offline.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Apex Golf">
@@ -110,7 +110,7 @@ body.v6-calm *,body.v6-calm *::before,body.v6-calm *::after{animation-duration:.
 @media (pointer:coarse){button,input,select{min-width:44px;min-height:44px}.club{min-height:48px}}
 @media (prefers-reduced-motion:reduce){#v6GolfFly::before,#v6GolfFly::after,.v6GolfStar,#v6GolfClutch.on,.v6-putt-clutch #stage{animation:none!important}.v6GolfStar{display:none}}
 </style>
-</head>
+<style>@media(max-height:540px){.screen--title p{margin:6px 0}.screen--title h1{font-size:30px}.screen--title h1 span{display:inline;margin-left:8px}.screen--title .thesis{font-size:17px}}</style></head>
 <body>
 <div id="mbmSplash" aria-hidden="true"><div class="splashWord">Made by Matt</div><div class="splashRule"></div></div>
 <noscript><style>#mbmSplash,#app{display:none!important}#noScript{display:flex!important}</style></noscript>
@@ -132,7 +132,7 @@ body.v6-calm *,body.v6-calm *::before,body.v6-calm *::after{animation-duration:.
   <main id="stage">
     <canvas id="courseCanvas" width="1200" height="700" tabindex="0" aria-label="Apex Golf V6 course. Drag backwards from the ball, inspect the advisory landing and terrain-roll preview, then release to play the authoritative shot.">Apex Golf needs Canvas 2D. Your browser can still use the menus and return to the games arcade.</canvas>
     <canvas id="v6GolfAdvisory" aria-hidden="true"></canvas>
-    <div id="v6GolfBrand" aria-hidden="true">APEX GOLF · <b>AAA V6</b> · ASCENSION</div>
+    <div id="v6GolfBrand" aria-hidden="true">APEX GOLF · <b>Made by Matt</b> · ASCENSION</div>
     <div id="v6LieStatus" role="status" aria-live="polite"></div>
     <div id="v6GolfClutch" role="status" aria-live="polite">◆ CLUTCH PUTT · TRUST THE READ</div>
     <div id="v6GolfAscent" aria-hidden="true"></div>
@@ -638,7 +638,7 @@ function saveProgress(roundRating,holeRating){
   Store.write('progress',p);
 }
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function renderTitleMarkup(mode){var title=AG.gameTitle(),parts=title.split(/\s+/),lead=parts.shift()||title,tail=parts.join(' ');return '<section class="screen screen--title" data-mode="'+esc(mode)+'" data-rendered-title="'+esc(title)+'"><div class="eyebrow">Read it · call it · play it</div><h1>'+esc(lead.toUpperCase())+'<span>'+esc(tail.toUpperCase())+'</span></h1><p class="thesis">The best score is not always the best read. Call how many strokes you will need, then prove how well you know your own game.</p><p>Nine seeded holes. Honest wind, visible slope, five clubs including Putter, no hidden force fields.</p><p class="seedline">Course seed <b>'+state.seed+'</b> · '+(mode==='fallback'?'Canvas 2D is unavailable on this device.':'works offline')+'</p><div class="actions">'+(mode==='fallback'?'<a href="/games/" class="buttonLink"><button type="button">Back to the arcade</button></a>':'<button type="button" id="startBtn">Read hole 1</button><button type="button" id="shareBtn" class="secondary">Copy hole link</button>')+'</div></section>';}
+function renderTitleMarkup(mode){var title=AG.gameTitle(),parts=title.split(/\s+/),lead=parts.shift()||title,tail=parts.join(' ');return '<section class="screen screen--title" data-mode="'+esc(mode)+'" data-rendered-title="'+esc(title)+'"><div class="eyebrow">Read it · call it · play it</div><h1>'+esc(lead.toUpperCase())+'<span>'+esc(tail.toUpperCase())+'</span></h1><p class="thesis">Call your score, then play the hole.</p><p>Nine holes. Five clubs. Watch the wind.</p><p class="seedline">Course seed <b>'+state.seed+'</b> · '+(mode==='fallback'?'Canvas 2D is unavailable on this device.':'works offline')+'</p><div class="actions">'+(mode==='fallback'?'<a href="/games/" class="buttonLink"><button type="button">Back to the arcade</button></a>':'<button type="button" id="startBtn">Read hole 1</button><button type="button" id="shareBtn" class="secondary">Copy hole link</button>')+'</div></section>';}
 function showTitle(){state.phase='title';state.paused=false;state.lastHoleResult=null;$('playControls').classList.add('hidden');$('screenHost').innerHTML=renderTitleMarkup('title');$('startBtn').onclick=startRound;$('shareBtn').onclick=copyLink;updateHud();}
 function noCanvasFallback(){state.phase='fallback';$('app').classList.remove('hidden');$('screenHost').innerHTML=renderTitleMarkup('fallback');$('courseCanvas').classList.add('hidden');$('playControls').classList.add('hidden');}
 function showWarning(msg){var el=$('warningBar');if(!msg){el.classList.add('hidden');el.textContent='';return;}el.textContent=msg;el.classList.remove('hidden');}
@@ -897,6 +897,55 @@ if(document.body)mount();else document.addEventListener("DOMContentLoaded",mount
 }catch(e){}
 })();</script>
 <!-- MBM-INLINE-EXIT:END -->
+<script>
+/* Short screen entry. The existing action keeps its own validation and save handling. */
+(function(){
+ const actions=[["#startBtn", "Read hole 1"]];
+ const dock=document.createElement('div');
+ dock.id='play-shortcuts';
+ dock.setAttribute('role','group');
+ dock.setAttribute('aria-label','Quick start');
+ const css=document.createElement('style');
+ css.textContent=`#play-shortcuts{display:flex;gap:6px;position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 9px);transform:translateX(-50%);z-index:2147479900;max-width:96vw;pointer-events:none}
+ #play-shortcuts button{all:unset;box-sizing:border-box;display:block;cursor:pointer;pointer-events:auto;background:#a1f6da;color:#10253a;box-shadow:0 3px 0 #147d6d,0 0 0 2px #112238,0 4px 18px #04122666;border-radius:16px;font:800 15px/1.15 system-ui,sans-serif;min-height:46px;min-width:112px;max-width:45vw;text-align:center;padding:10px 16px;touch-action:manipulation}
+ #play-shortcuts button+button{background:#ffde72;box-shadow:0 3px 0 #945014,0 0 0 2px #112238}
+ #play-shortcuts button:focus-visible{outline:3px solid white;outline-offset:4px}
+ #play-shortcuts button[hidden],#play-shortcuts[hidden]{display:none!important}`;
+ document.head.append(css);document.body.append(dock);
+ let finished=false;
+ const controls=[];
+ const late=new MutationObserver(bind);
+ let pending=actions.slice();
+ function measure(){
+   if(finished)return;
+   for(const [el,button] of controls){
+     const r=el.getBoundingClientRect();
+     button.hidden=Boolean(el.disabled||!r.width||!r.height||el.closest('[inert]')||r.top<0||r.bottom<=innerHeight-1||getComputedStyle(el).visibility!=='visible');
+   }
+ }
+ function finish(){finished=true;late.disconnect();dock.remove();observer.disconnect();sizes.disconnect();window.removeEventListener('resize',measure);document.removeEventListener('scroll',measure,true)}
+ const sizes=new ResizeObserver(measure);sizes.observe(document.documentElement);sizes.observe(document.body);
+ const observer=new IntersectionObserver(measure,{threshold:[0,0.1,0.95,1]});
+ function bind(){
+   if(finished)return;
+   const missing=[];
+   for(const [selector,label] of pending){
+   const el=document.querySelector(selector);if(!el){missing.push([selector,label]);continue;}
+   const button=document.createElement('button'); button.type='button';button.textContent=label;button.hidden=true;
+   button.addEventListener('click',event=>{event.stopPropagation();if(!el.disabled&&el.getClientRects().length){el.click();}});
+   el.addEventListener('click',finish,{once:true});
+   dock.append(button);controls.push([el,button]);observer.observe(el);sizes.observe(el);
+ }
+ pending=missing;
+   if(!pending.length)late.disconnect();
+   measure();
+ }
+ late.observe(document.body,{childList:true,subtree:true});bind();
+ setTimeout(()=>{late.disconnect();if(!controls.length)finish();},15000);
+ window.addEventListener('resize',measure);window.addEventListener('resize',()=>{if(!finished){requestAnimationFrame(measure);setTimeout(measure,110);}});document.addEventListener('scroll',measure,{capture:true,passive:true});
+ measure();[100,350,700,1200,2000,2600,3700,5000].forEach(n=>setTimeout(measure,n));
+})();
+</script>
 </body>
 </html>
 <!-- apexgolf-build-2026-08-04 -->

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Off-Brand: After Hours AAA V6 — a standalone, accessible stealth-deduction game with deterministic cases, observable forensics and predictive threat reads.">
-<title>Off-Brand: After Hours — AAA V6</title>
+<title>Off-Brand: After Hours · Made by Matt</title>
 <link rel="canonical" href="https://madebymatt.uk/offbrand/">
 <style>
 :root{
@@ -383,7 +383,7 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
 })();</script>
 <!-- MBM-MAKER-SPLASH:END -->
 
-<div id="v6badge" aria-label="Made by Matt AAA V6 release">MADE BY MATT · AAA V6</div>
+<div id="v6badge" aria-label="Made by Matt AAA V6 release">MADE BY MATT</div>
 <div id="v6clutch" role="status" aria-live="polite">CLEAN GETAWAY</div>
 <div id="v6ascent" aria-hidden="true"></div>
 <!-- ============ SPLASH ============ -->
@@ -3300,6 +3300,55 @@ function modalA11y(){var game=document.getElementById("scrGame"),open=document.q
 function fixture(){var api=window.OB;if(!api||!api.route||!api.computeVisibilityPolygon)return {ok:false};var a=api.route({x:80,y:120},{x:812,y:510}),b=api.route({x:80,y:120},{x:812,y:510}),p=api.computeVisibilityPolygon({x:480,y:360}),q=api.computeVisibilityPolygon({x:480,y:360});return {ok:JSON.stringify(a)===JSON.stringify(b)&&JSON.stringify(p)===JSON.stringify(q)&&p.length>40,route:a,visionPoints:p.length};}
 function selfTest(){var f={ok:false};try{f=fixture();}catch(e){}return {ok:!!f.ok&&legacyPreserved,pass:!!f.ok&&legacyPreserved,version:VERSION,gameId:GAME_ID,authority:{sourceVersion:window.OB&&window.OB.ver,routeLegs:f.route&&f.route.length,visionPoints:f.visionPoints,caseSeeded:true},legacyPreserved:legacyPreserved,profileVersion:Profile.version};}
 window.__MBM_V6_RELEASE__={version:VERSION,gameId:GAME_ID,features:["standalone-offline","viewport-first","portrait-dead-zone-action-tray","landscape-overlay-controls","44px-touch","keyboard-focus-aria","reduced-motion-calm","observable-vision-noise-route-threat-forecast","intent-aware-snap-preview","compressed-resumable-audio","visibility-pause","skippable-proposition-fly-in","clutch-ghost-pass","zone-ascension","schema-6-profile","authority-safe-visual-interpolation"],selfTest:selfTest};
+})();
+</script>
+<script>
+/* Short screen entry. The existing action keeps its own validation and save handling. */
+(function(){
+ const actions=[["#btnCrew", "Crew"], ["#btnGlitch", "Glitch"]];
+ const dock=document.createElement('div');
+ dock.id='play-shortcuts';
+ dock.setAttribute('role','group');
+ dock.setAttribute('aria-label','Quick start');
+ const css=document.createElement('style');
+ css.textContent=`#play-shortcuts{display:flex;gap:6px;position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 9px);transform:translateX(-50%);z-index:2147479900;max-width:96vw;pointer-events:none}
+ #play-shortcuts button{all:unset;box-sizing:border-box;display:block;cursor:pointer;pointer-events:auto;background:#a1f6da;color:#10253a;box-shadow:0 3px 0 #147d6d,0 0 0 2px #112238,0 4px 18px #04122666;border-radius:16px;font:800 15px/1.15 system-ui,sans-serif;min-height:46px;min-width:112px;max-width:45vw;text-align:center;padding:10px 16px;touch-action:manipulation}
+ #play-shortcuts button+button{background:#ffde72;box-shadow:0 3px 0 #945014,0 0 0 2px #112238}
+ #play-shortcuts button:focus-visible{outline:3px solid white;outline-offset:4px}
+ #play-shortcuts button[hidden],#play-shortcuts[hidden]{display:none!important}`;
+ document.head.append(css);document.body.append(dock);
+ let finished=false;
+ const controls=[];
+ const late=new MutationObserver(bind);
+ let pending=actions.slice();
+ function measure(){
+   if(finished)return;
+   for(const [el,button] of controls){
+     const r=el.getBoundingClientRect();
+     button.hidden=Boolean(el.disabled||!r.width||!r.height||el.closest('[inert]')||r.top<0||r.bottom<=innerHeight-1||getComputedStyle(el).visibility!=='visible');
+   }
+ }
+ function finish(){finished=true;late.disconnect();dock.remove();observer.disconnect();sizes.disconnect();window.removeEventListener('resize',measure);document.removeEventListener('scroll',measure,true)}
+ const sizes=new ResizeObserver(measure);sizes.observe(document.documentElement);sizes.observe(document.body);
+ const observer=new IntersectionObserver(measure,{threshold:[0,0.1,0.95,1]});
+ function bind(){
+   if(finished)return;
+   const missing=[];
+   for(const [selector,label] of pending){
+   const el=document.querySelector(selector);if(!el){missing.push([selector,label]);continue;}
+   const button=document.createElement('button'); button.type='button';button.textContent=label;button.hidden=true;
+   button.addEventListener('click',event=>{event.stopPropagation();if(!el.disabled&&el.getClientRects().length){el.click();}});
+   el.addEventListener('click',finish,{once:true});
+   dock.append(button);controls.push([el,button]);observer.observe(el);sizes.observe(el);
+ }
+ pending=missing;
+   if(!pending.length)late.disconnect();
+   measure();
+ }
+ late.observe(document.body,{childList:true,subtree:true});bind();
+ setTimeout(()=>{late.disconnect();if(!controls.length)finish();},15000);
+ window.addEventListener('resize',measure);window.addEventListener('resize',()=>{if(!finished){requestAnimationFrame(measure);setTimeout(measure,110);}});document.addEventListener('scroll',measure,{capture:true,passive:true});
+ measure();[100,350,700,1200,2000,2600,3700,5000].forEach(n=>setTimeout(measure,n));
 })();
 </script>
 </body>

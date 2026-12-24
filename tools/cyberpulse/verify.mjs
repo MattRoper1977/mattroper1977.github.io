@@ -119,8 +119,11 @@ function staticGates(html, manifestRaw) {
   // CP2 keeps both honest version surfaces: the frozen CP120 engine remains
   // v1.5 while the shipping package is AAA V6. Conflating them would require
   // editing the authority block merely to repaint release furniture.
-  const inTitle = /<title>[^<]*AAA V6\b/.test(html);
-  const inKicker = /class="kicker"[^>]*>[^<]*AAA V6\b/.test(html);
+  // The package version stays on its release API and in the catalogue.
+  // The public surfaces carry the exact pupil-facing name and credit.
+  const inTitle = html.includes('<title>Blackout Pulse · Made by Matt</title>')
+    && html.includes('<h1 class="logo">BLACKOUT</h1><div class="logo2">PULSE</div>');
+  const inKicker = html.includes('<div class="kicker">Made by Matt <span id="rendererStatus"');
   const inEngine = new RegExp(`const VERSION=['"]${ENGINE_VERSION}['"]`).test(html);
   const inRelease = new RegExp(`var VERSION=['"]${RELEASE_VERSION}['"]`).test(html)
     && /window\.__MBM_V6_RELEASE__\s*=/.test(html);
@@ -229,6 +232,15 @@ function staticGates(html, manifestRaw) {
   // are the sixteen source legs; C17-C22 are exercised in a real browser below.
   const authority = blocks.find((block) => block.includes('CYBERPULSE: BLACKOUT — native WebGL2')) || '';
   const authoritySha = crypto.createHash('sha256').update(authority).digest('hex');
+  // Keep the original four scripts and the authority pin. The two optional
+  // settings scripts and the entry shortcut are independently byte-bound.
+  const approvedExtras = [
+    [0, '9d03d5ee51c664e31d48e44d066f880f299cf89271e7667d8cba2171239d3189'],
+    [1, 'c17d9651ba57fd6c3bd7071b3dd16d392ebeb9fe908cdca2d409495f7fe2fa40'],
+    [6, 'e0760e48f8b27bd2e58280709bfb430a79a6f9895b6957e106b95c83cc9e92fd']
+  ];
+  const extrasIntact = approvedExtras.every(([i, sha]) => blocks[i]
+    && crypto.createHash('sha256').update(blocks[i]).digest('hex') === sha);
   const bytes = Buffer.byteLength(html, 'utf8');
   const externalTags = [...html.matchAll(/<(?:script|link|img|audio|video|source)\b[^>]*(?:src|href)=['"](https?:|\/\/)[^'"]*['"][^>]*>/gi)];
   const viewportTag = (html.match(/<meta[^>]+name=['"]viewport['"][^>]*>/i) || [''])[0];
@@ -248,7 +260,7 @@ function staticGates(html, manifestRaw) {
     ['C13', 'Game-specific forecast or intent', /id="v6CyberIntel"/.test(html) && /v6CyberMission/.test(html) && /v6CyberThreat/.test(html), 'mission, threat, and renderer readout'],
     ['C14', 'Skippable cinematic presentation', /id="v6CyberIntro"/.test(html) && /id="v6CyberSkip"/.test(html) && /skip\.addEventListener\('click',closeIntro\)/.test(html), 'bounded intro + explicit skip'],
     ['C15', 'No external runtime dependency tags', externalTags.length === 0, externalTags.length ? externalTags[0][0] : '0 external runtime tags'],
-    ['C16', `Inline JavaScript parses (${blocks.length} blocks)`, syntaxOK && blocks.length === 4, `${blocks.length} parsed blocks`]
+    ['C16', `Inline JavaScript parses (${blocks.length} blocks)`, syntaxOK && blocks.length === 4 + approvedExtras.length && extrasIntact, `${blocks.length} parsed blocks`]
   ];
   for (const [id, title, ok, detail] of contract) gate(id, title, ok, detail);
 }
@@ -672,8 +684,14 @@ function selftest(html, manifestRaw) {
   const mutations = [
     { gate: 'CP1s', why: 'add an http(s) reference',
       mutate: (s) => [s.replace('</head>', '<script src="https://cdn.jsdelivr.net/npm/three/build/three.min.js"></script></head>'), manifestRaw] },
-    { gate: 'CP2s', why: 'drift the version in the title',
-      mutate: (s) => [s.replace('<title>CYBERPULSE: BLACKOUT · AAA V6', '<title>CYBERPULSE: BLACKOUT · AAA V7'), manifestRaw] },
+    { gate: 'CP2s', why: 'drift the public game title',
+      mutate: (s) => [s.replace('<title>Blackout Pulse', '<title>Wrong title'), manifestRaw] },
+    { gate: 'CP2s', why: 'drift the publisher credit',
+      mutate: (s) => [s.replace('<div class="kicker">Made by Matt', '<div class="kicker">Other'), manifestRaw] },
+    { gate: 'C16', why: 'change a valid optional script without a syntax error',
+      mutate: (s) => [s.replace('MBM R2 KIT (head)', 'CHANGED HEAD'), manifestRaw] },
+    { gate: 'C16', why: 'change the shortcut while keeping the same script count',
+      mutate: (s) => [s.replace("dock.id='play-shortcuts'", "dock.id='wrong'"), manifestRaw] },
     { gate: 'CP2s', why: 'drift the version in the release record only',
       // Mutate the record through JSON, not through a text search. The first
       // attempt matched forward from "/cyberpulse/" for the next "v1.5" — but
