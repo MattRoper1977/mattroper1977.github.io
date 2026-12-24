@@ -83,7 +83,7 @@ const loreIds = (src) => {
  * amending a single-file game's verifier to admit a script, and that script
  * then rendered nothing for months because no gate ever looked. Here the
  * rendering is proven in a browser by tools/verify_inline_exit.mjs. */
-// The only additional script permitted on the 24 December landing is the
+// Pinned 24 Dec 2026 to the exact script in relicforge/index.html for the
 // exact small-screen launch shortcut. Keep the original two game scripts
 // independently counted and do not exempt any other inline script.
 const SHORTCUT_SHA = 'f74c31e4dbeea41e601eb4b84d16ffe5f58774887add07496b41f2e51eeeb9c4';

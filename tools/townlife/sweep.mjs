@@ -161,6 +161,44 @@ async function waitForIdle(page) {
   return elapsed;
 }
 
+// A navigation to ?qa bypasses Enter Town. A focused document can still
+// have a text field or a select handling the keys. Town Life ignores those
+// events. Return to the playable world using the same controls as a player.
+async function enterWorld(page, label) {
+  const arrival = await page.evaluate(() => ({
+    document: document.hasFocus(), target: document.activeElement?.id || document.activeElement?.tagName,
+    visible: document.visibilityState, frame: window.MBMTownLifeQA.getPerformance().renderBudget.frameIndex,
+  }));
+  await page.bringToFront();
+  // The shared splash also performs its focus hand-off on the first frame.
+  // Let that run before the player's tap ends the hand-off.
+  await page.waitForFunction(() => document.visibilityState === 'visible' &&
+    window.MBMTownLifeQA.getPerformance().renderBudget.frameIndex > 0, null, { timeout: 5000 });
+  const resume = page.locator('#v6TownResume');
+  const resumed = await resume.isVisible();
+  if (resumed) await resume.tap();
+  await assertModalState(page, 'v6TownVisibility', false);
+  await assertModalState(page, 'welcome', false);
+  await assertBuildOpen(page, false);
+  const world = page.locator('canvas#game[role="application"]');
+  const target = await assertUnobstructed(page, '#game', label);
+  await page.touchscreen.tap(target.x, target.y);
+  // A touch does not necessarily give a canvas keyboard focus in WebKit.
+  // The game exposes it as the focusable movement surface (tabIndex = 0).
+  await world.focus();
+  const focus = await page.evaluate(() => ({
+    document: document.hasFocus(), target: document.activeElement?.id,
+    visible: document.visibilityState, frame: window.MBMTownLifeQA.getPerformance().renderBudget.frameIndex,
+  }));
+  assert(focus.document && focus.target === 'game' && focus.visible === 'visible',
+    `${label}: keyboard did not reach the game surface: ${JSON.stringify(focus)}`);
+  // ready() becomes true before the first requestAnimationFrame. Confirm
+  // that the game itself advances, independently of the movement assertion.
+  await page.waitForFunction(n => window.MBMTownLifeQA.getPerformance().renderBudget.frameIndex > n,
+    focus.frame, { timeout: 5000 });
+  return { arrival, ...focus, resumed };
+}
+
 async function sweepCombination(browser, origin, engine, viewport) {
   const context = await browser.newContext({ viewport, hasTouch: true, serviceWorkers: 'block' });
   const page = await context.newPage();
@@ -201,35 +239,22 @@ async function sweepCombination(browser, origin, engine, viewport) {
 
     await page.goto(`${origin}/townlife/?qa=1&splash=skip`, { waitUntil: 'load', timeout: 30_000 });
     await page.waitForFunction(() => window.MBMTownLifeQA?.ready() === true, null, { timeout: 30_000 });
-    // Same setup gap as tools/townlife/verify.mjs, and it bites here too:
-    // Town Life binds movement with a bare addEventListener('keydown', ...),
-    // which is window-level, so the key only arrives if the page HAS FOCUS.
-    // This step navigates to a fresh URL and presses a key having never
-    // interacted with the page — a state no player is in, since everyone has
-    // tapped "Enter Town" first. Chromium and Firefox hand focus to a freshly
-    // navigated page; nothing says WebKit must, and this run is the evidence:
-    // chromium 390x844, chromium 1280x800, firefox 390x844 and firefox
-    // 1280x800 all SWEEP GREEN, and the fifth combination failed here with
-    // "first input did not move player: 1200 -> 1200".
-    //
-    // Establish focus, and when it cannot be established say THAT instead of
-    // letting it surface three lines later as a movement failure. Those are
-    // two different defects and only the second is Town Life's.
-    const focusOnArrival = await page.evaluate(() => document.hasFocus());
-    if (!focusOnArrival) {
-      await page.bringToFront();
-      await page.evaluate(() => window.focus());
-      await page.waitForFunction(() => document.hasFocus(), null, { timeout: 5000 }).catch(() => {});
-    }
-    assert(await page.evaluate(() => document.hasFocus()),
-      `${engine} ${viewport.width}x${viewport.height}: the page never took focus (on arrival: ${focusOnArrival}), so a window-level keydown could not arrive — the harness's setup, not Town Life's input`);
-
-    // Graft the condition-wait movement probe from verify.mjs. The full sweep
-    // proved the old 1200,900 + 350 ms hold still returned 1200 -> 1200 in
-    // focused WebKit after four other surfaces completed their ten-minute
-    // idles. The open central road removes wall geometry from the decision.
+    const label = `${engine} ${viewport.width}x${viewport.height}`;
+    evidence.input = await enterWorld(page, label);
+    // The world tap cannot advance this measurement. Set the same open
+    // central road position only after the input surface is established.
     await page.evaluate(() => window.MBMTownLifeQA.teleport(1400, 1420));
     const beforeInput = await page.evaluate(() => window.MBMTownLifeQA.getEntities().player.x);
+    // Observe the first real key at window level, where the game listens.
+    // No second attempt, direct state edits or synthetic movement events.
+    const movementKey = await page.evaluateHandle(() => {
+      const record = { key: null, id: null };
+      window.addEventListener('keydown', event => {
+        record.key = event.key;
+        record.id = event.target?.id || event.target?.tagName;
+      }, { once: true });
+      return record;
+    });
     await page.keyboard.down('d');
     try {
       try {
@@ -245,11 +270,18 @@ async function sweepCombination(browser, origin, engine, viewport) {
       await page.keyboard.up('d');
     }
     const afterInput = await page.evaluate(() => window.MBMTownLifeQA.getEntities().player.x);
+    evidence.input.key = await movementKey.jsonValue();
+    await movementKey.dispose();
+    evidence.input.endFrame = await page.evaluate(() => window.MBMTownLifeQA.getPerformance().renderBudget.frameIndex);
+    assert.deepEqual(evidence.input.key, { key: 'd', id: 'game' },
+      `${label}: first keyboard event did not reach the game: ${JSON.stringify(evidence.input)}`);
     assert(afterInput > beforeInput + 0.1,
-      `${engine} ${viewport.width}x${viewport.height}: first input did not move player WITH THE PAGE FOCUSED (focus on arrival: ${focusOnArrival}): ${beforeInput} -> ${afterInput}`);
+      `${label}: first input did not move player: ${beforeInput} -> ${afterInput}, ${JSON.stringify(evidence.input)}, page errors ${JSON.stringify(pageErrors)}`);
 
     await page.locator('#roleSelect').selectOption('Officer');
     await assertRole(page, 'Officer');
+    // The focused role picker consumes letter keys. Leave it before F.
+    await enterWorld(page, label);
     const player = await page.evaluate(() => window.MBMTownLifeQA.getEntities().player);
     await page.evaluate(value => window.MBMTownLifeQA.setCar({ active: true, inCar: false, x: value.x + 20, y: value.y, vx: 0, vy: 0, angle: 0 }), player);
     await page.keyboard.press('f');

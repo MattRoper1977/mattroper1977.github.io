@@ -136,3 +136,41 @@ console.log('PASS: game-only export, dynamic-key bounds, profile scoping, confli
  assert.equal(target.getItem(added[0]),'current');
  for(const k of added.slice(1))assert.equal(target.getItem(k),'value-'+k);
 }
+
+// Progress found outside the original transfer list. Do not widen matching
+// to related keys for private notes, device messages or session switches.
+{
+ const progress=[
+  "trek_coastguard_v1",
+  "grapple_nightline_v1",
+  "lumins_afterlight_journal",
+  "marble_skyway_journal_v1",
+  "orbital_signal_run_v1",
+  "og_last_signal_ghost_v1",
+  "glitchclash_save",
+  "vortex_quest_v7",
+  "vortex_ghosts_v7",
+  "vortex_settings_v7",
+  "mbm_v7_vortex_profile",
+  "mbm_rallyvector_as1_comfort"
+];
+ const outside=['mbm_static_afterlight_checkpoints_v1','mbm_titanforge_duel_signal',
+   'mbm_glitchclash_campaign_choice_v1','trek_coastguard_v1_names','vir_pupil_answers'];
+ const records=Object.fromEntries(progress.map((k,i)=>[k,JSON.stringify({wins:i+1})]));
+ const src=new Storage(records);
+ for(const k of outside)src.setItem(k,'private');
+ const data=api.capture(src,rules);
+ assert.deepEqual(data.localStorage,records);
+ const dest=new Storage({[progress[0]]:'already saved'});
+ const plan=api.planImport(dest,data,rules,false);
+ assert.deepEqual(plan.skipped,[progress[0]]);
+ api.apply(dest,plan.writes);
+ assert.deepEqual(Object.fromEntries(dest.values),{...records,[progress[0]]:'already saved'});
+ for(const fail of progress){
+   const backup=new Storage({[progress[0]]:'keep'});
+   backup.fail=fail;
+   assert.throws(()=>api.apply(backup,api.planImport(backup,data,rules,true).writes),/quota/);
+   assert.deepEqual(Object.fromEntries(backup.values),{[progress[0]]:'keep'});
+ }
+ console.log('PASS: legacy progress, privacy boundaries and partial-write rollback');
+}
