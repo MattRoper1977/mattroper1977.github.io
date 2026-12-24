@@ -78,18 +78,43 @@ def touches(paths, inputs):
     return sorted({p for p in paths if p in inputs['files'] or any(p.startswith(d) for d in inputs['directories'])})
 
 
+def file_paths(files):
+    if not isinstance(files, list) or not all(row.get('filename') for row in files):
+        raise ValueError('Incomplete changed-file evidence')
+    return {row['filename'] for row in files} | {row['previous_filename'] for row in files if row.get('previous_filename')}
+
+
 def commit_paths(api, repo, sha):
     paths = set()
     for page in range(1, 32):
         result = api(f'/repos/MattRoper1977/{repo}/commits/{sha}?per_page=100&page={page}')
-        rows = result.get('files', [])
-        for row in rows:
-            paths.add(row['filename'])
-            if row.get('previous_filename'):
-                paths.add(row['previous_filename'])
+        rows = result['files']
+        paths.update(file_paths(rows))
         if len(rows) < 100:
             return paths
     raise ValueError(f'{repo}/{sha}: GitHub changed-file pagination was not complete')
+
+
+def unpublished_paths(api, repo, commit, ahead):
+    """Exclude files inherited unchanged from a published merge parent."""
+    sha = commit['sha']
+    paths = commit_paths(api, repo, sha)
+    # GitHub lists changes against the first parent. When a topic branch
+    # brings in the already published main, those include the release itself.
+    # A parent missing from the complete ahead set is in the pin's history.
+    # Keep edits made in the merge, including rename sources and deletions.
+    for parent in commit.get('parents', [])[1:]:
+        base = parent['sha']
+        if base in ahead:
+            continue
+        delta = api(f'/repos/MattRoper1977/{repo}/compare/{base}...{sha}?per_page=100&page=1')
+        if delta['status'] != 'ahead' or delta['merge_base_commit']['sha'] != base:
+            raise ValueError(f'{repo}/{sha}: unexpected merge base')
+        # Compare only returns the first 300 files. At the limit keep the
+        # paginated first-parent evidence rather than hiding a possible edit.
+        if len(delta['files']) < 300:
+            paths.intersection_update(file_paths(delta['files']))
+    return paths
 
 
 def rows(api, now=None, inputs=None):
@@ -124,11 +149,12 @@ def rows(api, now=None, inputs=None):
             if len(part) < 100:
                 break
             page += 1
-        if len(commits) != comparison['ahead_by'] or len({c['sha'] for c in commits}) != len(commits):
+        ahead = {c['sha'] for c in commits}
+        if len(commits) != comparison['ahead_by'] or len(ahead) != len(commits):
             raise ValueError(f'{repo}: incomplete or duplicate compare history')
         game_commits, builder_commits = [], []
         for commit in commits:
-            paths = commit_paths(api, repo, commit['sha'])
+            paths = unpublished_paths(api, repo, commit, ahead)
             selected = touches(paths, inputs[repo])
             stamp = datetime.datetime.fromisoformat(commit['commit']['committer']['date'].replace('Z', '+00:00'))
             entry = {'sha': commit['sha'], 'committedAt': stamp.isoformat(), 'ageDays': round((now-stamp).total_seconds()/86400, 3)}
