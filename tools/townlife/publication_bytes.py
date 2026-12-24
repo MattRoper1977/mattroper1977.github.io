@@ -18,6 +18,14 @@ MEMBERS = {
               'data/source-manifests/games.json', 'CNAME'},
 }
 
+# Pinned 2026-12-24. These published Site revisions predate Town Life's player guide. The third
+# already has the new shelf, so the presence of additions cannot identify it.
+PRE_GUIDE_PINS = {
+    'f0921e3a64a8766b4c4ba5564db5b59a1ca138e8',
+    'a38048c8c48dc8df82f451d980a58abee847b525',
+    '4b01f12491ee991388188c5f52be6ba95f86e1aa',
+}
+
 
 def repository_bytes(client, kind, revision, file):
     require(re.fullmatch('[a-f0-9]{40}', revision), 'Expected a full source revision')
@@ -26,6 +34,26 @@ def repository_bytes(client, kind, revision, file):
     content = base64.b64decode(''.join(row['content'].split()), validate=True)
     require(len(content) == row['size'], 'Incomplete pinned source')
     return content
+
+
+def play_additions(client, site_pin):
+    """Derive extra launch routes from the exact Site revision used by Play."""
+    require(site_pin not in PRE_GUIDE_PINS,
+            f'PENDING — deployed Play Site pin {site_pin} predates the Town Life guide')
+    registry = json.loads(repository_bytes(client, 'site', site_pin,
+                                           'domain-split/play/additions.json'))
+    require(isinstance(registry, dict) and registry.get('schema') == 1,
+            'Unexpected pinned Play additions registry')
+    items = registry.get('items')
+    require(isinstance(items, list) and items, 'Missing pinned Play additions')
+    routes = []
+    for item in items:
+        require(isinstance(item, dict) and isinstance(item.get('id'), str)
+                and re.fullmatch('[a-z0-9-]+', item['id'])
+                and item.get('url') == f"/{item['id']}/", 'Invalid pinned Play addition')
+        routes.append(item['url'])
+    require(len(routes) == len(set(routes)), 'Duplicate pinned Play addition')
+    return routes
 
 
 def collect(root, site, games):
@@ -49,6 +77,7 @@ def collect(root, site, games):
     engine = repository_bytes(client, 'site', pin['site_commit'], 'townlife/index.html')
     require(engine == (root / 'games/townlife/index.html').read_bytes(), 'Play engine differs from its pin')
     evidence = {'publications': publications,
+                'playAdditions': play_additions(client, pin['site_commit']),
                 'playPins': {k: pin[k + '_commit'] for k in ('site', 'lessons')}}
     (root / 'binding.json').write_text(json.dumps(evidence))
 

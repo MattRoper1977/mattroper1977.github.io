@@ -244,6 +244,8 @@ g('arcade renders the new entries');
   await showWholeGrid(page);
   await page.evaluate(() => document.querySelectorAll('details.gsec').forEach((d) => { d.open = true; })).catch(() => {});
   const expected = servedShelf ? servedShelf.games.length : 0;
+  const grouped = PLAY_HOSTS.includes(new URL(page.url()).hostname) || await page.locator('#game-grid .edition-switch').count();
+  const published = grouped ? await (await import('./lib/play-edition-links.mjs')).verifyEditionLinks(page, servedShelf.games) : null;
   let rendered = -1;
   for (let i = 0; i < 60; i++) {              // poll, never single-sample
     rendered = await page.evaluate((sel) => {
@@ -255,11 +257,11 @@ g('arcade renders the new entries');
         return r.width > 0 && r.height > 0;
       }).length;
     }, BROWSE).catch(() => -1);
-    if (rendered >= expected) break;
+    if (rendered >= (published?.size ?? expected)) break;
     await page.waitForTimeout(250);
   }
-  check('arcade renders the whole shelf', rendered >= expected,
-    `${rendered} cards occupy real space, shelf is ${expected} (rendered, not node-counted; the play grid also carries classroom activities)`);
+  check('arcade renders the whole shelf', rendered >= expected && (!published || rendered === published.size),
+    `${rendered} cards occupy real space, shelf is ${expected} (whole grid, editions and retained links checked by destination)`);
 
   /* One predicate, used by the assertions and by the control below, so the
      control cannot drift from the thing it is certifying. */
@@ -273,18 +275,21 @@ g('arcade renders the new entries');
       return raw && (raw.includes(h) || dec.includes(h)) && r.width > 0 && r.height > 0;
     });
   }, [href, BROWSE]).catch(() => false);
-  /* every shelf entry has a rendered card — the whole-shelf claim, by name */
+  // Each original route needs a real, rendered launch action. The grouped
+  // check also requires the exact visible card set, every edition button and
+  // the old runner bookmark. A hidden DOM link alone cannot satisfy it.
+  const reachable = h => published ? published.has(h) : cardFor(h);
   {
     const entries = servedShelf ? servedShelf.games.map((e) => e.href) : [];
     const missing = [];
-    for (const h of entries) if (!(await cardFor(h))) missing.push(h);
-    check('every shelf entry has a rendered card', entries.length > 0 && missing.length === 0,
+    for (const h of entries) if (!(await reachable(h))) missing.push(h);
+    check('every shelf entry has a rendered launch action', entries.length > 0 && missing.length === 0,
       missing.length ? `missing: ${missing.slice(0, 5).join(' ')}` : `${entries.length} shelf entries, each rendered`);
   }
 
   for (const p of GAME_PATHS) {
-    const found = await cardFor(p);
-    check(`arcade shows a card for ${p}`, found,
+    const found = await reachable(p);
+    check(`arcade shows a launch action for ${p}`, found,
       found ? 'card is rendered and occupies space' : 'no rendered card links here');
   }
   for (const p of TOOL_PATHS) {
