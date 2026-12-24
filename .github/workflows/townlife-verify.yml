@@ -313,36 +313,118 @@ jobs:
           name: townlife-release-evidence
           path: artifacts/townlife/
 
-  sweep:
-    name: Serial six-surface defect sweep and ten-minute idles
-    needs: verify
-    # Same reasoning as `verify` above. This is the gate that costs most when it
-    # silently does not run: six surfaces, three engines, ten-minute idles.
-    if: ${{ !cancelled() }}
+  # Each engine gets a clean runner. The two full ten-minute visits are
+  # still serial within that engine, with a new process per viewport.
+  # Neither the benchmark nor the short rendered checks supply sweep inputs.
+  # A failure anywhere must not cancel the remaining measurements.
+  sweep-engine:
+    name: Town Life idle and recovery (${{ matrix.engine }})
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 45
+    env:
+      ENGINE: ${{ matrix.engine }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
-
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
 
-      - name: Install all three browser engines
+      - name: Install Chromium for the planted controls and the engine under test
         run: |
-          npm install --no-save --no-package-lock playwright@1.56.1
-          npx playwright install --with-deps chromium firefox webkit
+          set -euo pipefail
+          # Use the v4 release verifier's browser build for the repeated
+          # desktop WebKit crash. Retain the existing benchmark, short
+          # three-engine contract and both other long-run browser builds.
+          if [[ "$ENGINE" == webkit ]]; then
+            npm install --no-save --no-package-lock playwright@1.62.1
+          else
+            npm install --no-save --no-package-lock playwright@1.56.1
+          fi
+          engines=(chromium)
+          if [[ "$ENGINE" != chromium ]]; then engines+=("$ENGINE"); fi
+          npx playwright install --with-deps "${engines[@]}"
 
-      - name: Full Town Life defect sweep and positive controls
+      - name: Exercise both viewports, all controls and full idles
         run: |
           set -euo pipefail
           mkdir -p artifacts/townlife
-          sha256sum tools/townlife/sweep.mjs | tee artifacts/townlife/sweep-harness.txt
-          node tools/townlife/sweep.mjs | tee artifacts/townlife/sweep.log
+          sha256sum townlife/index.html tools/townlife/sweep.mjs | tee artifacts/townlife/sweep-harness.txt
+          # Observe the runner only. No browser input during the idle.
+          (while true; do
+            date -u
+            awk '/^MemAvailable:/ {print}' /proc/meminfo
+            ps -eo rss,comm --sort=-rss | sed -n '1,6p'
+            sleep 30
+          done) > artifacts/townlife/runner-memory.log &
+          monitor=$!
+          trap 'kill "$monitor" 2>/dev/null || true' EXIT
+          node tools/townlife/sweep.mjs --engines="$ENGINE" | tee artifacts/townlife/sweep.log
 
+      - name: Upload the engine evidence even after a crash
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: townlife-idle-${{ matrix.engine }}
+          path: artifacts/townlife/
+          if-no-files-found: error
+          overwrite: true
+
+  sweep:
+    name: Serial six-surface defect sweep and ten-minute idles
+    needs: sweep-engine
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: townlife-idle-*
+          path: reports
+      - name: Require six complete surfaces from the same exact game and harness
+        env:
+          RESULTS: ${{ needs.sweep-engine.result }}
+        run: |
+          set -euo pipefail
+          test "$RESULTS" = success
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          engines = ['chromium', 'firefox', 'webkit']
+          sizes = [{'width': 390, 'height': 844}, {'width': 1280, 'height': 800}]
+          combined = {'protocol': {'engines': engines, 'viewports': sizes, 'idleMs': 600000,
+                                   'serialWithinEngine': True},
+                      'engineVersion': {}, 'combinations': [], 'controlsByEngine': {}}
+          harnesses = set()
+          for engine in engines:
+              root = Path('reports') / ('townlife-idle-' + engine)
+              harnesses.add((root / 'sweep-harness.txt').read_bytes())
+              result = json.loads((root / 'defect-sweep.json').read_text())
+              assert result['protocol'] == dict(engines=[engine], viewports=sizes, serial=True, idleMs=600000)
+              controls = result['controls']
+              assert len(controls) >= 12 and all(c['observedRed'] and c['message'] for c in controls)
+              combined['controlsByEngine'][engine] = controls
+              combined['engineVersion'][engine] = result['engineVersion'][engine]
+              for size, row in zip(sizes, result['combinations'], strict=True):
+                  assert row['engine'] == engine and row['viewport'] == size
+                  assert row['idleMs'] == 600000 and row['idleWallMs'] >= row['idleMs']
+                  assert not row['external'] and not row['pageErrors']
+                  assert not any(m['type'] == 'error' for m in row['consoleOutput'])
+                  combined['combinations'].append(row)
+                  print(engine, size, row['idleWallMs'], 'ms PASS')
+          assert len(harnesses) == 1 and len(combined['combinations']) == 6
+          combined['controls'] = combined['controlsByEngine']['chromium']
+          Path('reports/defect-sweep.json').write_text(json.dumps(combined, indent=2))
+          print('TOWN LIFE FULL SWEEP GREEN — 6/6, all planted controls, at least 600000 ms per visit')
+          PY
       - name: Upload full-sweep evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: townlife-full-sweep-evidence
-          path: artifacts/townlife/
+          path: reports/
+          if-no-files-found: error
+          overwrite: true
