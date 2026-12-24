@@ -368,6 +368,9 @@ def refresh(output, review=False, source_revisions=None):
                            inputs=list(m.get('controls', [])), facets=list(m.get('classroom_facets', [])),
                            sessionBand=band if band in band_labels and band != 'unstated' else '')
                 row['sessionBandLabel'] = band_labels.get(row['sessionBand'], '') if row['sessionBand'] else ''
+            # Show fresh updates only, retaining the historical date in evidence.
+            if row.get('updated') and (date.today() - date.fromisoformat(row['updated']['date'])).days > 30:
+                row['updated'] = None
             actual_hash = hashlib.sha256(payload.read_bytes()).hexdigest()
             # Independent publishers intentionally use different approved game
             # revisions. Optional discovery assets may only describe their exact
@@ -387,6 +390,10 @@ def refresh(output, review=False, source_revisions=None):
                 if not reviewed['moods'] or not set(reviewed['moods']) <= {'Calm','Fast','Thinky','Together'}:
                     raise ValueError('Invalid reviewed mood: ' + entry['title'])
                 if reviewed['published_sha256'] == actual_hash:
+                    # A timed mode may be quicker than the full campaign.
+                    if 'band' in reviewed:
+                        row['sessionBand'] = reviewed['band']
+                        row['sessionBandLabel'] = band_labels[reviewed['band']]
                     row.update(moods=reviewed['moods'], moodReason=reviewed['reason'], details=reviewed.get('details', {}))
                 else:
                     omitted_discovery.append({'route':row['route'], 'kind':'selection', 'reason':'Different approved game revision'})
@@ -535,6 +542,15 @@ def refresh(output, review=False, source_revisions=None):
                               + '"><span class="mood-ic" aria-hidden="true">' + icon_svg(m['id']) + '</span><span class="mood-label">' + esc(m['label'])
                               + '</span><span class="mood-count" aria-hidden="true">' + str(mood_counts[m['id']]) + '</span></button>' for m in discovery['moods']))
     classroom = ''.join(activity_item(r) for r in activities)
+    # Validate every date, card and image up front, including weeks without a clip.
+    rota = read('weekly.json', [])
+    if not rota or len({w['monday'] for w in rota}) != len(rota):
+        raise ValueError('Missing or repeated Play week')
+    for i, week in enumerate(rota):
+        stamp = date.fromisoformat(week['monday'])
+        if stamp.weekday() or (stamp-date.fromisoformat(rota[0]['monday'])).days != i*7:
+            raise ValueError('The Play rota must run on consecutive Mondays')
+        _resolve_hero_entry(games, discovery['rows'], target, week['id'], week['line'])
     hero_data = {'id': hero['row']['id'], 'slug': hero['slug']}
     if hero['video']:
         hero_data.update(video=hero['video'], poster=hero['poster'], duration=hero['duration'])
@@ -549,7 +565,7 @@ def refresh(output, review=False, source_revisions=None):
             'series': series, 'moods': [{'id': m['id'], 'label': m['label'], 'icon': m['icon'], 'count': mood_counts[m['id']]} for m in discovery['moods']],
             'allLabel': discovery['all_label'], 'allIcon': discovery['all_icon'], 'packs': discovery['packs'], 'todayPool': discovery['today_pool'],
             'synonyms': discovery['synonyms'], 'eager': EAGER_CARDS, 'collapsed': COLLAPSED_CARDS,
-            'hero': hero_data,
+            'hero': hero_data, 'weekly': rota,
             'games': [{**slim(r), **({'discovery': discovery['rows'][r['id']]} if r['group'] == 'games' else {})} for r in pupil_rows]}
     substitutions = {'@@SPRITE@@': sprite(discovery), '@@LOGO@@': logo, '@@FOOTERLOGO@@': footer_logo, '@@HERO@@': hero_section(hero), '@@START@@': ''.join(start_cards), '@@STARTCOUNT@@': str(len(start_cards)),
                      '@@MOODS@@': mood_buttons, '@@ALLTITLE@@': esc(discovery['all_label']) + ' games',

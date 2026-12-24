@@ -64,14 +64,18 @@ const moodMembers=id=>catalogue.filter(g=>spec(g).primary===id||spec(g).secondar
 const packs=moodSpec.packs.map(p=>({slug:p.slug,name:p.name,games:p.routes.map(idOfRoute)}));
 const todayPool=moodSpec.today_pool.map(idOfRoute);
 // PLAY-D5: the game of the week comes from hero-week.json, read here and not from the build.
-const heroWeek=JSON.parse(fs.readFileSync(path.join(__dirname,'hero-week.json'),'utf8'));assert(/^[a-z0-9-]+$/.test(heroWeek.slug)&&typeof heroWeek.line==='string'&&heroWeek.line.length>0&&heroWeek.line.length<=90,'hero-week.json shape');const heroId=idOfRoute('/'+heroWeek.slug+'/');
+const heroWeek=JSON.parse(fs.readFileSync(path.join(__dirname,'hero-week.json'),'utf8'));assert(/^[a-z0-9-]+$/.test(heroWeek.slug)&&typeof heroWeek.line==='string'&&heroWeek.line.length>0&&heroWeek.line.length<=90,'hero-week.json shape');const staticHero=idOfRoute('/'+heroWeek.slug+'/');
+const weekly=JSON.parse(fs.readFileSync(path.join(__dirname,'weekly.json'),'utf8'));
+const stamp=new Date(), monday=new Date(Date.UTC(stamp.getFullYear(),stamp.getMonth(),stamp.getDate()-((stamp.getDay()+6)%7)));
+const elapsed=Math.round((monday-Date.parse(weekly[0].monday))/604800000);
+const heroId=elapsed<0?staticHero:weekly[elapsed%weekly.length].id;
 // Start here (23 Nov): the committed easy first games, minus the game of the week.
-const startWant=(moodSpec.start_here||[]).map(idOfRoute).filter(id=>id!==heroId);
+const startWant=(moodSpec.start_here||[]).map(idOfRoute).filter(id=>id!==staticHero), liveStart=startWant.filter(id=>id!==heroId);
 const azSort=rows=>[...rows].sort((a,b)=>shown(a).localeCompare(shown(b),'en',{sensitivity:'base'}));
 // Independent date maths for the Pick-a-game schedule (ISO 8601 week; local calendar day).
 function isoWeekOf(y,m,d){const t=new Date(Date.UTC(y,m-1,d)),wd=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-wd);const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y0)/86400000+1)/7);}
 assert.equal(isoWeekOf(2026,11,21),47,'ISO week anchor');assert.equal(isoWeekOf(2027,1,1),53,'ISO week anchor across the year end');assert.equal(isoWeekOf(2027,1,4),1,'ISO week anchor');
-function expectedSchedule(iso){const[y,m,d]=iso.split('-').map(Number),week=isoWeekOf(y,m,d),pack=packs[week%packs.length],di=Math.floor(Date.UTC(y,m-1,d)/86400000),n=todayPool.length;
+function expectedSchedule(iso){const[y,m,d]=iso.split('-').map(Number),week=isoWeekOf(y,m,d),pack=packs[((Math.floor((Date.UTC(y,m-1,d)-Date.UTC(2026,10,23))/604800000)%packs.length)+packs.length)%packs.length],di=Math.floor(Date.UTC(y,m-1,d)/86400000),n=todayPool.length;
  let today=todayPool[((di%n)+n)%n];for(const s of [0,18,12,24,6,30]){const c=todayPool[(((di+s)%n)+n)%n];if(!pack.games.includes(c)){today=c;break;}}return{week,pack:pack.slug,packGames:pack.games,today};}
 // More to play = this week's pack without the game of the week, topped up from the Today pool (every fifth
 // entry from today's index), then Today's pick last. If Today's pick is the game of the week, the last top-up takes the Today slot.
@@ -217,7 +221,7 @@ for(const width of [320,390,768,1280,1440]){
    if(width>=1280)assert(t.h<=64,'the strip stays one row at '+width+' ('+label+'): '+t.h);
    if(width===390||width>=1280)assert(t.picTop<height,'More to play still starts on the first screen under the strip at '+width+' ('+label+'): '+t.picTop);
    assert.equal(t.start,0,'a Start here mood chip leaves its picture ('+label+')');}
-  assert.equal(await page.locator('#start-grid > .card').count(),startWant.length,'Start here shows the committed games');
+  assert.equal(await page.locator('#start-grid > .card').count(),liveStart.length,'Start here shows the committed games');
   if(width===1280){
    const posters=await page.evaluate(async()=>{document.querySelector('#expand-btn').click();const imgs=[...document.querySelectorAll('#game-grid .game-card .card-media img, #pick-grid .card-media img')];for(const img of imgs){img.loading='eager';if(!img.complete)await img.decode().catch(()=>{});}const out={imgs:imgs.length,failed:document.querySelectorAll('#game-grid .card-media.failed, #pick-grid .card-media.failed').length,bad:imgs.filter(i=>!i.complete||!i.naturalWidth).map(i=>i.getAttribute('src')),covers:imgs.filter(i=>/\/assets\/play2\/covers\//.test(i.getAttribute('src'))).filter(i=>i.naturalWidth!==640||i.naturalHeight!==360).map(i=>i.getAttribute('src'))};document.querySelector('#expand-btn').click();return out;});
    assert.equal(posters.failed,0,'every card shows its picture rather than the fallback');assert.equal(posters.imgs,expectedCards+4,'every grid and Pick-a-game card has a picture');assert.deepEqual(posters.bad,[],'every card picture decodes');assert.deepEqual(posters.covers,[],'every cover decodes at 640x360');
@@ -305,6 +309,12 @@ for(const width of [320,390,768,1280,1440]){
   const page_=await page.evaluate(ds=>ds.map(d=>window.__playSchedule(d)),days);let prev=null;const weeks=new Set();
   for(const s of page_){const w=expectedSchedule(s.date);assert.deepEqual({week:s.week,pack:s.pack,packGames:s.packGames,today:s.today},{week:w.week,pack:w.pack,packGames:w.packGames,today:w.today},'schedule drift on '+s.date);assert(!s.packGames.includes(s.today),'Today\'s pick repeats a pack game on '+s.date);assert.notEqual(s.today,prev,'the same Today\'s pick two days running on '+s.date);prev=s.today;weeks.add(s.pack);}
   assert.equal(weeks.size,packs.length,'every pack comes round within the year');
+  for(const item of weekly) {
+    const row=page_.find(s=>s.date===item.monday);
+    assert.equal(row.feature,item.id,'feature on '+item.monday);
+    assert.equal(page_[page_.indexOf(row)+6].feature,item.id,'Sunday feature for '+item.monday);
+  }
+  assert.equal(new Set(page_.filter(r=>r.date>='2026-12-14'&&r.date<'2027-02-08').map(r=>r.pack)).size,8,'no skipped pack crossing New Year');
   const other=packs.find(p=>p.slug!==pack.slug);await page.goto(base+'?pack='+other.slug);await ready(page);{const og=other.games.filter(id=>id!==heroId);assert.deepEqual((await shownIds()).slice(0,og.length),og,'?pack= forces that pack');assert(!(await shownIds()).includes(heroId),'the game of the week is not repeated under ?pack=');}assert.equal(await page.locator('#pack-tag').innerText(),'This week: '+other.name);
   const layout=await page.evaluate(()=>{const cs=[...document.querySelectorAll('#pick-grid > .card')].map(c=>c.getBoundingClientRect());return{cols:new Set(cs.map(r=>Math.round(r.left))).size,widths:cs.map(r=>Math.round(r.width))};});
   if(width<700)assert.equal(layout.cols,2,'two Pick-a-game columns on a phone');else assert(layout.cols>=2,'Pick-a-game spreads across the page');
@@ -397,6 +407,11 @@ for(const width of [320,390,768,1280,1440]){
   const choose=k=>page.locator('.game-choices:not(.game-jump) [data-show-games="'+k+'"]');
   const quick=catalogue.filter(g=>g.sessionBand==='quick').map(g=>g.id).sort();
   const pair=catalogue.filter(g=>spec(g).two_player).map(g=>g.id).sort();
+  for(const route of ['/Lessons/Games/Orbital.html','/apexvelodrome/','/apexkick/'])assert(quick.includes(idOfRoute(route)),route+' short mode missing');
+  assert(pair.includes(idOfRoute('/apexcurl/')),'co-operative curling missing');
+  for(const row of catalogue.filter(g=>shelfByRoute.has(key(g.route)))){
+    for(const field of ['controls','players','saves','accessibility'])assert(row.details?.[field],row.id+' needs '+field);
+  }
   const before=await page.evaluate(()=>[localStorage.getItem('mbm_play_favourites_v1'),localStorage.getItem('mbm_play_recently_opened_v1')]);
   await page.locator('.game-jump [data-show-games="quick"]').click();
   assert(await isFocused(choose('quick'))); assert.deepEqual(await ids(),quick);
@@ -485,16 +500,16 @@ for(const width of [320,390,768,1280,1440]){
   const footerReport=await page.locator('footer a[href^="mailto:"]').getAttribute('href');assert.equal(footerReport,committedReport,'the footer report link is the committed address');assert.equal(await page.locator('footer a[href^="mailto:"]').innerText(),'Report a problem');assert.equal(await page.locator('#game-dialog a[href^="mailto:"]').count(),0,'report link lives in the footer, not the sheet');
   await page.goto(base+'?q=Emberwild&game='+EMBER);await ready(page);await page.locator('#dialog-play').click();await page.waitForURL('**/emberwild/');await page.goBack();await page.waitForSelector('#query');await ready(page);assert.equal(await page.locator('#query').inputValue(),'Emberwild');assert(!await page.locator('#game-dialog').isVisible(),'Back reopened the sheet');assert.equal(new URL(await addr(page)).searchParams.get('game'),null);
   await page.goto(base+'?game='+EMBER);await ready(page);assert(await page.locator('#game-dialog').isVisible(),'?game= deep link opens the sheet');assert.equal(await page.locator('#dialog-title').innerText(),shown(emberwild));await page.keyboard.press('Escape');assert(await isFocused(page.locator('#game-grid a[data-play="'+EMBER+'"]')),'a deep link past the collapsed list still returns focus to its own card');
-  const series=catalogue.find(g=>g.editions&&g.editions[0]===g.id);await page.goto(base+'?game='+series.id);await ready(page);assert(await page.locator('#dialog-editions').isVisible(),'Editions row for a series');assert.equal(await page.locator('#dialog-editions h3').innerText(),'Editions');assert.match(await page.locator('#game-dialog .progress').innerText(),/Your progress\s+Save support has not yet been verified for this game\. Favourites and recent launches do not store game progress\.\s+Transfer saves/);assert.equal(await page.locator('#game-dialog .progress a').getAttribute('href'),'/game-saves/');
+  const series=catalogue.find(g=>g.editions&&g.editions[0]===g.id);await page.goto(base+'?game='+series.id);await ready(page);assert(await page.locator('#dialog-editions').isVisible(),'Editions row for a series');assert.equal(await page.locator('#dialog-editions h3').innerText(),'Editions');assert.equal(await page.locator('#dialog-saves').innerText(),series.details.saves,'Reviewed save advice must appear on the series sheet');assert.match(await page.locator('#game-dialog .progress').innerText(),/Your progress[\s\S]+Transfer saves/);assert.equal(await page.locator('#game-dialog .progress a').getAttribute('href'),'/game-saves/');
   const other=series.editions.find(id=>id!==series.id&&catalogue.some(g=>g.id===id));if(other){await page.locator('#dialog-editions [data-edition="'+other+'"]').click();assert.equal(await page.locator('#dialog-title').innerText(),shown(catalogue.find(g=>g.id===other)),'an edition button opens that edition');assert.equal(new URL(await addr(page)).searchParams.get('game'),other);}
   const chapter=catalogue.find(g=>g.chapter);await page.keyboard.press('Escape');await page.goto(base+'?game='+chapter.id);await ready(page);assert.match(await page.locator('#dialog-description').innerText(),new RegExp(' New chapter: '+chapter.chapter.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\.$'));await page.keyboard.press('Escape');
   await page.goto(base+'?game='+staffRows[0].id);await ready(page);assert(!await page.locator('#game-dialog').isVisible(),'the staff item has no sheet on the pupil page');
   return{focusTrap:true,escapeFocusReturn:true,deepLink:true,deepLinkPastCollapse:true,backToResults:true,editions:series.series,chapter:chapter.chapter,reportInFooter:true,staffSheet:false};});
- await test(width+'-keyboard-warning-and-unverified',async()=>{await page.goto(base);await ready(page);const coarse=await coarseOf(page);const needs=catalogue.find(g=>keysOnly(g));const unverified=catalogue.find(g=>!g.controls.length);
+ await test(width+'-keyboard-warning-and-unverified',async()=>{await page.goto(base);await ready(page);const coarse=await coarseOf(page);const needs=catalogue.find(g=>keysOnly(g));const unverified=pupilRows.find(g=>!g.controls.length && !g.modes.length);assert(unverified,'exercise the unknown-device warning on a real pupil route');
   await page.locator('#query').fill(shown(needs));const chip=page.locator('#game-grid [data-card="'+needs.id+'"] [data-needs-keyboard]');assert.equal(await chip.count(),1,'card carries the warning element for verified non-touch controls');assert.equal(await chip.isVisible(),coarse,'warning shown only on a coarse pointer');assert.equal(await page.locator('#game-grid [data-card="'+unverified.id+'"] [data-needs-keyboard]').count(),0,'unverified card carries nothing');
   assert.equal(await page.locator('#game-grid [data-needs-keyboard]').count(),catalogue.filter(keysOnly).length,'every verified keyboard-only game, and only those, carries the warning');
   await page.goto(base+'?game='+needs.id);await ready(page);assert.equal(await page.locator('#dialog-keyboard').isVisible(),coarse);assert(await page.locator('#dialog-play').isVisible(),'Play never blocked');assert.equal(await page.locator('#dialog-play').getAttribute('href'),needs.route);await page.keyboard.press('Escape');
-  await page.goto(base+'?game='+unverified.id);await ready(page);assert.deepEqual(await page.locator('#dialog-support .chip').allTextContents(),['Not yet verified']);assert(!await page.locator('#dialog-keyboard').isVisible());assert(await page.locator('#dialog-play').isVisible());await page.keyboard.press('Escape');
+  await page.goto(base+'?game='+unverified.id);await ready(page);assert.match(await page.locator('#game-dialog .progress').innerText(),/Your progress\s+Save support has not yet been verified for this game\. Favourites and recent launches do not store game progress\.\s+Transfer saves/);assert.deepEqual(await page.locator('#dialog-support .chip').allTextContents(),['Not yet verified']);assert(!await page.locator('#dialog-keyboard').isVisible());assert(await page.locator('#dialog-play').isVisible());await page.keyboard.press('Escape');
   if(coarse)for(const sel of ['#pick-grid > .card'])assert.equal(await page.locator(sel+'[data-keys-only]').count(),0,'no keyboard-only game in Pick a game on a touch screen');
   return{coarsePointer:coarse,needsKeyboard:needs.id,unverified:unverified.id};});
  if(width===390)await test('390-targets-44px-dialogs-and-sheet',async()=>{await page.goto(base);await ready(page);await targets(page,null);await page.locator('#expand-btn').click();await targets(page,'#game-grid');await targets(page,'#pick-section');await targets(page,'#trust-strip');await targets(page,'#start-section');await targets(page,'#mood-section');

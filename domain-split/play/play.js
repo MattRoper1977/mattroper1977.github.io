@@ -81,7 +81,44 @@
   }
   function paint(host, html) { host.innerHTML = html; bindImages(host); }
 
-  /* ---- date maths: this week's pack by ISO week, Today's pick by local date ---- */
+  /* Count local Mondays using UTC day numbers, independent of daylight saving. */
+  function feature(date) {
+    const stamp = Date.UTC(date.getFullYear(),date.getMonth(),date.getDate());
+    const weeks = data.weekly || [];
+    if (!weeks.length) return null;
+    const offset = Math.floor((stamp - Date.parse(weeks[0].monday)) / 604800000);
+    if (offset < 0) return null;
+    // Keep rotating when the dated plan ends, using evergreen hooks.
+    const week = weeks[offset % weeks.length], game = byId.get(week.id);
+    return game && game.discovery ? {game, line: offset < weeks.length ? week.line : d(game).hook} : null;
+  }
+  function showFeature(date) {
+    const slot = feature(date);
+    if (!slot) return; // retain the server-rendered feature as a safe fallback
+    const {game:g, line} = slot, card = document.querySelector('.hero-card-primary');
+    const media = $('hero-media'), m = g.media || {}, hasVideo = Boolean(m.video && m.poster);
+    data.hero.id = g.id;
+    card.dataset.hero = g.id; card.dataset.mood = d(g).primary;
+    $('hero-title').textContent = title(g); $('hero-line').textContent = line;
+    const play = $('hero-play'); play.href = g.route; play.dataset.play = g.id;
+    play.setAttribute('aria-label', 'Play ' + title(g));
+    const img = media.querySelector('img');
+    img.src = hasVideo ? m.poster : d(g).picture;
+    img.alt = title(g) + (hasVideo ? ' gameplay preview' : ' game artwork');
+    media.querySelector('.thumb-title').textContent = title(g);
+    const clip = $('hero-clip-btn'), pill = media.querySelector('.hero-clip-pill');
+    if (hasVideo && clip && pill) {
+      media.dataset.heroVideo = m.video; media.dataset.heroPoster = m.poster;
+      clip.dataset.heroClip = g.id;
+      pill.querySelector('span').textContent = Math.round(m.duration_seconds) + 's clip';
+    } else {
+      delete media.dataset.heroVideo; delete media.dataset.heroPoster;
+      clip?.remove(); pill?.remove();
+    }
+    const start = $('start-grid');
+    for(const item of [...start.children]) if(item.dataset.start === g.id) item.remove();
+    start.dataset.count = start.children.length;
+  }
   const isoWeek = (y, m, day) => { const t = new Date(Date.UTC(y, m, day)), n = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - n); const start = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return Math.ceil((((t - start) / 86400000) + 1) / 7); };
   const dayIndex = (y, m, day) => Math.floor(Date.UTC(y, m, day) / 86400000);
   function forcedPack() {
@@ -92,12 +129,14 @@
   }
   function schedule(date, forced) {
     const y = date.getFullYear(), m = date.getMonth(), day = date.getDate(), week = isoWeek(y, m, day);
-    const pack = forced || data.packs[week % data.packs.length], pool = data.todayPool, n = pool.length, di = dayIndex(y, m, day);
+    const di = dayIndex(y, m, day), nPacks = data.packs.length;
+    const index = 5 + Math.floor((di - dayIndex(2026,11,28)) / 7);
+    const pack = forced || data.packs[((index % nPacks) + nPacks) % nPacks], pool = data.todayPool, n = pool.length;
     let today = pool[((di % n) + n) % n];
     for (const s of [0, 18, 12, 24, 6, 30]) { const c = pool[(((di + s) % n) + n) % n]; if (!pack.games.includes(c)) { today = c; break; } }
     return {week, pack, today};
   }
-  window.__playSchedule = iso => { const [Y, M, D] = iso.split('-').map(Number), s = schedule(new Date(Y, M - 1, D), null); return {date: iso, week: s.week, pack: s.pack.slug, packGames: [...s.pack.games], today: s.today}; };
+  window.__playSchedule = iso => { const [Y, M, D] = iso.split('-').map(Number), s = schedule(new Date(Y, M - 1, D), null); return {date: iso, week: s.week, pack: s.pack.slug, packGames: [...s.pack.games], today: s.today, feature:feature(new Date(Y, M - 1, D))?.game.id}; };
   function renderPick() {
     const now = new Date(), s = schedule(now, forcedPack()), y = schedule(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1), null);
     const heroId = data.hero && data.hero.id;
@@ -385,7 +424,7 @@
   /* ---- Pick for me: respects the mood and the device; no repeat of the last six ---- */
   let pickHistory = [], pickOpener = null;
   function pickPool() {
-    return catalogue.filter(g => { const x = d(g); if (coarse() && x.keysOnly) return false; if (activeMood !== 'mates' && x.wholeClass) return false; return activeMood === 'all' || x.primary === activeMood || x.secondary === activeMood; });
+    return catalogue.filter(g => { if (!choices.get(filter).keep(g) || !matches(g, query.value)) return false; const x = d(g); if (coarse() && x.keysOnly) return false; if (activeMood !== 'mates' && x.wholeClass) return false; return activeMood === 'all' || x.primary === activeMood || x.secondary === activeMood; });
   }
   function choose() {
     const pool = pickPool(); if (!pool.length) return null;
@@ -394,11 +433,11 @@
   }
   function paintPick(g) {
     const x = d(g), m = moods.get(x.primary);
-    $('pick-context').textContent = activeMood === 'all' ? 'From all ready games' : 'From ' + moods.get(activeMood).label;
+    $('pick-context').textContent = [activeMood === 'all' ? 'From all ready games' : 'From ' + moods.get(activeMood).label, filter === 'all' ? '' : choices.get(filter).label, query.value.trim()].filter(Boolean).join(' · ');
     paint($('pick-card'), '<div class="card pick-media" data-mood="' + esc(x.primary) + '"><span class="card-media thumb"><img src="' + esc(x.picture) + '" alt="" width="640" height="360"><span class="thumb-title" aria-hidden="true">' + esc(title(g)) + '</span><span class="mood-chip" aria-hidden="true">' + icon(m.id) + '<span>' + esc(m.label) + '</span></span></span></div><div class="pick-card-copy"><h3 class="pick-card-title" id="pick-card-title">' + esc(title(g)) + '</h3><p class="pick-card-hook">' + esc(x.hook) + '</p></div>');
     const play = $('pick-play'); play.href = g.route; play.dataset.play = g.id; play.setAttribute('aria-label', 'Play ' + title(g)); $('pick-dialog').dataset.picked = g.id;
   }
-  function openPick(trigger) { const g = choose(); if (!g) return; pickOpener = trigger; paintPick(g); if (!$('pick-dialog').open) $('pick-dialog').showModal(); $('pick-play').focus(); }
+  function openPick(trigger) { const g = choose(); if (!g) { status.textContent = 'No picks fit those filters on this device. Try All games.'; query.focus(); return; } pickOpener = trigger; paintPick(g); if (!$('pick-dialog').open) $('pick-dialog').showModal(); $('pick-play').focus(); }
   function closePick() { if ($('pick-dialog').open) $('pick-dialog').close(); if (pickOpener && pickOpener.isConnected) pickOpener.focus(); }
 
   /* ---- How to play guides: every game, each opening its game sheet ---- */
@@ -574,6 +613,7 @@
   document.querySelectorAll('.js-only[hidden]').forEach(el => { el.hidden = false; });
   if (coarse()) document.querySelectorAll('[data-needs-keyboard]').forEach(b => { b.hidden = false; });
   initCalm();
+  showFeature(new Date());
   initHeroMotion();
   const params = new URLSearchParams(location.search);
   if (choices.has(params.get('show'))) filter = params.get('show');
