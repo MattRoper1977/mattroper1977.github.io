@@ -15,7 +15,7 @@ from build_education import moved_page
 
 ROOT = Path(__file__).resolve().parents[1]
 
-def verify_components(publications):
+def verify_components(publications, *, live=False):
     expected = {
         'sender': (Path(publications['site']['root'])/'stub-handoff.js', (ROOT/'domain-split/stub-handoff.js').read_bytes()),
         'stub': (Path(publications['lessons']['root'])/'Games/Glitch_Clash.html', decorate(ROUTE, moved_page(ROUTE)).encode()),
@@ -26,7 +26,7 @@ def verify_components(publications):
         require(file.read_bytes() == data, 'Live handoff publication component differs: '+name)
         digests[name] = hashlib.sha256(data).hexdigest()
     receiver = Path(publications['games']['root'])/PAYLOAD
-    verify_bytes(receiver.read_bytes(), reviewed())
+    verify_bytes(receiver.read_bytes(), reviewed(live=live))
     digests['receiver'] = hashlib.sha256(receiver.read_bytes()).hexdigest()
     return digests
 
@@ -68,7 +68,7 @@ def main():
         github = GitHub(time.monotonic()+300)
         for kind in ('site', 'lessons', 'games'):
             publications[kind] = prepare_one(kind, head(getattr(args, kind)), args.output, github)
-        digests = verify_components(publications)
+        digests = verify_components(publications, live=True)
     except Exception as error:
         (args.output/'handoff-publications.json').write_text(json.dumps({'status':'BLOCKED','reason':str(error),'publications':publications,'scope':'No live sender journey was performed'},indent=2)+'\n')
         raise

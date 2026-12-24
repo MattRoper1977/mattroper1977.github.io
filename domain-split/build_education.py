@@ -8,6 +8,7 @@ from pathlib import Path, PurePosixPath
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlparse, urljoin
 import argparse, sys
+import lesson_display
 import hashlib
 import json
 import re
@@ -232,6 +233,8 @@ def public_lesson_notes(text):
 
 def with_lesson_navigation(text, relative=None):
     """Inject into the real document, never an HTML string in a print script."""
+    if lesson_display.standalone(relative, text):
+        return text
     class Document(HTMLParser):
         def __init__(self):
             super().__init__()
@@ -477,7 +480,10 @@ def build(output, lessons, apps=None, allow_sparse=False):
         report['sources'][name]=subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip()
         migrated=[]; copied=[]; changed=[]
         archived=lessons_archive(root) if name == 'lessons' else {}
+        source_notes = set(json.loads((HERE/'source-only-notes.json').read_text())[name])
         for relative in tracked(root):
+            if relative in source_notes:
+                continue
             if name == 'site' and relative in SITE_GENERATOR_INPUTS: continue
             if relative in archived: continue  # um-4 (a): kept in the repository, served from it
             if not public_file(relative) or excluded_asset((prefix or '/')+relative):continue
@@ -499,6 +505,12 @@ def build(output, lessons, apps=None, allow_sparse=False):
                 assert name == 'lessons' and hashlib.sha256(p.read_bytes()).hexdigest() == REVIEWED_ARCHIVE_DOCUMENTS[relative], 'Historical guidance changed; review before publication: '+relative
             if planning_source_only(name, relative, p): continue
             target=dest/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,target);copied.append(relative)
+            if name=='lessons' and relative=='kits/class_tools/my_tools_sw.js':
+                # Publish the companion digests for pages without external navigation.
+                if hashlib.sha256(p.read_bytes()).hexdigest() != '21aad8d700efbd1e7638b9f4bf81ee284318fc38d788d0149fb20aa90ca44e1e':
+                    raise ValueError('Review changed offline worker before publication')
+                shutil.copyfile(HERE/'class-tools-worker.js', target)
+                changed.append(relative)
             if p.suffix in {'.json', '.webmanifest'} and relative != 'data/game-storage-allowlist.json':
                 try:data=json.loads(p.read_text())
                 except (ValueError,UnicodeError):continue
@@ -520,7 +532,7 @@ def build(output, lessons, apps=None, allow_sparse=False):
             if name=='lessons' and p.suffix=='.html' and (lessons/'assets/catalogue/lesson-navigation.js').is_file():
                 text=target.read_text()
                 public_text=reviewed_art_copy(relative, p, text) if relative.startswith("Art/") else text
-                updated=with_lesson_navigation(public_lesson_notes(public_text), relative)
+                updated=with_lesson_navigation(public_lesson_notes(lesson_display.correct(public_text,relative)), relative)
                 if updated != text:
                     write(dest,relative,updated);changed.append(relative)
         moved_lessons=[]

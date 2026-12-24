@@ -199,6 +199,56 @@ class ProvenanceControls(unittest.TestCase):
             self.assertEqual(list(Path(temp).iterdir()), [])
 
 
+class DeploymentLookupControls(unittest.TestCase):
+    def test_read_access_is_confined_to_the_expected_github_queries(self):
+        import os
+        import verify_deployment_provenance as p
+        api = 'https://api.github.com/repos/' + p.DEFAULT_REPO
+        urls = (api + '/deployments?environment=github-pages&per_page=1',)
+        with patch.dict(os.environ, {'GITHUB_TOKEN': 'fixture'}), patch('urllib.request.urlopen') as opened:
+            response = opened.return_value.__enter__.return_value
+            response.read.return_value = b'[]'
+            for url in (*urls, api + '/pages/builds/latest', api + '/other', 'https://example.invalid/'):
+                response.geturl.return_value = url
+                p.Transport().get_json(url)
+                req = opened.call_args.args[0]
+                self.assertEqual(req.get_header('Authorization'), 'Bearer fixture' if url in urls else None)
+                self.assertNotIn('Authorization', req.headers)
+            response.geturl.return_value = 'https://example.invalid/'
+            with self.assertRaises(ValueError):
+                p.Transport().get_json(urls[0])
+
+    def test_actions_deployment_wins_over_stale_branch_build(self):
+        import verify_deployment_provenance as p
+        current = 'a' * 40
+        url = 'https://api.github.com/repos/' + p.DEFAULT_REPO + '/deployments?environment=github-pages&per_page=1'
+        valid = {'sha': current, 'environment': 'github-pages'}
+        for response, wanted in [([valid], current), ([], None), ([{}], None),
+                                 ([dict(valid, environment='preview')], None),
+                                 ([dict(valid, sha='bad')], None), ([valid, valid], None),
+                                 (None, None), ({'commit': current}, None)]:
+            def read(endpoint):
+                return response if endpoint == url else {'commit': 'b' * 40}
+            with self.subTest(response=response), patch.object(p.Transport, 'get_json', side_effect=read) as reader:
+                self.assertEqual(p.deployed_sha(p.Transport(), p.DEFAULT_REPO)[0], wanted)
+                reader.assert_called_once_with(url)
+        with patch.object(p.Transport, 'get_json', side_effect=OSError('unavailable')) as reader:
+            self.assertIsNone(p.deployed_sha(p.Transport(), p.DEFAULT_REPO)[0])
+            reader.assert_called_once_with(url)
+
+    def test_missing_or_invalid_api_answer_cannot_prove_a_negative(self):
+        import verify_deployment_provenance as p
+        expected = 'a' * 40
+        with patch.object(p.sys, 'argv', ['verify', '--expected-sha', expected, '--must-not-be-deployed']), \
+             patch.object(p, 'resolve', return_value=expected), patch.object(p, 'check_once') as check:
+            for detail, rc in [('no source could say which commit is deployed', 1),
+                               ('deployed is bbbbbbb, expected aaaaaaa (via fixture)', 0)]:
+                check.return_value = [('2 GitHub API', p.FAIL, detail)]
+                self.assertEqual(p.main(), rc)
+        with patch.object(p.Transport, 'get_json', side_effect=[{}, [{'sha': 'invalid'}]]):
+            self.assertIsNone(p.deployed_sha(p.Transport(), p.DEFAULT_REPO)[0])
+
+
 class PublishedWitnessControls(unittest.TestCase):
     def evaluate_publication_fixture(self, *, redirect=None, stale_home=False):
         """Exercise check_once and urllib's actual redirect processing offline."""

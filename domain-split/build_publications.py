@@ -367,6 +367,13 @@ def main():
     root_assets = json.loads((HERE / 'play/root-assets.json').read_text())
     for name, source in root_assets.items():
         copy_file(ROOT / source, games, name)
+    # Keep working records in source. Never drop licences or runtime data.
+    for relative in json.loads((HERE / 'source-only-notes.json').read_text())['play']:
+        note = games / relative
+        if (not note.resolve().is_relative_to(games.resolve()) or
+                note.is_symlink() or (note.suffix.lower() != '.md' and relative != 'fracture/tools/pick_hue.py')):
+            raise ValueError('Unexpected working record path')
+        note.unlink(missing_ok=True)
     # Keep engines exact except for literal first-party host changes. Changes
     # are measured per file and reversible byte-for-byte for source comparison.
     transformed = []
