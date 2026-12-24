@@ -1074,6 +1074,18 @@ body[data-page=games] .mbm-usage.usage-compact button[data-usage-choice="allow"]
 .trust-strip + .sec { padding-top: 16px; }
 
 /* ---------- START HERE (four to six easy first games) ---------- */
+/* A scrollable single row. Leave space around cards for keyboard focus. */
+#added-grid {
+  display: grid; grid-auto-flow: column; grid-auto-columns: min(72%, 214px);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  gap: 12px; margin-inline: -6px; padding: 6px 6px 12px;
+  scroll-padding-inline: 6px; scroll-snap-type: x proximity;
+  scrollbar-color: var(--ink-muted) var(--surface);
+}
+#added-grid .card { scroll-snap-align: start; }
+.added-tools { display: flex; gap: 8px; }
+.added-tools .btn { font-size: 20px; padding: 0; width: 44px; }
+.added-tools [aria-disabled=true] { opacity: .45; cursor: default; }
 .start-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1210,3 +1222,22 @@ body[data-page=games] .mbm-usage.usage-compact button[data-usage-choice="allow"]
 }
 @media (max-width:379px) {.game-jump svg {display:none}}
 @media (forced-colors:active) {.game-choices [aria-pressed=true] {border:3px solid Highlight; text-decoration:underline}}
+
+/* A separate edition chooser leaves the full picture as direct play. */
+.card .edition-switch {display:block;margin:4px 8px 8px;min-height:44px;max-width:calc(100% - 16px);
+  padding:6px 10px;border:1px solid #456683;border-radius:12px;background:#143858;color:#f1fffc;
+  font:700 14px/1.2 system-ui;cursor:pointer}
+.card .edition-switch:hover {background:#205377}
+.card .edition-switch:focus-visible {outline:3px solid #ffc953;outline-offset:-3px}
+/* Keep the original URL and save available through bookmarks. */
+html:not([data-play-ready]) #game-grid [data-card="game-lessons-games-trekkers-trail-runner-tees-coast-html"],
+.az-list li:has(a[href*="/Trekkers_Trail_Runner_"]) {display:none}
+
+.challenge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px;margin-top:12px}
+.challenge-grid a{display:flex;align-items:center;gap:12px;background:#15213d;color:#f4f8ff;text-decoration:none;border:1px solid #405479;border-radius:16px;min-height:84px;padding:12px}
+.challenge-grid a:is(:hover,:focus-visible){background:#223556;border-color:#91deca}
+.challenge-grid strong,.challenge-grid small{display:block;line-height:1.3}
+.challenge-grid small{font-size:14px;color:#d3dbef;margin-top:3px}
+.challenge-grid svg{color:#8cdebf;width:26px;height:26px;flex:none}
+.time-choices button{flex:1 1 auto;font-size:14px;padding:6px 8px}
+.time-choices button:disabled{opacity:.55;cursor:default}

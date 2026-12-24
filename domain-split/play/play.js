@@ -12,7 +12,18 @@
   'use strict';
   const data = JSON.parse(document.getElementById('play-data').textContent);
   const rows = data.games, byId = new Map(rows.map(g => [g.id, g]));
-  const catalogue = rows.filter(g => g.group === 'games');
+  // Fold only the ordinary shelf. A search, favourite or deep link still
+  // opens the precise edition with its existing address and progress.
+  const retired = 'game-lessons-games-trekkers-trail-runner-tees-coast-html';
+  const catalogue = rows.filter(g => g.group === 'games' && g.id !== retired);
+  const editionLeads = new Map([
+    ['game-lessons-games-cup-final-html','game-lessons-games-cup-showdown-html'],
+    ['game-lessons-games-match-director-html','game-lessons-games-cup-showdown-html'],
+    ['game-lessons-games-slipstream-gp-html','game-hyperdraft'],
+    ['game-apexrally','game-apex-tennis']
+  ]);
+  const shelfCount = catalogue.length - editionLeads.size;
+  document.querySelector('#mood-grid [data-mood="all"] .mood-label').textContent = 'All ' + shelfCount;
   const keys = {favourites: 'mbm_play_favourites_v1', recent: 'mbm_play_recently_opened_v1', position: 'mbm_play_browse_position_v1', calm: 'mbm_play_calm_v1'};
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -306,6 +317,17 @@
   /* ---- the A-Z grid: server-rendered, filtered here; word-start search ---- */
   const grid = $('game-grid'), query = $('query'), status = $('result-count');
   const gridCards = [...grid.querySelectorAll('[data-card]')];
+  for (const id of new Set([...editionLeads.values(),'game-relicforge','game-relicforge-fracture-engine'])) {
+    const card = gridCards.find(c => c.dataset.card === id), g = byId.get(id);
+    if (!card || !g?.editions) continue;
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'edition-switch';
+    button.textContent = g.series === 'The Forge' ? 'Both chapters' : g.editions.length + ' editions';
+    button.setAttribute('aria-label', 'Choose a game in ' + g.series);
+    button.setAttribute('aria-haspopup','dialog');
+    button.addEventListener('click', () => openInfo(g,button));
+    card.append(button);
+  }
   if (coarse()) { gridCards.filter(c => c.hasAttribute('data-keys-only')).forEach(c => grid.append(c)); }
   const fold = s => String(s).normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
   const synonyms = {};
@@ -326,6 +348,7 @@
     ['all',   {label:'All games', icon:icon('all'), keep:()=>true}],
     ['quick', {label:'Under 5 min', icon:'<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l4 2"/></svg>', keep:g=>g.sessionBand==='quick'}],
     ['pair',  {label:'2 players', icon:icon('mates'), keep:g=>Boolean(d(g).twoPlayer)}],
+    ['pad',   {label:'Controller', icon:icon('mates'), keep:g=>g.controls.includes('gamepad')}],
     ['saved', {label:'Saved', icon:HEART, keep:g=>favourites.includes(g.id)}]
   ]);
   let filter = 'all';
@@ -335,7 +358,7 @@
     row.setAttribute('role','group');
     row.setAttribute('aria-label',jump ? 'Jump to games' : 'Filter games');
     for (const [key, info] of choices) {
-      if (jump && key === 'saved') continue; // Saved already has its own shelf shortcut.
+      if (jump && (key === 'saved' || key === 'pad')) continue; // Saved already has its own shelf shortcut.
       const button = document.createElement('button');
       button.type = 'button';
       button.dataset.showGames = key;
@@ -372,12 +395,14 @@
     let shown = 0, listed = 0;
     for (const card of grid.querySelectorAll('[data-card]')) {
       const game = byId.get(card.dataset.card);
-      const ok = choices.get(filter).keep(game) && matches(game,q);
+      const ok = (game.id !== retired || filter === 'saved') &&
+        (searching || !editionLeads.has(game.id)) && choices.get(filter).keep(game) && matches(game,q);
       if (ok) listed++;
       card.hidden = !ok || (!searching && !expanded && listed > data.collapsed);
       if (!card.hidden) shown++;
     }
-    status.textContent = searching ? listed + ' of ' + catalogue.length + ' games' : catalogue.length + ' games';
+    const total = catalogue.length + Number(filter==='saved' && favourites.includes(retired));
+    status.textContent = searching ? listed + ' of ' + total + ' games' : shelfCount + ' games';
     $('query-clear').hidden = !q && filter === 'all';
     const reset = filter === 'all' ? 'Clear search' : 'Clear search and filter';
     $('query-clear').setAttribute('aria-label',reset);
@@ -387,7 +412,7 @@
       filter === 'all' ? 'No games matched that word.' : 'No matching games. Try a different filter.';
     $('empty-state').hidden = listed > 0;
     $('expand-wrap').hidden = searching || listed <= data.collapsed;
-    $('expand-btn').textContent = expanded ? 'Show fewer' : 'Show all ' + catalogue.length;
+    $('expand-btn').textContent = expanded ? 'Show fewer' : 'Show all ' + shelfCount;
     $('expand-btn').setAttribute('aria-expanded', String(expanded));
     if (url) {
       const u = new URL(location.href);
@@ -422,12 +447,42 @@
   }
 
   /* ---- Pick for me: respects the mood and the device; no repeat of the last six ---- */
-  let pickHistory = [], pickOpener = null;
+  // Shared daily and weekly challenges require no accounts or public scores.
+  function challenges(now) {
+    const week = Math.floor((dayIndex(now.getFullYear(),now.getMonth(),now.getDate()) - dayIndex(2026,11,21)) / 7);
+    const ghost = ['game-lessons-games-oneguy-html','game-lessons-games-grapple-html','game-lessons-games-marble-html'][((week%3)+3)%3];
+    const line = [
+      ['game-todaysfive','solve','Today’s Five','The same five puzzles for everyone.'],
+      ['game-housegames','sport','House Cup','Five events. A fresh cup every Monday.'],
+      week%2 ? [ghost,'race','Beat the ghost','Try a friend’s run in '+title(byId.get(ghost))+'.'] :
+          ['game-signalheist','plan','Build a vault','Make a level and share its code.'],
+      ['game-physics-current-rush','fast','Current Rush','Guide a spark with one button.'],
+      ['game-games-kids-vs-staff-studio-v8','mates','Kids vs Staff','Run a studio game show together.']
+    ];
+    paint($('challenge-grid'),line.map(([id,symbol,label,copy])=>{
+      const game = byId.get(id);
+      return '<a data-play="'+esc(id)+'" href="'+esc(game.route)+'">'+icon(symbol)+'<span><strong>'+esc(label)+'</strong><small>'+esc(copy)+'</small></span></a>';
+    }).join(''));
+  }
+  let pickHistory = [], pickOpener = null, timeChoice = '';
+  const hasTime = (g,t) => !t || (t === 'long' ? ['long','open'].includes(g.sessionBand) : g.sessionBand === t);
+  function timeButtons() {
+    const allowed=pickPool();
+    for(const b of $('pick-time').querySelectorAll('button')){
+      b.disabled=!allowed.some(g=>hasTime(g,b.dataset.time));
+      b.setAttribute('aria-pressed',String(timeChoice===b.dataset.time));
+    }
+  }
+  $('pick-time').addEventListener('click',e=>{
+    const button=e.target.closest('button'); if (!button || button.disabled) return;
+    timeChoice=button.dataset.time;timeButtons();
+    const g=choose(); if(g) paintPick(g);
+  });
   function pickPool() {
     return catalogue.filter(g => { if (!choices.get(filter).keep(g) || !matches(g, query.value)) return false; const x = d(g); if (coarse() && x.keysOnly) return false; if (activeMood !== 'mates' && x.wholeClass) return false; return activeMood === 'all' || x.primary === activeMood || x.secondary === activeMood; });
   }
   function choose() {
-    const pool = pickPool(); if (!pool.length) return null;
+    const pool = pickPool().filter(g=>hasTime(g,timeChoice)); if (!pool.length) return null;
     const blocked = new Set(pickHistory.slice(-Math.min(6, pool.length - 1))), fresh = pool.filter(g => !blocked.has(g.id)), list = fresh.length ? fresh : pool;
     const g = list[Math.floor(Math.random() * list.length)]; pickHistory = [...pickHistory, g.id].slice(-12); return g;
   }
@@ -437,7 +492,7 @@
     paint($('pick-card'), '<div class="card pick-media" data-mood="' + esc(x.primary) + '"><span class="card-media thumb"><img src="' + esc(x.picture) + '" alt="" width="640" height="360"><span class="thumb-title" aria-hidden="true">' + esc(title(g)) + '</span><span class="mood-chip" aria-hidden="true">' + icon(m.id) + '<span>' + esc(m.label) + '</span></span></span></div><div class="pick-card-copy"><h3 class="pick-card-title" id="pick-card-title">' + esc(title(g)) + '</h3><p class="pick-card-hook">' + esc(x.hook) + '</p></div>');
     const play = $('pick-play'); play.href = g.route; play.dataset.play = g.id; play.setAttribute('aria-label', 'Play ' + title(g)); $('pick-dialog').dataset.picked = g.id;
   }
-  function openPick(trigger) { const g = choose(); if (!g) { status.textContent = 'No picks fit those filters on this device. Try All games.'; query.focus(); return; } pickOpener = trigger; paintPick(g); if (!$('pick-dialog').open) $('pick-dialog').showModal(); $('pick-play').focus(); }
+  function openPick(trigger) { timeChoice=''; timeButtons(); const g = choose(); if (!g) { status.textContent = 'No picks fit those filters on this device. Try All games.'; query.focus(); return; } pickOpener = trigger; paintPick(g); if (!$('pick-dialog').open) $('pick-dialog').showModal(); $('pick-play').focus(); }
   function closePick() { if ($('pick-dialog').open) $('pick-dialog').close(); if (pickOpener && pickOpener.isConnected) pickOpener.focus(); }
 
   /* ---- How to play guides: every game, each opening its game sheet ---- */
@@ -486,7 +541,7 @@
     $('dialog-watch').hidden = !(g.media && g.media.video);
     const editions = $('dialog-editions'), members = (g.editions || []).map(id => byId.get(id)).filter(Boolean);
     editions.hidden = members.length < 2;
-    editions.querySelector('ul').innerHTML = members.map(m => '<li' + (m.id === g.id ? ' aria-current="true"' : '') + '><button type="button" class="btn edition-open" data-edition="' + esc(m.id) + '">' + esc(title(m)) + '</button><a class="btn btn-primary play small" data-play="' + esc(m.id) + '" href="' + esc(m.route) + '">Play<span class="sr-only"> ' + esc(title(m)) + '</span></a></li>').join('');
+    editions.querySelector('ul').innerHTML = members.map(m => '<li' + (m.id === g.id ? ' aria-current="true"' : '') + '><button type="button" class="btn edition-open" data-edition="' + esc(m.id) + '">' + esc(m.id === 'game-lessons-games-slipstream-gp-html' ? 'Slipstream GP Classic' : m.id === 'game-apexrally' ? 'Apex Rally · Arcade' : title(m)) + '</button><a class="btn btn-primary play small" data-play="' + esc(m.id) + '" href="' + esc(m.route) + '">Play<span class="sr-only"> ' + esc(title(m)) + '</span></a></li>').join('');
     // Shelf notes (shelf.json): three first-30-seconds steps and a time badge replace the catalogue lines when present.
     const first30 = d(g).first30 || [], lines = first30.length ? first30 : g.whatYouDo || [];
     const timePill = d(g).time ? '<span class="chip pill-time">' + esc(d(g).time) + '</span>' : (bandLabel(g) ? '<span class="chip pill-session">' + esc(bandLabel(g)) + '</span>' : '');
@@ -609,11 +664,28 @@
   window.addEventListener('pageshow', event => { if (durable) { favourites = readList('favourites'); recent = readList('recent'); } renderAll(); restorePosition(event); heroSync(); });
   window.addEventListener('storage', e => { if (e.key === keys.favourites || e.key === keys.recent) { favourites = readList('favourites'); recent = readList('recent'); renderAll(); } });
 
+  // The Just added row works with native scrolling and links without this script.
+  const added = $('added-grid');
+  function addedControls() {
+    $('added-prev').setAttribute('aria-disabled', String(added.scrollLeft <= 1));
+    $('added-next').setAttribute('aria-disabled', String(added.scrollLeft + added.clientWidth >= added.scrollWidth - 1));
+  }
+  function stepAdded(direction) {
+    const step = added.children[1].offsetLeft - added.firstElementChild.offsetLeft;
+    added.scrollBy({left: direction * step * Math.max(1, Math.floor(added.clientWidth / step))});
+  }
+  $('added-prev').addEventListener('click', () => stepAdded(-1));
+  $('added-next').addEventListener('click', () => stepAdded(1));
+  added.addEventListener('scroll', addedControls, {passive: true});
+  window.addEventListener('resize', addedControls);
+  addedControls();
+
   /* ---- first paint ---- */
   document.querySelectorAll('.js-only[hidden]').forEach(el => { el.hidden = false; });
   if (coarse()) document.querySelectorAll('[data-needs-keyboard]').forEach(b => { b.hidden = false; });
   initCalm();
   showFeature(new Date());
+  challenges(new Date());
   initHeroMotion();
   const params = new URLSearchParams(location.search);
   if (choices.has(params.get('show'))) filter = params.get('show');

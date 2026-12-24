@@ -38,8 +38,9 @@ const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 let currentPage=null;
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 // Populations, derived from the data the page was built from.
-const catalogue=data.games.filter(g=>g.group==='games'),activities=data.games.filter(g=>g.group!=='games');
-const classActivities=data.games.filter(g=>g.group==='activities'),staffRows=data.games.filter(g=>g.group==='staff'),pupilRows=data.games.filter(g=>g.group!=='staff');
+const additions=JSON.parse(fs.readFileSync(path.join(__dirname,'additions.json'),'utf8')).items;
+const canonical=data.games.filter(g=>g.group==='games'),catalogue=[...canonical,...data.additions],activities=data.games.filter(g=>g.group!=='games');
+const classActivities=data.games.filter(g=>g.group==='activities'),staffRows=data.games.filter(g=>g.group==='staff'),pupilRows=[...data.games.filter(g=>g.group!=='staff'),...data.additions];
 const routesOf=rows=>new Set(rows.map(g=>g.route));
 const normalizeWord=v=>String(v).normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const shown=g=>g.displayTitle||g.title;
@@ -48,6 +49,11 @@ const updatedLabel=g=>g.updated?'Updated':'';
 const htmlEsc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // PLAY-D2: one card per catalogue game (series are not collapsed; the sheet lists the editions).
 const expectedCards=catalogue.length;
+const retiredId='game-lessons-games-trekkers-trail-runner-tees-coast-html';
+const listedGames=catalogue.filter(g=>g.id!==retiredId);
+const foldedIds=['game-lessons-games-cup-final-html','game-lessons-games-match-director-html','game-lessons-games-slipstream-gp-html','game-apexrally'];
+const shelfGames=listedGames.filter(g=>!foldedIds.includes(g.id));
+assert.equal(expectedCards-shelfGames.length,5,'one retirement, four editions');
 const EMBER='game-emberwild',emberwild=catalogue.find(g=>g.id===EMBER);assert(emberwild,'Emberwild is the fixture game');
 // The committed discovery data the page is built from, joined to the catalogue by route.
 const moodSpec=JSON.parse(fs.readFileSync('domain-split/play/discovery-moods.json'));
@@ -56,11 +62,16 @@ const specByRoute=new Map(Object.entries(moodSpec.games).map(([r,v])=>[key(r),v]
 const spec=g=>{const s=specByRoute.get(key(g.route));assert(s,'no discovery row for '+g.route);return s;};
 // Shelf notes (shelf.json, 29 Nov 2026): a game's blurb replaces its long catalogue description in the sheet.
 const shelfByRoute=new Map(JSON.parse(fs.readFileSync(path.join(__dirname,'shelf.json'),'utf8')).items.map(i=>[key(i.url),i]));const sheetText=g=>(shelfByRoute.get(key(g.route))||{}).blurb||g.description;
+for(const note of additions){
+ const route=key(note.url);
+ assert(!shelfByRoute.has(route)&&!specByRoute.has(route),'addition collides with catalogue: '+route);
+ shelfByRoute.set(route,note);specByRoute.set(route,note);
+}
 const byRoute=new Map(catalogue.map(g=>[key(g.route),g]));
 const idOfRoute=r=>{const g=byRoute.get(key(r));assert(g,'pack or pool route is not a catalogue game: '+r);return g.id;};
 const keysOnly=g=>g.controls.length>0&&!g.controls.includes('touch');
 const moodIds=moodSpec.moods.map(m=>m.id);
-const moodMembers=id=>catalogue.filter(g=>spec(g).primary===id||spec(g).secondary===id);
+const moodMembers=id=>listedGames.filter(g=>spec(g).primary===id||spec(g).secondary===id);
 const packs=moodSpec.packs.map(p=>({slug:p.slug,name:p.name,games:p.routes.map(idOfRoute)}));
 const todayPool=moodSpec.today_pool.map(idOfRoute);
 // PLAY-D5: the game of the week comes from hero-week.json, read here and not from the build.
@@ -107,8 +118,8 @@ async function settledCapture(page,file){
  // "Zero overlaps": cards inside each card group, mood buttons, and the page sections in order.
  const geometry=await page.evaluate(()=>{const boxes=sel=>[...document.querySelectorAll(sel)].filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect());
   const overlaps=rs=>{let n=0;for(let i=0;i<rs.length;i++)for(let j=i+1;j<rs.length;j++){const a=rs[i],b=rs[j];if(a.right>b.left+1&&a.left<b.right-1&&a.bottom>b.top+1&&a.top<b.bottom-1)n++;}return n;};
-  const groups={};for(const sel of ['#pick-grid > .card','#start-grid > .card','#mood-grid > .mood-btn','#mood-cards > .card','#recent-grid > .card','#saved-grid > .card','#game-grid > [data-card]'])groups[sel]={count:boxes(sel).length,overlaps:overlaps(boxes(sel))};
-  const sections=['#hero-section','#trust-strip','#pick-section','#start-section','#mood-section','#again-section','#all-games','#teacher-section'].map(s=>document.querySelector(s)).filter(e=>e&&e.getClientRects().length).map(e=>({id:e.id,top:e.getBoundingClientRect().top,bottom:e.getBoundingClientRect().bottom}));
+  const groups={};for(const sel of ['#pick-grid > .card','#added-grid > .card','#start-grid > .card','#mood-grid > .mood-btn','#mood-cards > .card','#recent-grid > .card','#saved-grid > .card','#game-grid > [data-card]'])groups[sel]={count:boxes(sel).length,overlaps:overlaps(boxes(sel))};
+  const sections=['#hero-section','#trust-strip','#pick-section','#added-section','#start-section','#mood-section','#again-section','#all-games','#teacher-section'].map(s=>document.querySelector(s)).filter(e=>e&&e.getClientRects().length).map(e=>({id:e.id,top:e.getBoundingClientRect().top,bottom:e.getBoundingClientRect().bottom}));
   return{groups,sections};});
  for(const [sel,g] of Object.entries(geometry.groups))assert.equal(g.overlaps,0,'Cards overlap inside '+sel);
  for(let i=1;i<geometry.sections.length;i++)assert(geometry.sections[i-1].bottom<=geometry.sections[i].top+1,'Adjacent sections overlap: '+geometry.sections[i].id);
@@ -125,7 +136,34 @@ async function ink(page,sel){// Contrast from the PAINTED colours and the first 
   return {ratio:(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05),px:parseFloat(cs.fontSize),weight:cs.fontWeight,w:r.width,h:r.height,clipped:e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1};},lum.toString());}
 let served=null;
 (async()=>{const browser=await chromium.launch({headless:true,channel:process.env.PLAY_BROWSER_CHANNEL||'chrome',args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']});report.browser=browser.version();
-await test('payloads-catalogue-and-initial-dependencies',async()=>{for(const p of build.payloads){assert.equal(p.published_sha256,baselineHashes.get(p.path),'Game payload changed from approved baseline: '+p.route);const r=await fetch(base+'/'+encodeURI(p.path));assert.equal(r.status,200,p.route);assert.equal(sha(Buffer.from(await r.arrayBuffer())),p.published_sha256,p.route);}assert.equal(build.counts.game_payloads,77);assert.equal(build.counts.missing_initial_load_refs,0);assert.equal(build.counts.external_initial_load_refs,0);assert.equal(data.games.length,77);assert.equal(catalogue.length,data.counts.games);assert.equal(activities.length,data.counts.activities+data.counts.staff);return {payloads:77,byteMatches:77,initialMissing:0,initialExternal:0,counts:data.counts};});
+await test('payloads-catalogue-and-initial-dependencies',async()=>{for(const p of build.payloads){assert.equal(p.published_sha256,baselineHashes.get(p.path),'Game payload changed from approved baseline: '+p.route);const r=await fetch(base+'/'+encodeURI(p.path));assert.equal(r.status,200,p.route);assert.equal(sha(Buffer.from(await r.arrayBuffer())),p.published_sha256,p.route);}assert.equal(build.counts.game_payloads,77);assert.equal(build.counts.missing_initial_load_refs,0);assert.equal(build.counts.external_initial_load_refs,0);assert.equal(data.games.length,77);assert.equal(canonical.length,data.counts.games);assert.equal(canonical.length,70);assert.equal(activities.length,data.counts.activities+data.counts.staff);return {payloads:77,byteMatches:77,initialMissing:0,initialExternal:0,counts:data.counts};});
+await test('standalone-additions-and-gameplay-screens',async()=>{
+ assert.equal(additions.length,10);
+ assert.equal(catalogue.length,80);
+ assert.deepEqual(data.additions.map(g=>g.id),additions.map(item=>'game-'+item.id));
+ const ctx=await browser.newContext({viewport:{width:667,height:375},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+ try {
+  const page=await ctx.newPage(),errors=[],requests=[];
+  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
+  for(const item of additions){
+   const g=byRoute.get(key(item.url));
+   assert.equal(g.id,'game-'+item.id);assert.equal(g.title,item.title);assert.equal(g.group,'games');
+   assert.deepEqual(g.details,item.details);assert.equal(g.sessionBand,item.band);
+   assert.equal(g.image,item.picture);assert.equal(item.url,'/'+item.id+'/');
+   for(const [url,digest] of [[item.url,item.published_sha256],[item.picture,item.picture_sha256]]){
+    const r=await fetch(base+url);assert.equal(r.status,200,url);assert.equal(sha(Buffer.from(await r.arrayBuffer())),digest,url);
+   }
+   const r=await page.goto(base+item.url);assert.equal(r.status(),200,item.url);
+   assert(await page.locator('a[href="/"]').first().isVisible(),item.id+' return link');
+   assert(await page.locator('button:visible, canvas:visible').count(),item.id+' controls');
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),item.id+' landscape width');
+   const size=await page.evaluate(async url=>{const image=new Image();image.src=url;await image.decode();return [image.naturalWidth,image.naturalHeight];},item.picture);
+   assert.deepEqual(size,[640,360],item.picture);
+  }
+  firstParty(requests);await noMedia(requests);assert.deepEqual(errors,[]);
+  return {gameBytes:10,screenBytes:10,landscapeStarts:10};
+ }finally{await ctx.close();}
+});
 await test('reviewed-discovery-and-real-screen-bindings',async()=>{
  const review=JSON.parse(fs.readFileSync('domain-split/play/discovery-review.json')),screens=JSON.parse(fs.readFileSync('domain-split/play/screens/manifest.json'));
  const key=r=>decodeURIComponent(r).replace(/index\.html$/,'').replace(/\/$/,'');
@@ -153,7 +191,7 @@ await test('reviewed-discovery-and-real-screen-bindings',async()=>{
 });
 await test('static-page-one-dom-vocabulary-and-one-count',async()=>{const html=await (await fetch(base+'/')).text();for(const word of ['In-game screenshot','Cover artwork','Ver.'])assert.equal((html.match(new RegExp(word.replace('.','\\.'),'g'))||[]).length,0,'retired vocabulary present: '+word);for(const old of ['games and activities','catalogue games ·','large-number','Choose your next adventure','Recently updated'])assert(!html.includes(old),'old shelf copy present: '+old);
  served=JSON.parse(html.match(/<script id="play-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
- const countStatements=html.match(/<p[^>]*id="result-count"[^>]*>([^<]*)<\/p>/g)||[];assert.equal(countStatements.length,1,'exactly one count statement');assert.equal(countStatements[0].replace(/<[^>]+>/g,''),catalogue.length+' games','count statement is derived from the catalogue');
+ const countStatements=html.match(/<p[^>]*id="result-count"[^>]*>([^<]*)<\/p>/g)||[];assert.equal(countStatements.length,1,'exactly one count statement');assert.equal(countStatements[0].replace(/<[^>]+>/g,''),listedGames.length+' games','count statement follows the public list');
  const cards=[...html.matchAll(/<article[^>]*data-card="([^"]+)"[^>]*data-games="([^"]+)"[^>]*data-mood="([^"]+)"/g)].map(m=>({id:m[1],games:m[2],mood:m[3]}));const cardIds=cards.map(c=>c.id);
  assert.equal(cardIds.length,new Set(cardIds).size,'duplicate data-card ids');assert.equal(cardIds.length,expectedCards,'one grid card per catalogue game');assert.deepEqual([...cardIds].sort(),catalogue.map(g=>g.id).sort(),'the grid cards are exactly the catalogue');
  assert.deepEqual([...html.matchAll(/data-release="([^"]+)"/g)].map(m=>m[1]).sort(),catalogue.filter(g=>g.updated).map(g=>g.id).sort(),'one served release marker per updated row, none twice');
@@ -168,7 +206,7 @@ await test('static-page-one-dom-vocabulary-and-one-count',async()=>{const html=a
  assert.deepEqual(served.games.map(g=>g.id).sort(),pupilRows.map(g=>g.id).sort(),'inline data = games + classroom activities, no staff row');
  // Moods: order, labels and counts derived from the committed data; the All button counts the catalogue.
  const buttons=[...html.matchAll(/<button type="button" class="mood-btn" data-mood="([^"]+)" aria-pressed="(true|false)"(?: aria-label="([^"]*)")?>([\s\S]*?)<\/button>/g)].map(m=>({id:m[1],pressed:m[2],aria:m[3],inner:m[4]}));
- assert.deepEqual(buttons.map(b=>b.id),['all',...moodIds],'mood buttons in the committed order');assert.equal(buttons[0].pressed,'true');assert.match(buttons[0].inner,new RegExp('>'+moodSpec.all_label.replace('{n}',catalogue.length)+'<'),'All button counts the catalogue');
+ assert.deepEqual(buttons.map(b=>b.id),['all',...moodIds],'mood buttons in the committed order');assert.equal(buttons[0].pressed,'true');assert.match(buttons[0].inner,new RegExp('>'+moodSpec.all_label.replace('{n}',listedGames.length)+'<'),'All button counts the catalogue');
  const moodCounts={};for(const m of moodSpec.moods){const b=buttons.find(x=>x.id===m.id),n=moodMembers(m.id).length;assert(n>0,'a mood with no games: '+m.id);moodCounts[m.id]=n;assert.equal(b.aria,htmlEsc(m.label)+', '+n+' games','mood aria-label derived: '+m.id);assert(b.inner.includes('class="mood-label">'+htmlEsc(m.label)+'<'),'mood label: '+m.id);assert.match(b.inner,new RegExp('class="mood-count" aria-hidden="true">'+n+'<'),'mood count derived: '+m.id);assert.equal(served.moods.find(x=>x.id===m.id).count,n,'inline mood count derived: '+m.id);}
  // Every catalogue row carries the reviewed discovery fields; hooks are short and end in a full stop.
  for(const g of catalogue){const x=served.games.find(r=>r.id===g.id).discovery,s=spec(g);assert(x,'no discovery fields for '+g.id);assert.equal(x.primary,s.primary);assert.equal(x.secondary||null,s.secondary||null);assert.equal(x.hook,s.hook);assert.equal(x.picture,s.picture);assert.equal(x.wholeClass,s.whole_class);assert.equal(x.twoPlayer,s.two_player);assert.equal(x.keysOnly,keysOnly(g),'keys-only follows the verified controls: '+g.id);assert(moodIds.includes(s.primary)&&(!s.secondary||moodIds.includes(s.secondary)),'invented mood on '+g.id);assert(s.hook.split(/\s+/).length<=8&&/\.$/.test(s.hook),'hook over eight words or unpunctuated: '+g.id);assert.equal(s.title,shown(g),'discovery title matches the catalogue: '+g.id);}
@@ -240,8 +278,14 @@ for(const width of [320,390,768,1280,1440]){
   await targets(page,'header');await page.locator('#search-jump').click();assert(await isFocused(page.locator('#query')),'Find moves focus to the search field');
   // The A-Z grid: every catalogue game once; twelve shown until Show all; nothing hidden from the DOM.
   const collapsed=Math.min(served.collapsed,expectedCards);assert.equal(await visible(page).count(),collapsed,'the grid opens collapsed');
-  const expand=page.locator('#expand-btn');assert.equal(await expand.innerText(),'Show all '+catalogue.length);assert.equal(await expand.getAttribute('aria-expanded'),'false');
-  await expand.click();assert.equal(await visible(page).count(),expectedCards,'Show all shows every card');assert.equal(await expand.getAttribute('aria-expanded'),'true');assert.equal(await expand.innerText(),'Show fewer');
+  const expand=page.locator('#expand-btn');assert.equal(await expand.innerText(),'Show all '+shelfGames.length);assert.equal(await expand.getAttribute('aria-expanded'),'false');
+  await expand.click();assert.equal(await visible(page).count(),shelfGames.length,'Show all shows every lead card');assert.equal(await expand.getAttribute('aria-expanded'),'true');assert.equal(await expand.innerText(),'Show fewer');
+  assert.deepEqual((await visible(page).evaluateAll(nodes=>nodes.map(n=>n.dataset.card))).sort(),shelfGames.map(g=>g.id).sort(),'all and only the expected lead cards');
+  for(const id of ['game-hyperdraft','game-apex-tennis','game-lessons-games-cup-showdown-html']){
+    const btn=page.locator('[data-card="'+id+'"] .edition-switch');await btn.click();
+    assert.deepEqual(await page.locator('#dialog-editions a[data-play]').evaluateAll(ns=>ns.map(n=>n.dataset.play)),catalogue.find(g=>g.id===id).editions);
+    await page.keyboard.press('Escape');assert(await isFocused(btn),'edition focus restored');
+  }
   await expand.click();assert.equal(await visible(page).count(),collapsed,'Show fewer collapses again');
   const order=await page.locator('#game-grid [data-card]').evaluateAll(e=>e.map(x=>x.dataset.card)),coarse=await coarseOf(page);
   const az=azSort(catalogue).map(g=>g.id),wantOrder=coarse?[...az.filter(id=>!keysOnly(catalogue.find(g=>g.id===id))),...az.filter(id=>keysOnly(catalogue.find(g=>g.id===id)))]:az;assert.deepEqual(order,wantOrder,'A to Z, keyboard-only games last on a touch screen');
@@ -280,7 +324,7 @@ for(const width of [320,390,768,1280,1440]){
   await expand.click();
   // Ruling 21 Nov: every card picture, whatever its own shape, is cropped into one even 16:9 frame.
   await page.mouse.move(0,0);await expand.click();const frames=await page.evaluate(()=>[...document.querySelectorAll('.card-media')].filter(m=>m.getClientRects().length).map(m=>{const a=m.getBoundingClientRect(),i=m.querySelector('img'),c=i.getBoundingClientRect();return{src:i.getAttribute('src'),ratio:a.width/a.height,fill:Math.abs(c.width-a.width)<1&&Math.abs(c.height-a.height)<1,fit:getComputedStyle(i).objectFit};}));await expand.click();
-  assert(frames.length>=expectedCards,'every grid card has a picture frame');const uneven=frames.filter(f=>Math.abs(f.ratio-16/9)>0.02||!f.fill||f.fit!=='cover').map(f=>f.src);assert.deepEqual(uneven,[],'card pictures sit in a 16:9 frame with object-fit: cover');
+  assert(frames.length>=shelfGames.length,'every grid card has a picture frame');const uneven=frames.filter(f=>Math.abs(f.ratio-16/9)>0.02||!f.fill||f.fit!=='cover').map(f=>f.src);assert.deepEqual(uneven,[],'card pictures sit in a 16:9 frame with object-fit: cover');
   const hrefs=await gridHrefs(page);const covered=coverage(hrefs,routesOf(catalogue));const control=coverageControl(hrefs);
   assert.equal(await page.locator('#classroom [data-activity] a[data-play]').count(),classActivities.length,'every classroom activity in the Teacher corner');
   const all=await page.evaluate(()=>[...new Set([...document.querySelectorAll('a[data-play][href]')].map(a=>a.getAttribute('href')))]);assert.deepEqual(all.sort(),pupilRows.map(g=>g.route).sort(),'every pupil route reachable by href, and nothing else');
@@ -369,8 +413,8 @@ for(const width of [320,390,768,1280,1440]){
   await page.evaluate(()=>{document.documentElement.style.fontSize='';});
   return {mark:markBox,link:linkBox,focusRing,contrast,reducedMotion:true};});
  // Chips and the Filters drawer -> live search and the eight mood buttons.
- await test(width+'-search-moods-empty-reset',async()=>{await page.goto(base+'?q=Emberwild');await ready(page);assert.equal(await page.locator('#query').inputValue(),'Emberwild');assert.equal(await visible(page).count(),1);assert.match(await visible(page).innerText(),/Emberwild/);assert.equal(await page.locator('#result-count').innerText(),'1 of '+catalogue.length+' games');assert(await page.locator('#expand-wrap').isHidden(),'Show all hides while searching');
-  await page.locator('#query').fill('qzx nonexistent');assert.equal(await visible(page).count(),0);assert(await page.locator('#empty-state').isVisible());assert.equal(await page.locator('#result-count').innerText(),'0 of '+catalogue.length+' games');await page.locator('#empty-reset').click();assert.equal(await visible(page).count(),Math.min(served.collapsed,expectedCards));assert.equal(await page.locator('#result-count').innerText(),catalogue.length+' games');assert(await isFocused(page.locator('#all-games-title')),'Clear search moves focus to the results');assert.equal(new URL(await addr(page)).searchParams.get('q'),null,'search cleared from the address');
+ await test(width+'-search-moods-empty-reset',async()=>{await page.goto(base+'?q=Emberwild');await ready(page);assert.equal(await page.locator('#query').inputValue(),'Emberwild');assert.equal(await visible(page).count(),1);assert.match(await visible(page).innerText(),/Emberwild/);assert.equal(await page.locator('#result-count').innerText(),'1 of '+listedGames.length+' games');assert(await page.locator('#expand-wrap').isHidden(),'Show all hides while searching');
+  await page.locator('#query').fill('qzx nonexistent');assert.equal(await visible(page).count(),0);assert(await page.locator('#empty-state').isVisible());assert.equal(await page.locator('#result-count').innerText(),'0 of '+listedGames.length+' games');await page.locator('#empty-reset').click();assert.equal(await visible(page).count(),Math.min(served.collapsed,expectedCards));assert.equal(await page.locator('#result-count').innerText(),shelfGames.length+' games');assert(await isFocused(page.locator('#all-games-title')),'Clear search moves focus to the results');assert.equal(new URL(await addr(page)).searchParams.get('q'),null,'search cleared from the address');
   assert.equal(await page.locator('main input[type=search]').count(),1,'one search field on the page');assert.equal(await page.locator('main select').count(),0,'no stacked selects on the page');
   await page.locator('#query').fill('Emberwild');assert.equal(new URL(await addr(page)).searchParams.get('q'),'Emberwild','search kept in ?q=');assert(await page.locator('#query-clear').isVisible());await page.locator('#query-clear').click();assert.equal(await page.locator('#query').inputValue(),'');assert(await isFocused(page.locator('#query')));
   await page.locator('#query').fill('Emberwild');await page.locator('#query').press('Escape');assert.equal(await page.locator('#query').inputValue(),'','Escape clears the search');
@@ -390,7 +434,7 @@ for(const width of [320,390,768,1280,1440]){
   // The moods: each button shows its derived games, primary first, and is kept in #mood=.
   const coarse=await coarseOf(page),moodProof={};
   for(const m of moodSpec.moods){const b=page.locator('#mood-grid .mood-btn[data-mood="'+m.id+'"]');await b.click();assert.equal(await b.getAttribute('aria-pressed'),'true');assert.equal(new URL(await addr(page)).hash,'#mood='+m.id);assert(await page.locator('#mood-results').isVisible());
-   const prim=azSort(catalogue.filter(g=>spec(g).primary===m.id)),sec=azSort(catalogue.filter(g=>spec(g).secondary===m.id)),dev=l=>coarse?[...l.filter(g=>!keysOnly(g)),...l.filter(g=>keysOnly(g))]:l;
+   const prim=azSort(listedGames.filter(g=>spec(g).primary===m.id)),sec=azSort(listedGames.filter(g=>spec(g).secondary===m.id)),dev=l=>coarse?[...l.filter(g=>!keysOnly(g)),...l.filter(g=>keysOnly(g))]:l;
    const ids=await page.locator('#mood-cards > .card').evaluateAll(e=>e.map(x=>x.dataset.pick));assert.deepEqual(ids,[...dev(prim),...dev(sec)].map(g=>g.id),'mood results: primary games A to Z, then secondary: '+m.id);
    assert.equal(await page.locator('#mood-results-title').innerText(),m.label+' ('+ids.length+')');moodProof[m.id]=ids.length;
    assert.equal(await page.locator('#mood-grid .mood-btn[aria-pressed="true"]').count(),1,'one mood pressed at a time');}
@@ -399,14 +443,14 @@ for(const width of [320,390,768,1280,1440]){
   await page.locator('#mood-back-btn').click();assert(await page.locator('#mood-results').isHidden());assert(await isFocused(page.locator('#mood-grid .mood-btn[data-mood="all"]')),'All games returns focus to the All button');
   await page.locator('#mood-grid .mood-btn[data-mood="'+race.id+'"]').click();await page.goBack();assert(await page.locator('#mood-results').isHidden(),'Back leaves the mood');
   // Retired addresses still open the page whole: the old filters are ignored, never an error.
-  for(const old of ['?genre=Sport','?list=favourites','?mood=Calm','?mood=Together&genre=Sport']){await page.goto(base+old);await ready(page);assert.equal(await page.locator('#result-count').innerText(),catalogue.length+' games','retired filter address opens the full page: '+old);assert.equal(await visible(page).count(),Math.min(served.collapsed,expectedCards));}
+  for(const old of ['?genre=Sport','?list=favourites','?mood=Calm','?mood=Together&genre=Sport']){await page.goto(base+old);await ready(page);assert.equal(await page.locator('#result-count').innerText(),shelfGames.length+' games','retired filter address opens the full page: '+old);assert.equal(await visible(page).count(),Math.min(served.collapsed,expectedCards));}
   return{search:{hook:hooked.w,catalogueName:renamed&&renamed.w,words:worded&&worded.w,mood:race.label,twoPlayer:two.length,synonym:syn&&syn.w},moods:moodProof,coarsePointer:coarse,retiredAddressesOpen:4};});
  await test(width+'-catalogue-shortcuts',async()=>{
   await page.goto(base); await ready(page);
   const ids=()=>visible(page).evaluateAll(es=>es.map(e=>e.dataset.card).sort());
   const choose=k=>page.locator('.game-choices:not(.game-jump) [data-show-games="'+k+'"]');
-  const quick=catalogue.filter(g=>g.sessionBand==='quick').map(g=>g.id).sort();
-  const pair=catalogue.filter(g=>spec(g).two_player).map(g=>g.id).sort();
+  const quick=listedGames.filter(g=>g.sessionBand==='quick').map(g=>g.id).sort();
+  const pair=listedGames.filter(g=>spec(g).two_player).map(g=>g.id).sort();
   for(const route of ['/Lessons/Games/Orbital.html','/apexvelodrome/','/apexkick/'])assert(quick.includes(idOfRoute(route)),route+' short mode missing');
   assert(pair.includes(idOfRoute('/apexcurl/')),'co-operative curling missing');
   for(const row of catalogue.filter(g=>shelfByRoute.has(key(g.route)))){
@@ -416,6 +460,7 @@ for(const width of [320,390,768,1280,1440]){
   await page.locator('.game-jump [data-show-games="quick"]').click();
   assert(await isFocused(choose('quick'))); assert.deepEqual(await ids(),quick);
   await page.reload(); await ready(page); assert.deepEqual(await ids(),quick);
+  await choose('pad').click(); assert.deepEqual(await ids(),listedGames.filter(g=>g.controls.includes('gamepad')).map(g=>g.id).sort());
   await choose('pair').click(); assert.deepEqual(await ids(),pair);
   await page.locator('#query').fill('qzx nonexistent'); assert.deepEqual(await ids(),[]);
   await page.locator('#query').press('Escape');
@@ -448,17 +493,26 @@ for(const width of [320,390,768,1280,1440]){
   return{persistence:true,recentFromOpen:true,recentList:3,resetPreservedGameSave:true,calmKey:'mbm_play_calm_v1',keys:['mbm_play_favourites_v1','mbm_play_recently_opened_v1','mbm_play_browse_position_v1','mbm_play_calm_v1']};});
  // Surprise me -> Pick for me (mood- and device-aware); plus the How to play guides and Teacher corner.
  await test(width+'-pick-for-me-guides-and-teacher-corner',async()=>{await page.goto(base);await ready(page);const coarse=await coarseOf(page);
-  const poolFor=mood=>catalogue.filter(g=>!(coarse&&keysOnly(g))&&(mood==='mates'||!spec(g).whole_class)&&(mood==='all'||spec(g).primary===mood||spec(g).secondary===mood)).map(g=>g.id);
+  const poolFor=mood=>listedGames.filter(g=>!(coarse&&keysOnly(g))&&(mood==='mates'||!spec(g).whole_class)&&(mood==='all'||spec(g).primary===mood||spec(g).secondary===mood)).map(g=>g.id);
   const opener=page.locator('#pick-btn');assert(await opener.isVisible());await opener.click();const dlg=page.locator('#pick-dialog');assert(await dlg.isVisible());assert(await isFocused(page.locator('#pick-play')),'Pick for me opens on its Play button');
   const picked=[await dlg.getAttribute('data-picked')];const pool=poolFor('all');assert(pool.includes(picked[0]),'Pick for me chose outside the ready games');assert.equal(await page.locator('#pick-play').getAttribute('href'),catalogue.find(g=>g.id===picked[0]).route);assert.equal(await page.locator('#pick-context').innerText(),'From all ready games');
   for(let i=0;i<8;i++){await page.keyboard.press('Tab');assert(await focusedIn(page,'#pick-dialog'),'Focus escaped Pick for me');}
   for(let i=0;i<8;i++){await page.locator('#pick-another').click();picked.push(await dlg.getAttribute('data-picked'));}
   assert(picked.every(id=>pool.includes(id)),'Another stays inside the ready games');for(let i=0;i+7<=picked.length;i++)assert.equal(new Set(picked.slice(i,i+7)).size,7,'Pick for me repeated a game within six picks: '+JSON.stringify(picked));
+  for(const time of ['quick','long']) {
+    const option=page.locator('#pick-time [data-time="'+time+'"]');
+    await option.click();assert.equal(await option.getAttribute('aria-pressed'),'true');
+    for(let i=0;i<3;i++){
+      const current=await dlg.getAttribute('data-picked'), band=listedGames.find(g=>g.id===current).sessionBand;
+      assert(time==='quick'?band==='quick':['long','open'].includes(band),'time-aware pick');
+      await page.locator('#pick-another').click();
+    }
+  }
   await page.keyboard.press('Escape');assert(!await dlg.isVisible());assert(await isFocused(opener),'Pick for me opener regains focus');
   const moodPicks={};for(const mood of ['race','mates']){await page.goto(base+'#mood='+mood);await ready(page);const want=poolFor(mood);const got=[];await opener.click();for(let i=0;i<6;i++){got.push(await dlg.getAttribute('data-picked'));await page.locator('#pick-another').click();}assert(got.every(id=>want.includes(id)),'Pick for me left the active mood '+mood+': '+JSON.stringify(got));assert.equal(await page.locator('#pick-context').innerText(),'From '+moodSpec.moods.find(m=>m.id===mood).label);await page.keyboard.press('Escape');moodPicks[mood]=want.length;}
   // How to play guides: every game listed, each opening its own sheet; focus kept inside.
   await page.goto(base);await ready(page);await page.locator('.menu summary').click();await page.locator('#menu-guides').click();const guides=page.locator('#guides-dialog');assert(await guides.isVisible());assert(await isFocused(page.locator('#guides-search')),'guides open on their search field');
-  const rows=await page.locator('#guides-list .guide-row').evaluateAll(e=>e.map(r=>({guide:r.querySelector('[data-guide]').dataset.guide,href:r.querySelector('a[data-play]').getAttribute('href')})));assert.deepEqual(rows.map(r=>r.guide),azSort(catalogue).map(g=>g.id),'a guide for every game, A to Z');for(const r of rows)assert.equal(r.href,catalogue.find(g=>g.id===r.guide).route);
+  const rows=await page.locator('#guides-list .guide-row').evaluateAll(e=>e.map(r=>({guide:r.querySelector('[data-guide]').dataset.guide,href:r.querySelector('a[data-play]').getAttribute('href')})));assert.deepEqual(rows.map(r=>r.guide),azSort(listedGames).map(g=>g.id),'a guide for every game, A to Z');for(const r of rows)assert.equal(r.href,catalogue.find(g=>g.id===r.guide).route);
   for(let i=0;i<8;i++){await page.keyboard.press('Tab');assert(await focusedIn(page,'#guides-dialog'),'Focus escaped the guides');}
   await page.locator('#guides-search').fill('Ember');assert((await page.locator('#guides-list [data-guide]').evaluateAll(e=>e.map(x=>x.dataset.guide))).includes(EMBER),'guide search finds the game');
   await page.locator('#guides-list [data-guide="'+EMBER+'"]').click();assert(!await guides.isVisible());assert(await page.locator('#game-dialog').isVisible(),'Guide opens the game sheet');assert.equal(await page.locator('#dialog-title').innerText(),shown(emberwild));await page.keyboard.press('Escape');assert(await isFocused(page.locator('.menu summary')),'closing returns focus to where the guides were opened');
@@ -482,10 +536,17 @@ for(const width of [320,390,768,1280,1440]){
   // D2 shows one card per game, so a series is no longer collapsed onto a lead card. In EVERY
   // view (grid, each mood, a search, Pick a game) a card must hold exactly one Play link, to its
   // own game; the series stays discoverable through the sheet's Editions row, one Play per edition.
-  const routeOf=new Map(data.games.map(g=>[g.id,new URL(g.route,base).pathname]));
-  const read=sel=>page.locator(sel).evaluateAll(ns=>ns.map(c=>({id:c.dataset.card||c.dataset.pick||c.dataset.start,hrefs:[...c.querySelectorAll('a[href]')].map(a=>new URL(a.href).pathname),plays:[...c.querySelectorAll('a[data-play]')].map(a=>a.dataset.play)})));
+  const routeOf=new Map(pupilRows.map(g=>[g.id,new URL(g.route,base).pathname]));
+  const read=sel=>page.locator(sel).evaluateAll(ns=>ns.map(c=>({id:c.dataset.card||c.dataset.pick||c.dataset.start||c.dataset.added,hrefs:[...c.querySelectorAll('a[href]')].map(a=>new URL(a.href).pathname),plays:[...c.querySelectorAll('a[data-play]')].map(a=>a.dataset.play)})));
   const check=(cards,label)=>{assert(cards.length>0,label+': no cards');for(const c of cards){assert.equal(c.hrefs.length,1,label+': card '+c.id+' has '+c.hrefs.length+' links');assert.deepEqual(c.plays,[c.id],label+': card '+c.id+' launches another game');assert.equal(c.hrefs[0],routeOf.get(c.id),label+': card '+c.id+' destination');}};
   await page.goto(base);await ready(page);check(await read('#game-grid [data-card]'),'grid');check(await read('#pick-grid > .card'),'pick');check(await read('#start-grid > .card'),'start');
+  const extraCards=await read('#added-grid > .card');
+  check(extraCards,'just added');
+  assert.deepEqual(extraCards.map(x=>x.id),additions.map(i=>'game-'+i.id));
+  await page.locator('#added-next').click();
+  await page.waitForFunction(()=>document.querySelector('#added-grid').scrollLeft>0);
+  await page.locator('#added-prev').click();
+  await page.waitForFunction(()=>document.querySelector('#added-grid').scrollLeft<=1);
   for(const m of moodIds){await page.locator('#mood-grid .mood-btn[data-mood="'+m+'"]').click();check(await read('#mood-cards > .card'),'mood '+m);}
   await page.locator('#query').fill('Slipstream');check(await read('#game-grid [data-card]:visible'),'search');await page.locator('#query').fill('');
   const series=[...new Set(catalogue.filter(g=>g.editions).map(g=>g.series))];assert(series.length>0,'no multi-edition series to exercise');
@@ -526,8 +587,11 @@ for(const width of [320,390,768,1280,1440]){
   assert(fits.header&&fits.actions,'Header controls must fit at 200% text size: '+JSON.stringify(fits));assert(fits.moods,'Mood buttons must fit at 200% text size');await page.screenshot({path:path.join(out,width+'-text-200.png')});return{landscapeNoOverflow:true,text200NoOverflow:true,headerFits:true,moodsFit:true};});
  await ctx.close();
 }
-await test('essential-links-with-javascript-disabled',async()=>{const ctx=await browser.newContext({javaScriptEnabled:false}),page=await ctx.newPage();await page.goto(base);const hrefs=await gridHrefs(page);const covered=coverage(hrefs,routesOf(catalogue));assert.equal(await visible(page).count(),expectedCards,'every grid card shows without JavaScript');assert.equal(await page.locator('#classroom [data-activity] a[data-play]').count(),classActivities.length);const azLinks=await page.locator('.az-list a[href]').evaluateAll(a=>a.map(x=>x.getAttribute('href')));assert.deepEqual([...azLinks].sort(),pupilRows.map(g=>g.route).sort(),'the noscript A to Z lists every game and classroom activity once, and not the staff item');const distinct=await page.evaluate(()=>new Set([...document.querySelectorAll('a[data-play][href]')].map(a=>a.getAttribute('href'))).size);assert.equal(distinct,pupilRows.length,'every pupil Play href present without JavaScript');for(const s of staffRows)assert.equal(await page.locator('a[href="'+s.route+'"]').count(),0);const anchors=await page.locator('a[data-play][href]').count();await page.locator('.menu summary').click();assert(await page.getByRole('navigation',{name:'Main menu'}).isVisible());assert.match(await page.locator('#all-games .notice').innerText(),/direct Play link/);
- assert(await page.locator('#trust-strip').isVisible(),'the Safe for schools strip shows without JavaScript');assert.deepEqual(await page.locator('#start-grid [data-start]').evaluateAll(c=>c.filter(x=>x.getClientRects().length).map(x=>x.dataset.start)),startWant,'Start here shows without JavaScript');
+await test('essential-links-with-javascript-disabled',async()=>{const ctx=await browser.newContext({javaScriptEnabled:false}),page=await ctx.newPage();await page.goto(base);const hrefs=await gridHrefs(page);const covered=coverage(hrefs,routesOf(catalogue));assert.deepEqual((await visible(page).evaluateAll(cards=>cards.map(c=>c.dataset.card))).sort(),listedGames.map(g=>g.id).sort(),'every public edition and only those editions show without JavaScript');assert(await page.locator('[data-card="'+retiredId+'"]').isHidden(),'retired game stays off the shelf');assert.equal(await page.locator('#classroom [data-activity] a[data-play]').count(),classActivities.length);const azLinks=await page.locator('.az-list a[href]').evaluateAll(a=>a.map(x=>x.getAttribute('href')));assert.deepEqual([...azLinks].sort(),pupilRows.map(g=>g.route).sort(),'the noscript A to Z lists every game and classroom activity once, and not the staff item');const distinct=await page.evaluate(()=>new Set([...document.querySelectorAll('a[data-play][href]')].map(a=>a.getAttribute('href'))).size);assert.equal(distinct,pupilRows.length,'every pupil Play href present without JavaScript');for(const s of staffRows)assert.equal(await page.locator('a[href="'+s.route+'"]').count(),0);const anchors=await page.locator('a[data-play][href]').count();await page.locator('.menu summary').click();assert(await page.getByRole('navigation',{name:'Main menu'}).isVisible());assert.match(await page.locator('#all-games .notice').innerText(),/direct Play link/);
+ assert(await page.locator('#trust-strip').isVisible(),'the Safe for schools strip shows without JavaScript');
+ assert.deepEqual(await page.locator('#added-grid a[data-play]').evaluateAll(es=>es.map(e=>e.getAttribute('href'))),additions.map(i=>i.url),'Just added works without JavaScript');
+ assert(await page.locator('#added-next').isHidden(),'No inert scroll buttons');
+ assert.deepEqual(await page.locator('#start-grid [data-start]').evaluateAll(c=>c.filter(x=>x.getClientRects().length).map(x=>x.dataset.start)),startWant,'Start here shows without JavaScript');
  for(const sel of ['#pick-section','#mood-section','#pick-btn','#calm-btn','#expand-wrap'])assert(!await page.locator(sel).isVisible(),'script-only control shows without JavaScript: '+sel);assert.equal(await page.locator('[data-favourite]:visible').count(),0,'inert hearts stay hidden without JavaScript');
  await page.locator('#classroom summary').click();assert(await page.locator('#classroom [data-activity]').first().isVisible(),'Teacher corner opens natively');await ctx.close();return{directHrefs:distinct,noscriptList:azLinks.length,gridCatalogueHrefsOnce:covered,classroomRows:classActivities.length,playAnchors:anchors,nativeMenu:true,inertControlsHidden:true};});
 await test('unavailable-storage-missing-media-and-failure-fallback',async()=>{const ctx=await browser.newContext(),page=await ctx.newPage();await page.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw new DOMException('blocked','SecurityError');}});Object.defineProperty(window,'sessionStorage',{get(){throw new DOMException('blocked','SecurityError');}});});await page.route(/\.(png|jpg|webp|svg)(\?.*)?$/,r=>r.abort());await page.goto(base);await ready(page);assert.match(await page.locator('#storage-status').innerText(),/unavailable/);await page.locator('#query').fill('Emberwild');await page.locator('#game-grid [data-favourite="'+EMBER+'"]').click();assert.equal(await page.locator('#game-grid [data-favourite="'+EMBER+'"]').getAttribute('aria-pressed'),'true','an in-page favourite works without storage');assert.equal(await page.locator('#saved-grid [data-pick="'+EMBER+'"]').count(),1);assert.match(await page.locator('#storage-status').innerText(),/unavailable/);await pause(300);

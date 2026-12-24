@@ -34,3 +34,38 @@ const bad=structuredClone(data);bad.localStorage['mbm_hud_names']='injected';ass
 bad.localStorage={};bad.sharedProfiles.mbm_v6_profile={unknown:{}};assert.throws(()=>api.validate(bad,rules));
 assert.equal(old.getItem('cyberpulse_blackout_v1'),'save');assert.equal(old.getItem('mbm_hud_names'),'PRIVATE CLASS LIST');
 console.log('PASS: game-only export, dynamic-key bounds, profile scoping, conflict preservation, replacement, rollback and rejected injection');
+
+// Explicit game-only keys. Exercise the real backup, merge and conflict path.
+{
+ const added=[
+  "mbm.apexhoops.v1",
+  "mbm.dueldeck.v1",
+  "mbm.keydash.v1",
+  "mbm.lockedlab.v1",
+  "mbm.meltpress.v1",
+  "mbm.physicsplayground.v1",
+  "mbm.rockpooltide.v1",
+  "mbm.todaysfive.v1",
+  "mbm.workshop.v1",
+  "mbm.boardroom.v1.chess.solo",
+  "mbm.boardroom.v1.chess.pair",
+  "mbm.boardroom.v1.draughts.solo",
+  "mbm.boardroom.v1.draughts.pair",
+  "mbm.boardroom.v1.four.solo",
+  "mbm.boardroom.v1.four.pair",
+  "mbm.boardroom.v1.dots.solo",
+  "mbm.boardroom.v1.dots.pair",
+  "mbm.boardroom.v1.reversi.solo",
+  "mbm.boardroom.v1.reversi.pair",
+  "mbm.boardroom.v1.patience.solo"
+];
+ const input=new Storage(Object.fromEntries(added.map(k=>[k,'value-'+k])));
+ input.setItem('mbm.boardroom.v1.chess.names','private');
+ input.setItem('vir_pupil_number_v1','P1');
+ const snapshot=api.capture(input,rules);
+ assert.deepEqual(Object.keys(snapshot.localStorage).sort(),[...added].sort());
+ const target=new Storage({[added[0]]:'current'});
+ api.apply(target,api.planImport(target,snapshot,rules,false).writes);
+ assert.equal(target.getItem(added[0]),'current');
+ for(const k of added.slice(1))assert.equal(target.getItem(k),'value-'+k);
+}

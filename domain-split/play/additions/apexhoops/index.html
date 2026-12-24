@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171831">
+<meta name="description" content="Aim your shot and sink baskets on a sunset court.">
+<title>Apex Hoops — Made by Matt</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;font-family:system-ui,sans-serif;display:grid;align-content:center;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));line-height:1.3;color:var(--ink);background:var(--bg)}
+h1,h2,p{margin:0}svg{display:block}
+button,a{font:inherit;color:inherit;text-decoration:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;background:none;padding:0;border:0;gap:5px;transition:filter .15s,transform .12s}
+button:active:not(:disabled),a:active{transform:translateY(2px)}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid #4354ff;outline-offset:3px;box-shadow:0 0 0 3px #fff;z-index:4}
+[hidden]{display:none!important}
+main{width:min(100%,1000px);margin:auto;min-width:0;display:grid;gap:12px}
+header{display:flex;align-items:center;gap:14px;min-width:0}
+h1{font-size:clamp(24px,3.6vw,38px);letter-spacing:-.065em;line-height:1.08}
+.back,.calm{font-weight:800;font-size:14px;border:1.5px solid currentColor;border-radius:30px;height:44px;min-width:44px;padding:0 13px}
+.back svg{width:19px;height:19px}
+.calm{margin-left:auto}.calm:before{content:'';width:9px;height:9px;border-radius:50%;border:1.4px solid currentColor}
+.calm[aria-pressed=true]:before{background:currentColor}
+nav{display:flex;align-items:center;gap:5px;margin-left:auto}
+nav button{min-height:43px;padding:4px clamp(9px,1.5vw,17px);font-size:15px;font-weight:750;border-radius:26px}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.scorebar{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:16px;gap:8px;font-variant-numeric:tabular-nums}
+#best{font-weight:650;font-size:14px}
+#status{text-align:center;font-size:16px;font-weight:650;min-height:1.35em}
+#storage{font-size:13px;text-align:center}
+dialog{border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:clamp(18px,4vw,36px);text-align:center;border-radius:24px;width:min(92vw,410px);box-shadow:0 5px 0 var(--ink)}
+dialog::backdrop{background:#10202e94;backdrop-filter:blur(4px)}
+dialog h2{font-size:clamp(26px,5vw,37px);letter-spacing:-.05em}
+dialog p{margin:13px auto 19px;font-size:17px;font-weight:650}
+dialog .buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog button,#again{padding:12px;font-size:15px;font-weight:800;background:var(--ink);color:var(--bg);border:2px solid var(--ink);border-radius:13px;min-height:46px}
+#close{background:none;color:var(--ink)}
+@media(hover:hover){button:not(:disabled):hover,a:hover{filter:brightness(1.08)}nav button:not([aria-pressed=true]):hover{background:#7772}}
+@media(max-width:760px) and (min-height:521px){
+ header{gap:9px;flex-wrap:wrap}
+ .back span{display:none}.back{padding:0}
+ nav{order:4;width:100%;border-bottom:1px solid #7774;padding-bottom:7px}
+ nav button{flex:1;min-height:39px}
+ main{gap:10px}.scorebar{font-size:14px}#best{font-size:13px}#status{font-size:15px}
+}
+@media(max-height:520px){
+ body{padding:6px 10px}
+ main{gap:6px}
+ header{gap:7px}
+ .back span{display:none}
+ .back,.calm{height:38px;min-width:38px;font-size:13px;padding:0 8px}
+ h1{font-size:23px}nav button{min-height:37px;font-size:14px}
+ .scorebar,#best,#status{font-size:14px}
+}
+@media(max-width:570px) and (max-height:520px){
+ h1{font-size:20px}.back,.calm{padding:0 5px}.calm:before{display:none}
+ nav{gap:3px}nav button{font-size:13px;padding:0 6px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+body.reduce *,body.reduce *:before,body.reduce *:after{transition:none!important;animation:none!important}
+
+:root{--ink:#fff4df;--bg:#171831;--gold:#ffbc58}
+body{background:radial-gradient(ellipse at 55% 15%,#3b2e54,#171831 83%)}
+main{max-width:1030px}
+h1{font-family:Impact,"Arial Narrow",system-ui,sans-serif;font-weight:950;letter-spacing:-.05em;font-size:clamp(22px,3.3vw,36px);font-style:italic;text-transform:uppercase;text-shadow:2px 3px #a02c33}
+nav button[aria-pressed=true]{background:var(--gold);color:var(--bg)}
+#best{color:#f6cc9a}
+.court{position:relative;overflow:hidden;border:2px solid #eeb879;background:#ec997c;border-radius:22px;height:clamp(270px,calc(100svh - 252px),550px);box-shadow:0 5px #0a0920}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#flash{position:absolute;top:9%;left:50%;transform:translate(-50%,-10%);font-weight:950;font-style:italic;font-size:clamp(24px,4vw,50px);color:#fff8d4;background:#201b39e6;letter-spacing:-.04em;white-space:nowrap;padding:.12em .5em .22em;border-radius:.35em;pointer-events:none}
+#controls{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:6px 0 0}
+#controls button{border-radius:14px;background:#403862;min-height:48px;border:1px solid #887592;box-shadow:0 3px #0a0a20;font-size:20px;font-weight:850;padding:5px 14px}
+#controls #shoot{background:#ffbb57;color:var(--bg);box-shadow:0 3px #bf5731;min-width:20%;font-size:20px;border:2px solid #ffdc9d}
+#controls #assist{font-size:15px}
+#controls label{display:flex;flex:1;min-width:0;align-items:center;gap:12px;font-size:15px;font-weight:800}
+#power{min-width:0;width:100%;margin:0;accent-color:#ffc469;height:40px;cursor:ew-resize}
+#readout{min-width:64px;display:flex;flex-direction:column;color:#d2c8f4;font-size:13px;text-transform:uppercase;letter-spacing:.1em}
+#readout output{font-size:21px;letter-spacing:0;font-weight:850;color:var(--ink);font-variant-numeric:tabular-nums}
+#again{display:none}
+#status{font-size:16px;color:#f2e3fd;font-weight:600}
+@media(max-width:760px) and (min-height:521px){
+ #controls{display:grid;grid-template-columns:auto 1fr auto;gap:10px}
+ #controls #assist{grid-column:1/2;padding:6px 10px}
+ #controls #shoot{grid-column:2/4}
+ .court{height:clamp(220px,calc(100svh - 366px),465px)}
+ #status{font-size:14px}#readout{min-width:47px;font-size:11px}
+ #controls label{gap:7px}
+}
+@media(max-height:645px) and (min-height:521px){
+ main{gap:7px}
+ .back,.calm{height:37px;min-width:37px}
+ nav button{min-height:35px}
+ #controls button{min-height:41px}
+ .court{height:clamp(216px,calc(100svh - 330px),305px)}
+}
+@media(max-height:520px){
+ .court{height:clamp(158px,calc(100svh - 167px),350px);border-radius:14px}
+ #controls{gap:9px;margin-top:4px}
+ #controls button{padding:5px 9px;min-height:39px}
+ #controls #shoot{font-size:17px}#readout{min-width:53px;font-size:11px}
+ #readout output{font-size:17px}
+ #status{font-size:13px}
+}
+@media(max-width:600px) and (max-height:520px){main{gap:4px}h1{font-size:17px}#controls{gap:6px}#controls label{gap:5px}#controls #assist{font-size:13px}}
+
+</style>
+</head>
+<body>
+<main>
+<header>
+ <a class="back" href="/" aria-label="Back to Play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Play</span></a>
+ <h1>Apex Hoops</h1>
+ <nav aria-label="Game modes"><button data-mode="quick" aria-pressed="false">Quick</button><button data-mode="daily" aria-pressed="false">Daily</button><button data-mode="tour" aria-pressed="false">Tour</button></nav>
+ <button class="calm" id="calm" aria-pressed="false">Calm</button>
+</header>
+
+<div class="scorebar"><span id="progress"></span><span id="points"></span><span id="best"></span></div>
+<div class="court">
+ <canvas aria-label="Basketball court. Drag to aim and release to shoot, or use the power slider and Shoot button."></canvas>
+ <div id="flash" hidden></div>
+</div>
+<div id="controls">
+ <button id="lower" aria-label="Reduce power">−</button>
+ <label><span id="readout">Power<output id="amount" for="power"></output></span><input type="range" min="10" max="100" value="60" step="1" aria-label="Shot power" id="power"></label>
+ <button id="raise" aria-label="Increase power">+</button>
+ <button id="assist">Aim hint</button>
+ <button id="shoot" data-mbm-primary-start>Shoot</button>
+</div>
+
+<p id="status" role="status"></p>
+<button id="again" hidden>See result</button>
+<p id="storage" hidden>Progress is available in this tab only.</p>
+<noscript>Enable JavaScript to play.</noscript>
+</main>
+<dialog id="result" aria-labelledby="resultTitle" aria-describedby="summary">
+ <h2 id="resultTitle">Round complete</h2>
+ <p id="summary"></p>
+ <div class="buttons"><button id="close">View board</button><button id="replay">Play again</button></div>
+</dialog>
+<script>
+'use strict';
+(()=>{
+const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll('[data-mode]')];
+const modes=buttons.map(b=>b.dataset.mode),key='mbm.apexhoops.v1';
+const day=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date()).split('/').reverse().join('-');
+const int=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b;
+const range=n=>Array.from({length:n},(_,i)=>i);
+function rng(n){
+ let seed=n;seed=Math.imul(seed^(seed>>>16),0x7feb352d);seed=Math.imul(seed^(seed>>>15),0x846ca68b);seed^=seed>>>16;
+ return max=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed*max/4294967296)};
+}
+function shuffled(list,rand){const out=list.slice();for(let i=out.length-1;i>0;i--){const j=rand(i+1);[out[i],out[j]]=[out[j],out[i]]}return out}
+const seedFor=m=>m==='daily'?Number(day.replaceAll('-','')):Math.floor(Math.random()*4294967295);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let book={v:1,mode:modes[0],calm:reduced,best:{},runs:{}},canWrite=true,game,mode;
+const message=s=>$('status').textContent=s;
+function read(){
+ const raw=localStorage.getItem(key);
+ if(raw===null)return null;
+ const s=JSON.parse(raw);
+ if(!s||s.v!==1||typeof s.calm!=='boolean'||!modes.includes(s.mode)||!s.best||!s.runs||Array.isArray(s.runs)||Array.isArray(s.best)||typeof s.runs!=='object'||typeof s.best!=='object')throw Error('bad save');
+ for(const m of modes){
+  if(s.best[m]!==undefined&&!int(s.best[m],0,1e6))throw Error('bad score');
+  const r=s.runs[m];if(!r)continue;
+  if(!int(r.seed,0,4294967295)||!validRun(r,m))throw Error('bad run');
+  if(m==='daily'){
+   if(r.seed>seedFor(m))throw Error('newer day');
+   if(r.seed!==seedFor(m))delete s.runs[m];
+  }
+ }
+ return s;
+}
+function memoryOnly(){canWrite=false;$('storage').hidden=false}
+function save(){
+ book.runs[mode]=game;book.mode=mode;
+ if(!canWrite)return;
+ try{
+  const other=read();
+  if(other)for(const m of modes){
+   book.best[m]=Math.max(book.best[m]||0,other.best[m]||0);
+   if(m!==mode&&other.runs[m])book.runs[m]=other.runs[m];
+  }
+  localStorage.setItem(key,JSON.stringify(book));
+ }catch{memoryOnly()}
+}
+function score(label,points){
+ $('progress').textContent=label;
+ $('points').textContent=points+' pts';
+ $('best').textContent='Best '+(book.best[mode]||0);
+}
+function result(title,summary){
+ book.best[mode]=Math.max(game.points,book.best[mode]||0);
+ $('best').textContent='Best '+book.best[mode];save();
+ $('resultTitle').textContent=title;
+ $('summary').textContent=summary;
+ $('again').hidden=false;
+ $('result').showModal();
+}
+function launch(m,replay=false){
+ mode=m;
+ const active=book.runs[mode];
+ game=active&&!replay?active:fresh(mode,seedFor(mode));
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+ $('again').hidden=true;
+ $('calm').setAttribute('aria-pressed',String(book.calm));
+ document.body.classList.toggle('reduce',book.calm||reduced);
+ mount();
+}
+function start(){
+ try{book=read()||book}catch{memoryOnly()}
+ buttons.forEach(b=>b.onclick=()=>{
+  if(mode===b.dataset.mode)return;
+  save();launch(b.dataset.mode);save();
+ });
+ $('calm').onclick=()=>{
+  book.calm=!book.calm;
+  document.body.classList.toggle('reduce',book.calm||reduced);
+  $('calm').setAttribute('aria-pressed',String(book.calm));
+  applyCalm();save();
+ };
+ $('again').onclick=()=>$('result').showModal();
+ $('close').onclick=()=>$('result').close();
+ $('replay').onclick=()=>{$('result').close();launch(mode,true);save()};
+ launch(book.mode);
+}
+
+const limit={quick:5,daily:10,tour:20};
+const fresh=(m,seed)=>({seed,step:0,points:0,made:0,swishes:0,power:60});
+const validRun=(r,m)=>int(r.step,0,limit[m])&&int(r.points,0,limit[m]*3)&&int(r.made,0,r.step)&&int(r.swishes,0,r.made)&&int(r.power,10,100);
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const bg=document.createElement('canvas'),sky=bg.getContext('2d');
+const x0=122,y0=388,r=20,floor=449,g=1390,flight=.99;
+const aimX=p=>x0+185+5.5*p;
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+const done=()=>game.step>=limit[mode];
+let w,h,scale,ox,oy,target,ball,pointer=null,anim=0,clock=0,net=0;
+function line(c,points,col,width=2,closed=false){
+ c.beginPath();c.moveTo(points[0],points[1]);
+ for(let i=2;i<points.length;i+=2)c.lineTo(points[i],points[i+1]);
+ c.strokeStyle=c.fillStyle=col;c.lineWidth=width;c.lineCap=c.lineJoin='round';
+ if(closed){c.closePath();c.fill()}else c.stroke();
+}
+function oval(c,x,y,rx,ry,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill()}
+function box(c,x,y,a,b,col){c.fillStyle=col;c.fillRect(x,y,a,b)}
+function scene(){
+ const c=sky;
+ c.setTransform(1,0,0,1,0,0);
+ const grad=c.createLinearGradient(0,0,0,oy+400*scale);
+ grad.addColorStop(0,'#594d94');grad.addColorStop(.35,'#cc6f8a');grad.addColorStop(.72,'#ffa06b');grad.addColorStop(1,'#ffcd80');
+ box(c,0,0,w,h,grad);c.setTransform(scale,0,0,scale,ox,oy);
+ const left=-ox/scale,right=(w-ox)/scale,base=(h-oy)/scale;
+ const rnd=rng(5008+Math.floor(game.step/5));
+ oval(c,355,222,110,110,'#ffd87532');oval(c,355,222,88,88,'#ffcd7133');oval(c,355,222,70,70,'#ffdf92');
+ for(let i=0;i<21;i++)oval(c,left+rnd(Math.floor(right-left)),12+rnd(210),rnd(97)+42,2+rnd(7),'#ffc89e49');
+ for(let i=0;i<19;i++)oval(c,left+rnd(Math.floor(right-left)),rnd(152)-25,1.5,1.5,'#ffeae0aa');
+ for(let x=left-200;x<right;x+=260){
+  const y=198+rnd(104);
+  line(c,[x,385,x+65,y+32,x+160,y,x+330,369,x+344,390],'#925178',2,true);
+ }
+ for(let x=left-20;x<right;){
+  const width=34+rnd(46),height=52+rnd(89);
+  box(c,x,380-height,width,height,'#593f6c');
+  box(c,x+9,371-height,width*.5,14,'#593f6c');
+  for(let j=0;j<Math.floor((width-10)/13);j++)for(let k=0;k<4;k++)if(rnd(2))box(c,x+7+13*j,391-height+11*k,6,5,'#ffc18b8f');
+  x+=width+4;
+ }
+ box(c,left,368,right-left,75,'#403860');
+ for(let x=left;x<right;x+=22){line(c,[x,315,x+83,402],'#3c345377',1.5);line(c,[x,315,x-83,402],'#3c345377',1.5)}
+ for(let x=-2;x<right+500;x+=154)box(c,x,306,6,98,'#2d2849');
+ box(c,left,310,right-left,6,'#2d2849');
+ const court=c.createLinearGradient(0,391,0,base);
+ court.addColorStop(0,'#784769');court.addColorStop(1,'#c46a5b');
+ box(c,left,391,right-left,base-390,court);
+ line(c,[left,392,right,392],'#e39480',4);
+ for(let y=409;y<base+60;y+=43)box(c,left,y,right-left,2,'#32284f40');
+ line(c,[target.x+89,420,target.x-255,420,target.x-305,500,right,500],'#f2a489',4);
+ c.beginPath();c.ellipse(target.x-275,460,96,41,0,0,Math.PI*2);c.stroke();
+ line(c,[65,396,-76,base],'#f2a489',4);
+}
+function resize(){
+ const rect=canvas.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,2);
+ w=canvas.width=bg.width=Math.round(rect.width*ratio);
+ h=canvas.height=bg.height=Math.round(rect.height*ratio);
+ scale=Math.min(w/900,h/510);ox=(w-900*scale)/2;oy=(h-510*scale)*.68;
+ scene();draw();
+}
+function hoop(){
+ const c=ctx,{x,y,s}=target;
+ const pole=x+s+26;
+ line(c,[pole,423,pole,y-60],'#282643',14);
+ line(c,[pole+2,417,pole+2,y-60],'#575170',4);
+ box(c,pole-33,415,66,11,'#282643');
+ box(c,pole-18,y-114,16,144,'#fff0d1');
+ box(c,pole-19,y-83,7,76,'#ea5e34');
+ line(c,[x+s,y,pole,y],'#401e36',9);
+ for(let j=0;j<7;j++){
+  const u=x-s+2*s*j/6,dx=x+(u-x)*.55+net*15;
+  line(c,[u,y,dx,y+65+net*24],'#fff5db',2.7);
+ }
+ for(let k=1;k<5;k++){
+  let v=k/5,sz=s*(1-.45*v);line(c,[x-sz+net*15*v,y+(65+net*24)*v,x+sz+net*15*v,y+(65+net*24)*v],'#fff5db',2.4);
+ }
+ line(c,[x-s,y,x+s,y],'#452139',13);line(c,[x-s,y-1,x+s,y-1],'#ff743e',6);
+}
+function drawBall(x,y,spin){
+ const c=ctx;c.save();c.translate(x,y);c.rotate(spin);
+ oval(c,0,0,r,r,'#ff962e');c.strokeStyle='#241f38';c.lineWidth=3.5;c.stroke();
+ c.beginPath();c.moveTo(-r,0);c.lineTo(r,0);c.moveTo(0,-r);c.lineTo(0,r);
+ for(const d of [-1,1]){c.moveTo(d*13,-15);c.quadraticCurveTo(d*4,0,d*13,15)}
+ c.lineWidth=2.4;c.stroke();c.restore();
+}
+const launchSpeed=()=>({vx:(aimX(game.power)-x0)/flight,vy:(target.y-y0-g*flight*flight*.5)/flight});
+function draw(){
+ const c=ctx;c.setTransform(1,0,0,1,0,0);c.drawImage(bg,0,0);
+ c.setTransform(scale,0,0,scale,ox,oy);
+ hoop();
+ if(!ball&&!done()){
+  const {vx,vy}=launchSpeed(),steps=24;
+  const show=book.calm||game.step===0||mode==='quick'||game.step<4;
+  for(let i=1;i<=(show?steps:18);i++){
+   const t=flight*i/steps,x=x0+vx*t,y=y0+vy*t+g*t*t/2;
+   oval(c,x,y,i===steps?10:4.5,i===steps?10:4.5,'#241d3a85');
+   oval(c,x,y,i===steps?7:3,i===steps?7:3,i===steps?'#ffdc59':'#fff9ed');
+  }
+  line(c,[x0,419,x0+30,419],'#ffd079',5);
+ }
+ const b=ball||{x:x0,y:y0,spin:-.3};
+ oval(c,b.x,floor+3,r+4,r*.34,'#170e306b');
+ drawBall(b.x,b.y,b.spin);
+}
+function update(){
+ $('amount').textContent=game.power+'%';$('power').value=game.power;
+ score('Shot '+Math.min(game.step+1,limit[mode])+' / '+limit[mode],game.points);
+ $('shoot').textContent=done()?'Result':'Shoot';
+ for(const id of ['power','lower','raise','assist'])$(id).disabled=Boolean(ball)||done();
+ $('shoot').disabled=Boolean(ball);
+}
+function applyCalm(){
+ message(book.calm?'Full aim guide on. Use Aim hint to line up the shot.':'Set the power, then shoot. Or drag across the court and release.');
+ draw();
+}
+function place(){
+ const rnd=rng(game.seed+game.step*31001);
+ const power=game.step===0?60:26+rnd(59);
+ target={power,x:aimX(power),y:211+rnd(72),s:book.calm||game.step<4?58:game.step<10?51:46};
+ ball=null;pointer=null;net=0;update();resize();
+}
+function finish(){
+ result(mode==='tour'?'Tour complete!':'Final score',game.made+' of '+limit[mode]+' baskets · '+game.swishes+' clean shots · '+game.points+' points.');
+}
+function mount(){
+ cancelAnimationFrame(anim);$('flash').hidden=true;
+ place();applyCalm();if(done())finish();
+}
+function power(value){
+ if(ball||done())return;
+ game.power=clamp(Math.round(value),10,100);
+ update();draw();message('Shoot with the button or press Space.');
+}
+function collision(x,y,radius){
+ const b=ball,dx=b.x-x,dy=b.y-y,d=Math.hypot(dx,dy);
+ if(d>=r+radius||d===0)return;
+ const nx=dx/d,ny=dy/d;
+ b.x=x+nx*(r+radius);b.y=y+ny*(r+radius);
+ const normal=nx*b.vx+ny*b.vy;
+ if(normal<0){b.vx-=1.64*normal*nx;b.vy-=1.64*normal*ny;b.touch=true;b.spin*=-.85}
+}
+function physics(dt){
+ const b=ball,{x,y,s}=target,prev=b.y;b.time+=dt;
+ b.x+=b.vx*dt;b.y+=b.vy*dt+.5*g*dt*dt;b.vy+=dt*g;b.spin+=dt*b.vx/r*.55;
+ collision(x-s,y,6);collision(x+s,y,6);
+ collision(x+s+11,clamp(b.y,y-114,y+30),4);
+ if(!b.scored&&prev<y&&b.y>=y&&b.x>x-s+r&&b.x<x+s-r&&b.vy>0){
+  b.scored=true;b.award=b.touch?2:3;
+  b.vx*=.26;b.vy*=.75;net=1;
+  $('flash').textContent=b.touch?'Basket! +2':'Swish! +3';$('flash').hidden=false;
+ }
+ net=Math.max(0,net-dt*2.6);
+ if(b.y>floor-r){
+  b.y=floor-r;b.vy=-Math.abs(b.vy)*.54;b.vx*=.6;b.ground=true;
+ }
+}
+function frame(t){
+ if(!ball)return;
+ const elapsed=Math.min(.06,(t-clock)/1000);clock=t;
+ const divisions=Math.max(1,Math.ceil(elapsed*240));
+ for(let i=0;i<divisions;i++)physics(elapsed/divisions);
+ draw();
+ if(ball.time>2.8||ball.x>970||ball.x< -60||ball.ground&&ball.time>1.58){
+  const b=ball;
+  game.step++;game.points+=b.award;if(b.scored)game.made++;if(b.award===3)game.swishes++;
+  save();$('flash').hidden=true;
+  const advice=b.scored?'Nice shot.':game.power>target.power?'Try less power.':'Try more power.';
+  place();
+  if(done()){message('Round complete.');finish()}
+  else message(b.scored?'Basket! +'+b.award+' points. Line up your next shot.':advice+' The basket has moved.');
+  return;
+ }
+ anim=requestAnimationFrame(frame);
+}
+function shoot(){
+ if(ball||$('result').open)return;
+ if(done()){finish();return}
+ if(pointer){pointer=null}
+ ball={x:x0,y:y0,...launchSpeed(),time:0,spin:-.3,scored:false,award:0,touch:false,ground:false};
+ clock=performance.now();update();message('Shot in the air…');anim=requestAnimationFrame(frame);
+}
+function drag(e){
+ const rect=canvas.getBoundingClientRect();
+ return ((e.clientX-rect.left)*w/rect.width-ox)/scale;
+}
+canvas.onpointerdown=e=>{
+ if(ball||done()||!e.isPrimary||e.button!==0)return;
+ canvas.setPointerCapture(e.pointerId);
+ pointer={id:e.pointerId,x:drag(e),initial:game.power,moved:false};
+};
+canvas.onpointermove=e=>{
+ if(!pointer||pointer.id!==e.pointerId)return;
+ const delta=drag(e)-pointer.x;
+ if(Math.abs(delta)<5&&!pointer.moved)return;
+ pointer.moved=true;power(pointer.initial+delta/5.5);
+};
+canvas.onpointerup=e=>{
+ if(!pointer||pointer.id!==e.pointerId)return;
+ const moved=pointer.moved;pointer=null;
+ if(moved){save();shoot()}else{power((drag(e)-x0-185)/5.5);save()}
+};
+canvas.onpointercancel=()=>{pointer=null;save()};
+$('power').oninput=e=>power(Number(e.target.value));$('power').onchange=save;
+$('lower').onclick=()=>{power(game.power-2);save()};
+$('raise').onclick=()=>{power(game.power+2);save()};
+$('assist').onclick=()=>{power(target.power);message('Lined up at '+target.power+'%. Take your shot.');save()};
+$('shoot').onclick=shoot;
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||$('result').open||ball)return;
+ if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+  e.preventDefault();power(game.power+(['ArrowRight','ArrowUp'].includes(e.key)?1:-1));save();
+ }else if((e.key===' '||e.key==='Enter')&&!e.repeat&&!e.target.closest('a,nav,.calm')){
+  if(e.target.closest('button')&&e.target.id!=='shoot')return;
+  e.preventDefault();shoot();
+ }
+});
+new ResizeObserver(resize).observe(canvas);
+
+start();
+})();
+</script>
+</body>
+</html>
