@@ -446,12 +446,42 @@
   }
 
   /* ---- Pick for me: respects the mood and the device; no repeat of the last six ---- */
-  let pickHistory = [], pickOpener = null;
+  // Shared daily and weekly challenges require no accounts or public scores.
+  function challenges(now) {
+    const week = Math.floor((dayIndex(now.getFullYear(),now.getMonth(),now.getDate()) - dayIndex(2026,11,21)) / 7);
+    const ghost = ['game-lessons-games-oneguy-html','game-lessons-games-grapple-html','game-lessons-games-marble-html'][((week%3)+3)%3];
+    const line = [
+      ['game-todaysfive','solve','Today’s Five','The same five puzzles for everyone.'],
+      ['game-housegames','sport','House Cup','Five events. A fresh cup every Monday.'],
+      week%2 ? [ghost,'race','Beat the ghost','Try a friend’s run in '+title(byId.get(ghost))+'.'] :
+          ['game-signalheist','plan','Build a vault','Make a level and share its code.'],
+      ['game-physics-current-rush','fast','Current Rush','Guide a spark with one button.'],
+      ['game-games-kids-vs-staff-studio-v8','mates','Kids vs Staff','Run a studio game show together.']
+    ];
+    paint($('challenge-grid'),line.map(([id,symbol,label,copy])=>{
+      const game = byId.get(id);
+      return '<a data-play="'+esc(id)+'" href="'+esc(game.route)+'">'+icon(symbol)+'<span><strong>'+esc(label)+'</strong><small>'+esc(copy)+'</small></span></a>';
+    }).join(''));
+  }
+  let pickHistory = [], pickOpener = null, timeChoice = '';
+  const hasTime = (g,t) => !t || (t === 'long' ? ['long','open'].includes(g.sessionBand) : g.sessionBand === t);
+  function timeButtons() {
+    const allowed=pickPool();
+    for(const b of $('pick-time').querySelectorAll('button')){
+      b.disabled=!allowed.some(g=>hasTime(g,b.dataset.time));
+      b.setAttribute('aria-pressed',String(timeChoice===b.dataset.time));
+    }
+  }
+  $('pick-time').addEventListener('click',e=>{
+    const button=e.target.closest('button'); if (!button || button.disabled) return;
+    timeChoice=button.dataset.time;timeButtons();
+    const g=choose(); if(g) paintPick(g);
+  });
   function pickPool() {
     return catalogue.filter(g => { if (!choices.get(filter).keep(g) || !matches(g, query.value)) return false; const x = d(g); if (coarse() && x.keysOnly) return false; if (activeMood !== 'mates' && x.wholeClass) return false; return activeMood === 'all' || x.primary === activeMood || x.secondary === activeMood; });
   }
   function choose() {
-    const pool = pickPool(); if (!pool.length) return null;
+    const pool = pickPool().filter(g=>hasTime(g,timeChoice)); if (!pool.length) return null;
     const blocked = new Set(pickHistory.slice(-Math.min(6, pool.length - 1))), fresh = pool.filter(g => !blocked.has(g.id)), list = fresh.length ? fresh : pool;
     const g = list[Math.floor(Math.random() * list.length)]; pickHistory = [...pickHistory, g.id].slice(-12); return g;
   }
@@ -461,7 +491,7 @@
     paint($('pick-card'), '<div class="card pick-media" data-mood="' + esc(x.primary) + '"><span class="card-media thumb"><img src="' + esc(x.picture) + '" alt="" width="640" height="360"><span class="thumb-title" aria-hidden="true">' + esc(title(g)) + '</span><span class="mood-chip" aria-hidden="true">' + icon(m.id) + '<span>' + esc(m.label) + '</span></span></span></div><div class="pick-card-copy"><h3 class="pick-card-title" id="pick-card-title">' + esc(title(g)) + '</h3><p class="pick-card-hook">' + esc(x.hook) + '</p></div>');
     const play = $('pick-play'); play.href = g.route; play.dataset.play = g.id; play.setAttribute('aria-label', 'Play ' + title(g)); $('pick-dialog').dataset.picked = g.id;
   }
-  function openPick(trigger) { const g = choose(); if (!g) { status.textContent = 'No picks fit those filters on this device. Try All games.'; query.focus(); return; } pickOpener = trigger; paintPick(g); if (!$('pick-dialog').open) $('pick-dialog').showModal(); $('pick-play').focus(); }
+  function openPick(trigger) { timeChoice=''; timeButtons(); const g = choose(); if (!g) { status.textContent = 'No picks fit those filters on this device. Try All games.'; query.focus(); return; } pickOpener = trigger; paintPick(g); if (!$('pick-dialog').open) $('pick-dialog').showModal(); $('pick-play').focus(); }
   function closePick() { if ($('pick-dialog').open) $('pick-dialog').close(); if (pickOpener && pickOpener.isConnected) pickOpener.focus(); }
 
   /* ---- How to play guides: every game, each opening its game sheet ---- */
@@ -654,6 +684,7 @@
   if (coarse()) document.querySelectorAll('[data-needs-keyboard]').forEach(b => { b.hidden = false; });
   initCalm();
   showFeature(new Date());
+  challenges(new Date());
   initHeroMotion();
   const params = new URLSearchParams(location.search);
   if (choices.has(params.get('show'))) filter = params.get('show');

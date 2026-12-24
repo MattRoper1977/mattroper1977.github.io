@@ -196,8 +196,10 @@ def limbs(page: dict, out: Path, manifest: list, discovery: dict, moods: dict) -
     errors = []
 
     # Every original route remains. The standalone set is checked independently.
-    if len(discovery['games']) != 77 or len(manifest) != 70:
-        errors.append('canonical coverage must include all 70 games and seven activities')
+    source = json.loads((ROOT / 'data/source-manifests/games.json').read_text(encoding='utf-8'))['games']
+    if (len(manifest) != len(source) or len(discovery['games']) != len(source) + 7 or
+            len(activities) != 6 or len(staff) != 1):
+        errors.append('canonical coverage must include every original game and all seven activities')
     expected = [{'id': 'game-' + item['id'], 'hrefs': [item['url']]} for item in additions]
     if len(additions) != 10 or page['added'] != expected:
         errors.append('Just added differs from the ten committed games and their direct links')

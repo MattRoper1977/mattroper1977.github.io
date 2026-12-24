@@ -493,12 +493,21 @@ for(const width of [320,390,768,1280,1440]){
   return{persistence:true,recentFromOpen:true,recentList:3,resetPreservedGameSave:true,calmKey:'mbm_play_calm_v1',keys:['mbm_play_favourites_v1','mbm_play_recently_opened_v1','mbm_play_browse_position_v1','mbm_play_calm_v1']};});
  // Surprise me -> Pick for me (mood- and device-aware); plus the How to play guides and Teacher corner.
  await test(width+'-pick-for-me-guides-and-teacher-corner',async()=>{await page.goto(base);await ready(page);const coarse=await coarseOf(page);
-  const poolFor=mood=>catalogue.filter(g=>!(coarse&&keysOnly(g))&&(mood==='mates'||!spec(g).whole_class)&&(mood==='all'||spec(g).primary===mood||spec(g).secondary===mood)).map(g=>g.id);
+  const poolFor=mood=>listedGames.filter(g=>!(coarse&&keysOnly(g))&&(mood==='mates'||!spec(g).whole_class)&&(mood==='all'||spec(g).primary===mood||spec(g).secondary===mood)).map(g=>g.id);
   const opener=page.locator('#pick-btn');assert(await opener.isVisible());await opener.click();const dlg=page.locator('#pick-dialog');assert(await dlg.isVisible());assert(await isFocused(page.locator('#pick-play')),'Pick for me opens on its Play button');
   const picked=[await dlg.getAttribute('data-picked')];const pool=poolFor('all');assert(pool.includes(picked[0]),'Pick for me chose outside the ready games');assert.equal(await page.locator('#pick-play').getAttribute('href'),catalogue.find(g=>g.id===picked[0]).route);assert.equal(await page.locator('#pick-context').innerText(),'From all ready games');
   for(let i=0;i<8;i++){await page.keyboard.press('Tab');assert(await focusedIn(page,'#pick-dialog'),'Focus escaped Pick for me');}
   for(let i=0;i<8;i++){await page.locator('#pick-another').click();picked.push(await dlg.getAttribute('data-picked'));}
   assert(picked.every(id=>pool.includes(id)),'Another stays inside the ready games');for(let i=0;i+7<=picked.length;i++)assert.equal(new Set(picked.slice(i,i+7)).size,7,'Pick for me repeated a game within six picks: '+JSON.stringify(picked));
+  for(const time of ['quick','long']) {
+    const option=page.locator('#pick-time [data-time="'+time+'"]');
+    await option.click();assert.equal(await option.getAttribute('aria-pressed'),'true');
+    for(let i=0;i<3;i++){
+      const current=await dlg.getAttribute('data-picked'), band=listedGames.find(g=>g.id===current).sessionBand;
+      assert(time==='quick'?band==='quick':['long','open'].includes(band),'time-aware pick');
+      await page.locator('#pick-another').click();
+    }
+  }
   await page.keyboard.press('Escape');assert(!await dlg.isVisible());assert(await isFocused(opener),'Pick for me opener regains focus');
   const moodPicks={};for(const mood of ['race','mates']){await page.goto(base+'#mood='+mood);await ready(page);const want=poolFor(mood);const got=[];await opener.click();for(let i=0;i<6;i++){got.push(await dlg.getAttribute('data-picked'));await page.locator('#pick-another').click();}assert(got.every(id=>want.includes(id)),'Pick for me left the active mood '+mood+': '+JSON.stringify(got));assert.equal(await page.locator('#pick-context').innerText(),'From '+moodSpec.moods.find(m=>m.id===mood).label);await page.keyboard.press('Escape');moodPicks[mood]=want.length;}
   // How to play guides: every game listed, each opening its own sheet; focus kept inside.

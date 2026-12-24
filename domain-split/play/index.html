@@ -50,6 +50,10 @@
 <div class="sec-head"><h2 class="sec-title" id="start-heading">Start here</h2><p class="sec-sub">Quick to learn. Tap or keys.</p></div>
 <div class="start-grid" id="start-grid" data-count="@@STARTCOUNT@@">@@START@@</div>
 </section>
+<section class="sec js-only" id="challenges" aria-labelledby="challenge-heading" hidden>
+<h2 id="challenge-heading" class="sec-title">Challenges</h2>
+<div class="challenge-grid" id="challenge-grid"></div>
+</section>
 <section class="sec js-only" id="mood-section" aria-labelledby="mood-heading">
 <div class="sec-head"><h2 class="sec-title" id="mood-heading">What do you feel like?</h2></div>
 <div class="mood-grid" id="mood-grid" role="group" aria-label="Game moods">@@MOODS@@</div>
@@ -77,7 +81,10 @@
 <footer class="site-footer"><div class="wrap"><p class="footer-line"><a class="footer-brand" href="/">@@FOOTERLOGO@@<span>Made by Matt Play</span></a><span aria-hidden="true">·</span><span>No login</span><span aria-hidden="true">·</span><span>Your progress stays on this device</span><span aria-hidden="true">·</span><a href="/privacy/">Privacy and saved progress</a><span aria-hidden="true">·</span><a href="mailto:contactmadebymatt@gmail.com">Report a problem</a></p></div></footer>
 <dialog class="modal" id="pick-dialog" aria-labelledby="pick-dialog-title">
 <div class="modal-head"><h2 class="modal-title" id="pick-dialog-title">Pick for me</h2><button type="button" class="modal-close" id="pick-close" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" stroke-width="2" stroke-linecap="round"/></svg></button></div>
-<div class="modal-body"><p class="pick-context" id="pick-context"></p><div class="pick-card" id="pick-card"></div>
+<div class="modal-body"><div class="game-choices time-choices" id="pick-time" role="group" aria-label="How much time?">
+<button type="button" data-time="" aria-pressed="true">Any time</button>
+<button type="button" data-time="quick" aria-pressed="false">Under 5 min</button>
+<button type="button" data-time="long" aria-pressed="false">Longer play</button></div><p class="pick-context" id="pick-context"></p><div class="pick-card" id="pick-card"></div>
 <div class="pick-actions"><a class="btn btn-primary" id="pick-play" href="/"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.2 2.8 13.4 8 4.2 13.2Z"/></svg><span>Play</span></a><button type="button" class="btn" id="pick-another"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="15" height="15" rx="3.2" stroke-width="1.9"/><circle cx="6.8" cy="6.8" r="1.2" fill="currentColor" stroke="none"/><circle cx="13.2" cy="13.2" r="1.2" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg><span>Another</span></button></div></div>
 </dialog>
 <dialog class="modal modal-wide" id="guides-dialog" aria-labelledby="guides-dialog-title">
