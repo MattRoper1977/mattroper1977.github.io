@@ -10,6 +10,36 @@ from estate_pin_report import publication_inputs, rows, stale
 
 NOW = datetime.datetime(2026, 9, 7, tzinfo=datetime.timezone.utc)
 inputs = publication_inputs()
+from estate_check_health import workflows
+from estate_pin_report import ROOT
+site_inputs = inputs['mattroper1977.github.io']
+assert 'domain-split/play/site.webmanifest' in site_inputs['files']
+assert 'images/' in site_inputs['directories'] and 'Games/assets/' in inputs['Lessons']['directories']
+moves = json.loads((ROOT / 'domain-split/play/route-renames.json').read_text())['renames']
+for move in moves:
+    files = inputs['Lessons' if move['repository'] == 'Lessons' else 'mattroper1977.github.io']['files']
+    assert {move['new'], move['old']} <= files
+builder = (ROOT / 'domain-split/build_publications.py').read_text()
+try:
+    publication_inputs(builder_text=builder.replace('root_assets.items()', 'other_assets.items()'))
+except ValueError:
+    pass
+else:
+    raise AssertionError('Unrecognised Play copier went unreported')
+
+def registry_page(path):
+    page = int(path.rsplit('=', 1)[1])
+    return {'total_count': 103, 'workflows': [{'id': i} for i in range(100*(page-1), min(100*page, 103))]}
+assert workflows('sample', registry_page)[-1]['id'] == 102
+for bad in ([], [{'id': 1}]):
+    try:
+        workflows('sample', lambda path: registry_page(path) if path.endswith('=1')
+                  else {'total_count': 103, 'workflows': bad})
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('Truncated or repeated registry passed')
+print('Current assets, legacy and renamed games, incomplete copies and registry pagination PASS')
 game = next(iter(inputs['mattroper1977.github.io']['files']))
 payloads = {'doc': [{'filename': 'docs/progress.md', 'status': 'modified'}],
             'new': [{'filename': 'renamed-away.txt', 'previous_filename': game, 'status': 'renamed'}],
