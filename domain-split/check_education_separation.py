@@ -667,7 +667,21 @@ COMPANION_PAGES = {
 }
 
 
+# Revised Science prompts, tracker and worker. A partial transition must never pass.
+SCIENCE_UPDATES = {
+    # Frozen 24 Dec 2026 for the Spring Science update. Pin the three emitted classroom pages
+    # and their matching published worker independently of the admission file to prevent mixed releases.
+    CLASS_ROOT + 'My_tools.html': 'f029b622375d80b726cb93c14cb591e7e2d07f0f28c901f2edcbf503a6331cc6',
+    CLASS_ROOT + 'Award_tracker.html': '7b107a9b79a869285d85c9cb167ff53f7b27d61186f1e157fe9058298ff53696',
+    CLASS_ROOT + 'Catch_up_Tracker.html': '3d553da4363fef1cd609c51e319707ac23ee3a424f2e4e055a0e06ffe3801aa4',
+    CLASS_ROOT + 'my_tools_sw.js': '556da171b76af890a93514a612f66dc755432683ed1b85f0d63a688816768873',
+}
+SCIENCE_SET = {**COMPANION_PAIR, **COMPANION_PAGES, **SCIENCE_UPDATES}
+
+
 def companion_mismatches(found):
+    if any(found.get(route) == value for route, value in SCIENCE_UPDATES.items()):
+        return [route for route, value in SCIENCE_SET.items() if found.get(route) != value]
     # Seeing either reviewed half requires both halves and all eleven siblings.
     pair = companion_pair_for(found.get(CLASS_ROOT + 'My_tools.html'))
     if not any(found.get(route) == value for route, value in pair.items()):
@@ -680,7 +694,7 @@ def offline_cache_unreviewed(route,data,worker=None,page=None):
     """True when these bytes at this route register a service worker or open a cache outside the reviewed exception."""
     if worker is None and page is None and route in COMPANION_PAIR:
         digest = sha256(data).hexdigest()
-        if digest == companion_pair_for(digest)[route]:
+        if digest in (companion_pair_for(digest)[route], SCIENCE_SET[route]):
             return False
     worker=REVIEWED_OFFLINE_WORKER if worker is None else worker; page=REVIEWED_OFFLINE_PAGE if page is None else page
     text=data.decode('utf-8',errors='replace')
@@ -885,6 +899,16 @@ def self_test():
     passed = (set(COMPANION_PAIR) == set(REVIEWED_OFFLINE_WORKER) | set(REVIEWED_OFFLINE_PAGE)
               and len(complete) == 13 and len(set(complete.values())) == 13
               and not companion_mismatches(complete) and not companion_mismatches(REVIEWED_OFFLINE_WORKER))
+    passed = (passed and len(SCIENCE_SET) == 13 and len(set(SCIENCE_SET.values())) == 13
+              and not companion_mismatches(SCIENCE_SET))
+    for route in SCIENCE_SET:
+        missing = SCIENCE_SET.copy()
+        del missing[route]
+        passed = (passed and companion_mismatches(missing) == [route]
+                  and companion_mismatches({**SCIENCE_SET, route: '0' * 64}) == [route])
+    for route in SCIENCE_UPDATES:
+        passed = (passed and companion_mismatches({**SCIENCE_SET, route: complete[route]}) == [route]
+                  and bool(companion_mismatches({**complete, route: SCIENCE_SET[route]})))
     for page_sha in REVIEWED_PAGE_SHAS:
         updated = {**complete, CLASS_ROOT + 'My_tools.html': page_sha}
         passed = passed and not companion_mismatches(updated) and len(set(updated.values())) == 13 and updated != complete

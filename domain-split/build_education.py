@@ -507,9 +507,13 @@ def build(output, lessons, apps=None, allow_sparse=False):
             target=dest/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,target);copied.append(relative)
             if name=='lessons' and relative=='kits/class_tools/my_tools_sw.js':
                 # Publish the companion digests for pages without external navigation.
-                if hashlib.sha256(p.read_bytes()).hexdigest() != '21aad8d700efbd1e7638b9f4bf81ee284318fc38d788d0149fb20aa90ca44e1e':
+                worker = {
+                    '21aad8d700efbd1e7638b9f4bf81ee284318fc38d788d0149fb20aa90ca44e1e': 'class-tools-worker.js',
+                    '7e9a98b3fae9059ab4dd230875156441c78f9d8eb59dcc603e1e0932bc0ba803': 'class-tools-worker-science.js',
+                }.get(hashlib.sha256(p.read_bytes()).hexdigest())
+                if worker is None:
                     raise ValueError('Review changed offline worker before publication')
-                shutil.copyfile(HERE/'class-tools-worker.js', target)
+                shutil.copyfile(HERE/worker, target)
                 changed.append(relative)
             if p.suffix in {'.json', '.webmanifest'} and relative != 'data/game-storage-allowlist.json':
                 try:data=json.loads(p.read_text())
