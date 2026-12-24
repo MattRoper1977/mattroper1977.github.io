@@ -7,7 +7,7 @@
     <meta name="description" content="Trail Runner: Stormbreak V6 — a standalone accessible curved-corridor runner with route, landing, weather and threat forecasts.">
     <meta name="mbm-v6-release" content="Trail Runner Stormbreak AAA V6; schema=6; standalone=1">
     <meta name="theme-color" content="#0a0f1e">
-    <title>Trail Runner: Stormbreak — AAA V6</title>
+    <title>Stormbreak · Made by Matt</title>
     <link rel="canonical" href="https://madebymatt.uk/trailrunner/">
 
     <!-- Display typeface: Orbitron for headings/HUD, Rajdhani for UI text. Falls back to system sans if offline. -->
@@ -565,7 +565,7 @@
     </script>
 
     <div id="boot-screen">
-        <div id="boot-title">TRAIL RUNNER: STORMBREAK V4 · M2</div>
+        <div id="boot-title">STORMBREAK</div>
         <div id="boot-bar"></div>
         <div id="boot-sub">Booting up…</div>
     </div>
@@ -629,7 +629,7 @@
     </div>
 
     <div id="start-screen" class="screen">
-        <h1 class="neon-text">TRAIL RUNNER: STORMBREAK V4</h1>
+        <h1 class="neon-text">STORMBREAK</h1>
         <p id="tagline">Ride the curve. Build Momentum. Beat the Storm. ⚡⛈️</p>
         <div id="instructions-box">
             <h3>HOW TO PLAY</h3>
@@ -652,22 +652,22 @@
         <button class="btn" id="settings-btn" style="border-color: #ffffff; color: #ffffff;">SETTINGS</button>
         <button class="btn" id="calm-toggle" style="border-color: #16a34a; color: #4ade80;">CALM MODE: OFF</button>
         <button class="btn" id="quality-toggle" style="border-color: #888; color: #aaa;">GRAPHICS: HIGH</button>
-        <button class="btn" id="v4-btn" style="border-color:#a78bfa; color:#c4b5fd;">GHOST RUNS &amp; V4</button>
-        <div id="version-stamp">Trail Runner: Stormbreak V4 · Portable Milestone 2 · v4.0.3-M2 (boot recovery)</div>
+        <button class="btn" id="v4-btn" style="border-color:#a78bfa; color:#c4b5fd;">GHOST RUNS</button>
+        <div id="version-stamp">Stormbreak · Made by Matt</div>
     </div>
 
     <div id="v4-screen" class="screen hidden">
-        <h1 class="neon-text" style="font-size:clamp(30px,6vw,46px);">STORMBREAK V4</h1>
+        <h1 class="neon-text" style="font-size:clamp(30px,6vw,46px);">STORMBREAK</h1>
         <div class="v4-panel">
             <h3>GHOST CHALLENGE</h3>
-            <p>Finish a V4 run, then copy its URL-safe local ghost challenge. A valid <code>#run=…</code> link loads the same seeded obstacle sequence and the shared scout trace; malformed or oversized links are rejected safely.</p>
+            <p>Finish a run, then copy its URL-safe local ghost challenge. A valid <code>#run=…</code> link loads the same seeded obstacle sequence and the shared scout trace; malformed or oversized links are rejected safely.</p>
             <div id="replay-status">No imported challenge.</div>
             <textarea id="replay-output" readonly aria-label="Ghost challenge link" placeholder="Your challenge link appears here"></textarea>
-            <h3>ARCADE PASSPORT V4</h3>
+            <h3>ARCADE PASSPORT</h3>
             <div id="passport-status"><span class="passport-chip" data-artefact="stormbreak_capacitor">Stormbreak Capacitor</span><span class="passport-chip" data-artefact="crown_core_shifter">Crown Core Shifter</span><span class="passport-chip" data-artefact="golden_wake">Golden Wake</span></div>
             <p id="capacitor-feat">Stormbreak Capacitor feat: 0/5 untouched legs in this run.</p>
             <p>A Crown Core Shifter is used once to activate Golden Wake. Its Passport provenance record is retained and marked as used, so shared unlock history is not erased.</p>
-            <h3>WHAT CHANGED IN MILESTONE 2</h3>
+            <h3>RUN GUIDE</h3>
             <p>A real Catmull–Rom corridor now supplies stable tangent/side/up frames for climbing, descending and banking trail segments. Steering remains three-lane lateral play; this build does not claim loops, wall-runs or unrestricted 6DOF.</p>
             <p>High graphics adds bounded shader rain, atmospheric storm fog and velocity-fed radial warp/chromatic separation. Calm Mode, reduced motion, Low graphics and the visual-only governor reduce those effects without changing simulation difficulty.</p>
             <p>Storm bosses now telegraph lane strikes before releasing a chase wave. Clear five consecutive legs in one run without losing energy to unlock the Stormbreak Capacitor in the shared local Passport; any energy loss resets that streak.</p>
@@ -4814,7 +4814,7 @@ if(document.body)mount();else document.addEventListener("DOMContentLoaded",mount
 </style>
 <section id="mbm-v6-intro" role="dialog" aria-modal="false" aria-labelledby="mbm-v6-intro-title" aria-describedby="mbm-v6-intro-copy">
     <div class="mbm-v6-intro-card">
-        <div class="mbm-v6-kicker">Made by Matt · V6 route interface</div>
+        <div class="mbm-v6-kicker">Made by Matt route interface</div>
         <h1 id="mbm-v6-intro-title">Stormbreak</h1>
         <p id="mbm-v6-intro-copy">The original fixed 60 Hz run, seeded corridor and collision authority stay intact. V6 reads the trail ahead without steering for you.</p>
         <button class="mbm-v6-button" id="mbm-v6-intro-skip" type="button">Skip fly-in</button>
@@ -4983,5 +4983,54 @@ if(document.body)mount();else document.addEventListener("DOMContentLoaded",mount
 })();
 </script>
 <!-- MBM-V6:END -->
+<script>
+/* Short screen entry. The existing action keeps its own validation and save handling. */
+(function(){
+ const actions=[["#start-btn", "Start run"]];
+ const dock=document.createElement('div');
+ dock.id='play-shortcuts';
+ dock.setAttribute('role','group');
+ dock.setAttribute('aria-label','Quick start');
+ const css=document.createElement('style');
+ css.textContent=`#play-shortcuts{display:flex;gap:6px;position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 9px);transform:translateX(-50%);z-index:2147479900;max-width:96vw;pointer-events:none}
+ #play-shortcuts button{all:unset;box-sizing:border-box;display:block;cursor:pointer;pointer-events:auto;background:#a1f6da;color:#10253a;box-shadow:0 3px 0 #147d6d,0 0 0 2px #112238,0 4px 18px #04122666;border-radius:16px;font:800 15px/1.15 system-ui,sans-serif;min-height:46px;min-width:112px;max-width:45vw;text-align:center;padding:10px 16px;touch-action:manipulation}
+ #play-shortcuts button+button{background:#ffde72;box-shadow:0 3px 0 #945014,0 0 0 2px #112238}
+ #play-shortcuts button:focus-visible{outline:3px solid white;outline-offset:4px}
+ #play-shortcuts button[hidden],#play-shortcuts[hidden]{display:none!important}`;
+ document.head.append(css);document.body.append(dock);
+ let finished=false;
+ const controls=[];
+ const late=new MutationObserver(bind);
+ let pending=actions.slice();
+ function measure(){
+   if(finished)return;
+   for(const [el,button] of controls){
+     const r=el.getBoundingClientRect();
+     button.hidden=Boolean(el.disabled||!r.width||!r.height||el.closest('[inert]')||r.top<0||r.bottom<=innerHeight-1||getComputedStyle(el).visibility!=='visible');
+   }
+ }
+ function finish(){finished=true;late.disconnect();dock.remove();observer.disconnect();sizes.disconnect();window.removeEventListener('resize',measure);document.removeEventListener('scroll',measure,true)}
+ const sizes=new ResizeObserver(measure);sizes.observe(document.documentElement);sizes.observe(document.body);
+ const observer=new IntersectionObserver(measure,{threshold:[0,0.1,0.95,1]});
+ function bind(){
+   if(finished)return;
+   const missing=[];
+   for(const [selector,label] of pending){
+   const el=document.querySelector(selector);if(!el){missing.push([selector,label]);continue;}
+   const button=document.createElement('button'); button.type='button';button.textContent=label;button.hidden=true;
+   button.addEventListener('click',event=>{event.stopPropagation();if(!el.disabled&&el.getClientRects().length){el.click();}});
+   el.addEventListener('click',finish,{once:true});
+   dock.append(button);controls.push([el,button]);observer.observe(el);sizes.observe(el);
+ }
+ pending=missing;
+   if(!pending.length)late.disconnect();
+   measure();
+ }
+ late.observe(document.body,{childList:true,subtree:true});bind();
+ setTimeout(()=>{late.disconnect();if(!controls.length)finish();},15000);
+ window.addEventListener('resize',measure);window.addEventListener('resize',()=>{if(!finished){requestAnimationFrame(measure);setTimeout(measure,110);}});document.addEventListener('scroll',measure,{capture:true,passive:true});
+ measure();[100,350,700,1200,2000,2600,3700,5000].forEach(n=>setTimeout(measure,n));
+})();
+</script>
 </body>
 </html>

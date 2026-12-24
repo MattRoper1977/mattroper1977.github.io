@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://madebymatt.uk/relicforge/">
   <meta property="og:title" content="Relic Forge: Crownfall — AAA V6">
   <meta property="og:description" content="Relic Forge: Crownfall — a standalone modular action roguelite by MadeByMatt.">
-  <title>Relic Forge: Crownfall — AAA V6</title>
+  <title>Relic Forge: Crownfall · Made by Matt</title>
   <style>
     :root {
       --ink: #08090d;
@@ -1300,7 +1300,7 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
         <div class="brand-mark" aria-hidden="true"></div>
         <div>
           <div class="brand-title">MadeByMatt // Relic Forge: Crownfall</div>
-          <div class="brand-sub">V4 Roadmap Milestone 2 · v4.2.0 · Kinetic Modular Roguelite</div>
+          <div class="brand-sub">Build a relic. Survive the next room.</div>
         </div>
       </div>
       <div class="hud-stats">
@@ -1356,7 +1356,7 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
 
   <div id="menu-overlay" class="overlay open">
     <div class="panel">
-      <div class="eyebrow">MadeByMatt presents · V4 Roadmap Milestone 2 · v4.2.0</div>
+      <div class="eyebrow">Made by Matt</div>
       <h1>Relic<em>Forge</em><span class="edition-title">Crownfall</span></h1>
       <p class="lead">Enter a buried machine kingdom, dismantle its guardians component by component, and rebuild your own combat chassis from the relics you recover. Every installed part changes your statistics, abilities, appearance and the machine spirits speaking inside your head.</p>
 
@@ -1615,7 +1615,7 @@ try{observer.observe(document.documentElement,{childList:true,subtree:true});var
   <div id="changelog-overlay" class="overlay">
     <div class="panel small">
       <div class="eyebrow">Relic Forge: Crownfall · v4.2.0</div>
-      <h2>V4 Roadmap Milestone 2</h2>
+      <h2>Adventure guide</h2>
       <p class="lead">A kinetic systems milestone built on the complete M1 combat, salvage, story, forge, accessibility and safe-resume foundation.</p>
       <div class="control-grid">
         <div class="control-row"><b>Kinetic salvage</b><span>Mass, velocity, angular momentum, bounces and capped debris pooling</span></div>
@@ -7937,7 +7937,7 @@ if(document.body)mount();else document.addEventListener("DOMContentLoaded",mount
 </style>
 <section id="mbm-v6-intro" role="dialog" aria-modal="false" aria-labelledby="mbm-v6-intro-title" aria-describedby="mbm-v6-intro-copy">
   <div class="mbm-v6-intro-card">
-    <div class="mbm-v6-kicker">Made by Matt · V6 forge interface</div>
+    <div class="mbm-v6-kicker">Made by Matt forge interface</div>
     <h1 id="mbm-v6-intro-title">Crownfall</h1>
     <p id="mbm-v6-intro-copy">The original 120 Hz vault simulation is intact. V6 adds an optional material and outcome read without touching the forge roll.</p>
     <button class="mbm-v6-button" id="mbm-v6-intro-skip" type="button">Skip fly-in</button>
@@ -8184,5 +8184,54 @@ if(document.body)mount();else document.addEventListener("DOMContentLoaded",mount
 })();
 </script>
 <!-- MBM-V6:END -->
+<script>
+/* Short screen entry. The existing action keeps its own validation and save handling. */
+(function(){
+ const actions=[["#start-btn", "Play now"]];
+ const dock=document.createElement('div');
+ dock.id='play-shortcuts';
+ dock.setAttribute('role','group');
+ dock.setAttribute('aria-label','Quick start');
+ const css=document.createElement('style');
+ css.textContent=`#play-shortcuts{display:flex;gap:6px;position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 9px);transform:translateX(-50%);z-index:2147479900;max-width:96vw;pointer-events:none}
+ #play-shortcuts button{all:unset;box-sizing:border-box;display:block;cursor:pointer;pointer-events:auto;background:#a1f6da;color:#10253a;box-shadow:0 3px 0 #147d6d,0 0 0 2px #112238,0 4px 18px #04122666;border-radius:16px;font:800 15px/1.15 system-ui,sans-serif;min-height:46px;min-width:112px;max-width:45vw;text-align:center;padding:10px 16px;touch-action:manipulation}
+ #play-shortcuts button+button{background:#ffde72;box-shadow:0 3px 0 #945014,0 0 0 2px #112238}
+ #play-shortcuts button:focus-visible{outline:3px solid white;outline-offset:4px}
+ #play-shortcuts button[hidden],#play-shortcuts[hidden]{display:none!important}`;
+ document.head.append(css);document.body.append(dock);
+ let finished=false;
+ const controls=[];
+ const late=new MutationObserver(bind);
+ let pending=actions.slice();
+ function measure(){
+   if(finished)return;
+   for(const [el,button] of controls){
+     const r=el.getBoundingClientRect();
+     button.hidden=Boolean(el.disabled||!r.width||!r.height||el.closest('[inert]')||r.top<0||r.bottom<=innerHeight-1||getComputedStyle(el).visibility!=='visible');
+   }
+ }
+ function finish(){finished=true;late.disconnect();dock.remove();observer.disconnect();sizes.disconnect();window.removeEventListener('resize',measure);document.removeEventListener('scroll',measure,true)}
+ const sizes=new ResizeObserver(measure);sizes.observe(document.documentElement);sizes.observe(document.body);
+ const observer=new IntersectionObserver(measure,{threshold:[0,0.1,0.95,1]});
+ function bind(){
+   if(finished)return;
+   const missing=[];
+   for(const [selector,label] of pending){
+   const el=document.querySelector(selector);if(!el){missing.push([selector,label]);continue;}
+   const button=document.createElement('button'); button.type='button';button.textContent=label;button.hidden=true;
+   button.addEventListener('click',event=>{event.stopPropagation();if(!el.disabled&&el.getClientRects().length){el.click();}});
+   el.addEventListener('click',finish,{once:true});
+   dock.append(button);controls.push([el,button]);observer.observe(el);sizes.observe(el);
+ }
+ pending=missing;
+   if(!pending.length)late.disconnect();
+   measure();
+ }
+ late.observe(document.body,{childList:true,subtree:true});bind();
+ setTimeout(()=>{late.disconnect();if(!controls.length)finish();},15000);
+ window.addEventListener('resize',measure);window.addEventListener('resize',()=>{if(!finished){requestAnimationFrame(measure);setTimeout(measure,110);}});document.addEventListener('scroll',measure,{capture:true,passive:true});
+ measure();[100,350,700,1200,2000,2600,3700,5000].forEach(n=>setTimeout(measure,n));
+})();
+</script>
 </body>
 </html>
