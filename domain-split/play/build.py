@@ -303,6 +303,7 @@ def refresh(output, review=False, source_revisions=None):
     manifest = json.loads(MANIFEST.read_text(encoding='utf-8'))
     manifest_rows = {key(m['href']): m for m in manifest['games']}
     band_labels = manifest.get('session_band_labels', {})
+    earlier_guides = read('previous-lessons-guides.json', {})
     discovery_review = read('discovery-review.json', {'routes': {}})['routes']
     screens = {key(s['route']): s for s in read('screens/manifest.json', {'screens': []})['screens']}
     approved_revisions = registry()
@@ -386,6 +387,16 @@ def refresh(output, review=False, source_revisions=None):
                 if not row['media']:
                     omitted_discovery.append({'route':row['route'], 'kind':'clip', 'reason':'Different approved game revision'})
             reviewed = discovery_review.get(key(path))
+            # The preceding Lessons pin may still be live. Use its reviewed
+            # guide and controls only for that exact pair of approved payloads.
+            earlier = earlier_guides.get(key(path))
+            if earlier and reviewed and earlier['successor'] == reviewed['published_sha256']:
+                previous = earlier['selection']
+                if previous['published_sha256'] not in reviewed_hashes or earlier['successor'] not in reviewed_hashes:
+                    raise ValueError('Unreviewed guide transition: ' + entry['title'])
+                if previous['published_sha256'] == actual_hash:
+                    reviewed = previous
+                    row['controls'] = earlier['controls']
             if reviewed:
                 if reviewed['published_sha256'] not in reviewed_hashes:
                     raise ValueError('Unreviewed discovery binding: ' + entry['title'])
