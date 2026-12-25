@@ -175,3 +175,26 @@ console.log('PASS: game-only export, dynamic-key bounds, profile scoping, confli
  }
  console.log('PASS: legacy progress, privacy boundaries and partial-write rollback');
 }
+// Shareable export omits display-name and classroom Cup roster keys while keeping valid transfer format.
+{
+ const named=['lumins_name','ps_worldcup_v2','ps_worldcup_v3','ps_worldcup_v5','ps_cup_final_v2','ps_cup_showdown_v5'];
+ const input=new Storage(Object.fromEntries([
+  ...named.map(k=>[k,'named-'+k]),
+  ['cyberpulse_blackout_v1','keep-cp'],
+  ['mbm.todaysfive.v1','keep-tf']
+ ]));
+ const full=api.capture(input,rules);
+ for(const k of named)assert.equal(full.localStorage[k],'named-'+k);
+ const share=api.captureShareable(input,rules);
+ assert.deepEqual(share.omitted,[...named].sort());
+ for(const k of named)assert(!Object.prototype.hasOwnProperty.call(share.data.localStorage,k));
+ assert.equal(share.data.localStorage.cyberpulse_blackout_v1,'keep-cp');
+ assert.equal(share.data.localStorage['mbm.todaysfive.v1'],'keep-tf');
+ api.validate(share.data,rules);
+ const target=new Storage({});
+ api.apply(target,api.planImport(target,share.data,rules,false).writes);
+ assert.equal(target.getItem('cyberpulse_blackout_v1'),'keep-cp');
+ assert.equal(target.getItem('lumins_name'),null);
+ assert.equal(target.getItem('ps_cup_showdown_v5'),null);
+ console.log('PASS: shareable save export omits display names and Cup rosters while staying importable');
+}
