@@ -286,7 +286,7 @@
     <div class="row"><span class="v4-chip">Quick match</span><span id="passportMenuChip" class="tiny">Sports Passport ready</span></div>
     <div class="eyebrow" style="margin-top:14px">Rocket football × territory warfare</div>
     <h1>Neon Turf:<br><span class="hot">Championship</span></h1>
-    <p class="lead">Master first touch, bend the energy core with real spin, and own the grid. V6 adds stadium direction, intent-aware touch, tactical trajectories and cinematic victories while the 120 Hz match authority and fair Daily Overdrive remain unchanged.</p>
+    <p class="lead">Master first touch, bend the energy core with real spin, and own the grid.</p>
     <div id="economySummary" class="economy"></div>
     <div class="menu-grid">
       <button class="btn primary" data-action="cup">Championship Circuit<small>Six escalating arenas. One neon crown.</small></button>
@@ -294,7 +294,7 @@
       <button class="btn primary" data-action="overdrive">Daily Overdrive<small>Four mastery targets · fair-spec car · one UTC daily seed.</small></button>
       <button class="btn hot" data-action="quick">Quick Match<small>Choose arena, rival strength and match length.</small></button>
       <button class="btn" data-action="local">Local Duel<small>Two players, one keyboard or two gamepads.</small></button>
-      <button class="btn" data-action="academy">V6 Academy<small>First Touch, Curve Lab and Territory drills.</small></button>
+      <button class="btn" data-action="academy">Academy<small>First Touch, Curve Lab and Territory drills.</small></button>
       <button class="btn" data-action="training">Open Training<small>No clock. Practise drifts, pulses, curl and portal shots.</small></button>
       <button class="btn ghost" data-action="online">Same-network Duel <span class="tiny">LAN</span><small>Manual two-device WebRTC pairing. No servers.</small></button>
       <button class="btn ghost" data-action="garage">Career Garage<small>Spend earned Credits on fair career tuning and finishes.</small></button>
@@ -328,7 +328,7 @@
 
 <div id="garageScreen" class="screen hidden">
   <main class="panel">
-    <div class="eyebrow">Career Garage · V6</div><h2>Earn, tune, express</h2>
+    <div class="eyebrow">Career Garage</div><h2>Earn, tune, express</h2>
     <p class="muted">Credits are earned through play only: no purchases, loot boxes, trading, streak loss or expiry. Performance tuning works in solo career modes; Local, LAN and Weekly play always use the same normalized car.</p>
     <div id="garageEconomy" class="economy"></div>
     <div class="section"><h3>Career tuning</h3><div id="upgradeCards" class="upgrade-grid"></div></div>
@@ -340,7 +340,7 @@
 
 <div id="academyScreen" class="screen hidden">
   <main class="panel">
-    <div class="eyebrow">V6 Skill Academy</div><h2>Train with purpose</h2>
+    <div class="eyebrow">Skill Academy</div><h2>Train with purpose</h2>
     <p class="lead">Short, scored drills teach control without punishing failure. Each drill has a calm coach, clear benchmark and one honest skill target.</p>
     <div class="cards section">
       <button class="card" data-drill="touch"><span class="tag">60 seconds</span><h3>First Touch Circuit</h3><p class="tiny">Cushion the core before shooting. Score goals with controlled contacts to raise your touch rating.</p></button>
@@ -2674,7 +2674,7 @@ const game={
     if(m.mode==='drill'){
       const score=m.drillId==='touch'?blue*350+m.stats.controlledTouches*90:m.drillId==='curve'?blue*400+m.stats.curveContacts*80+Math.round(m.stats.maxCurve*6):m.territory.blue*10+blue*50;
       const old=career.drills[m.drillId]||0,newBest=score>old;if(newBest)career.drills[m.drillId]=score;
-      title=newBest?'New Academy Best':'Drill Complete';eyebrow='V6 Skill Academy';summary=`${m.drillId==='touch'?'First Touch':m.drillId==='curve'?'Magnus Curve':'Territory Flow'} score: ${score}. ${newBest?'Your new benchmark is saved locally.':'Keep the useful repetitions; there is no streak penalty.'}`;
+      title=newBest?'New Academy Best':'Drill Complete';eyebrow='Skill Academy';summary=`${m.drillId==='touch'?'First Touch':m.drillId==='curve'?'Magnus Curve':'Territory Flow'} score: ${score}. ${newBest?'Your new benchmark is saved locally.':'Keep the useful repetitions; there is no streak penalty.'}`;
       rewardCredits=20+(newBest?35:0);rewardXP=30+(newBest?45:0);if(m.drillId==='touch'&&m.stats.controlledTouches>=5){m.unlock('touchMaster','SOFT BOOTS');badge='neon-touch-master'}if(m.drillId==='curve'&&m.stats.curveContacts>=4){m.unlock('curveMaster','BEND MASTER');badge='neon-curve-master'}
     }else{
       career.matches++;if(won){career.wins++;career.currentStreak++;career.bestStreak=Math.max(career.bestStreak,career.currentStreak)}else if(draw){career.draws++;career.currentStreak=0}else{career.losses++;career.currentStreak=0}if(won&&red===0&&blue>0)m.unlock('shutout','CLEAN GRID');rewardCredits=34+blue*12+(won?24:0);rewardXP=45+blue*16+(won?35:0);
@@ -2767,7 +2767,7 @@ $('#launchMatch').onclick=()=>{const mode=game.setupMode;game.startMatch({mode,a
 $('#pauseButton').onclick=()=>game.togglePause();$('#resumeMatch').onclick=()=>game.togglePause();$('#restartMatch').onclick=()=>{const m=game.match;game.startMatch({mode:m.mode,arenaId:m.arena.id,difficulty:Object.keys(DIFFICULTY).find(k=>DIFFICULTY[k]===m.difficulty)||settings.difficulty,length:m.length,cupRound:m.cupRound,drillId:m.drillId,weekId:m.weekId,seed:m.mode==='weekly'||m.mode==='overdrive'?m.seed:undefined})};$('#quitMatch').onclick=()=>game.endToMenu();
 $('#skipReplay').onclick=()=>{if(game.match?.state==='replay'||game.match?.state==='goal_pause')game.match.afterGoal()};
 let resetArmedUntil=0;
-$('#resetProgress').onclick=()=>{const now=Date.now();if(now>resetArmedUntil){resetArmedUntil=now+4000;$('#resetProgress').textContent='Tap again to confirm reset';toast('Tap again within 4s to confirm V6 career reset','var(--gold)');setTimeout(()=>{if(Date.now()>=resetArmedUntil)$('#resetProgress').textContent='Reset V6 career'},4100);return;}resetArmedUntil=0;$('#resetProgress').textContent='Reset V6 career';career=JSON.parse(JSON.stringify(DEFAULT_STATS));selectedSkin='neon';saveV4();renderMenuStats();renderGarage();renderAcademy();toast('V6 career reset')};
+$('#resetProgress').onclick=()=>{const now=Date.now();if(now>resetArmedUntil){resetArmedUntil=now+4000;$('#resetProgress').textContent='Tap again to confirm reset';toast('Tap again within 4s to confirm career reset','var(--gold)');setTimeout(()=>{if(Date.now()>=resetArmedUntil)$('#resetProgress').textContent='Reset career'},4100);return;}resetArmedUntil=0;$('#resetProgress').textContent='Reset career';career=JSON.parse(JSON.stringify(DEFAULT_STATS));selectedSkin='neon';saveV4();renderMenuStats();renderGarage();renderAcademy();toast('Career reset')};
 
 /* Intent-aware taps choose the urgent action when the core, rival and local
    hover-car overlap visually. It does not alter AI, seeds or the NT120 step. */
@@ -2800,7 +2800,7 @@ function enterMenu(viaSkip){
   showScreen(ui.menu); renderMenuStats();
   const target = ui.menu.querySelector('button:not([disabled])');
   if(target){ try{ target.focus({preventScroll:true}); }catch(_){ target.focus(); } }
-  announce('Neon Turf V6 Ascension Edition. Main menu.');
+  announce('Neon Turf. Main menu.');
   return true;
 }
 function splashKeyHandler(e){
@@ -2910,7 +2910,7 @@ body.game-live #mbm-v6-badge{display:none}
 (()=>{'use strict';
   const release=Object.freeze({gameId:'neon-turf',version:'6.0.0',release:'6.0.0',saveSchema:6,physicsHz:120,simulation:'NT120-HOVER-20260830',features:Object.freeze(['viewport-first portrait tactics tray','120 Hz interpolated presentation','intent-aware clustered touch','shot and pass trajectories','skippable stadium fly-in and goals','goal and impact camera direction','clutch-save focus','victory ascension and replay','compressed WebAudio master bus','schema-6 atomic profile','visibility safety','reduced-motion and calm modes','fair Daily Overdrive preserved']),selfTest(){return Object.freeze({ok:!!document.getElementById('portraitTactics')&&!!document.getElementById('v6CinematicSkip')&&typeof Float32Array==='function',version:'6.0.0',gameId:'neon-turf',physicsHz:120,dailyAuthority:'unchanged',offline:!document.querySelector('script[src],link[rel="stylesheet"][href]')})}});
   window.__MBM_V6_RELEASE__=release;window.__MBM_RELEASE__=release;document.documentElement.dataset.mbmRelease='6.0.0';
-  const badge=document.createElement('button');badge.id='mbm-v6-badge';badge.type='button';badge.textContent='V6 · ASCENSION';badge.setAttribute('aria-expanded','false');badge.setAttribute('aria-controls','mbm-v6-panel');badge.setAttribute('aria-haspopup','dialog');badge.setAttribute('aria-label','Open V6 Ascension release details');
+  const badge=document.createElement('button');badge.id='mbm-v6-badge';badge.type='button';badge.textContent='ABOUT';badge.setAttribute('aria-expanded','false');badge.setAttribute('aria-controls','mbm-v6-panel');badge.setAttribute('aria-haspopup','dialog');badge.setAttribute('aria-label','Open V6 Ascension release details');
   const panel=document.createElement('section');panel.id='mbm-v6-panel';panel.hidden=true;panel.tabIndex=-1;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','mbm-v6-panel-title');panel.setAttribute('aria-describedby','mbm-v6-panel-desc');panel.innerHTML='<div class="mbm-v6-panel-head"><h2 id="mbm-v6-panel-title">V6 ASCENSION EDITION</h2><button class="mbm-v6-close" type="button" aria-label="Close V6 release details">×</button></div><div id="mbm-v6-panel-desc">Stadium direction, intent touch, tactical trajectories, clutch focus and victory ascension.</div><small>120 Hz deterministic authority · fair Daily Overdrive unchanged · V4 and V1 legacy saves left untouched.</small>';
   const closeButton=panel.querySelector('.mbm-v6-close');let priorFocus=null,backgroundState=[];
   const focusable=()=>Array.from(panel.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(el=>!el.hidden&&el.getAttribute('aria-hidden')!=='true');
