@@ -128,6 +128,16 @@ main{max-width:990px}
  .ticket{padding-inline:4px}.need{font-size:12px}
 }
 
+
+.mbm-u-btn{font-weight:700;font-size:13px;border:1.5px solid currentColor;border-radius:999px;min-height:44px;min-width:44px;padding:0 11px;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.mbm-u-btn[aria-pressed="true"]{background:currentColor}
+.mbm-u-btn[aria-pressed="true"] span{filter:invert(1)}
+#mbmPauseOv{position:fixed;inset:0;z-index:999;background:rgba(12,16,24,.84);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+#mbmPauseOv[hidden]{display:none!important}
+#mbmPauseOv button{min-height:48px;padding:0 22px;border-radius:999px;border:2px solid #fff;background:#fff;color:#111827;font:800 16px system-ui,sans-serif;cursor:pointer}
+@media(max-width:480px){.mbm-u-btn{min-height:38px;min-width:38px;font-size:12px;padding:0 8px}}
+header{flex-wrap:wrap}
+.calm.compact{margin-left:0}
 </style>
 </head>
 <body>
@@ -137,6 +147,8 @@ main{max-width:990px}
  <h1>Melt Press</h1>
  <nav aria-label="Game modes"><button data-mode="quick" aria-pressed="false">Quick</button><button data-mode="daily" aria-pressed="false">Daily</button><button data-mode="shift" aria-pressed="false">Full shift</button></nav>
  <button class="calm" id="calm" aria-pressed="false">Calm</button>
+ <button class="calm compact" id="sound" aria-pressed="false" aria-label="Toggle sound">Sound</button>
+ <button class="calm compact" id="pauseBtn" aria-pressed="false" aria-label="Pause game">Pause</button>
 </header>
 
 <div class="scorebar"><span id="progress"></span><span id="points"></span><span id="best"></span></div>
@@ -157,6 +169,7 @@ main{max-width:990px}
  <p id="summary"></p>
  <div class="buttons"><button id="close">View board</button><button id="replay">Play again</button></div>
 </dialog>
+<div id="mbmPauseOv" role="dialog" aria-modal="true" aria-label="Game paused" hidden><h2>Paused</h2><p>Take a breather. Press P or Resume when ready.</p><button type="button" id="mbmResume">Resume</button></div>
 <script>
 'use strict';
 (()=>{
@@ -172,7 +185,9 @@ function rng(n){
 function shuffled(list,rand){const out=list.slice();for(let i=out.length-1;i>0;i--){const j=rand(i+1);[out[i],out[j]]=[out[j],out[i]]}return out}
 const seedFor=m=>m==='daily'?Number(day.replaceAll('-','')):Math.floor(Math.random()*4294967295);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let book={v:1,mode:modes[0],calm:reduced,best:{},runs:{}},canWrite=true,game,mode;
+let book={v:1,mode:modes[0],calm:reduced,sound:false,best:{},runs:{}},canWrite=true,game,mode,paused=false,mbmAC=null;
+function beep(f,d,v){if(!book.sound||book.calm)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;mbmAC=mbmAC||new AC();if(mbmAC.state==="suspended")mbmAC.resume();const o=mbmAC.createOscillator(),g=mbmAC.createGain();o.type="triangle";o.frequency.value=f||440;g.gain.setValueAtTime(v||0.06,mbmAC.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,mbmAC.currentTime+(d||0.09));o.connect(g);g.connect(mbmAC.destination);o.start();o.stop(mbmAC.currentTime+(d||0.09))}catch(_){}}
+function setPaused(next){paused=!!next;$("mbmPauseOv").hidden=!paused;$("pauseBtn").setAttribute("aria-pressed",String(paused));$("pauseBtn").textContent=paused?"Resume":"Pause";if(!paused){if(typeof clock!=="undefined")clock=performance.now();if(typeof last!=="undefined")last=0;if(typeof active!=="undefined")active=0}}
 const message=s=>$('status').textContent=s;
 function read(){
  const raw=localStorage.getItem(key);
@@ -222,7 +237,7 @@ function launch(m,replay=false){
  game=active&&!replay?active:fresh(mode,seedFor(mode));
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
  $('again').hidden=true;
- $('calm').setAttribute('aria-pressed',String(book.calm));
+ book.sound=!!book.sound;$('calm').setAttribute('aria-pressed',String(book.calm));$('sound').setAttribute('aria-pressed',String(book.sound));
  document.body.classList.toggle('reduce',book.calm||reduced);
  mount();
 }
@@ -232,6 +247,9 @@ function start(){
   if(mode===b.dataset.mode)return;
   save();launch(b.dataset.mode);save();
  });
+ $('sound').onclick=()=>{book.sound=!book.sound;$('sound').setAttribute('aria-pressed',String(book.sound));save();if(book.sound)beep(520,0.08,0.06)};
+ $('pauseBtn').onclick=()=>setPaused(!paused);
+ $('mbmResume').onclick=()=>setPaused(false);
  $('calm').onclick=()=>{
   book.calm=!book.calm;
   document.body.classList.toggle('reduce',book.calm||reduced);
@@ -288,7 +306,7 @@ function applyCalm(){
 }
 function choose(i){
  if(heating||game.served)return;
- if(game.picks.includes(i))game.picks=game.picks.filter(j=>j!==i);else game.picks.push(i);
+ if(paused)return;if(game.picks.includes(i))game.picks=game.picks.filter(j=>j!==i);else game.picks.push(i);beep(420+i*25,0.06,0.05);
  const extra=game.picks.find(j=>!wanted.includes(j));
  message(extra!==undefined?'Tap '+fillings[extra].toLowerCase()+' again to remove it.':game.picks.length===wanted.length?'Ready for the press!':'Keep filling your toastie.');
  save();paint();
@@ -296,12 +314,12 @@ function choose(i){
 function serve(bonus){
  cancelAnimationFrame(frame);heating=false;
  game.served=true;game.bonus=bonus;
- game.points+=60+bonus;paint();save();
+ game.points+=60+bonus;beep(bonus===40?680:520,0.14,0.07);paint();save();
  message(bonus===40?'Golden toastie! +100 points.':bonus?'Toasted! +80 points.':'Served! +60 points.');
 }
 function tick(t){
  if(!heating)return;
- if(document.hidden){last=0;frame=requestAnimationFrame(tick);return}
+ if(document.hidden||paused){last=0;frame=requestAnimationFrame(tick);return}
  if(last)heat+=Math.min(80,t-last)/2400;
  last=t;$('marker').style.left=Math.min(100,heat*100)+'%';
  if(heat>=1)serve(0);else frame=requestAnimationFrame(tick);
@@ -327,6 +345,8 @@ $('ingredients').innerHTML=fillings.map((name,i)=>'<button aria-label="'+name+'"
 [...$('ingredients').children].forEach((b,i)=>b.onclick=()=>choose(i));
 $('press').onclick=press;
 document.addEventListener('keydown',e=>{
+ if((e.key==='p'||e.key==='P')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('result').open){e.preventDefault();setPaused(!paused);return}
+ if(paused)return;
  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||$('result').open)return;
  if(/^[1-6]$/.test(e.key)){choose(Number(e.key)-1);e.preventDefault()}
  if((e.key===' '||e.key==='Enter')&&!e.target.closest('button,a')){e.preventDefault();press()}
