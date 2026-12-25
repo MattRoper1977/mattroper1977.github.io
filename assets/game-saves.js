@@ -1,6 +1,7 @@
 (function (root) {
   'use strict';
   const FORMAT = 'madebymatt-game-transfer';
+  const NAMED_KEYS = Object.freeze(['lumins_name', 'ps_worldcup_v2', 'ps_worldcup_v3', 'ps_worldcup_v5', 'ps_cup_final_v2', 'ps_cup_showdown_v5']);
   const plain = value => !!value && typeof value === 'object' && !Array.isArray(value);
   const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
   function allowedKey(key, rules) {
@@ -73,11 +74,24 @@
     try { for (const item of writes) { storage.setItem(item.key, item.value); done.push(item); } }
     catch (error) { restore(storage, done); throw error; }
   }
-  const api = { allowedKey, validate, capture, planImport, apply, restore };
+  function captureShareable(storage, rules) {
+    const data = capture(storage, rules);
+    const omitted = [];
+    for (const key of NAMED_KEYS) {
+      if (own(data.localStorage, key)) {
+        delete data.localStorage[key];
+        omitted.push(key);
+      }
+    }
+    omitted.sort();
+    return { data, omitted };
+  }
+  const api = { allowedKey, validate, capture, captureShareable, NAMED_KEYS, planImport, apply, restore };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof document === 'undefined') return;
   const status = document.getElementById('save-status');
   const exportButton = document.getElementById('save-export');
+  const shareableButton = document.getElementById('save-export-shareable');
   const importButton = document.getElementById('save-import');
   const picker = document.getElementById('save-file');
   let rules, candidate;
@@ -138,7 +152,7 @@
   }
   async function snapshot() { const data = capture(root.localStorage, rules); data.touchline = await careers(); return data; }
   fetch('/data/game-storage-allowlist.json').then(r => { if (!r.ok) throw Error(); return r.json(); }).then(data => {
-    rules = data; exportButton.disabled = false; picker.disabled = false;
+    rules = data; exportButton.disabled = false; if (shareableButton) shareableButton.disabled = false; picker.disabled = false;
     const host = location.hostname;
     const canImport = host === 'madebymatt-play.uk' || host === 'www.madebymatt-play.uk';
     document.getElementById('import-area').hidden = !canImport;
@@ -148,6 +162,19 @@
       try { const data = await snapshot(); download(data, 'madebymatt-game-saves'); status.textContent = 'Downloaded ' + count(data) + ' saved entries. Keep this file until your progress is working at the new address.'; }
       catch (_) { status.textContent = 'The browser could not read all saves. Close other Made by Matt tabs and try again; no saved data was changed.'; }
       finally { exportButton.disabled = false; }
+    });
+    if (shareableButton) shareableButton.addEventListener('click', async () => {
+      shareableButton.disabled = true;
+      try {
+        const res = captureShareable(root.localStorage, rules);
+        res.data.touchline = await careers();
+        download(res.data, 'madebymatt-game-saves-shareable');
+        status.textContent = 'Downloaded ' + count(res.data) + ' saved ' + (count(res.data) === 1 ? 'entry' : 'entries') + ' (shareable copy; ' + res.omitted.length + ' named/roster ' + (res.omitted.length === 1 ? 'entry' : 'entries') + ' omitted).';
+      } catch (_) {
+        status.textContent = 'The browser could not read all saves. Close other Made by Matt tabs and try again; no saved data was changed.';
+      } finally {
+        shareableButton.disabled = false;
+      }
     });
     picker.addEventListener('change', async () => {
       candidate = null; importButton.disabled = true;
