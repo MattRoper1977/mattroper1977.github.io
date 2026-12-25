@@ -297,7 +297,7 @@ body[data-v6-phase="approach"] #v6Version,body[data-v6-phase="rollout"] #v6Versi
   <div class="v6Gauge"><small>ROUTE</small><b id="v6Route">—</b></div><div class="v6Gauge"><small>STRESS</small><b id="v6Stress">—</b></div>
   <div class="v6Gauge"><small>PATIENTS</small><b id="v6Patients">0/3</b></div>
 </div></div>
-<button id="v6Version" type="button" aria-label="Open V6 release details">V6 · ASCENSION</button>
+<button id="v6Version" type="button" aria-label="Open release details">ABOUT</button>
 <button id="v6Pause" type="button" aria-pressed="false" aria-label="Pause rescue">Ⅱ</button>
 <div id="v6CinemaModal" role="dialog" aria-modal="true" aria-labelledby="v6CinemaLabel" aria-hidden="true" data-v6-cinematic="true" tabindex="-1" hidden>
   <span id="v6CinemaLabel" class="v6-sr">Mission approach cinematic</span>
@@ -315,7 +315,7 @@ body[data-v6-phase="approach"] #v6Version,body[data-v6-phase="rollout"] #v6Versi
 
 <!-- Menu -->
 <div id="menuUI" class="overlay hidden">
-  <h1 id="title"><small>MADE BY MATT ASCENSION</small>MEDEVAC FRONTIER</h1>
+  <h1 id="title"><small>MADE BY MATT</small>MEDEVAC FRONTIER</h1>
   <div class="menuBtns">
     <div class="missionStrip" role="group" aria-label="Select mission">
       <button id="missionTraining" class="mbtn missionBtn">TRAINING<small>GUIDED · TEMPO 0</small></button>
@@ -329,14 +329,14 @@ body[data-v6-phase="approach"] #v6Version,body[data-v6-phase="rollout"] #v6Versi
     <button id="btnHow" class="mbtn">HOW TO FLY</button>
     <button id="btnCrew" class="mbtn">CREW</button>
     <button id="btnRecord" class="mbtn">SERVICE RECORD</button>
-    <button id="btnV4" class="mbtn">V6 CREW, UPGRADES &amp; REPLAY</button>
+    <button id="btnV4" class="mbtn">CREW, UPGRADES &amp; REPLAY</button>
     <button id="btnSound" class="mbtn">SOUND: ON</button>
     <button id="btnVisual" class="mbtn">VISUALS: CINEMATIC</button>
     <button id="btnQuality" class="mbtn">DETAIL: HIGH</button>
   </div>
   <div id="objective"><b>MISSION OBJECTIVE:</b><br>Land, extract the waiting patients, and return safely before the weather window closes.
     <button id="tempoLine" type="button" aria-label="Operations tempo status and reset"></button></div>
-  <button id="menuFooter" type="button" aria-label="V6 release footer and diagnostics access">AAA V6 ASCENSION • OFFLINE RESCUE SIM • <span>madebymatt.uk</span></button>
+  <button id="menuFooter" type="button" aria-label="V6 release footer and diagnostics access">OFFLINE RESCUE SIM • <span>madebymatt.uk</span></button>
 </div>
 
 <!-- How to fly -->
@@ -3919,7 +3919,7 @@ init();
   const selfTest=()=>{const meta=document.querySelector('meta[name="mbm-game-id"]'),checks={identity:document.title.includes('V6')&&V6_GAME_ID==='medevac-frontier'&&MV_GAME_ID===V6_GAME_ID&&!!meta&&meta.content===V6_GAME_ID,legacyAuthority:MV_LEGACY_GAME_ID==='medevac',canvas:!!document.getElementById('cv'),portraitTray:!!document.getElementById('v6PortraitTray'),cinemaModal:!!document.querySelector('#v6CinemaModal[role="dialog"][aria-modal="true"]'),skip:!!document.getElementById('v6CinemaSkip'),interpolation:typeof v41Render==='function'&&FIXED_H===1/120,audio:!!Snd&&typeof Snd.ensure==='function',profile:SAVE_KEY==='mbm_medevac_v6_profile'&&V6_PROFILE_SCHEMA===6,tour:Array.isArray(V42_TOUR)&&V42_TOUR.length===3};return{ok:Object.values(checks).every(Boolean),version:'6.0.0',gameId:V6_GAME_ID,checks}};
   const release=Object.freeze({game:V6_GAME_ID,gameId:V6_GAME_ID,version:'6.0.0',release:'6.0.0',saveSchema:6,physicsHz:120,features,selfTest,feature:'Frontier Tour now flies inside a V6 world-first cinematic rescue shell without changing scored MV120 authority.',simulationCompatibility:'V4/V4.1 mission physics, deterministic seeds, scores, records and Frontier Tour rules remain authoritative'});
   window.__MBM_RELEASE__=release;window.__MBM_V6_RELEASE__=release;document.documentElement.dataset.mbmRelease='6.0.0';
-  const badge=document.createElement('button');badge.id='mbm-v42-badge';badge.type='button';badge.textContent='V6 · ASCENSION';badge.setAttribute('aria-expanded','false');badge.setAttribute('aria-controls','mbm-v42-panel');
+  const badge=document.createElement('button');badge.id='mbm-v42-badge';badge.type='button';badge.textContent='ABOUT';badge.setAttribute('aria-expanded','false');badge.setAttribute('aria-controls','mbm-v42-panel');
   const panel=document.createElement('aside');panel.id='mbm-v42-panel';panel.hidden=true;panel.innerHTML='<b>V6 ASCENSION RELEASE</b><div></div><small>120 Hz deterministic authority · high-refresh interpolation · schema-6 profile · V4 Sports Passport compatibility.</small>';panel.querySelector('div').textContent=release.feature;
   badge.addEventListener('click',()=>{panel.hidden=!panel.hidden;badge.setAttribute('aria-expanded',String(!panel.hidden))});document.body.append(panel,badge);
   const recovery=document.createElement('div');recovery.id='mbm-context-recovery';recovery.setAttribute('role','status');recovery.setAttribute('aria-live','assertive');recovery.innerHTML='<div><b>GRAPHICS DEVICE RECOVERING</b>The game is paused while the browser restores WebGL.<br>Your local save and V4 Passport are safe.</div>';document.body.appendChild(recovery);

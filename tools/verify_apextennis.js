@@ -15,7 +15,7 @@ const sha=crypto.createHash('sha256').update(html).digest('hex');
 // Moved 2026-12-22 with the serve, bounce and shot-depth repairs, so a good
 // serve counts as in and every rally shot clears the net and lands in court.
 // Previous: 294639279985308277ec34859407737deddb3741de2f78a0839c9390d5694a84
-const EXPECTED_V6_SHA256='a0b974c9e8f080c4f1f8f6a314e84b96e25fda3fe17f6d8dc1df2fa605bf0620'; // 24 Dec 2026. Player-facing title and clean credit, tennis core unchanged.
+const EXPECTED_V6_SHA256='a894bf76e7b842c1a519aed40b42422f2a26b51ef6c17e06cf6469306f868318'; // 24 Dec 2026. Player-facing title and clean credit, tennis core unchanged.
 const results=[];
 function assert(x,m){if(!x)throw new Error(m)}
 function gate(id,name,fn){try{const d=fn()||'';results.push({id,name,status:'PASS',detail:d});console.log(`PASS ${id} ${name}${d?' — '+d:''}`)}catch(e){results.push({id,name,status:'FAIL',detail:e.message});console.error(`FAIL ${id} ${name} — ${e.message}`)}}

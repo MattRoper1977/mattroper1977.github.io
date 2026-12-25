@@ -1601,7 +1601,7 @@ html.v4-reduced *,html.v4-reduced *::before,html.v4-reduced *::after{animation:n
 @media(max-width:580px){#v4RhythmHud{left:8px;right:8px;bottom:164px;width:auto;transform:none;grid-template-columns:76px 1fr auto}#v4RhythmHud strong{min-width:0;font-size:12px}#v4Pulse{min-width:82px;padding:6px}#v4Launch{right:8px;bottom:224px}.v4Dialog{max-height:calc(100dvh - 80px)}.v4Body{padding:10px}.v4Stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 
-<button id="v4Launch" type="button" aria-haspopup="dialog" aria-controls="v4Panel">V4 CONTROL DECK <span id="v4CreditPill">0 C</span></button>
+<button id="v4Launch" type="button" aria-haspopup="dialog" aria-controls="v4Panel">CONTROL DECK <span id="v4CreditPill">0 C</span></button>
 <section id="v4RhythmHud" aria-label="Cadence rhythm">
  <strong id="v4RhythmReadout">PULSE READY</strong>
  <div class="v4RhythmTrack" aria-hidden="true"><i id="v4RhythmMarker"></i></div>
@@ -1609,7 +1609,7 @@ html.v4-reduced *,html.v4-reduced *::before,html.v4-reduced *::after{animation:n
 </section>
 <div id="v4Panel" role="dialog" aria-modal="true" aria-labelledby="v4Title" hidden>
  <section class="v4Dialog">
-  <header class="v4Head"><div><h2 id="v4Title">APEX VELODROME · V4 CONTROL DECK</h2><p id="v4BuildLine">Loading deterministic race contract…</p></div><button id="v4Close" class="v4Close" type="button" aria-label="Close control deck">×</button></header>
+  <header class="v4Head"><div><h2 id="v4Title">APEX VELODROME · CONTROL DECK</h2><p id="v4BuildLine">Loading deterministic race contract…</p></div><button id="v4Close" class="v4Close" type="button" aria-label="Close control deck">×</button></header>
   <div class="v4Body">
    <article class="v4Card">
     <h3>RIDER PASSPORT</h3>
@@ -1991,7 +1991,7 @@ html.v4-reduced .v6CinemaCard::before,html.v4-reduced .v6Star{animation:none!imp
 <section id="v6-ascent" role="dialog" aria-modal="true" aria-labelledby="v6-ascent-title" tabindex="-1" hidden>
  <div class="v6CinemaCard"><div class="v6Kicker">PODIUM CONSTELLATION</div><h2 id="v6-ascent-title">FINISH ASCENT</h2><div id="v6-stars" class="v6Stars" aria-hidden="true"></div><p id="v6-ascent-copy">Your sector lights are joining the velodrome sky.</p><button id="v6-ascent-skip" class="v6Skip" type="button">SHOW RESULTS</button></div>
 </section>
-<div id="v6-chip" aria-hidden="true">V6 · AV120 SEALED</div><div id="v6-live" role="status" aria-live="polite"></div>
+<div id="v6-chip" aria-hidden="true">AV120 SEALED</div><div id="v6-live" role="status" aria-live="polite"></div>
 
 <script id="apex-velodrome-v6-systems">
 (function installApexVelodromeV6(){
@@ -2132,7 +2132,7 @@ html.v4-reduced .v6CinemaCard::before,html.v4-reduced .v6Star{animation:none!imp
  window.addEventListener('pagehide',pauseForBackground);window.addEventListener('pageshow',function(){if(!document.hidden)resumeFromBackground();});
  window.addEventListener('resize',function(){if(g&&g.resize)g.resize();syncRouteCanvas();});
 
- function applyIdentity(){document.title='Apex Velodrome AAA V6 — Made by Matt';root.dataset.mbmRelease=VERSION;root.dataset.mbmV6Game=GAME_ID;root.dataset.mbmV6Boot='ready';document.body.dataset.mbmRelease=VERSION;var mark=document.querySelector('.brand h1 span');if(mark){mark.textContent='V6';mark.setAttribute('aria-label','version 6');}var sub=document.querySelector('.brand small');if(sub)sub.textContent='MADE BY MATT · AAA V6 · AV120 authority · Sector Mastery';var badge=$('mbm-v42-badge'),panel=$('mbm-v42-panel');if(badge)badge.textContent='V6 · RELEASE';if(panel){var b=panel.querySelector('b'),d=panel.querySelector('div'),s=panel.querySelector('small');if(b)b.textContent='V6 RACE DIRECTOR';if(d)d.textContent='Viewport-first racing, portrait dead-zone controls, route telegraphing, cinematic finish and resilient offline profile.';if(s)s.textContent='AV120 deterministic authority and all V4 ghosts remain compatible.';}}
+ function applyIdentity(){document.title='Apex Velodrome AAA V6 — Made by Matt';root.dataset.mbmRelease=VERSION;root.dataset.mbmV6Game=GAME_ID;root.dataset.mbmV6Boot='ready';document.body.dataset.mbmRelease=VERSION;var mark=document.querySelector('.brand h1 span');if(mark){mark.textContent='Made by Matt';mark.removeAttribute('aria-label');}var sub=document.querySelector('.brand small');if(sub)sub.textContent='MADE BY MATT · AAA V6 · AV120 authority · Sector Mastery';var badge=$('mbm-v42-badge'),panel=$('mbm-v42-panel');if(badge)badge.textContent='ABOUT';if(panel){var b=panel.querySelector('b'),d=panel.querySelector('div'),s=panel.querySelector('small');if(b)b.textContent='V6 RACE DIRECTOR';if(d)d.textContent='Viewport-first racing, portrait dead-zone controls, route telegraphing, cinematic finish and resilient offline profile.';if(s)s.textContent='AV120 deterministic authority and all V4 ghosts remain compatible.';}}
  applyIdentity();syncTray();syncRouteCanvas();
  var originalCoreTest=g&&g.__rcSelfTest?g.__rcSelfTest.bind(g):null;
  function selfTest(){var errors=[],core=null;try{core=originalCoreTest?originalCoreTest():null;}catch(err){errors.push('core self-test threw');}if(!g)errors.push('game runtime missing');if(!core||!core.identical||core.hash!==core.hash2)errors.push('AV120 deterministic hash mismatch');if(!g||Math.abs(g.dt-1/120)>1e-12)errors.push('120 Hz authority changed');if(Profile.version!==6||Profile.gameId!==GAME_ID)errors.push('schema-6 profile invalid');if(!$('v6-race-tray')||!$('v6-route-layer'))errors.push('V6 ergonomics missing');if(!MasterBus||typeof getAudio!=='function')errors.push('audio recovery missing');return {pass:errors.length===0,ok:errors.length===0,errors:errors,version:VERSION,gameId:GAME_ID,simulation:SIMULATION,tickHz:g?Math.round(1/g.dt):null,core:core,profile:{schema:Profile.version,key:SAVE_KEY,atomic:true,legacyUntouched:true},presentation:{interpolation:'existing acc/dt retained',flyIn:true,camera:true,trajectory:true,ascent:true},legacyIds:LEGACY_KEYS.slice()};}
