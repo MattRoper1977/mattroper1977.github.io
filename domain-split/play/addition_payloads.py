@@ -7,6 +7,12 @@ from hashlib import sha256
 from pathlib import Path
 import re
 
+GENRE_BY_MOOD = {
+    'solve': 'Puzzles', 'plan': 'Strategy', 'mates': 'Action',
+    'fast': 'Action', 'race': 'Action', 'sport': 'Sport',
+    'explore': 'Creative', 'chill': 'Creative',
+}
+
 SLUGS = frozenset(('todaysfive', 'dueldeck', 'boardroom', 'keydash', 'meltpress',
                    'apexhoops', 'workshop', 'physicsplayground', 'lockedlab', 'rockpooltide', 'jumpworks'))
 
@@ -47,7 +53,7 @@ def publish(target, source, items, reserved, bands):
             dest.write_bytes(data)
         modes = ['single'] + (['local'] if item['two_player'] else [])
         rows.append({'id': gid, 'route': url, 'title': item['title'], 'group': 'games',
-                     'description': item['blurb'], 'details': item['details'], 'genre': item['primary'].capitalize(),
+                     'description': item['blurb'], 'details': item['details'], 'genre': item.get('genre') or GENRE_BY_MOOD[item['primary']],
                      'image': picture, 'imageCaption': 'Captured game screen.', 'media': {},
                      'sessionBand': item['band'], 'sessionBandLabel': bands[item['band']],
                      'controls': ['keyboard', 'touch'], 'inputs': ['Keyboard', 'Touch'], 'modes': modes,
