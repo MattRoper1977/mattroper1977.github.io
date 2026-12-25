@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 
 SLUGS = frozenset(('todaysfive', 'dueldeck', 'boardroom', 'keydash', 'meltpress',
-                   'apexhoops', 'workshop', 'physicsplayground', 'lockedlab', 'rockpooltide'))
+                   'apexhoops', 'workshop', 'physicsplayground', 'lockedlab', 'rockpooltide', 'jumpworks'))
 
 
 def publish(target, source, items, reserved, bands):

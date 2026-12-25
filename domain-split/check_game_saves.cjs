@@ -57,7 +57,8 @@ console.log('PASS: game-only export, dynamic-key bounds, profile scoping, confli
   "mbm.boardroom.v1.dots.pair",
   "mbm.boardroom.v1.reversi.solo",
   "mbm.boardroom.v1.reversi.pair",
-  "mbm.boardroom.v1.patience.solo"
+  "mbm.boardroom.v1.patience.solo",
+  "mbm.jumpworks.v1"
 ];
  const input=new Storage(Object.fromEntries(added.map(k=>[k,'value-'+k])));
  input.setItem('mbm.boardroom.v1.chess.names','private');
