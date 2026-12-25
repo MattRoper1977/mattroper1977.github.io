@@ -131,6 +131,20 @@ def classify(rows, declared, stale_days):
              and r['ok_age'] is not None and r['ok_age'] > stale_days]
     return red, stale, retired_red
 
+REQUEST_ONLY = 'REQUEST ONLY'
+
+def request_only(runs, total, now):
+    """For a check with no run on main: what its runs elsewhere say, or None
+    when it has no completed run anywhere (the real NEVER RUN). Pure, so the
+    self-test proves it on planted runs."""
+    done = [r for r in runs if r.get('conclusion')]
+    if not done:
+        return None
+    ok = next((r for r in done if r['conclusion'] == 'success'), None)
+    return {'runs': total or len(runs), 'latest': done[0]['conclusion'],
+            'latest_age': age(done[0].get('created_at'), now),
+            'ok_age': age((ok or {}).get('created_at'), now)}
+
 def unjudged(rows, stale_days):
     """Everything measured and printed but not folded into the verdict: this
     report's own row, and every check with no completed run at all. Named,
@@ -139,8 +153,13 @@ def unjudged(rows, stale_days):
     me = [r for r in rows if r['file'] == SELF]
     never = [r for r in rows if r['file'] != SELF and r['conclusion'] == 'NEVER RUN']
     never_green = [r for r in rows if r['file'] != SELF and r['ok_age'] is None
-                   and r['conclusion'] not in ('NEVER RUN', 'failure')]
+                   and r['conclusion'] not in ('NEVER RUN', 'failure', REQUEST_ONLY)]
     return me, never, never_green
+
+def on_requests(rows):
+    """Checks that run on requests and never on main. Printed with their latest
+    request result; outside the verdict, like every other request run."""
+    return [r for r in rows if r['file'] != SELF and r['conclusion'] == REQUEST_ONLY]
 
 from estate_pin_report import rows as measure_pins, stale as classify_pins
 
@@ -174,6 +193,11 @@ def self_test():
         # It is STALE by age - it has never succeeded - which is the correct
         # verdict and the loudest signal T1.2 asks for.
         dict(repo='X', file='never-run.yml',    conclusion='NEVER RUN', red_age=None, ok_age=None, retired=False),
+        # A check that runs on requests only. It has no run on main, by design,
+        # and hundreds elsewhere. It is not NEVER RUN, and its request runs do
+        # not decide the verdict, whatever the latest one says.
+        dict(repo='X', file='requests-only.yml', conclusion=REQUEST_ONLY, red_age=None, ok_age=None, retired=False,
+             request=dict(runs=241, latest='failure', latest_age=3.0, ok_age=9.0)),
         # THE TWO ROWS THE FIRST REAL RUN GOT WRONG.
         # A brand-new check has never succeeded because it is new. STALE is an
         # age comparison and an age comparison needs an age; a check that has
@@ -213,6 +237,18 @@ def self_test():
           [r['file'] for r in nev] == ['never-run.yml'],
           'but both ARE printed — excluded from the verdict is not hidden from the reader',
           f"own={[r['file'] for r in me]} never-run={[r['file'] for r in nev]}")
+    check('requests-only.yml' not in [r['file'] for r in red + stale + nev + ng] and
+          [r['file'] for r in on_requests(rows)] == ['requests-only.yml'],
+          'a check that runs on requests only is not NEVER RUN, not red and not stale — it is named in its own list',
+          f"on-requests={[r['file'] for r in on_requests(rows)]}")
+    now = datetime.datetime(2026, 12, 25)
+    seen = request_only([dict(conclusion=None, created_at='2026-12-25T00:00:00Z'),
+                         dict(conclusion='failure', created_at='2026-12-22T00:00:00Z'),
+                         dict(conclusion='success', created_at='2026-12-16T00:00:00Z')], 241, now)
+    check(seen == dict(runs=241, latest='failure', latest_age=3.0, ok_age=9.0),
+          'request runs are read from the latest COMPLETED run, with the age of the last success', str(seen))
+    check(request_only([], 0, now) is None and request_only([dict(conclusion=None, created_at='2026-12-25T00:00:00Z')], 1, now) is None,
+          'and a check with no completed run anywhere is still the real NEVER RUN')
     clean, _, _ = classify([rows[0]], {}, 30)
     check(clean == [], 'and with only healthy rows the verdict is CLEAR')
     pins = [
@@ -339,8 +375,25 @@ def main():
             last = done[0] if done else None
             ok = next((r for r in done if r['conclusion'] == 'success'), None)
             running = bool(runs) and not done
+            # NO RUN ON MAIN IS NOT THE SAME AS NEVER RUN. A check that triggers
+            # on pull requests only has no main run by design, and the first
+            # reports named 26 such checks NEVER RUN beside the one that truly
+            # was, with thousands of request runs between them. That buried the
+            # loudest signal under 26 false ones. So a check with nothing on
+            # main is asked once more without the branch filter. Its request
+            # runs still do not decide the verdict (HC5 D4 stands: a request
+            # run belongs to its branch), but they are counted and named.
+            request = None
+            if not runs:
+                try:
+                    anywhere = api(f"/repos/MattRoper1977/{repo}/actions/workflows/{w['id']}/runs?per_page=20")
+                except Exception as error:
+                    unreadable.append((repo + '/' + w['path'], str(error)))
+                    continue
+                request = request_only(anywhere.get('workflow_runs', []), anywhere.get('total_count', 0), now)
             row = {'repo': repo, 'file': os.path.basename(w['path']), 'name': w['name'],
-                   'conclusion': (last or {}).get('conclusion') or ('IN PROGRESS' if running else 'NEVER RUN'),
+                   'conclusion': (last or {}).get('conclusion') or ('IN PROGRESS' if running else REQUEST_ONLY if request else 'NEVER RUN'),
+                   'request': request,
                    'red_age': age((last or {}).get('created_at'), now) if last and last.get('conclusion') == 'failure' else None,
                    'ok_age': age((ok or {}).get('created_at'), now),
                    'retired': (repo, os.path.basename(w['path'])) in declared}
@@ -353,13 +406,16 @@ def main():
     exist = len(rows)
     never = [r for r in rows if r['conclusion'] == 'NEVER RUN']
     running = [r for r in rows if r['conclusion'] == 'IN PROGRESS']
-    ran = exist - len(never)
+    requests = on_requests(rows)
+    ran = exist - len(never) - len(requests)
     green = sum(1 for r in rows if r['conclusion'] == 'success')
     print('ESTATE CHECK HEALTH')
     failed_repos = {name.split('/')[0] for name, _ in unreadable}
     print(f'  repos      {len(REPOS) - len(failed_repos)} read of {len(REPOS)}')
-    print(f'  checks     {exist} live · {ran} have ever completed a run · {green} green'
+    print(f'  checks     {exist} live · {ran} have ever completed a run on main · {green} green'
           + (f' · {len(running)} in flight right now' if running else ''))
+    if requests:
+        print(f'  on requests only  {len(requests)} — no run on main by design; named below with the latest request result')
     if never:
         # T1.2: a workflow with no completed run is the loudest possible signal
         # and the easiest to overlook, so it is named rather than counted.
@@ -392,6 +448,12 @@ def main():
         print(f'\n  NEVER RUN — {len(never)}, named because a check that has never run has never judged anything:')
         for r in never:
             print(f"    {r['repo']}/{r['file']}")
+    if requests:
+        print(f'\n  ON REQUESTS ONLY — {len(requests)}, run on pull requests and never on main, so they do not decide the verdict:')
+        for r in sorted(requests, key=lambda x: (x['request']['latest'] == 'success', x['repo'], x['file'])):
+            q = r['request']
+            print(f"    {r['repo']}/{r['file']}   {q['runs']} runs   latest {q['latest']} {q['latest_age']} days ago   last success "
+                  f"{'never' if q['ok_age'] is None else str(q['ok_age']) + ' days ago'}")
     if never_green:
         print(f'\n  HAS RUN, NEVER GREEN — {len(never_green)}:')
         for r in never_green:
