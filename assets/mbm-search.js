@@ -413,7 +413,7 @@
       currentRows=search(allEntries,query,filters,sortValue);
       if(mode==='education')renderEducation(currentRows);else renderStandard(currentRows);
       if(count)count.textContent=currentRows.length+' result'+(currentRows.length===1?'':'s')+(query?' for “'+query+'”':'');
-      if(loadMore){loadMore.hidden=currentRows.length<=shown;loadMore.setAttribute('aria-label','Show more search results');}
+      if(loadMore){loadMore.hidden=currentRows.length<=shown;loadMore.setAttribute('aria-label','Show more results');}
       var empty=root.querySelector('[data-mbm-empty]');if(empty)empty.hidden=currentRows.length>0;
       renderActive(filters);
       reflectTasks();

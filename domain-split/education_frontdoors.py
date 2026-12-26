@@ -385,7 +385,12 @@ def render(kind, origin, bp):
         body += '<section class="fd-section wrap"><div class="fd-section-head"><h2>Browse by subject</h2><a href="/Lessons/">All subjects →</a></div>' + subjects + '</section>'
         body += '<section class="fd-maker"><div class="wrap"><h2>Made by a teacher. For real classrooms.</h2><p>Questions, ideas or something your class needs?</p><a href="mailto:contactmadebymatt@gmail.com">Contact Matt →</a><p>' + mailing_link() + '</p></div></section>'
         note = record['teachers']
-        body += '<section class="fd-section fd-safety wrap" id="teacher-note"><h2 id="teacher-note-title">' + esc(note['noteTitle']) + '</h2><p>' + esc(note['note']) + '</p></section>'
+        body += '<section class="fd-section fd-safety wrap" id="teacher-note"><h2 id="teacher-note-title">' + esc(note['noteTitle']) + '</h2><p>' + esc(note['note']) + '</p>'
+        # The four information pages (tools/trust_pages) are found from the teachers' page.
+        body += ('<h2>Using the site in school</h2>'
+                 '<p>What it stores, what your IT team needs to allow, how accessible it is, and how to work with me.</p>'
+                 '<p class="fd-footer-links"><a href="/stored/">What is stored on this computer</a><a href="/it-facts/">Facts for IT staff</a>'
+                 '<a href="/accessibility/">Accessibility</a><a href="/support/">Work with me and support</a></p></section>')
     else:
         pupil_picks = ''.join('<button type="button" class="fd-topic-btn" data-search-pick="' + esc(t) + '" aria-pressed="false">' + esc(t) + '</button>'
                               for t in ('Forces', 'Plants', 'History', 'Drawing', 'Money'))
