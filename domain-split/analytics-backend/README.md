@@ -1,6 +1,6 @@
 # Shared usage backend
 
-The schema, resource registry, expiry job and three statistics functions are installed, with collection disabled. Hosted acceptance must finish before activation. The owner's separate setup package records installation history and acceptance evidence; inspect that history before applying migrations again. The checked-in function settings match the deployed anonymous ingest/public endpoints and authenticated owner endpoint.
+The schema, resource registry, expiry job and three statistics functions are installed. The owner enabled education collection in the database on 26 December 2026; Play stays disabled. The website has its own switch, domain-split/usage-settings.json. Hosted acceptance must finish before activation. The owner's separate setup package records installation history and acceptance evidence; inspect that history before applying migrations again. The checked-in function settings match the deployed anonymous ingest/public endpoints and authenticated owner endpoint.
 
 ## Contract
 
