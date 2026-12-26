@@ -44,6 +44,14 @@ Event nonces expire logically after ten minutes. The owner-scheduled expiry job 
 8. Review notices, explicit frontend privacy control, current provider log disclosures and client disabled states. Keep geography off. Run activate_after_acceptance.sql only after the gates pass; then the owning frontend integrator can enable its public usage configuration. No event is created by activation.
 9. Keep an aggregate-only export/recovery procedure for real all-time totals. Free Supabase does not promise the same backup availability as paid plans. Disabling collection simply sets sources.enabled=false and frontend enabled=false; preserve historical counts and keep the expiry job running.
 
+## Relay on the website's own address
+
+relay/relay.js is a Cloudflare Worker for the route madebymatt.uk/usage/*. The counter in the browser calls only that address. The relay checks each event, holds the page ID, event type and retry code in a small table, and a timer sends them on. It never contacts the provider while answering a visitor: Cloudflare keeps the visitor's JA3/JA4 connection signature on requests made at that point (measured in the provider's log on 26 December 2026), and a timer run has no visitor. Totals are fetched by the same timer and served from the table. While collection is off, events are refused and anything waiting is dropped.
+
+The Worker needs a D1 database bound as DB and a Cron Trigger of */5 * * * *; it makes its own tables on the first timer run. Keep its logs switched off and its workers.dev address disabled. One run sends at most 40 events, inside the free plan's 50 outgoing requests.
+
+Order: deploy the Worker; with collection still off, let the timer run and read its entry in the provider's connection log for address, browser and signature; publish the counter that uses it; only then consider activation. Play is not behind Cloudflare, has no relay, and is never enabled by the settings file.
+
 ## Verification
 
 Use Node 22.18+ (tested Node 24) and npm ci, then npm test in this directory. The pinned PGlite dependency runs genuine PostgreSQL 18.3 in a disposable local WASM database; tests create Supabase role/Auth stubs and execute the actual migration. The hosted target is PostgreSQL 17, so final hosted permission and actual concurrent multi-connection checks remain required. PGlite serializes concurrent promises on one connection: the test explicitly does not present that as multi-connection load proof.

@@ -63,6 +63,7 @@ def check(output, baseline=None):
         config=usage.read(output/part/'data/usage-config.json');assert config['source']==source;assert config['geography_enabled'] is False
         assert set(config)=={'schema','enabled','source','service_origin','allowed_origins','geography_enabled','default_choice'}
         assert config['default_choice']=='off'
+        assert source=='education' or config['enabled'] is False,'Play has no relay and must stay uncounted'
         privacy=(output/part/'privacy/index.html').read_text();assert 'id="shared-usage"' in privacy and 'data-usage-choice="deny"' in privacy
     if baseline: assert (output/'usage-registry.json').read_bytes()==(baseline/'usage-registry.json').read_bytes(), 'Installed combined registry changed; review before any backend action'
     account=(output/'education-site/assets/mbm-account.js').read_text();assert account.count('    readUsageDashboard: readUsageDashboard,')==1
