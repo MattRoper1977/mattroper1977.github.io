@@ -170,6 +170,17 @@ body:has(#mbmexit-back,#mbmhud-back) .home{display:none}
  .win .tools .next:not([hidden])+#actions,.win .tools #retry{width:100%}
  .win .tools #retry{flex-direction:row;min-height:37px}
 }
+
+.mbm-u-btn{font-weight:700;font-size:13px;border:1.5px solid currentColor;border-radius:999px;min-height:44px;min-width:44px;padding:0 11px;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.mbm-u-btn[aria-pressed="true"]{background:currentColor}
+.mbm-u-btn[aria-pressed="true"] span{filter:invert(1)}
+#mbmPauseOv{position:fixed;inset:0;z-index:999;background:rgba(12,16,24,.84);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+#mbmPauseOv[hidden]{display:none!important}
+#mbmPauseOv button{min-height:48px;padding:0 22px;border-radius:999px;border:2px solid #fff;background:#fff;color:#111827;font:800 16px system-ui,sans-serif;cursor:pointer}
+@media(max-width:480px){.mbm-u-btn{min-height:38px;min-width:38px;font-size:12px;padding:0 8px}}
+
+.top{flex-wrap:wrap}
+.mbm-tf-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
 </style>
 </head>
 <body>
@@ -177,8 +188,7 @@ body:has(#mbmexit-back,#mbmhud-back) .home{display:none}
  <header class="top">
    <a class="home" href="/" aria-label="Back to Play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Play</span></a>
    <div><h1>Today's Five</h1><div class="dateline" id="date"></div></div>
-   <button class="clock" id="clock" aria-pressed="false" aria-label="Show stopwatch"></button>
-   <div class="score" id="score"></div>
+   <div class="mbm-tf-bar"><button type="button" class="mbm-u-btn" id="practiceBtn" aria-pressed="false">Practice set</button><button type="button" class="mbm-u-btn" id="sound" aria-pressed="false"><span>Sound</span></button><button type="button" class="mbm-u-btn" id="pauseBtn" aria-pressed="false"><span>Pause</span></button><button class="clock" id="clock" aria-pressed="false" aria-label="Show stopwatch"></button><div class="score" id="score"></div></div>
  </header>
  <nav aria-label="Pick a puzzle" id="tabs"></nav>
  <section class="desc" aria-live="polite" aria-atomic="true">
@@ -199,6 +209,7 @@ body:has(#mbmexit-back,#mbmhud-back) .home{display:none}
  <p id="storage" hidden>Progress is available in this tab only.</p>
  <noscript>Enable JavaScript to play the puzzles.</noscript>
 </main>
+<div id="mbmPauseOv" role="dialog" aria-modal="true" aria-label="Game paused" hidden><h2>Paused</h2><p>Take a breather. Press P or Resume when ready.</p><button type="button" id="mbmResume">Resume</button></div>
 <script>
 'use strict';
 (()=>{
@@ -229,8 +240,10 @@ const now=new Date();
 const calendar={timeZone:'Europe/London'};
 const day=new Intl.DateTimeFormat('en-GB',{...calendar,day:'2-digit',year:'numeric',month:'2-digit'}).format(now).split('/').reverse().join('-');
 $('date').textContent=new Intl.DateTimeFormat('en-GB',{...calendar,weekday:'short',day:'numeric',month:'short'}).format(now);
+let practiceRound=0,soundOn=false,tfPaused=false,tfAC=null;
+function beep(f,d,v){if(!soundOn)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;tfAC=tfAC||new AC();if(tfAC.state==='suspended')tfAC.resume();const o=tfAC.createOscillator(),g=tfAC.createGain();o.type='triangle';o.frequency.value=f||440;g.gain.setValueAtTime(v||0.06,tfAC.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,tfAC.currentTime+(d||0.09));o.connect(g);g.connect(tfAC.destination);o.start();o.stop(tfAC.currentTime+(d||0.09))}catch(_){}}
 function randomiser(channel){
- let seed=Number(day.replaceAll('-',''))*37+channel;
+ let seed=(Number(day.replaceAll('-',''))+practiceRound*10007)*37+channel;
  seed=Math.imul(seed^(seed>>>16),0x7feb352d);seed=Math.imul(seed^(seed>>>15),0x846ca68b);seed^=seed>>>16;
  const rand=n=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return Math.floor(seed*n/4294967296)};
  return {rand,shuffle(arr){const a=arr.slice();for(let j=a.length-1;j>0;j--){const k=rand(j+1);[a[j],a[k]]=[a[k],a[j]]}return a}};
@@ -467,7 +480,8 @@ function words(){
   }
  };
 }
-const games=[circuit(),pairs(),sums(),fit(),words()];
+let games=[circuit(),pairs(),sums(),fit(),words()];
+let dailyGames=games,dailySaved=null;
 const key='mbm.todaysfive.v1';
 const clone=value=>JSON.parse(JSON.stringify(value));
 let current=0,states=games.map(g=>clone(g.initial)),earned=games.map(()=>false),history=games.map(()=>[]);
@@ -486,14 +500,14 @@ function read(){
 try{
  const saved=read();
  if(saved){
-  states=saved.states;current=saved.current;earned=saved.earned;
+  states=saved.states;current=saved.current;earned=saved.earned;if(typeof saved.sound==="boolean")soundOn=saved.sound;
   if(list(saved.history,5))saved.history.forEach((past,k)=>{
    if(Array.isArray(past)&&past.length<=24&&past.every(games[k].valid))history[k]=past;
   });
  }
 }catch{memoryOnly()}
 function save(){
- if(!canSave)return;
+ if(!canSave||practiceRound>0)return;
  try{
   // Never erase a puzzle finished in another tab or replace a newer day's set.
   const existing=read();
@@ -506,7 +520,7 @@ function save(){
     earned[k]||=existing.earned[k];
    }
   }
-  localStorage.setItem(key,JSON.stringify({day,states,earned,current,history}));
+  localStorage.setItem(key,JSON.stringify({day,states,earned,current,history,sound:soundOn}));
  }catch{memoryOnly()}
 }
 const main=document.querySelector('main');
@@ -514,7 +528,7 @@ const solved=()=>games[current].done(states[current]);
 let started=0,elapsed=0,watching=false;
 function syncClock(){
  if(started){elapsed+=performance.now()-started;started=0}
- if(watching&&!document.hidden&&!solved())started=performance.now();
+ if(watching&&!tfPaused&&!document.hidden&&!solved())started=performance.now();
  showClock();
 }
 function showClock(){
@@ -530,6 +544,30 @@ $('clock').onclick=()=>{
  syncClock();
 };
 document.addEventListener('visibilitychange',syncClock);
+$('sound').setAttribute('aria-pressed',String(soundOn));
+$('sound').onclick=()=>{soundOn=!soundOn;$('sound').setAttribute('aria-pressed',String(soundOn));if(practiceRound===0)save();else{try{const raw=localStorage.getItem(key);if(raw){const obj=JSON.parse(raw);obj.sound=soundOn;localStorage.setItem(key,JSON.stringify(obj))}}catch(_){}}if(soundOn)beep(520,0.08,0.06)};
+function setTfPaused(next){tfPaused=!!next;$('mbmPauseOv').hidden=!tfPaused;$('pauseBtn').setAttribute('aria-pressed',String(tfPaused));syncClock()}
+$('pauseBtn').onclick=()=>setTfPaused(!tfPaused);
+$('mbmResume').onclick=()=>setTfPaused(false);
+$('practiceBtn').onclick=()=>{
+ if(practiceRound===0){
+  dailySaved={states:states.map(clone),earned:earned.slice(),current,history:history.map(h=>h.slice())};
+  practiceRound=1;
+ }else{
+  practiceRound++;
+ }
+ games=[circuit(),pairs(),sums(),fit(),words()];
+ states=games.map(g=>clone(g.initial));earned=games.map(()=>false);history=games.map(()=>[]);current=0;
+ $('date').textContent='Practice set #'+practiceRound+' · click Daily to return';
+ $('practiceBtn').textContent='New practice';$('practiceBtn').setAttribute('aria-pressed','true');
+ if(!$('dailyBackBtn')){
+  const db=document.createElement('button');db.type='button';db.id='dailyBackBtn';db.className='mbm-u-btn';db.textContent='Daily 5';
+  db.onclick=()=>{practiceRound=0;games=dailyGames;if(dailySaved){states=dailySaved.states;earned=dailySaved.earned;current=dailySaved.current;history=dailySaved.history}$('date').textContent=new Intl.DateTimeFormat('en-GB',{...calendar,weekday:'short',day:'numeric',month:'short'}).format(now);$('practiceBtn').textContent='Practice set';$('practiceBtn').setAttribute('aria-pressed','false');db.remove();clearHelp();render()};
+  $('practiceBtn').insertAdjacentElement('afterend',db);
+ }
+ clearHelp();beep(540,0.09,0.06);render();
+};
+$('board').addEventListener('click',e=>{if(e.target.closest('button'))beep(420,0.04,0.04)});
 setInterval(()=>{if(started)showClock()},500);
 for(const id of ['hint','undo','retry'])$(id).insertAdjacentHTML('afterbegin',icon(id));
 $('tabs').innerHTML=names.map((name,k)=>'<button data-tab="'+k+'" aria-controls="board">'+icon(name)+name+'<span class="badge" hidden>'+icon('check')+'</span></button>').join('');
@@ -604,6 +642,8 @@ $('next').onclick=()=>{
  choose(range(5).map(j=>(j+1+current)%5).find(j=>!earned[j]),true);
 };
 document.addEventListener('keydown',e=>{
+ if((e.key==='p'||e.key==='P')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea')){e.preventDefault();setTfPaused(!tfPaused);return}
+ if(tfPaused)return;
  if(e.altKey||e.ctrlKey||e.metaKey)return;
  if(/^[1-5]$/.test(e.key)){choose(Number(e.key)-1,true);return}
  if(!e.key.startsWith('Arrow'))return;

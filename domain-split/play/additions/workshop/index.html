@@ -179,6 +179,16 @@ input{width:100%;accent-color:var(--lime);min-height:44px}
  #tabs{padding:0}
  #tools>h3{font-size:17px}
 }
+
+.mbm-u-btn{font-weight:700;font-size:13px;border:1.5px solid currentColor;border-radius:999px;min-height:44px;min-width:44px;padding:0 11px;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.mbm-u-btn[aria-pressed="true"]{background:currentColor}
+.mbm-u-btn[aria-pressed="true"] span{filter:invert(1)}
+#mbmPauseOv{position:fixed;inset:0;z-index:999;background:rgba(12,16,24,.84);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+#mbmPauseOv[hidden]{display:none!important}
+#mbmPauseOv button{min-height:48px;padding:0 22px;border-radius:999px;border:2px solid #fff;background:#fff;color:#111827;font:800 16px system-ui,sans-serif;cursor:pointer}
+@media(max-width:480px){.mbm-u-btn{min-height:38px;min-width:38px;font-size:12px;padding:0 8px}}
+
+header{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -632,4 +642,92 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 restore();open(active);
 })();
 </script>
+
+<script>
+(()=>{
+'use strict';
+const SLUG="workshop";
+const KEY="mbm.workshop.v1";
+let on=false,ac=null;
+function readSaved(){
+ try{
+  if(!KEY)return;
+  const raw=localStorage.getItem(KEY);
+  if(!raw)return;
+  const obj=JSON.parse(raw);
+  if(obj&&typeof obj==='object'&&typeof obj.sound==='boolean')on=obj.sound;
+ }catch(_){}
+}
+function persist(){
+ try{
+  if(!KEY)return;
+  const raw=localStorage.getItem(KEY);
+  if(raw){
+   const obj=JSON.parse(raw);
+   if(obj&&typeof obj==='object'&&!Array.isArray(obj)){obj.sound=on;localStorage.setItem(KEY,JSON.stringify(obj));return;}
+  }
+ }catch(_){}
+}
+function isCalm(){
+ const b=document.body;
+ if(b&&(b.classList.contains('calm')||b.classList.contains('reduce')))return true;
+ const c=document.getElementById('calm')||document.getElementById('motion');
+ return !!(c&&c.getAttribute('aria-pressed')==='true');
+}
+function tone(f,d,v){
+ if(!on||isCalm())return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  ac=ac||new AC();if(ac.state==='suspended')ac.resume();
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type='triangle';o.frequency.value=f||440;
+  g.gain.setValueAtTime(v||0.05,ac.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+(d||0.08));
+  o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+(d||0.08));
+ }catch(_){}
+}
+readSaved();
+const hdr=document.querySelector('header');
+if(hdr){
+ const btn=document.createElement('button');
+ btn.type='button';btn.id='mbmSound';btn.className='mbm-u-btn';
+ btn.setAttribute('aria-label','Toggle sound');
+ btn.setAttribute('aria-pressed',String(on));
+ btn.innerHTML='<span>'+(on?'Sound: On':'Sound: Off')+'</span>';
+ btn.onclick=()=>{
+  on=!on;
+  btn.setAttribute('aria-pressed',String(on));
+  btn.innerHTML='<span>'+(on?'Sound: On':'Sound: Off')+'</span>';
+  persist();
+  if(on)tone(520,0.08,0.06);
+ };
+ const opts=hdr.querySelector('#options');
+ (opts||hdr).appendChild(btn);
+}
+// Keep sound preference preserved whenever the game rewrites its own allowlisted key
+if(KEY){
+ const origSet=Storage.prototype.setItem;
+ Storage.prototype.setItem=function(k,v){
+  if(this===localStorage&&k===KEY){
+   try{
+    const obj=JSON.parse(v);
+    if(obj&&typeof obj==='object'&&!Array.isArray(obj)&&obj.sound===undefined){
+     obj.sound=on;v=JSON.stringify(obj);
+    }
+   }catch(_){}
+  }
+  return origSet.call(this,k,v);
+ };
+}
+document.addEventListener('click',e=>{
+ const b=e.target&&e.target.closest&&e.target.closest('button');
+ if(!b||b.id==='mbmSound')return;
+ tone(420,0.05,0.04);
+},true);
+document.addEventListener('pointerdown',e=>{
+ if(e.target&&e.target.tagName==='CANVAS')tone(360,0.05,0.035);
+},true);
+})();
+</script>
+
 </body></html>

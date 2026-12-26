@@ -53,6 +53,16 @@ textarea{width:100%;min-height:88px;font:600 15px/1.4 ui-monospace,monospace;col
 label{display:block;font-size:15px;margin-top:10px}
 @media (max-width:520px){#pad button{min-width:64px}#pad #jump{min-width:96px}}
 @media (max-height:480px){body[data-view=run] header{display:none}body[data-view=run] #pad{position:fixed;z-index:3;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));pointer-events:none}body[data-view=run] #pad button{pointer-events:auto;opacity:.86}}
+
+.mbm-u-btn{font-weight:700;font-size:13px;border:1.5px solid currentColor;border-radius:999px;min-height:44px;min-width:44px;padding:0 11px;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.mbm-u-btn[aria-pressed="true"]{background:currentColor}
+.mbm-u-btn[aria-pressed="true"] span{filter:invert(1)}
+#mbmPauseOv{position:fixed;inset:0;z-index:999;background:rgba(12,16,24,.84);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+#mbmPauseOv[hidden]{display:none!important}
+#mbmPauseOv button{min-height:48px;padding:0 22px;border-radius:999px;border:2px solid #fff;background:#fff;color:#111827;font:800 16px system-ui,sans-serif;cursor:pointer}
+@media(max-width:480px){.mbm-u-btn{min-height:38px;min-width:38px;font-size:12px;padding:0 8px}}
+
+header{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -62,6 +72,7 @@ label{display:block;font-size:15px;margin-top:10px}
  <h1>Jump<span>works</span></h1>
  <nav aria-label="Play or make"><button id="tabPlay" aria-pressed="true">Play</button><button id="tabMake" aria-pressed="false">Make</button></nav>
  <button id="calm" aria-pressed="false">Calm</button>
+ <button id="pauseBtn" aria-pressed="false">Pause</button>
  <button id="sound" aria-pressed="false">Sound</button>
 </header>
 
@@ -106,6 +117,7 @@ label{display:block;font-size:15px;margin-top:10px}
  <p id="codeMsg" role="status"></p>
 </dialog>
 
+<div id="mbmPauseOv" role="dialog" aria-modal="true" aria-label="Game paused" hidden><h2>Paused</h2><p>Take a breather. Press P or Resume when ready.</p><button type="button" id="mbmResume">Resume</button></div>
 <script>
 'use strict';
 (()=>{
@@ -330,7 +342,8 @@ function paint(){
 
 /* ---------- playing a level ---------- */
 const inp={l:false,r:false,j:false};
-let raf=0;
+let raf=0,jwPaused=false;
+function setJwPaused(next){if(view!=='run'&&next)return;jwPaused=!!next;$('mbmPauseOv').hidden=!jwPaused;$('pauseBtn').setAttribute('aria-pressed',String(jwPaused));$('pauseBtn').textContent=jwPaused?'Resume':'Pause';if(jwPaused){inp.l=inp.r=inp.j=false;cancelAnimationFrame(raf);raf=0}else if(view==='run'&&run&&!run.s.won&&!raf){run.last=0;raf=requestAnimationFrame(loop)}}
 function show(next){
  view=next;document.body.dataset.view=view;
  $('pick').hidden=view!=='pick';$('hud').hidden=view!=='run';$('pad').hidden=view!=='run';
@@ -359,7 +372,7 @@ function hud(){
 }
 function loop(now){
  raf=0;
- if(view!=='run'||!run||run.s.won)return;
+ if(view!=='run'||!run||run.s.won||jwPaused)return;
  if(!run.last)run.last=now;
  run.acc+=Math.min(100,now-run.last)*(book.calm?.8:1);run.last=now;
  while(run.acc>=1000/60){
@@ -527,7 +540,8 @@ document.addEventListener('keydown',e=>{
   if(e.target.closest('button,a')&&(e.key===' '||e.key==='Enter'))return;
   if(KEYS[e.key]){e.preventDefault();inp[KEYS[e.key]]=true}
   else if(e.key==='r'||e.key==='R')$('restart').click();
-  else if(e.key==='Escape')leave();
+  else if(e.key==='p'||e.key==='P'){e.preventDefault();setJwPaused(!jwPaused)}
+  else if(e.key==='Escape'){if(jwPaused)setJwPaused(false);else leave();}
  }else if(view==='make'){
   const n=Number(e.key);
   if(n>=1&&n<=PIECES.length&&!e.target.closest('textarea')){ed.tool=PIECES[n-1][0];buildMaker();return}
@@ -555,6 +569,7 @@ addEventListener('resize',()=>{if(view!=='pick')resize()});
 /* read-only seam so the levels can be proved finishable */
 window.__jumpworks=Object.freeze({W,H,levels:BUILT.map(b=>b.g),parse,newState,step,encode,decode,blank});
 
+$('pauseBtn').onclick=()=>setJwPaused(!jwPaused);$('mbmResume').onclick=()=>setJwPaused(false);
 paintToggles();list();show('pick');
 })();
 </script>
