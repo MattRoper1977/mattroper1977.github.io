@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f4ea">
+<meta name="description" content="Four calm, untimed word games in one place: Letter Guess, Group of Four, Nine-Letter Wheel and Word Chain.">
+<title>Word Vault — Made by Matt</title>
+<style>
+:root{color-scheme:light;--paper:#f8f4ea;--card:#fffdf8;--ink:#162e35;--soft:#475d61;--edge:#cfd5c8;--pine:#0b6a53;--pine-bg:#d5efe5;--gold:#e09b18;--gold-bg:#fff1c7;--slate:#596b70;--slate-bg:#e5e9e4;--coral:#b8432a;--coral-bg:#fde6e0;--blue:#1d4ed8;--blue-bg:#dbeafe;--purple:#6d28d9;--purple-bg:#ede9fe;--shadow:0 3px 0 #162e351e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:var(--paper);background-image:radial-gradient(#162e350f 1px,transparent 1px);background-size:20px 20px;color:var(--ink);font:600 16px/1.4 "Avenir Next","Segoe UI",system-ui,sans-serif;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+h1,h2,h3,p{margin:0}
+button,a,input{font:inherit;color:inherit;text-decoration:none}
+button,a{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:0;background:none;padding:0}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;z-index:5}
+[hidden]{display:none!important}
+.wrap{width:min(100%,960px);margin:0 auto;display:grid;gap:12px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1.5px solid var(--edge)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand h1{font-size:clamp(22px,4vw,30px);font-weight:900;letter-spacing:-.04em;line-height:1.1}
+.sub{font-size:13px;color:var(--soft);font-weight:700}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 13px;border-radius:999px;background:var(--card);border:1.5px solid var(--edge);box-shadow:0 2px 0 #162e3514;font-size:14px;font-weight:800;white-space:nowrap}
+.pill[aria-pressed="true"]{background:var(--ink);color:#fffdf8;border-color:var(--ink)}
+.pill.go{background:var(--pine);color:#fff;border-color:var(--pine)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tab{min-height:52px;padding:8px 10px;border-radius:14px;background:var(--card);border:1.5px solid var(--edge);box-shadow:var(--shadow);display:grid;gap:2px;text-align:center;align-content:center}
+.tab strong{font-size:14px;font-weight:900;line-height:1.15}
+.tab span{font-size:11px;color:var(--soft);font-weight:700}
+.tab[aria-selected="true"]{background:var(--ink);color:#fffdf8;border-color:var(--ink)}
+.tab[aria-selected="true"] span{color:#cfe2df}
+.panel{background:var(--card);border:1.5px solid var(--edge);border-radius:18px;box-shadow:var(--shadow);padding:clamp(12px,2.5vw,22px);display:grid;gap:14px;min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.panel-head h2{font-size:clamp(18px,3vw,22px);font-weight:900;letter-spacing:-.02em}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--paper);border:1.5px solid var(--edge);box-shadow:0 2px 0 #162e3514;font-size:14px;font-weight:800}
+.btn.primary{background:var(--pine);color:#fff;border-color:var(--pine)}
+.btn.small{min-height:40px;padding:0 11px;font-size:13px}
+.btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.status{min-height:24px;font-size:14px;font-weight:800;color:var(--ink);background:var(--paper);border:1.5px solid var(--edge);border-radius:12px;padding:8px 12px}
+.status.ok{background:var(--pine-bg);border-color:var(--pine);color:#064033}
+.status.warn{background:var(--gold-bg);border-color:var(--gold);color:#5c3d00}
+.status.err{background:var(--coral-bg);border-color:var(--coral);color:#6e1f10}
+.guess-board{display:grid;gap:7px;justify-content:center}
+.guess-row{display:flex;gap:7px;justify-content:center}
+.tile{width:clamp(42px,10vw,54px);height:clamp(42px,10vw,54px);border-radius:11px;border:2px solid var(--edge);background:var(--paper);display:grid;place-items:center;font-size:clamp(20px,4.5vw,24px);font-weight:900;text-transform:uppercase;position:relative;user-select:none}
+.tile.fill{border-color:var(--ink);background:#fff}
+.tile.hit{background:var(--pine);border-color:var(--pine);color:#fff}
+.tile.near{background:var(--gold);border-color:#c18207;color:#1b1502}
+.tile.miss{background:var(--slate);border-color:var(--slate);color:#fff}
+.tile .mark{position:absolute;right:3px;bottom:1px;font-size:10px;line-height:1;font-weight:900}
+.kb{display:grid;gap:6px;justify-items:center}
+.kb-row{display:flex;gap:5px;justify-content:center;width:100%;max-width:560px}
+.key{flex:1;min-width:26px;max-width:48px;min-height:46px;border-radius:9px;background:var(--paper);border:1.5px solid var(--edge);box-shadow:0 2px 0 #162e3514;font-size:14px;font-weight:900;text-transform:uppercase;display:grid;place-items:center}
+.key.wide{flex:1.6;max-width:80px;font-size:12px}
+.key.hit{background:var(--pine);border-color:var(--pine);color:#fff}
+.key.near{background:var(--gold);border-color:#c18207;color:#1b1502}
+.key.miss{background:#c8cecb;border-color:#b2bab6;color:#3d4c49}
+.group-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.g-tile{min-height:64px;padding:8px 6px;border-radius:12px;background:var(--paper);border:1.5px solid var(--edge);box-shadow:0 2px 0 #162e3514;font-size:clamp(12px,2.4vw,15px);font-weight:900;text-transform:uppercase;display:grid;place-items:center;text-align:center;line-height:1.15;word-break:break-word}
+.g-tile.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.g-solved{display:grid;gap:8px}
+.g-band{border-radius:12px;padding:11px 14px;border:1.5px solid;display:grid;gap:3px;text-align:center}
+.g-band strong{font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.03em}
+.g-band span{font-size:13px;font-weight:700}
+.g-band.c0{background:var(--pine-bg);border-color:var(--pine);color:#064033}
+.g-band.c1{background:var(--gold-bg);border-color:var(--gold);color:#5c3d00}
+.g-band.c2{background:var(--blue-bg);border-color:var(--blue);color:#17327d}
+.g-band.c3{background:var(--purple-bg);border-color:var(--purple);color:#421985}
+.wheel-layout{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;align-items:start}
+.wheel-box{display:grid;gap:12px;justify-items:center}
+.wheel-entry{width:100%;min-height:50px;border-radius:12px;border:2px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.wheel-grid{position:relative;width:250px;height:250px}
+.w-btn{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--paper);border:2px solid var(--edge);box-shadow:0 3px 0 #162e351e;font-size:21px;font-weight:900;text-transform:uppercase;display:grid;place-items:center}
+.w-btn.centre{background:var(--gold);border-color:#b67b07;color:#1b1502;width:62px;height:62px;margin:-31px 0 0 -31px;font-size:24px}
+.found-list{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;padding:10px;border-radius:12px;background:var(--paper);border:1.5px solid var(--edge)}
+.found-chip{padding:4px 9px;border-radius:8px;background:var(--card);border:1.5px solid var(--edge);font-size:13px;font-weight:800;text-transform:uppercase}
+.found-chip.pangram{background:var(--gold-bg);border-color:var(--gold);color:#5c3d00}
+.meter{height:12px;border-radius:999px;background:var(--slate-bg);overflow:hidden;border:1px solid var(--edge)}
+.meter>i{display:block;height:100%;background:var(--pine);transition:width .2s}
+.chain-list{display:grid;gap:8px;justify-items:center}
+.chain-step{display:flex;align-items:center;gap:8px}
+.chain-word{display:flex;gap:6px}
+.c-box{width:46px;height:46px;border-radius:10px;border:2px solid var(--edge);background:var(--paper);display:grid;place-items:center;font-size:22px;font-weight:900;text-transform:uppercase}
+.c-box.diff{background:var(--pine-bg);border-color:var(--pine);color:#064033}
+.c-box.goal{background:var(--gold-bg);border-color:var(--gold);color:#5c3d00}
+.chain-form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chain-input{width:170px;min-height:46px;border-radius:12px;border:2px solid var(--ink);background:#fff;padding:0 12px;font-size:20px;font-weight:900;text-transform:uppercase;text-align:center;letter-spacing:.12em}
+.stats-line{font-size:13px;color:var(--soft);font-weight:700;display:flex;gap:14px;flex-wrap:wrap}
+.calm .meter>i,.calm .pill,.calm .btn{transition:none}
+.notice{font-size:13px;color:#5c3d00;background:var(--gold-bg);border:1.5px solid var(--gold);border-radius:10px;padding:7px 11px;font-weight:700}
+@media(max-width:720px){
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wheel-layout{grid-template-columns:1fr}
+  .group-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g-tile{min-height:54px}
+}
+@media(max-height:500px){
+  body{padding:6px 10px}
+  .panel{padding:10px 14px;gap:8px}
+  .tile{width:38px;height:38px;font-size:18px}
+  .key{min-height:36px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="brand">
+      <a class="pill" href="/" aria-label="Back to Made by Matt Play">← Play</a>
+      <div>
+        <h1>Word Vault</h1>
+        <p class="sub">Four calm, untimed word games · UK English</p>
+      </div>
+    </div>
+    <div class="controls">
+      <button type="button" class="pill" id="btn-sound" aria-pressed="false">Sound off</button>
+      <button type="button" class="pill" id="btn-calm" aria-pressed="false">Calm</button>
+    </div>
+  </header>
+
+  <p class="notice" id="storage-notice" hidden>Browser storage is blocked here. Progress lasts while this tab stays open.</p>
+
+  <nav class="tabs" role="tablist" aria-label="Choose a word game">
+    <button type="button" class="tab" role="tab" id="tab-guess" data-mode="guess" aria-selected="true"><strong>Letter Guess</strong><span>4, 5 or 6 letters</span></button>
+    <button type="button" class="tab" role="tab" id="tab-groups" data-mode="groups" aria-selected="false"><strong>Group of Four</strong><span>Sort 16 clues</span></button>
+    <button type="button" class="tab" role="tab" id="tab-wheel" data-mode="wheel" aria-selected="false"><strong>Nine-Letter Wheel</strong><span>Find sub-words</span></button>
+    <button type="button" class="tab" role="tab" id="tab-chain" data-mode="chain" aria-selected="false"><strong>Word Chain</strong><span>Change 1 letter</span></button>
+  </nav>
+
+  <!-- MODE 1: LETTER GUESS -->
+  <section class="panel" id="view-guess" role="tabpanel" aria-labelledby="tab-guess">
+    <div class="panel-head">
+      <h2>Letter Guess</h2>
+      <div class="row">
+        <button type="button" class="btn small" data-glen="4">4 letters</button>
+        <button type="button" class="btn small active" data-glen="5">5 letters</button>
+        <button type="button" class="btn small" data-glen="6">6 letters</button>
+        <button type="button" class="btn small" id="g-hint">Hint</button>
+        <button type="button" class="btn small primary" id="g-new">New word</button>
+      </div>
+    </div>
+    <p class="status" id="g-status" role="status" aria-live="polite">Type or tap a word to begin. Symbols: ✓ right spot, ↔ wrong spot, · not in word.</p>
+    <div class="guess-board" id="g-board" aria-label="Letter guess grid"></div>
+    <div class="kb" id="g-kb" aria-label="On-screen keyboard"></div>
+    <div class="stats-line" id="g-stats"></div>
+  </section>
+
+  <!-- MODE 2: GROUP OF FOUR -->
+  <section class="panel" id="view-groups" role="tabpanel" aria-labelledby="tab-groups" hidden>
+    <div class="panel-head">
+      <h2>Group of Four</h2>
+      <div class="row">
+        <button type="button" class="btn small" id="gr-shuffle">Shuffle</button>
+        <button type="button" class="btn small" id="gr-clear">Clear picks</button>
+        <button type="button" class="btn small" id="gr-hint">Hint</button>
+        <button type="button" class="btn small primary" id="gr-check" disabled>Check 4</button>
+        <button type="button" class="btn small" id="gr-new">New set</button>
+      </div>
+    </div>
+    <p class="status" id="gr-status" role="status" aria-live="polite">Pick four words that share a hidden link. No timer and unlimited tries.</p>
+    <div class="g-solved" id="gr-solved"></div>
+    <div class="group-grid" id="gr-grid"></div>
+    <div class="stats-line" id="gr-stats"></div>
+  </section>
+
+  <!-- MODE 3: NINE-LETTER WHEEL -->
+  <section class="panel" id="view-wheel" role="tabpanel" aria-labelledby="tab-wheel" hidden>
+    <div class="panel-head">
+      <h2>Nine-Letter Wheel</h2>
+      <div class="row">
+        <button type="button" class="btn small" id="w-shuffle">Shuffle</button>
+        <button type="button" class="btn small" id="w-reveal">Reveal 9-letter</button>
+        <button type="button" class="btn small primary" id="w-new">New wheel</button>
+      </div>
+    </div>
+    <p class="status" id="w-status" role="status" aria-live="polite">Every word must use the gold centre letter. Aim for 3+ letters or the 9-letter word.</p>
+    <div class="wheel-layout">
+      <div class="wheel-box">
+        <div class="wheel-entry" id="w-entry" aria-label="Current word"></div>
+        <div class="wheel-grid" id="w-grid" aria-label="Letter wheel"></div>
+        <div class="row">
+          <button type="button" class="btn small" id="w-del">Back</button>
+          <button type="button" class="btn small" id="w-clear">Clear</button>
+          <button type="button" class="btn primary" id="w-submit">Enter word</button>
+        </div>
+      </div>
+      <div style="display:grid;gap:10px">
+        <div class="stats-line"><span id="w-score">Score: 0</span><span id="w-count">Found: 0</span></div>
+        <div class="meter" aria-hidden="true"><i id="w-bar" style="width:0%"></i></div>
+        <div class="found-list" id="w-found" aria-label="Found words"></div>
+        <p class="sub" id="w-note">Each letter on the wheel can only be used once per word.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODE 4: WORD CHAIN -->
+  <section class="panel" id="view-chain" role="tabpanel" aria-labelledby="tab-chain" hidden>
+    <div class="panel-head">
+      <h2>Word Chain</h2>
+      <div class="row">
+        <button type="button" class="btn small" id="c-undo">Undo</button>
+        <button type="button" class="btn small" id="c-hint">Hint</button>
+        <button type="button" class="btn small primary" id="c-new">New ladder</button>
+      </div>
+    </div>
+    <p class="status" id="c-status" role="status" aria-live="polite">Change one letter at a time to climb from the top word to the gold goal word.</p>
+    <div class="chain-list" id="c-list"></div>
+    <form class="chain-form" id="c-form" autocomplete="off">
+      <input class="chain-input" id="c-input" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="5" aria-label="Next word in chain">
+      <button type="submit" class="btn primary">Add step</button>
+    </form>
+    <div class="stats-line" id="c-stats"></div>
+  </section>
+</main>
+
+<script>
+(()=>{
+'use strict';
+const KEY='mbm.wordvault.v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let durable=true;
+let state={sound:false,calm:window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,gWins:0,grWins:0,wBest:0,cWins:0};
+try{
+  const raw=localStorage.getItem(KEY);
+  if(raw){const p=JSON.parse(raw);if(p&&typeof p==='object')state=Object.assign(state,p);}
+}catch(_){durable=false;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(_){durable=false;$('storage-notice').hidden=false;}}
+if(!durable)$('storage-notice').hidden=false;
+
+// Gentle offline Web Audio synth (starts off, always silent in Calm mode)
+let actx=null;
+function tone(freq,dur=.07,type='sine',vol=.06){
+  if(!state.sound||state.calm)return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended')actx.resume();
+    const o=actx.createOscillator(),g=actx.createGain();
+    o.type=type;o.frequency.value=freq;
+    g.gain.setValueAtTime(vol,actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0008,actx.currentTime+dur);
+    o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+dur);
+  }catch(_){}
+}
+function chime(){tone(523,.09);setTimeout(()=>tone(659,.11),70);setTimeout(()=>tone(784,.18),150);}
+function syncTop(){
+  document.documentElement.classList.toggle('calm',!!state.calm);
+  $('btn-calm').setAttribute('aria-pressed',String(!!state.calm));
+  $('btn-calm').textContent=state.calm?'Calm on':'Calm';
+  $('btn-sound').setAttribute('aria-pressed',String(!!state.sound));
+  $('btn-sound').textContent=state.sound?'Sound on':'Sound off';
+}
+$('btn-calm').onclick=()=>{state.calm=!state.calm;if(state.calm)state.sound=false;syncTop();save();};
+$('btn-sound').onclick=()=>{if(state.calm)state.calm=false;state.sound=!state.sound;syncTop();save();if(state.sound)tone(440,.06);};
+syncTop();
+
+// Tabs
+let activeMode='guess';
+document.querySelectorAll('.tab').forEach(btn=>{
+  btn.onclick=()=>{
+    activeMode=btn.dataset.mode;
+    document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t===btn)));
+    ['guess','groups','wheel','chain'].forEach(m=>$('view-'+m).hidden=(m!==activeMode));
+    tone(380,.04,'triangle',.04);
+  };
+});
+
+// ================= MODE 1: LETTER GUESS =================
+const WORDS={
+  4:['ARCH','BARK','BEAM','BELL','BIRD','BOAT','BOOK','BRIM','CAKE','CALM','CAMP','CARD','CART','CHIP','CLAY','COAT','COIN','COOL','CORD','CRAB','CREW','CROW','DAWN','DECK','DEER','DESK','DISH','DOCK','DOME','DOOR','DROP','DRUM','DUCK','DUSK','DUST','EARN','ECHO','EDGE','FARM','FAST','FERN','FILE','FILM','FIRE','FISH','FLAG','FLAT','FOAM','FOLD','FORK','FROG','FUEL','GAME','GATE','GEAR','GIFT','GLOW','GOLD','GOAL','GOOD','GRID','GRIP','HALF','HALL','HAND','HARE','HART','HEAD','HEAT','HELM','HERB','HIGH','HILL','HOME','HOOK','HORN','IRON','ISLE','JUMP','KEEP','KEYS','KIND','KING','KITE','KNOT','LAKE','LAMP','LAND','LANE','LARK','LEAF','LIFT','LINE','LINK','LION','LIST','LOCK','LOFT','LOOK','LOOP','LUCK','MAIN','MARK','MAST','MEAL','MINT','MIST','MOON','MOSS','MOVE','NAIL','NEAR','NEST','NEWS','NEXT','NODE','NOTE','OARS','OPEN','OVEN','PACE','PACK','PAGE','PAIR','PARK','PATH','PEAK','PEAR','PINE','PLAN','PLAY','PLUG','PLUM','POND','PORT','POST','PUMP','QUIZ','RAIN','RAMP','READ','REED','REEF','RICE','RIDE','RING','ROAD','ROAM','ROCK','ROOF','ROOM','ROPE','ROSE','SAFE','SAIL','SALT','SAND','SAVE','SEAL','SEED','SHIP','SHOP','SHOW','SIDE','SIGN','SILK','SING','SITE','SKIN','SLIP','SLOW','SNOW','SOAP','SOIL','SONG','SORT','SOUP','STAR','STAY','STEP','STOP','SUIT','SWIM','TAIL','TALE','TANK','TASK','TEAM','TENT','TEST','TEXT','TIDE','TILE','TIME','TOAST','TOOL','TOWN','TREE','TREK','TRIM','TRUE','TUNE','TURN','UNIT','VALE','VAST','VIEW','VINE','WAIT','WALK','WALL','WARM','WAVE','WEST','WIND','WING','WIRE','WISH','WOOD','WOOL','WORD','WORK','YARD','YARN','ZONE'],
+  5:['ANGLE','APPLE','ARENA','BADGE','BAKER','BEACH','BENCH','BERRY','BLEND','BLOCK','BOARD','BOOST','BREAD','BRICK','BRUSH','BUILD','CABIN','CANAL','CARRY','CATCH','CHAIR','CHALK','CHART','CHESS','CHIEF','CHILL','CHORD','CLIMB','CLOCK','CLOUD','COACH','COAST','CRAFT','CRANE','CRISP','CROWN','CURVE','DANCE','DELTA','DRAFT','DRAIN','DREAM','DRIFT','DRIVE','EARTH','EIGHT','EMBER','EQUAL','EXACT','FABLE','FETCH','FIELD','FIRST','FLAME','FLASH','FLOAT','FLOCK','FLOOR','FOCUS','FORGE','FRAME','FRESH','FRONT','FROST','FRUIT','GAMES','GIANT','GLASS','GLIDE','GLOBE','GRACE','GRAIN','GRAND','GRAPE','GRASS','GREEN','GROUP','GUIDE','HABIT','HAVEN','HEART','HEAVY','HELLO','HONEY','HOUSE','HUMOR','IMAGE','INDEX','INPUT','JELLY','JOINT','JUDGE','JUICE','KNIFE','KNOCK','LABEL','LASER','LATCH','LAUGH','LAYER','LEARN','LEMON','LEVEL','LIGHT','LINEN','LOGIC','LUNCH','MAGIC','MAKER','MAPLE','MARCH','MATCH','METAL','METER','MICRO','MINER','MINTY','MODEL','MONEY','MONTH','MOTOR','MOUNT','MUSIC','NERVE','NIGHT','NORTH','NOTES','NOVEL','NURSE','OCEAN','OFFER','ORBIT','ORDER','OTTER','OUTER','PAINT','PANEL','PAPER','PATCH','PAUSE','PEACH','PEARL','PEDAL','PHASE','PHONE','PHOTO','PIANO','PIECE','PILOT','PITCH','PIVOT','PLACE','PLANE','PLANT','PLATE','POINT','PORCH','POWER','PRESS','PRICE','PRIDE','PRIME','PRINT','PRIZE','PROOF','PULSE','QUIET','QUILT','RADIO','RALLY','RANGE','RATIO','REACH','READY','RELAY','RHYME','RIDER','RIDGE','RIVER','ROBOT','ROUND','ROUTE','ROYAL','SCALE','SCARF','SCENE','SCOOP','SCORE','SCOUT','SCRAP','SENSE','SERVE','SHADE','SHAPE','SHARE','SHARK','SHARP','SHEET','SHELF','SHELL','SHIFT','SHINE','SHIRT','SHORE','SHORT','SHOUT','SIGHT','SKILL','SLICE','SLIDE','SLOPE','SMART','SMILE','SMOKE','SNACK','SOLAR','SOLID','SOLVE','SOUND','SOUTH','SPACE','SPARE','SPARK','SPEAK','SPEED','SPELL','SPICE','SPINE','SPLIT','SPOON','SPORT','SPRAY','STACK','STAFF','STAGE','STAMP','STAND','START','STATE','STEAM','STEEL','STEEP','STEPS','STICK','STONE','STORE','STORM','STORY','STRAP','STRIP','STUDY','STYLE','SUGAR','SUNNY','SWIFT','SWING','TABLE','TASTE','TEACH','TEMPO','THEME','THINK','THROW','THUMB','TIGER','TIMER','TITLE','TOAST','TOKEN','TOWER','TRACE','TRACK','TRADE','TRAIL','TRAIN','TREAT','TREND','TRICK','TROOP','TRUCK','TRUST','TRUTH','TUNED','TWIST','UNITY','UPPER','URBAN','VALID','VALUE','VAULT','VENUE','VERSE','VIDEO','VIGOR','VISIT','VOICE','WAGON','WATCH','WATER','WHEEL','WHISK','WHITE','WHOLE','WORLD','WORTH','WRITE','YOUTH'],
+  6:['ANCHOR','ARCADE','BAKERY','BANNER','BARREL','BASKET','BEACON','BRIDGE','BRIGHT','BRANCH','BRONZE','BUCKET','BUTTON','CAMERA','CANDLE','CARBON','CARPET','CASTLE','CENTRE','CHANCE','CHANGE','CHARGE','CIRCLE','CLAUSE','COLOUR','COMEDY','COPPER','CORNER','COURSE','COVERS','CRADLE','CREATE','CRISIS','CRUNCH','CUSTOM','DESIGN','DETAIL','DEVICE','DINNER','DOCTOR','DRAGON','DRAWER','DRIVER','ENERGY','ENGINE','ESCAPE','FABRIC','FACTOR','FAMILY','FARMER','FINGER','FINISH','FLIGHT','FLOWER','FOLDER','FOREST','FORMAT','FOSSIL','FOUNTAIN','FRIEND','FUTURE','GALAXY','GARAGE','GARDEN','GATHER','GENTLE','GINGER','GLOVES','GOLDEN','GRAVEL','GROWTH','GUITAR','HANDLE','HARBOUR','HEALTH','HELMET','HOLDER','HONEST','ISLAND','JACKET','JIGSAW','JUNGLE','KEEPER','KETTLE','KITTEN','LADDER','LAUNCH','LAYOUT','LEADER','LEGEND','LEMONS','LESSON','LETTER','LIGHTS','LISTEN','LOCKER','MAGNET','MARKET','MASTER','MATTER','MEADOW','MEMORY','METHOD','MIDDLE','MINUTE','MIRROR','MOBILE','MODERN','MONKEY','MOTION','NATURE','NEEDLE','NUMBER','OBJECT','OFFICE','ORANGE','ORCHID','OUTPUT','OXYGEN','PADDLE','PALACE','PARCEL','PARENT','PEBBLE','PENCIL','PEPPER','PERSON','PICNIC','PLANET','PLAYER','POCKET','POETRY','POLISH','PORTAL','POSTER','POWDER','PREFIX','PROFIT','PUZZLE','QUARTZ','RABBIT','RADIUS','RECORD','REPAIR','REPORT','RESCUE','RESULT','RETURN','RHYTHM','RIBBON','RIDDLE','ROCKET','ROLLER','RUNNER','SAFETY','SAILOR','SAMPLE','SCHOOL','SCREEN','SCRIPT','SCROLL','SEARCH','SEASON','SECOND','SECRET','SENSOR','SHADOW','SHIELD','SIGNAL','SILVER','SIMPLE','SISTER','SKETCH','SLEEVE','SLIDER','SOCCER','SOCKET','SOURCE','SPIRAL','SPLASH','SPONGE','SPRING','SQUARE','STABLE','STAIRS','STANCE','STATIC','STITCH','STREAM','STREET','STRING','STRIPE','STRONG','STUDIO','SUMMER','SUMMIT','SUNSET','SUPPLY','SWITCH','SYMBOL','SYSTEM','TABLET','TARGET','TEAPOT','TENNIS','THREAD','TICKET','TIMBER','TOGGLE','TOMATO','TRAVEL','TROPHY','TUNNEL','TURTLE','VALLEY','VECTOR','VELVET','VESSEL','VOLUME','WALKER','WALNUT','WINDOW','WINTER','WONDER','WOODEN','WRITER']
+};
+WORDS[4]=WORDS[4].filter(w=>w.length===4);
+WORDS[5]=WORDS[5].filter(w=>w.length===5);
+WORDS[6]=WORDS[6].filter(w=>w.length===6);
+let gLen=5,gTarget='',gRows=[],gCur='',gOver=false,gHints=0;
+function gPick(){
+  const pool=WORDS[gLen];
+  gTarget=pool[Math.floor(Math.random()*pool.length)];
+  gRows=[];gCur='';gOver=false;gHints=0;
+  $('g-status').className='status';
+  $('g-status').textContent=`Guess the ${gLen}-letter word in 6 tries. ✓ right spot, ↔ wrong spot, · not in word.`;
+  gRender();
+}
+function gEval(guess,target){
+  const res=Array(target.length).fill('miss'),left={};
+  for(let i=0;i<target.length;i++){
+    if(guess[i]===target[i])res[i]='hit';
+    else left[target[i]]=(left[target[i]]||0)+1;
+  }
+  for(let i=0;i<target.length;i++){
+    if(res[i]==='miss'&&left[guess[i]]>0){res[i]='near';left[guess[i]]--;}
+  }
+  return res;
+}
+function gRender(){
+  const b=$('g-board');b.innerHTML='';
+  const keyState={};
+  const rank={miss:1,near:2,hit:3};
+  for(let r=0;r<6;r++){
+    const row=document.createElement('div');row.className='guess-row';
+    const done=r<gRows.length,active=r===gRows.length&&!gOver;
+    const word=done?gRows[r].w:(active?gCur:'');
+    for(let c=0;c<gLen;c++){
+      const tile=document.createElement('div');
+      const ch=word[c]||'';
+      tile.className='tile'+(done?' '+gRows[r].e[c]:(ch?' fill':''));
+      tile.textContent=ch;
+      if(done){
+        const mk=document.createElement('span');mk.className='mark';
+        const st=gRows[r].e[c];mk.textContent=st==='hit'?'✓':st==='near'?'↔':'·';
+        tile.appendChild(mk);
+        if(!keyState[ch]||rank[st]>rank[keyState[ch]])keyState[ch]=st;
+      }
+      row.appendChild(tile);
+    }
+    b.appendChild(row);
+  }
+  const kb=$('g-kb');kb.innerHTML='';
+  [['Q','W','E','R','T','Y','U','I','O','P'],['A','S','D','F','G','H','J','K','L'],['ENTER','Z','X','C','V','B','N','M','⌫']].forEach(keys=>{
+    const rr=document.createElement('div');rr.className='kb-row';
+    keys.forEach(k=>{
+      const btn=document.createElement('button');btn.type='button';
+      btn.className='key'+(k.length>1?' wide':'')+(keyState[k]?' '+keyState[k]:'');
+      btn.textContent=k==='ENTER'?'Go':k;
+      btn.onclick=()=>gKey(k);
+      rr.appendChild(btn);
+    });
+    kb.appendChild(rr);
+  });
+  $('g-stats').textContent=`Solved: ${state.gWins} · Hints used this round: ${gHints}`;
+}
+function gKey(k){
+  if(gOver)return;
+  if(k==='⌫'||k==='BACKSPACE'){if(gCur.length){gCur=gCur.slice(0,-1);tone(240,.03,'triangle',.03);gRender();}return;}
+  if(k==='ENTER'){
+    if(gCur.length!==gLen){$('g-status').className='status warn';$('g-status').textContent=`Enter ${gLen} letters first.`;return;}
+    const ev=gEval(gCur,gTarget);
+    gRows.push({w:gCur,e:ev});
+    if(gCur===gTarget){
+      gOver=true;state.gWins++;save();chime();
+      $('g-status').className='status ok';
+      $('g-status').textContent=`Got it! ${gTarget} in ${gRows.length} ${gRows.length===1?'try':'tries'}.`;
+    }else if(gRows.length>=6){
+      gOver=true;tone(190,.16,'triangle',.05);
+      $('g-status').className='status err';
+      $('g-status').textContent=`The word was ${gTarget}. Tap New word for another go.`;
+    }else{
+      tone(420,.05,'sine',.04);
+      $('g-status').className='status';
+      $('g-status').textContent=`Try ${gRows.length}/6 checked. ${6-gRows.length} left.`;
+    }
+    gCur='';gRender();return;
+  }
+  if(/^[A-Z]$/.test(k)&&gCur.length<gLen){gCur+=k;tone(320,.03,'triangle',.03);gRender();}
+}
+document.querySelectorAll('[data-glen]').forEach(btn=>btn.onclick=()=>{
+  gLen=Number(btn.dataset.glen);
+  document.querySelectorAll('[data-glen]').forEach(b=>b.classList.toggle('active',b===btn));
+  gPick();
+});
+$('g-new').onclick=gPick;
+$('g-hint').onclick=()=>{
+  if(gOver)return;
+  gHints++;
+  const pos=(gHints-1)%gLen;
+  $('g-status').className='status warn';
+  $('g-status').textContent=`Hint: letter ${pos+1} is ${gTarget[pos]}.`;
+  tone(500,.06);gRender();
+};
+document.addEventListener('keydown',e=>{
+  if(activeMode!=='guess'||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toUpperCase();
+  if(k==='ENTER'||k==='BACKSPACE'||/^[A-Z]$/.test(k)){e.preventDefault();gKey(k);}
+});
+gPick();
+
+// ================= MODE 2: GROUP OF FOUR =================
+const GROUP_SETS=[
+  [['UK COASTAL TOWNS',['WHITBY','SCARBOROUGH','CROMER','FALMOUTH']],['PARTS OF A BIKE',['PEDAL','SPOKE','CHAIN','SADDLE']],['SHADES OF GREEN',['OLIVE','MINT','SAGE','MOSS']],['WORDS BEFORE “WORK”',['TEAM','HOME','NET','ART']]],
+  [['THINGS IN A TOOLBOX',['WRENCH','CHISEL','PLIERS','LEVEL']],['MUSIC GENRES',['GRIME','FOLK','SOUL','JAZZ']],['KITCHEN HERBS',['BASIL','THYME','DILL','SAGE']],['WEATHER WORDS',['SLEET','DRIZZLE','GALE','FROST']]],
+  [['BRITISH COINS',['PENNY','POUND','FIFTY','TWENTY']],['OLYMPIC SPORTS',['ROWING','JUDO','DIVING','FENCING']],['COMPUTER PARTS',['MOUSE','RAM','SSD','FAN']],['WORDS AFTER “SEA”',['SHELL','GULL','WEED','PORT']]],
+  [['FRUIT SEEDS & PIPS',['STONE','PIP','CORE','POD']],['FILM ROLES',['EDITOR','GAFFER','FOLEY','EXTRA']],['BOARD GAMES',['CHESS','RISK','CLUEDO','REVERSI']],['SHAPES',['PRISM','CONE','TORUS','CUBE']]],
+  [['STREETWEAR ITEMS',['HOODIE','BEANIE','CARGO','PARKA']],['PLANETS',['VENUS','MARS','SATURN','NEPTUNE']],['BREAD TYPES',['BAGEL','NAAN','FOCACCIA','PITTA']],['RIVER WORDS',['DELTA','WEIR','BANK','ESTUARY']]],
+  [['CARD SUITS',['HEARTS','SPADES','CLUBS','DIAMONDS']],['ART MEDIUMS',['PASTEL','INK','CHALK','GOUACHE']],['RUNNING TERMS',['PACE','LAP','STRIDE','SPRINT']],['UNITS OF TIME',['EPOCH','FORTNIGHT','DECADE','MINUTE']]],
+  [['SOUP INGREDIENTS',['STOCK','LEEKS','LENTIL','BARLEY']],['SPACE OBJECTS',['COMET','QUASAR','NEBULA','MOON']],['GUITAR PARTS',['FRET','BRIDGE','PICKUP','NECK']],['WORDS BEFORE “LIGHT”',['DAY','MOON','SPOT','FLOOD']]],
+  [['WILDFLOWERS',['POPPY','DAISY','CLOVER','THISTLE']],['TYPES OF ANGLE',['ACUTE','OBTUSE','RIGHT','REFLEX']],['BAKING ACTIONS',['FOLD','WHISK','KNEAD','CREAM']],['UK REGIONS',['CUMBRIA','KENT','DEVON','YORKSHIRE']]],
+  [['ROCK TYPES',['BASALT','SHALE','MARBLE','GRANITE']],['BALL SPORTS',['RUGBY','SQUASH','POLO','HOCKEY']],['BOOK PARTS',['SPINE','INDEX','BLURB','CHAPTER']],['COLOUR NAMES',['OCHRE','TEAL','UMBER','INDIGO']]],
+  [['DOG BREEDS',['BEAGLE','COLLIE','WHIPPET','BOXER']],['METAL ALLOYS',['BRASS','STEEL','BRONZE','PEWTER']],['CAFE DRINKS',['LATTE','MOCHA','CHAI','ESPRESSO']],['SOUND WORDS',['ECHO','CHIME','HUM','BUZZ']]],
+  [['TREE SPECIES',['BEECH','ALDER','ROWAN','BIRCH']],['CAMERA SETTINGS',['ISO','SHUTTER','FOCUS','LENS']],['CLOTHING FASTENERS',['ZIP','BUCKLE','STUD','LACE']],['MATTER STATES',['SOLID','LIQUID','GAS','PLASMA']]],
+  [['HARBOUR ITEMS',['BUOY','PIER','MOORING','SLIPWAY']],['CHESS PIECES',['KNIGHT','ROOK','BISHOP','PAWN']],['CITRUS FRUITS',['LIME','POMELO','YUZU','ORANGE']],['WORDS AFTER “BACK”',['PACK','YARD','BONE','STAGE']]]
+];
+let grIdx=-1,grSolved=[],grPool=[],grSel=[],grTries=0;
+function grShuffleArr(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function grStart(){
+  grIdx=(grIdx+1)%GROUP_SETS.length;
+  const set=GROUP_SETS[grIdx];
+  grSolved=[];grSel=[];grTries=0;
+  grPool=grShuffleArr(set.flatMap(([cat,words],ci)=>words.map(w=>({w,ci,cat}))));
+  $('gr-status').className='status';
+  $('gr-status').textContent='Pick four words that share a hidden link. No timer and unlimited tries.';
+  grRender();
+}
+function grRender(){
+  const sv=$('gr-solved');sv.innerHTML='';
+  grSolved.forEach(s=>{
+    const d=document.createElement('div');d.className='g-band c'+s.ci;
+    const ico=['●','◆','▲','■'][s.ci];
+    d.innerHTML=`<strong>${ico} ${esc(s.cat)}</strong><span>${esc(s.words.join(' · '))}</span>`;
+    sv.appendChild(d);
+  });
+  const gg=$('gr-grid');gg.innerHTML='';
+  grPool.forEach(item=>{
+    const btn=document.createElement('button');btn.type='button';
+    btn.className='g-tile'+(grSel.includes(item.w)?' sel':'');
+    btn.textContent=item.w;
+    btn.setAttribute('aria-pressed',String(grSel.includes(item.w)));
+    btn.onclick=()=>{
+      if(grSel.includes(item.w))grSel=grSel.filter(x=>x!==item.w);
+      else if(grSel.length<4)grSel.push(item.w);
+      tone(340,.03,'triangle',.03);
+      grRender();
+    };
+    gg.appendChild(btn);
+  });
+  $('gr-check').disabled=grSel.length!==4;
+  $('gr-stats').textContent=`Solved sets: ${state.grWins} · Groups found: ${grSolved.length}/4 · Checks: ${grTries}`;
+}
+$('gr-shuffle').onclick=()=>{grPool=grShuffleArr(grPool);grRender();tone(300,.03,'triangle',.03);};
+$('gr-clear').onclick=()=>{grSel=[];grRender();};
+$('gr-hint').onclick=()=>{
+  const left=GROUP_SETS[grIdx].map(([cat,words],ci)=>({cat,words,ci})).filter(x=>!grSolved.some(s=>s.ci===x.ci));
+  if(!left.length)return;
+  $('gr-status').className='status warn';
+  $('gr-status').textContent=`Hint: look for "${left[0].cat}".`;
+  tone(500,.05);
+};
+$('gr-check').onclick=()=>{
+  if(grSel.length!==4)return;
+  grTries++;
+  const items=grPool.filter(x=>grSel.includes(x.w));
+  const counts={};items.forEach(x=>counts[x.ci]=(counts[x.ci]||0)+1);
+  const top=Math.max(...Object.values(counts));
+  if(top===4){
+    const ci=items[0].ci,cat=items[0].cat;
+    grSolved.push({ci,cat,words:items.map(x=>x.w)});
+    grPool=grPool.filter(x=>x.ci!==ci);
+    grSel=[];
+    if(grSolved.length===4){
+      state.grWins++;save();chime();
+      $('gr-status').className='status ok';
+      $('gr-status').textContent=`All four groups solved in ${grTries} checks! Tap New set for more.`;
+    }else{
+      tone(580,.09);
+      $('gr-status').className='status ok';
+      $('gr-status').textContent=`Matched: ${cat}!`;
+    }
+  }else if(top===3){
+    tone(270,.08,'triangle',.05);
+    $('gr-status').className='status warn';
+    $('gr-status').textContent='So close — 3 of those 4 belong together!';
+  }else{
+    tone(200,.1,'triangle',.05);
+    $('gr-status').className='status err';
+    $('gr-status').textContent='Not a matching group yet. Try swapping two cards.';
+  }
+  grRender();
+};
+$('gr-new').onclick=grStart;
+grStart();
+
+// ================= MODE 3: NINE-LETTER WHEEL =================
+const MINI_DICT='ACE ACT ADD AGE AID AIM AIR ALE ALL AND ANT ANY APE ARC ARE ARM ART ASH ASK ATE BAD BAG BAN BAR BAT BAY BED BEE BET BID BIG BIN BIT BOW BOX BOY BUD BUG BUS BUT BUY CAB CAN CAP CAR CAT COB COD COG COP COT COW CRY CUB CUP CUT DAB DAD DAM DAY DEN DEW DIG DIM DIN DIP DOG DOT DRY DUB DUG EAR EAT EEL EGG ELM END ERA EVE EYE FAN FAR FAT FED FEW FIG FIN FIT FIX FLY FOG FOR FOX FRY FUN FUR GAP GAS GET GIN GOT GUM GUN GUT GUY GYM HAD HAM HAS HAT HAY HEM HEN HER HID HIM HIP HIT HOG HOP HOT HOW HUB HUG HUT ICE ILL INK INN ION ITS JAB JAM JAR JAW JET JIG JOB JOG JOT JOY JUG KEY KID KIN KIT LAB LAD LAG LAP LAW LAY LED LEG LET LID LIP LIT LOG LOT LOW MAD MAN MAP MAR MAT MAY MEN MET MID MIX MOB MOD MOP MOW MUD MUG NAP NET NEW NIB NIP NOD NOR NOT NOW NUN NUT OAK OAR OAT ODD OFF OIL OLD ONE OPT ORB ORE OUR OUT OWE OWL OWN PAD PAL PAN PAR PAT PAW PAY PEA PEG PEN PEP PER PET PIE PIG PIN PIT POD POP POT PRO PRY PUB PUG PUN PUP PUT RAG RAM RAN RAP RAT RAW RAY RED RIB RID RIG RIM RIP ROB ROD ROE ROT ROW RUB RUG RUM RUN RUTS RYE SAD SAG SAP SAT SAW SAY SEA SEE SET SEW SHE SHY SIN SIP SIR SIT SIX SKI SKY SLY SOB SOD SON SOW SOY SPA SPY SUB SUM SUN TAB TAG TAN TAP TAR TAX TEA TEN THE TIE TIN TIP TOE TON TOO TOP TOW TOY TRY TUB TUG TWO URN USE VAN VAT VET VOW WAD WAG WAR WAS WAX WAY WEB WED WET WHO WHY WIG WIN WIT WOK WON WOO YAK YAM YEN YES YET YOU ZIP ZOO ABLE ACHE ACID ACRE AIDE ARCH AREA ARID ARMY AUNT AUTO BACK BAIL BAKE BALL BAND BANE BANK BARE BARK BARN BASE BATH BEAD BEAK BEAM BEAN BEAR BEAT BEDS BELL BELT BEND BENT BEST BIKE BILL BIND BIRD BITE BLOW BLUE BOAT BODY BOIL BOLD BOLT BONE BOOK BOOM BOOT BORE BORN BOTH BOWL BRIM BULB BULK BUMP BUNK BURN BURY BUSH BUST BUSY CAFE CAGE CAKE CALF CALL CALM CAME CAMP CANE CAPE CARD CARE CART CASE CASH CAST CAVE CELL CENT CHAT CHEF CHIN CHIP CHOP CITY CLAD CLAM CLAP CLAY CLIP CLOT CLUB CLUE COAL COAT CODE COIL COIN COLD COLE COLT COMB COME CONE COOK COOL COPE COPY CORD CORE CORK CORN COST COVE CRAB CREW CROP CROW CUBE CULT CURB CURE CURL CUTE DAME DAMP DARE DARK DARN DART DASH DATA DATE DAWN DAYS DEAD DEAF DEAL DEAN DEAR DEBT DECK DEED DEEP DEER DEMO DENT DESK DIAL DICE DIET DIME DINE DIRE DIRT DISC DISH DISK DIVE DOCK DOES DOLL DOME DONE DOOR DOSE DOTE DOWN DRAG DRAW DRIP DROP DRUM DUAL DUCK DUET DULL DUMB DUMP DUNE DUNG DUSK DUST DUTY EACH EARL EARN EASE EAST EASY ECHO EDGE EDIT ELSE EMIT EPIC EVEN EVER EVIL EXAM EXIT FACE FACT FADE FAIL FAIR FAKE FALL FAME FARE FARM FAST FATE FEAR FEAT FEED FEEL FELL FELT FEND FERN FILE FILL FILM FIND FINE FIRE FIRM FISH FIST FIVE FLAG FLAP FLAT FLAW FLEA FLED FLEW FLEX FLIP FLOW FLUX FOAM FOIL FOLD FOLK FOND FONT FOOD FOOL FOOT FORD FORE FORK FORM FORT FOUL FOUR FOWL FRAY FREE FROG FROM FUEL FULL FUME FUND FUSE GAIN GALE GAME GANG GASP GATE GAVE GAZE GEAR GENE GIFT GILL GILT GIRL GIVE GLAD GLEN GLOW GLUE GOAL GOAT GOES GOLD GOLF GONE GOOD GORE GOWN GRAB GRAY GREW GREY GRID GRIM GRIN GRIP GRIT GROW GULF GULL GULP GUS HAIL HAIR HALE HALF HALL HALT HAND HANG HARE HARM HARP HART HATE HAVE HAWK HAZE HEAD HEAL HEAP HEAR HEAT HEED HEEL HELD HELM HELP HERB HERD HERE HERO HIDE HIGH HIKE HILL HILT HIND HINT HIRE HOLD HOLE HOLY HOME HONE HOOD HOOF HOOK HOOP HOPE HORN HOSE HOST HOUR HUGE HULL HUNG HUNT HURT HUSH HYMN ICED ICON IDEA IDLE IDOL INCH INTO IRON ISLE ITEM JADE JAIL JEST JIVE JOIN JOKE JOLT JUMP JUNE JUNK JURY JUST KEEL KEEN KEEP KEPT KICK KILL KILN KIND KING KISS KITE KNEE KNEW KNIT KNOB KNOT KNOW LACE LACK LACY LADY LAID LAKE LAMB LAME LAMP LAND LANE LARK LASH LAST LATE LAWN LEAD LEAF LEAK LEAN LEAP LEFT LEND LENS LENT LESS LIAR LICK LIED LIFE LIFT LIKE LIME LIMP LINE LINK LINT LION LIST LIVE LOAD LOAF LOAN LOBE LOCK LOFT LOGO LONE LONG LOOK LOOM LOOP LORD LORE LOSE LOSS LOST LOTS LOUD LOVE LUCK LUMP LUNG LURE LURK LUSH LYRE MACE MADE MAIL MAIN MAKE MALE MALL MALT MANE MANY MARE MARK MARS MASH MASK MASS MAST MATE MATH MAZE MEAD MEAL MEAN MEAT MEEK MEET MELD MELT MEMO MEND MENU MERE MESH MESS MICE MILD MILE MILK MILL MIME MIND MINE MINT MIRE MISS MIST MITE MOAT MOCK MODE MOLD MOLE MOLT MONK MOOD MOON MOOR MORE MOSS MOST MOTH MOVE MUCH MUCK MULE MULL MURAL MUSE MUST MUTE MYTH NAIL NAME NAPE NAVY NEAR NEAT NECK NEED NEST NEWS NEXT NICE NICK NINE NODE NONE NOON NOPE NORM NOSE NOTE NOUN NUDE OATH OBEY ODDS OGRE OILS OKAY OMEN ONCE ONLY ONTO OOZE OPAL OPEN ORAL ORCA ORES OVENS OVER OWED OWNS PACE PACK PACT PAGE PAID PAIL PAIN PAIR PALE PALM PANE PANG PARE PARK PART PASS PAST PATH PAVE PAWN PEAK PEAL PEAR PEAS PEAT PECK PEEK PEEL PEEP PEER PELT PEND PERK PEST PICK PIER PIKE PILE PILL PINE PING PINK PINT PIPE PITH PLAN PLAY PLEA PLOD PLOT PLOW PLOY PLUG PLUM PLUS POCK POEM POET POKE POLE POLL POLO POND PONY POOL POOP POOR POPE PORE PORK PORT POSE POST POUR POUT PRAY PREP PREY PROD PROP PROW PUFF PULL PULP PUMP PUNK PURE PURL PURR PUSH PUTT QUAD QUIT QUIZ RACE RACK RAFT RAGE RAID RAIL RAIN RAKE RAMP RANG RANK RANT RARE RASH RASP RATE RAVE RAYS READ REAL REAM REAP REAR REDO REED REEF REEL REIN RELY REND RENT REST RICE RICH RIDE RIFT RILL RIND RING RINK RIOT RIPE RISE RISK RITE ROAD ROAM ROAR ROBE ROCK RODE ROLE ROLL ROMP ROOF ROOK ROOM ROOT ROPE ROSE ROSY ROTE ROUT ROVE RUDE RUIN RULE RUMP RUNG RUNT RUSE RUSH RUST SACK SAFE SAGE SAID SAIL SAKE SALE SALT SAME SAND SANE SANG SANK SASH SAVE SCAB SCAN SCAR SEAL SEAM SEAR SEAT SECT SEED SEEK SEEM SEEN SEEP SELF SELL SEMI SEND SENT SERF SETS SHED SHIM SHIN SHIP SHOD SHOE SHOP SHOT SHOW SHUT SICK SIDE SIFT SIGH SIGN SILK SILL SILO SILT SINE SING SINK SIRE SITE SIZE SKID SKIM SKIN SKIP SLAB SLAG SLAM SLAP SLAT SLAW SLAY SLED SLEW SLID SLIM SLIP SLIT SLOB SLOP SLOT SLOW SLUG SLUM SLUR SMUG SNAG SNAP SNIP SNOB SNOW SNUB SNUG SOAK SOAP SOAR SOCK SODA SOFA SOFT SOIL SOLD SOLE SOLO SOME SONG SOON SOOT SORE SORT SOUL SOUP SOUR SOWS SPAN SPAR SPAT SPEC SPED SPIN SPIT SPOT SPUR STAB STAG STAR STAY STEM STEP STEW STIR STOP STOW STUB STUD STUN SUCH SUIT SULK SUNG SUNK SURE SURF SWAB SWAM SWAN SWAP SWAT SWAY SWIM SWOP TACK TACT TAIL TAKE TALE TALK TALL TAME TANG TANK TAPE TAPS TARE TARN TARP TART TASK TAUT TAXI TEAK TEAL TEAM TEAR TECH TEEM TEEN TELL TEMP TEND TENT TERM TEST TEXT THAN THAT THAW THEM THEN THEY THIN THIS THUD TICK TIDE TIDY TIED TIER TILE TILL TILT TIME TINE TINY TIRE TOAD TOIL TOLD TOLL TOMB TONE TOOL TOOT TORN TOSS TOUR TOWN TRAM TRAP TRAY TREE TREK TRIM TRIO TRIP TROT TRUE TUBE TUCK TUFT TUNE TURF TURN TWIG TWIN TYPE TYRE UGLY UNDO UNIT UPON URGE USED USER VAIN VALE VANE VARY VASE VAST VEAL VEER VEIL VEIN VEND VENT VERB VERY VEST VETO VIAL VICE VIEW VILE VINE VISA VOID VOLT VOTE WADE WAGE WAIF WAIL WAIT WAKE WALK WALL WAND WANE WANT WARD WARE WARM WARN WARP WART WARY WASH WASP WAVE WAVY WAXS WEAK WEAL WEAN WEAR WEED WEEK WEEP WEFT WEIR WELD WELL WELT WENT WEPT WERE WEST WHALE WHARF WHAT WHEAT WHEEL WHET WHEY WHIM WHIP WHIR WHIT WHIZ WHOM WIDE WIFE WILD WILE WILL WILT WILY WIND WINE WING WINK WIPE WIRE WIRY WISE WISH WISP WITH WOKE WOLF WOMB WOOD WOOF WOOL WORD WORE WORK WORM WORN WOVE WRAP WREN WRIT YAK YANK YARD YARN YAWL YAWN YEAR YELL YOGA YOKE YORE YOUR YOWL YULE ZERO ZEST ZINC ZONE ZOOM'.split(/\s+/);
+const DICT_SET=new Set(MINI_DICT);
+WORDS[4].concat(WORDS[5],WORDS[6]).forEach(w=>DICT_SET.add(w));
+const WHEELS=[
+  {word:'CHALLENGE',centre:'L'},
+  {word:'CREATIONS',centre:'A'},
+  {word:'WORKBENCH',centre:'E'},
+  {word:'SUNFLOWER',centre:'L'},
+  {word:'ADVENTURE',centre:'R'},
+  {word:'HEARTBEAT',centre:'T'},
+  {word:'BLACKBIRD',centre:'I'},
+  {word:'MOONLIGHT',centre:'G'},
+  {word:'TRAVELLER',centre:'E'},
+  {word:'CHOCOLATE',centre:'C'},
+  {word:'STOPWATCH',centre:'T'},
+  {word:'BLUEPRINT',centre:'R'}
+];
+let wIdx=-1,wOuter=[],wCentre='',wWord='',wPicked=[],wFound=new Set(),wValid=[];
+function canBuild(word,letters){
+  const pool={};for(const ch of letters)pool[ch]=(pool[ch]||0)+1;
+  for(const ch of word){if(!pool[ch])return false;pool[ch]--;}
+  return true;
+}
+function wStart(){
+  wIdx=(wIdx+1)%WHEELS.length;
+  const spec=WHEELS[wIdx];
+  const chars=spec.word.split('');
+  const ci=chars.indexOf(spec.centre);
+  wCentre=chars.splice(ci,1)[0];
+  wOuter=grShuffleArr(chars);
+  wFound=new Set();wPicked=[];wWord=spec.word;
+  const all=[wCentre,...wOuter].join('');
+  DICT_SET.add(spec.word);
+  wValid=[...DICT_SET].filter(w=>w.length>=3&&w.includes(wCentre)&&canBuild(w,all));
+  $('w-status').className='status';
+  $('w-status').textContent=`Use the gold ${wCentre} in every word. ${wValid.length} words hidden in this wheel!`;
+  wRender();
+}
+function wRender(){
+  $('w-entry').textContent=wPicked.map(i=>i===-1?wCentre:wOuter[i]).join('');
+  const wg=$('w-grid');wg.innerHTML='';
+  const cb=document.createElement('button');cb.type='button';
+  cb.className='w-btn centre';cb.style.left='125px';cb.style.top='125px';cb.textContent=wCentre;
+  cb.disabled=wPicked.includes(-1);
+  cb.onclick=()=>{wPicked.push(-1);tone(480,.03,'triangle',.03);wRender();};
+  wg.appendChild(cb);
+  wOuter.forEach((ch,i)=>{
+    const ang=(i/wOuter.length)*Math.PI*2 - Math.PI/2;
+    const x=125+Math.cos(ang)*88,y=125+Math.sin(ang)*88;
+    const b=document.createElement('button');b.type='button';b.className='w-btn';
+    b.style.left=x+'px';b.style.top=y+'px';b.textContent=ch;
+    b.disabled=wPicked.includes(i);
+    b.onclick=()=>{wPicked.push(i);tone(360+i*18,.03,'triangle',.03);wRender();};
+    wg.appendChild(b);
+  });
+  const score=[...wFound].reduce((a,w)=>a+(w.length===9?15:w.length),0);
+  if(score>state.wBest){state.wBest=score;save();}
+  $('w-score').textContent=`Score: ${score} (best ${state.wBest})`;
+  $('w-count').textContent=`Found: ${wFound.size} / ${wValid.length}`;
+  $('w-bar').style.width=Math.min(100,Math.round((wFound.size/Math.max(1,wValid.length))*100))+'%';
+  const fl=$('w-found');fl.innerHTML='';
+  [...wFound].sort((a,b)=>b.length-a.length||a.localeCompare(b)).forEach(w=>{
+    const s=document.createElement('span');s.className='found-chip'+(w.length===9?' pangram':'');
+    s.textContent=w;fl.appendChild(s);
+  });
+}
+$('w-del').onclick=()=>{wPicked.pop();wRender();};
+$('w-clear').onclick=()=>{wPicked=[];wRender();};
+$('w-shuffle').onclick=()=>{wPicked=[];wOuter=grShuffleArr(wOuter);wRender();tone(300,.03,'triangle',.03);};
+$('w-reveal').onclick=()=>{
+  wFound.add(wWord);wPicked=[];
+  $('w-status').className='status warn';
+  $('w-status').textContent=`The 9-letter word is ${wWord}!`;
+  tone(520,.08);wRender();
+};
+$('w-submit').onclick=()=>{
+  const word=wPicked.map(i=>i===-1?wCentre:wOuter[i]).join('');
+  wPicked=[];
+  if(word.length<3){$('w-status').className='status warn';$('w-status').textContent='Words need at least 3 letters.';wRender();return;}
+  if(!word.includes(wCentre)){$('w-status').className='status warn';$('w-status').textContent=`Include the gold centre letter ${wCentre}.`;wRender();return;}
+  if(wFound.has(word)){$('w-status').className='status warn';$('w-status').textContent=`Already found ${word}.`;wRender();return;}
+  if(DICT_SET.has(word)||word===wWord){
+    wFound.add(word);
+    if(word.length===9){chime();$('w-status').className='status ok';$('w-status').textContent=`Brilliant! You found the 9-letter word: ${word}!`;}
+    else{tone(540,.07);$('w-status').className='status ok';$('w-status').textContent=`Nice — ${word} (+${word.length}).`;}
+  }else{
+    tone(200,.08,'triangle',.04);$('w-status').className='status err';$('w-status').textContent=`${word} is not in this wheel's word list.`;
+  }
+  wRender();
+};
+wStart();
+
+// ================= MODE 4: WORD CHAIN =================
+const CHAINS=[
+  ['COLD','CORD','CARD','WARD','WARM'],
+  ['HEAD','HEAL','TEAL','TELL','TALL','TAIL'],
+  ['FISH','WISH','WISE','WIRE','FIRE','FIRM'],
+  ['PLAY','PLAN','CLAN','CLAP','CLIP','FLIP'],
+  ['LOCK','LOOK','BOOK','COOK','CORK','WORK'],
+  ['DARK','DARN','BARN','BORN','BONE','DONE'],
+  ['WIND','WAND','SAND','SANK','SINK','PINK'],
+  ['STAR','STAY','SWAY','SWAT','SEAT','HEAT'],
+  ['SEED','FEED','FEEL','FELL','BELL','BELT'],
+  ['MOON','MOOR','DOOR','POOR','PORT','PART'],
+  ['SHIP','SHOP','STOP','STEP','STEM','TEAM'],
+  ['LAKE','MAKE','MARK','PARK','PART','PATH']
+];
+let cIdx=-1,cSteps=[],cDone=false,cHints=0;
+function oneDiff(a,b){if(a.length!==b.length)return false;let d=0;for(let i=0;i<a.length;i++)if(a[i]!==b[i])d++;return d===1;}
+function cStart(){
+  cIdx=(cIdx+1)%CHAINS.length;
+  const ch=CHAINS[cIdx];
+  cSteps=[ch[0]];cDone=false;cHints=0;
+  $('c-input').maxLength=ch[0].length;
+  $('c-input').value='';
+  $('c-status').className='status';
+  $('c-status').textContent=`Change 1 letter per step from ${ch[0]} to ${ch[ch.length-1]}. Target length: ${ch.length-1} steps.`;
+  cRender();
+}
+function cRender(){
+  const ch=CHAINS[cIdx],goal=ch[ch.length-1];
+  const cl=$('c-list');cl.innerHTML='';
+  cSteps.forEach((w,i)=>{
+    const prev=i>0?cSteps[i-1]:null;
+    const st=document.createElement('div');st.className='chain-step';
+    const box=document.createElement('div');box.className='chain-word';
+    for(let k=0;k<w.length;k++){
+      const sp=document.createElement('div');
+      sp.className='c-box'+((prev&&prev[k]!==w[k])?' diff':'');
+      sp.textContent=w[k];box.appendChild(sp);
+    }
+    st.appendChild(box);cl.appendChild(st);
+  });
+  if(!cDone){
+    const st=document.createElement('div');st.className='chain-step';
+    const box=document.createElement('div');box.className='chain-word';
+    for(let k=0;k<goal.length;k++){
+      const sp=document.createElement('div');sp.className='c-box goal';sp.textContent=goal[k];box.appendChild(sp);
+    }
+    st.appendChild(box);cl.appendChild(st);
+  }
+  $('c-stats').textContent=`Ladders solved: ${state.cWins} · Steps taken: ${cSteps.length-1} · Par: ${ch.length-1}`;
+}
+$('c-form').onsubmit=e=>{
+  e.preventDefault();
+  if(cDone)return;
+  const ch=CHAINS[cIdx],goal=ch[ch.length-1];
+  const w=$('c-input').value.trim().toUpperCase();
+  const prev=cSteps[cSteps.length-1];
+  if(w.length!==goal.length){$('c-status').className='status warn';$('c-status').textContent=`Use a ${goal.length}-letter word.`;return;}
+  if(!oneDiff(prev,w)){$('c-status').className='status warn';$('c-status').textContent=`Change exactly 1 letter from ${prev}.`;return;}
+  if(cSteps.includes(w)){$('c-status').className='status warn';$('c-status').textContent='You already used that word.';return;}
+  if(!DICT_SET.has(w)&&!ch.includes(w)){$('c-status').className='status err';$('c-status').textContent=`${w} is not in the ladder word list.`;return;}
+  cSteps.push(w);$('c-input').value='';
+  if(w===goal){
+    cDone=true;state.cWins++;save();chime();
+    $('c-status').className='status ok';
+    $('c-status').textContent=`Reached ${goal} in ${cSteps.length-1} steps! Tap New ladder for another.`;
+  }else{
+    tone(480,.06);$('c-status').className='status ok';$('c-status').textContent=`Good step: ${w}. Now change 1 letter to move closer to ${goal}.`;
+  }
+  cRender();
+};
+$('c-undo').onclick=()=>{if(cSteps.length>1){cSteps.pop();cDone=false;cRender();}};
+$('c-hint').onclick=()=>{
+  if(cDone)return;
+  const ch=CHAINS[cIdx];cHints++;
+  const next=ch.find(x=>!cSteps.includes(x)&&oneDiff(cSteps[cSteps.length-1],x))||ch[Math.min(cSteps.length,ch.length-1)];
+  $('c-status').className='status warn';
+  $('c-status').textContent=`Hint: try ${next}.`;
+  tone(500,.05);
+};
+$('c-new').onclick=cStart;
+cStart();
+})();
+</script>
+</body>
+</html>
