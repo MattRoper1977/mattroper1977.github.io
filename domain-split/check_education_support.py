@@ -25,6 +25,7 @@ expected = {row['route']: row['support'] for row in report['pages']}
 adult_only = {row['route'] for row in report['pages'] if row.get('adult_only')}
 # adult surfaces keep the footer
 assert expected['/for/teachers/'] and expected['/teach/'] and expected['/for/governors-trustees/'] and expected['/artsaward/']
+assert expected['/support/']   # the page tells adults the donation link is at its foot
 assert expected['/Lessons/liveteach/teacher.html'] and expected['/Matt-s-Apps-/Seating_Studio.html']
 assert expected['/Lessons/Tutor_Time/Lesson_Plans.html']   # a catalogue teacher resource no pupil path reaches
 # the reviewed adult Lessons hub keeps it even though a pupil path reaches it (the Humanities
