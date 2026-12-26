@@ -421,6 +421,7 @@ jobs:
       - name: Build education trees from complete source checkouts
         run: |
           python domain-split/build_education.py --self-test
+          python domain-split/lesson_display.py --self-test
           python domain-split/build_education.py --lessons .sources/Lessons --apps .sources/Apps
       - name: Report every changed digest for review if the build was rejected
         if: failure()
