@@ -3,7 +3,7 @@
   'use strict';
   if (w.MBMUsage) return;
   var KEY = 'mbm_usage_choice_v1', config = null, rows = [], byRoute = new Map();
-  var once = new Set(), pending = new Set(), summaries = new Map(), labelledDownloads = new WeakSet(), started = false;
+  var once = new Set(), pending = new Set(), summaries = new Map(), labelledDownloads = new WeakSet(), popularityRefreshers = [], started = false;
   var labels = {lesson_open: 'lesson opens', download_request: 'download requests', game_launch: 'game launches'};
   var readyResolve, ready = new Promise(function (resolve) { readyResolve = resolve; });
   function choice() { try { return w.localStorage.getItem(KEY) || 'unset'; } catch (_) { return 'unset'; } }
@@ -34,6 +34,7 @@
     try { w.localStorage.setItem(KEY, value); } catch (_) { /* No storage means no retained opt-in. */ }
     if (value === 'deny') { pending.forEach(function (controller) { controller.abort(); }); pending.clear(); }
     paintChoice(); if (value === 'allow') { recordCurrentLesson(); initDownloadCounts(); }
+    popularityRefreshers.forEach(function (refresh) { refresh(); });
   }
   function resolveRoute(href) {
     var key = pathKey(href); if (!key) return null;
@@ -73,8 +74,10 @@
     recordCurrentLesson();
   }
   function safeCount(value) { return Number.isSafeInteger(value) && value >= 0 ? value : null; }
+  function mayRead() { return !!(config && config.enabled && choice() === 'allow' && !signalOff()); }
   function publicSummary(source, ids) {
-    if (!config || !config.enabled || source !== config.source || ['education','play'].indexOf(source) < 0) return Promise.resolve(null);
+    // No request to the service, not even to read totals, without this visitor's Allow.
+    if (!mayRead() || source !== config.source || ['education','play'].indexOf(source) < 0) return Promise.resolve(null);
     var idList = (ids || []).filter(function (id) { return /^[a-f0-9]{64}$/.test(id); }).slice(0,50);
     var key = source + ':' + idList.join(',');
     if (summaries.has(key)) return summaries.get(key);
@@ -93,7 +96,7 @@
     var items = windowData && windowData.top && windowData.top[kind];
     if (!Array.isArray(items) || !items.length) {
       var p = d.createElement('p'); p.className = 'usage-empty';
-      p.textContent = !config || !config.enabled ? 'Collection is not active. Verified shared rankings are unavailable in this release.' : !summary ? 'Shared totals are unavailable right now. All resources still open normally.' : !summary.enabled ? 'Collection is paused. No ranked activity is available for this period.' : 'No recorded activity for this period yet. This list fills as people choose to contribute.';
+      p.textContent = !config || !config.enabled ? 'Collection is not active. Verified shared rankings are unavailable in this release.' : !mayRead() ? 'Shared totals stay unavailable here until you allow optional statistics. Everything else works as normal.' : !summary ? 'Shared totals are unavailable right now. All resources still open normally.' : !summary.enabled ? 'Collection is paused. No ranked activity is available for this period.' : 'No recorded activity for this period yet. This list fills as people choose to contribute.';
       mount.appendChild(p); return;
     }
     var list = d.createElement('ol'), metric = {lessons:'lesson_open',packs:'download_request',games:'game_launch'}[kind];
@@ -121,11 +124,11 @@
           if (status) {
             var begins=[education,play].filter(function (s) {return s && s.measured_since;}).map(function (s) {return (s.source==='play'?'Play':'Education')+': '+new Date(s.measured_since).toLocaleDateString('en-GB',{timeZone:'UTC'});});
             var paused=[education,play].filter(function (s) {return s && !s.enabled;}).map(function (s) {return (s.source==='play'?'Play':'Education')+' collection is paused.';});
-            status.textContent=(!config || !config.enabled)?stateText():begins.length?'Recorded activity since — '+begins.join('; ')+'. '+paused.join(' ')+' Totals count events, not people.':(education||play)?'No collection start date is available yet. '+paused.join(' '):'Shared totals are unavailable right now. All resources still open normally.';
+            status.textContent=(!config || !config.enabled)?stateText():!mayRead()?'Shared totals stay unavailable here until you allow optional statistics. This page has not contacted the statistics service.':begins.length?'Recorded activity since — '+begins.join('; ')+'. '+paused.join(' ')+' Totals count events, not people.':(education||play)?'No collection start date is available yet. '+paused.join(' '):'Shared totals are unavailable right now. All resources still open normally.';
           }
         });
       }
-      if (select) select.addEventListener('change',refresh);refresh();
+      if (select) select.addEventListener('change',refresh);popularityRefreshers.push(refresh);refresh();
     });
   }
   function initDownloadCounts() {
@@ -133,7 +136,7 @@
     // The statistics page carries the shared-service status in that release.
     // Quiet unless allowed (26 Dec 2026): a visitor who has not chosen Allow
     // sees the page unchanged and this page makes no request to the service.
-    if (!config || !config.enabled || choice() !== 'allow' || signalOff()) return;
+    if (!mayRead()) return;
     var groups=new Map();
     d.querySelectorAll('a[href]').forEach(function (link) {
       var row=resolveRoute(link.getAttribute('href'));
