@@ -31,7 +31,11 @@
       ["\\bcurrent chassis\\b","latest layout"],
       ["\\bclassroom chassis\\b","classroom layout"],
       ["\\s*;\\s*[A-Z]{2,4}\\s*\\(unit unconfirmed\\)",""],
-      ["\\s*\\(unit unconfirmed\\)",""]
+      ["\\s*\\(unit unconfirmed\\)",""],
+      ["\\bPersonal Effectiveness \\u00b7 (?=P[A-Z]{2} )",""],
+      [";(?: [A-Z]{3})? U[A-Z]S\\.","; unit award."],
+      ["\\bJunior/(?=Young D[a-z]ke\\b)",""],
+      ["\\b(?:Young )?D[a-z]ke challenge\\b","award challenge"]
     ],
     "names":{
       "3f1c6c7741c98991":"",
@@ -53,7 +57,12 @@
       "cb088b70ad5b884e":"coast",
       "1a41479bcf50f815":"ironworks",
       "956ca9b89d0334ae":"block",
-      "35b421b0799d97aa":"unit award"
+      "35b421b0799d97aa":"unit award",
+      "6e4b925d90ada5ab":"personal effectiveness",
+      "cef71e6a995c1308":"personal effectiveness courses",
+      "f4f2a25b408538f9":"personal effectiveness courses",
+      "e946039a8a0706e0":"challenge award",
+      "c95d9ee68dde37d8":"challenge award"
     }
   }/*END-MBM-PUBLIC-WORDS-RULES*/;
 

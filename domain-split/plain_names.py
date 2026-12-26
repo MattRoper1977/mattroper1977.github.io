@@ -25,6 +25,8 @@ NAMES = {
     '4e1fdd6a5ecbec1c': 'arts',
     '509374eb63c6557d': 'code',
     '522f1767a9682ac1': 'junior',
+    '6d9bad752f63bcc3': 'effect',
+    '6e4b925d90ada5ab': 'effect',
     '74b812ff3da96ce5': 'junior',
     '7adfb6ad65f44333': 'code',
     '7da5d17baaf8ba79': 'code',
@@ -48,6 +50,8 @@ FIRST = {
     '48b46887f666471d',
     '509374eb63c6557d',
     '58446843c37dc1ed',
+    '6d9bad752f63bcc3',
+    '6e4b925d90ada5ab',
     '7adfb6ad65f44333',
     '7da5d17baaf8ba79',
     '8b9449989707ef4a',
@@ -63,12 +67,14 @@ MAX_RUN = 3
 
 _KINDS = {'life': '\ue001', 'board': '\ue002', 'unit': '\ue003', 'arts': '\ue004',
           'artsbody': '\ue005', 'exam': '\ue006', 'junior': '\ue007',
-          'juniorbody': '\ue008', 'code': '\ue009', 'certificate': '\ue00a'}
-_MARK = re.compile('[\ue001-\ue00a]([\ue100-\uf8ff])')
+          'juniorbody': '\ue008', 'code': '\ue009', 'certificate': '\ue00a',
+          'effect': '\ue00b'}
+_MARK = re.compile('[\ue001-\ue00b]([\ue100-\uf8ff])')
 _WORD = re.compile(r'\d+(?=[A-Z]{4})|[A-Za-z0-9]+')
 _GAP = re.compile(r'(?:\s|&nbsp;|&#160;|/)+')
 _PATHLIKE = re.compile(r'[\w.\-]_|_[\w.\-]|://|\.html?\b|\.org\b|\.com\b|\\/')
 _NOT_AFTER = re.compile(r'[A-Za-z0-9_]|/[A-Za-z0-9]+(?:_|\.\w)|\.(?:html?|org|com|uk)|-[A-Z]{2,}')
+_YEAR = re.compile(r'-YEAR-\d\b')
 _seen = {}
 
 
@@ -123,7 +129,8 @@ def _mark(text):
             joined = before.isascii() and (before.isalpha() or before in ('_', '.', '-'))
             # an all-lower-case word against a slash is part of an address
             joined = joined or text[start:end].islower() and '/' in (before, text[end:end+1])
-            if (kind and not joined and not _NOT_AFTER.match(text, end)
+            blocked = _NOT_AFTER.match(text, end) and not (kind == 'effect' and _YEAR.match(text, end))
+            if (kind and not joined and not blocked
                     and not _inside_path(text, start, end)):
                 if len(held) >= 0x7f0:
                     raise ValueError('Too many listed names in one run of text')
@@ -144,7 +151,18 @@ def _rules():
     junior = m['junior'] + '(?:' + s + r'\(' + m['juniorbody'] + r'\))?'
     body = 'the awarding body'
     either = '(?:' + m['board'] + s + ')?'
+    full = 'Personal' + s + 'Effectiveness'
     table = [
+        # the personal effectiveness course, written once where its full title is beside it
+        ('(?:' + m['life'] + s + ')?' + m['effect'] + s + r'\(' + full + '(' + s + r'Qualifications?)?\)', r'Personal Effectiveness\1'),
+        (r'(?i:\b(' + full + '(?:' + s + r'Qualifications?)?))(?:' + s + r'(?:\u00b7|&middot;|\u2014|&mdash;|\u2013|&ndash;)|:)?' + s + r'(?:\((?:' + m['life'] + s + ')?' + m['effect'] + r'\)|(?:' + m['life'] + s + ')?' + m['effect'] + ')', r'\1'),
+        ('(?:' + m['life'] + s + ')?' + m['effect'] + '(?=' + s + '(?i:' + full + '))' + s, ''),
+        (m['effect'] + r'-YEAR-(\d)\b(?:' + s + r's\d\b)?', r'Personal Effectiveness year \1'),
+        (m['effect'] + '(' + s + r'Level' + s + r'\d),' + s + 'the' + s + '(?:' + m['life'] + s + ')?' + full + s + r'Qualification\b', r'Personal Effectiveness\1'),
+        (m['effect'] + s + '(?=applies' + s + 'personal' + s + 'effectiveness)', 'this strand '),
+        (r'\b([Tt]he)' + s + m['effect'] + '(?=' + own + '|' + s + r'(?:wants?|asks?|needs|is|has|will)\b|[.,;:])', r'\1 Personal Effectiveness course'),
+        ('(?:' + m['life'] + s + ')?' + m['effect'], 'Personal Effectiveness'),
+        (m['life'] + s + '(?=(?i:' + full + '))', ''),
         # the junior challenge scheme
         (junior + s + '(?=(?:&amp;|&|and)' + s + '(?:Enterprise|Social))', 'Challenge '),
         (junior + s + r'(?=(?:(?:eco-)?challenges?|sign-off|evidence|year)\b)', 'award '),
@@ -191,7 +209,7 @@ def _rules():
         # life skills courses
         (r'(?<=\d)' + m['life'] + s + '(?=cross-strand)', ' \u00b7 '),
         (m['life'] + own, body + '\u2019s'),
-        (r'\b(with|to|which|by|from)' + s + m['life'] + '(?=' + s + '(?:is|and' + s + r'their|at|or)\b|[.,;:)]|$)', r'\1 ' + body),
+        (r'\b(with|to|which|by|from)' + s + m['life'] + '(?=' + s + '(?:is|and' + s + r'their|at|or|\u2014|&mdash;)|[.,;:)]|$)', r'\1 ' + body),
         (m['life'] + '(?=' + s + '(?:is' + s + r'withdrawing|describes?|defines?|requires?|says?|states?|asks?|expects?)\b)', body),
         (m['life'] + '(?=:' + s + ')', 'awarding body'),
         (m['life'] + s + '(?=Life' + s + 'Skills)', ''),
@@ -201,7 +219,7 @@ def _rules():
 
 
 _RULES = _rules()
-_AN_TO_A = re.compile(r'\b([Aa])n((?:\s|&nbsp;)+)(?=(?:Life Skills|unit award|personal|challenge|Challenge)\b)')
+_AN_TO_A = re.compile(r'\b([Aa])n((?:\s|&nbsp;)+)(?=(?:Life Skills|unit award|[Pp]ersonal|challenge|Challenge)\b)')
 _A_TO_AN = re.compile(r'\b([Aa])((?:\s|&nbsp;)+)(?=(?:arts|award|awarding|exam-board|Award-ready)\b)')
 _THE_THE = re.compile(r'\b([Tt])he(?:\s|&nbsp;)+the((?:\s|&nbsp;)+)(?=(?:awarding|exam|arts)\b)')
 
@@ -230,7 +248,7 @@ def plain_text(text):
 
 
 _SPLIT = re.compile(r'(<!--.*?-->|<script\b[^>]*>.*?</script\s*>|<style\b[^>]*>.*?</style\s*>|<[^<>]+>)', re.S | re.I)
-_ATTRIBUTE = re.compile(r'(\s(title|alt|aria-label|placeholder|data-title|data-page-title|data-label|data-tip|data-tooltip|content|value|label)\s*=\s*)("[^"]*"|\'[^\']*\')', re.I)
+_ATTRIBUTE = re.compile(r'(\s(title|alt|aria-label|placeholder|data-title|data-page-title|data-label|data-tip|data-tooltip|data-explanation|data-ta\d|data-mbm-cal|content|value|label)\s*=\s*)("[^"]*"|\'[^\']*\')', re.I)
 _JS = re.compile(r'//[^\n]*|/\*.*?\*/|"((?:\\.|[^"\\\n])*)"|\'((?:\\.|[^\'\\\n])*)\'|`((?:\\.|[^`\\])*)`', re.S)
 _NOT_SHOWN = re.compile(r'(?:Error|console\.\w+|querySelector(?:All)?|getElementById|getItem|setItem|removeItem)\s*\(\s*$')
 _BUTTON = re.compile(r'type\s*=\s*["\']?(?:button|submit|reset)', re.I)
