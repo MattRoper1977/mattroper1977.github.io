@@ -15,7 +15,8 @@
       return {origin:u.origin, path:path};
     } catch (_) { return null; }
   }
-  function endpoint(name) { return config.service_origin + '/functions/v1/' + name; }
+  // This website's own address: the relay there passes on nothing about the visitor.
+  function endpoint(name) { return '/usage/' + name; }
   function stateText() {
     if (!config) return 'Statistics service status is unavailable. No optional activity event will be sent.';
     if (!config.enabled) return 'Shared statistics collection is not active. Historic totals, if any, are not loaded in this release.';
@@ -50,7 +51,7 @@
     once.add(eventKey); // one event per resource/type in this page; no cross-visit identifier
     var controller = new AbortController(); pending.add(controller);
     var timer = setTimeout(function () { controller.abort(); }, 4500);
-    return fetch(endpoint('usage-ingest'), {method:'POST', mode:'cors', keepalive:true, credentials:'omit', cache:'no-store', referrerPolicy:'no-referrer', signal:controller.signal,
+    return fetch(endpoint('usage-ingest'), {method:'POST', mode:'same-origin', keepalive:true, credentials:'omit', cache:'no-store', referrerPolicy:'no-referrer', signal:controller.signal,
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({source:row.source,resource_id:row.resource_id,event_type:eventType,event_nonce:w.crypto.randomUUID()})
     }).then(function (r) { return r.ok; }).catch(function () { return false; }).finally(function () { clearTimeout(timer); pending.delete(controller); });
@@ -83,7 +84,7 @@
     if (summaries.has(key)) return summaries.get(key);
     var controller = new AbortController(), timer = setTimeout(function () {controller.abort();}, 6500);
     var promise = fetch(endpoint('usage-public')+'?source='+source+(idList.length?'&ids='+idList.join(','):''),
-      {credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal})
+      {mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal})
       .then(function (r) {if (!r.ok) throw new Error('unavailable');return r.json();})
       .then(function (value) {if (!value || value.schema !== 1 || value.source !== source || !value.windows) throw new Error('unavailable');return value;})
       .finally(function () {clearTimeout(timer);});
