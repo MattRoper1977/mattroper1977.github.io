@@ -269,7 +269,7 @@ def stored():
 <ul>
 <li><strong>An optional adult account.</strong> If an adult chooses to make one, their email address and saved shortcuts are held by the sign-in service. Pupils never need an account.</li>
 <li><strong>Teacher updates by email.</strong> Only if an adult asks to join the list.</li>
-<li><strong>Visit counting is switched off.</strong> No page sends a visit count. If you have pressed a button about statistics, that choice is kept in this browser only.</li>
+<li><strong>Visit counting, only if you press “Allow optional statistics”.</strong> Then opening a lesson or asking for a download sends which page it was, which of the two it was, the site name and a one-use code. Nothing about you is sent with it. Until someone presses Allow, no count is sent. Your choice is kept in this browser, and you can turn it off on the <a href="/privacy/#shared-usage">privacy page</a>.</li>
 <li><strong>Staff-only tools</strong> that are not listed on the public pages can connect to a teacher’s own cloud storage, and only after that teacher sets it up.</li>
 <li><strong>Some older lesson pages</strong> load a font, a video or a science model from another website. The <a href="/it-facts/">facts for IT staff</a> list every one.</li>
 </ul>
@@ -343,7 +343,7 @@ def it_facts():
 <caption>Outside hosts used by published pages</caption>
 <thead><tr><th scope="col">Host</th><th scope="col">What for</th><th scope="col" class="num">Pages</th><th scope="col">If blocked</th></tr></thead>
 <tbody>{host_rows}</tbody></table></div>
-<p>The optional adult account and the teacher updates form talk to a sign-in service at <code>*.supabase.co</code>. Lessons and tools do not. Visit counting would use the same service, but it is switched off.</p>
+<p>The optional adult account and the teacher updates form talk to a sign-in service at <code>*.supabase.co</code>. Lessons and tools do not. Optional visit counting goes to <code>/usage/</code> on this website’s own address, so it needs nothing extra allowed. Blocking it changes nothing else.</p>
 
 <h2 id="storage">Storage on the computer</h2>
 <dl>
@@ -358,7 +358,7 @@ def it_facts():
 <dl>
 <dt>Pupil data sent to the site</dt><dd>None. Lessons and tools send nothing a pupil types.</dd>
 <dt>Class lists</dt><dd>A teacher can type first names or initials into a name picker or a staff tool. They stay in that browser. Treat them as personal data: staff sign-ins only.</dd>
-<dt>Visit counting</dt><dd>Switched off. No page sends a visit count.</dd>
+<dt>Visit counting</dt><dd>Off in each browser until someone there presses “Allow optional statistics”. It then counts lesson opens and download requests, not people. A Do Not Track or Global Privacy Control signal keeps it off. The <a href="/privacy/#shared-usage">privacy page</a> says what is sent.</dd>
 <dt>Adult accounts</dt><dd>Optional, for adults only. The <a href="/privacy/">privacy page</a> says what an account holds.</dd>
 </dl>
 
