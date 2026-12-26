@@ -33,7 +33,6 @@
       ["\\s*;\\s*[A-Z]{2,4}\\s*\\(unit unconfirmed\\)",""],
       ["\\s*\\(unit unconfirmed\\)",""],
       ["\\bPersonal Effectiveness \\u00b7 (?=P[A-Z]{2} )",""],
-      [";(?: [A-Z]{3})? U[A-Z]S\\.","; unit award."],
       ["\\bJunior/(?=Young D[a-z]ke\\b)",""],
       ["\\b(?:Young )?D[a-z]ke challenge\\b","award challenge"]
     ],
@@ -87,9 +86,11 @@
     return c>='A'&&c<='Z'&&opens?replacement.charAt(0).toUpperCase()+replacement.slice(1):replacement;
   }
   // Names inside paths, file names and keys (next to _ / . = or \) are left alone.
+  // A full stop that ends a sentence is not a join.
   var JOIN='_/.=\\';
   function bounded(text,start,end){
     var a=text.charAt(start-1),b=text.charAt(end);
+    if(b==='.'&&!/[A-Za-z0-9_]/.test(text.charAt(end+1)))b='';
     return (!a||JOIN.indexOf(a)<0)&&(!b||JOIN.indexOf(b)<0);
   }
 
