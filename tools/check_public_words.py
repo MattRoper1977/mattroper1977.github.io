@@ -156,6 +156,8 @@ class Mapper:
                 s, e = toks[i][1], toks[i + n - 1][2]
                 before = text[s - 1] if s else ''
                 after = text[e] if e < len(text) else ''
+                if after == '.' and not re.match('[A-Za-z0-9_]', text[e + 1:e + 2]):
+                    after = ''  # a full stop that ends a sentence is not a join
                 if k in self.names and (not before or before not in JOIN) and (not after or after not in JOIN):
                     hit = (s, e, n, self.names[k], toks[i][0])
                     break
