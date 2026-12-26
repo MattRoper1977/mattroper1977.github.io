@@ -403,6 +403,9 @@ def clean_shell(text, is_game, prefix):
         inp.set('placeholder',inp.get('placeholder').replace('subject, game, pathway','subject, pathway'))
     return lhtml.tostring(doc,encoding='unicode',doctype='<!doctype html>')
 
+SPRING_SKILLS = ('Money', 'Time', 'Measuring', 'Vocabulary', 'Speaking', 'Forms')
+
+
 def index_spring_boards(site, ordered):
     """Add the same reviewed board routes to Resources and Quick find, without creating pack rows."""
     from collections import Counter
@@ -442,6 +445,11 @@ def index_spring_boards(site, ordered):
                 f'Week {week}', 'Spring 1', summary]
         if reserve:
             keys.append('Reserve')
+        # Reviewed everyday skills (tools/spring1_skills): search words only.
+        skills = (tile.get('data-skills') or '').split()
+        if any(s not in SPRING_SKILLS for s in skills) or len(set(skills)) != len(skills):
+            raise ValueError('Unknown everyday skill on a Spring 1 tile')
+        keys.extend(skills)
         route = f'/spring-1/{code}/'
         lessons.append(dict(type='lesson', title=f'{title} · Spring 1 · Week {week}', subject=subject,
                             keywords=keys, _href=route, _fmt='html', _tier=pathway, _cards=cards))
