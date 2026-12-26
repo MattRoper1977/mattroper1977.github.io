@@ -547,7 +547,7 @@ def build_pages(hubs: list[dict[str, Any]]) -> list[dict[str, Any]]:
 SPRING_LANES = {"BUILD": "BASE", "GROW": "TRACK", "LAUNCH": "SUMMIT", "ALL": "ALL"}
 SPRING_TILE = re.compile(
     r'<a class="tile [a-z]+" href="\./(?P<code>[A-Z_0-9]+)/index\.html" data-code="(?P=code)" '
-    r'data-lane="(?P<lane>[A-Z]+)" data-subject="(?P<subject>[^"]+)" data-week="(?P<week>[1-6])">'
+    r'data-lane="(?P<lane>[A-Z]+)" data-subject="(?P<subject>[^"]+)" data-week="(?P<week>[1-6])"(?: data-skills="(?P<skills>[A-Za-z ]+)")?>'
     r'<small>[^<]*</small><strong>(?P<title>[^<]*)</strong><span>(?P<summary>[^<]*)</span>')
 
 
@@ -606,7 +606,7 @@ def build_spring_boards(rules) -> list[dict[str, Any]]:
             "source": "Spring 1",
             "tasks": tasks_for(text, rules),
             "keywords": keywords_for(subject, code, "Spring 1", f"Week {week}", f"Lesson {part}",
-                                     "Reserve" if reserve else None),
+                                     "Reserve" if reserve else None, *(tile["skills"] or "").split()),
             "action": f"Open lesson: {title}",
             "safeForPupils": False,
             "external": False,
