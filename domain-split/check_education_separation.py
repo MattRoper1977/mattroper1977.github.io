@@ -677,11 +677,19 @@ SCIENCE_UPDATES = {
     CLASS_ROOT + 'my_tools_sw.js': '556da171b76af890a93514a612f66dc755432683ed1b85f0d63a688816768873',
 }
 SCIENCE_SET = {**COMPANION_PAIR, **COMPANION_PAGES, **SCIENCE_UPDATES}
+# Lessons #1198 (Thursday Challenge folder link, 26 Dec 2026) changes one folder id in the page and
+# no worker, cache or storage-manager line. It needs the same twelve other files as the page above.
+CHALLENGE_LINK_PAGE_SHA = '2e340fc91f39412dfed07c227266511e323e42e3c927ac146ba514c6388bb4e4'
+SCIENCE_PAGE_SHAS = (CHALLENGE_LINK_PAGE_SHA,)
+def science_page_for(page_digest):
+    route = CLASS_ROOT + 'My_tools.html'
+    return {route: page_digest if page_digest in SCIENCE_PAGE_SHAS else SCIENCE_UPDATES[route]}
 
 
 def companion_mismatches(found):
-    if any(found.get(route) == value for route, value in SCIENCE_UPDATES.items()):
-        return [route for route, value in SCIENCE_SET.items() if found.get(route) != value]
+    page = science_page_for(found.get(CLASS_ROOT + 'My_tools.html'))
+    if any(found.get(route) == value for route, value in {**SCIENCE_UPDATES, **page}.items()):
+        return [route for route, value in {**SCIENCE_SET, **page}.items() if found.get(route) != value]
     # Seeing either reviewed half requires both halves and all eleven siblings.
     pair = companion_pair_for(found.get(CLASS_ROOT + 'My_tools.html'))
     if not any(found.get(route) == value for route, value in pair.items()):
@@ -694,7 +702,7 @@ def offline_cache_unreviewed(route,data,worker=None,page=None):
     """True when these bytes at this route register a service worker or open a cache outside the reviewed exception."""
     if worker is None and page is None and route in COMPANION_PAIR:
         digest = sha256(data).hexdigest()
-        if digest in (companion_pair_for(digest)[route], SCIENCE_SET[route]):
+        if digest in (companion_pair_for(digest)[route], {**SCIENCE_SET, **science_page_for(digest)}[route]):
             return False
     worker=REVIEWED_OFFLINE_WORKER if worker is None else worker; page=REVIEWED_OFFLINE_PAGE if page is None else page
     text=data.decode('utf-8',errors='replace')
@@ -909,6 +917,18 @@ def self_test():
     for route in SCIENCE_UPDATES:
         passed = (passed and companion_mismatches({**SCIENCE_SET, route: complete[route]}) == [route]
                   and bool(companion_mismatches({**complete, route: SCIENCE_SET[route]})))
+    page_route = CLASS_ROOT + 'My_tools.html'
+    for page_sha in SCIENCE_PAGE_SHAS:
+        updated = {**SCIENCE_SET, page_route: page_sha}
+        passed = (passed and not companion_mismatches(updated) and len(set(updated.values())) == 13 and updated != SCIENCE_SET
+                  and bool(companion_mismatches({**complete, page_route: page_sha})))
+        for route in updated:
+            missing = updated.copy()
+            del missing[route]
+            passed = (passed and companion_mismatches(missing) == [route]
+                      and companion_mismatches({**updated, route: '0' * 64}) == [route])
+        for route in set(SCIENCE_UPDATES) - {page_route}:
+            passed = passed and companion_mismatches({**updated, route: complete[route]}) == [route]
     for page_sha in REVIEWED_PAGE_SHAS:
         updated = {**complete, CLASS_ROOT + 'My_tools.html': page_sha}
         passed = passed and not companion_mismatches(updated) and len(set(updated.values())) == 13 and updated != complete
