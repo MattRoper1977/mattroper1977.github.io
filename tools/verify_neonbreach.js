@@ -46,8 +46,12 @@ const GAME = process.env.NB_GAME_FILE || path.join(ROOT, 'neonbreach', 'index.ht
 // 2026-12-24: change only the browser title from MadeByMatt — Neon Breach FPS
 // to Neon Breach · Made by Matt. The disclosed Open Graph block agrees.
 // Previous 5116cc62fc823e6d9927cfb73895f50ab656373c63e7e1ff821c996d9ddc52a4 / 166495 B.
-const PINNED_SHA = '6b3b162a725c9cc28cc437bece0ac3ae02ad1e65c4ef268e35a72da689a1c74a';
-const PINNED_BYTES = 166497;
+// 2026-12-26: one style block (id mbm-phone-text) on the closing head line, so
+// labels under 11px read at 11px on phones and the top bar no longer runs its
+// title into the readouts on narrow screens. No line is added and no script is
+// touched. Previous 6b3b162a725c9cc28cc437bece0ac3ae02ad1e65c4ef268e35a72da689a1c74a / 166497 B.
+const PINNED_SHA = 'b873470f06b8bfe9166c888846732d49ba39cdc0b74826ac2180b224f44ab0ca';
+const PINNED_BYTES = 167328;
 // HC3 §1.1: the served copy on the play origin carries the rewritten host in
 // its canonical/og:url lines; the workflow passes NB_CANON for that run.
 const CANON = process.env.NB_CANON || 'https://madebymatt.uk/neonbreach/';
