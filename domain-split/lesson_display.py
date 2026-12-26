@@ -14,21 +14,28 @@ def standalone(relative, text):
 
 
 def correct(text, relative):
+    # Every rule also accepts a page that already carries its correction, so a
+    # lesson file can take a fix at source before its rule is retired here.
     spec = _RULES['pages'].get(relative)
     if not spec:
         return text
-    if spec.get('viewport'):
-        if text.count('<head>') != 1 or 'name="viewport"' in text:
+    if spec.get('viewport') and 'name="viewport"' not in text:
+        if text.count('<head>') != 1:
             raise ValueError('Viewport needs review: ' + relative)
         text = text.replace('<head>', '<head><meta name="viewport" content="width=device-width, initial-scale=1">')
     if spec.get('screen'):
         css = _RULES['screen'][spec['screen']]
-        text = text.replace('</head>', '<style media="screen">\n'+css+'\n</style>\n</head>', 1)
+        block = '<style media="screen">\n'+css+'\n</style>\n</head>'
+        if block not in text:
+            text = text.replace('</head>', block, 1)
     for key, label in spec.get('labels', {}).items():
         selector = r"""(<(?:input|select|textarea)\b[^<>]*?\sid=["']""" + re.escape(key) + r"""["'])(?=[\s/>])"""
-        text, count = re.subn(selector, lambda m: m[1]+' aria-label="'+label+'"', text)
-        if count != 1:
+        done = ' aria-label="'+label+'"'
+        found = list(re.finditer(selector, text))
+        if len(found) != 1:
             raise ValueError('Expected one control: ' + relative + ' ' + key)
+        if not text.startswith(done, found[0].end()):
+            text = text[:found[0].end()] + done + text[found[0].end():]
     if spec.get('quotes'):
         # Never decode JavaScript or CSS escapes. Preserve JSON step values.
         parts = re.split(r'(<(?:script|style)\b[^>]*>.*?</(?:script|style)>)', text, flags=re.S|re.I)
@@ -36,7 +43,10 @@ def correct(text, relative):
             parts[i] = re.sub(r'\\u([0-9a-fA-F]{4})', lambda m: chr(int(m[1],16)), parts[i])
         text = ''.join(parts)
     for before, after, count in spec.get('edits', []):
-        if text.count(before) != count:
+        # Count only the places still waiting: a corrected line can contain the old one.
+        waiting = text.count(before) - text.count(after) * after.count(before)
+        if waiting == count:
+            text = text.replace(before, after)
+        elif waiting != 0:
             raise ValueError('Review changed lesson text: '+relative)
-        text = text.replace(before, after)
     return text
