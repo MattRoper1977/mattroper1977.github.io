@@ -1,7 +1,7 @@
 # TFR2 P2 — layout and speed, phone proof AFTER
 
 Working copy: `_tfr2/titanforge.html` built by `tools/build.py` (input + 11 asserted single-match
-patches + V5 layer `src/v5-layout.css`, `src/v5-core.js`). Captures in `_tfr2/shots/p2/`.
+patches + V5 layer `src/v5-layout.css`, `src/v5-core.js`). Captures in [`_tfr2/shots/p2/`](https://github.com/MattRoper1977/mattroper1977.github.io/tree/a4a49b50b7330ecda670cfb746f0429373695500/_tfr2/shots/p2).
 
 | size | lift-button fully inside viewport at scroll 0 | console height | lift box (y) | phase-track visible | head not clipped | popup overlapping lift | failed requests | page errors |
 |---|---|---|---|---|---|---|---|---|
