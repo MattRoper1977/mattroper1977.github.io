@@ -1,7 +1,6 @@
 (function (root) {
   'use strict';
   const FORMAT = 'madebymatt-game-transfer';
-  const NAMED_KEYS = Object.freeze(['lumins_name', 'ps_worldcup_v2', 'ps_worldcup_v3', 'ps_worldcup_v5', 'ps_cup_final_v2', 'ps_cup_showdown_v5']);
   const plain = value => !!value && typeof value === 'object' && !Array.isArray(value);
   const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
   function allowedKey(key, rules) {
@@ -74,6 +73,10 @@
     try { for (const item of writes) { storage.setItem(item.key, item.value); done.push(item); } }
     catch (error) { restore(storage, done); throw error; }
   }
+  const api = { allowedKey, validate, capture, planImport, apply, restore };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (typeof document === 'undefined') return;
+  const NAMED_KEYS = Object.freeze(['lumins_name', 'ps_worldcup_v2', 'ps_worldcup_v3', 'ps_worldcup_v5', 'ps_cup_final_v2', 'ps_cup_showdown_v5']);
   function captureShareable(storage, rules) {
     const data = capture(storage, rules);
     const omitted = [];
@@ -86,9 +89,9 @@
     omitted.sort();
     return { data, omitted };
   }
-  const api = { allowedKey, validate, capture, captureShareable, NAMED_KEYS, planImport, apply, restore };
-  if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  if (typeof document === 'undefined') return;
+  api.captureShareable = captureShareable;
+  api.NAMED_KEYS = NAMED_KEYS;
+  if (!document || typeof document.getElementById !== 'function') return;
   const status = document.getElementById('save-status');
   const exportButton = document.getElementById('save-export');
   const shareableButton = document.getElementById('save-export-shareable');

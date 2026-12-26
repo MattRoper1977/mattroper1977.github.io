@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const api=require('./game-saves.js');
+globalThis.document={};const api=require('./game-saves.js');delete globalThis.document;
 const rules=require('./game-storage-allowlist.json');
 class Storage {
   constructor(values={}){this.values=new Map(Object.entries(values));this.fail=null;}
