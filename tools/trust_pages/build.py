@@ -129,7 +129,7 @@ def shell(slug, title, description, body, script='', adult=False):
             '<meta name="theme-color" content="#161D3D">\n<link rel="icon" href="/favicon.svg">\n'
             '<title>' + html.escape(title) + ' · Made by Matt</title>\n'
             '<style>' + CSS + '</style>\n<script>' + THEME + '</script>\n</head>\n'
-            '<body data-mbm-adult-features="off">\n<a class="skip" href="#main">Skip to content</a>\n'
+            + ('<body>' if adult else '<body data-mbm-adult-features="off">') + '\n<a class="skip" href="#main">Skip to content</a>\n'
             '<header><div class="bar"><a class="brand" href="/">MADE BY MATT</a>'
             '<nav aria-label="Main"><ul><li><a href="/Lessons/">Lessons</a></li><li><a href="/resources/">Resources</a></li>'
             '<li><a href="/tools/">Tools</a></li></ul></nav></div></header>\n'
