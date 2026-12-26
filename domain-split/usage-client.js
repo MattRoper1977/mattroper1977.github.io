@@ -70,7 +70,9 @@
       if (!row) return;
       if (row.event_types.indexOf('download_request') !== -1) emit(row, 'download_request');
       else if (row.event_types.indexOf('game_launch') !== -1) emit(row, 'game_launch');
-      // Lesson events occur at the destination, never both here and there.
+      // Lesson events occur at the destination, never both here and there. A page that makes
+      // no connections of its own cannot count itself, so only its link does.
+      else if (row.count_on === 'link' && row.event_types.indexOf('lesson_open') !== -1) emit(row, 'lesson_open');
     }, {passive:true});
     recordCurrentLesson();
   }

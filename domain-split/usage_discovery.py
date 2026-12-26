@@ -24,6 +24,8 @@ PLAY_HOSTS = {'madebymatt-play.uk', 'www.madebymatt-play.uk'}
 # RULING 21 Dec 2026 (option C): the Humanities cover pack, the only reviewed set, left the site.
 # The set is empty until a new one is reviewed; the Teaching_Packs downloads keep their own reviewed rows.
 LESSON_PACK_ROUTES = frozenset()
+# The Spring 1 boards, counted from 26 Dec 2026 by the link that opens them.
+SEALED_BOARD = re.compile(r'/spring-1/[A-Z0-9_]+/')
 
 
 def read(path):
@@ -109,9 +111,7 @@ def registry(output, lessons, site_source, play_only=False):
         # each new shared measurement ID without importing device-local totals.
         search=read(site_source/'data/mbm-search-index.json')
         for row in search['entries']:
-            # The Spring 1 boards joined the page search on 21 Dec 2026 for finding only; whether they
-            # are measured as lessons is a separate decision, so their registry rows stay as they were.
-            if row.get('category')=='lesson' and not re.fullmatch(r'/spring-1/[A-Z0-9_]+/',row['route']):
+            if row.get('category')=='lesson':
                 add('education',row['route'],row['title'],'lesson_open',row.get('id',''))
         for row in read(lessons/'resources.json'):
             if row.get('type')=='lesson':
@@ -164,6 +164,9 @@ def registry(output, lessons, site_source, play_only=False):
     ids=set()
     for key,row in records.items():
         row['source_ids']=sorted(provenance[key]);row['event_types'].sort()
+        # A Spring 1 board may not load a script or make a request (its own page policy), so it
+        # cannot count itself. Its link counts it instead: see bindActivity() in usage-client.js.
+        if 'lesson_open' in row['event_types'] and SEALED_BOARD.fullmatch(row['route']): row['count_on']='link'
         if (row['source'],row['resource_id']) in ids: raise ValueError('Duplicate shared resource identity')
         ids.add((row['source'],row['resource_id']))
     return sorted(records.values(),key=lambda row:(row['source'],row['resource_id']))
@@ -236,7 +239,7 @@ def popularity(source='education'):
 <div class="usage-filter"><label for="usage-period">Ranking period</label><select id="usage-period" data-usage-period><option value="last30days">Last 30 UTC calendar days, including today</option><option value="alltime">All time since collection began</option></select></div>
 <p class="usage-status" data-usage-measured-since>Collection is not active. Verified shared rankings are unavailable in this release.</p>
 <div class="usage-grid">'''+''.join('<article class="usage-card"><h3>'+title+'</h3><div data-usage-list="'+kind+'"><p class="usage-empty">Collection is not active. Verified shared rankings are unavailable in this release.</p></div></article>' for kind,title in ([('games','Top 10 games')] if source=='play' else [('lessons','Top 10 lessons'),('packs','Top 10 lesson packs')]))+'''
-</div><p>Lesson opens are recorded when a registered lesson page opens. Download requests count clicks on links to existing files, including worksheets and packs. '''+('Game launches count selected game links on the separate Play shelf. Direct game bookmarks are outside this measure. None proves a completed lesson, download or game.' if source=='play' else 'None proves a completed lesson or download.')+''' Repeat requests for the same item on one page are limited.</p>
+</div><p>Lesson opens are recorded when a registered lesson page opens. Download requests count clicks on links to existing files, including worksheets and packs. '''+('Game launches count selected game links on the separate Play shelf. Direct game bookmarks are outside this measure. None proves a completed lesson, download or game.' if source=='play' else 'A Spring 1 lesson board makes no connections of its own, so it is counted when its link is pressed on this website. None proves a completed lesson or download.')+''' Repeat requests for the same item on one page are limited.</p>
 <p>Only visitors who allow optional statistics contribute. These are event totals, not unique visitor counts. Public totals may be delayed or unavailable; resources continue to work.</p><p><a href="/privacy/#usage-statistics">Choose whether to contribute</a> · <a href="/stats/">About these statistics</a></p></section>'''
 
 
@@ -464,9 +467,12 @@ def refresh(output, lessons, apps, site_source):
         if path.is_file():inject(path,choice=True,bar=path in homes)
     lesson_pages=set()
     for row in rows:
-        if row['source']=='education' and 'lesson_open' in row['event_types']:
+        if row['source']=='education' and 'lesson_open' in row['event_types'] and row.get('count_on')!='link':
             path=local_file(output,row['route']);
             if path.suffix.lower()=='.html':inject(path);lesson_pages.add(str(path.relative_to(output)))
+    # The boards stay byte for byte as reviewed; the list page that opens them carries the counter.
+    board_list=site/'spring-1/index.html'
+    if board_list.is_file():inject(board_list)
     download_pages=teaching_download_pages(output,lessons,site_source,rows)
     additional_download_pages=[]
     for entry in download_pages:
