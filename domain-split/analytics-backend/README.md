@@ -46,9 +46,11 @@ Event nonces expire logically after ten minutes. The owner-scheduled expiry job 
 
 ## Relay on the website's own address
 
-relay/relay.js is a Cloudflare Worker for the route madebymatt.uk/usage/*. The counter in the browser calls only that address. The relay makes a new request to usage-ingest or usage-public that carries a page ID, event type, site and retry code, and none of the visitor's headers. It never forwards the owner service. Keep the Worker's own logs switched off and its workers.dev address disabled.
+relay/relay.js is a Cloudflare Worker for the route madebymatt.uk/usage/*. The counter in the browser calls only that address. The relay checks each event, holds the page ID, event type and retry code in a small table, and a timer sends them on. It never contacts the provider while answering a visitor: Cloudflare keeps the visitor's JA3/JA4 connection signature on requests made at that point (measured in the provider's log on 26 December 2026), and a timer run has no visitor. Totals are fetched by the same timer and served from the table. While collection is off, events are refused and anything waiting is dropped.
 
-Order: deploy the Worker; with collection still off, request the totals once and confirm in the provider's connection log that the entry shows Cloudflare's address and no visitor browser; publish the counter that uses it; only then consider activation. Play is not behind Cloudflare, has no relay, and is never enabled by the settings file.
+The Worker needs a D1 database bound as DB and a Cron Trigger of */5 * * * *; it makes its own tables on the first timer run. Keep its logs switched off and its workers.dev address disabled. One run sends at most 40 events, inside the free plan's 50 outgoing requests.
+
+Order: deploy the Worker; with collection still off, let the timer run and read its entry in the provider's connection log for address, browser and signature; publish the counter that uses it; only then consider activation. Play is not behind Cloudflare, has no relay, and is never enabled by the settings file.
 
 ## Verification
 
