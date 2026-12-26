@@ -7,11 +7,11 @@ const studio = '/Matt-s-Apps-/StageSightlineStudio.html';
 
 // The Apps rename retained an immediate forwarding page. A card for the old
 // page would duplicate the new one. Require a real link to the studio as well
-// as both expected public files. The studio page is the 26 December Apps #274 review
-// (a failed save now tells the person; the drawing and its saved record are unchanged).
+// as both expected public files. The studio page is the 26 December Apps #276 review
+// (labels, contrast, and timeline keyframes that work with a mouse, a finger and the keyboard).
 const pages = [
   [oldRoute, 'd2d2baae5df6303e6477a2c9d0ccdb86cc228c3a04597647f43de93924c93595'],
-  [studio, '5005de9010cf0821550c0cb09b2158327bcd786cc179f168ef5d8c4ad42677ab'],
+  [studio, '613b6b8d6290d6e2dc86ee1ca9e88c6865bb9ddda03a59795b535ffbbf279df7'],
 ];
 
 async function verifyStudioMove(page, origin, destinations) {
