@@ -14,7 +14,7 @@ GENRE_BY_MOOD = {
 }
 
 SLUGS = frozenset(('todaysfive', 'dueldeck', 'boardroom', 'keydash', 'meltpress',
-                   'apexhoops', 'workshop', 'physicsplayground', 'lockedlab', 'rockpooltide', 'jumpworks', 'wordvault'))
+                   'apexhoops', 'workshop', 'physicsplayground', 'lockedlab', 'rockpooltide', 'jumpworks', 'wordvault', 'logicdesk', 'crossroads', 'beatbench', 'twoshift'))
 
 
 def publish(target, source, items, reserved, bands):

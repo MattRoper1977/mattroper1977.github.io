@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Crossroads · Made by Matt</title>
+<style>
+:root{
+  --bg:#131720;--surface:#1d2432;--surface2:#262f42;--ink:#f4f7fc;--muted:#aeb8cb;
+  --accent:#f5b041;--accent-ink:#141820;--teal:#4ecdc4;--coral:#f06d6d;--sage:#6ed295;--sky:#7ab8ff;
+  --border:rgba(255,255,255,.12);--radius:18px;--shadow:0 18px 46px rgba(0,0,0,.38);
+}
+body.calm{
+  --bg:#e9edf0;--surface:#f7f9fa;--surface2:#e0e6ea;--ink:#1e2934;--muted:#526170;
+  --accent:#3b6e8c;--accent-ink:#f8fafb;--teal:#3d7f7a;--coral:#a45252;--sage:#3d7d57;--sky:#466f9d;
+  --border:rgba(30,41,52,.14);--shadow:0 8px 24px rgba(30,41,52,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+a,button{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--border);background:var(--surface2);border-radius:12px;min-height:44px;padding:.55rem .9rem;transition:transform .12s ease,background .15s ease,border-color .15s ease}
+button:hover{border-color:var(--accent)}
+button:active{transform:scale(.98)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+body.calm button{transition:none}
+.topbar{
+  position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;
+  padding:.65rem 1rem;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);
+}
+.topbar-left,.topbar-right{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:.35rem;text-decoration:none;min-height:44px;padding:.45rem .8rem;border-radius:12px;background:var(--surface2);border:1px solid var(--border);font-weight:600;font-size:.92rem}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:1.05rem;margin-left:.25rem}
+.toggle{font-size:.85rem;font-weight:600;padding:.4rem .7rem;min-height:44px;background:var(--surface)}
+.toggle[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+main{max-width:760px;margin:0 auto;padding:1rem 1rem 2.2rem}
+.hidden{display:none!important}
+.hero{text-align:center;padding:1rem .5rem 1.25rem}
+.hero h1{margin:.2rem 0 .4rem;font-size:clamp(1.85rem,4.5vw,2.6rem);letter-spacing:-.03em;line-height:1.1}
+.hero p{margin:0 auto;max-width:540px;color:var(--muted);font-size:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.9rem;margin-top:1.1rem}
+.scen{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;
+  display:flex;flex-direction:column;gap:.65rem;box-shadow:var(--shadow);text-align:left;
+}
+.scen-art{width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--surface2);display:flex;align-items:center;justify-content:center}
+.scen-art svg{width:100%;height:100%;display:block}
+.scen h2{margin:0;font-size:1.12rem}
+.scen p{margin:0;font-size:.9rem;color:var(--muted);flex:1}
+.scen-meta{display:flex;align-items:center;justify-content:space-between;font-size:.8rem;color:var(--muted);font-weight:600}
+.btn-primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:700;padding:.7rem 1.15rem}
+.btn-primary:hover{filter:brightness(1.06)}
+.gallery-bar{margin-top:1.4rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem}
+.gallery-bar h3{margin:0 0 .5rem;font-size:.98rem}
+.badges{display:flex;flex-wrap:wrap;gap:.45rem}
+.badge{font-size:.8rem;padding:.3rem .65rem;border-radius:999px;background:var(--surface2);border:1px solid var(--border);color:var(--muted)}
+.badge.earned{background:color-mix(in srgb,var(--sage) 22%,var(--surface2));color:var(--ink);border-color:var(--sage)}
+.hud{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.8rem .95rem;margin-bottom:.9rem;box-shadow:var(--shadow)}
+.hud-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.6rem;font-size:.88rem;color:var(--muted);font-weight:600}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem}
+.meter{display:flex;flex-direction:column;gap:.22rem}
+.meter-label{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;font-weight:700;letter-spacing:.02em}
+.meter-track{height:10px;border-radius:999px;background:var(--surface2);overflow:hidden;border:1px solid var(--border);position:relative}
+.meter-fill{height:100%;border-radius:999px;transition:width .28s ease}
+body.calm .meter-fill{transition:none}
+.meter.warn .meter-label{color:var(--coral)}
+.card-stage{position:relative;touch-action:pan-y;user-select:none}
+.story-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:22px;overflow:hidden;
+  box-shadow:var(--shadow);transition:transform .22s ease,opacity .22s ease;
+}
+body.calm .story-card{transition:none}
+.card-art{width:100%;aspect-ratio:16/8;max-height:220px;background:var(--surface2);position:relative;overflow:hidden}
+.card-art svg{width:100%;height:100%;display:block}
+.card-body{padding:1.05rem 1.2rem 1.15rem}
+.speaker{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--accent);margin-bottom:.3rem}
+.prompt{margin:0;font-size:clamp(1.02rem,2.4vw,1.18rem);line-height:1.48;font-weight:500}
+.outcome-flash{margin-top:.75rem;padding:.55rem .75rem;border-radius:10px;background:var(--surface2);color:var(--muted);font-size:.9rem;border-left:3px solid var(--accent)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.9rem}
+.choice-btn{
+  background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:.85rem .95rem;
+  text-align:left;display:flex;flex-direction:column;gap:.25rem;min-height:68px;box-shadow:var(--shadow);
+}
+.choice-btn .ckey{font-size:.74rem;font-weight:800;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.choice-btn .ctext{font-weight:700;font-size:.96rem;line-height:1.3}
+.choice-btn.left:hover{border-color:var(--sky)}
+.choice-btn.right:hover{border-color:var(--teal)}
+.hint-dots{display:flex;gap:.45rem;margin-top:.3rem;font-size:.75rem;color:var(--muted)}
+.hint-dot{display:inline-flex;align-items:center;gap:.2rem}
+.swipe-note{text-align:center;font-size:.78rem;color:var(--muted);margin-top:.65rem}
+.end-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:1.4rem;box-shadow:var(--shadow);text-align:center}
+.end-kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--accent)}
+.end-card h2{margin:.35rem 0 .5rem;font-size:clamp(1.5rem,3.6vw,2rem)}
+.end-card p{margin:0 auto 1rem;max-width:520px;color:var(--muted)}
+.end-actions{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center;margin-top:1rem}
+@media(max-width:600px){
+  .topbar{padding:.5rem .65rem}
+  main{padding:.75rem .7rem 1.8rem}
+  .meters{grid-template-columns:repeat(2,1fr);gap:.45rem .7rem}
+  .choices{grid-template-columns:1fr}
+  .card-art{max-height:165px}
+}
+@media(max-height:460px){
+  .topbar{padding:.35rem .65rem}
+  .card-art{max-height:125px}
+  .card-body{padding:.75rem .9rem}
+  .hud{padding:.55rem .75rem;margin-bottom:.55rem}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="back" href="/">← Back to Play</a>
+    <span class="brand">Crossroads</span>
+  </div>
+  <div class="topbar-right">
+    <button type="button" class="toggle" id="btnRead" aria-pressed="false" title="Read card aloud with an offline voice if available">Read aloud: Off</button>
+    <button type="button" class="toggle" id="btnSound" aria-pressed="false">Sound: Off</button>
+    <button type="button" class="toggle" id="btnCalm" aria-pressed="false">Calm: Off</button>
+    <button type="button" class="toggle hidden" id="btnMenu">Stories</button>
+  </div>
+</header>
+
+<main>
+  <section id="viewHome">
+    <div class="hero">
+      <h1>Every choice shifts the balance</h1>
+      <p>Lead a local project through fourteen turning points. Keep energy, trust, funds and morale between empty and overload — or discover every ending along the way.</p>
+    </div>
+    <div class="grid" id="scenGrid"></div>
+    <div class="gallery-bar">
+      <h3>Endings discovered (<span id="endCount">0</span>/<span id="endTotal">0</span>)</h3>
+      <div class="badges" id="endBadges"></div>
+    </div>
+  </section>
+
+  <section id="viewPlay" class="hidden" aria-live="polite">
+    <div class="hud">
+      <div class="hud-top">
+        <span id="hudTitle">Story</span>
+        <span id="hudStep">Turn 1 / 14</span>
+      </div>
+      <div class="meters" id="metersBox"></div>
+    </div>
+
+    <div class="card-stage" id="cardStage">
+      <article class="story-card" id="storyCard">
+        <div class="card-art" id="cardArt"></div>
+        <div class="card-body">
+          <div class="speaker" id="cardSpeaker"></div>
+          <p class="prompt" id="cardPrompt"></p>
+          <div class="outcome-flash hidden" id="lastOutcome"></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="choices">
+      <button type="button" class="choice-btn left" id="btnLeft">
+        <span class="ckey">← Swipe left · A</span>
+        <span class="ctext" id="leftText"></span>
+        <span class="hint-dots" id="leftDots"></span>
+      </button>
+      <button type="button" class="choice-btn right" id="btnRight">
+        <span class="ckey">Swipe right · D →</span>
+        <span class="ctext" id="rightText"></span>
+        <span class="hint-dots" id="rightDots"></span>
+      </button>
+    </div>
+    <div class="swipe-note" id="readNote">Tap either choice, press A / D (or arrow keys), or swipe the card.</div>
+  </section>
+
+  <section id="viewEnd" class="hidden" aria-live="polite">
+    <div class="end-card">
+      <div class="end-kicker" id="endKicker">Ending</div>
+      <h2 id="endTitle"></h2>
+      <div class="card-art" style="border-radius:14px;margin:.85rem auto;max-width:440px" id="endArt"></div>
+      <p id="endBody"></p>
+      <div class="meters" id="endMeters" style="margin:1rem auto;max-width:520px;text-align:left"></div>
+      <div class="end-actions">
+        <button type="button" class="btn-primary" id="btnReplay">Play this story again</button>
+        <button type="button" id="btnOther">Choose another story</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+'use strict';
+const KEY = 'mbm.crossroads.v1';
+const METERS = [
+  {id:'energy', label:'Energy', color:'#f5b041'},
+  {id:'trust', label:'Trust', color:'#4ecdc4'},
+  {id:'funds', label:'Funds', color:'#7ab8ff'},
+  {id:'morale', label:'Morale', color:'#6ed295'}
+];
+
+function sceneArt(theme, mood){
+  const palettes = {
+    harbour:['#17314a','#245373','#f5b041','#4ecdc4'],
+    canal:['#1a3832','#2e5c52','#6ed295','#f5b041'],
+    radio:['#2a1f3d','#463266','#f06d6d','#7ab8ff'],
+    dusk:['#2b2338','#4e3a59','#f5b041','#f06d6d']
+  };
+  const [sky1,sky2,hi,acc] = palettes[theme] || palettes.harbour;
+  const shapes = {
+    harbour: `<path d="M0 165 Q160 140 320 165 T640 165 L640 280 L0 280 Z" fill="${acc}" opacity=".35"/>
+      <rect x="65" y="102" width="120" height="72" rx="6" fill="#0f2030"/>
+      <rect x="85" y="122" width="24" height="22" rx="3" fill="${hi}"/>
+      <rect x="122" y="122" width="24" height="22" rx="3" fill="${hi}"/>
+      <rect x="155" y="122" width="18" height="52" rx="2" fill="#2b4d69"/>
+      <polygon points="480,155 510,75 540,155" fill="#e8eef6"/>
+      <rect x="498" y="62" width="24" height="16" rx="3" fill="${hi}"/>
+      <circle cx="510" cy="48" r="10" fill="${hi}" opacity=".9"/>`,
+    canal: `<path d="M0 185 Q180 150 380 185 T640 175 L640 280 L0 280 Z" fill="#184e4a"/>
+      <rect x="190" y="140" width="250" height="44" rx="12" fill="#c04f4f"/>
+      <rect x="225" y="114" width="175" height="32" rx="8" fill="#f3efe6"/>
+      <rect x="242" y="124" width="24" height="14" rx="2" fill="${hi}"/>
+      <rect x="280" y="124" width="24" height="14" rx="2" fill="${hi}"/>
+      <rect x="318" y="124" width="24" height="14" rx="2" fill="${hi}"/>
+      <circle cx="115" cy="115" r="36" fill="${hi}" opacity=".85"/>
+      <rect x="108" y="140" width="14" height="55" fill="#223b33"/>`,
+    radio: `<rect x="200" y="75" width="240" height="150" rx="16" fill="#181224"/>
+      <circle cx="268" cy="145" r="36" fill="#2d2240" stroke="${acc}" stroke-width="5"/>
+      <circle cx="268" cy="145" r="14" fill="${hi}"/>
+      <rect x="328" y="112" width="84" height="16" rx="6" fill="${acc}"/>
+      <rect x="328" y="138" width="60" height="12" rx="5" fill="${hi}"/>
+      <rect x="328" y="160" width="72" height="12" rx="5" fill="#7ab8ff"/>
+      <path d="M90 120 Q120 70 150 120" fill="none" stroke="${hi}" stroke-width="6" stroke-linecap="round"/>
+      <path d="M490 120 Q520 70 550 120" fill="none" stroke="${acc}" stroke-width="6" stroke-linecap="round"/>`,
+    dusk: `<circle cx="320" cy="128" r="56" fill="${hi}" opacity=".9"/>
+      <path d="M0 190 Q160 155 320 185 T640 175 L640 280 L0 280 Z" fill="#1b1526"/>`
+  };
+  const badge = mood ? `<circle cx="58" cy="76" r="22" fill="${hi}" opacity=".95"/><text x="58" y="83" font-size="20" font-family="system-ui,sans-serif" font-weight="800" text-anchor="middle" fill="#141820">${mood}</text>` : '';
+  return `<svg viewBox="0 0 640 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="g_${theme}_${mood||'x'}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${sky1}"/><stop offset="100%" stop-color="${sky2}"/></linearGradient></defs>
+    <rect width="640" height="280" fill="url(#g_${theme}_${mood||'x'})"/>
+    <circle cx="520" cy="60" r="90" fill="${hi}" opacity=".10"/>
+    ${shapes[theme]||shapes.harbour}
+    ${badge}
+  </svg>`;
+}
+
+const SCENARIOS = [
+  {
+    id:'harbour', title:'Harbour Youth Club', theme:'harbour', tagline:'Reopen a draughty seaside hall for the half-term week.',
+    endings:{
+      win:{title:'Beacon on the Quay', text:'By Friday evening the hall is warm, humming and booked right through the term. Locals call it the best week on the harbour in years.'},
+      energy_lo:{title:'Running on Fumes', text:'You said yes to every job yourself. On Thursday afternoon the keys slip out of tired hands and the club pauses for a week to recover.'},
+      energy_hi:{title:'Too Fast, Too Loud', text:'The schedule packed three events into every hour. Everyone burned out before the final showcase and left early.'},
+      trust_lo:{title:'Empty Noticeboard', text:'Without listening to neighbours and helpers, rumours spread faster than flyers. Attendance faded before Friday.'},
+      trust_hi:{title:'Too Many Committees', text:'Every tiny decision waited for a full vote. The hall stayed spotless, though hardly anything new ever launched.'},
+      funds_lo:{title:'Meter Hits Zero', text:'The coin box ran dry before the week ended. You had to shut the lights down early and rethink the budget.'},
+      funds_hi:{title:'Cash Locked in the Tin', text:'You saved every penny and spent nothing on warmth or equipment. Visitors stopped calling back.'},
+      morale_lo:{title:'Quiet Tables', text:'Arguments over chores soured the room. By Thursday only the kettle was making a sound.'},
+      morale_hi:{title:'Party Without a Plan', text:'Everyone had such a wild laugh that nobody locked up or cleared the kitchen. The weekend reset takes work.'}
+    },
+    cards:[
+      {sp:'Caretaker', m:'C', tx:'The main heater rattles like a fishing trawler. It works on high, or you can call in a local engineer.', l:{t:'Call the engineer', d:{funds:-16,energy:8,trust:10}, o:'A neat repair and a fair invoice calm everyone down.'}, r:{t:'Wrap up in jumpers', d:{funds:10,morale:-12,energy:-6}, o:'Nobody stays near the draughty stage for long.'}},
+      {sp:'Neighbour', m:'N', tx:'Mrs. Patel asks if the afternoon music can stay indoors while her grandson naps upstairs.', l:{t:'Close the harbour doors', d:{trust:14,morale:-4,energy:-4}, o:'Quiet upstairs, warm thanks at the gate.'}, r:{t:'Keep the doors wide open', d:{trust:-16,morale:10}, o:'The sea breeze feels great; the street chat turns prickly.'}},
+      {sp:'Helper Team', m:'H', tx:'Four keen teens offer to repaint the games room tonight if you supply pizza and brushes.', l:{t:'Host the paint night', d:{funds:-12,morale:14,energy:-10}, o:'Fresh teal walls and loud laughter until eight.'}, r:{t:'Schedule it next month', d:{energy:10,morale:-10}, o:'You get an early night, though the room stays grey.'}},
+      {sp:'Council Desk', m:'D', tx:'A spare grant form lands in your inbox — deadline tomorrow morning, three pages of figures.', l:{t:'Stay late and apply', d:{energy:-14,funds:18,trust:6}, o:'The form clears with an hour to spare.'}, r:{t:'Skip it this round', d:{energy:12,funds:-10}, o:'You rest easy, though the kitty looks thin.'}},
+      {sp:'Local Baker', m:'B', tx:'The bakery offers surplus sausage rolls every noon if someone walks down with a crate.', l:{t:'Collect them daily', d:{energy:-8,morale:14,funds:8}, o:'Hot lunch brings double the crowd.'}, r:{t:'Buy packaged snacks', d:{funds:-12,energy:6,morale:-6}, o:'Simple to stack, easy to forget.'}},
+      {sp:'Sports Coach', m:'S', tx:'Rain slams the courtyard. Five-a-side is off unless you clear the main hall chairs.', l:{t:'Clear the chairs fast', d:{energy:-12,morale:14,trust:6}, o:'A loud indoor tournament saves the afternoon.'}, r:{t:'Switch to board games', d:{energy:8,morale:-8,trust:4}, o:'Calm tables, a few restless boots.'}},
+      {sp:'Harbour Café', m:'K', tx:'The café wants to run a pop-up coffee counter during your open evening and split the takings.', l:{t:'Share the counter', d:{funds:16,trust:10,morale:6}, o:'The hall smells wonderful and both tills ring.'}, r:{t:'Run your own kettle', d:{funds:-4,energy:-10,trust:-4}, o:'Queues crawl while the urn takes ages.'}},
+      {sp:'Youth Rep', m:'Y', tx:'Members vote between a quiet reading corner and a second table-tennis net.', l:{t:'Build the reading nook', d:{trust:12,morale:-2,funds:-8}, o:'Two sofas and warm lamps win over quieter visitors.'}, r:{t:'Order the extra net', d:{morale:14,funds:-12,energy:-4}, o:'Rallies bounce nonstop till closing.'}},
+      {sp:'Bus Driver', m:'T', tx:'The late coast bus stops right outside at 6:30. Shifting finish time helps rural members get home.', l:{t:'Shift closing to 6:15', d:{trust:14,energy:6,morale:-6}, o:'Parents cheer the safer journey.'}, r:{t:'Keep closing at 7:00', d:{morale:10,trust:-14}, o:'A few long walks down the dark pier upset folks.'}},
+      {sp:'Art Volunteer', m:'A', tx:'A local printmaker wants to hang giant harbour murals along the entrance corridor.', l:{t:'Clear the noticeboards', d:{morale:12,trust:-6,funds:-6}, o:'Bold colours stop passers-by at the doorway.'}, r:{t:'Keep boards for news', d:{trust:10,morale:-8}, o:'Tidy leaflets, flatter hallway.'}},
+      {sp:'Treasurer', m:'F', tx:'Subscriptions are due. Half the regular families say payday is next Friday.', l:{t:'Add a quiet grace week', d:{trust:16,funds:-14,morale:8}, o:'Nobody feels awkward walking through the door.'}, r:{t:'Hold to the posted date', d:{funds:14,trust:-16,morale:-10}, o:'Accounts look sharp; the lobby feels tense.'}},
+      {sp:'Band Leader', m:'M', tx:'A three-piece acoustic group offers a free Friday showcase if you borrow a small PA.', l:{t:'Hire the PA rig', d:{funds:-14,morale:16,trust:8}, o:'Tickets go in twenty minutes.'}, r:{t:'Go fully unplugged', d:{funds:8,morale:-8,energy:6}, o:'Intimate, though hard to hear past row three.'}},
+      {sp:'Storm Warning', m:'W', tx:'A gusty squall rolls in off the bay. Half the outdoor signs are wobbling.', l:{t:'Bring everything inside', d:{energy:-12,trust:10,funds:4}, o:'Not a single poster lost to the tide.'}, r:{t:'Leave the banners tied', d:{funds:-12,trust:-8,energy:6}, o:'One banner ends up halfway down the slipway.'}},
+      {sp:'Final Evening', m:'E', tx:'Showcase night arrives. Do you hand the microphone to the young organisers or host it yourself?', l:{t:'Hand them the mic', d:{morale:12,trust:10,energy:8}, o:'They own the room and draw the loudest cheer.'}, r:{t:'Host the whole night', d:{energy:-12,trust:-6,morale:4}, o:'Smooth timing, fewer proud faces on stage.'}}
+    ]
+  },
+  {
+    id:'canal', title:'Canal Boat Summer', theme:'canal', tagline:'Steer a community narrowboat along five locks in one bright week.',
+    endings:{
+      win:{title:'Smooth Water All the Way', text:'The narrowboat ties up at the market basin with every passenger smiling, logs tidy, and next summer already half-booked.'},
+      energy_lo:{title:'Moored at the Bend', text:'Long days at the tiller wore the crew thin. You tie up under the willows and call the week short.'},
+      energy_hi:{title:'Sprinting Through Locks', text:'Racing from dawn to dusk rattled the hull and tired out every guest on board.'},
+      trust_lo:{title:'Horn Blowing on the Towpath', text:'Anglers and walkers grew fed up with brisk passing. The harbour master flags you down for a word.'},
+      trust_hi:{title:'Too Polite to Pass', text:'You waited for every dog walker and duck family. Darkness fell two miles short of the basin.'},
+      funds_lo:{title:'Empty Diesel Tank', text:'Running the stove and engine flat out emptied the float before the final lock.'},
+      funds_hi:{title:'Cold Kettle Cruise', text:'You rationed water and tea so tightly that passengers brought their own flasks.'},
+      morale_lo:{title:'Silent Deck', text:'Rain, stiff ropes and terse instructions left everyone staring at the towpath.'},
+      morale_hi:{title:'Deckchair Chaos', text:'Sing-alongs and splashed buckets turned the narrowboat into a floating festival nobody steered.'}
+    },
+    cards:[
+      {sp:'Skipper', m:'S', tx:'Early mist clings to the basin. Wait forty minutes for clear sightlines or cast off on schedule?', l:{t:'Wait for clear water', d:{trust:12,energy:6,morale:-6}, o:'Safe start, calmer nerves on the bow.'}, r:{t:'Cast off at seven', d:{energy:-10,trust:-10,morale:10}, o:'Thrilling dawn mist; a tight squeeze at bridge two.'}},
+      {sp:'Lock Keeper', m:'L', tx:'The top gate paddle sticks halfway. Two boats queue behind you.', l:{t:'Help grease and free it', d:{energy:-12,trust:14,morale:6}, o:'The gate swings smoothly and crews wave thanks.'}, r:{t:'Radio maintenance', d:{energy:8,funds:-8,morale:-10}, o:'A long idle wait under the bridge.'}},
+      {sp:'Passengers', m:'P', tx:'Everyone votes for lunch: slow mooring by the pub garden or sandwiches underway.', l:{t:'Moor for a proper lunch', d:{funds:-12,morale:14,energy:6}, o:'Warm chips and happy legs on the grass.'}, r:{t:'Stay moving on deck', d:{energy:-10,funds:10,morale:-8}, o:'Extra miles covered, rumbling stomachs.'}},
+      {sp:'Angler', m:'A', tx:'A row of fishing poles stretches across the shaded bend.', l:{t:'Tick over dead slow', d:{trust:14,energy:-4,morale:-4}, o:'A friendly nod from the bank.'}, r:{t:'Hold cruising speed', d:{trust:-16,energy:8,morale:4}, o:'Bobbers dance in the wake and tempers rise.'}},
+      {sp:'Engineer', m:'E', tx:'The solar roof panel is covered in pollen. Cleaning takes time and soft water.', l:{t:'Scrub it clean', d:{energy:-8,funds:12,trust:6}, o:'Batteries top up to full before dusk.'}, r:{t:'Leave it till Friday', d:{energy:8,funds:-12}, o:'The engine idles extra hours to charge.'}},
+      {sp:'Nature Guide', m:'N', tx:'A pair of kingfishers dart beneath the old stone arch.', l:{t:'Drift quietly to watch', d:{morale:14,trust:10,energy:6}, o:'Pure blue flash — everybody remembers that minute.'}, r:{t:'Press on to the wharf', d:{energy:-8,morale:-10,trust:-6}, o:'Ahead of schedule, missing the magic.'}},
+      {sp:'Farm Shop', m:'F', tx:'The canalside orchard offers crates of apples and jam to resell on deck.', l:{t:'Stock the galley', d:{funds:-10,trust:12,morale:8}, o:'Fresh slices fly out before tea.'}, r:{t:'Stick to plain biscuits', d:{funds:8,morale:-10}, o:'Steady tin, quiet snack table.'}},
+      {sp:'Youth Crew', m:'Y', tx:'Two newcomers ask to try steering the tiller through the straight mile.', l:{t:'Coach them both', d:{energy:-8,morale:14,trust:8}, o:'Wide grins and steady lines past the reeds.'}, r:{t:'Keep the tiller yourself', d:{energy:-6,morale:-12,trust:-6}, o:'Dead straight course, restless crew.'}},
+      {sp:'Weather', m:'W', tx:'A heavy shower drums on the cabin roof right as the awning ropes slacken.', l:{t:'Tie up and bail out', d:{energy:-12,trust:8,funds:4}, o:'Dry bunks and tidy lockers.'}, r:{t:'Push through the rain', d:{morale:-14,energy:-8,funds:8}, o:'Soggy coats drip across the saloon.'}},
+      {sp:'Market Basin', m:'M', tx:'Saturday organisers offer a prime waterside pitch for a tiny mooring fee.', l:{t:'Book the prime pitch', d:{funds:-14,morale:14,trust:12}, o:'Crowds queue along the gangplank.'}, r:{t:'Moor past the footbridge', d:{funds:10,morale:-8,trust:-8}, o:'Quiet spot, fewer visitors.'}},
+      {sp:'Acoustic Trio', m:'T', tx:'Towpath buskers ask to play a sunset set from the bow deck.', l:{t:'Invite them aboard', d:{morale:16,trust:8,funds:-6}, o:'Lanterns glow while songs carry down the cut.'}, r:{t:'Keep deck strictly quiet', d:{trust:10,morale:-10}, o:'Peaceful dusk, early yawns.'}},
+      {sp:'Maintenance', m:'R', tx:'The bilge pump hums louder than usual. Spare belt in the locker costs an hour.', l:{t:'Fit the spare belt now', d:{energy:-10,funds:-8,trust:12}, o:'Smooth hush returns below deck.'}, r:{t:'Monitor it till home', d:{energy:10,funds:-12,trust:-10}, o:'Everyone keeps an anxious ear on the floorboards.'}},
+      {sp:'Local Paper', m:'J', tx:'A photographer waves from the lock bridge asking for a group wave.', l:{t:'Pose together safely', d:{trust:12,morale:12,energy:-6}, o:'A sunny front-page snap boosts next month.'}, r:{t:'Skip the photo', d:{energy:8,morale:-6,trust:-6}, o:'Quiet exit with zero fuss.'}},
+      {sp:'Final Lock', m:'K', tx:'The last gate opens into the market basin. Let the crew handle the bow lines?', l:{t:'Let them bring her in', d:{morale:12,trust:10,energy:8}, o:'Textbook gentle touch against the timber.'}, r:{t:'Take both lines yourself', d:{energy:-10,trust:-4,morale:-4}, o:'Safe landing, tired shoulders.'}}
+    ]
+  },
+  {
+    id:'radio', title:'Station Radio Week', theme:'radio', tagline:'Run a pop-up community station from Monday morning to Sunday night.',
+    endings:{
+      win:{title:'Loud and Clear Across Town', text:'Listeners ring the studio all Sunday praising local voices, crisp sound and friendly warmth. The licence gets renewed for a full season.'},
+      energy_lo:{title:'Dead Air at Dawn', text:'Too many late-night edits left nobody awake for the breakfast cue. A polite automated playlist took over.'},
+      energy_hi:{title:'Red-Lining the Desk', text:'You packed jingles, callers and live bands into every minute. The mixer finally asked for a breather.'},
+      trust_lo:{title:'Switched Off', text:'Skipped checks and missed shout-outs lost listeners’ trust. The request line went quiet.'},
+      trust_hi:{title:'Too Safe to Sparkle', text:'Endless sign-off meetings kept every show stiff and scripted. Listeners drifted to livelier dials.'},
+      funds_lo:{title:'Power Cord Pulled', text:'Streaming fees and studio hires drained the budget before Sunday’s finale.'},
+      funds_hi:{title:'Borrowed Tape Only', text:'Saving every penny meant skipping a proper microphone. Voices sounded like they came from a biscuit tin.'},
+      morale_lo:{title:'Headphones on the Hook', text:'Sharp criticism on air left presenters reluctant to step back into the booth.'},
+      morale_hi:{title:'Inside-Joke Marathon', text:'The studio laughed nonstop for four hours while listeners wondered what on earth was happening.'}
+    },
+    cards:[
+      {sp:'Producer', m:'P', tx:'Breakfast presenter arrives hoarse. Play calm vinyl or step in live yourself?', l:{t:'Step in on the mic', d:{energy:-12,trust:10,morale:6}, o:'Warm greetings steady the morning slot.'}, r:{t:'Run the mellow tape', d:{energy:10,morale:-8,trust:-6}, o:'Easy listening, fewer shout-outs.'}},
+      {sp:'Engineer', m:'E', tx:'A spare condenser mic pops on every "P". Buying a proper foam shield cleans it right up.', l:{t:'Buy the shield today', d:{funds:-12,trust:12,morale:6}, o:'Crystal clear vocals instantly.'}, r:{t:'Tape a thin sock over it', d:{funds:8,trust:-10,morale:6}, o:'Works sort of; jokes fly online.'}},
+      {sp:'Local School', m:'S', tx:'A media class asks to record a ten-minute community weather and news roundup.', l:{t:'Book the noon slot', d:{trust:14,morale:12,energy:-8}, o:'Parents tune in across three postcodes.'}, r:{t:'Offer a Sunday replay', d:{energy:8,morale:-8,trust:-4}, o:'Tidy booth, disappointed students.'}},
+      {sp:'Vinyl Club', m:'V', tx:'Collectors offer six crates of classic soul records for Friday night — no fee.', l:{t:'Clear the back shelf', d:{morale:14,energy:-8,funds:8}, o:'Friday night hits record ears.'}, r:{t:'Keep digital playlists', d:{energy:8,morale:-10}, o:'Predictable transitions, smaller buzz.'}},
+      {sp:'Sponsor', m:'$', tx:'A local bike shop offers to fund the weekend show in exchange for short hourly plugs.', l:{t:'Sign the fair deal', d:{funds:18,trust:-4,energy:-4}, o:'Rent covered and extra workshop vouchers.'}, r:{t:'Stay completely ad-free', d:{funds:-12,trust:12,morale:6}, o:'Clean airwaves, tighter purse strings.'}},
+      {sp:'Caller Line', m:'C', tx:'A regular caller rambles on cheerfully past the weather sting.', l:{t:'Ease gently to music', d:{trust:10,morale:4,energy:-4}, o:'Kind sign-off keeps everybody smiling.'}, r:{t:'Cut straight to the jingle', d:{trust:-14,morale:-8,energy:6}, o:'Sharp timing, awkward silence after.'}},
+      {sp:'Tech Glitch', m:'G', tx:'The streaming box freezes during lunchtime requests.', l:{t:'Reboot cleanly on backup', d:{energy:-10,trust:12,funds:-6}, o:'Listeners barely notice the five-second dip.'}, r:{t:'Play acoustic filler', d:{morale:10,trust:-8,energy:-6}, o:'Charming, slightly wobbly.'}},
+      {sp:'Poetry Night', m:'Q', tx:'A quiet spoken-word group wants an hour on Thursday after dinner.', l:{t:'Give them the hour', d:{trust:12,morale:8,funds:-4}, o:'Gentle stories draw thoughtful messages.'}, r:{t:'Run high-energy trivia', d:{morale:12,trust:-10,energy:-6}, o:'Fast buzz, quieter listeners skip it.'}},
+      {sp:'Snack Run', m:'K', tx:'Crew morale dips during the long afternoon edit.', l:{t:'Order warm samosas', d:{funds:-10,morale:14,energy:6}, o:'Smiles return along the mixing desk.'}, r:{t:'Power through with tea', d:{funds:6,morale:-10,energy:-8}, o:'Kettle whistles over tired edits.'}},
+      {sp:'Accessibility', m:'A', tx:'A listener asks for plain-text transcripts of the daily interviews.', l:{t:'Publish tidy transcripts', d:{energy:-10,trust:16,morale:6}, o:'Dozens share the readable summaries.'}, r:{t:'Promise it next month', d:{energy:8,trust:-14}, o:'Audio stays great, access lags behind.'}},
+      {sp:'Live Band', m:'B', tx:'Four teens turn up with amps bigger than the booth door.', l:{t:'Set up in the lobby', d:{energy:-12,morale:16,trust:8}, o:'Unforgettable live sound bounces off the brick.'}, r:{t:'Ask for acoustic only', d:{morale:-10,trust:6,energy:8}, o:'Tidy volumes, sheepish guitarists.'}},
+      {sp:'Fact Check', m:'F', tx:'An exciting rumour about the town park lands ten minutes before the news.', l:{t:'Verify before reading', d:{trust:14,energy:-8,morale:-2}, o:'Accurate bulletin, rock-solid reputation.'}, r:{t:'Mention it unconfirmed', d:{trust:-16,morale:8}, o:'Corrections dominate the next hour.'}},
+      {sp:'Power Surge', m:'W', tx:'Flickering street lights warn of a brief cut during the peak evening mix.', l:{t:'Switch to battery pack', d:{funds:-10,trust:12,energy:-6}, o:'Not a single bar drops out.'}, r:{t:'Ride the mains line', d:{energy:6,trust:-12,morale:-8}, o:'A two-minute blackout sparks panic.'}},
+      {sp:'Sunday Finale', m:'Z', tx:'Closing song approaches. Hand the desk to the first-time presenters?', l:{t:'Let them close the week', d:{morale:12,trust:10,energy:8}, o:'Their warm sign-off brings applause in the corridor.'}, r:{t:'Close it solo', d:{energy:-10,trust:-4,morale:-6}, o:'Polished finish, quieter celebration.'}}
+    ]
+  }
+];
+
+let state = loadState();
+let current = null, step = 0, stats = {}, lastNote = '', audioCtx = null, dragStartX = null;
+
+function defaultState(){ return {sound:false, calm:false, read:false, endings:{}}; }
+function loadState(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return defaultState();
+    const p = JSON.parse(raw);
+    return {sound:!!p.sound, calm:!!p.calm, read:!!p.read, endings:(p.endings && typeof p.endings==='object')?p.endings:{}};
+  }catch(_){ return defaultState(); }
+}
+function saveState(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(_){}
+}
+function playTone(freq, dur, vol){
+  if(!state.sound || state.calm) return;
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    if(!audioCtx) audioCtx = new AC();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = 'triangle'; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol||0.06, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + (dur||0.12));
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + (dur||0.12));
+  }catch(_){}
+}
+function speak(text){
+  if(!state.read) return;
+  try{
+    if(!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+    const localGb = voices.find(v => v.localService && /en[-_]GB/i.test(v.lang)) || voices.find(v => v.localService && /^en/i.test(v.lang));
+    if(!localGb){
+      const note = document.getElementById('readNote');
+      if(note) note.textContent = 'No offline English voice is installed on this device, so Read aloud stays silent.';
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = localGb; u.lang = localGb.lang; u.rate = 0.96;
+    window.speechSynthesis.speak(u);
+  }catch(_){}
+}
+function stopSpeak(){
+  try{ if('speechSynthesis' in window) window.speechSynthesis.cancel(); }catch(_){}
+}
+
+const el = id => document.getElementById(id);
+
+function syncToggles(){
+  document.body.classList.toggle('calm', state.calm);
+  el('btnSound').setAttribute('aria-pressed', String(state.sound));
+  el('btnSound').textContent = 'Sound: ' + (state.sound ? 'On' : 'Off');
+  el('btnCalm').setAttribute('aria-pressed', String(state.calm));
+  el('btnCalm').textContent = 'Calm: ' + (state.calm ? 'On' : 'Off');
+  el('btnRead').setAttribute('aria-pressed', String(state.read));
+  el('btnRead').textContent = 'Read aloud: ' + (state.read ? 'On' : 'Off');
+}
+
+function showView(name){
+  el('viewHome').classList.toggle('hidden', name !== 'home');
+  el('viewPlay').classList.toggle('hidden', name !== 'play');
+  el('viewEnd').classList.toggle('hidden', name !== 'end');
+  el('btnMenu').classList.toggle('hidden', name === 'home');
+}
+
+function renderHome(){
+  const grid = el('scenGrid');
+  grid.innerHTML = '';
+  let totalEnds = 0, earnedEnds = 0;
+  const badges = [];
+  SCENARIOS.forEach(sc => {
+    const keys = Object.keys(sc.endings);
+    totalEnds += keys.length;
+    const got = keys.filter(k => state.endings[sc.id + ':' + k]).length;
+    earnedEnds += got;
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'scen';
+    btn.innerHTML = `<div class="scen-art">${sceneArt(sc.theme,'')}</div>
+      <h2>${sc.title}</h2>
+      <p>${sc.tagline}</p>
+      <div class="scen-meta"><span>14 turns</span><span>${got}/${keys.length} endings</span></div>`;
+    btn.addEventListener('click', () => startScenario(sc.id));
+    grid.appendChild(btn);
+    if(state.endings[sc.id + ':win']) badges.push({label: sc.title + ': Balanced', earned: true});
+    else badges.push({label: sc.title + ': Balanced', earned: false});
+  });
+  el('endCount').textContent = String(earnedEnds);
+  el('endTotal').textContent = String(totalEnds);
+  el('endBadges').innerHTML = badges.map(b => `<span class="badge${b.earned?' earned':''}">${b.earned?'✓ ':''}${b.label}</span>`).join('');
+  showView('home');
+}
+
+function renderMeters(container, values){
+  container.innerHTML = METERS.map(m => {
+    const v = Math.max(0, Math.min(100, values[m.id]));
+    const warn = v <= 20 || v >= 85;
+    return `<div class="meter${warn?' warn':''}">
+      <div class="meter-label"><span>${m.label}</span><span>${v}</span></div>
+      <div class="meter-track"><div class="meter-fill" style="width:${v}%;background:${warn?'var(--coral)':m.color}"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function hintDots(deltas){
+  return METERS.filter(m => deltas[m.id]).map(m => {
+    const dir = deltas[m.id] > 0 ? '▲' : '▼';
+    return `<span class="hint-dot" style="color:${m.color}">${dir} ${m.label}</span>`;
+  }).join('');
+}
+
+function startScenario(id){
+  current = SCENARIOS.find(s => s.id === id) || SCENARIOS[0];
+  step = 0; lastNote = '';
+  stats = {energy:50, trust:50, funds:50, morale:50};
+  playTone(440, 0.1, 0.06);
+  renderCard();
+  showView('play');
+}
+
+function renderCard(){
+  const card = current.cards[step];
+  el('hudTitle').textContent = current.title;
+  el('hudStep').textContent = `Turn ${step + 1} / ${current.cards.length}`;
+  renderMeters(el('metersBox'), stats);
+  el('cardArt').innerHTML = sceneArt(current.theme, card.m);
+  el('cardSpeaker').textContent = card.sp;
+  el('cardPrompt').textContent = card.tx;
+  if(lastNote){
+    el('lastOutcome').textContent = lastNote;
+    el('lastOutcome').classList.remove('hidden');
+  } else {
+    el('lastOutcome').classList.add('hidden');
+  }
+  el('leftText').textContent = card.l.t;
+  el('leftDots').innerHTML = hintDots(card.l.d);
+  el('rightText').textContent = card.r.t;
+  el('rightDots').innerHTML = hintDots(card.r.d);
+  el('storyCard').style.transform = '';
+  el('storyCard').style.opacity = '1';
+  speak(`${card.sp}. ${card.tx} Option A: ${card.l.t}. Option B: ${card.r.t}.`);
+}
+
+function finish(endKey){
+  stopSpeak();
+  const info = current.endings[endKey] || current.endings.win;
+  const fullKey = current.id + ':' + endKey;
+  const isNew = !state.endings[fullKey];
+  state.endings[fullKey] = 1;
+  saveState();
+  el('endKicker').textContent = (endKey === 'win' ? 'Balanced Ending' : 'Turning Point') + (isNew ? ' · New discovery!' : '');
+  el('endTitle').textContent = info.title;
+  el('endArt').innerHTML = sceneArt(endKey === 'win' ? current.theme : 'dusk', endKey === 'win' ? '★' : '!');
+  el('endBody').textContent = info.text;
+  renderMeters(el('endMeters'), stats);
+  playTone(endKey === 'win' ? 587 : 240, 0.25, 0.08);
+  showView('end');
+  speak(`${info.title}. ${info.text}`);
+}
+
+function choose(side){
+  if(!current || el('viewPlay').classList.contains('hidden')) return;
+  const card = current.cards[step];
+  const opt = side === 'left' ? card.l : card.r;
+  playTone(side === 'left' ? 392 : 494, 0.09, 0.06);
+  METERS.forEach(m => {
+    stats[m.id] = Math.max(0, Math.min(100, stats[m.id] + (opt.d[m.id] || 0)));
+  });
+  for(const m of METERS){
+    if(stats[m.id] <= 0){ finish(m.id + '_lo'); return; }
+    if(stats[m.id] >= 100){ finish(m.id + '_hi'); return; }
+  }
+  lastNote = opt.o;
+  step++;
+  if(step >= current.cards.length){ finish('win'); return; }
+  renderCard();
+}
+
+el('btnSound').addEventListener('click', () => { state.sound = !state.sound; saveState(); syncToggles(); if(state.sound) playTone(523, 0.1, 0.06); });
+el('btnCalm').addEventListener('click', () => { state.calm = !state.calm; saveState(); syncToggles(); });
+el('btnRead').addEventListener('click', () => {
+  state.read = !state.read; saveState(); syncToggles();
+  if(!state.read) stopSpeak();
+  else if(current && !el('viewPlay').classList.contains('hidden')){
+    const c = current.cards[step]; speak(`${c.sp}. ${c.tx}`);
+  }
+});
+el('btnMenu').addEventListener('click', () => { stopSpeak(); renderHome(); });
+el('btnLeft').addEventListener('click', () => choose('left'));
+el('btnRight').addEventListener('click', () => choose('right'));
+el('btnReplay').addEventListener('click', () => startScenario(current.id));
+el('btnOther').addEventListener('click', () => renderHome());
+
+document.addEventListener('keydown', e => {
+  if(el('viewPlay').classList.contains('hidden')) return;
+  if(e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A'){ e.preventDefault(); choose('left'); }
+  if(e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D'){ e.preventDefault(); choose('right'); }
+});
+
+const stage = el('cardStage');
+stage.addEventListener('pointerdown', e => { dragStartX = e.clientX; });
+stage.addEventListener('pointermove', e => {
+  if(dragStartX === null || state.calm) return;
+  const dx = e.clientX - dragStartX;
+  el('storyCard').style.transform = `translateX(${Math.max(-90, Math.min(90, dx * 0.45))}px) rotate(${dx * 0.02}deg)`;
+});
+stage.addEventListener('pointerup', e => {
+  if(dragStartX === null) return;
+  const dx = e.clientX - dragStartX;
+  dragStartX = null;
+  el('storyCard').style.transform = '';
+  if(dx < -55) choose('left');
+  else if(dx > 55) choose('right');
+});
+stage.addEventListener('pointercancel', () => { dragStartX = null; el('storyCard').style.transform = ''; });
+
+syncToggles();
+renderHome();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Beat Bench · Made by Matt</title>
+<style>
+:root{
+  --bg:#0f131b;--surface:#181f2c;--surface2:#222c3e;--ink:#f4f7fc;--muted:#a4b0c6;
+  --accent:#ff8a4c;--accent-ink:#11151d;--c1:#ff6b6b;--c2:#ffd166;--c3:#4ecdc4;--c4:#7aa7ff;
+  --border:rgba(255,255,255,.11);--radius:16px;
+}
+body.calm{
+  --bg:#e9edf0;--surface:#f7f9fa;--surface2:#dee5e9;--ink:#1d2833;--muted:#526170;
+  --accent:#3b6e8c;--accent-ink:#f8fafb;--c1:#9c5a5a;--c2:#8c7840;--c3:#3d7f7a;--c4:#466f9d;
+  --border:rgba(29,40,51,.14);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+a,button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--border);background:var(--surface2);border-radius:11px;min-height:44px;padding:.45rem .85rem}
+button:hover{border-color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem;padding:.55rem .9rem;background:var(--surface);border-bottom:1px solid var(--border)}
+.tl,.tr{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;padding:.4rem .8rem;border-radius:11px;background:var(--surface2);border:1px solid var(--border);font-weight:600;font-size:.9rem}
+.brand{font-weight:800;font-size:1.05rem;letter-spacing:-.02em;margin-left:.2rem}
+.toggle{font-size:.84rem;font-weight:600;background:var(--bg);padding:.35rem .7rem}
+.toggle[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+main{max-width:860px;margin:0 auto;padding:.9rem .9rem 2rem}
+.hidden{display:none!important}
+.tabs{display:flex;gap:.5rem;margin-bottom:.9rem;flex-wrap:wrap}
+.tab{font-weight:700;padding:.5rem 1rem}
+.tab.active{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-bottom:.9rem}
+.row{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+.row.between{justify-content:space-between}
+.pill{font-size:.84rem;font-weight:700;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:.35rem .75rem;min-height:44px}
+.pill.sel{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.btn-primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:800;padding:.55rem 1.15rem}
+.stats{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.9rem;font-weight:700}
+.stats span{color:var(--muted)} .stats strong{color:var(--ink)}
+.lane-wrap{position:relative;height:300px;background:var(--bg);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-top:.75rem}
+.lanes{display:grid;height:100%}
+.lane{position:relative;border-right:1px solid var(--border)}
+.lane:last-child{border-right:none}
+.hit-line{position:absolute;left:0;right:0;bottom:48px;height:4px;background:var(--accent);opacity:.85;z-index:2}
+.note{position:absolute;left:12%;right:12%;height:18px;border-radius:9px;transform:translateY(-50%);z-index:3}
+.judge{position:absolute;top:12px;left:50%;transform:translateX(-50%);font-weight:900;font-size:1.15rem;letter-spacing:.04em;z-index:5;min-height:28px;color:var(--accent)}
+.pause-ov{position:absolute;inset:0;background:rgba(15,19,27,.84);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;z-index:10;color:#fff}
+body.calm .pause-ov{background:rgba(233,237,240,.92);color:var(--ink)}
+.pads{display:grid;gap:.55rem;margin-top:.65rem}
+.pad{min-height:58px;font-weight:800;font-size:1rem;border-width:2px;user-select:none;touch-action:manipulation}
+.pad.flash{transform:scale(.96);filter:brightness(1.22)}
+.seq-grid{display:grid;gap:.4rem;margin-top:.75rem;overflow-x:auto;padding-bottom:.25rem}
+.seq-row{display:grid;grid-template-columns:72px repeat(16,minmax(26px,1fr));gap:4px;align-items:center}
+.seq-lbl{font-size:.82rem;font-weight:700;color:var(--muted)}
+.cell{min-height:36px;min-width:26px;padding:0;border-radius:7px;background:var(--surface2);border:1px solid var(--border)}
+.cell.beat{border-color:color-mix(in srgb,var(--ink) 28%,transparent)}
+.cell.on{border-color:transparent}
+.cell.on.r0{background:var(--c1)} .cell.on.r1{background:var(--c2)} .cell.on.r2{background:var(--c3)} .cell.on.r3{background:var(--c4)}
+.cell.playhead{outline:2.5px solid var(--ink);outline-offset:1px}
+.cell.target{box-shadow:inset 0 0 0 2px var(--accent)}
+.muted{color:var(--muted);font-size:.88rem}
+.status{margin-top:.6rem;font-weight:600;font-size:.9rem;min-height:1.4em;color:var(--c3)}
+@media(max-width:680px){
+  .lane-wrap{height:230px}
+  .seq-row{grid-template-columns:54px repeat(16,minmax(28px,1fr))}
+  main{padding:.65rem .6rem 1.8rem}
+}
+@media(max-height:460px){
+  .lane-wrap{height:185px}
+  .pad{min-height:46px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="tl">
+    <a class="back" href="/">← Back to Play</a>
+    <span class="brand">Beat Bench</span>
+  </div>
+  <div class="tr">
+    <button type="button" class="toggle" id="btnSound" aria-pressed="false">Sound: Off</button>
+    <button type="button" class="toggle" id="btnCalm" aria-pressed="false">Calm: Off</button>
+  </div>
+</header>
+
+<main>
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab active" id="tabRhythm" role="tab" aria-selected="true">Rhythm Run</button>
+    <button type="button" class="tab" id="tabLoop" role="tab" aria-selected="false">Loop Lab</button>
+  </div>
+
+  <section id="secRhythm">
+    <div class="panel">
+      <div class="row between">
+        <div class="row" id="trackBtns"></div>
+        <div class="row" id="laneBtns">
+          <button type="button" class="pill" data-lanes="1">1-key</button>
+          <button type="button" class="pill sel" data-lanes="2">2-key</button>
+          <button type="button" class="pill" data-lanes="4">4-key</button>
+        </div>
+      </div>
+      <div class="row between" style="margin-top:.7rem">
+        <div class="stats">
+          <div><span>Score </span><strong id="rScore">0</strong></div>
+          <div><span>Combo </span><strong id="rCombo">0</strong></div>
+          <div><span>Accuracy </span><strong id="rAcc">100%</strong></div>
+          <div><span>Best </span><strong id="rBest">0</strong></div>
+        </div>
+        <div class="row">
+          <button type="button" class="btn-primary" id="btnRStart">Start track</button>
+          <button type="button" id="btnRPause" disabled>⏸ Pause</button>
+        </div>
+      </div>
+      <div class="lane-wrap" id="laneWrap">
+        <div class="judge" id="rJudge">Ready</div>
+        <div class="hit-line"></div>
+        <div class="lanes" id="lanes"></div>
+        <div class="pause-ov hidden" id="pauseOv">
+          <strong>Paused</strong>
+          <button type="button" class="btn-primary" id="btnRResume">Resume</button>
+        </div>
+      </div>
+      <div class="pads" id="pads"></div>
+      <p class="muted" style="margin:.6rem 0 0">Keys: 1-key uses Space · 2-key uses F / J · 4-key uses D / F / J / K · P pauses. Works silently with visual pulses in Calm mode or with Sound off.</p>
+    </div>
+  </section>
+
+  <section id="secLoop" class="hidden">
+    <div class="panel">
+      <div class="row between">
+        <div class="row">
+          <button type="button" class="btn-primary" id="btnSeqPlay">Play loop</button>
+          <button type="button" id="btnSeqClear">Clear</button>
+          <label class="muted" style="display:flex;align-items:center;gap:.4rem">BPM <input type="range" id="bpmSlider" min="70" max="150" value="106"> <strong id="bpmVal">106</strong></label>
+        </div>
+        <div class="row">
+          <button type="button" class="pill" data-preset="0">Rock</button>
+          <button type="button" class="pill" data-preset="1">House</button>
+          <button type="button" class="pill" data-preset="2">Shuffle</button>
+        </div>
+      </div>
+      <div class="seq-grid" id="seqGrid"></div>
+      <div class="row between" style="margin-top:.85rem">
+        <div class="row">
+          <strong style="font-size:.9rem">Match-the-Groove:</strong>
+          <select id="chalSelect" style="background:var(--surface2);color:var(--ink);border:1px solid var(--border);border-radius:9px;min-height:44px;padding:0 .6rem">
+            <option value="">Free studio</option>
+            <option value="0">Challenge 1: Four on the floor</option>
+            <option value="1">Challenge 2: Backbeat snap</option>
+            <option value="2">Challenge 3: Hat pulse</option>
+            <option value="3">Challenge 4: Bass bounce</option>
+            <option value="4">Challenge 5: Offbeat pop</option>
+            <option value="5">Challenge 6: Full groove</option>
+          </select>
+          <button type="button" id="btnCheckChal">Check match</button>
+        </div>
+        <div class="row">
+          <button type="button" data-slot="0" id="slotSave0">Save 1</button>
+          <button type="button" data-slot="1" id="slotSave1">Save 2</button>
+          <button type="button" data-slot="2" id="slotSave2">Save 3</button>
+          <button type="button" data-load="0" id="slotLoad0">Load 1</button>
+          <button type="button" data-load="1" id="slotLoad1">Load 2</button>
+          <button type="button" data-load="2" id="slotLoad2">Load 3</button>
+        </div>
+      </div>
+      <div class="status" id="seqStatus" aria-live="polite">Tap squares to build a 16-step beat. Enable Sound at the top to hear your groove.</div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+'use strict';
+const KEY = 'mbm.beatbench.v1';
+const COLORS = ['var(--c1)','var(--c2)','var(--c3)','var(--c4)'];
+const ROW_NAMES = ['Kick','Snare','Hat','Synth'];
+const KEY_MAP = {1:[' '], 2:['f','j'], 4:['d','f','j','k']};
+const KEY_LABEL = {1:['SPACE'], 2:['F','J'], 4:['D','F','J','K']};
+
+const TRACKS = [
+  {id:'sunrise', name:'Morning Bounce', bpm:96, len:24},
+  {id:'harbour', name:'Harbour Cruise', bpm:112, len:28},
+  {id:'sprint',  name:'Neon Sprint',    bpm:128, len:32}
+];
+
+const PRESETS = [
+  [[1,0,0,0,1,0,0,0,1,0,1,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],[0,0,1,0,0,0,1,0,0,0,0,0,1,0,0,0]],
+  [[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0],[1,0,0,1,0,0,1,0,0,0,1,0,0,0,0,0]],
+  [[1,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1],[1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1],[0,0,1,0,0,1,0,0,0,0,1,0,0,0,1,0]]
+];
+
+const CHALLENGES = [
+  [[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],
+  [[1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],
+  [[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],
+  [[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0]],
+  [[1,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],
+  [[1,0,0,0,1,0,0,0,1,0,1,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0],[1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0]]
+];
+
+let state = loadState();
+let audioCtx = null;
+let laneCount = 2, trackIdx = 0;
+let playing = false, paused = false, raf = 0, songTime = 0, lastTs = 0;
+let notes = [], score = 0, combo = 0, hits = 0, totalNotes = 0;
+let grid = PRESETS[0].map(r => r.slice());
+let seqTimer = 0, seqStep = -1, seqPlaying = false, activeChallenge = null;
+
+function defState(){ return {sound:false, calm:false, best:{}, slots:[null,null,null], solved:{}}; }
+function loadState(){
+  try{
+    const p = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if(!p) return defState();
+    return {
+      sound:!!p.sound, calm:!!p.calm,
+      best:(p.best && typeof p.best==='object')?p.best:{},
+      slots:Array.isArray(p.slots)&&p.slots.length===3?p.slots:[null,null,null],
+      solved:(p.solved && typeof p.solved==='object')?p.solved:{}
+    };
+  }catch(_){ return defState(); }
+}
+function saveState(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(_){} }
+
+function getAC(){
+  if(!state.sound || state.calm) return null;
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    if(!audioCtx) audioCtx = new AC();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }catch(_){ return null; }
+}
+function synthRow(row){
+  const ac = getAC(); if(!ac) return;
+  const t = ac.currentTime;
+  if(row === 0){
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+    g.gain.setValueAtTime(0.14, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.17);
+  } else if(row === 1){
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(210, t); o.frequency.exponentialRampToValueAtTime(90, t + 0.08);
+    g.gain.setValueAtTime(0.11, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.1);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.11);
+  } else if(row === 2){
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'square'; o.frequency.setValueAtTime(880, t);
+    g.gain.setValueAtTime(0.03, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.05);
+  } else {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(330, t);
+    g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.19);
+  }
+}
+
+const el = id => document.getElementById(id);
+
+function syncToggles(){
+  document.body.classList.toggle('calm', state.calm);
+  el('btnSound').setAttribute('aria-pressed', String(state.sound));
+  el('btnSound').textContent = 'Sound: ' + (state.sound ? 'On' : 'Off');
+  el('btnCalm').setAttribute('aria-pressed', String(state.calm));
+  el('btnCalm').textContent = 'Calm: ' + (state.calm ? 'On' : 'Off');
+}
+
+function buildTrackBtns(){
+  el('trackBtns').innerHTML = '';
+  TRACKS.forEach((tr, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pill' + (i === trackIdx ? ' sel' : '');
+    b.textContent = `${tr.name} (${tr.bpm})`;
+    b.addEventListener('click', () => { trackIdx = i; buildTrackBtns(); updateBest(); stopRun(); });
+    el('trackBtns').appendChild(b);
+  });
+}
+
+function buildLanes(){
+  const lanesEl = el('lanes'), padsEl = el('pads');
+  lanesEl.style.gridTemplateColumns = `repeat(${laneCount},1fr)`;
+  padsEl.style.gridTemplateColumns = `repeat(${laneCount},1fr)`;
+  lanesEl.innerHTML = ''; padsEl.innerHTML = '';
+  for(let i = 0; i < laneCount; i++){
+    const d = document.createElement('div'); d.className = 'lane'; d.dataset.lane = String(i);
+    lanesEl.appendChild(d);
+    const p = document.createElement('button'); p.type = 'button'; p.className = 'pad';
+    p.dataset.lane = String(i); p.style.borderColor = COLORS[i];
+    p.textContent = KEY_LABEL[laneCount][i];
+    p.addEventListener('pointerdown', e => { e.preventDefault(); hitLane(i); });
+    padsEl.appendChild(p);
+  }
+}
+
+function updateBest(){
+  const key = TRACKS[trackIdx].id + '_' + laneCount;
+  el('rBest').textContent = String(state.best[key] || 0);
+}
+
+function stopRun(){
+  playing = false; paused = false; cancelAnimationFrame(raf);
+  el('pauseOv').classList.add('hidden');
+  el('btnRPause').disabled = true;
+  el('btnRPause').textContent = '⏸ Pause';
+  el('rJudge').textContent = 'Ready';
+  el('lanes').querySelectorAll('.note').forEach(n => n.remove());
+}
+
+function startRun(){
+  stopRun();
+  const tr = TRACKS[trackIdx];
+  const beat = 60 / tr.bpm;
+  notes = [];
+  let seed = (trackIdx + 1) * 137 + laneCount * 41;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  for(let i = 0; i < tr.len; i++){
+    const lane = Math.floor(rnd() * laneCount);
+    const t = 1.4 + i * beat * (i % 4 === 3 && laneCount > 1 ? 0.95 : 1);
+    notes.push({id:i, lane, time:t, state:'pending', el:null});
+  }
+  totalNotes = notes.length; score = 0; combo = 0; hits = 0; songTime = 0;
+  playing = true; paused = false; lastTs = performance.now();
+  el('rScore').textContent = '0'; el('rCombo').textContent = '0'; el('rAcc').textContent = '100%';
+  el('rJudge').textContent = 'Go!';
+  el('btnRPause').disabled = false;
+  raf = requestAnimationFrame(tick);
+}
+
+function togglePause(){
+  if(!playing) return;
+  paused = !paused;
+  el('pauseOv').classList.toggle('hidden', !paused);
+  el('btnRPause').textContent = paused ? '▶ Resume' : '⏸ Pause';
+  if(!paused){ lastTs = performance.now(); raf = requestAnimationFrame(tick); }
+}
+
+function hitLane(lane){
+  const pad = el('pads').querySelector(`[data-lane="${lane}"]`);
+  if(pad){ pad.classList.add('flash'); setTimeout(() => pad.classList.remove('flash'), 90); }
+  synthRow(lane % 4);
+  if(!playing || paused) return;
+  let best = null, bestDiff = 999;
+  for(const n of notes){
+    if(n.state !== 'pending' || n.lane !== lane) continue;
+    const diff = Math.abs(n.time - songTime);
+    if(diff < bestDiff){ bestDiff = diff; best = n; }
+  }
+  if(best && bestDiff <= 0.24){
+    best.state = 'hit';
+    if(best.el) best.el.remove();
+    hits++; combo++;
+    const pts = bestDiff <= 0.11 ? 100 : 60;
+    score += pts + Math.min(combo, 10) * 5;
+    el('rJudge').textContent = bestDiff <= 0.11 ? 'PERFECT!' : 'GOOD';
+    el('rScore').textContent = String(score);
+    el('rCombo').textContent = String(combo);
+    const done = notes.filter(n => n.state !== 'pending').length;
+    el('rAcc').textContent = Math.round((hits / Math.max(1, done)) * 100) + '%';
+  }
+}
+
+function tick(ts){
+  if(!playing || paused) return;
+  const dt = Math.min(0.05, (ts - lastTs) / 1000);
+  lastTs = ts; songTime += dt;
+  const h = el('laneWrap').clientHeight || 260;
+  const hitY = h - 48;
+  const travel = state.calm ? 2.1 : 1.65;
+  for(const n of notes){
+    if(n.state !== 'pending') continue;
+    const ahead = n.time - songTime;
+    if(ahead < -0.26){
+      n.state = 'miss'; combo = 0;
+      if(n.el) n.el.remove();
+      el('rCombo').textContent = '0';
+      el('rJudge').textContent = 'Miss';
+      const done = notes.filter(x => x.state !== 'pending').length;
+      el('rAcc').textContent = Math.round((hits / Math.max(1, done)) * 100) + '%';
+      continue;
+    }
+    if(ahead <= travel){
+      if(!n.el){
+        const d = document.createElement('div'); d.className = 'note';
+        d.style.background = COLORS[n.lane];
+        el('lanes').children[n.lane].appendChild(d);
+        n.el = d;
+      }
+      const frac = 1 - (ahead / travel);
+      n.el.style.top = (frac * hitY) + 'px';
+    }
+  }
+  if(notes.every(n => n.state !== 'pending')){
+    playing = false; el('btnRPause').disabled = true;
+    const key = TRACKS[trackIdx].id + '_' + laneCount;
+    if(score > (state.best[key] || 0)){ state.best[key] = score; saveState(); updateBest(); }
+    el('rJudge').textContent = `Finish! ${score} pts`;
+    return;
+  }
+  raf = requestAnimationFrame(tick);
+}
+
+function renderSeq(){
+  const box = el('seqGrid'); box.innerHTML = '';
+  const target = activeChallenge !== null ? CHALLENGES[activeChallenge] : null;
+  for(let r = 0; r < 4; r++){
+    const row = document.createElement('div'); row.className = 'seq-row';
+    const lbl = document.createElement('div'); lbl.className = 'seq-lbl'; lbl.textContent = ROW_NAMES[r];
+    row.appendChild(lbl);
+    for(let c = 0; c < 16; c++){
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cell r' + r + (c % 4 === 0 ? ' beat' : '') + (grid[r][c] ? ' on' : '') + (c === seqStep ? ' playhead' : '') + (target && target[r][c] ? ' target' : '');
+      btn.setAttribute('aria-label', `${ROW_NAMES[r]} step ${c+1}`);
+      btn.setAttribute('aria-pressed', String(!!grid[r][c]));
+      btn.addEventListener('click', () => {
+        grid[r][c] = grid[r][c] ? 0 : 1;
+        if(grid[r][c]) synthRow(r);
+        renderSeq();
+      });
+      row.appendChild(btn);
+    }
+    box.appendChild(row);
+  }
+}
+
+function stopSeq(){
+  seqPlaying = false; clearInterval(seqTimer); seqStep = -1;
+  el('btnSeqPlay').textContent = 'Play loop';
+  renderSeq();
+}
+function startSeq(){
+  stopSeq(); seqPlaying = true; el('btnSeqPlay').textContent = 'Stop loop';
+  const bpm = Number(el('bpmSlider').value) || 106;
+  const ms = (60 / bpm / 4) * 1000;
+  seqStep = -1;
+  const advance = () => {
+    seqStep = (seqStep + 1) % 16;
+    for(let r = 0; r < 4; r++){ if(grid[r][seqStep]) synthRow(r); }
+    renderSeq();
+  };
+  advance();
+  seqTimer = setInterval(advance, ms);
+}
+
+el('btnSound').addEventListener('click', () => { state.sound = !state.sound; saveState(); syncToggles(); if(state.sound) synthRow(3); });
+el('btnCalm').addEventListener('click', () => { state.calm = !state.calm; saveState(); syncToggles(); });
+el('tabRhythm').addEventListener('click', () => {
+  stopSeq();
+  el('tabRhythm').classList.add('active'); el('tabLoop').classList.remove('active');
+  el('secRhythm').classList.remove('hidden'); el('secLoop').classList.add('hidden');
+});
+el('tabLoop').addEventListener('click', () => {
+  stopRun();
+  el('tabLoop').classList.add('active'); el('tabRhythm').classList.remove('active');
+  el('secLoop').classList.remove('hidden'); el('secRhythm').classList.add('hidden');
+  renderSeq();
+});
+el('laneBtns').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+  laneCount = Number(b.dataset.lanes);
+  el('laneBtns').querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b));
+  buildLanes(); updateBest(); stopRun();
+}));
+el('btnRStart').addEventListener('click', startRun);
+el('btnRPause').addEventListener('click', togglePause);
+el('btnRResume').addEventListener('click', togglePause);
+el('btnSeqPlay').addEventListener('click', () => { if(seqPlaying) stopSeq(); else startSeq(); });
+el('btnSeqClear').addEventListener('click', () => { grid = [0,1,2,3].map(() => Array(16).fill(0)); renderSeq(); });
+el('bpmSlider').addEventListener('input', () => {
+  el('bpmVal').textContent = el('bpmSlider').value;
+  if(seqPlaying) startSeq();
+});
+document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+  grid = PRESETS[Number(b.dataset.preset)].map(r => r.slice());
+  renderSeq(); el('seqStatus').textContent = 'Preset loaded.';
+}));
+el('chalSelect').addEventListener('change', () => {
+  const v = el('chalSelect').value;
+  activeChallenge = v === '' ? null : Number(v);
+  renderSeq();
+  el('seqStatus').textContent = activeChallenge === null ? 'Free studio mode.' : 'Fill every highlighted square to match the target groove.';
+});
+el('btnCheckChal').addEventListener('click', () => {
+  if(activeChallenge === null){ el('seqStatus').textContent = 'Pick a Match-the-Groove challenge first.'; return; }
+  const t = CHALLENGES[activeChallenge];
+  let ok = true;
+  for(let r=0;r<4;r++) for(let c=0;c<16;c++) if(!!grid[r][c] !== !!t[r][c]) ok = false;
+  if(ok){ state.solved[activeChallenge] = 1; saveState(); el('seqStatus').textContent = 'Exact match! Groove solved.'; synthRow(3); }
+  else el('seqStatus').textContent = 'Not quite yet — match the highlighted squares only.';
+});
+document.querySelectorAll('[data-slot]').forEach(b => b.addEventListener('click', () => {
+  const i = Number(b.dataset.slot); state.slots[i] = grid.map(r => r.slice()); saveState();
+  el('seqStatus').textContent = `Saved groove to slot ${i + 1}.`;
+}));
+document.querySelectorAll('[data-load]').forEach(b => b.addEventListener('click', () => {
+  const i = Number(b.dataset.load);
+  if(!state.slots[i]){ el('seqStatus').textContent = `Slot ${i + 1} is empty.`; return; }
+  grid = state.slots[i].map(r => r.slice()); renderSeq();
+  el('seqStatus').textContent = `Loaded groove from slot ${i + 1}.`;
+}));
+
+document.addEventListener('keydown', e => {
+  if(el('secRhythm').classList.contains('hidden')) return;
+  const k = e.key.toLowerCase();
+  if(k === 'p'){ togglePause(); return; }
+  const idx = KEY_MAP[laneCount].indexOf(k);
+  if(idx !== -1){ e.preventDefault(); hitLane(idx); }
+});
+
+syncToggles(); buildTrackBtns(); buildLanes(); updateBest(); renderSeq();
+})();
+</script>
+</body>
+</html>

@@ -138,8 +138,8 @@ let served=null;
 (async()=>{const browser=await chromium.launch({headless:true,channel:process.env.PLAY_BROWSER_CHANNEL||'chrome',args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']});report.browser=browser.version();
 await test('payloads-catalogue-and-initial-dependencies',async()=>{for(const p of build.payloads){assert.equal(p.published_sha256,baselineHashes.get(p.path),'Game payload changed from approved baseline: '+p.route);const r=await fetch(base+'/'+encodeURI(p.path));assert.equal(r.status,200,p.route);assert.equal(sha(Buffer.from(await r.arrayBuffer())),p.published_sha256,p.route);}assert.equal(build.counts.game_payloads,77);assert.equal(build.counts.missing_initial_load_refs,0);assert.equal(build.counts.external_initial_load_refs,0);assert.equal(data.games.length,77);assert.equal(canonical.length,data.counts.games);assert.equal(canonical.length,70);assert.equal(activities.length,data.counts.activities+data.counts.staff);return {payloads:77,byteMatches:77,initialMissing:0,initialExternal:0,counts:data.counts};});
 await test('standalone-additions-and-gameplay-screens',async()=>{
- assert.equal(additions.length,12);
- assert.equal(catalogue.length,82);
+ assert.equal(additions.length,16);
+ assert.equal(catalogue.length,86);
  assert.deepEqual(data.additions.map(g=>g.id),additions.map(item=>'game-'+item.id));
  const ctx=await browser.newContext({viewport:{width:667,height:375},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
  try {

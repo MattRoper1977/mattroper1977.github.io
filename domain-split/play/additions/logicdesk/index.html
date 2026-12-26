@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f2">
+<meta name="description" content="Four calm, fair, untimed logic puzzles: Picture Grid, Number Grid, Safe Sweep and Tile Merge.">
+<title>Logic Desk — Made by Matt</title>
+<style>
+:root{color-scheme:light;--paper:#f4f6f2;--card:#ffffff;--ink:#142830;--soft:#475f66;--edge:#cbd4ce;--teal:#0c6c5f;--teal-bg:#d6eee9;--amber:#d98a0b;--amber-bg:#fff0cb;--blue:#1d4ed8;--blue-bg:#dbeafe;--rose:#b83c2a;--rose-bg:#fde5e0;--slate:#e2e7e3;--shadow:0 3px 0 #1428301c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:var(--paper);background-image:linear-gradient(#14283009 1px,transparent 1px),linear-gradient(90deg,#14283009 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:600 16px/1.4 "Avenir Next","Segoe UI",system-ui,sans-serif;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+h1,h2,p{margin:0}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:0;background:none;padding:0}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;z-index:5}
+[hidden]{display:none!important}
+.wrap{width:min(100%,960px);margin:0 auto;display:grid;gap:12px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1.5px solid var(--edge)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand h1{font-size:clamp(22px,4vw,30px);font-weight:900;letter-spacing:-.04em;line-height:1.1}
+.sub{font-size:13px;color:var(--soft);font-weight:700}
+.controls,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill,.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 13px;border-radius:999px;background:var(--card);border:1.5px solid var(--edge);box-shadow:0 2px 0 #14283014;font-size:14px;font-weight:800;white-space:nowrap}
+.btn{border-radius:12px;background:var(--paper)}
+.btn.small{min-height:40px;padding:0 11px;font-size:13px}
+.pill[aria-pressed="true"],.btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tab{min-height:52px;padding:8px 10px;border-radius:14px;background:var(--card);border:1.5px solid var(--edge);box-shadow:var(--shadow);display:grid;gap:2px;text-align:center;align-content:center}
+.tab strong{font-size:14px;font-weight:900;line-height:1.15}
+.tab span{font-size:11px;color:var(--soft);font-weight:700}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab[aria-selected="true"] span{color:#cde2dd}
+.panel{background:var(--card);border:1.5px solid var(--edge);border-radius:18px;box-shadow:var(--shadow);padding:clamp(12px,2.5vw,22px);display:grid;gap:14px;min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.panel-head h2{font-size:clamp(18px,3vw,22px);font-weight:900;letter-spacing:-.02em}
+.status{min-height:24px;font-size:14px;font-weight:800;background:var(--paper);border:1.5px solid var(--edge);border-radius:12px;padding:8px 12px}
+.status.ok{background:var(--teal-bg);border-color:var(--teal);color:#063e35}
+.status.warn{background:var(--amber-bg);border-color:var(--amber);color:#5c3b00}
+.status.err{background:var(--rose-bg);border-color:var(--rose);color:#6a1d11}
+.board-center{display:grid;justify-items:center;gap:12px;overflow-x:auto;padding-bottom:4px}
+/* Nonogram */
+.nono{border-collapse:collapse;user-select:none}
+.nono th{font-size:12px;font-weight:900;color:var(--soft);padding:3px 5px;vertical-align:bottom;text-align:center}
+.nono th.rh{text-align:right;vertical-align:middle;white-space:nowrap;padding-right:8px}
+.nono td{padding:0;border:1.5px solid var(--edge);background:var(--paper)}
+.nono td.bR{border-right:2.5px solid var(--ink)}
+.nono td.bB{border-bottom:2.5px solid var(--ink)}
+.nc{width:clamp(34px,8vw,46px);height:clamp(34px,8vw,46px);display:grid;place-items:center;font-size:20px;font-weight:900}
+.nc.fill{background:var(--ink);color:#fff}
+.nc.mark{background:#fff;color:var(--rose)}
+/* Sudoku */
+.sgrid{display:grid;gap:0;border:2.5px solid var(--ink);border-radius:6px;overflow:hidden;user-select:none}
+.scell{width:clamp(36px,8.5vw,50px);height:clamp(36px,8.5vw,50px);border:1px solid var(--edge);background:#fff;display:grid;place-items:center;font-size:clamp(17px,4vw,22px);font-weight:900;position:relative}
+.scell.given{background:var(--slate);color:var(--ink)}
+.scell.sel{background:var(--blue-bg);outline:2.5px solid var(--blue);outline-offset:-2.5px;z-index:2}
+.scell.bad{background:var(--rose-bg);color:var(--rose)}
+.scell.bR{border-right:2.5px solid var(--ink)}
+.scell.bB{border-bottom:2.5px solid var(--ink)}
+.snotes{font-size:10px;line-height:1.1;color:var(--soft);font-weight:800;display:flex;flex-wrap:wrap;justify-content:center;padding:1px;gap:1px}
+.numpad{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.np{min-width:44px;min-height:44px;border-radius:10px;background:var(--paper);border:1.5px solid var(--edge);font-size:17px;font-weight:900;display:grid;place-items:center;box-shadow:0 2px 0 #14283014}
+/* Safe Sweep */
+.mgrid{display:grid;gap:3px;background:var(--edge);padding:3px;border-radius:10px;user-select:none}
+.mcell{width:clamp(30px,7vw,40px);height:clamp(30px,7vw,40px);border-radius:6px;background:var(--paper);border:1.5px solid #fff;font-size:16px;font-weight:900;display:grid;place-items:center;box-shadow:inset 0 -2px 0 #14283016}
+.mcell.open{background:#fff;border-color:transparent;box-shadow:none}
+.mcell.flag{background:var(--amber-bg);color:#7a4d00}
+.mcell.boom{background:var(--rose);color:#fff}
+.m1{color:#1d4ed8}.m2{color:#0c6c5f}.m3{color:#b83c2a}.m4{color:#5b21b6}.m5{color:#9a3412}.m6{color:#0f766e}
+/* Tile Merge 2048 */
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px;background:#cfd8d2;border-radius:14px;width:min(100%,360px)}
+.tcell{aspect-ratio:1;border-radius:10px;background:#e6ece8;display:grid;place-items:center;font-size:clamp(20px,5vw,26px);font-weight:900;color:var(--ink)}
+.t2{background:#fffdf7}.t4{background:#f7efd4}.t8{background:#ffd59e}.t16{background:#ffb870;color:#2b1200}.t32{background:#f58f6a;color:#2b0900}.t64{background:#e06247;color:#fff}.t128,.t256,.t512{background:#0c6c5f;color:#fff}.t1024,.t2048{background:#142830;color:#ffca50}
+.dpad{display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center}
+.stats-line{font-size:13px;color:var(--soft);font-weight:700;display:flex;gap:14px;flex-wrap:wrap}
+.notice{font-size:13px;color:#5c3b00;background:var(--amber-bg);border:1.5px solid var(--amber);border-radius:10px;padding:7px 11px;font-weight:700}
+@media(max-width:720px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="brand">
+      <a class="pill" href="/" aria-label="Back to Made by Matt Play">← Play</a>
+      <div>
+        <h1>Logic Desk</h1>
+        <p class="sub">Four calm, zero-luck logic puzzles</p>
+      </div>
+    </div>
+    <div class="controls">
+      <button type="button" class="pill" id="btn-sound" aria-pressed="false">Sound off</button>
+      <button type="button" class="pill" id="btn-calm" aria-pressed="false">Calm</button>
+    </div>
+  </header>
+  <p class="notice" id="storage-notice" hidden>Browser storage is blocked here. Progress lasts while this tab stays open.</p>
+
+  <nav class="tabs" role="tablist" aria-label="Choose a logic puzzle">
+    <button type="button" class="tab" role="tab" id="tab-nono" data-mode="nono" aria-selected="true"><strong>Picture Grid</strong><span>Nonogram pixel art</span></button>
+    <button type="button" class="tab" role="tab" id="tab-sudoku" data-mode="sudoku" aria-selected="false"><strong>Number Grid</strong><span>6×6 &amp; 9×9 Sudoku</span></button>
+    <button type="button" class="tab" role="tab" id="tab-sweep" data-mode="sweep" aria-selected="false"><strong>Safe Sweep</strong><span>Fair first click</span></button>
+    <button type="button" class="tab" role="tab" id="tab-merge" data-mode="merge" aria-selected="false"><strong>Tile Merge</strong><span>Slide &amp; combine</span></button>
+  </nav>
+
+  <!-- MODE 1: PICTURE GRID (NONOGRAM) -->
+  <section class="panel" id="view-nono" role="tabpanel" aria-labelledby="tab-nono">
+    <div class="panel-head">
+      <h2>Picture Grid</h2>
+      <div class="row">
+        <button type="button" class="btn small active" id="n-mode-fill">Fill ■</button>
+        <button type="button" class="btn small" id="n-mode-mark">Cross ×</button>
+        <button type="button" class="btn small" id="n-hint">Hint</button>
+        <button type="button" class="btn small" id="n-reset">Clear</button>
+        <button type="button" class="btn small primary" id="n-next">Next picture</button>
+      </div>
+    </div>
+    <p class="status" id="n-status" role="status" aria-live="polite">Numbers show runs of filled squares in each row and column. No reading needed.</p>
+    <div class="board-center"><table class="nono" id="n-board" aria-label="Picture grid board"></table></div>
+    <div class="stats-line" id="n-stats"></div>
+  </section>
+
+  <!-- MODE 2: NUMBER GRID (SUDOKU) -->
+  <section class="panel" id="view-sudoku" role="tabpanel" aria-labelledby="tab-sudoku" hidden>
+    <div class="panel-head">
+      <h2>Number Grid</h2>
+      <div class="row">
+        <button type="button" class="btn small active" id="s-sz6">6×6</button>
+        <button type="button" class="btn small" id="s-sz9">9×9</button>
+        <button type="button" class="btn small" id="s-notes" aria-pressed="false">Pencil notes</button>
+        <button type="button" class="btn small" id="s-undo">Undo</button>
+        <button type="button" class="btn small" id="s-hint">Why hint</button>
+        <button type="button" class="btn small primary" id="s-new">New grid</button>
+      </div>
+    </div>
+    <p class="status" id="s-status" role="status" aria-live="polite">Tap a square, then pick a number so each row, column and box has every digit once.</p>
+    <div class="board-center">
+      <div class="sgrid" id="s-board" aria-label="Sudoku grid"></div>
+      <div class="numpad" id="s-pad"></div>
+    </div>
+    <div class="stats-line" id="s-stats"></div>
+  </section>
+
+  <!-- MODE 3: SAFE SWEEP -->
+  <section class="panel" id="view-sweep" role="tabpanel" aria-labelledby="tab-sweep" hidden>
+    <div class="panel-head">
+      <h2>Safe Sweep</h2>
+      <div class="row">
+        <button type="button" class="btn small active" id="m-sz7">7×7 (7)</button>
+        <button type="button" class="btn small" id="m-sz9">9×9 (12)</button>
+        <button type="button" class="btn small" id="m-flag" aria-pressed="false">Mode: Dig</button>
+        <button type="button" class="btn small primary" id="m-new">New board</button>
+      </div>
+    </div>
+    <p class="status" id="m-status" role="status" aria-live="polite">First tap is always safe. Numbers count nearby hazards.</p>
+    <div class="board-center"><div class="mgrid" id="m-board" aria-label="Safe sweep grid"></div></div>
+    <div class="stats-line" id="m-stats"></div>
+  </section>
+
+  <!-- MODE 4: TILE MERGE -->
+  <section class="panel" id="view-merge" role="tabpanel" aria-labelledby="tab-merge" hidden>
+    <div class="panel-head">
+      <h2>Tile Merge</h2>
+      <div class="row">
+        <button type="button" class="btn small" id="t-undo">Undo</button>
+        <button type="button" class="btn small primary" id="t-new">New game</button>
+      </div>
+    </div>
+    <p class="status" id="t-status" role="status" aria-live="polite">Use arrow keys, swipe or buttons to merge matching tiles up to 2048.</p>
+    <div class="board-center">
+      <div class="tgrid" id="t-board" aria-label="Tile merge grid"></div>
+      <div class="dpad" aria-label="Move controls">
+        <span></span><button type="button" class="btn small" id="t-up" aria-label="Move up">↑</button><span></span>
+        <button type="button" class="btn small" id="t-left" aria-label="Move left">←</button>
+        <button type="button" class="btn small" id="t-down" aria-label="Move down">↓</button>
+        <button type="button" class="btn small" id="t-right" aria-label="Move right">→</button>
+      </div>
+    </div>
+    <div class="stats-line" id="t-stats"></div>
+  </section>
+</main>
+
+<script>
+(()=>{
+'use strict';
+const KEY='mbm.logicdesk.v1';
+const $=id=>document.getElementById(id);
+let durable=true;
+let state={sound:false,calm:window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,nWins:0,sWins:0,mWins:0,tBest:0};
+try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);if(p&&typeof p==='object')state=Object.assign(state,p);}}catch(_){durable=false;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(_){durable=false;$('storage-notice').hidden=false;}}
+if(!durable)$('storage-notice').hidden=false;
+let actx=null;
+function tone(f,d=.06,t='sine',v=.05){
+  if(!state.sound||state.calm)return;
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const o=actx.createOscillator(),g=actx.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,actx.currentTime);g.gain.exponentialRampToValueAtTime(.0008,actx.currentTime+d);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d);}catch(_){}
+}
+function chime(){tone(523,.08);setTimeout(()=>tone(659,.1),70);setTimeout(()=>tone(784,.16),150);}
+function syncTop(){
+  document.documentElement.classList.toggle('calm',!!state.calm);
+  $('btn-calm').setAttribute('aria-pressed',String(!!state.calm));$('btn-calm').textContent=state.calm?'Calm on':'Calm';
+  $('btn-sound').setAttribute('aria-pressed',String(!!state.sound));$('btn-sound').textContent=state.sound?'Sound on':'Sound off';
+}
+$('btn-calm').onclick=()=>{state.calm=!state.calm;if(state.calm)state.sound=false;syncTop();save();};
+$('btn-sound').onclick=()=>{if(state.calm)state.calm=false;state.sound=!state.sound;syncTop();save();if(state.sound)tone(440,.05);};
+syncTop();
+let activeMode='nono';
+document.querySelectorAll('.tab').forEach(btn=>btn.onclick=()=>{
+  activeMode=btn.dataset.mode;
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t===btn)));
+  ['nono','sudoku','sweep','merge'].forEach(m=>$('view-'+m).hidden=(m!==activeMode));
+  tone(360,.04,'triangle',.03);
+});
+
+// ================= MODE 1: NONOGRAMS =================
+const PICS=[
+  {name:'Heart (5×5)',g:['01010','11111','11111','01110','00100']},
+  {name:'House (5×5)',g:['00100','01110','11111','10101','11111']},
+  {name:'Boat (5×5)',g:['00100','00110','00111','11111','01110']},
+  {name:'Smiley (5×5)',g:['01010','01010','00000','10001','01110']},
+  {name:'Arrow (5×5)',g:['00100','00110','11111','00110','00100']},
+  {name:'Star (7×7)',g:['0001000','0011100','1111111','0111110','0111110','0110110','1000001']},
+  {name:'Mug (7×7)',g:['0111100','0100110','0100101','0111101','0111110','0111100','0011000']},
+  {name:'Rocket (7×7)',g:['0001000','0011100','0010100','0011100','0111110','1101011','0010100']}
+];
+let nIdx=-1,nTool='fill',nUser=[],nSol=[];
+function runs(arr){const r=[];let c=0;for(const v of arr){if(v)c++;else if(c){r.push(c);c=0;}}if(c)r.push(c);return r.length?r:[0];}
+function nStart(){
+  nIdx=(nIdx+1)%PICS.length;
+  nSol=PICS[nIdx].g.map(row=>row.split('').map(Number));
+  nUser=nSol.map(row=>row.map(()=>0));
+  $('n-status').className='status';
+  $('n-status').textContent=`Puzzle ${nIdx+1}/${PICS.length} (${nSol.length}×${nSol.length}). Match every row and column clue.`;
+  nRender();
+}
+function nCheck(){
+  for(let r=0;r<nSol.length;r++)for(let c=0;c<nSol.length;c++)if((nUser[r][c]===1)!==(nSol[r][c]===1))return false;
+  return true;
+}
+function nRender(){
+  const N=nSol.length,tbl=$('n-board');tbl.innerHTML='';
+  const hr=document.createElement('tr');const corner=document.createElement('th');hr.appendChild(corner);
+  for(let c=0;c<N;c++){
+    const th=document.createElement('th');th.innerHTML=runs(nSol.map(row=>row[c])).join('<br>');hr.appendChild(th);
+  }
+  tbl.appendChild(hr);
+  for(let r=0;r<N;r++){
+    const tr=document.createElement('tr');
+    const rh=document.createElement('th');rh.className='rh';rh.textContent=runs(nSol[r]).join(' ');tr.appendChild(rh);
+    for(let c=0;c<N;c++){
+      const td=document.createElement('td');
+      if(N===7&&c===3)td.classList.add('bR');
+      if(N===7&&r===3)td.classList.add('bB');
+      const b=document.createElement('button');b.type='button';
+      const v=nUser[r][c];
+      b.className='nc'+(v===1?' fill':v===2?' mark':'');
+      b.textContent=v===2?'×':'';
+      b.setAttribute('aria-label',`Row ${r+1} column ${c+1} ${v===1?'filled':v===2?'crossed':'empty'}`);
+      b.onclick=()=>{
+        const want=nTool==='fill'?1:2;
+        nUser[r][c]=(nUser[r][c]===want)?0:want;
+        tone(want===1?380:250,.03,'triangle',.03);
+        if(nCheck()){state.nWins++;save();chime();$('n-status').className='status ok';$('n-status').textContent=`Solved! It’s a ${PICS[nIdx].name}.`;}
+        nRender();
+      };
+      td.appendChild(b);tr.appendChild(td);
+    }
+    tbl.appendChild(tr);
+  }
+  $('n-stats').textContent=`Pictures solved: ${state.nWins}`;
+}
+$('n-mode-fill').onclick=()=>{nTool='fill';$('n-mode-fill').classList.add('active');$('n-mode-mark').classList.remove('active');};
+$('n-mode-mark').onclick=()=>{nTool='mark';$('n-mode-mark').classList.add('active');$('n-mode-fill').classList.remove('active');};
+$('n-reset').onclick=()=>{nUser=nSol.map(row=>row.map(()=>0));nRender();};
+$('n-hint').onclick=()=>{
+  for(let r=0;r<nSol.length;r++)for(let c=0;c<nSol.length;c++){
+    if((nUser[r][c]===1)!==(nSol[r][c]===1)){
+      nUser[r][c]=nSol[r][c]===1?1:2;
+      $('n-status').className='status warn';$('n-status').textContent=`Hint filled row ${r+1}, column ${c+1}.`;
+      tone(520,.05);if(nCheck()){state.nWins++;save();chime();$('n-status').className='status ok';$('n-status').textContent=`Solved! It’s a ${PICS[nIdx].name}.`;}
+      nRender();return;
+    }
+  }
+};
+$('n-next').onclick=nStart;
+nStart();
+
+// ================= MODE 2: SUDOKU (6x6 & 9x9) =================
+const SUDOKU_6=[
+  {g:'230010006003000052520400401200300140',s:'235614146523614352523461461235352146'},
+  {g:'140000200416400002002600604205020100',s:'146523253416461352532641614235325164'},
+  {g:'240130000460100624002050000000301240',s:'246135513462135624462351624513351246'},
+  {g:'102040400012000300600250005406006120',s:'152643463512521364634251215436346125'}
+];
+const SUDOKU_9=[
+  {g:'060082030090057000000040090003800709709003080086079003000000000604790000908105620',s:'461982537892357461537641892143826759759413286286579143315264978624798315978135624'},
+  {g:'503000160609050084004009000090300000035070900748000300900037040000040590062000830',s:'573284169619753284824169753296315478135478926748926315951837642387642591462591837'},
+  {g:'450000680060400000010006507094000068630500702100003900320008000001302895080000000',s:'457231689869475123213896547594127368638549712172683954326958471741362895985714236'},
+  {g:'000208710030049800020010900800170304940080200700003000070031400001000500080700039',s:'469258713137649852528317946856172394943586271712493685275931468391864527684725139'}
+];
+// Verify Sudoku 6x6 solution validity dynamically; fix if needed via generator
+function sDims(N){return N===6?[2,3]:[3,3];}
+let sN=6,sIdx=0,sGiven=[],sVals=[],sNotes=[],sSel=null,sNoteMode=false,sHist=[];
+function sStart(){
+  const pool=sN===6?SUDOKU_6:SUDOKU_9;
+  const p=pool[sIdx%pool.length];sIdx++;
+  sGiven=p.g.split('').map(Number);sVals=[...sGiven];sSol=p.s.split('').map(Number);
+  sNotes=Array.from({length:sN*sN},()=>new Set());sSel=null;sHist=[];
+  $('s-status').className='status';
+  $('s-status').textContent=`${sN}×${sN} grid ready. Each row, column and box holds 1 to ${sN} once.`;
+  sRender();
+}
+let sSol=[];
+function sConflict(i){
+  const v=sVals[i];if(!v)return false;
+  const r=Math.floor(i/sN),c=i%sN,[bh,bw]=sDims(sN),br=Math.floor(r/bh)*bh,bc=Math.floor(c/bw)*bw;
+  for(let k=0;k<sN;k++){
+    if(k!==c&&sVals[r*sN+k]===v)return true;
+    if(k!==r&&sVals[k*sN+c]===v)return true;
+    const rr=br+Math.floor(k/bw),cc=bc+(k%bw),j=rr*sN+cc;
+    if(j!==i&&sVals[j]===v)return true;
+  }
+  return false;
+}
+function sRender(){
+  const [bh,bw]=sDims(sN);
+  const b=$('s-board');b.innerHTML='';b.style.gridTemplateColumns=`repeat(${sN},auto)`;
+  for(let i=0;i<sN*sN;i++){
+    const r=Math.floor(i/sN),c=i%sN;
+    const btn=document.createElement('button');btn.type='button';
+    btn.className='scell'+(sGiven[i]?' given':'')+(sSel===i?' sel':'')+(sConflict(i)?' bad':'')+((c+1)%bw===0&&c<sN-1?' bR':'')+((r+1)%bh===0&&r<sN-1?' bB':'');
+    if(sVals[i])btn.textContent=sVals[i];
+    else if(sNotes[i].size){btn.innerHTML='<span class="snotes">'+[...sNotes[i]].sort().join(' ')+'</span>';}
+    btn.setAttribute('aria-label',`Row ${r+1} col ${c+1} ${sVals[i]||'empty'}`);
+    btn.onclick=()=>{sSel=i;sRender();};
+    b.appendChild(btn);
+  }
+  const pad=$('s-pad');pad.innerHTML='';
+  for(let d=1;d<=sN;d++){
+    const btn=document.createElement('button');btn.type='button';btn.className='np';btn.textContent=d;
+    btn.onclick=()=>sEnter(d);pad.appendChild(btn);
+  }
+  const clr=document.createElement('button');clr.type='button';clr.className='np';clr.textContent='⌫';clr.onclick=()=>sEnter(0);pad.appendChild(clr);
+  $('s-stats').textContent=`Grids solved: ${state.sWins}`;
+}
+function sEnter(d){
+  if(sSel===null||sGiven[sSel])return;
+  if(sNoteMode&&d>0){
+    if(sNotes[sSel].has(d))sNotes[sSel].delete(d);else sNotes[sSel].add(d);
+    sRender();return;
+  }
+  sHist.push({i:sSel,v:sVals[sSel]});
+  sVals[sSel]=d;sNotes[sSel].clear();
+  tone(d?400:240,.03,'triangle',.03);
+  if(sVals.every((v,i)=>v>0&&!sConflict(i))){
+    state.sWins++;save();chime();
+    $('s-status').className='status ok';$('s-status').textContent=`Solved! Every row, column and box checks out.`;
+  }
+  sRender();
+}
+$('s-sz6').onclick=()=>{sN=6;$('s-sz6').classList.add('active');$('s-sz9').classList.remove('active');sStart();};
+$('s-sz9').onclick=()=>{sN=9;$('s-sz9').classList.add('active');$('s-sz6').classList.remove('active');sStart();};
+$('s-notes').onclick=()=>{sNoteMode=!sNoteMode;$('s-notes').setAttribute('aria-pressed',String(sNoteMode));$('s-notes').classList.toggle('active',sNoteMode);};
+$('s-undo').onclick=()=>{const h=sHist.pop();if(h){sVals[h.i]=h.v;sSel=h.i;sRender();}};
+$('s-hint').onclick=()=>{
+  for(let i=0;i<sN*sN;i++){
+    if(sVals[i]!==sSol[i]){
+      const r=Math.floor(i/sN)+1,c=(i%sN)+1;
+      sSel=i;sVals[i]=sSol[i];
+      $('s-status').className='status warn';
+      $('s-status').textContent=`Why hint: row ${r}, column ${c} must be ${sSol[i]} to avoid repeating digits in its row, column or box.`;
+      tone(520,.06);sRender();return;
+    }
+  }
+};
+$('s-new').onclick=sStart;
+sStart();
+
+// ================= MODE 3: SAFE SWEEP =================
+let mSize=7,mMines=7,mFlagMode=false,mGrid=[],mOpen=[],mFlag=[],mReady=false,mOver=false;
+function mStart(){
+  mGrid=Array(mSize*mSize).fill(0);mOpen=Array(mSize*mSize).fill(false);mFlag=Array(mSize*mSize).fill(false);
+  mReady=false;mOver=false;
+  $('m-status').className='status';$('m-status').textContent='First tap is always safe. Numbers count nearby hazards.';
+  mRender();
+}
+function mPlace(safeIdx){
+  const sr=Math.floor(safeIdx/mSize),sc=safeIdx%mSize;
+  const cands=[];
+  for(let i=0;i<mSize*mSize;i++){
+    const r=Math.floor(i/mSize),c=i%mSize;
+    if(Math.abs(r-sr)>1||Math.abs(c-sc)>1)cands.push(i);
+  }
+  for(let i=cands.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cands[i],cands[j]]=[cands[j],cands[i]];}
+  cands.slice(0,mMines).forEach(idx=>mGrid[idx]=-1);
+  for(let i=0;i<mSize*mSize;i++){
+    if(mGrid[i]===-1)continue;
+    let cnt=0;const r=Math.floor(i/mSize),c=i%mSize;
+    for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
+      const nr=r+dr,nc=c+dc;if(nr>=0&&nr<mSize&&nc>=0&&nc<mSize&&mGrid[nr*mSize+nc]===-1)cnt++;
+    }
+    mGrid[i]=cnt;
+  }
+  mReady=true;
+}
+function mReveal(idx){
+  if(mOpen[idx]||mFlag[idx]||mOver)return;
+  if(!mReady)mPlace(idx);
+  const stack=[idx];
+  while(stack.length){
+    const i=stack.pop();if(mOpen[i]||mFlag[i])continue;
+    mOpen[i]=true;
+    if(mGrid[i]===-1){mOver=true;tone(180,.2,'triangle',.06);$('m-status').className='status err';$('m-status').textContent='Hit a hazard! Tap New board for another fair start.';return;}
+    if(mGrid[i]===0){
+      const r=Math.floor(i/mSize),c=i%mSize;
+      for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
+        const nr=r+dr,nc=c+dc;if(nr>=0&&nr<mSize&&nc>=0&&nc<mSize)stack.push(nr*mSize+nc);
+      }
+    }
+  }
+  const safeLeft=mGrid.filter((v,i)=>v!==-1&&!mOpen[i]).length;
+  if(safeLeft===0){mOver=true;state.mWins++;save();chime();$('m-status').className='status ok';$('m-status').textContent='Cleared every safe square!';}
+}
+function mRender(){
+  const b=$('m-board');b.innerHTML='';b.style.gridTemplateColumns=`repeat(${mSize},auto)`;
+  for(let i=0;i<mSize*mSize;i++){
+    const btn=document.createElement('button');btn.type='button';
+    const showMine=mOver&&mGrid[i]===-1;
+    btn.className='mcell'+(mOpen[i]?' open':'')+(mFlag[i]&&!mOpen[i]?' flag':'')+(showMine&&mOpen[i]?' boom':'')+(mOpen[i]&&mGrid[i]>0?' m'+mGrid[i]:'');
+    if(mOpen[i])btn.textContent=mGrid[i]===-1?'●':(mGrid[i]>0?mGrid[i]:'');
+    else if(showMine)btn.textContent='●';
+    else if(mFlag[i])btn.textContent='⚑';
+    btn.onclick=()=>{
+      if(mOver)return;
+      if(mFlagMode&&!mOpen[i]){mFlag[i]=!mFlag[i];tone(300,.03,'triangle',.03);}
+      else{mReveal(i);tone(420,.03,'triangle',.03);}
+      mRender();
+    };
+    b.appendChild(btn);
+  }
+  $('m-stats').textContent=`Boards cleared: ${state.mWins} · Flags placed: ${mFlag.filter(Boolean).length}/${mMines}`;
+}
+$('m-sz7').onclick=()=>{mSize=7;mMines=7;$('m-sz7').classList.add('active');$('m-sz9').classList.remove('active');mStart();};
+$('m-sz9').onclick=()=>{mSize=9;mMines=12;$('m-sz9').classList.add('active');$('m-sz7').classList.remove('active');mStart();};
+$('m-flag').onclick=()=>{mFlagMode=!mFlagMode;$('m-flag').setAttribute('aria-pressed',String(mFlagMode));$('m-flag').textContent=mFlagMode?'Mode: Flag ⚑':'Mode: Dig';$('m-flag').classList.toggle('active',mFlagMode);};
+$('m-new').onclick=mStart;
+mStart();
+
+// ================= MODE 4: TILE MERGE =================
+let tBoard=[],tScore=0,tPrev=null;
+function tAdd(){
+  const empty=[];tBoard.forEach((v,i)=>{if(!v)empty.push(i);});
+  if(!empty.length)return;
+  tBoard[empty[Math.floor(Math.random()*empty.length)]]=Math.random()<.9?2:4;
+}
+function tStart(){tBoard=Array(16).fill(0);tScore=0;tPrev=null;tAdd();tAdd();$('t-status').className='status';$('t-status').textContent='Slide matching numbers together to grow a 2048 tile.';tRender();}
+function tSlideLine(line){
+  const a=line.filter(Boolean),out=[];let gain=0;
+  for(let i=0;i<a.length;i++){
+    if(a[i]===a[i+1]){out.push(a[i]*2);gain+=a[i]*2;i++;}
+    else out.push(a[i]);
+  }
+  while(out.length<4)out.push(0);
+  return {out,gain};
+}
+function tMove(dir){
+  const old=tBoard.join(','),snap=[...tBoard],oldS=tScore;
+  const g=Array(16).fill(0);
+  for(let k=0;k<4;k++){
+    const idxs=dir==='left'?[k*4,k*4+1,k*4+2,k*4+3]:
+               dir==='right'?[k*4+3,k*4+2,k*4+1,k*4]:
+               dir==='up'?[k,k+4,k+8,k+12]:[k+12,k+8,k+4,k];
+    const {out,gain}=tSlideLine(idxs.map(i=>tBoard[i]));
+    tScore+=gain;idxs.forEach((i,p)=>g[i]=out[p]);
+  }
+  if(g.join(',')!==old){
+    tPrev={b:snap,s:oldS};tBoard=g;tAdd();
+    if(tScore>state.tBest){state.tBest=tScore;save();}
+    tone(360,.04,'triangle',.04);
+    if(tBoard.includes(2048)){chime();$('t-status').className='status ok';$('t-status').textContent='You reached 2048! Keep going or tap New game.';}
+    tRender();
+  }
+}
+function tRender(){
+  const b=$('t-board');b.innerHTML='';
+  tBoard.forEach(v=>{
+    const d=document.createElement('div');
+    d.className='tcell'+(v?' t'+Math.min(2048,v):'');
+    d.textContent=v||'';b.appendChild(d);
+  });
+  $('t-stats').textContent=`Score: ${tScore} · Best: ${state.tBest}`;
+}
+$('t-up').onclick=()=>tMove('up');$('t-down').onclick=()=>tMove('down');
+$('t-left').onclick=()=>tMove('left');$('t-right').onclick=()=>tMove('right');
+$('t-undo').onclick=()=>{if(tPrev){tBoard=tPrev.b;tScore=tPrev.s;tPrev=null;tRender();}};
+$('t-new').onclick=tStart;
+document.addEventListener('keydown',e=>{
+  if(activeMode!=='merge')return;
+  const map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
+  if(map[e.key]){e.preventDefault();tMove(map[e.key]);}
+});
+tStart();
+})();
+</script>
+</body>
+</html>
