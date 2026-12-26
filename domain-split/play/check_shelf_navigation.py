@@ -201,8 +201,8 @@ def limbs(page: dict, out: Path, manifest: list, discovery: dict, moods: dict) -
             len(activities) != 6 or len(staff) != 1):
         errors.append('canonical coverage must include every original game and all seven activities')
     expected = [{'id': 'game-' + item['id'], 'hrefs': [item['url']]} for item in additions]
-    if len(additions) != 12 or page['added'] != expected:
-        errors.append('Just added differs from the twelve committed games and their direct links')
+    if len(additions) != 16 or page['added'] != expected:
+        errors.append('Just added differs from the sixteen committed games and their direct links')
     if [r['route'] for r in discovery['additions']] != [item['url'] for item in additions]:
         errors.append('Play discovery is missing a standalone game')
 

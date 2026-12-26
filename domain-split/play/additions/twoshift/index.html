@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Two-Shift Pass · Made by Matt</title>
+<style>
+:root{
+  --bg:#12171e;--surface:#1c2430;--surface2:#253041;--ink:#f4f7fc;--muted:#a8b5c9;
+  --accent:#f5b041;--accent-ink:#141820;--p1:#58b4ff;--p2:#ff8a65;--ok:#6ed295;--bad:#f06d6d;
+  --border:rgba(255,255,255,.12);--radius:16px;
+}
+body.calm{
+  --bg:#e9edf0;--surface:#f7f9fa;--surface2:#e0e6ea;--ink:#1d2833;--muted:#526170;
+  --accent:#3b6e8c;--accent-ink:#f8fafb;--p1:#366a99;--p2:#9e5c47;--ok:#3d7d57;--bad:#a45252;
+  --border:rgba(29,40,51,.14);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+a,button{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--border);background:var(--surface2);border-radius:11px;min-height:44px;padding:.45rem .8rem}
+button:hover{border-color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem;padding:.5rem .9rem;background:var(--surface);border-bottom:1px solid var(--border)}
+.tl,.tr{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;padding:.4rem .8rem;border-radius:11px;background:var(--surface2);border:1px solid var(--border);font-weight:600;font-size:.9rem}
+.brand{font-weight:800;font-size:1.05rem;letter-spacing:-.02em;margin-left:.2rem}
+.toggle{font-size:.84rem;font-weight:600;background:var(--bg);padding:.35rem .7rem}
+.toggle[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+main{max-width:960px;margin:0 auto;padding:.85rem .9rem 2rem}
+.hidden{display:none!important}
+.hero{text-align:center;padding:.8rem .4rem 1rem}
+.hero h1{margin:.2rem 0 .35rem;font-size:clamp(1.75rem,4vw,2.4rem);letter-spacing:-.03em}
+.hero p{margin:0 auto;max-width:560px;color:var(--muted)}
+.mode-row{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin:.9rem 0 1.1rem}
+.pill{font-weight:700;padding:.45rem .95rem;border-radius:999px;background:var(--surface);border:1.5px solid var(--border)}
+.pill.sel{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.kits{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.85rem}
+.kit-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;text-align:left;display:flex;flex-direction:column;gap:.45rem}
+.kit-card h2{margin:0;font-size:1.1rem}
+.kit-card p{margin:0;color:var(--muted);font-size:.9rem;flex:1}
+.kit-meta{display:flex;justify-content:space-between;font-size:.82rem;color:var(--accent);font-weight:700}
+.hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:.6rem .9rem;margin-bottom:.75rem}
+.stats{display:flex;flex-wrap:wrap;gap:.9rem;font-weight:700;font-size:.92rem}
+.stats span{color:var(--muted)}
+.tickets{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:.75rem}
+.ticket{flex:1 1 150px;background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:.55rem .7rem;min-height:66px;display:flex;flex-direction:column;gap:.2rem}
+.ticket.urgent{border-color:var(--bad)}
+.ticket-head{display:flex;justify-content:space-between;font-weight:800;font-size:.92rem}
+.ticket-need{font-size:.8rem;color:var(--muted)}
+.kitchen{position:relative;display:grid;grid-template-columns:1fr 120px 1fr;gap:.65rem;align-items:stretch}
+.station{background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:.75rem;display:flex;flex-direction:column;gap:.55rem}
+.station.s1{border-color:color-mix(in srgb,var(--p1) 55%,transparent)}
+.station.s2{border-color:color-mix(in srgb,var(--p2) 55%,transparent)}
+.station.active-solo{box-shadow:0 0 0 3px var(--accent)}
+.st-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:.92rem}
+.hand{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:.45rem .65rem;font-size:.88rem;font-weight:700;min-height:40px;display:flex;align-items:center;justify-content:space-between}
+.slots{display:grid;grid-template-columns:repeat(2,1fr);gap:.45rem}
+.slot{background:var(--surface2);border:1.5px solid var(--border);border-radius:11px;min-height:58px;padding:.4rem .5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:.82rem;font-weight:700;gap:.15rem}
+.slot.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--surface2))}
+.pass-col{background:var(--surface2);border:2px dashed var(--accent);border-radius:16px;padding:.55rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;text-align:center}
+.pass-title{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--accent)}
+.pass-items{display:flex;flex-direction:column;gap:.35rem;width:100%;align-items:center;min-height:60px;justify-content:center}
+.pass-chip{background:var(--surface);border:1px solid var(--accent);border-radius:8px;padding:.25rem .45rem;font-size:.78rem;font-weight:700;width:100%}
+.act-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;margin-top:auto}
+.act-btn{min-height:44px;font-weight:800;font-size:.84rem;padding:.3rem .4rem}
+.pause-ov{position:absolute;inset:0;background:rgba(18,23,30,.86);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;z-index:10;color:#fff}
+body.calm .pause-ov{background:rgba(233,237,240,.92);color:var(--ink)}
+.toast{margin-top:.65rem;text-align:center;font-weight:700;font-size:.92rem;min-height:1.4em;color:var(--ok)}
+.btn-primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:800}
+.end-box{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:1.4rem;text-align:center;max-width:520px;margin:1rem auto}
+.hint{text-align:center;font-size:.82rem;color:var(--muted);margin-top:.55rem}
+@media(max-width:740px){
+  .kitchen{grid-template-columns:1fr;gap:.55rem}
+  .pass-col{flex-direction:row;flex-wrap:wrap;justify-content:space-between;padding:.45rem .65rem}
+  .pass-items{flex-direction:row;flex-wrap:wrap;min-height:36px;width:auto}
+  .pass-chip{width:auto}
+  main{padding:.6rem .6rem 1.8rem}
+}
+@media(max-height:460px){
+  .slot{min-height:44px}
+  .ticket{min-height:52px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="tl">
+    <a class="back" href="/">← Back to Play</a>
+    <span class="brand">Two-Shift Pass</span>
+  </div>
+  <div class="tr">
+    <button type="button" class="toggle" id="btnSound" aria-pressed="false">Sound: Off</button>
+    <button type="button" class="toggle" id="btnCalm" aria-pressed="false">Calm: Off</button>
+    <button type="button" class="toggle hidden" id="btnHome">Kitchens</button>
+  </div>
+</header>
+
+<main>
+  <section id="viewHome">
+    <div class="hero">
+      <h1>Prep, pass, plate, serve</h1>
+      <p>Team up on one screen! Station 1 cooks the base and slides it across the pass. Station 2 adds toppings and serves every ticket before the rush ends.</p>
+    </div>
+    <div class="mode-row" id="modeRow">
+      <button type="button" class="pill sel" data-mode="coop">2-Player Co-op</button>
+      <button type="button" class="pill" data-mode="solo">Solo Dual-Station</button>
+      <button type="button" class="pill" data-mode="calm">Calm Shift (Untimed)</button>
+    </div>
+    <div class="kits" id="kitGrid"></div>
+  </section>
+
+  <section id="viewPlay" class="hidden">
+    <div class="hud">
+      <div class="stats">
+        <div><span id="hKit">Kitchen</span></div>
+        <div><span>Score </span><strong id="hScore">0</strong></div>
+        <div><span>Served </span><strong id="hServed">0</strong></div>
+        <div><span>Time </span><strong id="hTime">90s</strong></div>
+      </div>
+      <div style="display:flex;gap:.45rem;flex-wrap:wrap">
+        <button type="button" class="hidden" id="btnSwap">Switch station (Tab)</button>
+        <button type="button" id="btnPause">⏸ Pause</button>
+      </div>
+    </div>
+
+    <div class="tickets" id="tickets"></div>
+
+    <div class="kitchen">
+      <div class="station s1" id="st1">
+        <div class="st-head"><span style="color:var(--p1)">Station 1 · Prep</span><span style="font-size:.76rem;color:var(--muted)">A/D + E</span></div>
+        <div class="hand"><span>Holding:</span><strong id="hand1">Empty</strong></div>
+        <div class="slots" id="slots1"></div>
+        <div class="act-row">
+          <button type="button" class="act-btn" id="p1Prev">◀</button>
+          <button type="button" class="act-btn btn-primary" id="p1Act">Use (E)</button>
+          <button type="button" class="act-btn" id="p1Next">▶</button>
+        </div>
+      </div>
+
+      <div class="pass-col">
+        <div class="pass-title">Counter Pass</div>
+        <div class="pass-items" id="passItems"><span class="muted" style="font-size:.76rem">Empty</span></div>
+      </div>
+
+      <div class="station s2" id="st2">
+        <div class="st-head"><span style="color:var(--p2)">Station 2 · Plate</span><span style="font-size:.76rem;color:var(--muted)">←/→ + Enter</span></div>
+        <div class="hand"><span>Holding:</span><strong id="hand2">Empty</strong></div>
+        <div class="slots" id="slots2"></div>
+        <div class="act-row">
+          <button type="button" class="act-btn" id="p2Prev">◀</button>
+          <button type="button" class="act-btn btn-primary" id="p2Act">Use (Enter)</button>
+          <button type="button" class="act-btn" id="p2Next">▶</button>
+        </div>
+      </div>
+
+      <div class="pause-ov hidden" id="pauseOv">
+        <strong>Shift Paused</strong>
+        <button type="button" class="btn-primary" id="btnResume">Resume</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" aria-live="polite"></div>
+    <p class="hint">Tip: Prep puts finished bases on the Counter Pass. Plate picks them up, taps a topping, then hits Serve!</p>
+  </section>
+
+  <section id="viewEnd" class="hidden">
+    <div class="end-box">
+      <h2 id="endTitle" style="margin:.2rem 0 .4rem">Shift Complete!</h2>
+      <div id="endStars" style="font-size:2rem;margin:.3rem 0"></div>
+      <p id="endBody" style="color:var(--muted)"></p>
+      <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem">
+        <button type="button" class="btn-primary" id="btnAgain">Play shift again</button>
+        <button type="button" id="btnBackKits">Choose kitchen</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+'use strict';
+const KEY = 'mbm.twoshift.v1';
+
+const KITCHENS = [
+  {id:'toastbar', name:'Morning Toast Bar', desc:'Toast, mug brews and classic toppings for a bright breakfast rush.', secs:90, targets:[30,60,90],
+   prep:['Toast','Tea','Coffee'], toppings:['Butter','Jam'],
+   recipes:[
+     {name:'Buttered Toast', base:'Toast', top:'Butter', pts:15},
+     {name:'Jam Toast', base:'Toast', top:'Jam', pts:15},
+     {name:'Plain Tea', base:'Tea', top:null, pts:12},
+     {name:'Hot Coffee', base:'Coffee', top:null, pts:12}
+   ]},
+  {id:'cornercafe', name:'Corner Café Lunch', desc:'Add warm soup and melted cheese to balance busy lunchtime orders.', secs:100, targets:[40,75,115],
+   prep:['Toastie','Soup','Tea'], toppings:['Cheese','Tomato'],
+   recipes:[
+     {name:'Cheese Toastie', base:'Toastie', top:'Cheese', pts:20},
+     {name:'Tomato Toastie', base:'Toastie', top:'Tomato', pts:20},
+     {name:'Warm Soup', base:'Soup', top:null, pts:16},
+     {name:'Cheese Soup', base:'Soup', top:'Cheese', pts:22},
+     {name:'Builder Tea', base:'Tea', top:null, pts:12}
+   ]},
+  {id:'pierbistro', name:'Pier Bistro Rush', desc:'Full evening menu with wraps, chips and three fast toppings.', secs:110, targets:[50,95,140],
+   prep:['Wrap','Chips','Burger'], toppings:['Cheese','Salad','Sauce'],
+   recipes:[
+     {name:'Salad Wrap', base:'Wrap', top:'Salad', pts:20},
+     {name:'Cheese Burger', base:'Burger', top:'Cheese', pts:25},
+     {name:'Sauce Chips', base:'Chips', top:'Sauce', pts:18},
+     {name:'Wrap & Sauce', base:'Wrap', top:'Sauce', pts:20},
+     {name:'Garden Burger', base:'Burger', top:'Salad', pts:25}
+   ]}
+];
+
+let state = loadState();
+let mode = 'coop', kit = KITCHENS[0];
+let running = false, paused = false, timer = 0, timeLeft = 90, score = 0, served = 0, audioCtx = null;
+let tickets = [], pass = [], hand1 = null, hand2 = null, sel1 = 0, sel2 = 0, soloStation = 1;
+let s1Items = [], s2Items = [], nextId = 1;
+
+function defState(){ return {sound:false, calm:false, stars:{}, best:{}}; }
+function loadState(){
+  try{
+    const p = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if(!p) return defState();
+    return {sound:!!p.sound, calm:!!p.calm, stars:p.stars||{}, best:p.best||{}};
+  }catch(_){ return defState(); }
+}
+function saveState(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(_){} }
+function tone(freq, dur, vol){
+  if(!state.sound || state.calm) return;
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    if(!audioCtx) audioCtx = new AC();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = 'triangle'; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol||0.06, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + (dur||0.1));
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + (dur||0.1));
+  }catch(_){}
+}
+
+const el = id => document.getElementById(id);
+
+function syncToggles(){
+  document.body.classList.toggle('calm', state.calm);
+  el('btnSound').setAttribute('aria-pressed', String(state.sound));
+  el('btnSound').textContent = 'Sound: ' + (state.sound ? 'On' : 'Off');
+  el('btnCalm').setAttribute('aria-pressed', String(state.calm));
+  el('btnCalm').textContent = 'Calm: ' + (state.calm ? 'On' : 'Off');
+}
+function showView(v){
+  el('viewHome').classList.toggle('hidden', v !== 'home');
+  el('viewPlay').classList.toggle('hidden', v !== 'play');
+  el('viewEnd').classList.toggle('hidden', v !== 'end');
+  el('btnHome').classList.toggle('hidden', v === 'home');
+}
+function renderHome(){
+  clearInterval(timer); running = false;
+  const g = el('kitGrid'); g.innerHTML = '';
+  KITCHENS.forEach(k => {
+    const st = state.stars[k.id] || 0;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'kit-card';
+    b.innerHTML = `<h2>${k.name}</h2><p>${k.desc}</p><div class="kit-meta"><span>${'★'.repeat(st)}${'☆'.repeat(3-st)}</span><span>Best: ${state.best[k.id]||0}</span></div>`;
+    b.addEventListener('click', () => startShift(k.id));
+    g.appendChild(b);
+  });
+  showView('home');
+}
+function spawnTicket(){
+  const r = kit.recipes[Math.floor(Math.random() * kit.recipes.length)];
+  tickets.push({id:nextId++, name:r.name, base:r.base, top:r.top, pts:r.pts, age:0, max:34});
+}
+function startShift(id){
+  clearInterval(timer);
+  kit = KITCHENS.find(k => k.id === id) || KITCHENS[0];
+  mode = mode || 'coop';
+  s1Items = kit.prep.map(x => ({kind:'prep', label:x})).concat([{kind:'pass', label:'Put on Pass'}]);
+  s2Items = [{kind:'pickup', label:'Take from Pass'}]
+    .concat(kit.toppings.map(x => ({kind:'top', label:'+ ' + x})))
+    .concat([{kind:'serve', label:'Serve Order'}, {kind:'bin', label:'Bin'}]);
+  hand1 = null; hand2 = null; pass = []; tickets = [];
+  sel1 = 0; sel2 = 0; soloStation = 1; score = 0; served = 0; timeLeft = kit.secs;
+  spawnTicket(); spawnTicket(); spawnTicket();
+  running = true; paused = false;
+  el('pauseOv').classList.add('hidden');
+  el('btnPause').textContent = '⏸ Pause';
+  el('btnSwap').classList.toggle('hidden', mode !== 'solo');
+  el('hKit').textContent = kit.name + (mode === 'calm' ? ' (Calm)' : '');
+  el('toast').textContent = 'Prep a base on Station 1 and put it on the Counter Pass.';
+  renderAll(); showView('play');
+  if(mode !== 'calm'){
+    timer = setInterval(tick, 1000);
+  }
+}
+function tick(){
+  if(!running || paused) return;
+  timeLeft--;
+  tickets.forEach(t => t.age++);
+  if(tickets.length < 3 && Math.random() < 0.7) spawnTicket();
+  tickets = tickets.filter(t => t.age < t.max);
+  if(tickets.length === 0) spawnTicket();
+  if(timeLeft <= 0){ finishShift(); return; }
+  renderHUD(); renderTickets();
+}
+function finishShift(){
+  clearInterval(timer); running = false;
+  const st = kit.targets.filter(t => score >= t).length;
+  if(st > (state.stars[kit.id] || 0)) state.stars[kit.id] = st;
+  if(score > (state.best[kit.id] || 0)) state.best[kit.id] = score;
+  saveState();
+  el('endTitle').textContent = `${kit.name} — Done!`;
+  el('endStars').textContent = '★'.repeat(st) + '☆'.repeat(3 - st);
+  el('endBody').textContent = `Served ${served} orders for ${score} points.`;
+  tone(587, 0.25, 0.08);
+  showView('end');
+}
+function toast(msg, bad){
+  el('toast').textContent = msg;
+  el('toast').style.color = bad ? 'var(--bad)' : 'var(--ok)';
+}
+function act1(){
+  if(!running || paused) return;
+  const it = s1Items[sel1];
+  if(it.kind === 'prep'){
+    hand1 = {base:it.label, top:null};
+    tone(380, 0.07, 0.05);
+    toast(`Prepped ${it.label}. Now select Put on Pass.`);
+  } else if(it.kind === 'pass'){
+    if(!hand1){ toast('Pick a dish to prep first.', true); return; }
+    if(pass.length >= 3){ toast('Counter Pass is full — Station 2 needs to pick one up.', true); return; }
+    pass.push(hand1); hand1 = null;
+    tone(480, 0.08, 0.06);
+    toast('Sent across the Counter Pass!');
+  }
+  renderAll();
+}
+function act2(){
+  if(!running || paused) return;
+  const it = s2Items[sel2];
+  if(it.kind === 'pickup'){
+    if(hand2){ toast('Station 2 hands are full — serve or bin first.', true); return; }
+    if(!pass.length){ toast('Nothing on the Counter Pass yet.', true); return; }
+    hand2 = pass.shift();
+    tone(420, 0.07, 0.05);
+    toast(`Picked up ${hand2.base}.`);
+  } else if(it.kind === 'top'){
+    if(!hand2){ toast('Pick up a dish from the Pass first.', true); return; }
+    hand2.top = it.label.replace('+ ','');
+    tone(520, 0.07, 0.05);
+    toast(`Added ${hand2.top} to ${hand2.base}.`);
+  } else if(it.kind === 'bin'){
+    hand2 = null; tone(220, 0.08, 0.05); toast('Cleared plate.');
+  } else if(it.kind === 'serve'){
+    if(!hand2){ toast('Pick up a dish to serve first.', true); return; }
+    const idx = tickets.findIndex(t => t.base === hand2.base && t.top === hand2.top);
+    if(idx === -1){
+      toast(`No ticket matches ${hand2.top ? hand2.top + ' ' : ''}${hand2.base}.`, true);
+      tone(200, 0.14, 0.06); return;
+    }
+    const tk = tickets.splice(idx, 1)[0];
+    score += tk.pts; served++; hand2 = null;
+    spawnTicket();
+    tone(660, 0.16, 0.08);
+    toast(`Served ${tk.name}! +${tk.pts} pts`);
+    if(mode === 'calm' && served >= 8){ finishShift(); return; }
+  }
+  renderAll();
+}
+function renderHUD(){
+  el('hScore').textContent = String(score);
+  el('hServed').textContent = String(served);
+  el('hTime').textContent = mode === 'calm' ? `${served}/8` : `${timeLeft}s`;
+}
+function renderTickets(){
+  el('tickets').innerHTML = tickets.map(t => {
+    const urg = mode !== 'calm' && (t.max - t.age) <= 10;
+    return `<div class="ticket${urg?' urgent':''}">
+      <div class="ticket-head"><span>${t.name}</span><span>+${t.pts}</span></div>
+      <div class="ticket-need">${t.base}${t.top ? ' + ' + t.top : ' (plain)'}${mode==='calm'?'':' · '+(t.max-t.age)+'s'}</div>
+    </div>`;
+  }).join('');
+}
+function fmtDish(d){ return d ? (d.top ? `${d.base} + ${d.top}` : d.base) : 'Empty'; }
+function renderAll(){
+  renderHUD(); renderTickets();
+  el('hand1').textContent = fmtDish(hand1);
+  el('hand2').textContent = fmtDish(hand2);
+  el('st1').classList.toggle('active-solo', mode === 'solo' && soloStation === 1);
+  el('st2').classList.toggle('active-solo', mode === 'solo' && soloStation === 2);
+  el('passItems').innerHTML = pass.length ? pass.map(d => `<div class="pass-chip">${fmtDish(d)}</div>`).join('') : '<span class="muted" style="font-size:.76rem">Empty</span>';
+  el('slots1').innerHTML = '';
+  s1Items.forEach((it, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'slot' + (i === sel1 ? ' sel' : '');
+    b.textContent = it.label;
+    b.addEventListener('click', () => { sel1 = i; act1(); });
+    el('slots1').appendChild(b);
+  });
+  el('slots2').innerHTML = '';
+  s2Items.forEach((it, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'slot' + (i === sel2 ? ' sel' : '');
+    b.textContent = it.label;
+    b.addEventListener('click', () => { sel2 = i; act2(); });
+    el('slots2').appendChild(b);
+  });
+}
+function togglePause(){
+  if(!running) return;
+  paused = !paused;
+  el('pauseOv').classList.toggle('hidden', !paused);
+  el('btnPause').textContent = paused ? '▶ Resume' : '⏸ Pause';
+}
+
+el('btnSound').addEventListener('click', () => { state.sound = !state.sound; saveState(); syncToggles(); if(state.sound) tone(523, 0.1, 0.06); });
+el('btnCalm').addEventListener('click', () => { state.calm = !state.calm; saveState(); syncToggles(); });
+el('btnHome').addEventListener('click', renderHome);
+el('btnBackKits').addEventListener('click', renderHome);
+el('btnAgain').addEventListener('click', () => startShift(kit.id));
+el('btnPause').addEventListener('click', togglePause);
+el('btnResume').addEventListener('click', togglePause);
+el('btnSwap').addEventListener('click', () => { soloStation = soloStation === 1 ? 2 : 1; renderAll(); });
+el('modeRow').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode;
+  el('modeRow').querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b));
+}));
+el('p1Prev').addEventListener('click', () => { sel1 = (sel1 - 1 + s1Items.length) % s1Items.length; renderAll(); });
+el('p1Next').addEventListener('click', () => { sel1 = (sel1 + 1) % s1Items.length; renderAll(); });
+el('p1Act').addEventListener('click', act1);
+el('p2Prev').addEventListener('click', () => { sel2 = (sel2 - 1 + s2Items.length) % s2Items.length; renderAll(); });
+el('p2Next').addEventListener('click', () => { sel2 = (sel2 + 1) % s2Items.length; renderAll(); });
+el('p2Act').addEventListener('click', act2);
+
+document.addEventListener('keydown', e => {
+  if(!running) return;
+  const k = e.key.toLowerCase();
+  if(k === 'p'){ togglePause(); return; }
+  if(paused) return;
+  if(k === 'tab' && mode === 'solo'){ e.preventDefault(); soloStation = soloStation === 1 ? 2 : 1; renderAll(); return; }
+  if(k === 'a'){ sel1 = (sel1 - 1 + s1Items.length) % s1Items.length; renderAll(); }
+  else if(k === 'd'){ sel1 = (sel1 + 1) % s1Items.length; renderAll(); }
+  else if(k === 'e'){ act1(); }
+  else if(e.key === 'ArrowLeft'){ e.preventDefault(); sel2 = (sel2 - 1 + s2Items.length) % s2Items.length; renderAll(); }
+  else if(e.key === 'ArrowRight'){ e.preventDefault(); sel2 = (sel2 + 1) % s2Items.length; renderAll(); }
+  else if(e.key === 'Enter'){ e.preventDefault(); act2(); }
+});
+
+syncToggles(); renderHome();
+})();
+</script>
+</body>
+</html>
