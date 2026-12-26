@@ -43,10 +43,52 @@ def correct(text, relative):
             parts[i] = re.sub(r'\\u([0-9a-fA-F]{4})', lambda m: chr(int(m[1],16)), parts[i])
         text = ''.join(parts)
     for before, after, count in spec.get('edits', []):
-        # Count only the places still waiting: a corrected line can contain the old one.
-        waiting = text.count(before) - text.count(after) * after.count(before)
-        if waiting == count:
-            text = text.replace(before, after)
-        elif waiting != 0:
-            raise ValueError('Review changed lesson text: '+relative)
+        text = _edit(text, before, after, count, relative)
     return text
+
+
+def _edit(text, before, after, count, relative):
+    """Apply one wording rule, or accept a page that already carries it.
+
+    A corrected line can contain the old one, so only the places still waiting
+    are counted. A page that holds neither form, or a mix of both, is refused."""
+    nested = after.count(before)
+    done = text.count(after) if after else 0
+    waiting = text.count(before) - done * nested
+    if waiting == count and not (nested and done):
+        return text.replace(before, after)
+    if waiting == 0 and (done >= count or not after):
+        return text
+    raise ValueError('Review changed lesson text: '+relative)
+
+
+def _self_test():
+    def refused(*args):
+        try:
+            _edit(*args)
+        except ValueError:
+            return True
+        return False
+    checks = [
+        ('source form is corrected', _edit('a cut c. a cut c.', 'cut c.', 'cut clean.', 2, 'p') == 'a cut clean. a cut clean.'),
+        ('corrected form is accepted unchanged', _edit('a cut clean. a cut clean.', 'cut c.', 'cut clean.', 2, 'p') == 'a cut clean. a cut clean.'),
+        ('a corrected line that contains the old one is not corrected twice', _edit('one two three', 'one two', 'one two three', 1, 'p') == 'one two three'),
+        ('neither form is refused', refused('a different line.', 'cut c.', 'cut clean.', 2, 'p')),
+        ('a mixed page is refused', refused('a cut clean. a cut c.', 'cut c.', 'cut clean.', 2, 'p')),
+        ('a mixed page is refused when the corrected line contains the old one', refused('one two three. one two', 'one two', 'one two three', 2, 'p')),
+        ('too few corrected places are refused', refused('a cut clean.', 'cut c.', 'cut clean.', 2, 'p')),
+        ('a wrong count in the source form is refused', refused('a cut c.', 'cut c.', 'cut clean.', 2, 'p')),
+        ('a removal is applied', _edit('keep [drop] keep', ' [drop]', '', 1, 'p') == 'keep keep'),
+        ('a removal already made is accepted', _edit('keep keep', ' [drop]', '', 1, 'p') == 'keep keep'),
+    ]
+    for name, passed in checks:
+        print(('  [ok] ' if passed else '  [FAIL] ') + name)
+    return all(passed for _, passed in checks)
+
+
+if __name__ == '__main__':
+    import sys
+    if '--self-test' in sys.argv[1:]:
+        ok = _self_test()
+        print('lesson display self-test ' + ('PASS' if ok else 'FAIL'))
+        sys.exit(0 if ok else 1)
