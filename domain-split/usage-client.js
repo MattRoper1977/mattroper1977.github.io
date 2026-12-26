@@ -3,7 +3,7 @@
   'use strict';
   if (w.MBMUsage) return;
   var KEY = 'mbm_usage_choice_v1', config = null, rows = [], byRoute = new Map();
-  var once = new Set(), pending = new Set(), summaries = new Map(), labelledDownloads = new WeakSet(), popularityRefreshers = [], started = false;
+  var once = new Set(), pending = new Set(), summaries = new Map(), popularityRefreshers = [], started = false;
   var labels = {lesson_open: 'lesson opens', download_request: 'download requests', game_launch: 'game launches'};
   var readyResolve, ready = new Promise(function (resolve) { readyResolve = resolve; });
   function choice() { try { return w.localStorage.getItem(KEY) || 'unset'; } catch (_) { return 'unset'; } }
@@ -15,7 +15,8 @@
       return {origin:u.origin, path:path};
     } catch (_) { return null; }
   }
-  function endpoint(name) { return config.service_origin + '/functions/v1/' + name; }
+  // This website's own address: the relay there passes on nothing about the visitor.
+  function endpoint(name) { return '/usage/' + name; }
   function stateText() {
     if (!config) return 'Statistics service status is unavailable. No optional activity event will be sent.';
     if (!config.enabled) return 'Shared statistics collection is not active. Historic totals, if any, are not loaded in this release.';
@@ -33,7 +34,7 @@
     if (value !== 'allow' && value !== 'deny') return;
     try { w.localStorage.setItem(KEY, value); } catch (_) { /* No storage means no retained opt-in. */ }
     if (value === 'deny') { pending.forEach(function (controller) { controller.abort(); }); pending.clear(); }
-    paintChoice(); if (value === 'allow') { recordCurrentLesson(); initDownloadCounts(); }
+    paintChoice(); if (value === 'allow') recordCurrentLesson();
     popularityRefreshers.forEach(function (refresh) { refresh(); });
   }
   function resolveRoute(href) {
@@ -50,7 +51,7 @@
     once.add(eventKey); // one event per resource/type in this page; no cross-visit identifier
     var controller = new AbortController(); pending.add(controller);
     var timer = setTimeout(function () { controller.abort(); }, 4500);
-    return fetch(endpoint('usage-ingest'), {method:'POST', mode:'cors', keepalive:true, credentials:'omit', cache:'no-store', referrerPolicy:'no-referrer', signal:controller.signal,
+    return fetch(endpoint('usage-ingest'), {method:'POST', mode:'same-origin', keepalive:true, credentials:'omit', cache:'no-store', referrerPolicy:'no-referrer', signal:controller.signal,
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({source:row.source,resource_id:row.resource_id,event_type:eventType,event_nonce:w.crypto.randomUUID()})
     }).then(function (r) { return r.ok; }).catch(function () { return false; }).finally(function () { clearTimeout(timer); pending.delete(controller); });
@@ -75,19 +76,17 @@
   }
   function safeCount(value) { return Number.isSafeInteger(value) && value >= 0 ? value : null; }
   function mayRead() { return !!(config && config.enabled && choice() === 'allow' && !signalOff()); }
-  function publicSummary(source, ids) {
+  function publicSummary(source) {
     // No request to the service, not even to read totals, without this visitor's Allow.
     if (!mayRead() || source !== config.source || ['education','play'].indexOf(source) < 0) return Promise.resolve(null);
-    var idList = (ids || []).filter(function (id) { return /^[a-f0-9]{64}$/.test(id); }).slice(0,50);
-    var key = source + ':' + idList.join(',');
-    if (summaries.has(key)) return summaries.get(key);
+    if (summaries.has(source)) return summaries.get(source);
     var controller = new AbortController(), timer = setTimeout(function () {controller.abort();}, 6500);
-    var promise = fetch(endpoint('usage-public')+'?source='+source+(idList.length?'&ids='+idList.join(','):''),
-      {credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal})
+    var promise = fetch(endpoint('usage-public')+'?source='+source,
+      {mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal})
       .then(function (r) {if (!r.ok) throw new Error('unavailable');return r.json();})
       .then(function (value) {if (!value || value.schema !== 1 || value.source !== source || !value.windows) throw new Error('unavailable');return value;})
       .finally(function () {clearTimeout(timer);});
-    summaries.set(key, promise); return promise;
+    summaries.set(source, promise); return promise;
   }
   function paintRanks(root, summary, kind, period) {
     var mount = root.querySelector('[data-usage-list="'+kind+'"]'); if (!mount) return;
@@ -131,30 +130,6 @@
       if (select) select.addEventListener('change',refresh);popularityRefreshers.push(refresh);refresh();
     });
   }
-  function initDownloadCounts() {
-    // An inactive service must not make the download itself appear inactive.
-    // The statistics page carries the shared-service status in that release.
-    // Quiet unless allowed (26 Dec 2026): a visitor who has not chosen Allow
-    // sees the page unchanged and this page makes no request to the service.
-    if (!mayRead()) return;
-    var groups=new Map();
-    d.querySelectorAll('a[href]').forEach(function (link) {
-      var row=resolveRoute(link.getAttribute('href'));
-      if (!row || row.event_types.indexOf('download_request')<0 || labelledDownloads.has(link)) return;
-      var label=d.createElement('span');label.className='usage-resource-count';
-      label.textContent='Shared download requests: loading…';
-      // Keep status outside the action: no changed link text, hit area or native styling.
-      link.insertAdjacentElement('afterend',label); labelledDownloads.add(link); if (!groups.has(row.resource_id)) groups.set(row.resource_id,[]);groups.get(row.resource_id).push(label);
-    });
-    if (!groups.size) return;
-    var ids=Array.from(groups.keys());
-    for (var i=0;i<ids.length;i+=50) (function (batch) {
-      publicSummary('education',batch).then(function (summary) {
-        var counts=new Map((summary && summary.resources || []).filter(function (r) {return r.event_type==='download_request';}).map(function (r) {return [r.resource_id,r];}));
-        batch.forEach(function (id) {var row=counts.get(id),n=row&&safeCount(row.alltime);groups.get(id).forEach(function (label) {label.textContent=n!==null && n!==undefined?'Shared download requests: '+n.toLocaleString('en-GB')+' all time':'Shared download requests: no total available yet';});});
-      }).catch(function () {batch.forEach(function (id) {groups.get(id).forEach(function (label) {label.textContent='Shared download requests unavailable';});});});
-    })(ids.slice(i,i+50));
-  }
   d.addEventListener('click',function (event) {var el=event.target&&event.target.closest&&event.target.closest('[data-usage-choice]');if (el) setChoice(el.dataset.usageChoice);});
   w.addEventListener('storage',function (event) {if (event.key===KEY) {paintChoice();if (choice()!=='allow') {pending.forEach(function (controller) {controller.abort();});pending.clear();}}});
   w.MBMUsage={ready:ready,choice:choice,setChoice:setChoice,publicSummary:publicSummary,paintRanks:paintRanks,
@@ -169,12 +144,7 @@
       if (!Array.isArray(registry)) throw new Error('registry');
       rows=registry.filter(function (row) {return row && row.source===config.source && /^[a-f0-9]{64}$/.test(row.resource_id) && typeof row.title==='string' && /^\/(?!\/)/.test(row.route) && !/[?#]/.test(row.route) && Array.isArray(row.event_types) && row.event_types.every(function (type) {return !!labels[type];});});
       rows.forEach(function (row) {[row.route].concat(row.aliases||[]).forEach(function (route) {var key=pathKey(route);if(key)byRoute.set(row.source+'\n'+key.path,row);});});
-      paintChoice();bindActivity();initPopularity();initDownloadCounts();
-      var scanTimer;
-      new MutationObserver(function (changes) {
-        if (!changes.some(function (change) {return Array.from(change.addedNodes).some(function (node) {return node.nodeType===1 && (node.matches('a[href]') || node.querySelector('a[href]'));});})) return;
-        clearTimeout(scanTimer);scanTimer=setTimeout(initDownloadCounts,150);
-      }).observe(d.body,{childList:true,subtree:true});
+      paintChoice();bindActivity();initPopularity();
       readyResolve(config);
     }).catch(function () {config=null;paintChoice();initPopularity();readyResolve(null);});
 })(window,document);
