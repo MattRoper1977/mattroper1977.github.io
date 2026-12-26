@@ -9,6 +9,7 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urlparse, urljoin
 import argparse, sys
 import lesson_display
+import plain_names
 import hashlib
 import json
 import re
@@ -469,6 +470,7 @@ def index_spring_boards(site, ordered):
 
 
 def build(output, lessons, apps=None, allow_sparse=False):
+    plain_names.self_check()
     games, game_dirs, is_game=make_classifier(lessons)
     roots={'site':(ROOT,''),'lessons':(lessons,'/Lessons/')}
     if apps: roots['apps']=(apps,'/Matt-s-Apps-/')
@@ -536,7 +538,11 @@ def build(output, lessons, apps=None, allow_sparse=False):
             if name=='lessons' and p.suffix=='.html' and (lessons/'assets/catalogue/lesson-navigation.js').is_file():
                 text=target.read_text()
                 public_text=reviewed_art_copy(relative, p, text) if relative.startswith("Art/") else text
-                updated=with_lesson_navigation(public_lesson_notes(lesson_display.correct(public_text,relative)), relative)
+                shown=public_lesson_notes(lesson_display.correct(public_text,relative))
+                # Class tools match on their own word lists and keep offline copies by digest.
+                if not relative.startswith('kits/'):
+                    shown=plain_names.plain_page(shown)
+                updated=with_lesson_navigation(shown, relative)
                 if updated != text:
                     write(dest,relative,updated);changed.append(relative)
         moved_lessons=[]
