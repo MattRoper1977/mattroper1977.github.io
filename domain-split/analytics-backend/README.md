@@ -1,6 +1,6 @@
 # Shared usage backend
 
-The schema, resource registry, expiry job and three statistics functions are installed. The owner enabled education collection in the database on 26 December 2026; Play stays disabled. The website has its own switch, domain-split/usage-settings.json. Hosted acceptance must finish before activation. The owner's separate setup package records installation history and acceptance evidence; inspect that history before applying migrations again. The checked-in function settings match the deployed anonymous ingest/public endpoints and authenticated owner endpoint.
+The schema, resource registry, expiry job and three statistics functions are installed. The owner enabled education collection in the database on 26 December 2026; Play stays disabled. The website has its own switch, domain-split/usage-settings.json. The owner's separate setup package records installation history and acceptance evidence; inspect that history before applying migrations again. The checked-in function settings match the deployed anonymous ingest/public endpoints and authenticated owner endpoint.
 
 ## Contract
 
@@ -50,7 +50,11 @@ relay/relay.js is a Cloudflare Worker for the route madebymatt.uk/usage/*. The c
 
 The Worker needs a D1 database bound as DB and a Cron Trigger of */5 * * * *; it makes its own tables on the first timer run. Keep its logs switched off and its workers.dev address disabled. One run sends at most 40 events, inside the free plan's 50 outgoing requests.
 
-Order: deploy the Worker; with collection still off, let the timer run and read its entry in the provider's connection log for address, browser and signature; publish the counter that uses it; only then consider activation. Play is not behind Cloudflare, has no relay, and is never enabled by the settings file.
+Order: deploy the Worker; with collection still off, let the timer run and read its entry in the provider's connection log for address, browser and signature; publish the counter that uses it; wait at least 20 minutes so older copies leave browser caches; only then add usage-settings.json.
+
+To stop counting, set enabled to false in usage-settings.json and publish, or disable education in usage_private.sources. The database route is the quicker one: the relay notices on its next timer run, refuses new events and drops whatever is waiting.
+
+Play is not behind Cloudflare, has no relay, and is never enabled by the settings file.
 
 ## Verification
 
