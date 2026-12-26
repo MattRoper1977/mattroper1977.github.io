@@ -561,6 +561,14 @@ def build(output, lessons, apps=None, allow_sparse=False):
                 if old in present or new not in present or not public_file(new):
                     continue
                 write(dest, old, lesson_moved_page(new)); moved_lessons.append(old)
+            # The two original CSV bookmarks must still return CSV, never an HTML move page.
+            # Copy only the reviewed public output, so there is one source for each file.
+            for filename in ('SOURCE_PROVENANCE_TEMPLATE.csv', 'data/lesson_implementation_matrix.csv'):
+                current = dest / 'Humanities/Pupil_Voice_Loop_Humanities' / filename
+                previous = dest / 'Humanities/Lundy_Humanities' / filename
+                if current.is_file() and not previous.exists():
+                    previous.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(current, previous)
         if name=='site':
             # Released receiver proof is recorded in the HC3 handoff plan.
             # Only the reviewed Glitch stub uses this same-origin sender.
