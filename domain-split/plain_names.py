@@ -154,6 +154,7 @@ def _rules():
         (junior, 'challenge award'),
         # specification codes, only straight after a subject or course name
         (r'\b(Science|Biology|Chemistry|Physics|I?GCSE|' + m['exam'] + ')' + s + m['code'] + '(?:/' + m['code'] + ')*', r'\1'),
+        (m['code'] + s + r'(?=(?:Foundation|framing)\b)', ''),
         # arts
         (m['artsbody'], 'the arts awarding body'),
         (m['arts'] + s + level + s + r'(evidence|portfolio|log)\b', r'\1 arts \2'),
