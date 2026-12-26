@@ -33,7 +33,7 @@
     if (value !== 'allow' && value !== 'deny') return;
     try { w.localStorage.setItem(KEY, value); } catch (_) { /* No storage means no retained opt-in. */ }
     if (value === 'deny') { pending.forEach(function (controller) { controller.abort(); }); pending.clear(); }
-    paintChoice(); if (value === 'allow') recordCurrentLesson();
+    paintChoice(); if (value === 'allow') { recordCurrentLesson(); initDownloadCounts(); }
   }
   function resolveRoute(href) {
     var key = pathKey(href); if (!key) return null;
@@ -131,7 +131,9 @@
   function initDownloadCounts() {
     // An inactive service must not make the download itself appear inactive.
     // The statistics page carries the shared-service status in that release.
-    if (!config || !config.enabled) return;
+    // Quiet unless allowed (26 Dec 2026): a visitor who has not chosen Allow
+    // sees the page unchanged and this page makes no request to the service.
+    if (!config || !config.enabled || choice() !== 'allow' || signalOff()) return;
     var groups=new Map();
     d.querySelectorAll('a[href]').forEach(function (link) {
       var row=resolveRoute(link.getAttribute('href'));
