@@ -220,7 +220,7 @@ function d2Inventory(canonical, discovery) {
     return { all: canonical, listed: canonical, leads: canonical, specs: [], groups: [] };
   }
   const specs = JSON.parse(fs.readFileSync('domain-split/play/additions.json', 'utf8')).items;
-  assert.equal(specs.length, 10, 'Independent additions register changed');
+  assert.equal(specs.length, 16, 'Independent additions register changed');
   assert(Array.isArray(discovery.additions), 'Missing published additions');
   members(discovery.additions.map(g => route(g.route)), specs.map(g => route(g.url)), 'Standalone additions');
   for (const item of specs) {
