@@ -125,9 +125,14 @@ async function educationOnly(page, requests, start) {
         const start = requests.length; await goto(page, home);
         assert.equal(await page.locator('.mbm-explore-nav').count(), 0, 'No explore bar on the homepage');
         const menu = page.locator('.mbm-unified-menu > summary'); await menu.click();
-        for (const [name, href] of [['Primary science (Years 4 to 6)', '/Lessons/primary/'], ['Made by Matt Play ↗', canonicalPlay + '/']]) {
+        for (const [name, href] of [['Primary lessons', '/Lessons/primary/']]) {
           const link = page.locator('#mbm-navigation-panel').getByRole('link', { name, exact: true }); assert.equal(await link.getAttribute('href'), href); await target(link);
         }
+        // No-games rule (23 Nov 2026): no Play row in the menu, no Play button in the masthead,
+        // no games wording anywhere above the footer. The footer keeps the one Play link.
+        assert.equal(await page.locator('#mbm-navigation-panel a[href*="madebymatt-play"]').count(), 0, 'No Play row in the menu');
+        assert.equal(await page.locator('main a[href*="madebymatt-play"], header a[href*="madebymatt-play"]').count(), 0, 'No Play link above the footer');
+        assert(!/\bgames?\b/i.test(await page.locator('main').innerText()), 'No games wording on the homepage');
         // J93: the institutional audience routes are not doors; they stay menu rows, each a clear target.
         for (const route of audienceRoutes) await target(page.locator(`#mbm-navigation-panel a[href="${route}"]`));
         await page.keyboard.press('Escape');
@@ -153,7 +158,9 @@ async function educationOnly(page, requests, start) {
       await check(`${width}-parents-education-only`, async () => {
         const start = requests.length; await goto(page, '/for/parents-carers/');
         const result = await educationOnly(page, requests, start);
-        const external = page.locator('.mbm-external-play a'); assert.equal(await external.getAttribute('href'), canonicalPlay+'/');
+        // Education names no games: no Play line in the page body; the shared footer keeps the one quiet Play link.
+        assert.equal(await page.locator('.mbm-external-play, #audience-play-showcase').count(), 0, 'Play line in the parents page body');
+        assert.equal(await page.locator(`footer a[href="${canonicalPlay}/"]`).count(), 1, 'Footer keeps one Play link');
         return { ...result, screenshot: await shot(page, `${width}-parents-education-only`) };
       }, page);
       await check(`${width}-education-search-excludes-recreational-games`, async () => {
@@ -182,17 +189,16 @@ async function educationOnly(page, requests, start) {
           assert.equal(await page.locator('.mbm-explore-nav').count(), 0, 'No explore bar on ' + route);
           await page.locator('.mbm-unified-menu > summary').click();
           const panel = page.locator('#mbm-navigation-panel');
-          await target(panel.getByRole('link', { name: 'Primary science (Years 4 to 6)', exact: true }));
-          const menuPlay = panel.getByRole('link', { name: 'Made by Matt Play ↗', exact: true });
-          assert.equal(await menuPlay.getAttribute('href'), canonicalPlay + '/'); await target(menuPlay);
+          await target(panel.getByRole('link', { name: 'Primary lessons', exact: true }));
+          assert.equal(await panel.locator('a[href*="madebymatt-play"]').count(), 0, 'No Play row in the menu on ' + route);
           await page.keyboard.press('Escape');
-          // SW2 U keeps Play in the native menu; the pupil footer is the approved learning subset.
+          // No-games rule (23 Nov 2026): Play left the menu; the pupil footer is the approved learning subset.
           await noOverflow(page);
           // J93: the homepage anchor is #doors; no page relies on the retired #audiences anchor.
           assert.equal((await page.request.get(url('/#doors'))).status(), 200);
           assert.equal(await page.locator('a[href$="#audiences"]').count(), 0, 'No link to the retired /#audiences anchor on ' + route);
         }
-        return { routes: ['/for/teachers/', '/for/pupils/'], visibleEntrances: ['Primary', 'Working with schools and organisations', 'Made by Matt Play'] };
+        return { routes: ['/for/teachers/', '/for/pupils/'], visibleEntrances: ['Primary', 'Working with schools and organisations'] };
       }, page);
       await check(`${width}-preserved-play-media-native-control-fixture`, async () => {
         // The former Education preview UI is intentionally absent. Preserve
@@ -215,13 +221,14 @@ async function educationOnly(page, requests, start) {
         await target(link);
         await Promise.all([page.waitForURL(canonicalPlay + '/'), link.click()]); await settle(page);
         assert.equal(page.url(), canonicalPlay + '/');
-        const educationLink = page.locator('a.education-return[href="https://madebymatt.uk/"]').first();
-        assert(await educationLink.count(), 'Play shelf has no explicit return to Education');
-        // Mobile shelf navigation is allowed to use its existing menu button.
-        if (!await educationLink.isVisible()) {
-          const menus = page.getByRole('button', { name: /menu/i });
-          if (await menus.count()) await menus.first().click();
-        }
+        // Exercise the current Play menu by its accessible name and destination.
+        const menu = page.locator('header details').filter({has:page.locator('summary[aria-label="Menu"]')});
+        const toggle = menu.locator('summary');
+        await target(toggle);
+        if (!(await menu.evaluate(el => el.open))) await toggle.click();
+        const educationLink = menu.getByRole('link', {name:'Education site', exact:true});
+        await educationLink.waitFor({state:'visible'});
+        assert.equal(await educationLink.getAttribute('href'), canonicalEducation + '/');
         await target(educationLink); await noOverflow(page);
         const screenshot = await shot(page, `${width}-play-education-return`);
         await Promise.all([page.waitForURL(canonicalEducation + '/'), educationLink.click()]); await settle(page);

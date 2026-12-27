@@ -2,10 +2,8 @@
 // J93 (rulings uz-6 (h), vb-3 (e)): on / and /main/ the card line icons are the J93 subject-tile icons
 // (#subjects a.home-subject-tile .home-subject-icon svg, exactly 4) in place of the SW2 .fd-symbol icons.
 const assert=require('node:assert/strict'),fs=require('node:fs');
-// Redesign Phase 1 (merged plan 3.2, Matt's go-ahead 22 November 2026): the public row is five links,
-// Studios is back in it and is current on the Studios hub, and Help joins it. This replaces D4's three.
-// The row shows from 960px; below that the same five destinations are in the Menu and the row is not drawn.
-const expected=[['/Lessons/','Lessons'],['/resources/','Packs'],['/tools/','Tools'],['/Matt-s-Apps-/','Studios'],['/Lessons/help/','Help']];
+// The Apps collection remains within Tools. The public row moves into the Menu below 960px.
+const expected=[['/Lessons/','Lessons'],['/resources/','Resources'],['/tools/','Tools']];
 const ROW_FROM=960;
 const routes=['/Lessons/','/resources/','/tools/','/Matt-s-Apps-/','/','/main/'];
 const rowShown=page=>page.evaluate(min=>innerWidth>=min,ROW_FROM);
@@ -14,7 +12,7 @@ const rowHidden=async(page,label)=>{
   // A lesson page may point its own Lessons links back at its subject list, so the path is what is compared.
   const menu=await page.locator('.mbm-unified-panel .mbm-menu-group').first().evaluate(e=>[...e.querySelectorAll('a')].map(a=>new URL(a.href).pathname+new URL(a.href).search));
   const pupil=await page.locator('.mbm-unified-panel a[href^="/for/"]').count()===1;
-  for(const [href] of expected) if(!(pupil&&['/tools/','/Matt-s-Apps-/'].includes(href))) assert(menu.some(item=>item.split('?')[0]===href),'The Menu carries '+href+' when the row is not drawn: '+label);
+  for(const [href] of expected) if(!(pupil&&href==='/tools/')) assert(menu.some(item=>item.split('?')[0]===href),'The Menu carries '+href+' when the row is not drawn: '+label);
 };
 const slugs={'/Lessons/':'lessons','/resources/':'resources','/Matt-s-Apps-/':'apps','/tools/':'tools','/':'home','/main/':'main'};
 exports.assertPublicRow=async(page,route)=>{
@@ -49,14 +47,14 @@ exports.assertPlainLinks=async(page,activeCount=1)=>{
   assert(styles.every(s=>s.colour===styles[0].colour),'Active link retains the shared theme ink');
   return styles;
 };
-// Transition proof (redesign Phase 1). The Lessons and Studios sites publish their own copy of the
+// Transition proof (redesign Phase 1). The Lessons and Apps sites publish their own copy of the
 // header markup and load the shared styles and script from this site. Between this site going live
 // and those two republishing, their pages carry the OLDER markup under the NEW shared files. These
-// two fixtures are the consumer pages exactly as they were before this change (same bytes, same
-// digests as the fixtures this check pinned until now). They must still give a working one-row header.
+// two fixtures pin the previous renderer's exact headers. Its older Display
+// controls and menu must still work with the new shared assets.
 const legacyFixtures=[
-  {route:'/Lessons/',file:'legacy-header-lessons.html',sha256:'536f4038b0ce45f8c2f159444cadca308f9ffa9f9dac652d55d579c233a67e4b'},
-  {route:'/Matt-s-Apps-/',file:'legacy-header-apps.html',sha256:'bbfefa423f70ba6437fd68536a74e3fe3ba8d7fd653ef2bf0cfa0835819a0726'},
+  {route:'/Lessons/',file:'legacy-header-lessons.html',sha256:'3de0cf9667d706fb96728ae65873248525785e28f56c5d81376a41ffaa3c9932'},
+  {route:'/Matt-s-Apps-/',file:'legacy-header-apps.html',sha256:'a417f0d83d0f35d1ea2be9b5d9f7ee30bb1ffefad9a6e0c03f6f376625c8d1e1'},
 ];
 exports.verifyLegacyHeader=async({page,origin,javaScriptEnabled})=>{
   const path=require('node:path'),evidence=[];
@@ -110,8 +108,8 @@ exports.verify=async({page,origin,javaScriptEnabled,consumerFixtures=false})=>{
   const overrides=[];
   const extraOwnerFixtures=JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'sw2/nav-expanded-owner-fixtures.json'),'utf8'));
   const ownerFixtures=[
-    {route:'/Lessons/',file:'nav-lessons-published.html',sha256:'cea5fb3440c7db5b546390c9a802f7ddb1396fc626e272d9a5a12ba75cbf2ab4'},
-    {route:'/Matt-s-Apps-/',file:'nav-apps-published.html',sha256:'09f91c412f3865674b82816e0aede36fedc3c14fce713fc4e677af8b735d90b4'},
+    {route:'/Lessons/',file:'nav-lessons-published.html',sha256:'b2c7e5afe8c1d20bd3482f7e3a5130ea0f92bb8e89723a9aa11f97ed36d5e750'},
+    {route:'/Matt-s-Apps-/',file:'nav-apps-published.html',sha256:'a4103bca15ad24780f6deaa918c3397055a8c41c00a50217f7164273ae38f216'},
     ...extraOwnerFixtures,
   ];
   if(consumerFixtures) for(const item of ownerFixtures){
@@ -158,9 +156,7 @@ exports.verify=async({page,origin,javaScriptEnabled,consumerFixtures=false})=>{
         await page.evaluate(values=>[document.documentElement,document.body].forEach((e,i)=>values[i]===null?e.removeAttribute('data-theme'):e.setAttribute('data-theme',values[i])),savedThemes);
         await check();
         const selector=route==='/Lessons/'?'#scards .icon svg.fd-icon':route==='/resources/'?'#pillars svg.fd-icon':route==='/tools/'?'.ci svg.fd-icon':route==='/Matt-s-Apps-/'?'#groups .ci svg.fd-icon':['/','/main/'].includes(route)?'#subjects a.home-subject-tile .home-subject-icon svg':null;
-        // A consumer fixture carries the header and footer only, so the card icons of a route it
-        // stands in for are measured in the pass that loads the built page itself.
-        if(selector&&!(consumerFixtures&&ownerFixtures.some(item=>item.route===route))){
+        if(selector){
         await page.locator(selector).first().waitFor({state:'visible'});
         assert((await page.locator(selector).count())>0,'Visible line icons');
         // J93: the SW2 tile icons (.fd-symbol) are replaced by the J93 subject-tile icons, one per tile.

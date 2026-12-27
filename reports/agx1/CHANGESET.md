@@ -66,7 +66,7 @@ Identified by author/committer, date and branch — not by description.
 ```text
 site#36  merge ceeb5bd763bfe545cc466f0ec80c0394cf098db5
          "Build Apex Golf (#36)"
-         MattRoper1977 <londonmatt1977@hotmail.co.uk>, committer GitHub
+         MattRoper1977 <[address redacted]>, committer GitHub
          2026-08-04 12:41:02 +0100
 BASE  =  be43939bfb1c7691e6a046391d741d87d4fdd2f4   (site#37, the original
          Sports renderer — stated once, never silently changed)

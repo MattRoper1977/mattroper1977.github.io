@@ -1,5 +1,5 @@
 /* Redesign Phase 1 (Matt's go-ahead, 22 November 2026; merged plan sections 3.2 and 4).
-   One header row on every Education page: brand, five links, Search, Aa, Menu.
+   One header row on every Education page: brand, Saved for adults, catalogue links, Search, Aa, Menu.
    64px on a laptop, 56px on a phone. System fonts only. The colours below are the
    plan's checked set; each reading background the visitor can choose re-points them.
    The names are scoped to the shared chrome so no page's own colours move. */
@@ -24,7 +24,7 @@ header.mbm-unified-header{--mbm-chrome-unit:16px;position:relative;inset:auto;z-
 .mbm-unified-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:8px 12px;border-radius:10px;font-size:15px;line-height:1.25;font-weight:600;white-space:nowrap}
 .mbm-unified-nav a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
 /* The current link keeps its weight, so every page draws the row in the same place. */
-.mbm-unified-nav a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.35em}
+.mbm-unified-nav a:is([aria-current="page"],[aria-current="true"]){text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.35em}
 .mbm-unified-search,.mbm-unified-display>summary,.mbm-unified-menu>summary{display:flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;min-width:44px;min-height:44px;padding:0 10px;border:2px solid transparent;border-radius:10px;background:transparent;color:var(--edu-c-ink);font-size:15px;line-height:1.25;font-weight:600;cursor:pointer;list-style:none;white-space:nowrap}
 .mbm-unified-search svg{display:block;flex:none}
 .mbm-unified-word{display:none}
@@ -53,7 +53,7 @@ header.mbm-unified-header{--mbm-chrome-unit:16px;position:relative;inset:auto;z-
 .mbm-unified-panel a{display:flex}
 .mbm-unified-panel a,.mbm-menu-display-open{align-items:center;width:calc(100% + 16px);min-height:48px;margin:0 -8px;padding:8px;border:0;border-radius:10px;background:transparent;color:var(--edu-c-ink);font:inherit;font-size:16px;line-height:1.35;font-weight:600;text-align:left;text-decoration:none;cursor:pointer}
 .mbm-unified-panel a:hover,.mbm-menu-display-open:hover{background:var(--edu-c-hover)}
-.mbm-unified-panel a[aria-current="page"]{background:var(--edu-c-selected);color:var(--edu-c-selected-ink);font-weight:700}
+.mbm-unified-panel a:is([aria-current="page"],[aria-current="true"]){background:var(--edu-c-selected);color:var(--edu-c-selected-ink);font-weight:700}
 .mbm-display-note{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--edu-c-muted)}
 .mbm-display-panel h3,.mbm-menu-display h3{margin:16px 0 8px;font:700 16px/1.35 system-ui,ui-sans-serif,sans-serif;color:var(--edu-c-ink)}
 .mbm-display-panel [data-mbm-theme-slot],.mbm-menu-display [data-mbm-theme-slot],.mbm-display-extras{display:flex;flex-wrap:wrap;gap:8px;padding:0}
@@ -67,9 +67,10 @@ header.mbm-unified-header{--mbm-chrome-unit:16px;position:relative;inset:auto;z-
 /* A page a companion site published before this header (its own copy of the older markup) still
    loads these shared styles. Until that site republishes, keep its header one calm row: no second
    line under the wordmark, its Saved link as a plain link on a laptop, its Display options inside
-   its Menu, and its Play link as a normal Menu row. */
+   its Menu, and the existing menu destinations. */
 .mbm-unified-brand small{display:none}
-.mbm-unified-saved{display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:8px 12px;border-radius:10px;font-size:15px;line-height:1.25;font-weight:600;white-space:nowrap}
+.mbm-unified-saved svg{display:none}
+.mbm-unified-saved{display:inline-flex;flex:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:8px 12px;border-radius:10px;font-size:15px;line-height:1.25;font-weight:600;white-space:nowrap}
 .mbm-menu-display{margin-top:16px;padding-top:8px;border-top:var(--edu-c-edge) solid var(--edu-c-line)}
 .mbm-menu-display>summary{display:flex;align-items:center;min-height:48px;min-width:48px;padding:8px 0;font-size:16px;font-weight:600;cursor:pointer}
 /* Focus: a 3px ring with a 2px halo between it and the control, on every background. */
@@ -80,12 +81,19 @@ body>a[href^="#"]:focus,body>a.skip:focus,body>a.skip:focus-visible,body>a.skip-
 @media(min-width:960px) and (min-height:500px){html{scroll-padding-top:80px}header.mbm-unified-header{position:sticky;top:0}}
 @media(max-width:959px){.mbm-unified-panel,.mbm-display-panel{left:-16px;right:-16px;width:auto;border-left:0;border-right:0;border-radius:0}}
 /* Phones: the wordmark keeps its room. The Menu control keeps its word and gives up its icon. */
+@media(max-width:539px){
+  .mbm-unified-header .mbm-unified-saved{display:inline-flex;flex:none;width:44px;padding:0}
+  .mbm-unified-saved svg{display:block}
+  .mbm-unified-saved:has(svg) span{display:none}
+}
+@media(max-width:459px){.mbm-unified-bar:has(.mbm-unified-saved){width:calc(100% - 16px);gap:2px}.mbm-unified-bar:has(.mbm-unified-saved) .mbm-menu-icon{display:none}.mbm-unified-bar:has(.mbm-unified-saved) :is(.mbm-unified-panel,.mbm-display-panel){left:-8px;right:-8px}}
+@media(max-width:379px){.mbm-unified-bar:has(.mbm-unified-saved) .mbm-unified-brand{min-width:44px;justify-content:center}.mbm-unified-bar:has(.mbm-unified-saved) .mbm-unified-brand>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(max-width:419px){.mbm-unified-bar{width:calc(100% - 24px);gap:4px}.mbm-unified-brand{gap:8px}.mbm-unified-brand img{width:36px;height:36px}.mbm-unified-brand strong,.mbm-unified-brand>span{font-size:16px}.mbm-unified-search,.mbm-unified-display>summary,.mbm-unified-menu>summary{padding:0 8px}.mbm-unified-menu>summary .mbm-menu-icon{display:none}.mbm-unified-panel,.mbm-display-panel{left:-12px;right:-12px}}
 @media(max-width:379px){.mbm-unified-brand strong,.mbm-unified-brand>span{font-size:15px}}
 @media(min-width:960px) and (max-width:1099px){.mbm-unified-nav a{padding:8px}}
 @media(max-width:359px){.mbm-unified-brand{min-width:44px;justify-content:center;flex-shrink:0}.mbm-unified-brand>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(max-height:440px){.mbm-unified-panel,.mbm-display-panel{max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px)}}
-@media(forced-colors:active){.mbm-unified-nav a[aria-current="page"]{text-decoration-thickness:4px}.mbm-unified-search,.mbm-unified-display>summary,.mbm-unified-menu>summary,.mbm-unified-panel,.mbm-display-panel{border:2px solid CanvasText}.mbm-unified-header :focus-visible{outline:3px solid Highlight!important}}
+@media(forced-colors:active){.mbm-unified-nav a:is([aria-current="page"],[aria-current="true"]){text-decoration-thickness:4px}.mbm-unified-search,.mbm-unified-display>summary,.mbm-unified-menu>summary,.mbm-unified-panel,.mbm-display-panel{border:2px solid CanvasText}.mbm-unified-header :focus-visible{outline:3px solid Highlight!important}}
 @media(prefers-reduced-motion:reduce){.mbm-unified-header *, .mbm-unified-header *::before, .mbm-unified-header *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{header.mbm-unified-header{display:none!important}}
 
@@ -109,8 +117,8 @@ html[data-theme="highlumen"] .edu-snake-panel{border-color:#0b1020;background:#f
 .snake-h{margin:0 0 6px;font-size:.8125rem;font-weight:800;color:var(--edu-muted,#343b57)}
 .snake-links{display:flex;flex-wrap:wrap;gap:6px}
 .snake-links a,.snake-links button,.snake-wk-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:6px 10px;border-radius:10px;border:1.5px solid currentColor;background:transparent;color:var(--edu-ink,#161d3d);font:inherit;font-size:.84rem;font-weight:700;text-decoration:none;cursor:pointer}
-.snake-links a[aria-current="page"],.snake-links button[aria-pressed="true"],.snake-wk-btn[aria-pressed="true"]{background:#161d3d;color:#f3f7fa;border-color:#161d3d}
-html[data-theme="dark"] .snake-links a[aria-current="page"],html[data-theme="dark"] .snake-links button[aria-pressed="true"],html[data-theme="dark"] .snake-wk-btn[aria-pressed="true"]{background:#b9e6cd;color:#161d3d;border-color:#b9e6cd}
+.snake-links a:is([aria-current="page"],[aria-current="true"]),.snake-links button[aria-pressed="true"],.snake-wk-btn[aria-pressed="true"]{background:#161d3d;color:#f3f7fa;border-color:#161d3d}
+html[data-theme="dark"] .snake-links a:is([aria-current="page"],[aria-current="true"]),html[data-theme="dark"] .snake-links button[aria-pressed="true"],html[data-theme="dark"] .snake-wk-btn[aria-pressed="true"]{background:#b9e6cd;color:#161d3d;border-color:#b9e6cd}
 .snake-weeks{display:flex;flex-direction:column;gap:6px}
 .snake-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .snake-row-rev{direction:rtl}
@@ -142,3 +150,4 @@ html[data-theme="highlumen"] .snake-links a,html[data-theme="highlumen"] .snake-
 html[data-theme="highlumen"] .snake-h,html[data-theme="highlumen"] .edu-cmd-status,html[data-theme="highlumen"] .edu-cmd-item small{color:#18223b}
 @media(prefers-reduced-motion:reduce){.edu-snake-rail *,.edu-cmd-dialog *,.edu-snake-rail,.edu-cmd-dialog{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.edu-snake-rail,.edu-cmd-dialog{display:none!important}}
+.hub-spring-boards{margin:8px 0 16px}.hub-spring-boards .hub-spring-heading{font-size:1.125rem;margin:4px 0 8px}.hub-spring-boards .hub-spring-status:empty{display:none}.hub-spring-boards .edu-cmd-item a:focus-visible,.hub-spring-boards .hub-spring-more a:focus-visible{outline:3px solid var(--mbm-accent,#1f6b4a);outline-offset:3px}.hub-spring-boards .hub-spring-more a{display:inline-flex;align-items:center;min-height:44px}

@@ -22,7 +22,7 @@ are kept unchanged.
              counts are computed by that checkout's hub.js); the default is the
              CI checkout .sources/Lessons beside this repository.
 """
-import argparse, json, os, sys, tempfile
+import argparse, json, os, re, sys, tempfile
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote
@@ -157,6 +157,15 @@ def refused(call, *args):
     return None
 
 
+def badge_files(lessons_root, lesson_file):
+    """Pack files of one lesson as the README_J93 section 4 rule states it, read straight from the folder."""
+    lesson = Path(lessons_root) / Path(*lesson_file.split('/'))
+    stem = lesson.name.rsplit('.', 1)[0] + '_'
+    return sorted(n for n in os.listdir(lesson.parent)
+                  if (lesson.parent / n).is_file() and n.startswith(stem) and n != 'approved-mark.jpg'
+                  and n.rsplit('.', 1)[-1].lower() not in ('jpg', 'jpeg', 'png', 'gif', 'svg', 'webp'))
+
+
 def j93_self_test(root, lessons_root, tmp):
     """The J93 replacements: door cards, subject tiles and flagship cards follow their records."""
     import shared_navigation
@@ -205,15 +214,32 @@ def j93_self_test(root, lessons_root, tmp):
         L = overlay(t, lessons_root, {'resources.json': json.dumps([r for r in rows if bp.card_of(r) != 'art-studio']).encode()})
         assert refused(render_home, record_path, L), 'an empty fixed subject group must be refused, never published as a tile'
     # The full catalogue (replaces "View all" -> /Lessons/): the Resources card is always present at the HUB_LINKS route.
-    resources = dict((route, route) for route, label in shared_navigation.HUB_LINKS)['/resources/']
+    resources = dict((label, route) for route, label in shared_navigation.HUB_LINKS)['Resources']
     assert real.tools[0] == resources and with_plant.tools[0] == resources, 'the Resources card must stay one tap away'
     results['tiles'] = len(real.tiles)
     # Flagship cards (replaces the preview / Try-a-lesson binding): registry rows, lesson file and folder.
-    assert [c['key'] for c in real.cards] == list(home_slots.PATHWAYS) and all(c['badges'] in (9, 13) for c in real.cards), [c['badges'] for c in real.cards]
+    assert [c['key'] for c in real.cards] == list(home_slots.PATHWAYS), [c['key'] for c in real.cards]
     files = [unquote(c['lesson'][len('/Lessons/'):]) for c in real.cards]
+    # Badge counts are read from the Lessons tree, card by card, not typed. The typed (9, 13) went red when the
+    # carrier pin moved to Lessons 09fcdbe0 (18 Nov 2026): the GROW and LAUNCH week 6 folders carry five tier packs,
+    # so the measured counts there are [13, 15, 15] (Site job 137449471989). Counted here by listing the folder with
+    # the README_J93 section 4 rule written out again, independently of home_slots.pack_members: 1 lesson badge +
+    # every file named code + "_" that is not an image or the brand mark. Exact per card; a count off by one fails.
+    assert all(c['badges'] == 1 + len(badge_files(lessons_root, f)) for c, f in zip(real.cards, files)), \
+        ('flagship badges are not 1 + the lesson folder pack files', [c['badges'] for c in real.cards],
+         [1 + len(badge_files(lessons_root, f)) for f in files])
+    assert all(len(badge_files(lessons_root, f)) >= 1 for f in files), 'a flagship card with no pack files proves nothing'
     by_file = {r.get('file'): r for r in rows}
     for card, f in zip(real.cards, files):
-        assert f in by_file and card['outcome'] == ' '.join(str(by_file[f]['desc']).split()), 'flagship outcome is not the registry row'
+        # Public pathway words (owner, 22 and 23 Nov 2026): the outcome is the registry row with each whole-word
+        # record pathway name shown as its public display name, and nothing else changed. The map is typed here,
+        # independently of home_slots and of the record, so a binder that drifts reds.
+        want = re.sub(r'(?<![A-Za-z0-9_])(BUILD|GROW|LAUNCH)(?![A-Za-z0-9_])',
+                      lambda m: {'BUILD': 'BASE', 'GROW': 'TRACK', 'LAUNCH': 'SUMMIT'}[m.group(1)],
+                      ' '.join(str(by_file[f]['desc']).split()))
+        assert f in by_file and card['outcome'] == want, 'flagship outcome is not the registry row under the public pathway words'
+        assert not re.search(r'(?<![A-Za-z0-9_])(BUILD|GROW|LAUNCH)(?![A-Za-z0-9_])', ' '.join((card['outcome'], card['title'], card['pathway'], card['week']))), \
+            'a flagship card shows a record pathway name'
     hub_route = '/Lessons/subject.html?subject=' + home_slots.FLAGSHIP[0]
     with tempfile.TemporaryDirectory() as t:  # vb-3 (a): the lesson page leaves the tree -> the badge links the subject hub
         L = overlay(t, lessons_root, {files[0]: None})
@@ -345,6 +371,9 @@ def self_test(lessons_root):
         lessons2 = tmp / 'lessons2'; lessons2.mkdir()
         (lessons2 / 'resources.json').write_text(json.dumps([{'subject': 'Zeta', 'type': 'lesson'}, {'subject': 'Alpha', 'type': 'lesson'}]))
         assert [n for _, n in bp.extra_subject_tiles(lessons2)] == ['Alpha', 'Zeta']
+        # ...ignoring case, as the hub's localeCompare does: 'Rivers' sorts before 'RSE'
+        (lessons2 / 'resources.json').write_text(json.dumps([{'subject': n, 'type': 'lesson'} for n in ('RSE', 'Rivers', 'Alpha')]))
+        assert [n for _, n in bp.extra_subject_tiles(lessons2)] == ['Alpha', 'Rivers', 'RSE']
     print(json.dumps({'result': 'PASS', 'plantedDoorAppears': True, 'extraRecordKeyIgnored': True, 'plantedSubjectKeptOffHomepage': True,
                       'gameRowIgnored': True, 'emptyGroupRefused': True, 'recordOrderKept': True, 'j93': j93}))
 

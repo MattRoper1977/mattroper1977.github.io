@@ -28,7 +28,7 @@ const GAME = process.env.NS_GAME_FILE || path.join(ROOT, 'neonsync', 'index.html
 /* Moved again 2026-11-21 for the games upgrade batch 04 fix (ruling thread: the
  * pin moves to the newly gated bytes in the same PR as the file). Same rule.
  * Previous: 59754ff7e8bccc31897ce1e5df94405670630b2fc36a096c658de14f49916950 */
-const GAME_SHA = 'c3592613099223ac1325d942758fc92cf8ebce3f8b72a4e536dcc75933da9018';
+const GAME_SHA = '51675397f66de6c490c0ae1c731d86451a74023ff345cfaab00f27c875828b5b';
 const BASE_SHA = 'c645e6f3f56a5884c23656dc82be49bc20e333ebc379ea098341886327832602';
 const BASE_BYTES = 56658;
 const html = fs.readFileSync(GAME, 'utf8');
@@ -198,7 +198,7 @@ group('G1 — packaging, identity and scope');
 ok('single-html-file', !/<script[^>]+src=/i.test(html) && !/<link[^>]+rel=["']stylesheet/i.test(html));
 ok('under-250-kib-hard-cap', bytes <= 250 * 1024, bytes + ' bytes');
 ok('under-120-kib-target', bytes <= 120 * 1024, bytes + ' bytes');
-ok('title-exact', /<title>Neon Sync — Made by Matt<\/title>/.test(html));
+ok('title-exact', /<title>Neon Sync · Made by Matt<\/title>/.test(html));
 ok('canonical-exact', /rel=["']canonical["'][^>]*href=["']https:\/\/madebymatt\.uk\/neonsync\/["']/.test(html));
 ok('og-url-exact', /property=["']og:url["'][^>]*content=["']https:\/\/madebymatt\.uk\/neonsync\/["']/.test(html));
 ok('canvas-2d-present', /getContext\(\s*['"]2d['"]/.test(html));
@@ -208,7 +208,7 @@ ok('no-network-primitives', !/\b(fetch|XMLHttpRequest|WebSocket|EventSource|send
 ok('made-by-matt-branding', /Made by Matt/.test(html));
 ok('v11-sentinel-exactly-once', (html.match(/neonsync-v11-2026-08-05/g) || []).length === 1);
 ok('v11-sentinel-is-top-comment', html.startsWith('<!-- sentinel: neonsync-v11-2026-08-05 -->'));
-ok('visible-v11-mark', />v1\.1 · VOLT \+ ESCORT RUSH</.test(html));
+ok('visible-game-modes', />VOLT \+ ESCORT RUSH</.test(html));
 ok('app-is-shake-wrapper', /#app\{[^}]*position:fixed/.test(html) && /screen-shake/.test(html));
 ok('no-alert-confirm', !/\b(alert|confirm)\s*\(/.test(html));
 ok('source-sha-pinned', sourceSha === GAME_SHA, sourceSha);

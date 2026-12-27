@@ -28,9 +28,9 @@
     humanities: ['history', 'geography', 'religion', 'ethics', 'community'],
     lifeskills: ['money', 'wellbeing', 'careers', 'safety', 'cooking', 'independence'],
     art: ['drawing', 'painting', 'sculpture', 'printmaking', 'sketchbook', 'studio'],
-    base: ['foundation'],
-    track: ['core'],
-    summit: ['extension'],
+    base: ['build', 'foundation'],
+    track: ['grow', 'core'],
+    summit: ['launch', 'extension'],
     timer: ['clock', 'countdown', 'stopwatch', 'toolkit'],
     picker: ['random', 'wheel', 'names', 'toolkit'],
     seating: ['desk', 'room', 'plan'],
@@ -139,6 +139,91 @@
 
   window.MBM_EDU_SEARCH = Object.freeze({ SYNONYMS, fuzzyWordMatch, tokensMatch });
 
+  // One first Science board per pathway and teaching week. Use the exact
+  // published IDs (Week 2 BASE has no P1 suffix). The cards need no fetch.
+  if (['/', '/index.html', '/main/', '/main/index.html'].includes(location.pathname)) {
+    const section = document.getElementById('pathways');
+    const scienceWeeks = [
+      [
+        ["BUILD", "SCI_BUILD_S1_W01_P1", "How Fossils Form and a Collector's Fieldwork", "Put the stages of fossil formation in order and explain how erosion can uncover a fossil."],
+        ["GROW", "SCI_GROW_S1_W01_P1", "Compare materials: hardness and conductivity", "Compare scratch marks and lamp readings to find the right material for two different jobs."],
+        ["LAUNCH", "SCI_LAUNCH_S1_W01_L1", "Variation and natural selection", "Use a beetle population to explain how an inherited trait can spread over generations."]
+      ],
+      [
+        ["BUILD", "SCI_BUILD_S1_W02", "Fossil clues and evidence", "Use a fossil record to sort what you can see, what you can infer and what is still unknown."],
+        ["GROW", "SCI_GROW_S1_W02_P1", "Dissolving and getting a solid back", "Compare three tests and work out how to recover a dissolved solid safely."],
+        ["LAUNCH", "SCI_LAUNCH_S1_W02_L1", "Reading evolution evidence", "Use graph values to describe a trend and decide what the evidence can show."]
+      ],
+      [
+        ["BUILD", "SCI_BUILD_S1_W03_P1", "What soil is made of", "Use two records to identify the parts of soil and explain how to improve a dry patch."],
+        ["GROW", "SCI_GROW_S1_W03_P1", "Heat moving through materials", "Compare temperature rises to choose a material for a job and explain the limits of the test."],
+        ["LAUNCH", "SCI_LAUNCH_S1_W03_L1", "Selective breeding over generations", "Explain how choosing parents changes inherited features and weigh up the risks."]
+      ],
+      [
+        ["BUILD", "SCI_BUILD_S1_W04_P1", "Water through soil", "Use the volume of water collected to compare how quickly different soils drain."],
+        ["GROW", "SCI_GROW_S1_W04_P1", "Plan a fair materials test", "Plan a fair comparison of three materials and design a table for the results."],
+        ["LAUNCH", "SCI_LAUNCH_S1_W04_L1", "Evaluating a changed crop", "Weigh up benefits, risks and missing evidence before recommending a changed crop."]
+      ],
+      [
+        ["BUILD", "SCI_BUILD_S1_W05_P1", "Which soil keeps more water?", "Calculate how much water each soil holds and check whether a repeat would be fair."],
+        ["GROW", "SCI_GROW_S1_W05_P1", "How the digestive system works", "Trace the journey of food and explain how nutrients reach the blood."],
+        ["LAUNCH", "SCI_LAUNCH_S1_W05_L1", "Variation and selection evidence check", "Use evidence to explain how inherited differences can change a population over generations."]
+      ],
+      [
+        ["BUILD", "SCI_BUILD_S1_W06_P1", "Light helps us see", "Trace light from a source to an object and back to the eye. Explain what changes in the dark."],
+        ["GROW", "SCI_GROW_S1_W06_P1", "The heart as a double pump", "Follow the route of blood through the heart, lungs and body and explain the work of the valves."],
+        ["LAUNCH", "SCI_LAUNCH_S1_W06_L1", "Two broad groups of disease", "Use clues to sort diseases by how they spread and explain why a symptom alone is not enough."]
+      ]
+    ];
+    // The first day of Spring 1 comes from the page, where the build writes it from the
+    // Lessons calendar. No date is typed here. Preview Week 1 before term, and keep the last
+    // available week from half-term until the next half-term has boards of its own.
+    const spring = [...document.querySelectorAll('ul.home-halfterm-strip li[data-term-start]')]
+      .find(item => item.textContent.trim() === 'Spring 1')?.getAttribute('data-term-start');
+    const elapsed = spring ? Math.floor((Date.now() - Date.parse(spring + 'T00:00:00Z')) / 604800000) : 0;
+    const week = Math.max(1, Math.min(scienceWeeks.length, elapsed + 1));
+    const picks = scienceWeeks[week - 1];
+    const cards = picks.map(([key]) => section?.querySelector('[data-pathway-card="' + key + '"]'));
+    if (section && cards.every(Boolean)) {
+      // Feature mode is explicit, so the front-door check knows which contract the cards are held to.
+      section.setAttribute('data-feature', 'spring-1');
+      const stamp = 'Spring 1 · Week ' + week;
+      section.querySelector('.home-flagship-head p span:last-child').textContent = stamp;
+      section.querySelector('#pathways-heading').textContent = 'Spring 1 science';
+      picks.forEach(([, code, title, goal], index) => {
+        const card = cards[index];
+        const path = '/spring-1/' + code + '/';
+        card.querySelector('.home-pathway-week').textContent = stamp;
+        card.querySelector('.home-unit-title').textContent = title;
+        card.querySelector('.home-unit-outcome').textContent = goal;
+        card.querySelector('.home-start-btn').href = path;
+        card.querySelector('.home-pack-label').textContent = 'Lesson materials';
+        const list = card.querySelector('.home-pack-badges');
+        list.replaceChildren();
+        for (const [label, href] of [['Board', path], ['Print cards', path + 'sheets.html'], ['All Spring 1', '/spring-1/']]) {
+          const item = document.createElement('li');
+          item.className = 'home-pack-badge home-format-html';
+          const link = document.createElement('a');
+          link.href = href;
+          link.textContent = label;
+          link.setAttribute('data-sample', 'none');
+          item.append(link);
+          list.append(item);
+        }
+      });
+    }
+  }
+
+  // The Lessons hub and subject pages link to the same Site-owned boards.
+  if (document.body.classList.contains('mbm-hub-lessons') &&
+      ['/Lessons/', '/Lessons/index.html', '/Lessons/subject.html'].includes(location.pathname)) {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = '/spring-1/subject-boards.css';
+    const script = document.createElement('script');
+    script.src = '/spring-1/subject-boards.js';
+    document.head.append(css, script);
+  }
   const header = document.querySelector('[data-mbm-navigation="education"]');
   const menu = header?.querySelector('.mbm-unified-menu');
   if (!header || !menu) return;
@@ -344,7 +429,7 @@
       '<div class="edu-cmd-wrap">' +
       '<div class="edu-cmd-top"><h2 id="edu-cmd-title">Quick find</h2>' +
       '<button type="button" class="edu-cmd-close" id="edu-cmd-close">Close</button></div>' +
-      '<label class="sr-only" for="edu-cmd-input">Search lessons, help, packs and tools</label>' +
+      '<label class="sr-only" for="edu-cmd-input">Search lessons, resources and tools</label>' +
       '<input id="edu-cmd-input" class="edu-cmd-input" type="search" autocomplete="off" spellcheck="false" placeholder="Type a topic, week, subject or tool…">' +
       '<div class="edu-cmd-chips" role="group" aria-label="Filter quick find">' +
       '<button type="button" class="edu-cmd-chip" data-cmd-kind="" aria-pressed="true">All</button>' +
@@ -467,6 +552,68 @@
     }
   });
 
+  // Spring 1 boards beside the Lessons hub search (21 Dec 2026, ruling item 4 option A).
+  // The hub's own search reads the Lessons catalogue, which holds no /spring-1/ board, so on
+  // /Lessons/ only, and only while a query is typed, a separate labelled list shows the
+  // matching boards from the same rows and matching (tokensMatch) as Quick find. The hub's
+  // own results and the #search control are never touched; with no script nothing changes.
+  if (['/Lessons/', '/Lessons/index.html'].includes(location.pathname)) {
+    const hubSearch = document.getElementById('search');
+    const hubBar = hubSearch && hubSearch.closest('.hub-bar');
+    if (hubSearch && hubBar && hubBar.parentNode) {
+      const SPRING_CAP = 8;
+      const box = document.createElement('section');
+      box.id = 'hub-spring-boards';
+      box.className = 'hub-spring-boards';
+      box.setAttribute('aria-labelledby', 'hub-spring-heading');
+      box.innerHTML =
+        '<p class="edu-cmd-status hub-spring-status" id="hub-spring-status" aria-live="polite" aria-atomic="true"></p>' +
+        '<div class="hub-spring-body" hidden>' +
+        '<h2 class="hub-spring-heading" id="hub-spring-heading">Spring 1 boards</h2>' +
+        '<ul class="edu-cmd-list" id="hub-spring-list" aria-label="Spring 1 boards that match your search"></ul>' +
+        '<p class="hub-spring-more"><a href="/spring-1/">All Spring 1 lessons, week by week</a></p>' +
+        '</div>';
+      hubBar.parentNode.insertBefore(box, hubBar.nextSibling);
+      const statusEl = box.querySelector('#hub-spring-status');
+      const body = box.querySelector('.hub-spring-body');
+      const list = box.querySelector('#hub-spring-list');
+      let springTimer = 0;
+      let springTurn = 0;
+      const clearSpring = () => { body.hidden = true; list.replaceChildren(); statusEl.textContent = ''; };
+      const renderSpring = () => {
+        const q = (hubSearch.value || '').trim();
+        const turn = ++springTurn;
+        if (!q) { clearSpring(); return; }
+        loadUnifiedEntries().then(entries => {
+          if (turn !== springTurn) return;
+          const rows = (entries || []).filter(item => typeof item.route === 'string'
+            && /^\/spring-1\/[A-Z0-9_]+\/$/.test(item.route)
+            && tokensMatch(item.hay || (item.title + ' ' + (item.meta || '')), q));
+          if (!rows.length) { clearSpring(); return; }
+          list.replaceChildren(...rows.slice(0, SPRING_CAP).map(item => {
+            const li = document.createElement('li');
+            li.className = 'edu-cmd-item';
+            const a = document.createElement('a');
+            a.href = item.route;
+            const strong = document.createElement('strong');
+            strong.textContent = item.title;
+            const small = document.createElement('small');
+            small.textContent = item.meta || '';
+            a.append(strong, small);
+            li.append(a);
+            return li;
+          }));
+          body.hidden = false;
+          statusEl.textContent = rows.length === 1 ? '1 Spring 1 board matches'
+            : rows.length + ' Spring 1 boards match' + (rows.length > SPRING_CAP ? ' (showing the first ' + SPRING_CAP + ')' : '');
+        }).catch(clearSpring);
+      };
+      hubSearch.addEventListener('input', () => { clearTimeout(springTimer); springTimer = setTimeout(renderSpring, 150); });
+      hubSearch.addEventListener('search', renderSpring);
+      if ((hubSearch.value || '').trim()) renderSpring();
+    }
+  }
+
   // Collapsible Snake-Side Wayfinder Rail on workspace/catalogue surfaces.
   const normPath = location.pathname.replace(/index\.html$/i, '');
   const RAIL_ROUTES = ['/Lessons/', '/Lessons/subject.html', '/resources/', '/tools/', '/teach/'];
@@ -490,7 +637,7 @@
       '<a href="/Lessons/subject.html?subject=humanities-re">Humanities &amp; RE</a>' +
       '<a href="/Lessons/subject.html?subject=art-studio">Art Studio</a>' +
       '<a href="/Lessons/subject.html?subject=lifeskills">Lifeskills</a>' +
-      '<a href="/resources/">Packs</a>' +
+      '<a href="/resources/">Resources</a>' +
       '<a href="/tools/">Tools</a>' +
       '<a href="/Matt-s-Apps-/">Studios</a>' +
       '<a href="/teach/">Workspace</a>' +
@@ -532,7 +679,7 @@
       if (segTabs.length) {
         pwSec.hidden = false;
         pwBox.replaceChildren();
-        const names = { BUILD: 'BASE', GROW: 'TRACK', SUMMIT: 'SUMMIT', LAUNCH: 'SUMMIT', ALL: 'All' };
+        const names = { BUILD: 'BASE · Build', GROW: 'TRACK · Grow', LAUNCH: 'SUMMIT · Launch', ALL: 'All' };
         segTabs.forEach(tab => {
           const btn = document.createElement('button');
           btn.type = 'button';

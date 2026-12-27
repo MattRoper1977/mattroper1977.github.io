@@ -28,7 +28,8 @@ const SUBJECTS = [
   { id: 'trailrunner', candidate: '/trailrunner/', baselineRoot: 'lessons', baseline: '/Games/Trail_Runner.html' },
   { id: 'auroralinks', candidate: '/auroralinks/', baselineRoot: 'site', baseline: '/auroralinks/' },
   { id: 'housegames', candidate: '/housegames/', baselineRoot: null, baseline: null },
-  { id: 'olympics', candidate: '/worldstage/', baselineRoot: 'site', baseline: '/worldstage/' },
+  // The baseline is the pinned pre-release Site checkout, from before the rename: there the game is /olympics/.
+  { id: 'olympics', candidate: '/worldstage/', baselineRoot: 'site', baseline: '/olympics/' },
   { id: 'relicforge', candidate: '/relicforge/', baselineRoot: 'site', baseline: '/relicforge/' },
   { id: 'voxel', candidate: '/voxel/', baselineRoot: 'site', baseline: '/voxel/' }
 ];

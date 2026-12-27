@@ -138,7 +138,9 @@ def extra_subject_tiles(lessons):
         if str(row.get('type', '')).lower() == 'game': continue
         key = card_of(row)
         if key.startswith('x-') and key not in names: names[key] = str(row.get('subject') or key)
-    return sorted(names.items(), key=lambda kv: kv[1])
+    # The hub orders these with localeCompare, which ignores case ('Rivers' before 'RSE'); a plain code-unit
+    # sort put capitals first and the teacher and pupil tiles drifted from the hub's card order.
+    return sorted(names.items(), key=lambda kv: (kv[1].casefold(), kv[1]))
 
 
 AUDIENCE_RECORD = ROOT / 'data/audience-homepages.json'  # s16: audience routes come from the record, never a literal
@@ -318,7 +320,7 @@ def main():
     if config['education_origin'] != 'https://madebymatt.uk' or config['games_origin'] != 'https://madebymatt-play.uk':
         raise ValueError('Purchased-domain allocation has changed; update the deployment plan first')
     rows = project_game_routes(json.loads(CENSUS.read_text())['rows'])
-    assert len(rows) == len({normal(r['normalizedDecodedRoute']) for r in rows}) == 75
+    assert len(rows) == len({normal(r['normalizedDecodedRoute']) for r in rows}) == 77
     entries = json.loads((ROOT / 'data/mbm-search-index.json').read_text())['entries']
     search_by_route = {normal(e['route']): e for e in entries if e['category'] == 'game'}
     payloads = []
@@ -365,6 +367,13 @@ def main():
     root_assets = json.loads((HERE / 'play/root-assets.json').read_text())
     for name, source in root_assets.items():
         copy_file(ROOT / source, games, name)
+    # Keep working records in source. Never drop licences or runtime data.
+    for relative in json.loads((HERE / 'source-only-notes.json').read_text())['play']:
+        note = games / relative
+        if (not note.resolve().is_relative_to(games.resolve()) or
+                note.is_symlink() or (note.suffix.lower() != '.md' and relative != 'fracture/tools/pick_hue.py')):
+            raise ValueError('Unexpected working record path')
+        note.unlink(missing_ok=True)
     # Keep engines exact except for literal first-party host changes. Changes
     # are measured per file and reversible byte-for-byte for source comparison.
     transformed = []
@@ -446,18 +455,28 @@ def main():
         'a:focus-visible,button:focus-visible,input:focus-visible{outline:2.5px solid #5ef2d6;outline-offset:3px}'
         '</style></head>'
     )
-    put(games, 'game-saves/index.html', (games / 'game-saves/index.html').read_text().replace(
-        '<title>Move your game saves · Made by Matt</title>',
-        '<link rel="canonical" href="'+PLAY_CANONICAL_ORIGIN+'/game-saves/"><title>Move your game saves · Made by Matt</title>',
+    play_saves = (games / 'game-saves/index.html').read_text().replace(
+        '<title>Move your saved progress · Made by Matt</title>',
+        '<link rel="canonical" href="'+PLAY_CANONICAL_ORIGIN+'/game-saves/"><title>Move your saved progress · Made by Matt</title>',
         1,
-    ).replace('</head>', play_saves_css, 1).replace('https://madebymatt-play.uk/game-saves/', PLAY_CANONICAL_ORIGIN+'/game-saves/'))
+    ).replace('</head>', play_saves_css, 1).replace('https://madebymatt-play.uk/game-saves/', PLAY_CANONICAL_ORIGIN+'/game-saves/')
+    # Play only: someone who saved on the education address starts there. The education copy is untouched.
+    first_step = '<section><h2>1. Download your saves</h2>'
+    if play_saves.count(first_step) != 1:
+        raise ValueError('Play save page: the first step heading moved; the start-elsewhere step has no anchor')
+    play_saves = play_saves.replace(first_step,
+        '<p id="saves-start-elsewhere"><strong>Played on madebymatt.uk before?</strong> '
+        '<a href="'+config['education_origin']+'/game-saves/">Open your old saves there first</a>, '
+        'download them, then choose that file here.</p>' + first_step, 1)
+    put(games, 'game-saves/index.html', play_saves)
     # Preserve the canonical shelf bytes for existing mirror consumers.
     for path in ['games.json', 'Games/games.json', 'data/source-manifests/games.json']:
         copy_file(ROOT / 'data/source-manifests/games.json', games, path)
     put(games, 'CNAME', 'madebymatt-play.uk\n')
     put(games, '.nojekyll', '')
     put(games, 'robots.txt', 'User-agent: *\nAllow: /\nSitemap: '+PLAY_CANONICAL_ORIGIN+'/sitemap.xml\n')
-    urls = [PLAY_CANONICAL_ORIGIN+r for r in ['/', '/games/'] + PLAY_UTILITY_ROUTES + [quote(unquote(r['normalizedDecodedRoute']), safe='/') for r in rows]]
+    # /stats/ stays served but out of the sitemap (noindex) until shared statistics are live.
+    urls = [PLAY_CANONICAL_ORIGIN+r for r in ['/', '/games/'] + [u for u in PLAY_UTILITY_ROUTES if u != '/stats/'] + [quote(unquote(r['normalizedDecodedRoute']), safe='/') for r in rows]]
     put(games, 'sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join('<url><loc>'+html.escape(u)+'</loc></url>' for u in urls) + '</urlset>')
     not_found_html = (
         '<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -471,7 +490,7 @@ def main():
         '<body><main><h1>That game address was not found.</h1><p><a href="/">Find your game on the games homepage</a></p></main></body></html>'
     )
     put(games, '404.html', not_found_html)
-    # Verify every declared initial-load reference for the 69 payloads.
+    # Verify every declared initial-load reference for the 70 payloads.
     missing = []
     external = []
     for item in payloads:
@@ -493,7 +512,7 @@ def main():
               'education_origin':config['education_origin'],'games_origin':config['games_origin'],
               'source_heads':{name:source_head(path) for name,path in roots.items()},
               'source_census_sha256':sha(CENSUS),
-              'counts':{'canonical_games':68,'additional_classroom_activities':7,'game_payloads':len(payloads),
+              'counts':{'canonical_games':70,'additional_classroom_activities':7,'game_payloads':len(payloads),
                         'game_output_files':sum(p.is_file() for p in games.rglob('*')),
                         'education_overlay_pages':5,'missing_initial_load_refs':len(missing),
                         'external_initial_load_refs':len(external)},

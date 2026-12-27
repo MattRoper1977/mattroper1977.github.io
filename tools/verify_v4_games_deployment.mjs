@@ -38,6 +38,16 @@ const liveSameSite = href => {
   const live = new URL(LIVE_ORIGIN), url = new URL(href), bare = h => h.replace(/^www\./, '');
   return url.protocol === live.protocol && url.port === live.port && bare(url.hostname) === bare(live.hostname);
 };
+// A play sitemap loc counts for a game only when it is on the live site's own host (bare or www),
+// names the game's exact route, and carries no query or fragment. Each game must appear exactly once.
+const playSitemapHits = (sitemap, route, liveOrigin) => {
+  const live = new URL(liveOrigin), bare = h => h.replace(/^www\./, '');
+  return [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].filter(([, loc]) => {
+    let url; try { url = new URL(loc.trim()); } catch { return false; }
+    return url.protocol === live.protocol && url.port === live.port && bare(url.hostname) === bare(live.hostname)
+      && url.pathname === route && !url.search && !url.hash;
+  }).length;
+};
 const liveBytes = bytes => (LIVE_ORIGIN && new URL(LIVE_ORIGIN).hostname.includes('madebymatt-play'))
   ? Buffer.from(bytes.toString('utf8').split(EDU_LITERAL).join(PLAY_LITERAL), 'utf8') : bytes;
 
@@ -250,7 +260,7 @@ function verifyDiscovery() {
   }
 
   const sitemap = text('sitemap.xml');
-  for (const game of GAMES) assert.equal(count(sitemap, new RegExp(`<loc>${game.canonical.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</loc>`, 'g')), 1, `${game.id}: sitemap record count`);
+  for (const game of GAMES) assert.equal(count(sitemap, new RegExp(`<loc>${(EDU_LITERAL + game.route).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</loc>`, 'g')), 1, `${game.id}: sitemap record count`);
   gate('discovery surfaces', `${GAMES.length} unique shelf, search and sitemap records · mirror sha256 ${sha256(mirrorBytes)}`);
 }
 
@@ -287,7 +297,49 @@ function verifyLedger() {
   gate('route shell ledger', `${appliedCount} maker splashes applied · ${heldCount} held at a previous region · ${ownScreenCount} declined-own-screen · 7 inline exits · 1 canonical HUD route`);
 }
 
+// The live sitemap matcher must refuse what it is meant to refuse, so it proves itself before any run.
+function verifySitemapMatcher() {
+  const origin = 'https://madebymatt-play.uk', route = '/housegames/';
+  const map = (...locs) => locs.map(loc => `<url><loc>${loc}</loc></url>`).join('');
+  const cases = [
+    ['bare host', map('https://madebymatt-play.uk/housegames/'), 1],
+    ['www host', map('https://www.madebymatt-play.uk/housegames/'), 1],
+    ['education host', map('https://madebymatt.uk/housegames/'), 0],
+    ['look-alike host', map('https://madebymatt-play.uk.example.net/housegames/'), 0],
+    ['look-alike prefix', map('https://evilmadebymatt-play.uk/housegames/'), 0],
+    ['plain http', map('http://madebymatt-play.uk/housegames/'), 0],
+    ['other route', map('https://madebymatt-play.uk/housegames/extra/'), 0],
+    ['query', map('https://madebymatt-play.uk/housegames/?x=1'), 0],
+    ['fragment', map('https://madebymatt-play.uk/housegames/#x'), 0],
+    ['other port', map('https://madebymatt-play.uk:8443/housegames/'), 0],
+    ['missing', map('https://madebymatt-play.uk/titanforge/'), 0],
+    ['duplicate', map('https://madebymatt-play.uk/housegames/', 'https://www.madebymatt-play.uk/housegames/'), 2]
+  ];
+  for (const [label, sitemap, want] of cases) assert.equal(playSitemapHits(sitemap, route, origin), want, `sitemap matcher self-test: ${label}`);
+  gate('sitemap matcher', `${cases.length} accept/refuse cases hold`);
+}
+
+// The published route-renames.json records two V4 moves. Each has a dedicated
+// zero-delay handoff in build_education.py. Pin that complete document and
+// destination. All other V4 routes must still declare a canonical Play URL.
+function verifyEducationHandoff(body, route) {
+  const destination = 'https://www.madebymatt-play.uk' + route;
+  if (route === '/housegames/' || route === '/worldstage/') {
+    const expected = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">' +
+      '<meta http-equiv="refresh" content="0; url=' + destination + '"><title>Page moved</title>' +
+      '<body data-game-moved><p>Made by Matt</p><p><a id="play-game" href="' + destination +
+      '">Open it on Made by Matt Play</a></p></body></html>';
+    assert.equal(body, expected, route + ' renamed handoff differs from its reviewed destination or markup');
+    return;
+  }
+  const canonical = [...body.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)"/g)].map(m => m[1]);
+  const links = [...body.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)].map(m => m[1]);
+  assert.deepEqual(canonical, [destination], route + ' canonical Play destination');
+  assert.deepEqual(links, [destination], route + ' must have one matching Play link');
+}
+
 function staticMain() {
+  verifySitemapMatcher();
   verifyInputs();
   verifyPayloads();
   verifyDiscovery();
@@ -367,18 +419,20 @@ async function verifyLivePublication() {
     if (round === 1) await new Promise(resolve => setTimeout(resolve, 10000));
   }
   const sitemap = await (await fetch(`${origin}/sitemap.xml`, { cache: 'no-store' })).text();
-  for (const game of GAMES) assert(sitemap.includes(`<loc>${liveBytes(Buffer.from(game.canonical)).toString('utf8')}</loc>`), `${game.id}: play sitemap loc`);
-  gate('live-sitemap', `${GAMES.length} game locs in the play sitemap`);
+  for (const game of GAMES) {
+    const hits = playSitemapHits(sitemap, game.route, origin);
+    assert.equal(hits, 1, `${game.id}: play sitemap loc (same-site host, exact route, once; found ${hits})`);
+  }
+  gate('live-sitemap', `${GAMES.length} game locs in the play sitemap, each once on the play host`);
   if (EDU_ORIGIN) {
     for (const game of GAMES) {
       const r = await fetch(`${EDU_ORIGIN}${game.route}`, { redirect: 'follow', cache: 'no-store' });
       const body = await r.text();
-      const canon = body.match(/<link\s+rel="canonical"\s+href="([^"]+)"/);
       assert(r.status === 200 && body.length <= 2048 && body.includes('data-game-moved') && /content="noindex"/.test(body) && !/<canvas\b/i.test(body),
         `${game.id}: education origin does not serve a stub (HTTP ${r.status}, ${body.length} B)`);
-      assert(canon && /madebymatt-play\.uk$/.test(new URL(canon[1]).hostname), `${game.id}: education stub has no canonical to play`);
+      verifyEducationHandoff(body, game.route);
     }
-    gate('live-education-stubs', `${GAMES.length} old addresses serve stubs with canonical → play`);
+    gate('live-education-stubs', `${GAMES.length} education addresses have exact Play handoffs`);
   }
 }
 
@@ -629,6 +683,10 @@ async function smokeHouse(page) {
     localStorage.setItem(runtime.constants.PASSPORT_KEY, runtime.stableStringify(state));
     return runtime.olympiadPoints('global-games:100m', { seconds: 12 });
   });
+  // The opening flight covers the page for a moment. Pass it the way a player does before pressing Refresh.
+  const skipFlight = page.locator('#v6FlySkip');
+  if (await skipFlight.isVisible()) await skipFlight.click({ timeout: 2000 }).catch(() => {});
+  await page.locator('#v6Fly').waitFor({ state: 'hidden', timeout: 15000 });
   await page.locator('#refreshBtn').click();
   await page.waitForFunction(expected => Number.parseInt(document.querySelector('#compositeValue').textContent, 10) >= expected, points);
   await page.locator('a[href="#games"]').click();
@@ -724,7 +782,7 @@ async function smokeVoxel(page, mobile) {
   // longer the wrong instrument and a second gesture the right one.
   const hudReports = () => {
     const hud = document.querySelector('#hud');
-    return !!hud && hud.textContent.includes('Beaconfall · V4 M2');
+    return !!hud && hud.textContent.includes('Beaconfall') && hud.textContent.includes('seed');
   };
   // Either the world reports, or the game has offered the way back. The tell is
   // #start: startGame() hides it for the whole build and only restores it, reading
@@ -733,7 +791,7 @@ async function smokeVoxel(page, mobile) {
   // loader is also on screen and #loadfill also reaches 100% on the last chunk.
   await page.waitForFunction(() => {
     const hud = document.querySelector('#hud');
-    if (hud && hud.textContent.includes('Beaconfall · V4 M2')) return true;
+    if (hud && hud.textContent.includes('Beaconfall') && hud.textContent.includes('seed')) return true;
     const overlay = document.querySelector('#overlay');
     const start = document.querySelector('#start');
     if (!overlay || !start) return false;
@@ -764,7 +822,7 @@ async function smokeVoxel(page, mobile) {
   try {
     await page.waitForFunction((isTouch) => {
       const hud = document.querySelector('#hud');
-      const reporting = !!hud && hud.textContent.includes('Beaconfall · V4 M2');
+      const reporting = !!hud && hud.textContent.includes('Beaconfall') && hud.textContent.includes('seed');
       if (isTouch) return reporting;
       if (document.pointerLockElement) return true;
       const overlay = document.querySelector('#overlay');
@@ -997,7 +1055,7 @@ async function runPointerLockRefusal(browser, origin) {
     await page.locator('#start').click();
     await page.waitForFunction(() => {
       const hud = document.querySelector('#hud');
-      if (hud && hud.textContent.includes('Beaconfall \u00b7 V4 M2')) return true;
+      if (hud && hud.textContent.includes('Beaconfall') && hud.textContent.includes('seed')) return true;
       const overlay = document.querySelector('#overlay');
       const start = document.querySelector('#start');
       if (!overlay || !start) return false;

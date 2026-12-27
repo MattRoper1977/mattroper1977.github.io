@@ -19,8 +19,7 @@ const routes = ['/', '/main/', '/account/', '/members/', '/mailing-list/', '/pri
   '/for/trusts/', '/for/councils-organisations/', '/for/partners/',
   '/for/governors-trustees/', '/Lessons/', '/Lessons/primary/', '/Matt-s-Apps-/',
   '/stats/on-this-device/', '/asdan/', '/uas/', '/commission/', '/Lessons/Science/',
-  '/Lessons/Humanities/', '/Lessons/Humanities/David_Cover_Autumn1_W3-W7/',
-  '/Lessons/Science/Teaching_Packs/', '/Lessons/subject.html'];
+  '/Lessons/Humanities/', '/Lessons/Science/Teaching_Packs/', '/Lessons/subject.html'];
 const restricted = ['/for/pupils/', '/resources/', '/Lessons/primary/', '/Lessons/subject.html'];
 const ux2Routes = ['/', '/commission/', '/for/pupils/', '/for/teachers/', '/resources/'];
 const themeRoutes = ['/Lessons/', '/Matt-s-Apps-/', '/Lessons/Science/', '/Lessons/Humanities/', '/Lessons/subject.html'];
@@ -89,9 +88,8 @@ async function chromeFocus(control,surface,label,redProof=false) {
         const lessonLink=page.locator(panel).getByRole('link',{name:'Lessons',exact:true});
         assert(await lessonLink.isVisible(),'Learning destination: '+route);
         assert.equal(new URL(await lessonLink.getAttribute('href'),page.url()).pathname,'/Lessons/','Keep catalogue return selection: '+route);
-        // Redesign Phase 1 (merged plan 3.2) on UX2 B1's contract: title + 44px close,
-        // three groups in order, audience rows from the record, one declared deep link
-        // (Saved on this device), rows ≥48px, Play last.
+        // UX2 B1 — Appendix A §MENU exactly: title + 44px close, three groups in
+        // order, audience rows from the record, no deep links, rows ≥48px, no Play link.
         {
           const record = JSON.parse(fs.readFileSync(path.join(siteRoot, 'data/audience-homepages.json'), 'utf8')).audiences;
           const pupil = route === record.pupils.route;
@@ -99,42 +97,46 @@ async function chromeFocus(control,surface,label,redProof=false) {
           const closeBox = await page.locator(panel + ' .mbm-menu-close').boundingBox();
           assert(closeBox && closeBox.width >= 44 && closeBox.height >= 44, 'Close control is 44px: ' + route + ' ' + JSON.stringify(closeBox));
           const titles = await page.locator(panel + ' .mbm-menu-group h2').evaluateAll(nodes => nodes.map(n => n.textContent.trim()));
-          assert.deepEqual(titles, ['Find and teach', 'For you', 'Site and games'], 'Three groups in order: ' + route);
+          assert.deepEqual(titles, ['Find and teach', 'For you', 'Your account'], 'Three groups in order: ' + route);
           // The Lessons adapter rewrites a[href="/Lessons/"] at runtime to carry the
           // catalogue return selection (asserted above); compare that row by path.
-          const groups = await page.locator(panel + ' .mbm-menu-group').evaluateAll(nodes => nodes.map(n => [...n.querySelectorAll('a')].map(a => { const h = a.getAttribute('href'); const u = new URL(h, location.href); return [u.pathname === '/Lessons/' && !u.searchParams.has('view') ? '/Lessons/' : h, a.textContent.trim()]; })));
-          const tail = [['/Lessons/primary/', 'Primary science (Years 4 to 6)'], ['/Lessons/?view=saved', 'Saved on this device']];
-          const learning = pupil ? [['/Lessons/', 'Lessons'], ['/resources/', 'Packs'], ['/Lessons/help/', 'Help with my sheet'], ...tail]
-            : [['/Lessons/', 'Lessons'], ['/resources/', 'Packs'], ['/tools/', 'Tools'], ['/Matt-s-Apps-/', 'Studios'], ['/Lessons/help/', 'Help with my sheet'], ...tail];
-          assert.deepEqual(groups[0], learning, 'Find and teach group: ' + route);
+          const groups = await page.locator(panel + ' .mbm-menu-group').evaluateAll(nodes => nodes.map(n => [...n.querySelectorAll('a')].map(a => { const h = a.getAttribute('href'); return [new URL(h, location.href).pathname === '/Lessons/' ? '/Lessons/' : h, a.textContent.trim()]; })));
+          const learning = pupil ? [['/Lessons/', 'Lessons'], ['/resources/', 'Resources'], ['/Lessons/primary/', 'Primary lessons']]
+            : [['/Lessons/', 'Lessons'], ['/resources/', 'Resources'], ['/tools/', 'Tools'], ['/Lessons/primary/', 'Primary lessons']];
+          assert.deepEqual(groups[0], learning, 'Learning group: ' + route);
           const who = Object.values(record).map(a => [a.route, a.label]);
           if (!who.some(r => r[0] === '/for/governors-trustees/')) who.push(['/for/governors-trustees/', 'Governors & trustees']);
           assert.deepEqual(groups[1], pupil ? who.filter(r => r[0] === record.pupils.route) : who, 'Audience rows come from the record: ' + route);
-          // Ruling tm still holds: the group follows data/adult-surfaces.json. Declared =
-          // the two account-backed rows first; undeclared, pupil or shared = none of them.
-          const play = ['https://www.madebymatt-play.uk/', 'Made by Matt Play ↗'];
-          const shared = [['/privacy/', 'Privacy and data'], play];
-          const full = [['/account/', 'Account and members'], ['/mailing-list/', 'Teacher updates'], ['/privacy/', 'Privacy and data'], ['/commission/', 'Contact and requests'], play];
+          const account = groups[2].map(r => r[0]);
+          assert(account.includes('/privacy/') && groups[2].find(r => r[0] === '/privacy/')[1] === 'Privacy and statistics', 'Privacy row: ' + route);
+          const full = [['/account/', 'Account and members'], ['/mailing-list/', 'Teacher updates'], ['/privacy/', 'Privacy and statistics']];
           const adultPages = new Set(JSON.parse(fs.readFileSync(path.join(siteRoot, 'data/adult-surfaces.json'), 'utf8')).adultSurfaces.map(x => '/' + x.page.replace(/index\.html$/, '')));
-          if (restricted.includes(route)) assert.deepEqual(groups[2], shared, 'Pupil/shared subset of the site group: ' + route);
-          else if (adultPages.has(route)) assert.deepEqual(groups[2], full, 'Site group on a declared adult page: ' + route);
-          else assert.deepEqual(groups[2], shared, 'Undeclared = no account rows in the site group: ' + route);
-          // Display options is the first row of that group; it needs the script, so it is shown only with it.
+          if (restricted.includes(route)) assert.deepEqual(account, ['/privacy/'], 'Pupil/shared subset of the account group: ' + route);
+          // Ruling tm: the drawer follows data/adult-surfaces.json. Declared = the full
+          // account group; undeclared = privacy-only, with no third answer.
+          else if (adultPages.has(route)) assert.deepEqual(groups[2], full, 'Account group on a declared adult page: ' + route);
+          else assert.deepEqual(account, ['/privacy/'], 'Undeclared = privacy-only account group: ' + route);
+          const hrefs = await page.locator(panel + ' a').evaluateAll(nodes => nodes.map(a => new URL(a.getAttribute('href'), location.href).pathname === '/Lessons/' ? '/Lessons/' : a.getAttribute('href')));
+          assert.deepEqual(hrefs.filter(h => /[?]|\.html$|#/.test(h)), [], 'No deep links in the menu: ' + route);
+          // No-games rule (23 Nov 2026): the education menu names no games and links no Play site.
+          const menuText = await page.locator(panel).innerText();
+          assert(!/\bgames?\b|Made by Matt Play/i.test(menuText), 'No games wording in the menu: ' + route);
+          assert.equal(await page.locator(panel + ' a[href*="madebymatt-play"]').count(), 0, 'No Play link in the menu: ' + route);
           const displayRow = page.locator(panel + ' .mbm-menu-group').nth(2).locator('.mbm-menu-display-open');
           assert.equal(await displayRow.count(), 1, 'One Display options row: ' + route);
           assert.equal(await displayRow.isVisible(), javaScriptEnabled, 'Display options row is shown only when it can work: ' + route);
-          const hrefs = await page.locator(panel + ' a').evaluateAll(nodes => nodes.map(a => { const u = new URL(a.getAttribute('href'), location.href); return u.pathname === '/Lessons/' && !u.searchParams.has('view') ? '/Lessons/' : a.getAttribute('href'); }));
-          assert.deepEqual(hrefs.filter(h => /[?]|\.html$|#/.test(h)), ['/Lessons/?view=saved'], 'One declared deep link in the menu, the saved view: ' + route);
-          const last = page.locator(panel + ' a').last();
-          assert.equal(await last.innerText(), 'Made by Matt Play ↗', 'Play is last: ' + route);
-          assert.equal(await last.getAttribute('href'), 'https://www.madebymatt-play.uk/', 'Play is a link: ' + route);
           const short = await page.locator(panel + ' a').evaluateAll(nodes => nodes.map(a => a.getBoundingClientRect().height).filter(h => h > 0 && h < 48));
           assert.deepEqual(short, [], 'Every menu row is at least 48px: ' + route);
           // Redesign choice 4 (Matt, 22 November 2026): the header is one row and carries no
-          // tagline; the line lives in the footer. No Saved control in the header either.
+          // tagline; the line lives in the footer. Saved stays on declared adult pages.
           assert.equal(await page.locator(header + ' .mbm-unified-brand small').count(), 0, 'No tagline element in the header: ' + route);
           assert.equal(await page.locator(header).evaluate(el => (el.textContent.match(/Learn\s*•\s*Build\s*•\s*Explore/g) || []).length), 0, 'No tagline text in the header: ' + route);
-          assert.equal(await page.locator(header + ' .mbm-unified-saved').count(), 0, 'No Saved control in the header: ' + route);
+          const savedLink = page.locator(header + ' .mbm-unified-saved');
+          assert.equal(await savedLink.count(), adultPages.has(route) ? 1 : 0, 'Saved control on adult pages only: ' + route);
+          if (adultPages.has(route)) {
+            assert.equal(await savedLink.getAttribute('href'), '/Lessons/?view=saved');
+            assert(await savedLink.isVisible(), 'Saved is available on phones: ' + route);
+          }
           const brandGeometry = await page.locator(header + ' .mbm-unified-brand').evaluate(el => {
             const strong = el.querySelector('strong'), bar = el.closest('.mbm-unified-bar');
             const s = strong.getBoundingClientRect(), b = bar.getBoundingClientRect(), h = el.closest('header').getBoundingClientRect();
@@ -147,7 +149,7 @@ async function chromeFocus(control,surface,label,redProof=false) {
           assert.equal(brandGeometry.wordmarkLines, 1, 'Made by Matt on one line: ' + route + ' ' + JSON.stringify(brandGeometry));
           assert(!brandGeometry.overflow, 'Wordmark does not overflow: ' + route + ' ' + JSON.stringify(brandGeometry));
           assert(brandGeometry.headerHeight >= 56 && brandGeometry.headerHeight <= 58 && brandGeometry.rowSpread <= 2, 'Header is one 56px row at 390px: ' + route + ' ' + JSON.stringify(brandGeometry));
-          assert(!await page.locator(header + ' .mbm-unified-nav').isVisible(), 'The five links live in the Menu on a phone: ' + route);
+          assert(!await page.locator(header + ' .mbm-unified-nav').isVisible(), 'The catalogue links move to the Menu on a phone: ' + route);
           const aa = page.locator(header + ' .mbm-unified-display > summary');
           assert.equal(await aa.count(), 1, 'One Display options control: ' + route);
           assert.equal(await aa.getAttribute('aria-label'), 'Display options', 'Display options is named: ' + route);

@@ -25,15 +25,6 @@ def exists(root,relative):
     p=root/relative
     return p.is_file() or (p/'index.html').is_file()
 
-# TEMPORARY (November 2026): a Lessons route that the newest Lessons revision publishes, but which this
-# build's older pinned checkout predates, is an ARRIVING row in the admission registry. Only a link to
-# exactly such a row may be absent from the Lessons tree. Remove this in the change that moves the
-# Lessons pin past /Lessons/help/.
-ADMISSION=json.loads((HERE/'education-publication-admission.json').read_text())['trees']['education-lessons']
-def arriving(relative):
-    row=ADMISSION.get(relative+'index.html' if relative=='' or relative.endswith('/') else relative)
-    return isinstance(row,list) and 'ARRIVING' in row
-
 def main():
     games=OUT/'games';site=OUT/'education-site';lessons=OUT/'education-lessons';apps=OUT/'education-apps'
     report=json.loads((OUT/'build-report.json').read_text());education=json.loads((OUT/'education-build-report.json').read_text())
@@ -45,10 +36,14 @@ def main():
     assert 'Sitemap: https://www.madebymatt-play.uk/sitemap.xml' in robots_txt
     sitemap_xml = (games/'sitemap.xml').read_text(encoding='utf-8')
     locs = re.findall(r'<loc>([^<]+)</loc>', sitemap_xml)
-    assert len(locs) == 81 and all(u.startswith('https://www.madebymatt-play.uk/') and ' ' not in u and '(' not in u and ')' not in u for u in locs)
-    for util_r in ('/privacy/', '/game-saves/', '/stats/', '/stats/on-this-device/'):
+    assert len(locs) == 82 and all(u.startswith('https://www.madebymatt-play.uk/') and ' ' not in u and '(' not in u and ')' not in u for u in locs)
+    for util_r in ('/privacy/', '/game-saves/', '/stats/on-this-device/'):
         assert f'https://www.madebymatt-play.uk{util_r}' in locs
-    assert len(report['payloads'])==75
+    # Shared statistics are not active on Play: /stats/ is noindex and kept out of the sitemap.
+    assert 'https://www.madebymatt-play.uk/stats/' not in locs
+    play_stats = (games/'stats/index.html').read_text(encoding='utf-8')
+    assert '<meta name="robots" content="noindex,follow">' in play_stats and '/owner/stats/' not in play_stats
+    assert len(report['payloads'])==77
     for item in report['payloads']:
         p=games/item['path'];assert p.is_file()
         assert hashlib.sha256(p.read_bytes()).hexdigest()==item['published_sha256']
@@ -80,8 +75,6 @@ def main():
     assert len(game_data['staff'])==1
     for item in game_data['games']+game_data['activities']+game_data['staff']:
         assert exists(games,unquote(urlparse(item['route']).path).lstrip('/')),item['route']
-    settled=next(k for k,v in ADMISSION.items() if k.endswith('.html') and not (isinstance(v,list) and 'ARRIVING' in v))
-    assert not arriving(settled) and not arriving('no-such-page-planted.html') and not arriving('no-such-folder-planted/'),'the ARRIVING allowance control did not hold'
     tested=0
     for page in ['index.html','main/index.html','for/teachers/index.html','for/pupils/index.html','commission/index.html']:
         text=(site/page).read_text();parser=Refs();parser.feed(text)
@@ -99,7 +92,7 @@ def main():
             root=site
             if path.startswith('Lessons/'):root=lessons;path=path[len('Lessons/'):]
             if path.startswith('Matt-s-Apps-/'):root=apps;path=path[len('Matt-s-Apps-/'):]
-            assert exists(root,path) or (root is lessons and arriving(path)),(page,ref)
+            assert exists(root,path),(page,ref)
         tested+=1
     for root in [site,lessons,apps]:
         for p in root.rglob('*.html'):
@@ -108,7 +101,7 @@ def main():
     for root in [site,games]:
         assert (root/'game-saves/index.html').is_file()
         assert (root/'assets/game-saves.js').is_file()
-    result={'status':'PASS','game_payloads':75,'new_education_pages_checked':tested,'initial_education_requests_to_games':0,'served_mailing_config':'kept','publication_trees':4,'browser_testing':'not performed','live_cutover':'not performed'}
+    result={'status':'PASS','game_payloads':77,'new_education_pages_checked':tested,'initial_education_requests_to_games':0,'served_mailing_config':'kept','publication_trees':4,'browser_testing':'not performed','live_cutover':'not performed'}
     (OUT/'verification.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2))
 if __name__=='__main__':main()

@@ -47,11 +47,19 @@ def main():
         assert count(updated) == 1 and updated.count(WRAPPED_NAVIGATION) == 1
         assert updated.replace(SCRIPT, '', 1).replace(WRAPPED_NAVIGATION, '', 1) == original
         assert with_lesson_navigation(updated, relative) == updated
+    restricted = '''<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';"><body>Private tools</body>'''
+    assert with_lesson_navigation(restricted, 'kits/class_tools/My_tools.html') == restricted
+    assert count(with_lesson_navigation(restricted, 'Science/lesson.html')) == 1
+    assert count(with_lesson_navigation('<body>Lesson</body>', 'kits/class_tools/example.html')) == 1
     output = Path(__file__).resolve().parent/'output/education-lessons'
     checked = 0
     for page in output.rglob('*.html'):
         text = page.read_text()
-        if 'data-game-moved' in text or 'data-lesson-moved' in text:  # M1: a moved-lesson stub carries no adapter
+        private = page.relative_to(output).as_posix().startswith('kits/class_tools/') and (
+            "script-src 'none';" in text or "script-src 'unsafe-inline';" in text)
+        if private:
+            assert 'Content-Security-Policy' in text and count(text) == 0, page
+        elif 'data-game-moved' in text or 'data-lesson-moved' in text:  # M1: a moved-lesson stub carries no adapter
             assert count(text) == 0, page
         else:
             assert count(text) == 1, page

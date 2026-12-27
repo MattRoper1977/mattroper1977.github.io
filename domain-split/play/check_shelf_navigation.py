@@ -53,11 +53,20 @@ class Page(HTMLParser):
         self.activities = []     # {'id','hrefs'}
         self.moods = []          # {'id','aria','count'}
         self.hrefs = []          # every a[href] outside noscript
-        self.in_grid = self.in_class = 0
+        self.in_grid = self.in_class = self.in_main = self.in_hero = 0
         self.noscript = 0
         self.mood_count = None
         self.data = None
         self.in_data = False
+        self.main_first_id = None
+        self.h1_count = 0
+        self.skip_href = None
+        self.hero = {'hrefs': [], 'img_alt': None, 'img_alts': [], 'text': ''}
+        self.in_start = self.in_trust = 0
+        self.added = []
+        self.start = []          # Start here cards: {'id','hrefs'}
+        self.trust_hrefs = []    # Play links inside the Safe for schools strip (there must be none)
+        self.main_ids = []       # ids of <main>'s direct children, in page order
 
     def inside(self, attr, value=None):
         return any(attr in at and (value is None or at.get(attr) == value) for _, at in self.stack)
@@ -70,13 +79,37 @@ class Page(HTMLParser):
             self.stack.append((tag, a))
         if self.noscript:
             return
+        if self.in_main and ((tag in self.VOID and len(self.stack) == self.in_main) or (tag not in self.VOID and len(self.stack) == self.in_main + 1)):
+            if self.main_first_id is None:
+                self.main_first_id = a.get('id', '')
+            self.main_ids.append(a.get('id', ''))
+        if tag == 'main' and not self.in_main:
+            self.in_main = len(self.stack)
+        if tag == 'a' and 'skip-link' in a.get('class', '').split() and self.skip_href is None:
+            self.skip_href = a.get('href')
+        if tag == 'h1':
+            self.h1_count += 1
         if tag == 'script' and a.get('id') == 'play-data':
             self.in_data = True
             self.data = ''
+        if a.get('id') == 'hero-section':
+            self.in_hero = len(self.stack)
         if a.get('id') == 'game-grid':
             self.in_grid = len(self.stack)
+        if a.get('id') == 'start-section':
+            self.in_start = len(self.stack)
+        if a.get('id') == 'trust-strip':
+            self.in_trust = len(self.stack)
+        if 'data-added' in a and self.inside('id', 'added-grid'):
+            self.added.append({'id': a['data-added'], 'hrefs': []})
+        if 'data-start' in a and self.in_start:
+            self.start.append({'id': a['data-start'], 'hrefs': []})
         if a.get('id') == 'classroom':
             self.in_class = len(self.stack)
+        if self.in_hero and tag == 'img':
+            if self.hero['img_alt'] is None:
+                self.hero['img_alt'] = a.get('alt')
+            self.hero['img_alts'].append(a.get('alt'))
         if 'data-card' in a and self.in_grid:
             self.cards.append({'id': a['data-card'], 'games': a.get('data-games', ''), 'mood': a.get('data-mood', ''), 'hrefs': []})
         if 'data-activity' in a:
@@ -88,6 +121,14 @@ class Page(HTMLParser):
         if tag == 'a' and 'href' in a:
             self.hrefs.append(a['href'])
             if 'data-play' in a:
+                if self.in_hero:
+                    self.hero['hrefs'].append(a['href'])
+                if self.in_trust:
+                    self.trust_hrefs.append(a['href'])
+                if self.added and self.inside('data-added'):
+                    self.added[-1]['hrefs'].append(a['href'])
+                if self.in_start and self.start and self.inside('data-start'):
+                    self.start[-1]['hrefs'].append(a['href'])
                 if self.in_grid and self.cards and self.inside('data-card'):
                     self.cards[-1]['hrefs'].append(a['href'])
                 elif self.activities and self.inside('data-activity'):
@@ -96,6 +137,8 @@ class Page(HTMLParser):
     def handle_data(self, text):
         if self.in_data:
             self.data += text
+        if self.in_hero and not self.noscript:
+            self.hero['text'] += text
         if self.mood_count is not None:
             self.mood_count += text
 
@@ -112,8 +155,16 @@ class Page(HTMLParser):
             return
         while self.stack:
             t, _ = self.stack.pop()
+            if self.in_main and len(self.stack) < self.in_main:
+                self.in_main = 0
+            if self.in_hero and len(self.stack) < self.in_hero:
+                self.in_hero = 0
             if self.in_grid and len(self.stack) < self.in_grid:
                 self.in_grid = 0
+            if self.in_start and len(self.stack) < self.in_start:
+                self.in_start = 0
+            if self.in_trust and len(self.stack) < self.in_trust:
+                self.in_trust = 0
             if self.in_class and len(self.stack) < self.in_class:
                 self.in_class = 0
             if t == tag:
@@ -124,7 +175,8 @@ def parse(html: str) -> dict:
     p = Page()
     p.feed(html)
     return {'cards': p.cards, 'activities': p.activities, 'moods': p.moods, 'hrefs': p.hrefs,
-            'data': json.loads(p.data) if p.data else {}, 'html': html}
+            'main_first_id': p.main_first_id, 'h1_count': p.h1_count, 'skip_href': p.skip_href,
+            'hero': p.hero, 'start': p.start, 'added': p.added, 'trust_hrefs': p.trust_hrefs, 'main_ids': p.main_ids, 'data': json.loads(p.data) if p.data else {}, 'html': html}
 
 
 def on_disk(out: Path, href: str) -> bool:
@@ -135,12 +187,24 @@ def on_disk(out: Path, href: str) -> bool:
 
 
 def limbs(page: dict, out: Path, manifest: list, discovery: dict, moods: dict) -> dict:
-    games = discovery['games']
+    additions = json.loads(MOODS.with_name('additions.json').read_text(encoding='utf-8'))['items']
+    games = discovery['games'] + discovery['additions']
     catalogue = [g for g in games if g['group'] == 'games']
     activities = [g for g in games if g['group'] == 'activities']
     staff = [g for g in games if g['group'] == 'staff']
     by_route = {key(g['route']): g for g in catalogue}
     errors = []
+
+    # Every original route remains. The standalone set is checked independently.
+    source = json.loads((ROOT / 'data/source-manifests/games.json').read_text(encoding='utf-8'))['games']
+    if (len(manifest) != len(source) or len(discovery['games']) != len(source) + 7 or
+            len(activities) != 6 or len(staff) != 1):
+        errors.append('canonical coverage must include every original game and all seven activities')
+    expected = [{'id': 'game-' + item['id'], 'hrefs': [item['url']]} for item in additions]
+    if len(additions) != 16 or page['added'] != expected:
+        errors.append('Just added differs from the sixteen committed games and their direct links')
+    if [r['route'] for r in discovery['additions']] != [item['url'] for item in additions]:
+        errors.append('Play discovery is missing a standalone game')
 
     # 1. every card, activity, pack and pool href resolves on disk
     data = page['data'] or {}
@@ -156,7 +220,7 @@ def limbs(page: dict, out: Path, manifest: list, discovery: dict, moods: dict) -
 
     # 2. every manifest game exactly once, one link to itself; activities once, in the Teacher corner; no staff
     game_hrefs = [key(h) for c in page['cards'] for h in c['hrefs']]
-    want = [key(g['href']) for g in manifest]
+    want = [key(g['href']) for g in manifest] + [key(item['url']) for item in additions]
     seen = {}
     for h in game_hrefs:
         seen[h] = seen.get(h, 0) + 1
@@ -188,6 +252,10 @@ def limbs(page: dict, out: Path, manifest: list, discovery: dict, moods: dict) -
     if len(lead) > 1:
         errors.append('the manifest flags more than one spotlight game: %s' % lead)
     spec = {key(r): v for r, v in moods['games'].items()}
+    for item in additions:
+        if key(item['url']) in spec:
+            errors.append('Play addition collides with catalogue mood row: ' + item['id'])
+        spec[key(item['url'])] = item
 
     def ready(gid):
         g = next((x for x in catalogue if x['id'] == gid), None)
@@ -217,16 +285,105 @@ def limbs(page: dict, out: Path, manifest: list, discovery: dict, moods: dict) -
             errors.append('card mood differs from the committed primary: ' + c['id'])
     if [m['id'] for m in page['moods']] != ['all'] + mood_ids:
         errors.append('mood buttons differ from the committed moods: ' + json.dumps([m['id'] for m in page['moods']]))
+    listed = [g for g in catalogue if g['id'] != 'game-lessons-games-trekkers-trail-runner-tees-coast-html']
+    if len(listed) != len(catalogue) - 1:
+        errors.append('Missing legacy route for the retired runner')
     counts = {}
     for m in moods['moods']:
-        n = sum(1 for g in catalogue if spec.get(key(g['route']), {}).get('primary') == m['id'] or spec.get(key(g['route']), {}).get('secondary') == m['id'])
+        n = sum(1 for g in listed if spec.get(key(g['route']), {}).get('primary') == m['id'] or spec.get(key(g['route']), {}).get('secondary') == m['id'])
         b = next((x for x in page['moods'] if x['id'] == m['id']), None)
         counts[m['id']] = n
         if not n:
             errors.append('a mood holds no games: ' + m['id'])
         if not b or b['count'] != str(n) or b['aria'] != m['label'] + ', ' + str(n) + ' games':
             errors.append('mood count is not derived: ' + m['id'])
-    return {'errors': errors, 'cards': len(page['cards']), 'activities': len(page['activities']), 'moods': counts,
+
+    # 5. Hero of the week (and optional companion showcase): hero-week.json valid, first in <main>, single <h1>, skip target, alt text, no date
+    hero_spec_path = Path(__file__).resolve().with_name('hero-week.json')
+    hero_spec = json.loads(hero_spec_path.read_text(encoding='utf-8')) if hero_spec_path.is_file() else None
+    hero = page.get('hero') or {}
+    def _find_hero_row(slug):
+        hm = [
+            g for g in catalogue if slug and (
+                g['id'] == slug or g['id'].removeprefix('game-') == slug
+                or key(g['route']) == key(slug)
+                or ('/' not in key(g['route']).lstrip('/') and key(g['route']).lstrip('/') == slug)
+            )
+        ]
+        if not hm:
+            hm = [
+                g for g in catalogue if slug and spec.get(key(g['route']), {}).get('picture', '').startswith('/assets/play2/covers/')
+                and Path(spec[key(g['route'])]['picture']).stem == slug
+            ]
+        return hm[0] if len(hm) == 1 else None
+
+    if not isinstance(hero_spec, dict):
+        errors.append('hero-week.json missing or invalid')
+    else:
+        slug = str(hero_spec.get('slug') or '').strip()
+        line = str(hero_spec.get('line') or '').strip()
+        week = str(hero_spec.get('week') or '').strip()
+        if not line or len(line) > 90:
+            errors.append('hero-week.json line is empty or over 90 characters')
+        hero_row = _find_hero_row(slug)
+        if not hero_row:
+            errors.append('hero-week.json slug is not a live Play game: ' + slug)
+        comp_row = None
+        comp_spec = hero_spec.get('companion')
+        if comp_spec is not None:
+            if not isinstance(comp_spec, dict):
+                errors.append('hero-week.json companion is invalid')
+            else:
+                cslug = str(comp_spec.get('slug') or '').strip()
+                cline = str(comp_spec.get('line') or '').strip()
+                clabel = str(comp_spec.get('label') or '').strip()
+                if not cline or len(cline) > 90 or not clabel or len(clabel) > 32:
+                    errors.append('hero-week.json companion line or label invalid')
+                comp_row = _find_hero_row(cslug)
+                if not comp_row or (hero_row and comp_row['id'] == hero_row['id']):
+                    errors.append('hero-week.json companion slug is not a distinct live Play game: ' + cslug)
+        if page.get('main_first_id') != 'hero-section':
+            errors.append('hero section is not the first child in <main>')
+        if page.get('h1_count') != 1:
+            errors.append('page does not have exactly one <h1>')
+        if page.get('skip_href') != '#hero-section':
+            errors.append('skip link does not target #hero-section')
+        hero_hrefs = hero.get('hrefs') or []
+        expected_rows = [hero_row] + ([comp_row] if comp_row else [])
+        expected_hrefs = [r['route'] for r in expected_rows if r]
+        if len(hero_hrefs) != len(expected_rows) or not all(on_disk(out, h) for h in hero_hrefs):
+            errors.append('hero section does not hold valid Play hrefs on disk')
+        elif len(expected_hrefs) == len(hero_hrefs) and [key(h) for h in hero_hrefs] != [key(h) for h in expected_hrefs]:
+            errors.append('hero Play href does not match hero-week.json slug')
+        alts = hero.get('img_alts') if hero.get('img_alts') is not None else [hero.get('img_alt')]
+        if not (hero.get('img_alt') or '').strip() or len(alts) != len(expected_rows) or any(not (a or '').strip() for a in alts):
+            errors.append('hero image is missing alt text')
+        if week and week in (hero.get('text') or ''):
+            errors.append('hero section leaks week date text')
+
+    # 6. Start here and the Safe for schools strip (23 Nov): the strip sits straight under the
+    # game of the week and launches nothing; Start here sits after More to play and before the
+    # moods, and holds the committed games minus the game of the week (four to six), each card
+    # one Play link to its own touch-ready game, resolving on disk.
+    order = [i for i in page.get('main_ids') or [] if i]
+    if order[:3] != ['hero-section', 'trust-strip', 'pick-section']:
+        errors.append('the Safe for schools strip is not straight under the game of the week: ' + json.dumps(order[:4]))
+    if 'start-section' not in order or 'mood-section' not in order or not order.index('pick-section') < order.index('start-section') < order.index('mood-section'):
+        errors.append('Start here is not between More to play and the moods')
+    if page.get('trust_hrefs'):
+        errors.append('the Safe for schools strip carries a Play link')
+    hero_id = ((page.get('data') or {}).get('hero') or {}).get('id')
+    want_start = [by_route[key(r)]['id'] if key(r) in by_route else r for r in moods.get('start_here') or []]
+    shown_start = [c['id'] for c in page.get('start') or []]
+    if not 4 <= len(want_start) <= 6 or shown_start != [i for i in want_start if i != hero_id] or not 4 <= len(shown_start) <= 6:
+        errors.append('Start here differs from the committed list minus the game of the week: ' + json.dumps(shown_start))
+    for c in page.get('start') or []:
+        g = by_route.get(key(c['hrefs'][0])) if len(c['hrefs']) == 1 else None
+        if not g or g['id'] != c['id'] or not on_disk(out, c['hrefs'][0]):
+            errors.append('a Start here card does not hold exactly one valid Play link to its own game: ' + c['id'])
+        elif not ready(c['id']):
+            errors.append('a Start here game is not touch-ready: ' + c['id'])
+    return {'errors': errors, 'cards': len(page['cards']), 'added': len(page['added']), 'start': len(page.get('start') or []), 'activities': len(page['activities']), 'moods': counts,
             'packs': len(packs), 'todayPool': len(pool), 'hrefsChecked': len(hrefs)}
 
 
@@ -263,6 +420,21 @@ def self_test(page, out, manifest, discovery, moods):
     bites('invented-mood', lambda p, m: p['cards'][-1].__setitem__('mood', 'top-picks'), 'invented')
     bites('mood-drift', lambda p, m: p['cards'][0].__setitem__('mood', next(x['id'] for x in p['data']['moods'] if x['id'] != p['cards'][0]['mood'])), 'committed primary')
     bites('count-drift', lambda p, m: p['moods'][1].__setitem__('count', str(int(p['moods'][1]['count']) + 1)), 'not derived')
+    bites('hero-not-first', lambda p, m: p.__setitem__('main_first_id', 'pick-section'), 'not the first child')
+    bites('two-h1s', lambda p, m: p.__setitem__('h1_count', 2), 'exactly one <h1>')
+    bites('hero-broken-href', lambda p, m: p['hero']['hrefs'].__setitem__(0, '/no-such-game/'), 'valid Play href')
+    bites('hero-missing-alt', lambda p, m: (p['hero'].__setitem__('img_alt', ''), p['hero'].__setitem__('img_alts', ['' for _ in (p['hero'].get('img_alts') or [''])])), 'missing alt text')
+    hero_week_val = json.loads(Path(__file__).resolve().with_name('hero-week.json').read_text(encoding='utf-8')).get('week', '2026-11-23')
+    bites('hero-date-leak', lambda p, m: p['hero'].__setitem__('text', hero_week_val), 'leaks week date')
+    bites('trust-strip-moved', lambda p, m: p.__setitem__('main_ids', [i for i in p['main_ids'] if i != 'trust-strip']), 'straight under the game of the week')
+    bites('trust-strip-play-link', lambda p, m: p['trust_hrefs'].append(p['cards'][0]['hrefs'][0]), 'carries a Play link')
+    bites('start-after-moods', lambda p, m: p.__setitem__('main_ids', [i for i in p['main_ids'] if i != 'start-section'] + ['start-section']), 'between More to play')
+    bites('added-dropped', lambda p, m: p['added'].pop(), 'Just added differs')
+    bites('added-wrong-link', lambda p, m: p['added'][0]['hrefs'].__setitem__(0, '/no-such-game/'), 'Just added differs')
+    bites('start-dropped', lambda p, m: p['start'].pop(), 'committed list')
+    bites('start-shows-hero', lambda p, m: p['start'].insert(0, {'id': p['data']['hero']['id'], 'hrefs': list(p['hero']['hrefs'])}), 'committed list')
+    bites('start-broken-href', lambda p, m: p['start'][0]['hrefs'].__setitem__(0, '/no-such-game/'), 'one valid Play link')
+    bites('start-second-link', lambda p, m: p['start'][0]['hrefs'].append(p['start'][1]['hrefs'][0]), 'one valid Play link')
     return plants
 
 

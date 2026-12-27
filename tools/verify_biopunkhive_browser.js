@@ -27,13 +27,29 @@ async function boot(page){if(LOCAL){await prepare(page);await page.setContent(LO
     canvases:[...document.querySelectorAll('canvas')].map(c=>({w:c.width,h:c.height})),
     targets:[...document.querySelectorAll('button,input[type=range],textarea,a.control')].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return{id:e.id||e.className,w:r.width,h:r.height}})
   }));
-  record(vp.name+'-title',metrics.title==='Biopunk Hive — Made by Matt',metrics.title);
+  record(vp.name+'-title',metrics.title==='Biopunk Hive · Made by Matt',metrics.title);
   record(vp.name+'-sentinel',metrics.sentinel==='biopunkhive-build-2026-08-04');
   record(vp.name+'-no-horizontal-overflow',metrics.scrollW<=metrics.innerW,`${metrics.scrollW}/${metrics.innerW}`);
   const undersized=metrics.targets.filter(t=>t.w<43.5||t.h<43.5);
   record(vp.name+'-all-visible-targets-44px',undersized.length===0,JSON.stringify(undersized));
   record(vp.name+'-canvas-guard-not-triggered',metrics.canvases.length===2&&metrics.canvases.every(c=>c.w>0&&c.h>0),JSON.stringify(metrics.canvases));
   record(vp.name+'-polite-live-region',metrics.live.role==='status'&&metrics.live.aria==='polite',JSON.stringify(metrics.live));
+  await page.locator('.mbm-splash').waitFor({state:'hidden'});
+  // Allow the original post-splash input guard to disengage.
+  await page.waitForTimeout(400);
+  const viewCheck=await page.evaluate(()=>{
+    const key='mbm.biopunkhive.view.v1', save='mbm_biopunkhive_save';
+    const stored=localStorage.getItem(save);
+    const initial=document.documentElement.dataset.mbmView==='simple'&&localStorage.getItem(key)===null;
+    const choose=value=>{
+      const button=document.querySelector('#mbm-view [value="'+value+'"]');
+      button.click();
+      return button.getAttribute('aria-pressed')==='true'&&document.documentElement.dataset.mbmView===value&&
+        localStorage.getItem(key)===value&&localStorage.getItem(save)===stored;
+    };
+    return initial&&choose('pro')&&choose('simple');
+  });
+  record(vp.name+'-isolated-view-preference',viewCheck);
   await page.screenshot({path:path.join(OUT,vp.name+'.png'),fullPage:true});
   await context.close();
  }

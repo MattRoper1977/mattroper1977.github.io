@@ -18,7 +18,7 @@ class BrandingRegion(HTMLParser):
     # It is part of the same branding group, so a second pass finds the whole
     # signoff and replaces it with itself instead of nesting a copy inside it.
     branding = re.compile(r'(?:made by matt(?:\s*·\s*(?:learning|resources))?\s*(?:·\s*)?)?learn\s*•\s*build\s*•\s*explore'
-                          r'(?:\s*free to use\. no pupil logins, no pupil data\.)?', re.I)
+                          r'(?:\s*free to use\. no pupil sign-in needed\.)?', re.I)
 
     def __init__(self, source):
         super().__init__(); self.source = source

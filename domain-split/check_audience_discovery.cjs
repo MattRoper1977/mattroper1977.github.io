@@ -23,26 +23,6 @@ const urlFor = route => new URL(route, origin).href;
 // Appendix A menu, which carries no deep links. Body destinations must survive
 // on the page; a chrome destination the menu no longer offers must be a recorded
 // relocation (domain-split/ux2/menu-relocations.json) — never silently lost.
-// A route the newest Lessons revision publishes, but which this build's older pinned checkout predates,
-// is an ARRIVING row in the admission registry. Only such a route may answer 404 here.
-const ADMISSION = JSON.parse(fs.readFileSync(path.join(__dirname, 'education-publication-admission.json'), 'utf8'));
-function arriving(route) {
-  const p = route.split('?')[0];
-  if (!p.startsWith('/Lessons/')) return false;
-  const rel = decodeURIComponent(p.slice('/Lessons/'.length));
-  const row = ADMISSION.trees['education-lessons'][rel.endsWith('/') || rel === '' ? rel + 'index.html' : rel];
-  return Array.isArray(row) && row.includes('ARRIVING');
-}
-// Controls: the allowance covers a row whose registry state is ARRIVING and nothing else.
-// TEMPORARY: remove this allowance in the change that moves the Lessons pin past /Lessons/help/.
-{
-  const rows = ADMISSION.trees['education-lessons'];
-  const settled = Object.keys(rows).find(k => k.endsWith('.html') && !(Array.isArray(rows[k]) && rows[k].includes('ARRIVING')));
-  assert(settled, 'MEASUREMENT INVALID: no settled Lessons row to plant against');
-  assert.equal(arriving('/Lessons/' + settled), false, 'A settled Lessons row never has the allowance');
-  assert.equal(arriving('/Lessons/no-such-page-planted.html'), false, 'A route with no registry row never has the allowance');
-  assert.equal(arriving('/resources/'), false, 'A route outside Lessons never has the allowance');
-}
 const relocations = JSON.parse(fs.readFileSync(path.join(__dirname, 'ux2/menu-relocations.json'), 'utf8')).relocated;
 function hrefsIn(html) {
   return [...new Set([...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(x => x[1].replaceAll('&amp;', '&')))]
@@ -113,9 +93,11 @@ async function check(name, run) {
           }
           for(const forbidden of ['Any device with a web browser','only steering and throttle','one game that can link','Search one deterministic internal index'])
             assert(!text.includes(forbidden),`Stale claim: ${forbidden}`);
-          assert.equal(await page.locator('#audience-play-showcase').count(),1);
-          assert.equal(await page.locator('#audience-play-showcase video, #audience-play-showcase iframe, .mbm-play-card').count(),0);
-          assert.equal(await page.locator('#audience-play-showcase a').getAttribute('href'),play+'/');
+          // Education names no games: no Play showcase in the body, the only Play link is the footer's.
+          assert.equal(await page.locator('#audience-play-showcase, .mbm-play-card').count(),0);
+          assert.equal(await page.locator(`a[href^="${play}"]:not(footer a)`).count(),0,'Play link outside the footer');
+          assert.equal(await page.locator(`footer a[href="${play}/"]`).count(),1,'Footer must keep one Play link');
+          assert(!/\b(games?|gaming|arcade)\b/i.test(await page.locator('main').first().innerText()),'Games wording in the page body');
           if(key==='parents') {
             assert(await page.locator('main a[href="/Lessons/primary/"]').first().isVisible());
             assert.equal(await page.locator('.gv-faq').count(),7);
@@ -165,7 +147,6 @@ async function check(name, run) {
         await Promise.all(routes.slice(i,i+8).map(async route=>{
           const response=await context.request.get(urlFor(route));
           report.localDestinations.push({route,status:response.status()});
-          if(response.status()===404&&arriving(route)){report.localDestinations.at(-1).arriving=true;return;}
           assert.equal(response.status(),200,route);
         }));
       }

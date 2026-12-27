@@ -59,7 +59,8 @@
 //
 // Red proofs (--red-proof): each planted mutation below is applied through page.route
 // and the run must fail on the case it targets, or the gate is MEASUREMENT INVALID:
-//   drop-relocated-target   strips the Lessons hub's #view-recommended control → reachability
+//   drop-relocated-target   strips data-pathway from the subject page's tab templates, so the recorded
+//                           Science pathway-tab control is not on its destination → reachability
 //   inject-kofi             plants a Ko-fi anchor on /                     → money
 //   inject-third-party      plants an off-origin script on /              → third-party
 //   break-copy              rewrites the J93 homepage h1 (the masthead of record) → copy
@@ -67,11 +68,25 @@
 //                           (/privacy/ and the teacher page's account area)   → reachability
 //   empty-flagship-byline   blanks the GROW flagship card's owner byline on /  → pathways
 //   hide-maker-note         sets hidden on the byte-equal maker's note on /   → copy
+//   drop-spring-board-links stops the hub's Spring 1 list matching board routes → Spring 1 boards
+//   home-week-needs-suffix  puts back the week pattern that needed a trailing "_" (Week 2 BASE
+//                           is SCI_BUILD_S1_W02), so the finder falls back to Week 1 → Front page by date
+//   home-term-fixed         stops home.js marking the half-term by date → Front page by date
+//   home-week-own-date      types the Spring 1 start back into shared-navigation.js, so the front page
+//                           no longer follows the calendar → Term dates from the calendar
+//   home-finder-loose-week  lets "week 3" match any lesson with a 3 in its details → Lesson finder
+//   home-finder-all-or-none hides the whole finder when one hub tile is unreadable → Lesson finder
+//   spring-hub-hidden       hides the Spring 1 list from search engines → Spring 1 boards are findable and joined up
+//   spring-board-no-next    takes the next-lesson link off one board → the same
+//   older-lessons-faint     drops the shared rule that darkens the older decks' accent colours → Older lesson text is dark enough
+//   home-links-my-tools     puts the owner's class tool back in the finder's shortcuts → My tools is not linked
+//   drop-pupil-spring-card  points the pupils' Spring 1 card away from /spring-1/ → Pupils' route to Spring 1
 //
 // env: MBM_EDUCATION_ORIGIN (default http://127.0.0.1:4173), MBM_DISCOVERY_SITE (repo root),
 //      MBM_UX2_OUTPUT (report dir). Exit 1 on any FAIL.
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
+const studioMove = require('./check_studio_move.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -118,7 +133,6 @@ fixtures.relocations.lessonRows = {
 const GATED = fixtures.appendix.gatedRoutes;
 const PUPIL_ROUTES = GATED.filter(r => fixtures.appendix.pupilRoutes.includes(r));
 const HEADER = '[data-mbm-navigation="education"]';
-const ADMISSION = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, 'education-publication-admission.json'), 'utf8'));
 const MENU = HEADER + ' .mbm-unified-menu';
 const PANEL = HEADER + ' .mbm-unified-panel';
 
@@ -130,10 +144,6 @@ const key = href => {
 };
 const isExternal = k => /^[a-z]+:/i.test(k) && !k.startsWith(origin);
 
-async function check(name, run) {
-  try { const detail = await run(); report.cases.push({ name, status: 'PASS', detail }); console.log('PASS ' + name); }
-  catch (error) { report.cases.push({ name, status: 'FAIL', error: String(error && error.stack || error) }); console.log('FAIL ' + name + ': ' + String(error).split('\n')[0]); }
-}
 async function settle(page) { await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(250); }
 async function goto(page, route) { const r = await page.goto(origin + route, { waitUntil: 'load' }); await settle(page); return r; }
 const anchorsIn = page => page.evaluate(() => [...document.querySelectorAll('a[href]')].map(a => ({ href: a.getAttribute('href'), abs: a.href, text: (a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80), visible: (() => { const r = a.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(a).visibility !== 'hidden'; })(), inMenu: !!a.closest('.mbm-unified-panel') })));
@@ -141,7 +151,9 @@ const bodyText = page => page.evaluate(() => document.body.innerText || '');
 
 // ---------- planted mutations for the red proofs ----------
 const MUTATIONS = {
-  'drop-relocated-target': { target: 'reachability', route: '/Lessons/', apply: html => html.replace(/id="view-recommended"/g, 'id="view-recommended-removed"') },
+  // Site #650 (merge 536aeb74, 15 Nov 2026) linked /Lessons/?view=recommended from /for/teachers/ ("Recommended shelf"),
+  // so that ledger entry was stale and is gone; the plant now removes a control another recorded relocation names.
+  'drop-relocated-target': { target: 'reachability', route: '/Lessons/subject.html', apply: html => html.split('data-pathway="${esc(p)}"').join('data-pathway-removed="${esc(p)}"') },
   'inject-kofi': { target: 'money', route: '/', apply: html => html.replace('</footer>', '<p><a href="https://ko-fi.com/madebymattuk">Support Made by Matt</a></p></footer>') },
   'inject-third-party': { target: 'third-party', route: '/', apply: html => html.replace('</head>', '<script src="https://cdn.example.net/planted.js"></script></head>') },
   // J93: the one h1 is the masthead of record; drop its last character.
@@ -150,10 +162,30 @@ const MUTATIONS = {
   'strip-stats-everywhere': { target: 'reachability', routes: ['/privacy/', '/for/teachers/'], apply: html => html.replace(/<a href="\/stats\/">[^<]*<\/a>/g, 'Shared activity') },
   // J93 (was D-3's empty-pathway-definition): blank the GROW flagship byline; the pathways case must red on it.
   'empty-flagship-byline': { target: 'pathways', route: '/', apply: html => html.replace('<p class="home-pathway-byline">' + fixtures.appendix.homePathways[1].byline + '</p>', '<p class="home-pathway-byline"></p>') },
-  // M-AB: drop one flagship pack badge on / so the card carries 8 or 12 badges instead of 9 or 13; pathways must red on it.
+  // M-AB: drop one flagship pack badge on /. The exact member check must catch it.
   'drop-flagship-badge': { target: 'pathways', route: '/', apply: html => html.replace(/<li class="home-pack-badge home-format-[^"]*"><a data-slot-attr="href:flagship\.0\.packMembers\.0\.path[^\n]*\n/, '') },
   // R3-1: the maker's note stays byte-equal but is hidden; the copy case must red on it (rendered, not just present).
   'hide-maker-note': { target: 'copy', route: '/', apply: html => html.replace(/<p(\b[^>]*data-slot="owner\.makerNote")/, '<p hidden$1') },
+  // Ruling 21 Dec: the hub's Spring 1 list stops matching board routes; the Spring 1 case must red on it.
+  // Ruling 21 Dec (evening (1)): the old week pattern; Week 2 must red on it.
+  'home-week-needs-suffix': { target: 'Front page by date', route: '/assets/home.js', contentType: 'text/javascript; charset=utf-8', apply: js => js.replace('/_S1_W0([1-6])(?:_|\\/|$)/', '/_S1_W0([1-6])_/') },
+  // Ruling 21 Dec (evening (2)): the half-term mark stays at its static value whatever the date.
+  'home-term-fixed': { target: 'Front page by date', route: '/assets/home.js', contentType: 'text/javascript; charset=utf-8', apply: js => js.replace('    markCurrentTerm();\n', '') },
+  // Ruling 21 Dec (22:10): one source for term dates. A typed date must red.
+  'home-week-own-date': { target: 'Term dates from the calendar', route: '/assets/shared-navigation.js', contentType: 'text/javascript; charset=utf-8', apply: js => js.replace("Date.parse(spring + 'T00:00:00Z')", 'Date.UTC(2027, 0, 4)') },
+  // Ruling 21 Dec (22:10): the finder's week words and its one-bad-tile behaviour.
+  'home-finder-loose-week': { target: 'Lesson finder', route: '/assets/home.js', contentType: 'text/javascript; charset=utf-8', apply: js => js.replace('(!asked || b.week===asked[1]) &&', '').replace("const q = asked ? typed.replace(asked[0],' ').replace(/ +/g,' ').trim() : typed;", 'const q = typed;') },
+  'home-finder-all-or-none': { target: 'Lesson finder', route: '/assets/home.js', contentType: 'text/javascript; charset=utf-8', apply: js => js.replace("'/index.html') continue;", "'/index.html') return;") },
+  // Owner, 21 Dec 23:04: a board that hides from search, or loses its next lesson, must red.
+  'spring-hub-hidden': { target: 'Spring 1 boards are findable and joined up', route: '/spring-1/', apply: html => html.replace('content="index, follow"', 'content="noindex, nofollow"') },
+  'spring-board-no-next': { target: 'Spring 1 boards are findable and joined up', route: '/spring-1/SCI_BUILD_S1_W02/', apply: html => html.replace('lesson-link noprint next', 'noprint') },
+  // Owner, 21 Dec 23:04: white or tinted text in the older decks must stay readable.
+  'older-lessons-faint': { target: 'Older lesson text is dark enough', route: '/assets/usage.css', contentType: 'text/css; charset=utf-8', apply: css => css.replace('@supports (color:oklch(from red min(l,.5) c h))', '@supports (color:retired(red))') },
+  // Owner, 21 Dec 22:41: My tools is for him only, so no public page links it.
+  'home-links-my-tools': { target: 'My tools is not linked', route: '/assets/home.js', contentType: 'text/javascript; charset=utf-8', apply: js => js.replace('<a href="/resources/#rxSearch">Print packs</a>', '<a href="/resources/#rxSearch">Print packs</a><a href="/Lessons/kits/class_tools/My_tools.html">My Tools</a>') },
+  // Ruling 21 Dec (evening (3)): the pupils' static Spring 1 card stops linking the boards.
+  'drop-pupil-spring-card': { target: "Pupils' route to Spring 1", route: '/for/pupils/', apply: html => html.replace('<a class="fd-shortcut" href="/spring-1/">', '<a class="fd-shortcut" href="/spring-1-retired/">') },
+  'drop-spring-board-links': { target: 'Spring 1 boards beside the hub search', route: '/assets/shared-navigation.js', contentType: 'text/javascript; charset=utf-8', apply: js => js.replace('&& /^\\/spring-1\\/[A-Z0-9_]+\\/$/.test(item.route)', '&& /^\\/spring-1-retired\\/$/.test(item.route)') },
 };
 async function plant(context, mutation) {
   if (!mutation) return;
@@ -161,17 +193,46 @@ async function plant(context, mutation) {
   await context.route(u => new URL(u).origin === origin && routes.includes(new URL(u).pathname), async route => {
     const response = await route.fetch(); const html = await response.text();
     const mutated = mutation.apply(html); assert.notEqual(mutated, html, 'The planted mutation must change the served page');
-    await route.fulfill({ response, body: mutated, headers: { ...response.headers(), 'content-type': 'text/html; charset=utf-8' } });
+    await route.fulfill({ response, body: mutated, headers: { ...response.headers(), 'content-type': mutation.contentType || 'text/html; charset=utf-8' } });
   });
 }
 
+// The published board table, read as data. One parser for every case that needs it.
+function springRows() {
+  const table = fs.readFileSync(path.join(siteRoot, 'spring-1/subject-boards.js'), 'utf8');
+  const marker = 'const boards = ';
+  assert.equal(table.split(marker).length, 2, 'MEASUREMENT INVALID: one Spring 1 board table');
+  // The literal ends at its matching bracket (the table is followed by .map), so scan for it.
+  const rest = table.split(marker)[1];
+  let depth = 0, inString = false, end = -1;
+  for (let i = 0; i < rest.length && end < 0; i++) {
+    const c = rest[i];
+    if (inString) { if (c === '\\') i++; else if (c === '"') inString = false; }
+    else if (c === '"') inString = true;
+    else if (c === '[') depth++;
+    else if (c === ']' && --depth === 0) end = i + 1;
+  }
+  return JSON.parse(rest.slice(0, end));
+}
+
 // ---------- the suite ----------
-async function suite(browser, mutation) {
+async function suite(browser, mutation, cases = report.cases) {
+  async function check(name, run) {
+    try { const detail = await run(); cases.push({ name, status: 'PASS', detail }); console.log('PASS ' + name); }
+    catch (error) { cases.push({ name, status: 'FAIL', error: String(error && error.stack || error) }); console.log('FAIL ' + name + ': ' + String(error).split('\n')[0]); }
+  }
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   await plant(context, mutation);
   const page = await context.newPage(); page.setDefaultTimeout(20000);
   page.on('pageerror', e => report.pageErrors.push({ url: page.url(), error: String(e) }));
   const requests = []; page.on('request', r => requests.push(r.url()));
+  // The static catalogue and the Spring feature have different lesson links.
+  // Exercise both versions, including the same planted defects on the fallback.
+  const bare = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce', viewport: page.viewportSize() });
+  await plant(bare, mutation);
+  const fallback = await bare.newPage();
+  await fallback.goto(origin + '/');
+  const springActive = async () => await page.locator('main #pathways[data-feature="spring-1"]').count() === 1;
   const rendered = {}; // route → anchors (closed), menu rows
 
   await check('reachability', async () => {
@@ -195,6 +256,8 @@ async function suite(browser, mutation) {
     rendered.twoTap = twoTap;
     const relocated = fixtures.relocations.relocated, retired = fixtures.relocations.retired;
     const problems = [], stale = [];
+    const renamedPacks = fixtures.relocations.renamedPacks;
+    const verifiedRenames = new Set();
     const seen = new Set();
     // UX2 B4: lesson rows left /resources/ for the subject pages, which show one pathway at a
     // time. A lesson of a non-default pathway is therefore three taps from / (tile → pathway
@@ -217,8 +280,36 @@ async function suite(browser, mutation) {
     for (const [route, hrefs] of Object.entries(fixtures.preOrder.routes)) for (const href of hrefs) {
       if (seen.has(href)) continue; seen.add(href);
       const k = key(href);
-      if (twoTap.has(k)) { if (relocated[href] || retired[href]) stale.push(href); continue; }
-      if (retired[href]) continue;
+      // Match the exact pre-order href before URL normalisation. Keep private URLs out of the ledger and reports.
+      // Ruling 21 Dec 2026 (d): a retired href whose path held a staff name is kept in the fixture only as its digest.
+      const digest = href.startsWith('sha256:') ? href : 'sha256:' + sha256(href);
+      const retirement = retired[href] || retired[digest];
+      const replacement = renamedPacks[digest];
+      const reference = isExternal(href) || replacement ? digest : href;
+      if (href === studioMove.oldRoute) {
+        await studioMove.verifyStudioMove(page, origin, twoTap);
+        continue;
+      }
+      if (twoTap.has(k)) { if (relocated[href] || retirement || replacement) stale.push(reference); continue; }
+      if (replacement) {
+        // A rename must carry the same pack ID, a reachable primary link and the approved bytes.
+        const row = catalogue.find(r => r.kind === 'pack' && r.id === replacement.id);
+        const to = replacement.to;
+        const member = row?.files?.find(f => f.role === 'lesson' && f.type === 'pptx' && f.path === row.file);
+        if (retirement || relocated[href] || !member || to !== '/Lessons/' + row.file ||
+            !to.startsWith('/Lessons/Humanities/Teaching_Packs/') || !twoTap.has(key(to))) {
+          problems.push(reference + ' needs its reviewed replacement within two taps');
+          continue;
+        }
+        const served = await page.request.get(origin + key(to), { maxRedirects: 0 });
+        if (served.status() !== 200 || sha256(await served.body()) !== replacement.sha256) {
+          problems.push(reference + ' replacement bytes do not match');
+          continue;
+        }
+        verifiedRenames.add(to);
+        continue;
+      }
+      if (retirement) continue;
       const lesson = lessonByHref.get(decodeURIComponent(k));
       if (lesson) {
         const slug = fixtures.relocations.lessonRows.cardOf(lesson), tier = fixtures.relocations.lessonRows.tierOf(lesson);
@@ -232,7 +323,7 @@ async function suite(browser, mutation) {
       const download = archive.download(decodeURIComponent(new URL(href, origin).pathname));
       if (download && twoTap.has(download)) { viaDownload.push(href); continue; }
       const entry = relocated[href];
-      if (!entry) { problems.push(`${href} (on ${route}) is no longer within two taps of / and is not a recorded relocation or retirement`); continue; }
+      if (!entry) { problems.push(`${reference} (on ${route}) is no longer within two taps of / and is not a recorded relocation or retirement`); continue; }
       const dest = key(entry.to);
       if (!twoTap.has(dest)) { problems.push(`${href} → ${entry.to}: the recorded destination is not within two taps of /`); continue; }
       // ve-2: a relocation goes to "a page within two taps that really lists the link". For a relocated FILE (its
@@ -262,6 +353,8 @@ async function suite(browser, mutation) {
         }
       }
     }
+    assert.equal(Object.keys(renamedPacks).length, 2, 'Exactly two primary pack links were reviewed');
+    assert.equal(verifiedRenames.size, 2, 'Both distinct replacements must be reachable with exact bytes');
     assert.deepEqual(problems, [], 'Pre-order hrefs lost within two taps of /: '+JSON.stringify(problems));
     assert.deepEqual(stale, [], 'Recorded relocations/retirements that are in fact still reachable (stale ledger): '+JSON.stringify(stale));
     return { oneTap: oneTap.size, twoTap: twoTap.size, expandedPages: Object.keys(expanded).length, preOrder: seen.size, lessonsViaPathwaySegment: viaSegment.length, relocatedFilesLinked: linkedRelocations.length, archivedViaDownload: viaDownload.length };
@@ -274,7 +367,15 @@ async function suite(browser, mutation) {
       const norm = s => s.replace(/\s+/g, ' ');
       const text1 = norm(text);
       const set = fixtures.appendix.routeStrings[route] || [];
-      const missing = set.filter(s => !text1.includes(norm(s)));
+      const spring = route === '/' && await springActive();
+      const staticLabels = ['One topic, three pathways', 'INSPECT THE BOX', 'Interactive Lesson'];
+      const staticCopy = spring ? norm(await fallback.locator('main #pathways').innerText()) : '';
+      const missing = set.filter(s => !(spring && staticLabels.includes(s) ? staticCopy : text1).includes(norm(s)));
+      if (spring) {
+        const visible = norm(await page.locator('main #pathways').innerText());
+        for (const label of ['Spring 1 science', 'LESSON MATERIALS', 'Board', 'Print cards', 'All Spring 1'])
+          assert(visible.includes(label), 'Missing Spring 1 label: ' + label);
+      }
       assert.deepEqual(missing, [], 'Appendix A strings missing on ' + route + ': ' + JSON.stringify(missing));
       // J93 (uz-6 (h)): the legacy h1 is replaced by the one J93 h1, the masthead of record.
       if (route === '/') assert.deepEqual(await page.locator('h1').evaluateAll(n => n.map(h => h.textContent.trim())), [fixtures.appendix.homeHeading], 'Exactly one h1 on /, and it is the J93 masthead of record');
@@ -328,26 +429,13 @@ async function suite(browser, mutation) {
       const anchors = await anchorsIn(page);
       const same = [...new Set(anchors.filter(a => new URL(a.abs).origin === origin).map(a => a.abs.replace(/#.*$/, '')))];
       const failed = [];
-      // HC5 §1 applied to links: a file the Lessons repository's main already carries, and that this
-      // build's older pinned checkout predates, is an ARRIVING row in the admission registry. A link to
-      // exactly such a row is not a broken link; any other 404 still is.
-      const arriving = u => { const p = new URL(u).pathname; if (!p.startsWith('/Lessons/')) return false;
-        const rel = decodeURIComponent(p.slice('/Lessons/'.length)), row = ADMISSION.trees['education-lessons'][rel.endsWith('/') || rel === '' ? rel + 'index.html' : rel];
-        return Array.isArray(row) && row.includes('ARRIVING'); };
-      // Controls: the allowance covers a row whose registry state is ARRIVING and nothing else.
-      // TEMPORARY: remove this allowance in the change that moves the Lessons pin past /Lessons/help/.
-      { const rows = ADMISSION.trees['education-lessons'], settled = Object.keys(rows).find(k => k.endsWith('.html') && !(Array.isArray(rows[k]) && rows[k].includes('ARRIVING')));
-        assert(settled, 'MEASUREMENT INVALID: no settled Lessons row to plant against');
-        assert.equal(arriving(origin + '/Lessons/' + settled), false, 'A settled Lessons row never has the allowance');
-        assert.equal(arriving(origin + '/Lessons/no-such-page-planted.html'), false, 'A route with no registry row never has the allowance');
-        assert.equal(arriving(origin + '/resources/'), false, 'A route outside Lessons never has the allowance'); }
-      for (const u of same) { const r = await page.request.get(u); if (!r.ok() && !(r.status() === 404 && arriving(u))) failed.push(u + ' → ' + r.status()); }
+      for (const u of same) { const r = await page.request.get(u); if (!r.ok()) failed.push(u + ' → ' + r.status()); }
       assert.deepEqual(failed, [], 'Same-origin hrefs that do not resolve on ' + route);
       const external = [...new Set(anchors.filter(a => new URL(a.abs).origin !== origin).map(a => a.abs))];
       const preOrderExternal = new Set(Object.values(fixtures.preOrder.routes).flat().filter(isExternal));
       const unexpected = external.filter(u => !u.startsWith(PLAY + '/') && !u.startsWith('mailto:') && !preOrderExternal.has(u.replace(/#.*$/, '')) && !archive.isDownload(u));
-      assert.deepEqual(unexpected, [], 'Off-origin hrefs that are neither Play nor a pre-order external destination on ' + route);
-      return { sameOrigin: same.length, external };
+      assert.deepEqual(unexpected.map(sha256), [], 'Off-origin hrefs that are neither Play nor a pre-order external destination on ' + route);
+      return { sameOrigin: same.length, external: external.length };
     });
   }
 
@@ -361,17 +449,27 @@ async function suite(browser, mutation) {
   // instrument named anywhere in the strip.
   await check('pathways /', async () => {
     await goto(page, '/');
-    const cards = await page.locator('main article.home-pathway-card[data-pathway-card]').evaluateAll(nodes => nodes.map(n => {
+    const spring = await springActive();
+    const readCards = p => p.locator('main article.home-pathway-card[data-pathway-card]').evaluateAll(nodes => nodes.map(n => {
       const badge = n.querySelector('.home-pathway-badge'); const by = n.querySelector('.home-pathway-byline');
       const first = n.querySelector('.home-pack-badges > li:first-child'); const lesson = first ? first.querySelector('a[href]') : null;
       const link = n.querySelector('a.home-card-link');
       const box = n.getBoundingClientRect(); const bbox = by ? by.getBoundingClientRect() : { width: 0, height: 0 };
       return { key: n.getAttribute('data-pathway-card'), badge: badge ? badge.textContent.trim() : '', byline: by ? by.textContent.trim() : '',
         week: (n.querySelector('.home-pathway-week') || { textContent: '' }).textContent.trim(),
+        members: [...n.querySelectorAll('.home-pack-badges > li.home-pack-badge')].slice(1).map(li => li.querySelector('a')?.getAttribute('href')),
         badges: n.querySelectorAll('.home-pack-badges > li.home-pack-badge').length, lessonFirst: !!(first && first.getAttribute('data-fixed') === 'true' && lesson),
         lesson: lesson ? lesson.getAttribute('href') : null, link: link ? link.getAttribute('href') : null,
         painted: box.width > 0 && box.height > 0 && bbox.width > 0 && bbox.height > 0, overflow: n.scrollWidth > n.clientWidth + 1 };
     }));
+    const cards = await readCards(spring ? fallback : page);
+    if (spring) {
+      const gate = require('./check_sw2_frontdoors.cjs');
+      await gate.springFeatureCheck(page, fallback, origin, {}, await gate.springBoards(page, origin));
+      const appearance = ({key, badge, byline, painted, overflow, link}) => ({key, badge, byline, painted, overflow, link});
+      assert.deepEqual((await readCards(page)).map(appearance), cards.map(appearance),
+        'Both versions show the same named pathways, bylines and Science hub links without clipping');
+    }
     const names = fixtures.pathways.pathways.map(p => p.name);
     const record = fixtures.appendix.homePathways;
     assert.deepEqual(record.map(r => r.key), names, 'MEASUREMENT INVALID: the byline record and pathway-definitions.json name the same pathways in the same order');
@@ -379,12 +477,27 @@ async function suite(browser, mutation) {
     const catalogue = await (await page.request.get(origin + '/Lessons/resources.json')).json();
     const rows = new Map(catalogue.filter(r => String(r.type || '').toLowerCase() === 'lesson').map(r => [decodeURIComponent('/Lessons/' + (r.file || r.url || '')), r]));
     const rules = fixtures.relocations.lessonRows; const subjects = new Set(); const onHub = []; let order = null;
+    // Count the lesson and every member of its own pack, including Classroom HTML.
+    // Check the built files independently of the page, even when the lesson links to its hub.
+    const checkPack = (card, row) => {
+      const root = path.resolve(__dirname, 'output/education-lessons');
+      const lesson = path.resolve(root, row.file || row.url);
+      assert(lesson.startsWith(root + path.sep), 'The lesson belongs to the built Lessons tree');
+      const folder = path.dirname(lesson), prefix = path.parse(lesson).name + '_';
+      const files = fs.readdirSync(folder, { withFileTypes: true })
+        .filter(e => e.isFile() && e.name.startsWith(prefix) && !/\.(jpe?g|png|gif|svg|webp)$/i.test(e.name))
+        .map(e => '/Lessons/' + path.relative(root, path.join(folder, e.name)).split(path.sep).join('/')).sort();
+      assert.ok(1 + files.length >= fixtures.appendix.homeFlagship.badgesPerCard, 'Incomplete flagship pack on ' + card.key);
+      assert.equal(card.badges, 1 + files.length, 'Exact badge count on ' + card.key);
+      assert.deepEqual(card.members.map(h => decodeURIComponent(h)), files, 'Exact pack links in order on ' + card.key);
+    };
     for (const [i, c] of cards.entries()) {
-      assert.equal(c.badge, names[i], 'pathway badge for ' + c.key);
+      // Public pathway words (owner, 22 and 23 Nov 2026): the badge shows the display name, typed here, never the record name.
+      assert.equal(c.badge, ['BASE', 'TRACK', 'SUMMIT'][i], 'pathway badge for ' + c.key + ' is its public display name');
+      assert.notEqual(c.badge, names[i], 'pathway badge for ' + c.key + ' must not show the record name');
       assert.equal(c.byline, record[i].byline, 'byline for ' + c.key + ' is byte-equal to the owner words of record');
       assert.ok(c.painted, 'flagship card ' + c.key + ' and its byline are painted');
       assert.ok(!c.overflow, 'flagship card ' + c.key + ' does not overflow');
-      assert.ok([fixtures.appendix.homeFlagship.badgesPerCard, 13].includes(c.badges), 'badge count of record on ' + c.key + ': ' + c.badges);
       assert.ok(c.lessonFirst, 'the lesson badge comes first on ' + c.key);
       assert.equal((await page.request.get(origin + c.lesson)).status(), 200, 'the lesson badge of ' + c.key + ' answers 200');
       if (c.lesson === c.link) {
@@ -398,19 +511,22 @@ async function suite(browser, mutation) {
         assert.equal(due.length, 1, 'MEASUREMENT INVALID: the ' + c.key + ' card of week ' + JSON.stringify(c.week) + ' has exactly one registry lesson on ' + slug);
         assert.equal((await page.request.get(origin + '/Lessons/' + encodeURI(due[0].file || due[0].url))).status(), 404,
           'vb-3 (a): the lesson badge of ' + c.key + ' links the card\'s subject page only when its lesson file answers 404');
+        checkPack(c, due[0]);
         onHub.push(c.key); continue;
       }
       const row = rows.get(decodeURIComponent(new URL(c.lesson, origin).pathname));
       assert.ok(row, 'the lesson badge of ' + c.key + ' is a registry lesson row');
       assert.equal(rules.tierOf(row), c.key, 'the lesson badge of ' + c.key + ' is on that pathway');
       assert.equal(c.link, '/Lessons/subject.html?subject=' + rules.cardOf(row), 'the card link of ' + c.key + ' is its row\'s subject page');
+      checkPack(c, row);
       subjects.add(rules.cardOf(row));
     }
     assert.ok(subjects.size <= 1 && new Set(cards.map(c => c.link)).size === 1, 'one topic, three pathways: the three cards are on one subject page');
-    const stripText = (await page.locator('main #pathways').innerText()).toLowerCase();
+    const stripText = ((spring ? await fallback.locator('main #pathways').innerText() + '\n' : '') +
+      await page.locator('main #pathways').innerText()).toLowerCase();
     const hits = fixtures.pathways.forbidden.filter(w => stripText.includes(String(w).toLowerCase()));
     assert.deepEqual(hits, [], 'forbidden terms in the flagship strip');
-    return { pathways: cards.length, badges: cards.map(c => c.badges), lessonOnHubPage: onHub };
+    return { pathways: cards.length, badges: cards.map(c => c.badges), lessonOnHubPage: onHub, springFeature: spring };
   });
 
   for (const route of ['/', ...PUPIL_ROUTES.filter(r => r !== '/')]) {
@@ -653,18 +769,307 @@ async function suite(browser, mutation) {
     return { home, hub: { hidden: hub.hidden, rows: hub.rows } };
   });
 
+  // Ruling 21 Dec (option A): the Lessons hub search also lists matching Spring 1 boards in their own
+  // labelled list, from the Quick find rows. The board and title are read from the committed table
+  // (spring-1/subject-boards.js), never typed here. Empty and nonsense queries show no list.
+  await check('Spring 1 boards beside the hub search', async () => {
+    const rows = springRows();
+    assert(rows.length > 0 && Array.isArray(rows[0]), 'MEASUREMENT INVALID: the Spring 1 table has rows');
+    const [code, , , , , title] = rows[0];
+    const route = '/spring-1/' + code + '/';
+    await goto(page, '/Lessons/');
+    await page.waitForSelector('#hub-spring-boards', { state: 'attached' });
+    assert.equal(await page.locator('#search').count(), 1, 'The hub keeps its one #search control');
+    const body = page.locator('#hub-spring-boards .hub-spring-body');
+    await page.fill('#search', title);
+    const link = page.locator('#hub-spring-list a[href="' + route + '"]');
+    await link.waitFor({ state: 'visible' });
+    const shown = await page.evaluate(() => ({
+      heading: (document.getElementById('hub-spring-heading') || {}).textContent,
+      label: document.getElementById('hub-spring-list').getAttribute('aria-label'),
+      live: document.getElementById('hub-spring-status').getAttribute('aria-live'),
+      status: document.getElementById('hub-spring-status').textContent.trim(),
+      items: document.querySelectorAll('#hub-spring-list li').length,
+    }));
+    assert.equal(shown.heading, 'Spring 1 boards', 'The list has its own heading');
+    assert(shown.label, 'The list is labelled');
+    assert.equal(shown.live, 'polite', 'Results are announced politely');
+    assert(shown.status, 'The result count is announced');
+    assert(shown.items >= 1 && shown.items <= 8, 'At most eight boards are listed');
+    await link.focus();
+    assert(await link.evaluate(a => document.activeElement === a), 'The board link takes keyboard focus');
+    assert.equal((await page.request.get(origin + route)).status(), 200, 'The board answers 200: ' + route);
+    await page.fill('#search', '');
+    await body.waitFor({ state: 'hidden' });
+    assert.equal(await page.locator('#hub-spring-list li').count(), 0, 'An empty query shows no list');
+    await page.fill('#search', 'zzqx nonesuch board');
+    await page.waitForTimeout(900);
+    assert(await body.isHidden(), 'A query with no match shows no list');
+    assert.equal(await page.locator('#hub-spring-list li').count(), 0, 'A query with no match lists nothing');
+    return { code, items: shown.items, status: shown.status };
+  });
+
+  // Ruling 21 Dec (evening (1), (2)): on / and /main/, with the clock pinned to each teaching week,
+  // the Science feature (#pathways), the lesson finder's first board and the subject cards' half-term
+  // all follow the date. Week 2 BASE (SCI_BUILD_S1_W02, no suffix) is the case that once fell back.
+  await check('Front page by date', async () => {
+    const dated = await context.newPage(); dated.setDefaultTimeout(20000);
+    const weeks = [], terms = [];
+    const termMarks = p => p.locator('main ul.home-halfterm-strip').evaluateAll(us => us.map(u => [...u.querySelectorAll('li')]
+      .filter(li => li.hasAttribute('data-current-term') || li.hasAttribute('aria-current'))
+      .map(li => [li.textContent.trim(), li.getAttribute('data-current-term'), li.getAttribute('aria-current')])));
+    try {
+      const wednesdays = ['2027-01-06', '2027-01-13', '2027-01-20', '2027-01-27', '2027-02-03', '2027-02-10'];
+      for (const route of ['/', '/main/']) {
+        for (let i = 0; i < wednesdays.length; i++) {
+          const week = String(i + 1);
+          await dated.clock.setFixedTime(new Date(wednesdays[i] + 'T10:00:00Z'));
+          await dated.goto(origin + route);
+          await dated.locator('main #pathways[data-feature="spring-1"]').waitFor({ state: 'attached' });
+          const stamps = await dated.locator('main #pathways .home-pathway-week').evaluateAll(es => es.map(e => e.textContent.trim()));
+          assert.deepEqual(stamps, Array(3).fill('Spring 1 · Week ' + week), '#pathways shows the teaching week: ' + route + ' ' + wednesdays[i]);
+          const first = dated.locator('.fb-cards a').first();
+          await first.waitFor({ state: 'visible' });
+          const lead = await first.evaluate(a => ({ code: a.pathname.split('/')[2], week: (a.querySelector('div:last-child span') || {}).textContent }));
+          assert.equal(lead.week, 'Week ' + week, 'The lesson finder leads with the #pathways week: ' + route + ' week ' + week + ' (' + lead.code + ')');
+          assert.match(lead.code, new RegExp('_S1_W0' + week + '(?:_|$)'), 'The first board is from week ' + week + ': ' + route);
+          weeks.push(route + ' W' + week + ' ' + lead.code);
+        }
+      }
+      for (const [day, term] of [['2026-12-20', 'Autumn 2'], ['2027-01-05', 'Spring 1'], ['2027-01-20', 'Spring 1'], ['2027-02-24', 'Spring 2']]) {
+        for (const route of ['/', '/main/']) {
+          await dated.clock.setFixedTime(new Date(day + 'T10:00:00Z'));
+          await dated.goto(origin + route);
+          const marks = await termMarks(dated);
+          assert.equal(marks.length, 4, 'Four subject cards carry a half-term strip: ' + route);
+          assert.deepEqual(marks, Array(4).fill([[term, 'true', 'step']]), 'On ' + day + ' each subject card marks ' + term + ' only: ' + route);
+          terms.push(route + ' ' + day + ' ' + term);
+        }
+      }
+    } finally { await dated.close(); }
+    for (const route of ['/', '/main/']) {
+      await fallback.goto(origin + route);
+      assert.deepEqual(await termMarks(fallback), Array(4).fill([['Spring 1', 'true', 'step']]), 'With no script each subject card marks Spring 1: ' + route);
+    }
+    return { weeks: weeks.length, terms };
+  });
+
+  // Ruling 21 Dec (22:10): the calendar spine is the one source of term dates. The build writes each start on
+  // the page; the scripts read it. Moving the written start moves the week, no script types its own Spring date,
+  // and the hub's own boundary (subject-boards.js) must agree with the calendar.
+  await check('Term dates from the calendar', async () => {
+    const start = await fallback.goto(origin + '/').then(() => fallback.locator('main ul.home-halfterm-strip').first()
+      .locator('li', { hasText: 'Spring 1' }).getAttribute('data-term-start'));
+    assert.match(start, /^\d{4}-\d{2}-\d{2}$/, 'The page carries the Spring 1 start');
+    const day = 86400000, first = Date.parse(start + 'T00:00:00Z');
+    const iso = ms => new Date(ms).toISOString().slice(0, 10);
+    const typed = async path => [...(await (await fallback.request.get(origin + path)).text())
+      .matchAll(/Date\.UTC\((\d{4}), ?(\d{1,2}), ?(\d{1,2})\)/g)].map(m => iso(Date.UTC(+m[1], +m[2], +m[3])));
+    for (const path of ['/assets/shared-navigation.js', '/assets/home.js']) assert.deepEqual(await typed(path), [], 'No typed term date: ' + path);
+    const hub = await typed('/spring-1/subject-boards.js');
+    assert(hub.length > 0 && hub.every(d => d === start || d === iso(first + day)), 'The hub week boundary is the calendar start or the first teaching day: ' + hub);
+    const moved = await context.newPage(); moved.setDefaultTimeout(20000);
+    const stamp = async () => (await moved.locator('main #pathways[data-feature="spring-1"] .home-pathway-week').first().textContent()).trim();
+    try {
+      await moved.clock.setFixedTime(new Date(first + 16 * day + 36000000));
+      await moved.goto(origin + '/');
+      assert.equal(await stamp(), 'Spring 1 · Week 3', 'Sixteen days in is Week 3');
+      await moved.route(u => u.origin === origin && u.pathname === '/', async route => {
+        const response = await route.fetch();
+        await route.fulfill({ response, body: (await response.text()).split('data-term-start="' + start + '"').join('data-term-start="' + iso(first + 7 * day) + '"') });
+      });
+      await moved.goto(origin + '/');
+      assert.equal(await stamp(), 'Spring 1 · Week 2', 'A start one week later moves the front page back one week');
+    } finally { await moved.close(); }
+    return { start, hub };
+  });
+
+  // Ruling 21 Dec (22:10): "week 3" means Week 3, and one unreadable tile costs one lesson, not the finder.
+  await check('Lesson finder', async () => {
+    const finder = await context.newPage(); finder.setDefaultTimeout(20000);
+    const box = finder.locator('#board-picker'), status = box.locator('[role=status]');
+    const count = async text => { await box.locator('#board-query').fill(text); return Number((await status.innerText()).match(/^(\d+) lessons?$/)?.[1] || 0); };
+    try {
+      await finder.goto(origin + '/');
+      await box.waitFor();
+      const tiles = await finder.evaluate(async () => [...new DOMParser().parseFromString(await (await fetch('/spring-1/')).text(), 'text/html')
+        .querySelectorAll('a.tile[data-code]')].map(a => ({ week: a.dataset.week, subject: a.dataset.subject })));
+      assert.equal(await count(''), tiles.length, 'With nothing typed the finder offers every board on the hub');
+      for (const n of ['1', '2', '3', '4', '5', '6']) {
+        const due = tiles.filter(t => t.week === n).length;
+        for (const text of ['week ' + n, 'Week ' + n, 'wk ' + n, 'w' + n, 'W0' + n]) {
+          assert.equal(await count(text), due, '"' + text + '" finds that week only');
+          const weeks = await box.locator('.fb-cards a > div:last-child span').allInnerTexts();
+          assert(weeks.length && weeks.every(w => w === 'Week ' + n), '"' + text + '" shows ' + weeks);
+        }
+        assert.equal(await count('science week ' + n), tiles.filter(t => t.week === n && t.subject === 'Science').length, 'Subject and week together: ' + n);
+      }
+      assert.equal(await count('week 7'), 0, 'There is no Week 7');
+      await finder.route(u => u.origin === origin && u.pathname === '/spring-1/', async route => {
+        const response = await route.fetch();
+        await route.fulfill({ response, body: (await response.text()).replace(/(<a\b[^>]*data-code=")[^"]+"/, '$1not a code"') });
+      });
+      await finder.goto(origin + '/');
+      await box.waitFor();
+      assert.equal(await count(''), tiles.length - 1, 'One unreadable tile leaves the rest');
+      return { boards: tiles.length };
+    } finally { await finder.close(); }
+  });
+
+  // Owner, 21 Dec 23:04: the 174 boards can be found, and each one leads to the lesson before and after it.
+  // The order comes from the board table (spring-1/subject-boards.js), never typed here.
+  await check('Spring 1 boards are findable and joined up', async () => {
+    const rows = springRows();
+    const units = new Map();
+    for (const row of rows) {
+      const [, unit, week, part] = /^([A-Z_]+)_S1_W0(\d)(?:_[PL](\d))?$/.exec(row[0]);
+      if (!units.has(unit)) units.set(unit, []);
+      units.get(unit).push({ code: row[0], order: week * 10 + Number(part || 1) });
+    }
+    const want = {};
+    for (const line of units.values()) {
+      line.sort((a, b) => a.order - b.order);
+      line.forEach((b, i) => { want[b.code] = [line[i - 1], line[i + 1]].map(x => x ? '../' + x.code + '/index.html' : null); });
+    }
+    const joined = await context.newPage(); joined.setDefaultTimeout(20000);
+    try {
+      await joined.goto(origin + '/for/pupils/');
+      const faults = await joined.evaluate(async ({ want, site }) => {
+        const read = async route => new DOMParser().parseFromString(await (await fetch(route)).text(), 'text/html');
+        const found = (doc, route) => [
+          !/noindex/i.test(doc.querySelector('meta[name=robots]')?.content || 'noindex') || route + ' is hidden from search',
+          (doc.querySelector('meta[name=description]')?.content || '').length >= 60 || route + ' has no description',
+          doc.querySelector('link[rel=canonical]')?.getAttribute('href') === site + route || route + ' has the wrong address of record',
+        ].filter(x => x !== true);
+        const bad = found(await read('/spring-1/'), '/spring-1/');
+        for (const [code, [last, next]] of Object.entries(want)) {
+          const route = '/spring-1/' + code + '/', doc = await read(route);
+          bad.push(...found(doc, route));
+          const link = where => doc.querySelector(where + ' .lesson-link a')?.getAttribute('href') || null;
+          if (link('#scr-arrival') !== last) bad.push(route + ' missed-lesson link');
+          if (link('#scr-signoff') !== next) bad.push(route + ' next-lesson link');
+        }
+        return bad;
+      }, { want, site: 'https://madebymatt.uk' });
+      assert.deepEqual(faults, []);
+    } finally { await joined.close(); }
+    const map = fs.readFileSync(path.join(siteRoot, 'sitemap.xml'), 'utf8');
+    const missing = ['', ...Object.keys(want).map(c => c + '/')].filter(c => !map.includes('/spring-1/' + c + '</loc>'));
+    assert.deepEqual(missing, [], 'Boards missing from the sitemap');
+    return { boards: rows.length, sequences: units.size };
+  });
+
+  // Owner, 21 Dec 23:04: the older decks share one theme (ten accent colours) and the publisher gives every one of
+  // them /assets/usage.css. That sheet darkens each accent until white text on it, and the accent as text on white,
+  // reach 7:1. Measured on three real decks as published, then on every accent of the three palettes they use.
+  await check('Older lesson text is dark enough', async () => {
+    const deck = await context.newPage(); deck.setDefaultTimeout(20000);
+    const measure = () => {
+      const pen = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+      const light = colour => {
+        pen.clearRect(0, 0, 1, 1); pen.fillStyle = colour; pen.fillRect(0, 0, 1, 1);
+        const [r, g, b] = [...pen.getImageData(0, 0, 1, 1).data].map(v => v / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const ratio = (a, b) => { const [x, y] = [light(a), light(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+      return [...document.querySelectorAll('[data-measure], .controls > button')].map(el => {
+        const style = getComputedStyle(el);
+        const back = el.dataset.measure === 'text' ? '#fff' : el.dataset.measure === 'dark' ? '#1e293b' : style.backgroundColor;
+        return { name: el.dataset.name || el.textContent.trim().slice(0, 30), ratio: Math.round(ratio(style.color, back) * 100) / 100, dark: el.dataset.measure === 'dark' };
+      });
+    };
+    try {
+      const catalogue = await (await page.request.get(origin + '/Lessons/resources.json')).json();
+      const decks = [];
+      for (const row of catalogue.filter(r => String(r.type || '').toLowerCase() === 'lesson')) {
+        const route = origin + '/Lessons/' + (row.file || row.url || '');
+        const answer = await page.request.get(route); if (!answer.ok()) continue;
+        const html = await answer.text();
+        if (html.includes('--btn-bg:') && html.includes('class="controls"') && html.includes('/assets/usage.css')) decks.push(route);
+        if (decks.length === 3) break;
+      }
+      assert.equal(decks.length, 3, 'MEASUREMENT INVALID: three older decks to read');
+      for (const route of decks) {
+        await deck.goto(route, { waitUntil: 'load' });
+        const buttons = await deck.evaluate(measure);
+        assert(buttons.length > 0, 'MEASUREMENT INVALID: no deck buttons on ' + route);
+        const faint = buttons.filter(b => b.ratio < 7);
+        assert.deepEqual(faint, [], 'Faint buttons on ' + route);
+      }
+      const names = ['lo-border', 'task-border', 'scaffold-border', 'aspire-border', 'sc-border', 'ido-border', 'wedo-border', 'btn-bg', 'success', 'error'];
+      const palettes = [
+        ['#9c27b0', '#eab308', '#38bdf8', '#22c55e', '#f97316', '#7c3aed', '#db2777', '#3b82f6', '#16a34a', '#dc2626'],
+        ['#4F869C', '#E1AB32', '#38bdf8', '#22c55e', '#f97316', '#D06438', '#16877A', '#4F869C', '#16a34a', '#dc2626'],
+        ['#7a5c9e', '#d8a63b', '#38bdf8', '#4E7A9B', '#D8A63B', '#c9803b', '#4d82a0', '#7a5c9e', '#16a34a', '#dc2626'],
+      ];
+      for (const palette of palettes) {
+        await deck.setContent('<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Accents</title><style>:root{' +
+          names.map((n, i) => '--' + n + ':' + palette[i]).join(';') + '}</style><link rel="stylesheet" href="' + origin + '/assets/usage.css"></head><body><div class="slide">' +
+          names.map(n => '<p data-measure="fill" data-name="white on ' + n + '" style="color:#fff;background:var(--' + n + ')">x</p><p data-measure="text" data-name="' + n + ' on white" style="color:var(--' + n + ')">x</p>').join('') +
+          '<div class="timer-widget"><p data-measure="dark" data-name="timer on its dark panel" style="color:var(--task-border)">x</p></div></div></body></html>', { waitUntil: 'load' });
+        const read = await deck.evaluate(measure);
+        assert.equal(read.length, names.length * 2 + 1, 'MEASUREMENT INVALID: every accent is read');
+        assert.deepEqual(read.filter(r => r.ratio < (r.dark ? 4.5 : 7)), [], 'Faint accents');
+      }
+      return { decks: decks.length, accents: names.length * palettes.length };
+    } finally { await deck.close(); }
+  });
+
+  // Owner, 21 Dec 22:41: My tools is for him only. The main public pages carry no link to it, scripts included.
+  await check('My tools is not linked', async () => {
+    const open = await context.newPage(); open.setDefaultTimeout(20000);
+    const routes = ['/', '/main/', '/tools/', '/teach/', '/resources/', '/for/teachers/', '/for/pupils/', '/Lessons/', '/spring-1/'];
+    try {
+      for (const route of routes) {
+        await open.goto(origin + route);
+        if (route === '/' || route === '/main/') await open.locator('#board-picker .fb-cards a').first().waitFor();
+        await settle(open);
+        const links = await open.locator('a[href*="My_tools" i]').evaluateAll(es => es.map(e => e.getAttribute('href')));
+        assert.deepEqual(links, [], route + ' links My tools');
+      }
+    } finally { await open.close(); }
+    return { routes: routes.length };
+  });
+
+  // Ruling 21 Dec (evening (3)): pupil search leaves out the Spring 1 boards, so /for/pupils/ carries one
+  // static card to /spring-1/, readable with no script, and the boards answer 200.
+  await check("Pupils' route to Spring 1", async () => {
+    await fallback.goto(origin + '/for/pupils/');
+    const card = fallback.locator('main a.fd-shortcut[href="/spring-1/"]');
+    assert.equal(await card.count(), 1, 'One Spring 1 card on the pupils page');
+    assert(await card.isVisible(), 'The card shows with no script');
+    assert.equal((await card.locator('h3').textContent()).trim(), 'Spring 1 lessons', 'The card is named Spring 1 lessons');
+    assert.equal((await fallback.request.get(origin + '/spring-1/')).status(), 200, '/spring-1/ answers 200');
+    return { href: '/spring-1/' };
+  });
+
   await check('sitemap carries the overlay routes', async () => {
     // The estate's authored sitemaps are the ones robots.txt names (sitemap.xml and
     // audience-sitemap.xml); the union is what a crawler is told about.
     const robots = fs.readFileSync(path.join(siteRoot, 'robots.txt'), 'utf8');
     const files = [...robots.matchAll(/^Sitemap:\s*(\S+)/gm)].map(m => new URL(m[1]).pathname.replace(/^\//, ''));
     assert(files.length >= 1, 'robots.txt names at least one sitemap');
-    const locs = files.flatMap(f => [...fs.readFileSync(path.join(siteRoot, f), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname));
+    const locs = [];
+    for (const file of files) {
+      // Lessons is its own Pages project. Read the tree served by this test,
+      // including during a planted fault run without a full Lessons checkout.
+      let xml;
+      if (file === 'Lessons/sitemap.xml') {
+        const result = await page.request.get(origin + '/' + file, { maxRedirects: 0 });
+        assert.equal(result.status(), 200, 'Missing published Lessons sitemap');
+        xml = await result.text();
+        assert(xml.includes('<loc>https://madebymatt.uk/Lessons/</loc>'), 'Wrong Lessons sitemap');
+      } else {
+        xml = fs.readFileSync(path.join(siteRoot, file), 'utf8');
+      }
+      for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) locs.push(new URL(m[1]).pathname);
+    }
     const missing = fixtures.appendix.overlayRoutes.filter(r => !locs.includes(r));
     assert.deepEqual(missing, [], 'Overlay routes missing from the authored sitemap');
     return { sitemaps: files, locs: locs.length };
   });
 
+  await bare.close();
   await context.close();
 }
 
@@ -675,13 +1080,21 @@ async function suite(browser, mutation) {
       await suite(browser, null);
     } else {
       // Each planted mutation must turn its target case red; nothing else is asserted.
-      const outcomes = [];
-      for (const [name, mutation] of Object.entries(MUTATIONS)) {
-        report.cases.length = 0;
-        await suite(browser, mutation);
-        const targeted = report.cases.filter(c => c.name.startsWith(mutation.target) && c.status === 'FAIL');
-        outcomes.push({ mutation: name, target: mutation.target, red: targeted.length > 0, failedCases: report.cases.filter(c => c.status === 'FAIL').map(c => c.name) });
-        console.log((targeted.length ? 'RED  ' : 'GREEN(invalid) ') + name + ' → ' + mutation.target);
+      // Run complete negative controls in isolated pairs only on loopback.
+      // Each browser context owns its results. Preserve mutation order in the report.
+      const outcomes = [], mutations = Object.entries(MUTATIONS);
+      const batch = new URL(origin).hostname === '127.0.0.1' ? 2 : 1;
+      for (let i = 0; i < mutations.length; i += batch) {
+        const results = await Promise.all(mutations.slice(i, i + batch).map(async ([name, mutation]) => {
+          const cases = [];
+          await suite(browser, mutation, cases);
+          const failedCases = cases.filter(c => c.status === 'FAIL').map(c => c.name);
+          return { mutation: name, target: mutation.target, red: failedCases.some(n => n.startsWith(mutation.target)), failedCases };
+        }));
+        for (const result of results) {
+          outcomes.push(result);
+          console.log((result.red ? 'RED  ' : 'GREEN(invalid) ') + result.mutation + ' → ' + result.target);
+        }
       }
       report.redProofs = outcomes;
       report.cases.length = 0;
