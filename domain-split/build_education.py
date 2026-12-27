@@ -156,6 +156,16 @@ def self_test():
     control('run 2: a tools directory index other than the hub is NOT public', not public_file('tools/artsaward/index.html'))
     control('run 3: with SLOTS.json removed from the allowlist the same path is refused (the rule, not the extension, admits it)',
             not public_file('tools/artsaward/SLOTS.json', public_tool_files={'tools/index.html'}))
+    plain, kept = lesson_moved_page('a b/c.html'), lesson_moved_page('a b/c.html', True)
+    control('moved lesson: the ordinary page has no script', '<script' not in plain and moved_page_is_sound(plain, False))
+    control('moved lesson: the two pages differ by the fixed script and nothing else', kept.replace(KEEP_HASH_SCRIPT, '') == plain and moved_page_is_sound(kept, True))
+    control('moved lesson: both keep the plain link', all('href="' + LEARN + '/Lessons/a%20b/c.html">Open the lesson</a>' in page for page in (plain, kept)))
+    control('RED: the script on a page that is not listed is refused', not moved_page_is_sound(kept, False))
+    control('RED: a listed page without the script is refused', not moved_page_is_sound(plain, True))
+    control('RED: a second script on a listed page is refused', not moved_page_is_sound(kept.replace('</body>', '<script>1</script></body>'), True)
+            and not moved_page_is_sound(kept.replace('</body>', KEEP_HASH_SCRIPT + '</body>'), True))
+    control('moved lesson: only science FieldOps labs carry the part after the #',
+            all('/v4_fieldops/' in old and old.endswith('_Lab.html') for old in moves_keeping_hash()))
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp); (root / 'tools/catalogue').mkdir(parents=True); (root / 'a.pdf').write_bytes(b'archived')
@@ -308,7 +318,28 @@ def lesson_moves():
         return {}
     return json.loads(LESSON_MOVES.read_text(encoding='utf-8'))['routes']
 
-def lesson_moved_page(new_relative):
+# A teacher shares a FieldOps mission as a link whose part after the # IS the mission. A plain link
+# to the new page drops it, so the lab opens with its own example instead. Only the old routes named
+# in this list carry it across, with this one fixed script. The script only adds the # part to the
+# link: it never opens the page by itself, and without it the link still opens the lab.
+KEEP_HASH_SCRIPT = '<script>document.getElementById("lesson-moved").hash=location.hash</script>'
+
+def moves_keeping_hash():
+    if not LESSON_MOVES.is_file():
+        return set()
+    record = json.loads(LESSON_MOVES.read_text(encoding='utf-8'))
+    keeping = record.get('keepsHash', [])
+    if len(set(keeping)) != len(keeping) or set(keeping) - set(record['routes']):
+        raise ValueError('keepsHash must name moved routes, each once')
+    return set(keeping)
+
+def moved_page_is_sound(text, keeps_hash):
+    # The whole page is fixed text, so the one permitted script is matched exactly and nothing else runs.
+    rest = text.replace(KEEP_HASH_SCRIPT, '', 1) if keeps_hash else text
+    return ('data-lesson-moved' in text and len(text.encode()) < 2048 and '<script' not in rest.lower()
+            and (not keeps_hash or KEEP_HASH_SCRIPT in text))
+
+def lesson_moved_page(new_relative, keeps_hash=False):
     from html import escape
     from urllib.parse import quote
     brand = re.search(r' · (Made by [^<]+)</title>', moved_page('/')).group(1)
@@ -320,7 +351,7 @@ def lesson_moved_page(new_relative):
             '<style>body{font:1.1rem/1.65 system-ui;max-width:42rem;margin:4rem auto;padding:0 1.25rem;color:#161d3d}a{color:#174e45}a:focus-visible{outline:3px solid #e39129;outline-offset:4px}</style>'
             '</head><body data-lesson-moved><main><h1>This lesson has moved.</h1>'
             '<p><a id="lesson-moved" href="' + destination + '">Open the lesson</a></p></main>'
-            '</body></html>')
+            + (KEEP_HASH_SCRIPT if keeps_hash else '') + '</body></html>')
 
 # QR-1 (5 Nov 2026): staff short links for printed QR codes. /go/<slug>/ forwards to one
 # published lesson. The printed code holds only the short address (the house encoder stops at
@@ -556,11 +587,11 @@ def build(output, lessons, apps=None, allow_sparse=False):
         moved_lessons=[]
         short_pages=[]
         if name=='lessons':
-            present=set(tracked(root))
+            present=set(tracked(root)); keeping=moves_keeping_hash()
             for old, new in lesson_moves().items():
                 if old in present or new not in present or not public_file(new):
                     continue
-                write(dest, old, lesson_moved_page(new)); moved_lessons.append(old)
+                write(dest, old, lesson_moved_page(new, old in keeping)); moved_lessons.append(old)
             # The two original CSV bookmarks must still return CSV, never an HTML move page.
             # Copy only the reviewed public output, so there is one source for each file.
             for filename in ('SOURCE_PROVENANCE_TEMPLATE.csv', 'data/lesson_implementation_matrix.csv'):
@@ -616,7 +647,7 @@ def build(output, lessons, apps=None, allow_sparse=False):
             assert 'data-short-link' in text and len(text.encode()) < 2048 and '<script' not in text and '/Lessons/' in text, relative
         for relative in moved_lessons:
             text=(dest/relative).read_text()
-            assert 'data-lesson-moved' in text and len(text.encode()) < 2048 and '<script' not in text, relative
+            assert moved_page_is_sound(text, relative in keeping), relative
         report['publications'][name]={'root':str(dest),'source_files':len(copied),'archived_not_published':len(archived),'moved_game_pages':migrated,'moved_lesson_pages':len(moved_lessons),'short_link_pages':len(short_pages),'transformed_discovery_files':changed,'output_files':sum(p.is_file() for p in dest.rglob('*'))}
     if report['missing_source_files']:
         report['status']='PARTIAL_SPARSE_REVIEW_ONLY'
