@@ -90,7 +90,10 @@ function expectedSchedule(iso){const[y,m,d]=iso.split('-').map(Number),week=isoW
  let today=todayPool[((di%n)+n)%n];for(const s of [0,18,12,24,6,30]){const c=todayPool[(((di+s)%n)+n)%n];if(!pack.games.includes(c)){today=c;break;}}return{week,pack:pack.slug,packGames:pack.games,today};}
 // More to play = this week's pack without the game of the week, topped up from the Today pool (every fifth
 // entry from today's index), then Today's pick last. If Today's pick is the game of the week, the last top-up takes the Today slot.
-function expectedPick(iso){const[y,m,d]=iso.split('-').map(Number),w=expectedSchedule(iso),di=Math.floor(Date.UTC(y,m-1,d)/86400000),n=todayPool.length,head=w.packGames.filter(id=>id!==heroId),last=w.today!==heroId?[w.today]:[],fill=[];
+function expectedPick(iso){
+ const index=Math.floor((Date.parse(iso)-Date.parse(weekly[0].monday))/604800000);
+ const heroId=index<0?staticHero:weekly[index%weekly.length].id;
+ const[y,m,d]=iso.split('-').map(Number),w=expectedSchedule(iso),di=Math.floor(Date.UTC(y,m-1,d)/86400000),n=todayPool.length,head=w.packGames.filter(id=>id!==heroId),last=w.today!==heroId?[w.today]:[],fill=[];
  for(let step=0;head.length+fill.length+last.length<4&&step<n;step++){const c=todayPool[(((di+step*5)%n)+n)%n];if(c!==heroId&&!head.includes(c)&&!fill.includes(c)&&!last.includes(c))fill.push(c);}const ids=[...head,...fill,...last];assert.equal(ids.length,4,'four More-to-play ids derivable for '+iso);assert(!ids.includes(heroId));return ids;}
 const isoOf=t=>new Date(t).toISOString().slice(0,10);
 // The grid must list every catalogue href exactly once — as a card's Play or as a
@@ -137,6 +140,19 @@ async function ink(page,sel){// Contrast from the PAINTED colours and the first 
 let served=null;
 (async()=>{const browser=await chromium.launch({headless:true,channel:process.env.PLAY_BROWSER_CHANNEL||'chrome',args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']});report.browser=browser.version();
 await test('payloads-catalogue-and-initial-dependencies',async()=>{for(const p of build.payloads){assert.equal(p.published_sha256,baselineHashes.get(p.path),'Game payload changed from approved baseline: '+p.route);const r=await fetch(base+'/'+encodeURI(p.path));assert.equal(r.status,200,p.route);assert.equal(sha(Buffer.from(await r.arrayBuffer())),p.published_sha256,p.route);}assert.equal(build.counts.game_payloads,77);assert.equal(build.counts.missing_initial_load_refs,0);assert.equal(build.counts.external_initial_load_refs,0);assert.equal(data.games.length,77);assert.equal(canonical.length,data.counts.games);assert.equal(canonical.length,70);assert.equal(activities.length,data.counts.activities+data.counts.staff);return {payloads:77,byteMatches:77,initialMissing:0,initialExternal:0,counts:data.counts};});
+await test('public-sitemap-coverage',async()=>{
+ const response=await fetch(base+'/sitemap.xml');
+ assert.equal(response.status,200,'Play sitemap');
+ const xml=await response.text();
+ assert.equal(xml,fs.readFileSync(path.join(root,'games/sitemap.xml'),'utf8'),'Published sitemap differs from the reviewed build');
+ const urls=Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g),m=>decodeURIComponent(m[1]));
+ const paths=['/','/games/','/privacy/','/game-saves/','/stats/on-this-device/',
+  ...listedGames.map(g=>g.route),...classActivities.map(g=>g.route)];
+ const expected=paths.map(r=>'https://www.madebymatt-play.uk'+decodeURIComponent(r));
+ assert.equal(new Set(urls).size,urls.length,'Duplicate Play sitemap URL');
+ assert.deepEqual(urls.sort(),expected.sort(),'Include all public games and activities, excluding staff and retired routes');
+ return {urls:urls.length,listedGames:listedGames.length,activities:classActivities.length,additions:additions.length};
+});
 await test('standalone-additions-and-gameplay-screens',async()=>{
  assert.equal(additions.length,16);
  assert.equal(catalogue.length,86);
@@ -369,7 +385,8 @@ for(const width of [320,390,768,1280,1440]){
   await pause(2500);assert.deepEqual(await shownIds(),wantIds,'nothing advances on its own (reduced motion set)');
   for(const id of wantIds)assert.equal(await page.locator('#pick-grid [data-pick="'+id+'"] a[data-play]').getAttribute('href'),catalogue.find(g=>g.id===id).route,'Pick-a-game card destination');
   assert.equal(await page.locator('video').count(),0,'no video anywhere on the page');
-  const y=expectedSchedule(isoOf(Date.UTC(...todayIso.split('-').map((v,i)=>i===1?Number(v)-1:Number(v)))-86400000));assert.equal(await page.locator('#yesterday-bar a[data-play]').getAttribute('href'),catalogue.find(g=>g.id===y.today).route,'Yesterday\'s pick links to yesterday\'s game');
+  const yesterday=isoOf(Date.parse(todayIso)-86400000), priorPick=expectedPick(yesterday).at(-1);
+  assert.equal(await page.locator('#yesterday-bar a[data-play]').getAttribute('href'),catalogue.find(g=>g.id===priorPick).route,'Yesterday’s link matches the card actually shown, including any feature substitution');
   // The page's own schedule agrees with the independent one for a year and a day, across the year end.
   const days=[];for(let t=Date.UTC(2026,10,1);t<=Date.UTC(2027,10,1);t+=86400000)days.push(isoOf(t));
   const page_=await page.evaluate(ds=>ds.map(d=>window.__playSchedule(d)),days);let prev=null;const weeks=new Set();
@@ -546,8 +563,8 @@ for(const width of [320,390,768,1280,1440]){
   await page.locator('.menu summary').click();await page.locator('#menu-guides').click();await page.keyboard.press('Escape');assert(!await guides.isVisible());assert(await isFocused(page.locator('.menu summary')));
   // Teacher corner: the classroom activities, each a direct link; the staff item absent.
   await page.locator('.menu summary').click();await page.locator('#menu-teacher').click();assert.equal(await page.locator('#classroom').getAttribute('open'),'','Teacher corner opens');assert(await isFocused(page.locator('#classroom summary')));
-  const rowsA=await page.locator('#classroom [data-activity]').evaluateAll(e=>e.map(r=>({id:r.dataset.activity,href:r.querySelector('a[data-play]').getAttribute('href'),name:r.querySelector('.activity-name').textContent,visible:!!r.getClientRects().length})));
-  assert.deepEqual(rowsA.map(r=>r.id).sort(),classActivities.map(g=>g.id).sort(),'Teacher corner = the classroom activities');for(const r of rowsA){const g=classActivities.find(x=>x.id===r.id);assert.equal(r.href,g.route);assert.equal(r.name,shown(g));assert(r.visible);}
+  const rowsA=await page.locator('#classroom [data-activity]').evaluateAll(e=>e.map(r=>({id:r.dataset.activity,href:r.querySelector('a[data-play]').getAttribute('href'),name:r.querySelector('.activity-name').textContent,label:r.querySelector('.activity-sub').textContent,visible:!!r.getClientRects().length})));
+  assert.deepEqual(rowsA.map(r=>r.id).sort(),classActivities.map(g=>g.id).sort(),'Teacher corner = the classroom activities');for(const r of rowsA){const g=classActivities.find(x=>x.id===r.id);assert.equal(r.href,g.route);assert.equal(r.name,shown(g));assert.equal(r.label,g.activityLabel);assert(r.visible);}
   assert.equal(await page.locator('#classroom').getByText(staffRows[0].title).count(),0,'the staff item is not in the Teacher corner');
   await page.locator('#teacher-guides').click();assert(await guides.isVisible());await page.keyboard.press('Escape');assert(await isFocused(page.locator('#teacher-guides')));
   // The sheet's reviewed facts, as the retired Surprise journey checked them.

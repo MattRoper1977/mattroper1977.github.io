@@ -20,7 +20,7 @@ from urllib.parse import quote, unquote, urljoin, urlparse
 import build_preview
 from education_expansion import refresh_play
 from usage_discovery import refresh_play as refresh_play_usage
-from play.build import refresh as refresh_play_discovery
+from play.build import RETIRED_ID, refresh as refresh_play_discovery
 from play.source_revisions import select as select_source_revision, registry as source_revision_registry
 from play.manifest import verify as verify_play_manifest
 
@@ -39,6 +39,28 @@ def put(root, path, data):
     target = root / path
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(data, encoding="utf-8")
+
+
+def play_sitemap(games):
+    """Index current public routes, including standalone games outside the migration census."""
+    feed = json.loads((games / 'data/play-discovery.json').read_text(encoding='utf-8'))
+    routes = ['/', '/games/'] + [r for r in PLAY_UTILITY_ROUTES if r != '/stats/']
+    for entry in feed['games'] + feed['additions']:
+        if entry['group'] not in ('games', 'activities') or entry['id'] == RETIRED_ID:
+            continue
+        route = unquote(entry['route'])
+        target = games / route.lstrip('/')
+        if route.endswith('/'):
+            target /= 'index.html'
+        if not route.startswith('/') or not target.resolve().is_relative_to(games.resolve()) or not target.is_file():
+            raise ValueError('Missing Play sitemap target: ' + route)
+        routes.append(quote(route, safe='/'))
+    if len(routes) != len(set(routes)):
+        raise ValueError('Duplicate Play sitemap route')
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+            ''.join('<url><loc>' + html.escape(PLAY_CANONICAL_ORIGIN + r) + '</loc></url>' for r in routes) +
+            '</urlset>')
 
 
 def copy_file(source, output, relative):
@@ -476,8 +498,7 @@ def main():
     put(games, '.nojekyll', '')
     put(games, 'robots.txt', 'User-agent: *\nAllow: /\nSitemap: '+PLAY_CANONICAL_ORIGIN+'/sitemap.xml\n')
     # /stats/ stays served but out of the sitemap (noindex) until shared statistics are live.
-    urls = [PLAY_CANONICAL_ORIGIN+r for r in ['/', '/games/'] + [u for u in PLAY_UTILITY_ROUTES if u != '/stats/'] + [quote(unquote(r['normalizedDecodedRoute']), safe='/') for r in rows]]
-    put(games, 'sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join('<url><loc>'+html.escape(u)+'</loc></url>' for u in urls) + '</urlset>')
+    put(games, 'sitemap.xml', play_sitemap(games))
     not_found_html = (
         '<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<meta name="theme-color" content="#090c12"><title>Find a game · Made by Matt</title>'
