@@ -166,7 +166,51 @@ def self_test():
             and not moved_page_is_sound(kept.replace('</body>', KEEP_HASH_SCRIPT + '</body>'), True))
     control('moved lesson: only science FieldOps labs carry the part after the #',
             all('/v4_fieldops/' in old and old.endswith('_Lab.html') for old in moves_keeping_hash()))
+    def move_refused(record, read=page_moves):
+        try: read(record); return False
+        except ValueError: return True
+    here, tools = page_moved_page('site', 'new place/index.html'), page_moved_page('apps', 'New_Folder/Tool.html')
+    kept_address = page_moved_page('apps', 'New_Folder/Tool.html', True)
+    control('moved page: a folder page links to its folder, on this site', 'href="' + LEARN + '/new%20place/">Open the page</a>' in here)
+    control('moved page: a tool page links into the tools store', 'href="' + LEARN + '/Matt-s-Apps-/New_Folder/Tool.html">Open the page</a>' in tools)
+    control('moved page: one link, noindex, no refresh, under 2 KB', all(
+        page.count('<a ') == 1 and 'content="noindex"' in page and 'http-equiv="refresh"' not in page and len(page.encode()) < 2048
+        for page in (here, tools, kept_address)))
+    control('moved page: the ordinary page has no script', '<script' not in (here + tools).lower())
+    control('moved page: a listed page differs by the fixed script and nothing else',
+            kept_address.count(KEEP_ADDRESS_SCRIPT) == 1 and kept_address.replace(KEEP_ADDRESS_SCRIPT, '') == tools)
+    control('moved page: both kinds pass their own check', page_move_is_sound(tools, 'apps', 'New_Folder/Tool.html', False)
+            and page_move_is_sound(kept_address, 'apps', 'New_Folder/Tool.html', True))
+    control('RED: the script on a page that is not listed is refused', not page_move_is_sound(kept_address, 'apps', 'New_Folder/Tool.html', False))
+    control('RED: a listed page without the script is refused', not page_move_is_sound(tools, 'apps', 'New_Folder/Tool.html', True))
+    control('RED: a second script on a listed page is refused',
+            not page_move_is_sound(kept_address.replace('</body>', '<script>1</script></body>'), 'apps', 'New_Folder/Tool.html', True))
+    control('RED: a store that is neither the site nor the tools store is refused',
+            all(move_refused({name: {'a.html': 'b.html'}}) for name in ('Apps', 'lessons')))
+    control('RED: a path that is not in plain form is refused', all(
+        move_refused({'site': {'old.html': bad}}) and move_refused({'site': {bad: 'new.html'}}) for bad in ('a/./b.html', 'x//b.html', './b.html')))
+    listed = {'site': {'old.html': 'new.html'}, 'apps': {'tool.html': 'new.html'}}
+    control('moved page: a moved page may be listed to keep its address',
+            page_moves_keeping_address({**listed, 'keepsAddress': {'site': ['old.html']}}) == {'site': {'old.html'}, 'apps': set()})
+    control('RED: keeping the address of a page that has not moved, twice, in the wrong store or as plain text is refused', all(
+        move_refused({**listed, 'keepsAddress': bad}, page_moves_keeping_address)
+        for bad in ({'site': ['new.html']}, {'site': ['old.html', 'old.html']}, {'apps': ['old.html']}, {'Apps': ['tool.html']}, {'site': 'old.html'})))
+    control('moved page: the committed list is sound', set(page_moves()) == set(page_moves_keeping_address()) == {'site', 'apps'})
+    control('RED: an old address that leads to another old address is refused', move_refused({'site': {'a.html': 'b.html', 'b.html': 'c.html'}}))
+    control('RED: an address that leads to itself is refused', move_refused({'apps': {'a.html': 'a.html'}}))
+    control('RED: a file that is not a page, a path outside the store and an unpublished folder are refused',
+            all(move_refused({'site': {'old.html': bad}}) for bad in ('guide.pdf', '../x.html', '/x.html', '_private/x.html')))
     import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        dest = Path(tmp); (dest / 'new.html').write_text('new'); (dest / 'kept.html').write_text('kept')
+        done = write_page_moves(dest, 'site', {'old.html': 'new.html', 'kept.html': 'new.html', 'lost.html': 'missing.html'})
+        control('moved page: written where the old page is gone and the new one is there', done == ['old.html'] and (dest / 'old.html').read_text() == page_moved_page('site', 'new.html'))
+        control('RED: a page that still exists is never covered', (dest / 'kept.html').read_text() == 'kept')
+        control('RED: nothing forwards to a missing page', not (dest / 'lost.html').exists())
+        control('moved page: an empty list writes nothing', write_page_moves(dest, 'site', {}) == [])
+        write_page_moves(dest, 'site', {'studio.html': 'new.html'}, {'studio.html'})
+        control('moved page: only a listed page is written with the script',
+                KEEP_ADDRESS_SCRIPT in (dest / 'studio.html').read_text() and '<script' not in (dest / 'old.html').read_text())
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp); (root / 'tools/catalogue').mkdir(parents=True); (root / 'a.pdf').write_bytes(b'archived')
         commit = '0' * 40
@@ -353,6 +397,71 @@ def lesson_moved_page(new_relative, keeps_hash=False):
             '<p><a id="lesson-moved" href="' + destination + '">Open the lesson</a></p></main>'
             + (KEEP_HASH_SCRIPT if keeps_hash else '') + '</body></html>')
 
+# Pages of this site and of the tools store that moved. The page is script-free. A few pages open on
+# the part of the address after the ? or the # (which studio, which section); only those, listed one
+# by one under keepsAddress, carry the one fixed script that adds both to the link. It never opens
+# the page by itself, and the plain link works without it. A page that still exists is never
+# covered, and an old address never leads to another old address.
+PAGE_MOVES = HERE / 'page-moves.json'
+PAGE_MOVE_PREFIX = {'site': '/', 'apps': '/Matt-s-Apps-/'}
+KEEP_ADDRESS_SCRIPT = '<script>{const a=document.getElementById("page-moved");a.search=location.search;a.hash=location.hash}</script>'
+
+def page_moves(record=None):
+    if record is None:
+        record = json.loads(PAGE_MOVES.read_text(encoding='utf-8')) if PAGE_MOVES.is_file() else {}
+    unknown = set(record) - set(PAGE_MOVE_PREFIX) - {'schemaVersion', 'note', 'keepsAddress'}
+    if unknown:
+        raise ValueError('page-moves names something that is not one of its stores: ' + ', '.join(sorted(unknown)))
+    moves = {name: dict(record.get(name, {})) for name in PAGE_MOVE_PREFIX}
+    for name, routes in moves.items():
+        for old, new in routes.items():
+            for path in (old, new):
+                if (not path.endswith('.html') or path.startswith('/') or '\\' in path or '..' in PurePosixPath(path).parts
+                        or str(PurePosixPath(path)) != path or not public_file(path)):
+                    raise ValueError('page-moves names a path that is not a published page: ' + name + ':' + path)
+            if new in routes:
+                raise ValueError('page-moves leads to another old address: ' + name + ':' + old)
+    return moves
+
+def page_moves_keeping_address(record=None):
+    if record is None:
+        record = json.loads(PAGE_MOVES.read_text(encoding='utf-8')) if PAGE_MOVES.is_file() else {}
+    moves, listed = page_moves(record), record.get('keepsAddress', {})
+    if set(listed) - set(PAGE_MOVE_PREFIX):
+        raise ValueError('keepsAddress names something that is not one of its stores')
+    for name, routes in listed.items():
+        if not isinstance(routes, list) or len(set(routes)) != len(routes) or set(routes) - set(moves[name]):
+            raise ValueError('keepsAddress must name moved pages of its own store, once each: ' + name)
+    return {name: set(listed.get(name, [])) for name in PAGE_MOVE_PREFIX}
+
+def page_move_is_sound(text, name, new_relative, keeps_address):
+    return text == page_moved_page(name, new_relative, keeps_address) and ('<script' in text.lower()) == keeps_address
+
+def page_moved_page(name, new_relative, keeps_address=False):
+    from html import escape
+    from urllib.parse import quote
+    brand = re.search(r' · (Made by [^<]+)</title>', moved_page('/')).group(1)
+    address = new_relative.removesuffix('index.html') if PurePosixPath(new_relative).name == 'index.html' else new_relative
+    destination = escape(LEARN + PAGE_MOVE_PREFIX[name] + quote(address), quote=True)
+    return ('<!doctype html><html lang="en-GB"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<meta name="robots" content="noindex"><title>This page has moved · ' + escape(brand) + '</title>'
+            '<link rel="canonical" href="' + destination + '">'
+            '<style>body{font:1.1rem/1.65 system-ui;max-width:42rem;margin:4rem auto;padding:0 1.25rem;color:#161d3d}a{color:#174e45}a:focus-visible{outline:3px solid #e39129;outline-offset:4px}</style>'
+            '</head><body data-page-moved><main><h1>This page has moved.</h1>'
+            '<p><a id="page-moved" href="' + destination + '">Open the page</a></p></main>'
+            + (KEEP_ADDRESS_SCRIPT if keeps_address else '') + '</body></html>')
+
+def write_page_moves(dest, name, routes, keeping=frozenset()):
+    # Written only where the old page is gone and the new one is published, so an older checkout of
+    # either store builds exactly as before.
+    written = []
+    for old, new in routes.items():
+        if (dest / old).exists() or not (dest / new).is_file():
+            continue
+        write(dest, old, page_moved_page(name, new, old in keeping)); written.append(old)
+    return written
+
 # QR-1 (5 Nov 2026): staff short links for printed QR codes. /go/<slug>/ forwards to one
 # published lesson. The printed code holds only the short address (the house encoder stops at
 # 106 bytes), so a lesson can be renamed or moved without reprinting: change the table, never
@@ -511,6 +620,7 @@ def index_spring_boards(site, ordered):
 def build(output, lessons, apps=None, allow_sparse=False):
     plain_names.self_check()
     games, game_dirs, is_game=make_classifier(lessons)
+    site_moves, address_keepers=page_moves(), page_moves_keeping_address()
     roots={'site':(ROOT,''),'lessons':(lessons,'/Lessons/')}
     if apps: roots['apps']=(apps,'/Matt-s-Apps-/')
     report={'status':'STAGED_NOT_LIVE','sources':{},'publications':{},'legacy_aliases':LEGACY,'education_preserved':EDUCATION_OVERRIDES,'missing_source_files':[]}
@@ -637,6 +747,7 @@ def build(output, lessons, apps=None, allow_sparse=False):
                     loc=item.find('{*}loc')
                     if loc is not None and is_game(loc.text or ''):tree.remove(item)
                 sitemap.write_bytes(etree.tostring(tree,xml_declaration=True,encoding='utf-8'))
+        moved_pages=write_page_moves(dest, name, site_moves[name], address_keepers[name]) if name in site_moves else []
         # These publication trees intentionally contain source assets only,
         # never code/report trees that Jekyll previously suppressed.
         write(dest,'.nojekyll','')
@@ -648,7 +759,9 @@ def build(output, lessons, apps=None, allow_sparse=False):
         for relative in moved_lessons:
             text=(dest/relative).read_text()
             assert moved_page_is_sound(text, relative in keeping), relative
-        report['publications'][name]={'root':str(dest),'source_files':len(copied),'archived_not_published':len(archived),'moved_game_pages':migrated,'moved_lesson_pages':len(moved_lessons),'short_link_pages':len(short_pages),'transformed_discovery_files':changed,'output_files':sum(p.is_file() for p in dest.rglob('*'))}
+        for relative in moved_pages:
+            assert page_move_is_sound((dest/relative).read_text(), name, site_moves[name][relative], relative in address_keepers[name]), relative
+        report['publications'][name]={'root':str(dest),'source_files':len(copied),'archived_not_published':len(archived),'moved_game_pages':migrated,'moved_lesson_pages':len(moved_lessons),**({'moved_pages_listed':len(site_moves[name]),'moved_pages':len(moved_pages)} if site_moves.get(name) else {}),'short_link_pages':len(short_pages),'transformed_discovery_files':changed,'output_files':sum(p.is_file() for p in dest.rglob('*'))}
     if report['missing_source_files']:
         report['status']='PARTIAL_SPARSE_REVIEW_ONLY'
         if not allow_sparse:raise ValueError('Full source checkout required; missing '+str(len(report['missing_source_files']))+' files')
