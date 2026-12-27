@@ -284,7 +284,7 @@ def slim(row):
     # the body, the sheet's "What you do" lines and input pills, the band pill and
     # the facet filter. session_modes stay in the manifest.
     for k in ('id', 'title', 'displayTitle', 'description', 'line', 'route', 'image', 'imageCaption', 'genre', 'group', 'controls', 'modes', 'instructions', 'moods', 'moodReason', 'details', 'series', 'editions', 'featured', 'spotlight', 'chapter',
-              'subGenre', 'pitch', 'whatYouDo', 'inputs', 'sessionBand', 'facets'):
+              'subGenre', 'pitch', 'whatYouDo', 'inputs', 'sessionBand', 'facets', 'activityLabel'):
         if k in row and row[k] not in (None, '', [], False):
             out[k] = row[k]
     m = row.get('media') or {}
@@ -455,12 +455,14 @@ def refresh(output, review=False, source_revisions=None):
     for route, extra in overlay.items():
         row = by_key.get(key(route))
         if row is None: raise ValueError('activity-metadata.json names a route that is not published: ' + route)
-        for k in ('displayTitle', 'series'):
+        for k in ('displayTitle', 'series', 'activityLabel'):
             if k in extra:
                 if not isinstance(extra[k], str) or not extra[k].strip(): raise ValueError('activity-metadata.json ' + k + ' must be a non-empty string: ' + route)
                 if k in row and row[k] != extra[k]: raise ValueError('activity-metadata.json contradicts the shelf for ' + k + ': ' + route)
                 row[k] = extra[k]
     for row in rows:
+        if (row['group'] == 'activities') != ('activityLabel' in row):
+            raise ValueError('Teacher corner labels are required only for classroom activities: ' + row['route'])
         if row.get('displayTitle') == row['title']: raise ValueError('displayTitle repeats title: ' + row['title'])
     # Series: every named series must have at least two editions across the
     # 69 routes; the LEAD (the card the grid shows) is the first catalogue
@@ -783,6 +785,11 @@ def discovery_join(games, target, additions=()):
     pool = ids(spec['today_pool'], 'today_pool')
     bad = [m for m in pool if not ready(m)]
     if bad: raise ValueError('Today pool games must be touch-ready and not whole-class: ' + json.dumps(bad))
+    packed = {gid for pack in packs for gid in pack['games']}
+    for item in additions:
+        gid = by_key[key(item['url'])]['id']
+        if gid not in packed or gid not in pool:
+            raise ValueError('Play addition missing from weekly packs or daily picks: ' + item['url'])
     if len(pool) < 7 + 3: raise ValueError('Today pool too small to avoid the week pack and repeats')
     # Start here (23 Nov): four to six easy first games, committed in order. Each one is a
     # catalogue game that works by touch, is not whole-class, is not keys-only and has a
@@ -850,7 +857,7 @@ def start_card(row, d, moods, marker='start'):
 
 def activity_item(row):
     return ('<li class="activity-item" data-activity="' + esc(row['id']) + '"><a class="activity-link" data-play="' + esc(row['id']) + '" href="' + esc(row['route']) + '">'
-            '<span class="activity-name">' + esc(shown_title(row)) + '</span><span class="activity-sub">Lesson activity</span></a></li>')
+            '<span class="activity-name">' + esc(shown_title(row)) + '</span><span class="activity-sub">' + esc(row['activityLabel']) + '</span></a></li>')
 
 
 def _resolve_hero_entry(live_games, discovery_rows, target, slug, line):
