@@ -204,6 +204,28 @@
     if (cls) el.className = cls;
     return el;
   };
+  // Spring 2 has its own board picker. Link only subjects with published boards
+  // and let that picker offer the pathways available for each subject.
+  const springTwoSubjects = {
+    science: 'Science', 'art-studio': 'Art', 'humanities-re': 'Humanities',
+    'x-re': 'RE', 'x-challenge': 'Challenge award', 'x-hospitality': 'Hospitality',
+    'x-vocational': 'Vocational', 'x-pshe': 'PSHE', 'x-rshe': 'RSHE',
+    'x-rse': 'Relationships and health', 'x-careers': 'Careers', 'x-careers-weeks': 'Careers',
+    'x-community-projects': 'Community project', 'x-community-weeks': 'Community project',
+    'x-dt': 'Design and technology', 'x-design-and-technology': 'Design and technology',
+    'x-ict': 'ICT', 'x-computing': 'ICT'
+  };
+  function addSpringTwo(group, slug) {
+    const subject = springTwoSubjects[slug];
+    if (!group || typeof subject !== 'string' || group.querySelector('[data-spring-two]')) return;
+    const link = make('a', 'Spring 2');
+    link.href = '/spring-2/?' + new URLSearchParams({subject});
+    link.dataset.springTwo = '';
+    if (group.id === 'term-nav') link.dataset.viewTerm = 'Spring 2';
+    link.setAttribute('aria-label', 'Spring 2 · ' + subject);
+    group.append(link);
+  }
+
   // A term is a destination, not a search. Only link to terms with real
   // catalogue entries or published boards, preferring the current pathway.
   const terms = ['Autumn 1', 'Autumn 2', 'Spring 1'];
@@ -542,6 +564,7 @@
       if (pathway && list.some(i => i.term === term && i.pathway === pathway)) a.href = viewURL(view, term, pathway);
       nav.append(a);
     }
+    addSpringTwo(nav, view.slug);
     const filters = make('nav', null, 'subject-paths');
     filters.setAttribute('aria-label', 'Pathway');
     if (paths.length > 1) {
@@ -695,6 +718,9 @@
       }
     }
     addSubjects();
+    for (const card of cards.querySelectorAll('.scard[data-card], .scard[data-subject-view]')) {
+      addSpringTwo(card.querySelector('.spring-subject-links'), card.dataset.card || card.dataset.subjectView);
+    }
   }
   if (cards) {
     new MutationObserver(addHubLinks).observe(cards, {childList: true});
@@ -788,6 +814,7 @@
       });
       nav.insertBefore(link, later || null);
     }
+    addSpringTwo(nav, slug);
   }
 
   // The catalogue redraws the whole list when opening an Autumn term.
