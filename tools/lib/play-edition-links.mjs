@@ -26,7 +26,7 @@ export async function verifyEditionLinks(page, shelf) {
   const games = data.games.filter(row=>row.group==='games');
   const byId = new Map(games.map(row=>[row.id,row]));
   const targets = games.map(row=>pathOf(row.route));
-  assert.equal(additions.length,10);
+  assert.equal(additions.length,16);
   assert.equal(data.counts.games,shelf.length,'Canonical game count');
   assert.equal(data.catalogue,shelf.length+additions.length,'Complete catalogue count');
   assert.equal(byId.size,data.catalogue,'Unique catalogue ids');
