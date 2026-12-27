@@ -57,6 +57,7 @@
           <input type="search" id="board-query" aria-label="Search Spring 1 lessons" placeholder="Try science or fossils" autocomplete="off" maxlength="100">
         </label>
         <div class="fb-shortcuts">
+          <a href="/spring-2/">Spring 2 boards</a>
           <a href="/Lessons/">All terms</a>
           <a href="/resources/#rxSearch">Print packs</a>
         </div>
@@ -200,7 +201,10 @@
       var spring = document.createElement('a');
       spring.href = '/spring-1/';
       spring.textContent = 'Spring 1 boards';
-      choices.append(search, spring);
+      var springTwo = document.createElement('a');
+      springTwo.href = '/spring-2/';
+      springTwo.textContent = 'Spring 2 boards';
+      choices.append(search, spring, springTwo);
       actions.before(choices);
     }
 
