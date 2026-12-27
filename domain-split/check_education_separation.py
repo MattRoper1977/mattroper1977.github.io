@@ -685,7 +685,8 @@ SCIENCE_SET = {**COMPANION_PAIR, **COMPANION_PAGES, **SCIENCE_UPDATES}
 # Lessons #1198 (Thursday Challenge folder link, 26 Dec 2026) changes one folder id in the page and
 # no worker, cache or storage-manager line. It needs the same twelve other files as the page above.
 CHALLENGE_LINK_PAGE_SHA = '2e340fc91f39412dfed07c227266511e323e42e3c927ac146ba514c6388bb4e4'
-SCIENCE_PAGE_SHAS = (CHALLENGE_LINK_PAGE_SHA,)
+SPRING2_LINK_PAGE_SHA = '9cccfb68e41fd3b648748a08aa22e8fce9f375c507bd9c7fed0c7eb9a06547ed'
+SCIENCE_PAGE_SHAS = (SPRING2_LINK_PAGE_SHA, CHALLENGE_LINK_PAGE_SHA)
 def science_page_for(page_digest):
     route = CLASS_ROOT + 'My_tools.html'
     return {route: page_digest if page_digest in SCIENCE_PAGE_SHAS else SCIENCE_UPDATES[route]}
