@@ -204,7 +204,10 @@ exports.verify = async ({page, origin, rules, record}) => {
       assert.equal(squash(await page.locator('main h1#home-title').textContent()),draft.masthead,'The h1 is the masthead string of the draft of record');
       assert.equal(squash(await page.locator('head meta[name="description"]').getAttribute('content')),draft.masthead,'The description is the masthead string');
       assert.equal(await page.locator('main .home-masthead [data-slot="brand.credit"]').count(),1,'The masthead carries the credit once (no duplicate nearby provenance)');
-      assert.equal(squash(await page.locator('main .home-masthead .home-brand-credit strong').textContent()),draft.credit,'The masthead credit is the chrome header credit');
+      assert.equal(draft.credit,'Made by Matt','The header template has the approved wordmark');
+      assert.equal(squash(await page.locator('[data-mbm-navigation="education"] .mbm-unified-brand strong').textContent()),draft.credit,'The published header uses the template wordmark');
+      assert.equal(squash(await page.locator('main .home-masthead .home-brand-credit strong').textContent()),'MADE BY MATT','The masthead keeps its original uppercase credit');
+      assert.deepEqual(await page.locator('main [data-slot="brand.credit"]').evaluateAll(es=>es.map(e=>e.textContent.trim())),['MADE BY MATT','MADE BY MATT'],'Both homepage credits are present exactly once in their approved case');
       // J93 (home search input -> the header search control; still no in-page form).
       assert.equal(await page.locator('main form').count(),0,'Homepage has no in-page form');
       // Only the term-specific board picker belongs here. Site-wide search stays in the header.
