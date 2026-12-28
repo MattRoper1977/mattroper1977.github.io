@@ -153,6 +153,21 @@ def registry(output, lessons, site_source, play_only=False):
                         if len(title)<6 or title.lower() in {'download','open','pdf','word','pptx'} or (suffix=='.zip' and title.lower().startswith('download')):
                             title=Path(unquote(urlparse(url).path)).stem.replace('_',' ').replace('-',' ')+' · '+suffix[1:].upper()
                         add('education',url,title,'download_request')
+        # Art's staff downloads are also linked from a different page. Moving
+        # the pupil links must not change the established resource names or IDs.
+        # Only label records discovered by the ordinary local-file checks above.
+        labels = {
+            'TA_Brief.pdf': 'TA Brief',
+            'Teacher_and_Cover_Plan.pdf': 'Teacher and Cover Plan',
+            'Staff_Answers.pdf': 'Staff Answers',
+            'Editable_Pack.docx': 'Editable pack',
+        }
+        for part in (1, 2):
+            prefix = f'/Lessons/Art/Grow/CREATIVE_ARTS_A2_W02/Public/ART_GROW_A2_W02_P{part}_'
+            for suffix, label in labels.items():
+                row = records.get(('education', canonical(prefix + suffix)))
+                if row and 'download_request' in row['event_types']:
+                    row['title'] = f'{label} · Art lesson {part} · {suffix.rsplit(".", 1)[1].upper()}'
     aliases=site_source/'domain-split/usage-route-aliases.json'
     if aliases.is_file():
         for alias in read(aliases):

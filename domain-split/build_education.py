@@ -736,6 +736,25 @@ def build(output, lessons, apps=None, allow_sparse=False):
             if name=='lessons' and p.suffix=='.html' and (lessons/'assets/catalogue/lesson-navigation.js').is_file():
                 text=target.read_text()
                 public_text=reviewed_art_copy(relative, p, text) if relative.startswith("Art/") else text
+                # The original staff guidance is a source-only file. Keep the reviewed
+                # checklist here so the public observation page has no missing destination.
+                if relative == 'Humanities/Pupil_Voice_Loop_Humanities/specimens/START_HERE.html':
+                    original_link = ' · <a href="SPECIMEN_ACCEPTANCE.md">Acceptance standard</a></p>'
+                    if public_text.count(original_link) != 1:
+                        raise ValueError('Review the Humanities checklist against the source page')
+                    public_text = public_text.replace(original_link, """</p>
+<details><summary>Acceptance standard</summary>
+<p>Use these checks before trying the activity again.</p>
+<ul>
+<li>Keep the source lesson and the original pupil-written ending intact. Give pupils a real choice within clear limits.</li>
+<li>Use evidence to decide what is historically accurate. Explain the source of each example and identify constructed material.</li>
+<li>Ask the audience to listen and restate what they heard. Report back on what changed because of the pupils’ contribution.</li>
+<li>Record one teaching change and one next step. Avoid extra codes, tallies, marks, copies or follow-up queues.</li>
+<li>Change how pupils take part while keeping the same historical judgement. Keep the ideas and wording their own.</li>
+<li>Keep personal or family disclosure optional. Follow school procedures for concerns and keep safeguarding details out of the record.</li>
+<li>Make only claims supported by the evidence. Have pupil wording reviewed and approved before use.</li>
+</ul>
+<p>If a check fails, simplify the activity before using it again.</p></details>""")
                 shown=public_lesson_notes(lesson_display.correct(public_text,relative))
                 # Class tools match on their own word lists and keep offline copies by digest.
                 if not relative.startswith('kits/'):
