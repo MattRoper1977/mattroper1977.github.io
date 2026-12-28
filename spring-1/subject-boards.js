@@ -204,31 +204,177 @@
     if (cls) el.className = cls;
     return el;
   };
-  // Spring 2 has its own board picker. Link only subjects with published boards
-  // and let that picker offer the pathways available for each subject.
-  const springTwoSubjects = {
-    science: 'Science', 'art-studio': 'Art', 'humanities-re': 'Humanities',
-    'x-re': 'RE', 'x-challenge': 'Challenge award', 'x-hospitality': 'Hospitality',
-    'x-vocational': 'Vocational', 'x-pshe': 'PSHE', 'x-rshe': 'RSHE',
-    'x-rse': 'Relationships and health', 'x-careers': 'Careers', 'x-careers-weeks': 'Careers',
-    'x-community-projects': 'Community project', 'x-community-weeks': 'Community project',
-    'x-dt': 'Design and technology', 'x-design-and-technology': 'Design and technology',
-    'x-ict': 'ICT', 'x-computing': 'ICT'
-  };
-  function addSpringTwo(group, slug) {
-    const subject = springTwoSubjects[slug];
-    if (!group || typeof subject !== 'string' || group.querySelector('[data-spring-two]')) return;
-    const link = make('a', 'Spring 2');
-    link.href = '/spring-2/?' + new URLSearchParams({subject});
-    link.dataset.springTwo = '';
-    if (group.id === 'term-nav') link.dataset.viewTerm = 'Spring 2';
-    link.setAttribute('aria-label', 'Spring 2 · ' + subject);
-    group.append(link);
-  }
-
   // A term is a destination, not a search. Only link to terms with real
   // catalogue entries or published boards, preferring the current pathway.
   const terms = ['Autumn 1', 'Autumn 2', 'Spring 1'];
+  const springRoutes = {
+    'Science': ['science'], 'Art': ['art-studio'], 'Humanities': ['humanities-re'],
+    'RE': ['humanities-re', 'x-re'], 'Challenge': ['lifeskills', 'x-challenge'],
+    'Hospitality': ['lifeskills', 'x-hospitality'], 'Vocational': ['lifeskills', 'x-vocational'],
+    'PSHE': ['lifeskills', 'x-pshe'], 'RSHE': ['x-rshe'], 'Relationships and health': ['x-rse'],
+    'Careers': ['x-careers', 'x-careers-weeks'],
+    'Community project': ['x-community-projects', 'x-community-weeks'],
+    'Design and technology': ['x-dt', 'lifeskills', 'x-design-and-technology'],
+    'ICT': ['x-ict', 'x-computing']
+  };
+  // Only public board fields. Sequence is the lesson number within each teaching week.
+  const springTwo = [
+    ["HOSP_LAUNCH_S2_W01_L1", "Hospitality", "LAUNCH", 1, "What does lunch for ten cost?", "Cost a garden menu for ten equal portions and check the cost of one portion against the batch.", 1],
+    ["SCI_GROW_S2_W01_L1", "Science", "GROW", 1, "What happens to a pulse after movement?", "Compare a pulse before and after movement and explain why it can rise.", 1],
+    ["SCI_BUILD_S2_W01_L1", "Science", "BUILD", 1, "What makes light, and what only reflects it", "Sort things into those that make their own light and those that only reflect it, and say how I know.", 1],
+    ["SCI_LAUNCH_S2_W01_L1", "Science", "LAUNCH", 1, "How does the body block entry?", "Explain how skin, mucus, cilia and stomach acid help stop pathogens causing infection.", 1],
+    ["ART_BUILD_S2_W01_L1", "Art", "BUILD", 1, "Three freeze frames tell a story", "Tell a short story in three freeze frames: beginning, middle and end.", 1],
+    ["ART_GROW_S2_W01_L1", "Art", "GROW", 1, "Which three pieces tell the story?", "Choose and share three pieces of art evidence that show a skill, a decision and a change.", 1],
+    ["ART_BUILD_S2_W01_L2", "Art", "BUILD", 2, "Read the picture: who is it, what’s happening?", "Read a picture for clues about who is in it and what is happening, then show the next moment as a freeze frame.", 1],
+    ["HUM_LAUNCH_S2_W01", "Humanities", "LAUNCH", 1, "Why can slow plates cause sudden shaking?", "Explain how plate movement can cause earthquakes and how a sinking plate can also lead to volcanic activity.", 1],
+    ["CAREERS_BUILD_S2_W01", "Careers", "BUILD", 1, "Who does what in our class enterprise", "Match jobs in our class enterprise to what each job needs, and choose a job I can do.", 1],
+    ["SCI_GROW_S2_W01_L2", "Science", "GROW", 2, "What can change how the body works?", "Explain how food, sleep, smoking, alcohol and another drug can affect the body.", 1],
+    ["RE_BUILD_S2_W01", "RE", "BUILD", 1, "What is a new start?", "Listen to a story about a new start and say what ended, what began and how it felt.", 1],
+    ["ICT_LAUNCH_S2_W01", "ICT", "LAUNCH", 1, "Can a costing sheet update itself?", "Build and test a spreadsheet that calculates a menu total, portion cost and practice price from input cells.", 1],
+    ["RSHE_BUILD_S2_W01", "RSHE", "BUILD", 1, "Private and public places", "Sort places into private and public, and say what is OK to do in each.", 1],
+    ["SCI_LAUNCH_S2_W01_L2", "Science", "LAUNCH", 2, "How does the body recognise a return visitor?", "Explain how different white blood cells defend the body and why a later response to the same antigen can be faster.", 1],
+    ["PSHE_GROW_S2_W01", "PSHE", "GROW", 1, "What makes a friendship feel fair?", "Identify features of a positive friendship and explain how an action shows them.", 1],
+    ["SCI_BUILD_S2_W01_L2", "Science", "BUILD", 2, "Which surface bounces light best?", "Test surfaces with a torch and put them in order from the best reflector to the worst.", 1],
+    ["ART_GROW_S2_W01_L2", "Art", "GROW", 2, "Make the pause count", "Use an earlier piece of evidence to plan and share a short phrase with a steady beat, a pause and a change of space.", 1],
+    ["HOSP_LAUNCH_S2_W01_L2", "Hospitality", "LAUNCH", 2, "Can another team use my café plan?", "Finish one café plan page that traces a crop to ten lunches and shows what the team must check before service.", 1],
+    ["DT_LAUNCH_S2_W01", "Design and technology", "LAUNCH", 1, "What keeps going wrong at the workbench?", "Identify a user’s problem and design a construction product with features that can be checked against that need.", 1],
+    ["RE_GROW_S2_W01", "RE", "GROW", 1, "One action, different reasons", "Reflect on how a belief about the world can guide an act of care.", 1],
+    ["HUM_BUILD_S2_W01", "Humanities", "BUILD", 1, "A story about a fair share", "Read a short story, find the part that is not fair and say how it was put right.", 1],
+    ["COMMUNITY_GROW_S2_W01", "Community project", "ALL", 1, "Handle money and orders properly", "Take an order, work out the total and the change, and keep a record someone else can check.", 1],
+    ["CHALLENGE_ALL_S2_W01", "Challenge", "ALL", 1, "My ten: what’s done, what’s left", "Check which challenges are signed off, work out how many I need to reach ten and choose my next one.", 1],
+    ["CAREERS_LAUNCH_S2_W01", "Careers", "LAUNCH", 1, "Whose right and whose responsibility?", "Distinguish a right at work from the employer’s duty and the worker’s responsibility, then identify who can help.", 1],
+    ["HUM_GROW_S2_W01", "Humanities", "GROW", 1, "Read two maps of the same place", "Locate a climate zone and a hazard on matching maps and describe a possible effect on people and a place.", 1],
+    ["VOC_BUILD_S2_W01", "Vocational", "BUILD", 1, "Jobs, and the tools and clothes they need", "Say what a person does in a job, then match the tools and clothes that job needs and say why.", 1],
+    ["SCI_LAUNCH_S2_W01_L3", "Science", "LAUNCH", 3, "What can a vaccine do, and what can an antibiotic treat?", "Explain vaccine memory and the limits of antibiotics, then use supplied disease figures to make a small, accurate infographic.", 1],
+    ["HOSP_LAUNCH_S2_W02_L1", "Hospitality", "LAUNCH", 1, "Which orders belong on the prep list?", "Record orders accurately, refer allergy questions to staff and make a checked preparation list for the café.", 2],
+    ["SCI_GROW_S2_W02_L1", "Science", "GROW", 1, "How does food reach a muscle?", "Trace glucose from a starchy food through the gut and blood to a working muscle.", 2],
+    ["SCI_BUILD_S2_W02_L1", "Science", "BUILD", 1, "Looking after eyes and skin in the Sun", "Say how sunlight can harm eyes and skin, and use a test to choose what protects us.", 2],
+    ["SCI_LAUNCH_S2_W02_L1", "Science", "LAUNCH", 1, "Which group has the higher rate?", "Find new cases per 100 people for the same period and explain why a case count alone can mislead.", 2],
+    ["ART_BUILD_S2_W02_L1", "Art", "BUILD", 1, "A character from a book walks in", "Use clues from a book to decide how a character walks, stands and moves, then show it.", 2],
+    ["ART_GROW_S2_W02_L1", "Art", "GROW", 1, "Which moment changes the story?", "Choose a turning point and devise three moments that show someone finding a way through a change.", 2],
+    ["ART_BUILD_S2_W02_L2", "Art", "BUILD", 2, "One line, three voices", "Say or sign one line in three different ways, so that each one shows a different character or feeling.", 2],
+    ["HUM_LAUNCH_S2_W02", "Humanities", "LAUNCH", 1, "Track this week’s earthquakes", "Track two earthquake records from the same seven-day map view, compare magnitude and depth and check for an update.", 2],
+    ["CAREERS_BUILD_S2_W02", "Careers", "BUILD", 1, "Make a simple product to sell", "Make a simple product by following a sample, and check that it is good enough to sell.", 2],
+    ["SCI_GROW_S2_W02_L2", "Science", "GROW", 2, "Where does a drink go?", "Trace how water enters the blood, travels round the body and leaves by different routes.", 2],
+    ["RE_BUILD_S2_W02", "RE", "BUILD", 1, "Hope when things change", "Say how a change might make someone feel, and name something that could give them hope.", 2],
+    ["ICT_LAUNCH_S2_W02", "ICT", "LAUNCH", 1, "One message, two honest bars", "Build and test a digital infographic that turns the illness D survey into a clear, accurate comparison of rates.", 2],
+    ["RSHE_BUILD_S2_W02", "RSHE", "BUILD", 1, "Private and public: talk, photos, messages", "Decide which talk, photos and messages are fine to share and which stay private.", 2],
+    ["SCI_LAUNCH_S2_W02_L2", "Science", "LAUNCH", 2, "Does a link prove a cause?", "Compare disease rates in an invented lifestyle survey and explain why the pattern alone cannot establish a cause.", 2],
+    ["PSHE_GROW_S2_W02", "PSHE", "GROW", 1, "Can we disagree and still work together?", "Manage an everyday disagreement by listening, stating a need and suggesting a fair next step or a safe pause.", 2],
+    ["SCI_BUILD_S2_W02_L2", "Science", "BUILD", 2, "Mirrors: where does the light go?", "Predict where light goes when it hits a mirror, then test it and draw the path.", 2],
+    ["ART_GROW_S2_W02_L2", "Art", "GROW", 2, "How will we hear or see the change?", "Build a short piece about overcoming a change using sound, movement or words and a deliberate pause.", 2],
+    ["HOSP_LAUNCH_S2_W02_L2", "Hospitality", "LAUNCH", 2, "Is this the right order to hand over?", "Rehearse a service from greeting to handover, checking each ticket against the tray and the staff decision.", 2],
+    ["DT_LAUNCH_S2_W02", "Design and technology", "LAUNCH", 1, "What should we use and in what order?", "Choose materials for a small organiser and plan a safe build sequence that preserves the user’s two requirements.", 2],
+    ["RE_GROW_S2_W02", "RE", "GROW", 1, "What happens at langar?", "Use the words gurdwara, langar, seva and equality to describe a Sikh practice using evidence.", 2],
+    ["HUM_BUILD_S2_W02", "Humanities", "BUILD", 1, "Fair, unfair or just different?", "Decide if something is fair, unfair or just different, and give a reason.", 2],
+    ["COMMUNITY_GROW_S2_W02", "Community project", "ALL", 1, "Ask for feedback, and use it", "Ask a partner a clear question about my work, decide what to do with the answer and show what changed.", 2],
+    ["CHALLENGE_ALL_S2_W02", "Challenge", "ALL", 1, "Look after clothes, kit and space", "Read a care label, wash a small item by hand in the right order and leave the space ready for the next person.", 2],
+    ["CAREERS_LAUNCH_S2_W02", "Careers", "LAUNCH", 1, "Does this payslip add up?", "Read a practice payslip, calculate gross and net pay, and use the figures to raise a clear query.", 2],
+    ["HUM_GROW_S2_W02", "Humanities", "GROW", 1, "What changes when a hazard hits?", "Describe how a natural hazard changes a place and explain how that change affects people.", 2],
+    ["VOC_BUILD_S2_W02", "Vocational", "BUILD", 1, "Do a simple work task", "Follow a work instruction to pack an order, check it and tell the supervisor it is done.", 2],
+    ["SCI_LAUNCH_S2_W02_L3", "Science", "LAUNCH", 3, "Can the reader trust this infographic?", "Create an infographic that compares disease rates fairly and corrects a misleading claim.", 2],
+    ["HOSP_LAUNCH_S2_W03_L1", "Hospitality", "LAUNCH", 1, "Café 1 at lunch", "Run a practice sale and check the income, cost and amount left.", 3],
+    ["SCI_GROW_S2_W03_L1", "Science", "GROW", 1, "What can two sources tell us about a brisk walk?", "Choose a question about the body and use two printed sources to answer it.", 3],
+    ["SCI_BUILD_S2_W03_L1", "Science", "BUILD", 1, "How a shadow is made", "Find out how a shadow is made when something blocks the light, and predict where it will fall.", 3],
+    ["SCI_LAUNCH_S2_W03_L1", "Science", "LAUNCH", 1, "How does a leaf make sugar?", "Use a word equation to describe photosynthesis and explain the jobs of light and chlorophyll.", 3],
+    ["ART_BUILD_S2_W03_L1", "Art", "BUILD", 1, "Put the scenes in order", "Work with a group to put the scenes of a short drama in an order that makes sense to someone watching.", 3],
+    ["ART_GROW_S2_W03_L1", "Art", "GROW", 1, "Beginning, turn, end", "Make a short performance that shows someone finding a way through a change.", 3],
+    ["ART_BUILD_S2_W03_L2", "Art", "BUILD", 2, "Props, sound and a shadow screen", "Choose a prop, a sound or a shadow that helps a watcher understand a scene, then test it from where they will sit.", 3],
+    ["HUM_LAUNCH_S2_W03", "Humanities", "LAUNCH", 1, "Same size, different harm", "Explain why earthquakes of equal magnitude can affect places differently and choose ways to reduce the harm.", 3],
+    ["CAREERS_BUILD_S2_W03", "Careers", "BUILD", 1, "Set a price and choose where to sell", "Work out what a product costs to make, set a fair price and choose a good place to sell it.", 3],
+    ["SCI_GROW_S2_W03_L2", "Science", "GROW", 2, "How can we show what we found?", "Present a finding about a brisk walk so someone else can follow the science and check both sources.", 3],
+    ["RE_BUILD_S2_W03", "RE", "BUILD", 1, "New starts in two faiths", "Find the idea of a new start in Eid and in baptism, and say one thing that is the same and one that is different.", 3],
+    ["ICT_LAUNCH_S2_W03", "ICT", "LAUNCH", 1, "Sort and chart earthquake records", "Sort complete spreadsheet rows and make a labelled depth chart that still matches the original events.", 3],
+    ["RSHE_BUILD_S2_W03", "RSHE", "BUILD", 1, "Saying no, and hearing no", "Say no in a clear way, notice when someone else is saying no, and know what to do if a no is not respected.", 3],
+    ["SCI_LAUNCH_S2_W03_L2", "Science", "LAUNCH", 2, "Does a nearer lamp change the bubble rate?", "Investigate how lamp distance affects the rate of bubbles from pondweed and explain what the counts can tell us about photosynthesis.", 3],
+    ["PSHE_GROW_S2_W03", "PSHE", "GROW", 1, "When someone keeps asking", "Spot peer pressure and help a fictional pupil make a clear choice and get support.", 3],
+    ["SCI_BUILD_S2_W03_L2", "Science", "BUILD", 2, "Clear, cloudy or solid: what lets light past?", "Test materials with a torch to find out which ones let light through, which let some through and which block it.", 3],
+    ["ART_GROW_S2_W03_L2", "Art", "GROW", 2, "Who does what, and when?", "Share the jobs in a short piece about change, rehearse it and improve a cue.", 3],
+    ["HOSP_LAUNCH_S2_W03_L2", "Hospitality", "LAUNCH", 2, "What went well at the café?", "Use takings, costs and feedback to explain what worked and improve how the café advertises its offer.", 3],
+    ["DT_LAUNCH_S2_W03", "Design and technology", "LAUNCH", 1, "Make it, adjust it, improve it", "Make a small organiser from a plan, change one part after a trial and test it again for the user.", 3],
+    ["RE_GROW_S2_W03", "RE", "GROW", 1, "Fair to people, fair to the planet", "Use values to judge how a choice affects people and the planet, then suggest a fair change.", 3],
+    ["HUM_BUILD_S2_W03", "Humanities", "BUILD", 1, "People who stood up for fairness", "Find out what was unfair, what someone did about it and what changed.", 3],
+    ["RSE_LAUNCH_S2_W03", "Relationships and health", "LAUNCH", 1, "Conflict, and staying safe in relationships", "Tell the difference between an ordinary disagreement and a pattern of control, and choose a response that keeps people safe.", 3],
+    ["COMMUNITY_GROW_S2_W03", "Community project", "ALL", 1, "Link our project to real jobs", "Name something I did in our project, say what skill it used and link it to a real job.", 3],
+    ["CHALLENGE_ALL_S2_W03", "Challenge", "ALL", 1, "Cook something and write it up", "Follow a recipe safely, then write it up so that somebody else could make it.", 3],
+    ["CAREERS_LAUNCH_S2_W03", "Careers", "LAUNCH", 1, "What am I agreeing to at work?", "Read an invented job offer, explain what the terms mean for each side and ask for clear written details.", 3],
+    ["HUM_GROW_S2_W03", "Humanities", "GROW", 1, "What is changing our climate?", "Investigate how people contribute to warming and how it can affect a place and the people there.", 3],
+    ["VOC_BUILD_S2_W03", "Vocational", "BUILD", 1, "Get ready for our class enterprise sale", "Set up the stall from a list, check that nothing is missing and practise serving one customer.", 3],
+    ["SCI_LAUNCH_S2_W03_L3", "Science", "LAUNCH", 3, "Why does the graph flatten out?", "Plot bubble rate against light intensity and use the shape to explain when light may limit photosynthesis.", 3],
+    ["HOSP_LAUNCH_S2_W04_L1", "Hospitality", "LAUNCH", 1, "Plan the charity café", "Use feedback from the first café to decide what to keep, change and drop, then prepare a sign for the charity café.", 4],
+    ["SCI_GROW_S2_W04_L1", "Science", "GROW", 1, "How do a mammal and a bird grow up?", "Describe the stages in a mammal’s life and a bird’s life and explain how adults help their young.", 4],
+    ["SCI_BUILD_S2_W04_L1", "Science", "BUILD", 1, "Make a shadow bigger or smaller", "Find out what makes a shadow bigger or smaller by moving one thing and measuring.", 4],
+    ["SCI_LAUNCH_S2_W04_L1", "Science", "LAUNCH", 1, "How does water reach a leaf?", "Trace water from soil to leaves and distinguish the jobs of root hair cells, xylem and phloem.", 4],
+    ["ART_BUILD_S2_W04_L1", "Art", "BUILD", 1, "Rehearse, stop, fix one thing", "Run our short drama, choose one thing to fix and run it again to see if it is better.", 4],
+    ["ART_GROW_S2_W04_L1", "Art", "GROW", 1, "Rehearse with a stop list", "Run a short piece, use a stop list to choose one change and run it again to check the effect.", 4],
+    ["ART_BUILD_S2_W04_L2", "Art", "BUILD", 2, "Feedback that helps", "Give feedback that helps someone improve their work, and choose one piece of feedback to use.", 4],
+    ["HUM_LAUNCH_S2_W04", "Humanities", "LAUNCH", 1, "Same storm, different risk", "Explain how a weather hazard, exposure and vulnerability combine to affect risk in two places.", 4],
+    ["CAREERS_BUILD_S2_W04", "Careers", "BUILD", 1, "Run our sale", "Take part in our sale by doing a job well, keeping the tally and sorting out a problem calmly.", 4],
+    ["SCI_GROW_S2_W04_L2", "Science", "GROW", 2, "Does every insect have a pupa?", "Describe how a frog and two insects change as they grow and show where a pupa belongs.", 4],
+    ["RE_BUILD_S2_W04", "RE", "BUILD", 1, "A quiet, reflective activity", "Take part in a quiet activity, notice what it is like and respect the way other people do it.", 4],
+    ["ICT_LAUNCH_S2_W04", "ICT", "LAUNCH", 1, "A feedback form and a tally", "Design a short anonymous café form and turn invented replies into a checked tally and chart the team can use.", 4],
+    ["RSHE_BUILD_S2_W04", "RSHE", "BUILD", 1, "My safe network: who I can tell", "Know who I can tell if something worries me, what I could say and what to do if the first person does not help.", 4],
+    ["SCI_LAUNCH_S2_W04_L2", "Science", "LAUNCH", 2, "What speeds up transpiration?", "Predict how light, temperature, air movement and humidity affect water loss from leaves and explain a fair comparison.", 4],
+    ["PSHE_GROW_S2_W04", "PSHE", "GROW", 1, "Whose space is it?", "Use a neighbourhood agreement to explain a right, a matching responsibility and a fair way to get on.", 4],
+    ["SCI_BUILD_S2_W04_L2", "Science", "BUILD", 2, "Record shadow sizes in a table and a chart", "Put shadow measurements in a table, turn them into a bar chart and say what the chart shows.", 4],
+    ["ART_GROW_S2_W04_L2", "Art", "GROW", 2, "What did our viewer notice?", "Use feedback from a friendly viewer to refine one moment in a short performance.", 4],
+    ["HOSP_LAUNCH_S2_W04_L2", "Hospitality", "LAUNCH", 2, "Can the charity café open on time?", "Make a timed preparation list with a person for each job, a price that covers the stated cost and a safe opening check.", 4],
+    ["DT_LAUNCH_S2_W04", "Design and technology", "LAUNCH", 1, "Will the organiser hold up?", "Test an organiser’s strength and finish fairly, then use the evidence to recommend one improvement.", 4],
+    ["RE_GROW_S2_W04", "RE", "GROW", 1, "What would you like to ask a visitor?", "Ask a respectful open question and respond thoughtfully to what a visitor says about their beliefs.", 4],
+    ["HUM_BUILD_S2_W04", "Humanities", "BUILD", 1, "Ways we care, and our plan to help", "Notice what someone needs, choose a caring action that we can really do and plan who does what.", 4],
+    ["COMMUNITY_GROW_S2_W04", "Community project", "ALL", 1, "Record what I did at work", "Fill in a work record that shows what I did, proves it and says what I would do next.", 4],
+    ["CHALLENGE_ALL_S2_W04", "Challenge", "ALL", 1, "Look after a place outdoors", "Look after a place outdoors safely, and show the difference that I made.", 4],
+    ["CAREERS_LAUNCH_S2_W04", "Careers", "LAUNCH", 1, "Sort out a problem at work and choose evidence", "Respond to a workplace problem and choose one piece of evidence that shows a right, a responsibility and what you did.", 4],
+    ["HUM_GROW_S2_W04", "Humanities", "GROW", 1, "Two communities beside a rising river", "Use a grid map and journey figures to compare how two communities respond to more frequent flooding.", 4],
+    ["VOC_BUILD_S2_W04", "Vocational", "BUILD", 1, "Asking and answering at work, and my evidence", "Ask and answer questions clearly at work, and choose evidence that shows a work skill.", 4],
+    ["SCI_LAUNCH_S2_W04_L3", "Science", "LAUNCH", 3, "What does a potometer measure?", "Explain how guard cells control a pore and use a potometer record to compare rates of water uptake.", 4],
+    ["HOSP_LAUNCH_S2_W05_L1", "Hospitality", "LAUNCH", 1, "Charity café at lunch", "Run a practice lunch shift and check the takings with an adult.", 5],
+    ["SCI_GROW_S2_W05_L1", "Science", "GROW", 1, "What changes on the way to adulthood?", "Compare how a mammal, a bird, an amphibian and an insect reach adulthood.", 5],
+    ["SCI_BUILD_S2_W05_L1", "Science", "BUILD", 1, "Our own fair test", "Plan a fair test about light, carry it out and say what I found.", 5],
+    ["SCI_LAUNCH_S2_W05_L1", "Science", "LAUNCH", 1, "What happens as the air gets damper?", "Use a new set of plant readings to explain a pattern and judge what the evidence supports.", 5],
+    ["ART_BUILD_S2_W05_L1", "Art", "BUILD", 1, "Show it: live, behind the screen or filmed", "Show our short drama in a way that suits our group, do my job on time and be a good audience.", 5],
+    ["ART_GROW_S2_W05_L1", "Art", "GROW", 1, "Our performance, our way", "Perform a short piece about finding another way when something changes.", 5],
+    ["ART_BUILD_S2_W05_L2", "Art", "BUILD", 2, "My drama page", "Make one page that shows what I did in our drama, which skill I used and what I would like to try next.", 5],
+    ["HUM_LAUNCH_S2_W05", "Humanities", "LAUNCH", 1, "What does our earthquake log show?", "Analyse two earthquake records in a spreadsheet and use them to write a short case report.", 5],
+    ["CAREERS_BUILD_S2_W05", "Careers", "BUILD", 1, "Count the takings and look back", "Work out what our sale made, check it against the tally and say what we would do next time.", 5],
+    ["SCI_GROW_S2_W05_L2", "Science", "GROW", 2, "What can I show about bodies and life cycles?", "Choose evidence that explains a body process and compares two life cycles.", 5],
+    ["RE_BUILD_S2_W05", "RE", "BUILD", 1, "The Easter story and my new start page", "Retell the Easter story in order, say why it gives many Christians hope and share a view of my own with respect.", 5],
+    ["ICT_LAUNCH_S2_W05", "ICT", "LAUNCH", 1, "Four slides for Thursday", "Build and check a short slide deck that helps a project audience understand progress and decide what to do next.", 5],
+    ["RSHE_BUILD_S2_W05", "RSHE", "BUILD", 1, "Keeping my body safe: show what I know", "Use what I know about private, saying no and safe people to decide what someone should do.", 5],
+    ["SCI_LAUNCH_S2_W05_L2", "Science", "LAUNCH", 2, "What can I explain about health and plants?", "Use what you know about health and plants to answer mixed questions and choose evidence.", 5],
+    ["PSHE_GROW_S2_W05", "PSHE", "GROW", 1, "Who can help, and what could they do?", "Help an invented pupil make a decision, ask for help and protect a shared right.", 5],
+    ["SCI_BUILD_S2_W05_L2", "Science", "BUILD", 2, "What I can show: fossils, soils and light", "Show what I know about fossils, soils and light, and choose the proof that shows it best.", 5],
+    ["ART_GROW_S2_W05_L2", "Art", "GROW", 2, "Which moment belongs in my arts log?", "Review a performance and choose evidence of how a skill developed.", 5],
+    ["HOSP_LAUNCH_S2_W05_L2", "Hospitality", "LAUNCH", 2, "What did the charity café raise?", "Use income, costs and feedback to explain the result of a café shift.", 5],
+    ["DT_LAUNCH_S2_W05", "Design and technology", "LAUNCH", 1, "Cost it, present it, record it", "Cost one product, present the evidence to a listener and review your progress in design and making.", 5],
+    ["RE_GROW_S2_W05", "RE", "GROW", 1, "What helps someone try again?", "Reflect on a value and explain how a belief can help someone respond to a setback.", 5],
+    ["HUM_BUILD_S2_W05", "Humanities", "BUILD", 1, "Do our caring action and look back", "Do my part in our caring action, find out if it helped and say what I have learned about being fair.", 5],
+    ["RSE_LAUNCH_S2_W05", "Relationships and health", "LAUNCH", 1, "First aid in an emergency, and what I know", "Decide how urgent a situation is, choose the right first action and say who should help.", 5],
+    ["COMMUNITY_GROW_S2_W05", "Community project", "ALL", 1, "Present our project", "Present our project to an audience in a clear order, with proof, and answer a question about it.", 5],
+    ["CHALLENGE_ALL_S2_W05", "Challenge", "ALL", 1, "Show my ten, start the next level", "Check my signed challenges, share one that I am proud of and choose what to do next.", 5]
+  ].map(([code, subject, pathway, sequence, title, outcome, wk]) => {
+    const week = 'Spring 2 · Week ' + wk;
+    return {code, subject, pathway, sequence, title, outcome, wk, week, halfTerm: 'Spring 2',
+      routes: springRoutes[subject], href: '/spring-2/?lesson=' + code,
+      keywords: [code, subject, week, 'Week ' + wk, 'Lesson ' + sequence, outcome]};
+  });
+
+  // The hub and the subject navigation both lead to the weekly list.
+  function addSpringTwo(group, slug, preferred) {
+    if (!group || group.querySelector('[data-spring-two],[data-view-term="Spring 2"],[data-term-open="unit|Spring 2"]')) return;
+    const pool = springTwo.filter(b => b.routes.includes(slug));
+    if (!pool.length) return;
+    const all = pool.some(b => b.pathway === 'ALL');
+    const pathway = preferred && (all || pool.some(b => b.pathway === preferred)) ? preferred :
+      hub.PATHWAYS.find(p => pool.some(b => b.pathway === p)) || 'ALL';
+    const link = make('a', 'Spring 2');
+    link.href = '/Lessons/subject.html?' + new URLSearchParams({subject: slug, pathway, term: 'Spring 2'});
+    link.dataset.springTwo = '';
+    link.setAttribute('aria-label', 'Spring 2 · ' + (group.closest('.scard')?.querySelector('h3')?.textContent || pool[0].subject));
+    if (preferred && pathway !== preferred) link.append(make('small', hub.pathwayLabel(pathway)));
+    const later = Array.from(group.children).find(a => a.dataset.termOpen?.startsWith('unit|Summer'));
+    group.insertBefore(link, later || null);
+  }
   function termLinks(slug, records, preferred) {
     const pool = boards.filter(b => b.routes.includes(slug));
     const links = [];
@@ -410,17 +556,23 @@
       if (b.subject !== view.spring && !(view.slug === 'x-community-weeks' && b.routes.includes(view.parent))) continue;
       keep({term: b.halfTerm, week: b.wk, pathway: b.pathway, title: b.title, path: b.href, board: b});
     }
+    for (const b of springTwo) {
+      if (b.routes.includes(view.slug)) {
+        keep({term: b.halfTerm, week: b.wk, pathway: b.pathway, title: b.title, path: b.href, board: b});
+      }
+    }
     return [...items.values()].sort((a, b) => a.week - b.week ||
       hub.PATHWAYS.indexOf(a.pathway) - hub.PATHWAYS.indexOf(b.pathway) ||
       (a.unit && b.unit ? 0 : a.path.localeCompare(b.path, 'en', {numeric: true})));
   }
 
-  const availableTerms = list => terms.filter(t => list.some(item => item.term === t));
+  const availableTerms = list => [...terms, 'Spring 2'].filter(t => list.some(item => item.term === t));
   const availablePaths = list => hub.PATHWAYS.filter(p => list.some(item => item.pathway === p));
   function viewTermLink(view, term) {
     const a = make('a', term);
     a.href = viewURL(view, term);
     a.dataset.viewTerm = term;
+    if (term === 'Spring 2') a.dataset.springTwo = '';
     a.setAttribute('aria-label', view.name + ' · ' + term);
     return a;
   }
@@ -564,7 +716,6 @@
       if (pathway && list.some(i => i.term === term && i.pathway === pathway)) a.href = viewURL(view, term, pathway);
       nav.append(a);
     }
-    addSpringTwo(nav, view.slug);
     const filters = make('nav', null, 'subject-paths');
     filters.setAttribute('aria-label', 'Pathway');
     if (paths.length > 1) {
@@ -577,6 +728,7 @@
       nav.after(filters);
     }
     const suites = byId('suites');
+    if (selected === 'Spring 2') suites.append(picker());
     const parent = hub.cardsFromRows(hub.state.rows).find(c => c.slug === view.parent);
     const back = make('a', 'Browse ' + (parent?.name || 'the collection') + ' →');
     back.href = '/Lessons/subject.html?' + new URLSearchParams({subject: view.parent});
@@ -603,7 +755,7 @@
     function renderView() {
       const query = search.value.trim().toLowerCase();
       const matches = active.filter(item => {
-        const hay = [view.name, selected, 'Week ' + item.week, item.title, item.unit, item.board?.outcome,
+        const hay = [view.name, selected, 'Week ' + item.week, item.title, item.unit, item.board?.code, item.board?.outcome,
           item.row && hub.haystackOf(item.row), hub.pathwayLabel(item.pathway)].join(' ').toLowerCase();
         return query.split(/\s+/).every(word => hay.includes(word));
       });
@@ -773,9 +925,16 @@
   function weekButton(weeks, selected) {
     const bar = document.getElementById('sci-weeks');
     if (!bar) return;
+    // A previous scheme has a sixth week. Keep the original filter key and resources.
+    const older = bar.querySelector('[data-week-filter="Spring 2 · Week 6"]');
+    if (older) older.textContent = 'Spring 2 · Week 6 · Earlier collection';
     for (const extra of bar.querySelectorAll('[data-board-week]')) {
       if (!weeks.includes(extra.dataset.weekFilter)) extra.remove();
     }
+    const order = label => {
+      const n = hub.HALF_TERMS.findIndex(t => label.startsWith(t));
+      return label ? (n < 0 ? 99 : n) * 100 + (Number(label.split(' ').pop()) || 0) : -1;
+    };
     for (const week of weeks) {
       if (Array.from(bar.children).some(b => b.dataset.weekFilter === week)) continue;
       if (!bar.children.length) {
@@ -790,14 +949,17 @@
       b.dataset.weekFilter = week;
       b.dataset.boardWeek = '';
       b.setAttribute('aria-pressed', String(selected === week));
-      const later = Array.from(bar.children).find(t => /^(Spring 2|Summer)/.test(t.dataset.weekFilter || '') ||
-        (/^Spring 1 · Week (\d+)$/.test(t.dataset.weekFilter || '') && +RegExp.$1 > +week.split(' ').pop()));
+      const later = Array.from(bar.children).find(t => order(t.dataset.weekFilter || '') > order(week));
       bar.insertBefore(b, later || null);
     }
     if (weeks.length) bar.hidden = false;
   }
 
-  const termId = 'unit|Spring 1';
+  function picker() {
+    const a = make('a', 'All Spring 2 boards →', 'btn');
+    a.href = '/spring-2/';
+    return a;
+  }
   const nav = document.getElementById('term-nav');
   // Show the existing term controls before the featured week and long
   // week picker. Keep a way back from filtered or cross-pathway views.
@@ -814,7 +976,7 @@
       });
       nav.insertBefore(link, later || null);
     }
-    addSpringTwo(nav, slug);
+    addSpringTwo(nav, slug, pathway);
   }
 
   // The catalogue redraws the whole list when opening an Autumn term.
@@ -918,14 +1080,19 @@
 
   function insertTerm(slug, matches, filtered) {
     if (!matches.length || !nav) return;
-    let term = rows.querySelector('[data-group="unit|Spring 1"]');
-    let shortcut = nav.querySelector('[data-term-open="unit|Spring 1"]');
+    const label = matches[0].halfTerm;
+    const termId = 'unit|' + label;
+    let term = rows.querySelector('[data-group="' + termId + '"]');
+    let shortcut = nav.querySelector('[data-term-open="' + termId + '"]');
     if (!term) {
-      term = group(termId, 'Spring 1', 'acc term-group');
-      shortcut = make('button', 'Spring 1');
+      term = group(termId, label, 'acc term-group');
+      shortcut = make('button', label);
       shortcut.type = 'button';
       shortcut.dataset.termOpen = termId;
-      const later = el => !['unit|Autumn 1','unit|Autumn 2'].includes(el.dataset.group || el.dataset.termOpen);
+      const later = el => {
+        const rank = hub.HALF_TERMS.indexOf((el.dataset.group || el.dataset.termOpen || '').slice(5));
+        return rank < 0 || rank > hub.HALF_TERMS.indexOf(label);
+      };
       nav.insertBefore(shortcut, Array.from(nav.children).find(later) || null);
       rows.querySelector(':scope > p.status')?.remove();
       rows.insertBefore(term, Array.from(rows.children).find(later) || null);
@@ -934,9 +1101,11 @@
     const catalogue = new Map(Array.from(body.querySelectorAll('.lrow[data-resource-path]'),
       el => [el.dataset.resourcePath, el]));
     const weeks = Array.from(new Set(matches.map(b => b.week)));
-    const first = weeks.includes(current) ? current : weeks[0];
     const when = hub.halfTermWindow(hub.state.spine, hub.today());
-    const open = filtered || when?.label === 'Spring 1' || rows.children.length === 1;
+    const weekNumber = when?.label === label ? Math.floor((Date.parse(hub.today()) - Date.parse(when.start)) / 604800000) + 1 : 1;
+    const preferred = label === 'Spring 1' ? current : label + ' · Week ' + Math.max(1, Math.min(weekNumber, 5));
+    const first = weeks.includes(preferred) ? preferred : weeks[0];
+    const open = filtered || when?.label === label || rows.children.length === 1;
     const nativeOpen = term.firstElementChild.getAttribute('aria-expanded') === 'true';
     let added = 0;
     for (const week of weeks) {
@@ -946,9 +1115,9 @@
       if (!part) {
         part = group(id, week, 'week-group teaching-week');
         const after = Array.from(body.children).find(el => {
-          const label = el.dataset.group || '';
-          return !label.startsWith('week|' + termId + '|Spring 1 · Week ') ||
-            Number(label.split(' ').pop()) > items[0].wk;
+          const key = el.dataset.group || '';
+          return !key.startsWith('week|' + termId + '|' + label + ' · Week ') ||
+            Number(key.split(' ').pop()) > items[0].wk;
         });
         body.insertBefore(part, after || null);
       }
@@ -977,20 +1146,23 @@
       content.prepend(list);
       wire(part, items.length, week === first);
     }
+    if (label === 'Spring 2') body.append(picker());
     wire(term, matches.length, open || nativeOpen, shortcut);
     const summary = document.getElementById('summary');
     const status = document.getElementById('status');
     if (added && summary) {
-      const label = added === 1 ? '1 Spring 1 board' : added + ' Spring 1 boards';
-      if (!rows.querySelector('.lrow:not([data-resource-path^="/spring-1/"])')) {
-        summary.textContent = label;
-        if (status?.firstChild?.nodeType === 3) status.firstChild.nodeValue = 'Showing ' + label + '. ';
-        const rescue = document.getElementById('search-rescue');
-        if (rescue) rescue.hidden = true;
+      const message = added + ' ' + label + (added === 1 ? ' board' : ' boards');
+      const other = Array.from(rows.querySelectorAll('.lrow')).some(el => !el.querySelector('a.go[data-board]') ||
+        el.closest('.term-group') !== term);
+      if (!other) {
+        summary.textContent = message;
+        if (status?.firstChild?.nodeType === 3) status.firstChild.nodeValue = 'Showing ' + message + '. ';
       } else {
-        summary.append(' · Plus ' + label);
-        if (status?.firstChild?.nodeType === 3) status.firstChild.nodeValue += 'Plus ' + label + '. ';
+        summary.append(' · Plus ' + message);
+        if (status?.firstChild?.nodeType === 3) status.firstChild.nodeValue += 'Plus ' + message + '. ';
       }
+      const rescue = document.getElementById('search-rescue');
+      if (rescue) rescue.hidden = true;
     }
     return shortcut;
   }
@@ -1004,17 +1176,28 @@
     const p = new URLSearchParams(location.search);
     const slug = hub.slugForQuery(p.get('subject') || '');
     const view = location.search + '|' + pathway;
-    if (view !== lastView) { expanded.clear(); lastView = view; }
+    if (view !== lastView) {
+      const keepSpring = lastView && !lastView.endsWith('|' + pathway) && expanded.get('unit|Spring 2');
+      expanded.clear();
+      if (keepSpring) expanded.set('unit|Spring 2', true);
+      lastView = view;
+    }
     const subject = boards.filter(b => b.routes.includes(slug));
-    if (!subject.length) return;
+    const next = springTwo.filter(b => b.routes.includes(slug) &&
+      (b.pathway === pathway || b.pathway === 'ALL'));
     // The catalogue's All tab holds unassigned resources. Community's
     // Autumn 2 sequence lives there, so keep its TRACK follow-on visible.
     const community = slug === 'x-community-projects' && pathway === 'ALL';
     const pool = subject.filter(b => b.pathway === pathway || b.pathway === 'ALL' ||
       (community && b.pathway === 'GROW'));
     const selected = p.get('week');
-    weekButton(Array.from(new Set(pool.map(b => b.week))), selected);
+    weekButton(Array.from(new Set([...pool, ...next].map(b => b.week))), selected);
     if (p.get('format') && p.get('format') !== 'html') return;
+    if (!p.get('unit') && !p.get('strand')) {
+      const eligible = next.filter(b => !selected || b.week === selected);
+      insertTerm(slug, hub.searchFilter(eligible, p.get('q') || ''), !!(selected || p.get('q')));
+    }
+    if (!subject.length) return;
     if (!pool.length && !['week','unit','strand','q'].some(k => p.get(k))) {
       const options = make('div', null, 'spring-subject-links');
       for (const pw of hub.PATHWAYS) {
@@ -1085,7 +1268,7 @@
       render();
       const slug = hub.slugForQuery(p.get('subject') || '');
       restoreTermLinks(slug, active.dataset.pathway);
-      if (terms.includes(landing)) {
+      if (terms.includes(landing) || landing === 'Spring 2') {
         const target = nav?.querySelector('[data-term-open="unit|' + landing + '"]');
         landing = null;
         if (target) queueMicrotask(() => target.click());

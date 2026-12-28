@@ -92,6 +92,35 @@ exports.verify = async ({page, origin}) => {
     const link = sixth.locator('a.go[data-board="'+last+'"]');
     assert(await link.isVisible() && await link.getAttribute('href') === '/spring-1/'+last+'/index.html', last);
   }
+  // Spring 2 must appear inside each subject's own term list. A shortcut to
+  // the whole collection cannot substitute for the individual week cards.
+  for (const [slug, counts, subjects] of [
+    ['science', [2, 2, 2, 2, 2], ['SCI']],
+    ['humanities-re', [2, 2, 2, 2, 2], ['HUM', 'RE']]
+  ]) {
+    await page.goto(origin + '/Lessons/subject.html?subject=' + slug + '&pathway=BUILD');
+    const term = page.locator('#rows > [data-group="unit|Spring 2"]');
+    const weeks = term.locator('.teaching-week');
+    await weeks.first().waitFor({state:'attached'});
+    const toggle = term.locator(':scope > button');
+    if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click();
+    assert.equal(await weeks.count(), counts.length, slug);
+    for (const [i, count] of counts.entries()) {
+      const row = weeks.nth(i);
+      const button = row.locator(':scope > button');
+      assert((await button.textContent()).includes('Spring 2 · Week ' + (i+1)), slug);
+      if (await button.getAttribute('aria-expanded') !== 'true') await button.click();
+      const links = row.locator('a.go[data-board]:visible');
+      assert.equal(await links.count(), count, slug);
+      const codes = await links.evaluateAll(nodes => nodes.map(a => [a.dataset.board, a.getAttribute('href')]));
+      for (const [code, href] of codes) {
+        assert(code.includes('_BUILD_S2_W0' + (i+1)), code);
+        assert.equal(href, '/spring-2/?lesson=' + code);
+      }
+      for (const prefix of subjects) assert(codes.some(([code]) => code.startsWith(prefix + '_')), prefix);
+    }
+    if (slug === 'science') assert(await term.locator('.retained-collection a.go').count() > 0);
+  }
   // Individual subject views share the catalogue's lesson URLs. Follow
   // the actual hub links, including the weeks filed under another card.
   await page.goto(origin+'/Lessons/');
