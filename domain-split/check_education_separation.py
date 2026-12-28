@@ -687,12 +687,25 @@ SCIENCE_SET = {**COMPANION_PAIR, **COMPANION_PAGES, **SCIENCE_UPDATES}
 CHALLENGE_LINK_PAGE_SHA = '2e340fc91f39412dfed07c227266511e323e42e3c927ac146ba514c6388bb4e4'
 SPRING2_LINK_PAGE_SHA = '9cccfb68e41fd3b648748a08aa22e8fce9f375c507bd9c7fed0c7eb9a06547ed'
 SCIENCE_PAGE_SHAS = (SPRING2_LINK_PAGE_SHA, CHALLENGE_LINK_PAGE_SHA)
+# Catch-up links, Spring 2 printing and the paired opt-in Quick Capture cache.
+# Require all thirteen pages and worker together. Reject either half alone.
+CATCHUP_SET = {
+    **SCIENCE_SET,
+    # Frozen 28 Dec 2026. Pin the published catch-up pair and its matching offline worker.
+    CLASS_ROOT + 'My_tools.html': 'e62ccac324d056f4163b3a78bcef9946fc6e5441f534b3426dc02bebcaa28934',
+    CLASS_ROOT + 'Quick_capture.html': '703368f68331adce987b831627e40fe0277b67171d8dc6c4d215ecfb1b26be79',
+    CLASS_ROOT + 'my_tools_sw.js': 'cc418f2a483e5b80048c9f3e3dfa46ba28d2af0340f7be6b3bd038b642beeaba',
+}
+CATCHUP_KEYS = tuple(k for k in CATCHUP_SET if CATCHUP_SET[k] != SCIENCE_SET[k])
+
 def science_page_for(page_digest):
     route = CLASS_ROOT + 'My_tools.html'
     return {route: page_digest if page_digest in SCIENCE_PAGE_SHAS else SCIENCE_UPDATES[route]}
 
 
 def companion_mismatches(found):
+    if any(found.get(k) == CATCHUP_SET[k] for k in CATCHUP_KEYS):
+        return [k for k, v in CATCHUP_SET.items() if found.get(k) != v]
     page = science_page_for(found.get(CLASS_ROOT + 'My_tools.html'))
     if any(found.get(route) == value for route, value in {**SCIENCE_UPDATES, **page}.items()):
         return [route for route, value in {**SCIENCE_SET, **page}.items() if found.get(route) != value]
@@ -708,7 +721,7 @@ def offline_cache_unreviewed(route,data,worker=None,page=None):
     """True when these bytes at this route register a service worker or open a cache outside the reviewed exception."""
     if worker is None and page is None and route in COMPANION_PAIR:
         digest = sha256(data).hexdigest()
-        if digest in (companion_pair_for(digest)[route], {**SCIENCE_SET, **science_page_for(digest)}[route]):
+        if digest in (CATCHUP_SET[route], companion_pair_for(digest)[route], {**SCIENCE_SET, **science_page_for(digest)}[route]):
             return False
     worker=REVIEWED_OFFLINE_WORKER if worker is None else worker; page=REVIEWED_OFFLINE_PAGE if page is None else page
     text=data.decode('utf-8',errors='replace')
@@ -915,6 +928,16 @@ def self_test():
               and not companion_mismatches(complete) and not companion_mismatches(REVIEWED_OFFLINE_WORKER))
     passed = (passed and len(SCIENCE_SET) == 13 and len(set(SCIENCE_SET.values())) == 13
               and not companion_mismatches(SCIENCE_SET))
+    passed = (passed and len(CATCHUP_KEYS) == 3 and len(CATCHUP_SET) == len(set(CATCHUP_SET.values())) == 13
+              and not companion_mismatches(CATCHUP_SET))
+    for route in CATCHUP_SET:
+        missing = CATCHUP_SET.copy()
+        del missing[route]
+        passed = (passed and companion_mismatches(missing) == [route]
+                  and companion_mismatches({**CATCHUP_SET, route: '0' * 64}) == [route])
+    for route in CATCHUP_KEYS:
+        passed = (passed and companion_mismatches({**CATCHUP_SET, route: SCIENCE_SET[route]}) == [route]
+                  and bool(companion_mismatches({**SCIENCE_SET, route: CATCHUP_SET[route]})))
     for route in SCIENCE_SET:
         missing = SCIENCE_SET.copy()
         del missing[route]
