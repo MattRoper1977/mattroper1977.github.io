@@ -29,7 +29,7 @@ Usage:
 HC3 §3.4: report game-touching commits behind each Play pin and the oldest
 unreleased game change. Pin staleness itself never fails this workflow.
 """
-import json, os, sys, urllib.request, datetime
+import json, os, sys, urllib.request, urllib.error, datetime
 
 REPOS = ['mattroper1977.github.io', 'Lessons', 'Games', 'Matt-s-Apps-', 'Games-']
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -43,6 +43,51 @@ def api(path):
         req.add_header('Authorization', 'Bearer ' + tok)
     with urllib.request.urlopen(req) as r:
         return json.load(r)
+
+def workflows(repo, read=api):
+    """Read every page, including workflows listed after retired entries."""
+    result = []
+    seen = set()
+    while True:
+        page = len(result) // 100 + 1
+        data = read(f'/repos/MattRoper1977/{repo}/actions/workflows?per_page=100&page={page}')
+        batch = data['workflows']
+        for item in batch:
+            if item['id'] in seen:
+                raise ValueError('Duplicate workflow across pages')
+            seen.add(item['id'])
+        result.extend(batch)
+        if len(result) == data['total_count']:
+            return result
+        if len(batch) != 100 or len(result) > data['total_count']:
+            raise ValueError('Incomplete workflow registry')
+
+
+def workflow_files(repo, read=api):
+    """A missing directory is evidence only if the full main tree confirms it."""
+    root = f'/repos/MattRoper1977/{repo}'
+    try:
+        listing = read(root + '/contents/.github/workflows?ref=main')
+    except urllib.error.HTTPError as error:
+        if error.code != 404:
+            raise
+        tree = read(root + '/git/trees/main?recursive=1')
+        if not isinstance(tree, dict):
+            raise ValueError('Unreadable main tree')
+        entries = tree.get('tree')
+        if (tree.get('truncated') is not False or not tree.get('sha')
+                or not isinstance(entries, list) or not entries
+                or not all(isinstance(e.get('path'), str) and e['path'] for e in entries)):
+            raise ValueError('Incomplete main tree cannot prove absence of workflows')
+        if any(e['path'] == '.github/workflows' or e['path'].startswith('.github/workflows/')
+               for e in entries):
+            raise ValueError('Workflow directory exists but could not be listed')
+        print(f"  {repo}: complete main tree {tree['sha']} confirms no workflow directory")
+        return set()
+    if not isinstance(listing, list) or not listing or len(listing) >= 1000:
+        raise ValueError('Incomplete workflow directory listing')
+    return {e['name'] for e in listing if e['type'] == 'file'}
+
 
 def age(ts, now):
     if not ts:
@@ -86,6 +131,20 @@ def classify(rows, declared, stale_days):
              and r['ok_age'] is not None and r['ok_age'] > stale_days]
     return red, stale, retired_red
 
+REQUEST_ONLY = 'REQUEST ONLY'
+
+def request_only(runs, total, now):
+    """For a check with no run on main: what its runs elsewhere say, or None
+    when it has no completed run anywhere (the real NEVER RUN). Pure, so the
+    self-test proves it on planted runs."""
+    done = [r for r in runs if r.get('conclusion')]
+    if not done:
+        return None
+    ok = next((r for r in done if r['conclusion'] == 'success'), None)
+    return {'runs': total or len(runs), 'latest': done[0]['conclusion'],
+            'latest_age': age(done[0].get('created_at'), now),
+            'ok_age': age((ok or {}).get('created_at'), now)}
+
 def unjudged(rows, stale_days):
     """Everything measured and printed but not folded into the verdict: this
     report's own row, and every check with no completed run at all. Named,
@@ -94,8 +153,13 @@ def unjudged(rows, stale_days):
     me = [r for r in rows if r['file'] == SELF]
     never = [r for r in rows if r['file'] != SELF and r['conclusion'] == 'NEVER RUN']
     never_green = [r for r in rows if r['file'] != SELF and r['ok_age'] is None
-                   and r['conclusion'] not in ('NEVER RUN', 'failure')]
+                   and r['conclusion'] not in ('NEVER RUN', 'failure', REQUEST_ONLY)]
     return me, never, never_green
+
+def on_requests(rows):
+    """Checks that run on requests and never on main. Printed with their latest
+    request result; outside the verdict, like every other request run."""
+    return [r for r in rows if r['file'] != SELF and r['conclusion'] == REQUEST_ONLY]
 
 from estate_pin_report import rows as measure_pins, stale as classify_pins
 
@@ -129,6 +193,11 @@ def self_test():
         # It is STALE by age - it has never succeeded - which is the correct
         # verdict and the loudest signal T1.2 asks for.
         dict(repo='X', file='never-run.yml',    conclusion='NEVER RUN', red_age=None, ok_age=None, retired=False),
+        # A check that runs on requests only. It has no run on main, by design,
+        # and hundreds elsewhere. It is not NEVER RUN, and its request runs do
+        # not decide the verdict, whatever the latest one says.
+        dict(repo='X', file='requests-only.yml', conclusion=REQUEST_ONLY, red_age=None, ok_age=None, retired=False,
+             request=dict(runs=241, latest='failure', latest_age=3.0, ok_age=9.0)),
         # THE TWO ROWS THE FIRST REAL RUN GOT WRONG.
         # A brand-new check has never succeeded because it is new. STALE is an
         # age comparison and an age comparison needs an age; a check that has
@@ -168,6 +237,18 @@ def self_test():
           [r['file'] for r in nev] == ['never-run.yml'],
           'but both ARE printed — excluded from the verdict is not hidden from the reader',
           f"own={[r['file'] for r in me]} never-run={[r['file'] for r in nev]}")
+    check('requests-only.yml' not in [r['file'] for r in red + stale + nev + ng] and
+          [r['file'] for r in on_requests(rows)] == ['requests-only.yml'],
+          'a check that runs on requests only is not NEVER RUN, not red and not stale — it is named in its own list',
+          f"on-requests={[r['file'] for r in on_requests(rows)]}")
+    now = datetime.datetime(2026, 12, 25)
+    seen = request_only([dict(conclusion=None, created_at='2026-12-25T00:00:00Z'),
+                         dict(conclusion='failure', created_at='2026-12-22T00:00:00Z'),
+                         dict(conclusion='success', created_at='2026-12-16T00:00:00Z')], 241, now)
+    check(seen == dict(runs=241, latest='failure', latest_age=3.0, ok_age=9.0),
+          'request runs are read from the latest COMPLETED run, with the age of the last success', str(seen))
+    check(request_only([], 0, now) is None and request_only([dict(conclusion=None, created_at='2026-12-25T00:00:00Z')], 1, now) is None,
+          'and a check with no completed run anywhere is still the real NEVER RUN')
     clean, _, _ = classify([rows[0]], {}, 30)
     check(clean == [], 'and with only healthy rows the verdict is CLEAR')
     pins = [
@@ -181,6 +262,30 @@ def self_test():
           ', '.join(r['source'] for r in stale_pins) or '(none)')
     check(classify_pins(pins[:2], 2) == [], 'and with no such pin the pin verdict is CLEAR')
     check(not gate_failure([], [], [], None), 'stale pins alone cannot fail the workflow')
+    def read_tree(tree, status=404):
+        def read(path):
+            if path.endswith('/git/trees/main?recursive=1'):
+                return tree
+            raise urllib.error.HTTPError(path, status, 'fixture', {}, None)
+        return read
+
+    complete = dict(sha='a' * 40, truncated=False, tree=[{'path': 'README.md'}])
+    check(workflow_files('X', read_tree(complete)) == set(), 'verified tree without workflows')
+    check(workflow_files('X', lambda path: [{'name': 'live.yml', 'type': 'file'}]) == {'live.yml'},
+          'a live workflow remains in the census')
+    for tag, reader in [
+        ('access denied', read_tree(complete, 403)),
+        ('tree also unreadable', read_tree(None)),
+        ('truncated tree', read_tree(dict(complete, truncated=True))),
+        ('empty response', read_tree(dict(complete, tree=[]))),
+        ('contradictory tree', read_tree(dict(complete, tree=[{'path': '.github/workflows/live.yml'}]))),
+    ]:
+        try:
+            workflow_files('X', reader)
+        except (ValueError, urllib.error.HTTPError):
+            check(gate_failure([], [], [('X', tag)], None), tag + ' invalidates measurement')
+        else:
+            check(False, tag + ' was accepted')
     check(gate_failure([rows[1]], [], [], None), 'a genuine workflow failure still fails')
     print(f'\n  self-test {"passed" if ok else "FAILED"}')
     return 0 if ok else 1
@@ -227,7 +332,7 @@ def main():
     unreadable = []
     for repo in REPOS:
         try:
-            wfs = api(f'/repos/MattRoper1977/{repo}/actions/workflows?per_page=100')['workflows']
+            wfs = workflows(repo)
         except Exception as e:
             unreadable.append((repo, str(e)))
             continue
@@ -238,12 +343,12 @@ def main():
         # months ago. Without this the first run of this tool said "60 red",
         # 59 of which could never run again.
         try:
-            listing = api(f'/repos/MattRoper1977/{repo}/contents/.github/workflows')
-            live_files = {e['name'] for e in listing if e['type'] == 'file'}
-        except Exception:
-            live_files = None          # cannot tell - report everything rather than hide
+            live_files = workflow_files(repo)
+        except Exception as error:
+            unreadable.append((repo + '/.github/workflows', str(error)))
+            continue
         for w in wfs:
-            if live_files is not None and os.path.basename(w['path']) not in live_files:
+            if os.path.basename(w['path']) not in live_files:
                 orphans += 1
                 continue
             try:
@@ -251,8 +356,9 @@ def main():
                 # estate. HC5 D4: the 2026-09-07 re-run counted a PR-branch red
                 # (maker-splash-canon-verify on #216) as an estate red.
                 runs = api(f"/repos/MattRoper1977/{repo}/actions/workflows/{w['id']}/runs?per_page=20&branch=main")['workflow_runs']
-            except Exception:
-                runs = []
+            except Exception as error:
+                unreadable.append((repo + '/' + w['path'], str(error)))
+                continue
             # A registry entry whose workflow has been deleted keeps reporting
             # `active` for ever. It cannot run, so it is not a check.
             if not runs and w['state'] != 'active':
@@ -269,8 +375,25 @@ def main():
             last = done[0] if done else None
             ok = next((r for r in done if r['conclusion'] == 'success'), None)
             running = bool(runs) and not done
+            # NO RUN ON MAIN IS NOT THE SAME AS NEVER RUN. A check that triggers
+            # on pull requests only has no main run by design, and the first
+            # reports named 26 such checks NEVER RUN beside the one that truly
+            # was, with thousands of request runs between them. That buried the
+            # loudest signal under 26 false ones. So a check with nothing on
+            # main is asked once more without the branch filter. Its request
+            # runs still do not decide the verdict (HC5 D4 stands: a request
+            # run belongs to its branch), but they are counted and named.
+            request = None
+            if not runs:
+                try:
+                    anywhere = api(f"/repos/MattRoper1977/{repo}/actions/workflows/{w['id']}/runs?per_page=20")
+                except Exception as error:
+                    unreadable.append((repo + '/' + w['path'], str(error)))
+                    continue
+                request = request_only(anywhere.get('workflow_runs', []), anywhere.get('total_count', 0), now)
             row = {'repo': repo, 'file': os.path.basename(w['path']), 'name': w['name'],
-                   'conclusion': (last or {}).get('conclusion') or ('IN PROGRESS' if running else 'NEVER RUN'),
+                   'conclusion': (last or {}).get('conclusion') or ('IN PROGRESS' if running else REQUEST_ONLY if request else 'NEVER RUN'),
+                   'request': request,
                    'red_age': age((last or {}).get('created_at'), now) if last and last.get('conclusion') == 'failure' else None,
                    'ok_age': age((ok or {}).get('created_at'), now),
                    'retired': (repo, os.path.basename(w['path'])) in declared}
@@ -283,12 +406,16 @@ def main():
     exist = len(rows)
     never = [r for r in rows if r['conclusion'] == 'NEVER RUN']
     running = [r for r in rows if r['conclusion'] == 'IN PROGRESS']
-    ran = exist - len(never)
+    requests = on_requests(rows)
+    ran = exist - len(never) - len(requests)
     green = sum(1 for r in rows if r['conclusion'] == 'success')
     print('ESTATE CHECK HEALTH')
-    print(f'  repos      {len(REPOS) - len(unreadable)} read of {len(REPOS)}')
-    print(f'  checks     {exist} live · {ran} have ever completed a run · {green} green'
+    failed_repos = {name.split('/')[0] for name, _ in unreadable}
+    print(f'  repos      {len(REPOS) - len(failed_repos)} read of {len(REPOS)}')
+    print(f'  checks     {exist} live · {ran} have ever completed a run on main · {green} green'
           + (f' · {len(running)} in flight right now' if running else ''))
+    if requests:
+        print(f'  on requests only  {len(requests)} — no run on main by design; named below with the latest request result')
     if never:
         # T1.2: a workflow with no completed run is the loudest possible signal
         # and the easiest to overlook, so it is named rather than counted.
@@ -321,6 +448,12 @@ def main():
         print(f'\n  NEVER RUN — {len(never)}, named because a check that has never run has never judged anything:')
         for r in never:
             print(f"    {r['repo']}/{r['file']}")
+    if requests:
+        print(f'\n  ON REQUESTS ONLY — {len(requests)}, run on pull requests and never on main, so they do not decide the verdict:')
+        for r in sorted(requests, key=lambda x: (x['request']['latest'] == 'success', x['repo'], x['file'])):
+            q = r['request']
+            print(f"    {r['repo']}/{r['file']}   {q['runs']} runs   latest {q['latest']} {q['latest_age']} days ago   last success "
+                  f"{'never' if q['ok_age'] is None else str(q['ok_age']) + ' days ago'}")
     if never_green:
         print(f'\n  HAS RUN, NEVER GREEN — {len(never_green)}:')
         for r in never_green:
@@ -333,7 +466,7 @@ def main():
         print('    A monitor that fails on its own red has no path back to green: the failed run')
         print('    becomes the evidence for the next failure. Every OTHER check decides the verdict.')
     if unreadable:
-        print(f'\n  MEASUREMENT INVALID — {len(unreadable)} of {len(REPOS)} repos could not be read:')
+        print(f'\n  MEASUREMENT INVALID — {len(failed_repos)} of {len(REPOS)} repos could not be read:')
         for repo, err in unreadable:
             print(f'    {repo}: {err}')
         print('    A repo this run could not read is not a repo with nothing wrong. In Actions,')
@@ -364,7 +497,7 @@ def main():
                        'pinMeasurementError': pin_error,
                        'gateFailed': gate_failure(red, stale, unreadable, pin_error)}, handle, indent=2)
     if gate and unreadable:
-        print(f'\nESTATE CHECK HEALTH: MEASUREMENT INVALID — {len(unreadable)} repo(s) unread')
+        print(f'\nESTATE CHECK HEALTH: MEASUREMENT INVALID — {len(failed_repos)} repo(s) unread')
         return 1
     if gate and pin_error:
         print('\nESTATE CHECK HEALTH: MEASUREMENT INVALID — the Play pins could not be read')

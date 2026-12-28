@@ -17,7 +17,7 @@
  * the SAME gate is re-run against it.
  *
  *   node tools/verify_olympics.mjs
- *   BASE=http://127.0.0.1:4173/olympics/index.html node tools/verify_olympics.mjs
+ *   BASE=http://127.0.0.1:4173/worldstage/index.html node tools/verify_olympics.mjs
  */
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
@@ -28,8 +28,8 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const FILE = join(HERE, '..', 'olympics', 'index.html');
-const BASE = process.env.BASE || 'http://127.0.0.1:4173/olympics/index.html';
+const FILE = join(HERE, '..', 'worldstage', 'index.html');
+const BASE = process.env.BASE || 'http://127.0.0.1:4173/worldstage/index.html';
 
 /* Both viewports. The phone size is the one the safe-area insets and the touch
    bar exist for, so a desktop-only pass would miss exactly the layout this
@@ -375,14 +375,15 @@ async function playDay(page, { resolve = true } = {}) {
       const app = window.MBMGlobalGames.app;
       const event = app.activeEvent;
       const dt = window.__olympics.fixedDt;
+      const targetElapsed = Math.max(0.1, (event ? event.elapsed : 0) + 0.05);
       let ticks = 0;
-      while (event && event.elapsed <= 0.1 && ticks < 120) { event.tick(dt); ticks++; }
+      while (event && event.elapsed <= targetElapsed && ticks < 120) { event.tick(dt); ticks++; }
       window.__mbmOlympicsRestartBefore = event;
-      return { elapsed: event ? event.elapsed : null, ticks, dt, sameEvent: event === app.activeEvent };
+      return { elapsed: event ? event.elapsed : null, ticks, dt, sameEvent: event === app.activeEvent, targetElapsed };
     });
     t('O4 [control] restart setup uses the shipped fixed-step authority',
       beforeRestart.sameEvent && beforeRestart.dt === 1 / 120 && beforeRestart.ticks > 0 &&
-        beforeRestart.ticks < 120 && beforeRestart.elapsed > 0.1,
+        beforeRestart.ticks < 120 && beforeRestart.elapsed > beforeRestart.targetElapsed - 1e-9,
       JSON.stringify(beforeRestart));
     await click(page, '#pauseBtn');
     await click(page, '#restartBtn');

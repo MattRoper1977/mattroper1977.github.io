@@ -1,6 +1,6 @@
 # Shared usage backend
 
-The schema, resource registry, expiry job and three statistics functions are installed, with collection disabled. Hosted acceptance must finish before activation. The owner's separate setup package records installation history and acceptance evidence; inspect that history before applying migrations again. The checked-in function settings match the deployed anonymous ingest/public endpoints and authenticated owner endpoint.
+The schema, resource registry, expiry job and three statistics functions are installed. The owner enabled education collection in the database on 26 December 2026; Play stays disabled. The website has its own switch, domain-split/usage-settings.json. The owner's separate setup package records installation history and acceptance evidence; inspect that history before applying migrations again. The checked-in function settings match the deployed anonymous ingest/public endpoints and authenticated owner endpoint.
 
 ## Contract
 
@@ -43,6 +43,18 @@ Event nonces expire logically after ten minutes. The owner-scheduled expiry job 
 7. Perform genuine provider checks with disposable explicitly marked QA resources in an isolated test source/database, or document any real owner-triggered test event as actual recorded activity. Never quietly insert synthetic activity into production history. Verify anonymous/direct write denial, ordinary-user owner denial, correct owner read, replay, caps, no request payload leakage and public empty state.
 8. Review notices, explicit frontend privacy control, current provider log disclosures and client disabled states. Keep geography off. Run activate_after_acceptance.sql only after the gates pass; then the owning frontend integrator can enable its public usage configuration. No event is created by activation.
 9. Keep an aggregate-only export/recovery procedure for real all-time totals. Free Supabase does not promise the same backup availability as paid plans. Disabling collection simply sets sources.enabled=false and frontend enabled=false; preserve historical counts and keep the expiry job running.
+
+## Relay on the website's own address
+
+relay/relay.js is a Cloudflare Worker for the route madebymatt.uk/usage/*. The counter in the browser calls only that address. The relay checks each event, holds the page ID, event type and retry code in a small table, and a timer sends them on. It never contacts the provider while answering a visitor: Cloudflare keeps the visitor's JA3/JA4 connection signature on requests made at that point (measured in the provider's log on 26 December 2026), and a timer run has no visitor. Totals are fetched by the same timer and served from the table. While collection is off, events are refused and anything waiting is dropped.
+
+The Worker needs a D1 database bound as DB and a Cron Trigger of */5 * * * *; it makes its own tables on the first timer run. Keep its logs switched off and its workers.dev address disabled. One run sends at most 40 events, inside the free plan's 50 outgoing requests.
+
+Order: deploy the Worker; with collection still off, let the timer run and read its entry in the provider's connection log for address, browser and signature; publish the counter that uses it; wait at least 20 minutes so older copies leave browser caches; only then add usage-settings.json.
+
+To stop counting, set enabled to false in usage-settings.json and publish, or disable education in usage_private.sources. The database route is the quicker one: the relay notices on its next timer run, refuses new events and drops whatever is waiting.
+
+Play is not behind Cloudflare, has no relay, and is never enabled by the settings file.
 
 ## Verification
 

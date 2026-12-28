@@ -10,6 +10,36 @@ from estate_pin_report import publication_inputs, rows, stale
 
 NOW = datetime.datetime(2026, 9, 7, tzinfo=datetime.timezone.utc)
 inputs = publication_inputs()
+from estate_check_health import workflows
+from estate_pin_report import ROOT
+site_inputs = inputs['mattroper1977.github.io']
+assert 'domain-split/play/site.webmanifest' in site_inputs['files']
+assert 'images/' in site_inputs['directories'] and 'Games/assets/' in inputs['Lessons']['directories']
+moves = json.loads((ROOT / 'domain-split/play/route-renames.json').read_text())['renames']
+for move in moves:
+    files = inputs['Lessons' if move['repository'] == 'Lessons' else 'mattroper1977.github.io']['files']
+    assert {move['new'], move['old']} <= files
+builder = (ROOT / 'domain-split/build_publications.py').read_text()
+try:
+    publication_inputs(builder_text=builder.replace('root_assets.items()', 'other_assets.items()'))
+except ValueError:
+    pass
+else:
+    raise AssertionError('Unrecognised Play copier went unreported')
+
+def registry_page(path):
+    page = int(path.rsplit('=', 1)[1])
+    return {'total_count': 103, 'workflows': [{'id': i} for i in range(100*(page-1), min(100*page, 103))]}
+assert workflows('sample', registry_page)[-1]['id'] == 102
+for bad in ([], [{'id': 1}]):
+    try:
+        workflows('sample', lambda path: registry_page(path) if path.endswith('=1')
+                  else {'total_count': 103, 'workflows': bad})
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('Truncated or repeated registry passed')
+print('Current assets, legacy and renamed games, incomplete copies and registry pagination PASS')
 game = next(iter(inputs['mattroper1977.github.io']['files']))
 payloads = {'doc': [{'filename': 'docs/progress.md', 'status': 'modified'}],
             'new': [{'filename': 'renamed-away.txt', 'previous_filename': game, 'status': 'renamed'}],
@@ -87,3 +117,37 @@ except ValueError as error:
 else:
     raise AssertionError('Truncated history passed')
 print('Docs-only, rename/delete, change age, stale report-only and pagination controls PASS')
+
+# A topic branch caught up with the published main. Its first-parent diff
+# includes the published game and builder, even though neither moved again.
+def sync_api(path):
+    if '/compare/old...sync?' in path:
+        return delta
+    response = api(path)
+    if '/compare/old...head?' in path and '/mattroper1977.github.io/' in path:
+        response['commits'][-1]['parents'] = [{'sha': 'doc'}, {'sha': 'old'}]
+    return response
+
+
+asset = 'domain-split/play/site.webmanifest'
+payloads['sync'] = [{'filename': asset}, {'filename': 'domain-split/build_publications.py'}]
+delta = {'status': 'ahead', 'merge_base_commit': {'sha': 'old'}, 'files': payloads['doc']}
+synced = rows(sync_api, NOW, inputs)[0]
+assert synced['all_commits_behind'] == 2
+assert synced['game_commits_behind'] == 0 and not synced['publication_commits']
+for change in [{'filename': asset, 'status': 'modified'}, {'filename': asset, 'status': 'removed'},
+               {'filename': 'new-path.txt', 'previous_filename': asset, 'status': 'renamed'}]:
+    delta['files'] = [change]
+    fixed = rows(sync_api, NOW, inputs)[0]
+    assert fixed['game_commits_behind'] == 1 and fixed['game_commits'][0]['paths'] == [asset]
+    assert fixed['publication_commits'][0]['paths'] == [asset]
+delta['files'] = [{'filename': f'doc/{i}'} for i in range(300)]
+assert rows(sync_api, NOW, inputs)[0]['game_commits_behind'] == 1
+delta['merge_base_commit'] = {'sha': 'unexpected'}
+try:
+    rows(sync_api, NOW, inputs)
+except ValueError as error:
+    assert 'merge base' in str(error)
+else:
+    raise AssertionError('Unverified merge parent passed')
+print('Published merge, real edits, deletions, renames, file limit and wrong-base controls PASS')

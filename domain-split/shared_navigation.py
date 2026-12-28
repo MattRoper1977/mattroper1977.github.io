@@ -4,17 +4,15 @@ Source activities and downloads are never passed through this transform.
 The disclosure is native HTML: navigation remains usable without JavaScript.
 
 UX2 B1: the component is Appendix A §MENU exactly — a "Menu" title with a
-44px close control, three groups (Learning · Who are you here for? · Your
-account), no deep links, and "Made by Matt Play ↗" last as a plain link (the
-education site links to Play; it never loads it). Audience rows are read from
+44px close control, three groups (Find and teach · For you · Your
+account), no deep links and no Play row (no-games rule, 23 Nov 2026: the
+footer keeps the one plain Play link). Audience rows are read from
 data/audience-homepages.json (label and route, record order); the one route
 the record does not hold, /for/governors-trustees/, is the build's own page
 and is appended from the same constant that writes it. Pupil surfaces render
 the pupil subset of the SAME component. The header carries the mark, the
-wordmark with "Learn • Build • Explore" beneath it (EDU-HEADER-BRAND-20260915,
-CX2 §5.2), a search control and the menu. The footer keeps its own tagline
-once per page, so a published page censuses one header tagline (inside the
-brand lock-up, never elsewhere in the header) and one footer tagline.
+wordmark, a search control, display options and the menu. New headers
+leave the tagline in the footer. The census below still accepts old markup.
 """
 from html import escape
 from html.parser import HTMLParser
@@ -81,8 +79,8 @@ def build_audiences():
 
 PLAY = 'https://www.madebymatt-play.uk/'
 MENU_TITLE = 'Menu'
-GROUP_LEARNING = 'Learning'
-GROUP_WHO = 'Who are you here for?'
+GROUP_LEARNING = 'Find and teach'
+GROUP_WHO = 'For you'
 GROUP_ACCOUNT = 'Your account'
 PLAY_LABEL = 'Made by Matt Play ↗'
 LEARNING = [('/Lessons/', 'Lessons'), ('/resources/', 'Resources'),
@@ -93,6 +91,10 @@ HUB_LINKS = [('/Lessons/', 'Lessons'), ('/resources/', 'Resources'),
 ACCOUNT = [('/account/', 'Account and members'), ('/mailing-list/', 'Teacher updates'),
            ('/privacy/', 'Privacy and statistics')]
 ACCOUNT_SHARED = [('/privacy/', 'Privacy and statistics')]
+# Site #525 (D4, 5b92a600, 31 Oct 2026) made /tools/ the one Tools hub and the Apps catalogue one of its
+# shelves, so the catalogue has no menu row of its own. On the catalogue the Tools link marks the section the
+# reader is in (aria-current="true"), never "page": the Tools link is not this page.
+SECTION_OF = {'/Matt-s-Apps-/': '/tools/'}
 # The surfaces whose footer never carried the canonical link group (see refresh()).
 SHARED_FOOTER = {'/for/pupils/', '/resources/', '/stats/', '/stats/on-this-device/',
                  '/Lessons/subject.html', '/Lessons/primary/'}
@@ -107,6 +109,8 @@ SEARCH_CONTROLS = {'/': 'home-resource-query', '/main/': 'home-resource-query', 
                    '/for/pupils/': 'pupils-q', '/resources/': 'rxSearch', '/Lessons/': 'search',
                    '/Matt-s-Apps-/': 'search', '/tools/': 'tq', '/teach/': 'teach-search',
                    '/education-hub/': 'hub-search', '/for/governors-trustees/': 'gv-search',
+                   '/for/parents-carers/': 'gv-search', '/for/schools-semh/': 'gv-search', '/for/trusts/': 'gv-search',
+                   '/for/councils-organisations/': 'gv-search', '/for/partners/': 'gv-search',
                    '/Lessons/primary/': 'primary-search', '/Lessons/subject.html': 'search'}
 SEARCH_FALLBACK = '/resources/#rxSearch'
 
@@ -235,7 +239,8 @@ def audience_rows(site_source):
 def header(route, audiences, adult=False, pupil=False, theme=False, primary=False, search=SEARCH_FALLBACK):
     def link(item, remember=False):
         href, label = item
-        current = ' aria-current="page"' if href == route and '?' not in href else ''
+        current = (' aria-current="page"' if href == route and '?' not in href
+                   else ' aria-current="true"' if href == SECTION_OF.get(route) else '')
         remember = ' data-primary-global="/Lessons/"' if remember else ''
         return '<a href="' + escape(href, quote=True) + '"' + current + remember + '>' + escape(label) + '</a>'
 
@@ -245,10 +250,12 @@ def header(route, audiences, adult=False, pupil=False, theme=False, primary=Fals
     learning = LEARNING_PUPIL if pupil else LEARNING
     who = [row for row in audiences if row[0] == '/for/pupils/'] if pupil else list(audiences)
     account = ACCOUNT if adult else ACCOUNT_SHARED
-    groups = group(GROUP_LEARNING, learning) + group(GROUP_WHO, who) + group(GROUP_ACCOUNT, account)
-    if theme:
-        groups += '<details class="mbm-menu-display"><summary>Display options</summary><div data-mbm-theme-slot></div></details>'
-    groups += '<a class="mbm-menu-play" href="' + PLAY + '" rel="noopener">' + escape(PLAY_LABEL) + '</a>'
+    display_row = '<button type="button" class="mbm-menu-display-open">Display options</button>' if theme else ''
+    account_group = ('<section class="mbm-menu-group"><h2>' + escape(GROUP_ACCOUNT) + '</h2>' + display_row
+                     + ''.join(link(x) for x in account) + '</section>')
+    groups = group(GROUP_LEARNING, learning) + group(GROUP_WHO, who) + account_group
+    # No-games rule (23 Nov 2026): the education menu carries no Play row; the
+    # one Play link left on the education site is the footer's last link.
     menu = chrome_template('menu-sheet.html', 'published-education', {
         'menu_title': escape(MENU_TITLE), 'groups': groups,
     })
@@ -263,6 +270,7 @@ def header(route, audiences, adult=False, pupil=False, theme=False, primary=Fals
     return chrome_template('header.html', 'published-education', {
         'search': escape(search, quote=True), 'menu': menu,
         'variant': 'adult' if adult else 'pupil', 'navigation': navigation,
+        'display': chrome_template('header.html', 'published-display', {}) if theme else '',
         'saved': chrome_template('nav-row.html', 'published-saved', {}) if adult else '',
     })
 
@@ -301,8 +309,7 @@ def refresh(output, site_source):
     # Auth controls remain server-side. These mixed teaching catalogues are not
     # declared adult surfaces, so they take the privacy-only drawer, as the
     # subject pages do: undeclared = privacy-only.
-    for relative in ['Science/index.html','Humanities/index.html',
-                     'Humanities/David_Cover_Autumn1_W3-W7/index.html']:
+    for relative in ['Science/index.html','Humanities/index.html']:
         pages.append((output/'education-lessons'/relative,'/Lessons/'+relative.removesuffix('index.html'),False))
     inserted = {'/asdan/','/uas/'}
     pages += [(site/route.strip('/')/'index.html',route,route.strip('/')+'/index.html' in adult_pages) for route in sorted(inserted)]
@@ -322,7 +329,7 @@ def refresh(output, site_source):
         if not path.is_file():
             raise ValueError('Missing navigation surface: ' + str(path))
         text = path.read_text()
-        theme = has_reading_theme(text)
+        theme = True  # Universal 6-theme + Display options across all Education pages.
         control = SEARCH_CONTROLS.get(route)
         search = '#' + control if control and ('id="' + control + '"') in text else SEARCH_FALLBACK
         searches[route] = search

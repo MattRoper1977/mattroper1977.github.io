@@ -1,3 +1,4 @@
+from play.route_renames import project as project_game_routes
 #!/usr/bin/env python3
 """Independently inspect emitted Education files after all transformations."""
 import argparse
@@ -84,7 +85,21 @@ TEACHING_PACK_ADDITIONS = HERE/'teaching-packs-download-usage-additions.json'
 # Autumn 2 Humanities and RE lessons add under the six Autumn 2 pack roots join the Humanities prefix (1092 -> 1374 rows, in the
 # built order); all 1092 reviewed rows are kept unchanged and in order (their titles too), and no other prefix moves.
 # 9c808891 (M1) -> b220966b.
-TEACHING_PACK_ADDITIONS_SHA256 = 'b220966b8338231586217ac82082da4df7dbab016ae1cc1e55762c8a8a00bd0a'
+# ENG1 window W1 (Lessons #811 and #814, 7 November 2026): the 8 Slides download rows the ENG1 editions add beside the RE
+# Autumn 2 pack pages (one per RE LAUNCH week plus RE BUILD W01) join the Humanities prefix (1374 -> 1382 rows, in the built
+# order); all 1374 reviewed rows are kept unchanged and in order (their titles too: Lessons #814 restores the reviewed titles the
+# ENG1 relabelling had moved), and no other prefix moves. b220966b -> 4defbcee.
+# R-RAISE for Autumn 1, window W1 (ruling thread, 17 November 2026, on the owner's standing word of 16 November 2026; Lessons
+# claude/lesson-swap-batch25 at 5d63e1e2): the 35 lesson rows of the RE and Humanities Autumn 1 pack lessons of weeks 1 to 7 rebuilt on
+# the Week 8 model page (7 under each of five pack roots, one lesson_open row per new page, no download row) join the Humanities
+# prefix at their built places (1382 -> 1417 rows); all 1382 reviewed rows are kept unchanged and in order, and no other prefix
+# moves. Rows measured by the Lessons served digest census run 44075584336, never transcribed. 4defbcee -> eb042442.
+# R-RAISE for Autumn 1, window W2 (ruling thread, 21 November 2026, flight 60 option A; Lessons claude/lesson-swap-batch60 at
+# d979efcd): the 7 lesson rows of the Humanities lower pathway Autumn 1 local history lessons of weeks 1 to 7 rebuilt on the Week 8
+# model page (HUM_BUILD_A1_Wnn.html under HUM_Autumn_1_BUILD_GROW_Fallback/BUILD, one lesson_open row per new page, no download
+# row) join the Humanities prefix at their built places (1417 -> 1424 rows); all 1417 reviewed rows are kept unchanged and in
+# order, and no other prefix moves. Rows measured by the Lessons served digest census run 44894561942, never transcribed. eb042442 -> f0d772b2.
+TEACHING_PACK_ADDITIONS_SHA256 = 'f0d772b2a10df2b0b6191a08a4ae45a5854765533ef34fc18a71d46f38450ee3'
 # RE Spring 1 window W1 (ruling ss, ss-2: option A, the io-3 shape of #471; 17 October 2026): the transition form of the
 # reviewed list. While the RE Spring 1 landing is in flight the Site still builds its pinned Lessons (876 Humanities rows) and
 # the Lessons publication builds the landing (1092), so a prefix with a declared pending set passes with EITHER its reviewed
@@ -96,7 +111,15 @@ TEACHING_PACK_ADDITIONS_SHA256 = 'b220966b8338231586217ac82082da4df7dbab016ae1cc
 # #807 landing adds plus those 9 retiring rows (291): the pin builds the reviewed rows minus the pending set, the landing builds
 # them minus the retiring set, and no other state passes.
 TEACHING_PACK_PENDING = HERE/'teaching-packs-download-usage-pending.json'
-TEACHING_PACK_PENDING_SHA256 = 'bcfdc3bf935382a43c281ff6e5f9858374df19af8cd869a4e92ada6701cd9649'  # R-RAISE Humanities/RE window W1: the 282 Autumn 2 rebuild rows plus the 9 um retiring rows
+# R-RAISE for Autumn 1, window W1 (17 November 2026): the carrier Lessons pin and Lessons main both carry the Autumn 2 rebuild
+# rows now, so those 290 collapse out of the pending set. It becomes the 35 Autumn 1 lesson rows the landing adds plus the 9 um
+# retiring rows (44): the pin and main build the reviewed rows minus the pending set (1373), the landing builds them minus the
+# retiring set (1408), and no other state passes.
+# R-RAISE for Autumn 1, window W2 (21 November 2026): the carrier Lessons pin and Lessons main both carry the 35 window W1 rows
+# now, so those collapse out of the pending set. It becomes the 7 lower pathway lesson rows the landing adds plus the 9 um
+# retiring rows (16): the pin and main build the reviewed rows minus the pending set (1408), the landing builds them minus the
+# retiring set (1415), and no other state passes.
+TEACHING_PACK_PENDING_SHA256 = '4bfe468c1b665442ce55755178dc8f82ae6a2b3dee5d2e04c847732f69b3f497'  # R-RAISE for Autumn 1 window W2: the 7 lower pathway lesson rows and the 9 um retiring rows (16); the Site pin and Lessons main build 1408
 
 
 # um window W1 (rulings um, um add.1 (ii) and answer B, um-4 (a); 24 October 2026): the io-3 transition form again, as a
@@ -129,16 +152,17 @@ def retiring_set_problems(retiring, approved):
     return problems
 
 
-# The exact 282 R-RAISE pending rows (json.dumps(rows, sort_keys=True), in reviewed order), so no other row under
-# those folders can stand in for one of them. Pinned 6 November 2026, taken on the Lessons #807 build (owner ruling R-RAISE).
-RAISE_PENDING_ROWS_SHA256 = '7ea92cc4c00ee4d2c72e750cab5c846a56a3f2a58323e9d12ac514a3d491fccd'
-RAISE_PENDING_ROOTS = ('HUM_Autumn_2_BUILD_Reviewed', 'HUM_Autumn_2_GROW_Reviewed', 'HUM_Autumn_2_LAUNCH_Reviewed',
-                       'RE_Autumn_BUILD_Reviewed', 'RE_Autumn_GROW_Reviewed', 'RE_Autumn_LAUNCH_Reviewed')
+# The exact 7 pending rows under the one Autumn 1 pack root they sit in (json.dumps(rows, sort_keys=True), in reviewed order), so
+# no other row under that folder can stand in for one of them. Pinned 21 November 2026 on the Lessons claude/lesson-swap-batch60
+# build d979efcd (ruling thread, R-RAISE for Autumn 1 window W2); it replaces the 35 Autumn 1 rows pinned 17 November 2026 (a51e7145),
+# which every build now carries. Root named; weeks 1 to 7 of Autumn 1 only.
+RAISE_PENDING_ROWS_SHA256 = '4792c7b65f3ad5ed6ecdd8811bf681e636960837c305483e7e6de006915198f1'
+RAISE_PENDING_ROOTS = ('HUM_Autumn_1_BUILD_GROW_Fallback',)
 RE_S1_PENDING_ROOTS = ('RE_Spring_1_BUILD_Reviewed', 'RE_Spring_1_GROW_Reviewed', 'RE_Spring_1_LAUNCH_Reviewed')
 
 def pending_set_problems(pending, approved, retiring=None):
     """Self-test helper (ruling ss, ss-2; the io-3 helper of #471; owner ruling R-RAISE Humanities/RE window W1): the declared
-    pending set must be one prefix of exactly 291 distinct rows: 282 under the six Autumn 2 rebuild pack roots' Autumn_2 week
+    pending set must be one prefix of exactly 16 distinct rows: 7 under the Autumn 1 rebuild pack root's Autumn_1 week
     folders, plus exactly that prefix's 9 um retiring rows, each of them present exactly once among the reviewed rows, so that
     none is present in the reviewed rows minus the pending set. Returns the problems found (empty = sound)."""
     problems = []
@@ -146,13 +170,13 @@ def pending_set_problems(pending, approved, retiring=None):
     if len(pending) != 1: problems.append('pending set is not one prefix')
     for prefix, rows in pending.items():
         keys = [json.dumps(r, sort_keys=True) for r in rows]
-        if len(rows) != 291: problems.append('pending set holds %d rows, not 291' % len(rows))
+        if len(rows) != 16: problems.append('pending set holds %d rows, not 16' % len(rows))
         if len(set(keys)) != len(keys): problems.append('pending rows are not distinct')
         raise_rows = [r for r in rows if any('/' + root + '/' in r['route'] for root in RAISE_PENDING_ROOTS)
-                      and re.search(r'/Autumn_2/W0[1-7]/', r['route'])]
-        if len(raise_rows) != 282: problems.append('%d R-RAISE pending rows, not 282 under Autumn_2' % len(raise_rows))
+                      and re.search(r'/Autumn_1/W0[1-7]/', r['route'])]
+        if len(raise_rows) != 7: problems.append('%d R-RAISE pending rows, not 7 under Autumn_1' % len(raise_rows))
         if sha256(json.dumps(raise_rows, sort_keys=True).encode()).hexdigest() != RAISE_PENDING_ROWS_SHA256:
-            problems.append('R-RAISE pending rows are not the reviewed 282')
+            problems.append('R-RAISE pending rows are not the reviewed 7')
         rest = [r for r in rows if r not in raise_rows]
         if rest != retiring.get(prefix, []) or len(rest) != 9: problems.append('pending rows outside R-RAISE are not exactly the 9 retiring rows')
         reviewed = [json.dumps(r, sort_keys=True) for r in approved.get(prefix, [])]
@@ -213,7 +237,61 @@ def registry_partition(rows, approved_by_prefix, installed_by_prefix, pending_by
 # re-freeze record, with its proof, is the comment block in registry_errors().
 REGISTRY_BASELINES = (
     'da9965cec2648588615be3972125d43f00f9c0cb883a7c6607e1469fb2ce544e',   # M1 (vr, vt, vt add.1, vu): the 2001 rows of cf03cb20 with the Lessons folder paths renamed and every resource identity kept (usage-route-aliases.json); built by the Site fallback Lessons pin and Lessons main once both carry the rename
-    'd33d431c756daebbc4ebe1ba9354e7bdb9130a78f96d0d1703317dbd51f243b1',   # R-RAISE (2026-11-06, Lessons #805, a7664bed): Science Autumn 2 rebuilt on the Week 8 model, 3201 rows: 177dfeb2's 2937 rows with 354 titles following the rebuilt lesson and pack names (no route, id or event moved), plus 264 rows for the new lesson pages and packs. 177dfeb2 (Lessons main a427dedf) retires because once #805 lands nothing builds it.
+    '57d486394ba41bb3edad4ef7457a2e86a90d0d18d6c91324616acb3868e5ac29',   # ENG1 (2026-11-07, Lessons #811 and #814): the ENG1 editions and the new Autumn 2 subject pages, 3247 rows: d33d431c's 3201 rows with 32 Art W07 download titles following the ENG1 relabelling (no route, id or event moved), plus 46 rows for the new Careers, DT, PSHE, RSE, RSHE, Vocational and Art pages and packs. d33d431c (Lessons main a7664bed) retires because once #811 landed nothing builds it.
+    'e5ad9a992c255ca8b224b6fb4617e81a6c1d6f0e942752449a682d164d50be0c',   # A2-LIST in flight (2026-11-07, Lessons #821): 3263 rows, the 3247 of 57d48639 kept in order and unchanged plus 16 lesson_open rows, one for each lesson the Autumn 2 list adds (source_ids a2list-*); measured from built bytes of this Site with the #821 branch. After #821 merges Lessons main builds e5ad9a99 and 57d48639 is retired by a follow-up.
+    '2a3fd81a0994b00c7be47beefefc5ffdb764e729262f32ac2d25170c2aadece7',   # A1-AAA in flight (2026-11-08, Lessons #822): 3340 rows, the 3263 of e5ad9a99 kept in order and unchanged plus 77 lesson_open rows, one for each Science (35) and Art (42) Autumn 1 lesson the list adds (source_ids a1aaa-*); measured from built bytes of this Site with the #822 branch. After #822 merges Lessons main builds 2a3fd81a and e5ad9a99 is retired by a follow-up.
+    '83c05fa90c49908eff0914fce206485f2444a5bef2d275c586d466375f467641',   # A1-LIST in flight (2026-11-08, Lessons #823): 3325 rows, the 3340 of 2a3fd81a kept in order and unchanged minus the 15 lesson_open rows of the SUMMIT Autumn 1 W3-W7 pages (source_ids a1aaa-sci-launch-*), which leave the lesson list until they are rebuilt on the Week 8 model; measured from built bytes of this Site with the #823 branch. After #823 merges Lessons main builds 83c05fa9 and 2a3fd81a is retired by a follow-up.
+    'bfd867722e4fd8097f8c13871ac4c5f4c0b10ac6519ddcdac623ff0636b5efab',   # A1-PACKS in flight (2026-11-08, Lessons #828): 4069 rows, the 3325 of 83c05fa9 kept in order and unchanged plus 744 download rows, twelve companion files for each of the 62 Art and Science Autumn 1 pages that already link them; measured from built bytes of this Site with the #828 branch. After #828 merges Lessons main builds bfd86772 and 83c05fa9 is retired by a follow-up.
+    '6d12b63f64507c11fae6294dc3675ef3b8e4a30729825323052cb71ad6577114',   # AAA-LANDING in flight (2026-11-08, Lessons #825, #829 and #830): 4113 rows, measured from built bytes of this Site (d7704757) with the #830 branch (Lessons main 7c4f9474 plus the two labelled RE scheme-of-work pages, which move no retained row): the rows of the 81858b3c build kept in order and unchanged plus 64 (36 lesson_open rows for the AAA small-subject pages: 10 Vocational, 8 Art, 7 Community Projects, 2 each Careers, DT, PSHE, RSE, RSHE, 1 ICT; 28 download rows for the rebuilt Art W02 lessons' files under their lesson-numbered titles) minus 29 (those 28 Art W02 files under their earlier titles and one ICT download the rebuilt ICT W02 page no longer links). The 81858b3c build (4078 rows) itself holds nine rows over bfd86772 that the #828 landing's final merge with main brought; the Site's pinned Lessons 9b2d03bb still builds da9965ce. After #830 merges Lessons main builds 6d12b63f and bfd86772 is retired by a follow-up.
+    '20e3b7a5f79a64b5e11504d88b67c3d3b6d3190b175ad03f9edc22d696d3930a',   # TT-A2 in flight (2026-11-08, Lessons #824, #833 and #834): 4134 rows, the 4113 of 6d12b63f kept in order and unchanged plus 21 lesson_open rows, one for each Tutor Time Autumn 2 page #833 adds (source_ids tt-a2-*); the pathway relabel (#824, 515 published pages re-labelled) and the plain catalogue labels (#834) move no retained row. Measured from built bytes of this Site with the #834 branch tree (Lessons main after those three merges). The Site's pinned Lessons 9b2d03bb still builds the earlier digests; after the next pin move the earlier in-flight digests are retired by a follow-up.
+    '0aa06c277516403d934ed3421e8de4a11ca04c66d07ddac7d176ca3edf1d1a6e',   # PLAY-RENAMES (2026-11-09, Site #607 with Lessons #810): 4134 rows, the rows of 20e3b7a5 with the six renamed Play games carrying their new titles, routes, resource ids and search-index source ids (re-sorted by resource id); every other row unchanged
+    'dbc56eb13b927201190a293a68ff3035d56aa819d0221b6b62c1f5b13569eebe',   # SWAP-PILOT (2026-11-16, Lessons #861): 4134 rows, the rows of 0aa06c27 in the same order, with two download titles on one Science Autumn 2 Week 3 lesson following the link labels of its redesigned page ('Print sheets' becomes 'Pupil resources', 'Word pack' becomes 'Editable pack'); no route, resource id, event type, alias or source id moved and no row was added or removed; measured from built bytes of this Site (f9d464bc) by the Lessons served digest census, which listed all 4134 retained rows on both sides: run 43803261307 (Lessons 2134937d, before the pilot, 0aa06c27) and run 43803288246 (Lessons main 0f8de48e, with the pilot, this digest)
+    '7031b1f9acbe8b449d6d1eb48e25adebe5e767fadc212c08df527d0cfb291a2c',   # A1-LIST-RETURN in flight (2026-11-17, lesson swap batch 21, Lessons claude/lesson-swap-batch21): 4149 rows, the 4134 of 0aa06c27 plus the 15 lesson rows of the top pathway Autumn 1 Science weeks 3 to 7, which return to the lesson list now that their pages are rebuilt; it mirrors the A1-LIST note of 2026-11-08 above (3340 minus the same 15 lesson rows). Added beside 0aa06c27, which stays; measured from built bytes of this Site (9862c2ef) by the Lessons served digest census: carrier pin and Lessons main 04ebd076 both give 0aa06c27 held, the batch branch gives this digest
+    '2593e0a53fedd55ccadfc50549a00e16d62d269988b34f55f3fcf7252feb6e2c',   # A1-LIST Science weeks 1-2 in flight (2026-11-17, lesson swap batch 27, Lessons claude/lesson-swap-batch27): 4163 rows, the 4149 of 7031b1f9 plus the 14 lesson rows of the new Science Autumn 1 week 1 and 2 pages, one per page, which never had a website page before. Added beside 7031b1f9, which stays; measured from built bytes of this Site (9eaadbff) by the Lessons served digest census: carrier pin and Lessons main 46832dd5 both give 7031b1f9 held, the batch branch gives this digest
+    'a96ead828f24e3924724348e2861c28f18aaf2e1ad1c826b5618a4fbd4d73142',   # A1-LIST Vocational in flight (2026-11-17, lesson swap batch 28, Lessons claude/lesson-swap-batch28): 4176 rows, the 4163 of 2593e0a5 plus the 13 lesson rows of the new Vocational Autumn 1 pages, one per page, which never had a website page before. Added beside 2593e0a5, which stays; measured from built bytes of this Site (b6134358) by the Lessons served digest census: Lessons main afdd11ff gives 2593e0a5 held, the carrier pin gives 7031b1f9 held, the batch branch gives this digest
+    '92bdeb947544c7fd7714276ddb9a80ad389b546d34ab177d071e090a762db150',   # A1-LIST Careers in flight (2026-11-17, lesson swap batch 29, Lessons claude/lesson-swap-batch29): 4196 rows, the 4176 of a96ead82 plus the 20 lesson rows of the new Careers Autumn 1 pages, one per page, which never had a website page before. Added beside a96ead82, which stays; measured from built bytes of this Site (33a23e19) by the Lessons served digest census: Lessons main b9ca4dd7 gives a96ead82 held, the carrier pin gives 7031b1f9 held, the batch branch gives this digest
+    'b336cca5ed05ba3a7b93d912467f19d3d787242c33806de024fb059a95803fb0',   # A1-LIST DT in flight (2026-11-17, lesson swap batch 46, Lessons claude/lesson-swap-batch46): 4208 rows, the 4196 of 92bdeb94 plus the 12 lesson rows of the new DT Autumn 1 pages, one per page, which never had a website page before. Added beside 92bdeb94, which stays; measured from built bytes of this Site (6c6e60ce) by the Lessons served digest census: Lessons main 6e5d9475 and the carrier pin baca32ab both give 92bdeb94 held, the batch branch gives this digest
+    'fdfcf4a86651f4cfbcf8650bd6d8b77455cd763041df59306884c9497e24d7e7',   # A1-LIST Community Projects in flight (2026-11-18, lesson swap batch 47, Lessons claude/lesson-swap-batch47): 4232 rows, the 4208 of b336cca5 plus the 24 lesson rows of the new Community Projects Autumn 1 pages, one per page, which never had a website page before. Added beside b336cca5, which stays; measured from built bytes of this Site (d485ae9e) by the Lessons served digest census: Lessons main 1c245b48 gives b336cca5 held and the carrier pin baca32ab gives 92bdeb94 held (both stay in the tuple), the batch branch gives this digest
+    'f620709a1020d8a34ccd9fb6c5d9ebcdab4b6622e3fb18b7e4f14f8671b279d4',   # A1-LIST Vocational strands in flight (2026-11-18, lesson swap batch 48, Lessons claude/lesson-swap-batch48): 4252 rows, the 4232 of fdfcf4a8 plus the 20 lesson rows of the new Vocational Autumn 1 pages, one per page, which never had a website page before. Added beside fdfcf4a8, which stays; measured from built bytes of this Site (d389ec4d) by the Lessons served digest census: Lessons main 3d411d9c gives fdfcf4a8 held and the carrier pin baca32ab gives 92bdeb94 held (both stay in the tuple), the batch branch gives this digest
+    '49231cc5b87cbb326ad24df2ec91bf71463804228b16b65a6392f1069f2ebf15',   # A1-LIST Food pilot in flight (2026-11-18, lesson swap batch 49, Lessons claude/lesson-swap-batch49): 4255 rows, the 4252 of f620709a plus the 3 lesson rows of the new Food Autumn 1 pages, one per page, which never had a website page before. Added beside f620709a, which stays; measured from built bytes of this Site (0afb0dfe) by the Lessons served digest census: Lessons main bba7ad7d, which is also the carrier pin, gives f620709a held, the batch branch gives this digest
+    '23f00463f02d33146a225de7a25ec7ae2b3152c9a8f16a8ff3eefcc3e2a46d0e',   # A1-LIST rest of Food in flight (2026-11-18, lesson swap batch 53, Lessons claude/lesson-swap-batch53): 4270 rows, the 4255 of 49231cc5 plus the 15 lesson rows of the remaining new Food Autumn 1 pages, one per page, which never had a website page before. Added beside 49231cc5, which stays; measured from built bytes of this Site (dec6c8d3) by the Lessons served digest census: Lessons main 05cc3592, which is also the carrier pin, gives 49231cc5 held, the batch branch gives this digest
+    '34fa2530af107c1c956e0c68ce64fe671d49aab6bf51f23d305c3fee68325959',   # A1-LIST Life Skills in flight (2026-11-18, lesson swap batch 50, Lessons claude/lesson-swap-batch50): 4288 rows, the 4270 of 23f00463 plus the 18 lesson rows of the new Life Skills Autumn 1 pages, one per page, which never had a website page before. Added beside 23f00463, which stays; measured from built bytes of this Site (537f53dc) by the Lessons served digest census: Lessons main 90969df4 gives 23f00463 held and the carrier pin 05cc3592 gives 49231cc5 held (both stay in the tuple), the batch branch gives this digest
+    '48a3db1e0bd19c2d8b3a915d698a19552ce74b849225fcb5ce16275c77301aba',   # A1-LIST Vocational personal skills in flight (2026-11-19, lesson swap batch 54, Lessons claude/lesson-swap-batch54): 4300 rows, the 4288 of 34fa2530 plus the 12 lesson rows of the new Vocational Autumn 1 pages, one per page, which never had a website page before. Added beside 34fa2530, which stays; measured from built bytes of this Site (57b73c27) by the Lessons served digest census: Lessons main a107eb5d gives 34fa2530 held and the carrier pin 09fcdbe0 gives 34fa2530 held (it stays in the tuple), the batch branch gives this digest
+    'f07beb987301dbcd18e85589509e71ba7e7c1c66be360591334ebf2790b48d79',   # SIGNAL-HEIST (2026-11-20, Site claude/play-signal-heist): 4289 rows, the 4288 of 34fa2530 plus one game_launch row for the new Play game /signalheist/ (source play, id game-signalheist); measured by the Lessons served digest census run 44695082012 with this branch as builder on the carrier Lessons 09fcdbe0, which the Site-triggered publication builds.
+    '8c5b40f5cd1a797a810c422af2f176c04798f82554826e5babe14f69eba25f0d',   # SIGNAL-HEIST (2026-11-20): 4301 rows, the 4300 of 48a3db1e plus the same one game_launch row; measured by run 44697931385 with this branch as builder on Lessons main 0d2853c8, so a Lessons build with a builder at or after this change stays held.
+    'da9f87be27cf17aa1a3ad9b14a4092cc9b73edf530c0c9bc3757018341e74f23',   # LAYER-PRESS (2026-11-20, Site claude/play-layer-press): 4290 rows, the 4289 of f07beb98 plus one game_launch row for /layerpress/; measured on the carrier by served digest census run 44715175378
+    '4ea5faba6958e6654b5716244594a92a7f4cee679b1595d9d45d2b7e845cae4a',   # LAYER-PRESS (2026-11-20): 4302 rows, the 4301 of 8c5b40f5 plus the same one game_launch row; measured on Lessons main a9498005 by run 44715221623 (0d2853c8, run 44715184945, builds the same digest)
+    '6e79f19bc2a2d5376279b4f8cbdd9bc8f930fe50e89d52acb17cb7181d514b34',   # MAGNET-MATES (2026-11-20, Site claude/play-magnet-mates): 4291 rows, the 4290 of da9f87be plus one game_launch row for /magnetmates/; measured on the carrier by served digest census run 44726446614
+    '841892c06a04820154cfb7fedba0c58455f22285a7adbea10b9f2915e96f10af',   # MAGNET-MATES (2026-11-20): 4303 rows, the 4302 of 4ea5faba plus the same one game_launch row; measured on Lessons main a9498005 by run 44726450066
+    '5483b4ebf06c7c5c564b952236db76f1b5e56db409bb415d74f97c3ef385ebb6',   # HILL-HOUND (2026-11-20, Site claude/play-hill-hound): 4292 rows, the 4291 of 6e79f19b plus one game_launch row for /hillhound/; measured on the carrier by served digest census run 44755336602
+    '0c84bbb078fc474a51ea4c5bf7c55f535fdc987b47e5c519c43af5ef07156ca5',   # HILL-HOUND (2026-11-20): 4304 rows, the 4303 of 841892c0 plus the same one game_launch row; measured on Lessons main a9498005 by run 44755342648
+    '93bff9b633f0d20758166419b042a143c05498a3f5af4f4e2be6f8504d5f276c',   # A2-HOSP Vocational hospitality in flight (2026-11-20, lesson swap batch 56, Lessons claude/lesson-swap-batch56): 4312 rows, the 4304 of 0c84bbb0 plus the 8 lesson rows of the new Vocational Autumn 2 hospitality pages, one per page, which never had a website page before. Added beside 0c84bbb0, which stays; measured from built bytes of this Site (a6ee0af3) by the Lessons served digest census: Lessons main a9498005 gives 0c84bbb0 held and the carrier pin 09fcdbe0 gives 5483b4eb held (both stay in the tuple), the batch branch gives this digest
+    '2be75a9528a44c45265c44efea265c03d631b01ff3acdec4b76124e23dcc503f',   # A2-LIST Life Skills money in flight (2026-11-20, lesson swap batch 57, Lessons claude/lesson-swap-batch57): 4316 rows, the 4312 of 93bff9b6 plus the 4 lesson rows of the new Life Skills Autumn 2 money pages, one per page, which never had a website page before. Added beside 93bff9b6, which stays; measured from built bytes of this Site (621cbf41) by the Lessons served digest census: Lessons main dbc74c06 gives 93bff9b6 held and the carrier pin 09fcdbe0 gives 5483b4eb held (both stay in the tuple), the batch branch gives this digest
+    '5eeb5e9bdd475308186e2b6fc0a064dfc638ad8592c3b6565fc82ef4726d5d6b',   # A1-LIST Life Skills home in flight (2026-11-21, lesson swap batch 58, Lessons claude/lesson-swap-batch58): 4321 rows, the 4316 of 2be75a95 plus the 5 lesson rows of the new Life Skills Autumn 1 home pages, one per page, which never had a website page before. Added beside 2be75a95, which stays; measured from built bytes of this Site (e126e03a) by the Lessons served digest census: Lessons main c625117e gives 2be75a95 held and the carrier pin 09fcdbe0 gives 5483b4eb held (both stay in the tuple), the batch branch gives this digest
+    'b08e57e0412739316a816069e86aa8f45899cacca4ae175aa088ce1c339957a5',   # SKY-SEEDER and LIFT-SHIFT (2026-11-22, Site claude/play-skyseeder-liftshift): 4294 rows, the 4292 of 5483b4eb plus one game_launch row each for /skyseeder/ and /liftshift/; measured on the carrier 09fcdbe0 by served digest census run 44976079402, builder 0307bfa8
+    '04965a0b22f32c299f9c82a5986e8d42079fbcf87fc5e58fab2100798987d501',   # SKY-SEEDER and LIFT-SHIFT (2026-11-22): 4323 rows, the 4321 of 5eeb5e9b plus the same two game_launch rows; measured on Lessons main ed7cd6f6 by run 44976087490 (Site main 0ca70533 on the same Lessons main, run 44976096019, still builds 5eeb5e9b held)
+    '83229a01c73e02168843fd7f1672a4478000abbaf19433296630630e5ddf2073',   # RUTLINE (2026-11-23, Site claude/play-rutline): 4295 rows, the 4294 of b08e57e0 plus one game_launch row for /rutline/; measured on the carrier 09fcdbe0 by served digest census run 45089453284, builder 3940306d
+    'e856371d4e698737fb39c22fa0bd9b890554633aeb20a0fbdad47ed842da1d90',   # RUTLINE (2026-11-23): 4324 rows, the 4323 of 04965a0b plus the same game_launch row; measured on Lessons main 30653be7 by run 45089456190, builder 3940306d
+    '6f4732e57663dfff10fce1552aaad13180f366404b23908f144ff26d47631ca3',   # MERIDIAN-BAY (2026-11-23, Site claude/play-meridian-bay, stacked on claude/play-rutline): 4295 rows, the same count as 83229a01 with the /neonmeridian/ game_launch row carrying the new display name; measured on the carrier 09fcdbe0 by served digest census run 45095870420, builder e9d9085
+    'd784c2343c908c552345b77c4717c23a2d3cdaaa2ce3902445ea341525a12309',   # MERIDIAN-BAY (2026-11-23): 4324 rows, the same count as e856371d with the same renamed row; measured on Lessons main by run 45095872844, builder e9d9085
+    '2d4eda132585365195aebe661854a093a1b85e0245941f3ac2d2297e7afb343d',   # SEARCH-REFRESH (2026-11-23, Site claude/search-index-refresh): 4295 rows, the same rows and resource_ids as 6f4732e5; metadata only (source_ids gain the refreshed index ids, 25 titles follow the index; no row added or removed; route, kind and event_types unchanged; lesson_swap/search_index_refresh_registry_delta_2026-11-23.md); measured on the carrier 09fcdbe0 by served digest census run 45148608714, builder f7b08f47
+    'b3c36a9d83892fe93468044a8ca35ec10f9bf410103fe9ce670905cc49f57249',   # SEARCH-REFRESH (2026-11-23): 4324 rows, the same rows and resource_ids as d784c234 with the same metadata-only change; measured on Lessons main ba192b7a by run 45148621784, builder f7b08f47
+    '8cb82fe1714a6f070116c3ef60c3032010b04e78e38149f08b35c27e12f340a7',   # SWEEP-B (2026-11-24, Site claude/sweep-b-awards-app-words): 4295 rows, the same count as 2d4eda13; the two course credits app pages take the public pathway words; measured on the carrier 09fcdbe0 by served digest census run 45338088227, builder fa7feb58; registry move ruled by v17, 24 Nov 06:3xZ, A1 pattern
+    'c6a681fae6d29643b9dc0eae63ce88287852bc9a7ac974244bcce74e69063c83',   # SWEEP-B (2026-11-24): 4324 rows, the same count as b3c36a9d; the two course credits app pages take the public pathway words; measured on Lessons main 1c4f9d01 and on the flight 77 branch eead335a by served digest census runs 45343080214 and 45343061107, builder 55be34e6; registry move ruled by v17, 24 Nov 06:3xZ, A1 pattern, carried by the Site PR before the next Lessons pin move
+    'c42a15fa59f28898379203e482823bf66d822a855480f97ba340edacdaee2550',   # GLASSWING-MANOR (2026-12-04, Site feat/publish-wrecking-crew-aaa-and-glasswing-manor): 4325 rows, the 4324 of c6a681fa plus one game_launch row for /glasswingmanor/; measured on both carrier e6fdd516 (run 47357399145) and Lessons main 22fd999e (run 47357405036), builder 85d9b91e
+    '75e71585ac8e44453696741c5a7775230e8b59a0e2f8392825321177a7be68df',   # SPRING-1 W01+W02 (2026-12-13, Site claude/spring1-boards-w01-w02): 4441 rows, the 4325 of c42a15fa plus 116 download_request rows; extended by v17 (13 Dec 2026): +116 download_request rows from the Spring 1 W01+W02 board PDF anchors under /spring-1/ (cards.pdf, staff-sheet.pdf); measured, census run 49043348984; no other registry change. The Lessons-main and carrier builds measure the same digest (runs 49043971566, 49043978892).
+    '73c2a8c2174f53235d34a84ff51dd5d27d3087907d56ec52630489e334049203',   # SPRING-1 W03-W06 (2026-12-13, Site claude/spring1-boards-w03-w06): 4673 rows, the 4441 of 75e71585 plus 232 download_request rows; extended by v17 ruling (13 Dec 2026, same shape as W01+W02): +232 download_request rows from the Spring 1 W03-W06 board PDF anchors under /spring-1/ (cards.pdf, staff-sheet.pdf); measured, census runs 49050013213 (Lessons main) and 49050020235 (carrier), same digest; no other registry change.
+    '3429c76cbd03cdb25c1f02e01c7967c5c7cf3c95b4e1e48d2bc7af52694870ba',   # CHALLENGE-V2 (2026-12-17, Site claude/challenge-award-v2-site): 4667 rows, the 4673 of 73c2a8c2 minus the 6 download_request rows of the v1 Challenge award staff sheets (/spring-1/CHALLENGE_ALL_S1_W01..W06/staff-sheet.pdf), which leave the site because staff sheets for this unit are not public; v17 rule A (17 Dec 2026). Measured by the Lessons served digest census run 50043348751 (builder = this branch, Lessons main 72b234c4); no other registry change. 73c2a8c2 stays: the Lessons pin still builds it until it moves.
+    '7b99b456240301e38f2d57747e9a812ff19937ac9572e4d3fc9964cbe21ff52d',   # Community Projects (19 December 2026). 4667 retained rows. Only the five Autumn 2 titles for Weeks 3 to 7 change. Every identifier, destination and other field matches 3429c76c in order.
+    '89400146874c15a4764a2d8e422fde8c75f869685731085b4abf536a0f04e591',   # 20 December 2026. Same 4,667 retained rows. Only two enquiry titles differ from 7b99b456. All routes, identifiers and events are unchanged.
+    'f0ca8f0bcc3a173e5bc91bda02ecdf9c37c4f3482d6e3e900383857cd55c4bae',   # 20 December 2026. Same 4,667 retained rows. Only the 28 accessible Art link titles differ from 89400146. Routes, identifiers and events are identical.
+    'bc2c66d0dca9dd18e695b7c3571536d118779841dc444728b38801533f9c0006',   # 22 December 2026 (ruling 21 Dec (c)). Same 4,667 retained rows. The search index is now written in public words at the source, so registry text taken from it follows; measured by the Lessons served digest census run 50928016371 (builder = Site claude/lesson-swap-r1262c-search-words, Lessons pin 3039bd34). f0ca8f0b stays until this lands.
+    'dec9efa53592c25697b2a89efd09cde6a7915b562aa7d9a5271bacf5aee248f4',   # COVER-RETIRE (22 December 2026, ruling option C, Lessons #1165): 4,573 retained rows, the 4,667 of bc2c66d0 minus the 94 rows of the retired Humanities cover pack (25 lesson_open, 69 download_request). Measured by served digest census run 51068435498. bc2c66d0 stays until this lands.
+    '05aaebc9826cecc540d93f1362bbbb3e0bb19686e3cd172ed761992097270c46',   # PLAIN-WORDS (26 December 2026, Site #1068): the same 4,573 retained rows. Only titles that carried a listed name differ, because the search index is written in public words. Measured by served digest census run 51991947821. dec9efa5 stays until this lands.
+    'c726c4b215404f177e82dc08ec476a763d0b2d8992f65af0fff84e6dbe2535e6',   # SPRING-1 COUNTED (26 December 2026, Site claude/usage-spring1): 4,747 retained rows, the 4,573 of 05aaebc9 kept in order and unchanged plus 174 lesson_open rows, one for each Spring 1 board, marked as counted by their link. 05aaebc9 stays until this lands.
+    '7c0c7c8374b7f0c5de17ac7338670146b5718c662f3024a383cb15af337e1aff',   # GROW + LAUNCH LIFE SKILLS PATHS (27 December 2026, Site claude/rename-grow-launch-life-skills): the same 4,747 retained rows in the same order. 48 lesson_open rows take their new address and list the old one as an alias; every resource identity is kept (usage-route-aliases.json). Derived from the live registry, whose retained rows give c726c4b2 exactly. c726c4b2 stays until this lands.
+    '110e618f134c16e44cdfe705e87eef9db598139f084e7c7b34d530bf464b8149',   # OLDER LIFE SKILLS PATHS (27 December 2026, Site claude/rename-older-life-skills): the same 4,747 retained rows in the same order. 3 lesson_open rows take their new address and list the old one as an alias; every resource identity is kept (domain-split/usage-route-aliases.json). Worked out from the live registries of both sites with the change before it applied. 7c0c7c83 stays until this lands.
+    '385fea15057d4f84c49a0b347086dc2381f859d310bda3e2827afad0280bc189',   # BUILD LIFE SKILLS PATHS (27 December 2026, Site claude/rename-build-life-skills): the same 4,747 retained rows in the same order. 31 lesson_open rows take their new address and list the old one as an alias; every resource identity is kept (domain-split/usage-route-aliases.json). Worked out from the live registries of both sites with the changes before it applied. 110e618f stays until this lands.
 )
 
 
@@ -435,7 +513,7 @@ def registry_errors(output):
 
 
 def check(output):
-    census=json.loads((HERE.parent/'reports/v6fin/V6FIN_W7_69_ROUTE_CENSUS_2026-09-03.json').read_text())['rows']
+    census = project_game_routes(json.loads((HERE.parent/'reports/v6fin/V6FIN_W7_69_ROUTE_CENSUS_2026-09-03.json').read_text())['rows'])
     excluded={key(row['normalizedDecodedRoute']) for row in census} - {key(route) for route in RETAINED}
     excluded.update(key(route) for route in ALIASES)
     excluded.update({'/games','/Games'})
@@ -471,11 +549,14 @@ def check(output):
                     counts['references']+=1
                     if game(item,base) or asset(item,base): fail(path,'Excluded catalogue/manifest destination: '+field+'='+item)
                 records(item,path,base)
+    offline_digests = {}
     for part,prefix in [('site','/'),('lessons','/Lessons/'),('apps','/Matt-s-Apps-/')]:
         root=output/('education-'+part)
         for path in sorted(root.rglob('*')):
             if not path.is_file(): continue
             counts['files']+=1; route=prefix+path.relative_to(root).as_posix()
+            if route in COMPANION_PAIR or route in COMPANION_PAGES:
+                offline_digests[route] = sha256(path.read_bytes()).hexdigest()
             if asset(route,'/'): fail(route,'Recreational asset deployed on Education')
             if path.relative_to(root).as_posix() == 'data/game-storage-allowlist.json':
                 if path.read_bytes() != (HERE/'game-storage-allowlist.json').read_bytes(): fail(route,'Save-transfer rules changed')
@@ -496,8 +577,12 @@ def check(output):
                     anchors=[value for tag,attr,value in parser.refs if tag=='a' and attr=='href']
                     if len(anchors)!=1: fail(route,'Stub carries '+str(len(anchors))+' links; exactly one is allowed')
                     destinations=[value for tag,attr,value in parser.refs if tag=='a' and attr=='href' and 'madebymatt-play.uk' in value]
-                    if not destinations or any(not value.startswith(PLAY+'/') for value in destinations): fail(route,'Migration must use canonical HTTPS Play')
-                    expected=PLAY+ALIASES.get(route.removesuffix('index.html'),route.removesuffix('index.html'))
+                    from play.route_renames import destination as renamed_destination, RENAMES
+                    original_route=route.removesuffix('index.html')
+                    renamed=any(original_route in (m['old_route'],m['route']) for m in RENAMES)
+                    origin='https://www.madebymatt-play.uk' if renamed else PLAY
+                    if not destinations or any(not value.startswith(origin+'/') for value in destinations): fail(route,'Migration must use canonical HTTPS Play')
+                    expected=origin+renamed_destination(ALIASES.get(original_route,original_route))
                     if parser.play_destination != expected: fail(route,'Incorrect migration destination: '+str(parser.play_destination))
                     target=output/'games'/unquote(urlparse(parser.play_destination or '').path).lstrip('/')
                     if not target.is_file() and not (target/'index.html').is_file(): fail(route,'Migration destination missing from Play output')
@@ -507,14 +592,16 @@ def check(output):
                     if asset(value,route): fail(route,'Recreational media reference: '+value)
                     if game(value,route) and not moved: fail(route,'Recreational navigation/embed: '+value)
                     if (tag,attr,value) in parser.automatic and 'madebymatt-play.uk' in value: fail(route,'Automatic Play request: '+value)
-                if re.search(r'(?:serviceWorker\s*\.\s*register|caches\s*\.\s*open)\s*\(',text): fail(route,'New offline cache requires boundary review')
+                if offline_cache_unreviewed(route,path.read_bytes()): fail(route,'New offline cache requires boundary review')
             elif path.suffix=='.js':
-                if re.search(r'(?:serviceWorker\s*\.\s*register|caches\s*\.\s*open)\s*\(',path.read_text(errors='replace')): fail(route,'New offline cache requires boundary review')
+                if offline_cache_unreviewed(route,path.read_bytes()): fail(route,'New offline cache requires boundary review')
             elif path.suffix=='.xml':
                 from lxml import etree
                 for loc in etree.fromstring(path.read_bytes()).xpath('//*[local-name()="loc"]/text()'):
                     counts['sitemap_urls']+=1
                     if game(loc,'/'): fail(route,'Recreational sitemap URL: '+loc)
+    for route in companion_mismatches(offline_digests):
+        fail(route, 'Offline tools require the reviewed page, worker and all eleven public HTML copies together')
     for route in RETAINED:
         part='education-lessons' if route.startswith('/Lessons/') else 'education-apps'
         relative=route.split('/',2)[2]; path=output/part/relative
@@ -524,6 +611,124 @@ def check(output):
     (output/'education-separation-check.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
     return not failures
+
+
+# Reviewed offline exception (owner's typed ruling on the Site PR that added it, 3 Dec 2026): My tools may keep one copy of its own
+# page on the device, so it opens when the school network is slow. Exactly two routes are reviewed. The worker is pinned to
+# its emitted bytes. The page may carry the reviewed registration call exactly once, and nothing else this rule matches.
+# Any other route, the worker at any other bytes, a second registration, any other worker or any cache call on the page
+# stays red. A change to the worker therefore needs its own boundary review; a change elsewhere in the page does not.
+# Re-reviewed 5 Dec 2026 (owner's typed ruling on the Site PR that moves this pin): the worker moves 6c510d43 -> 4e67e10c.
+# The only change saves the page copy when the worker installs (first visit) and answers a 'save-page' message from the page
+# with ok true/false. Same cache name, same fetch handler, same scope; it still fetches only its own scope URL, same-origin.
+# The two routes, the page call and every red case below are unchanged; the old bytes are no longer reviewed.
+# Re-reviewed 7 Dec 2026 (owner's typed ruling on the Site PR that moves this pin): the worker moves 4e67e10c -> 9019c5c5.
+# Once a page copy is saved it opens at once; a background fetch of its own URL (same-origin, cache 'no-cache') saves the
+# fresh copy and, if its bytes differ, posts {type:'page-updated'} to the My tools window(s) so the page can offer a refresh.
+# It never reloads the page. Same cache name, one page copy, same scope and routes, no new storage; the page call is unchanged.
+# 7 Dec 2026, same ruling: 9019c5c5 -> 165ac233 only removes the extra blank line at the end of the file (git diff --check); code unchanged.
+# 12 Dec 2026: moved to 47bbc1ae by v17 (12 Dec 2026): v2 cache name per page path, verified one-time migration from mbm-my-tools-page-v1 (left in place), ETag/byte-skip, shared fetch, redirect 'error', first copy saved at install; same scope and routes, one page copy, no pupil data.
+# The two routes, the page call and every red case below are unchanged; the old bytes are no longer reviewed.
+OFFLINE_CACHE_RE=r'(?:serviceWorker\s*\.\s*register|caches\s*\.\s*open)\s*\('
+REVIEWED_OFFLINE_WORKER={'/Lessons/kits/class_tools/my_tools_sw.js':'47bbc1ae16d2d6dd4264f543a458c3a844f87d8d58f3535d4eeee3572fb66a46'}
+REVIEWED_OFFLINE_PAGE={'/Lessons/kits/class_tools/My_tools.html':"navigator.serviceWorker.register('my_tools_sw.js', { scope: './My_tools.html' })"}
+
+
+# 21 Dec 2026, Lessons #1168. Keep the original single-page rules for rollback.
+# Only the two exact new files may register or implement optional offline tools.
+# An opt-in saves the eleven public HTML responses with separate exact scopes.
+# The worker omits credentials, rejects redirects, verifies SHA-256 on save and
+# read, and respects 404s. No pupil records, downloads or query strings are saved.
+# Check emitted bytes independently of both the worker and the admission file.
+CLASS_ROOT = '/Lessons/kits/class_tools/'
+# Pin the emitted page and worker from the 21 Dec 2026 review of Lessons 12244a96.
+COMPANION_PAIR = {
+    CLASS_ROOT + 'My_tools.html': 'ab9af323953c5308585c4d8179745d8a79f232e8c4610b6a94fc1c731f03617d',
+    CLASS_ROOT + 'my_tools_sw.js': 'bc28294271d5a7d69f1394abaecc0c59a208a87e1b7bd2a765b4096547f27831',
+}
+# Lessons 3039bd34 changes setup export only. Both exact pages require all twelve other files.
+SETUP_PAGE_SHA = '12ea7ebf746806b255f4443ed4f44d0dbeabbda5d09f56d772e3d02b91dbaaad'
+# Lessons #1174 (keep, tweak or fix, 22 Dec 2026) adds 122 lines and changes no worker, cache or storage-manager line.
+KEEP_TWEAK_PAGE_SHA = 'f62677fd86c3c16e1015ed4cc79595309f2a26d72dd8882a60663c4cb2248f48'
+STANDALONE_PAGE_SHA = 'f6e22ecac119df5349c648e696860e6ed088edc0aeb628cdc1d5365276e89859'
+REVIEWED_PAGE_SHAS = (SETUP_PAGE_SHA, KEEP_TWEAK_PAGE_SHA, STANDALONE_PAGE_SHA)
+def companion_pair_for(page_digest):
+    route = CLASS_ROOT + 'My_tools.html'
+    return {**COMPANION_PAIR, route: page_digest} if page_digest in REVIEWED_PAGE_SHAS else COMPANION_PAIR
+
+COMPANION_PAGES = {
+    # Frozen 24 Dec 2026. Expected output without the blocked external navigation script. Keep this independent of the worker.
+    CLASS_ROOT + 'Award_tracker.html': '707e892e1e377154287d962d6f51a72e424445dc8d15039e7c9360deb0d320c8',
+    CLASS_ROOT + 'Catch_up_Tracker.html': '00bef8715fa9492c724057005d8759ecc7a77b071eec0bff808c7c391502e72f',
+    CLASS_ROOT + 'Class_names.html': '998aa885d518f97ccf06b10663f570a44bf15d17f39051806c95375ab472e39c',
+    CLASS_ROOT + 'Class_record.html': '1a177cb26f569c3ae4718718ed1e5cad4570f961a1e7e46accccf2d46b906324',
+    CLASS_ROOT + 'Coverage_map.html': '02593f2a21cca71265ac57daa8fba2a48651eb000d544db44aa5373f7d174c3c',
+    CLASS_ROOT + 'Missed_last_week.html': 'ac2e28476e9a02c519b2983c728ff70fbe776af70da56b3dc9bd9d47eea010b3',
+    CLASS_ROOT + 'Practical_log.html': 'cc5b36c5c13b483890a59edcf2ff712500fbf022bf0b1d4f3e263ede3ff654d3',
+    CLASS_ROOT + 'Pupil_overview.html': 'c00c35d3351e5897077c198e865ac607af3980ab9fdfac882dc3abb220e957c7',
+    CLASS_ROOT + 'Quick_capture.html': 'd2e82ee231d200db45a53f943b50bfd1afea3580edc36f3085902685fa7446dd',
+    CLASS_ROOT + 'Requests.html': 'bc4e8307fcd7fe6b14258d12bec5b406de2032096be03a626c3f6bf12f6f8bf3',
+    CLASS_ROOT + 'Retrieval_builder.html': 'caeb0771af9339b512217b4b07df32ec21a500c4e76b55d0f4f72c2df6e297c0',
+}
+
+
+# Revised Science prompts, tracker and worker. A partial transition must never pass.
+SCIENCE_UPDATES = {
+    # Frozen 24 Dec 2026 for the Spring Science update. Pin the three emitted classroom pages
+    # and their matching published worker independently of the admission file to prevent mixed releases.
+    CLASS_ROOT + 'My_tools.html': 'f029b622375d80b726cb93c14cb591e7e2d07f0f28c901f2edcbf503a6331cc6',
+    CLASS_ROOT + 'Award_tracker.html': '7b107a9b79a869285d85c9cb167ff53f7b27d61186f1e157fe9058298ff53696',
+    CLASS_ROOT + 'Catch_up_Tracker.html': '3d553da4363fef1cd609c51e319707ac23ee3a424f2e4e055a0e06ffe3801aa4',
+    CLASS_ROOT + 'my_tools_sw.js': '556da171b76af890a93514a612f66dc755432683ed1b85f0d63a688816768873',
+}
+SCIENCE_SET = {**COMPANION_PAIR, **COMPANION_PAGES, **SCIENCE_UPDATES}
+# Lessons #1198 (Thursday Challenge folder link, 26 Dec 2026) changes one folder id in the page and
+# no worker, cache or storage-manager line. It needs the same twelve other files as the page above.
+CHALLENGE_LINK_PAGE_SHA = '2e340fc91f39412dfed07c227266511e323e42e3c927ac146ba514c6388bb4e4'
+SPRING2_LINK_PAGE_SHA = '9cccfb68e41fd3b648748a08aa22e8fce9f375c507bd9c7fed0c7eb9a06547ed'
+SCIENCE_PAGE_SHAS = (SPRING2_LINK_PAGE_SHA, CHALLENGE_LINK_PAGE_SHA)
+# Catch-up links, Spring 2 printing and the paired opt-in Quick Capture cache.
+# Require all thirteen pages and worker together. Reject either half alone.
+CATCHUP_SET = {
+    **SCIENCE_SET,
+    # Frozen 28 Dec 2026. Pin the published catch-up pair and its matching offline worker.
+    CLASS_ROOT + 'My_tools.html': 'e62ccac324d056f4163b3a78bcef9946fc6e5441f534b3426dc02bebcaa28934',
+    CLASS_ROOT + 'Quick_capture.html': '703368f68331adce987b831627e40fe0277b67171d8dc6c4d215ecfb1b26be79',
+    CLASS_ROOT + 'my_tools_sw.js': 'cc418f2a483e5b80048c9f3e3dfa46ba28d2af0340f7be6b3bd038b642beeaba',
+}
+CATCHUP_KEYS = tuple(k for k in CATCHUP_SET if CATCHUP_SET[k] != SCIENCE_SET[k])
+
+def science_page_for(page_digest):
+    route = CLASS_ROOT + 'My_tools.html'
+    return {route: page_digest if page_digest in SCIENCE_PAGE_SHAS else SCIENCE_UPDATES[route]}
+
+
+def companion_mismatches(found):
+    if any(found.get(k) == CATCHUP_SET[k] for k in CATCHUP_KEYS):
+        return [k for k, v in CATCHUP_SET.items() if found.get(k) != v]
+    page = science_page_for(found.get(CLASS_ROOT + 'My_tools.html'))
+    if any(found.get(route) == value for route, value in {**SCIENCE_UPDATES, **page}.items()):
+        return [route for route, value in {**SCIENCE_SET, **page}.items() if found.get(route) != value]
+    # Seeing either reviewed half requires both halves and all eleven siblings.
+    pair = companion_pair_for(found.get(CLASS_ROOT + 'My_tools.html'))
+    if not any(found.get(route) == value for route, value in pair.items()):
+        return []
+    return [route for route, value in {**pair, **COMPANION_PAGES}.items()
+            if found.get(route) != value]
+
+
+def offline_cache_unreviewed(route,data,worker=None,page=None):
+    """True when these bytes at this route register a service worker or open a cache outside the reviewed exception."""
+    if worker is None and page is None and route in COMPANION_PAIR:
+        digest = sha256(data).hexdigest()
+        if digest in (CATCHUP_SET[route], companion_pair_for(digest)[route], {**SCIENCE_SET, **science_page_for(digest)}[route]):
+            return False
+    worker=REVIEWED_OFFLINE_WORKER if worker is None else worker; page=REVIEWED_OFFLINE_PAGE if page is None else page
+    text=data.decode('utf-8',errors='replace')
+    if not re.search(OFFLINE_CACHE_RE,text): return False
+    if route in worker: return sha256(data).hexdigest()!=worker[route]
+    if route in page: return text.count(page[route])!=1 or bool(re.search(OFFLINE_CACHE_RE,text.replace(page[route],'',1)))
+    return True
 
 
 def self_test():
@@ -559,7 +764,9 @@ def self_test():
     # io-3 collapse (ruling rf-4): the pending transition form is gone. The reviewed rows minus a subset are red, on
     # planted rows and on the real list (the 876 Humanities rows minus the 36 io-3 rows). The 876 below pins the approved
     # list's length: it moves only by ruling, with the list (sc-3; 861 -> 876 with the Spring 1 window W1; ruling sr, sr-3:
-    # 876 -> 1092 with the RE Spring 1 window W1; owner ruling R-RAISE: 1092 -> 1374 with the Humanities/RE window W1).
+    # 876 -> 1092 with the RE Spring 1 window W1; owner ruling R-RAISE: 1092 -> 1374 with the Humanities/RE window W1; ENG1
+    # window W1: 1374 -> 1382 with the 8 ENG1 Slides rows; R-RAISE for Autumn 1 window W1: 1382 -> 1417 with the 35 lesson rows;
+    # R-RAISE for Autumn 1 window W2: 1417 -> 1424 with the 7 lower pathway lesson rows).
     pp='/Lessons/Careers/Teaching_Packs/'; a,b,c,d=(row(pp+'BUILD/downloads/'+x+'.zip') for x in 'abcd')
     for label,rs,expected in [('the reviewed rows',[a,b,c,d],0),('the reviewed rows minus two (the retired form)',[a,b],1),
                               ('the reviewed rows reordered',[a,b,d,c],1),('a changed row',[a,{**b,'kind':'planted'},c,d],1)]:
@@ -570,7 +777,7 @@ def self_test():
     hp=next(p for p in real_add if p.startswith('/Lessons/Humanities'))
     io3=[r for r in real_add[hp] if any('/'+s+'_' in r['route'] for s in ('HUM_BUILD_A2_W01','HUM_GROW_A2_W01','HUM_LAUNCH_A2_W01'))]
     errors,_=registry_partition([r for r in real_add[hp] if r not in io3],{hp:real_add[hp]},{hp:True})
-    passed=len(io3)==36 and len(real_add[hp])==1374 and len(errors)==1; ok=ok and passed
+    passed=len(io3)==36 and len(real_add[hp])==1424 and len(errors)==1; ok=ok and passed
     print(f"  [{'ok' if passed else 'FAIL'}] the real Humanities rows minus the 36 io-3 rows are red ({len(real_add[hp])} reviewed, {len(io3)} io-3)")
     # RE Spring 1 W1 (ruling ss, ss-2: option A): the pending transition form, proved on planted rows, as io-3's was. With
     # reviewed rows a, b, c, d and pending c, d, exactly two states pass: all four, and the reviewed rows minus the pending set.
@@ -596,9 +803,9 @@ def self_test():
     probs=pending_set_problems(real_pending, real_add)
     passed=sha256(TEACHING_PACK_PENDING.read_bytes()).hexdigest()==TEACHING_PACK_PENDING_SHA256 and not probs
     ok=ok and passed
-    print(f"  [{'ok' if passed else 'FAIL'}] the pending set is one prefix, 291 distinct rows (282 R-RAISE Autumn 2 plus the 9 um retiring rows), each once among the reviewed rows, at its pinned digest")
+    print(f"  [{'ok' if passed else 'FAIL'}] the pending set is one prefix, 16 distinct rows (the 7 lower pathway Autumn 1 lesson rows of R-RAISE for Autumn 1 window W2, plus the 9 um retiring rows), each once among the reviewed rows, at its pinned digest")
     errors,_=registry_partition([r for r in real_add[hp] if r not in real_pending[hp]],{hp:real_add[hp]},{hp:True},real_pending)
-    passed=not errors and len(real_add[hp])-len(real_pending[hp])==1083; ok=ok and passed  # R-RAISE: the Site pin's 1083 (was 876)
+    passed=not errors and len(real_add[hp])-len(real_pending[hp])==1408; ok=ok and passed  # R-RAISE for Autumn 1 window W2: the Site pin's 1408 (was 1373)
     print(f"  [{'ok' if passed else 'FAIL'}] the real reviewed rows minus the pending set pass with the form ({len(real_add[hp])-len(real_pending[hp])} rows, the Site pin's)")
     earlier=[r for r in real_add[hp] if r not in real_pending[hp]]
     planted={hp:real_pending[hp][:-1]+[earlier[0]]}
@@ -665,8 +872,8 @@ def self_test():
               '632100c64f6e596c833eb3e77b41f973a7ffbdeead3169d069c1afa82ff61476','513399bca2eee843a86f1702ba8577476fb6ac3eed3af3c29f0eee1ba09c530d',
               'd283cc5eeb6f679129e7283c1ca177653c84037e55859a96157bbfa102fe3c86','824f12b3fcb03edf036cb19d03f6ded2546e104201bf53d79b6ba976dd88c2cb',
               '59a81265a79d64068dd9c9c8c7eae4a1f807c093ed485e9f73c060a235339757','08c427b8ae323e8ffd06793b3a30924076e7d940cf8fc910a79d079b40a767fd','60e0cd4cdf10d08f64d6a5b15d78928963f5163da10bdc20afe3137b590e459b','1a358a41168f6d1205a3d3bd855753a6c6400855626c6660cf652e3947b89a57','5c4fc9892e60f5e50ae7712a1fe44f5c6ab355e7f0a872c8143d3e612af66c9b','dcc9096033c437337b4ee3014056d322292b600eebb4f9ea4b2cf0de717cfcd1','e8882f70613ab1301fe43a946e108a9a764128712ba8f1fdb6d3a7053406a76b')
-    passed=REGISTRY_BASELINES==('da9965cec2648588615be3972125d43f00f9c0cb883a7c6607e1469fb2ce544e','d33d431c756daebbc4ebe1ba9354e7bdb9130a78f96d0d1703317dbd51f243b1') and not set(previous+('177dfeb25ce6e8e38274861507a259b1994e18df3663fa5d84c9dcba63e55197','161954144aee75594dfc94e37acfa726f6184a82d17f16358972e958062332f3','cf03cb20253c3b9817054e93377d9387c3a46b609aa0d326ecf246ab77ab0e16','d8066b840f2bf288555e737f78f06658d4f273b2ebd4aca401d1351bf8549b80','1dec49a1961fb51f5db28441f101501ccec7e9868f54f9c325a55cb8811357fc','f2c37ada70d6478536cba302426dfc43d25ecb3d056a1dbfa305dc3a2e3ac30a','7bc0642136adf3b03aae7e579ceda4a7b7c3dc85005aa6e10e8243c3c4a4dad5','dd4ede1a0e0b7dfbb874d1f12294d1033c6f1a4c2003228dfb4c24ded8152dab'))&set(REGISTRY_BASELINES); ok=ok and passed
-    print(f"  [{'ok' if passed else 'FAIL'}] the fence holds exactly the pair da9965ce (M1: cf03cb20's rows under the folder rename) and d33d431c (R-RAISE, Lessons #805: 3201 rows); 177dfeb2 retired at R-RAISE; dd4ede1a retired at M-AD; 7bc06421 retired at M-AB; f2c37ada retired at M-S; 1dec49a1 retired at M-N; d8066b84 retired at the B follow-up; 16195414 and cf03cb20 retired at M1; e8882f70 retired at the vg follow-up, dcc90960 at the us follow-up, 5c4fc989 at the up follow-up, 1a358a41 at the uj follow-up, 60e0cd4c at the uf follow-up and 08c427b8 at the tq follow-up; no half of any earlier W1 pair nor the io-3 pair's first half")
+    passed=REGISTRY_BASELINES==('da9965cec2648588615be3972125d43f00f9c0cb883a7c6607e1469fb2ce544e','57d486394ba41bb3edad4ef7457a2e86a90d0d18d6c91324616acb3868e5ac29','e5ad9a992c255ca8b224b6fb4617e81a6c1d6f0e942752449a682d164d50be0c','2a3fd81a0994b00c7be47beefefc5ffdb764e729262f32ac2d25170c2aadece7','83c05fa90c49908eff0914fce206485f2444a5bef2d275c586d466375f467641','bfd867722e4fd8097f8c13871ac4c5f4c0b10ac6519ddcdac623ff0636b5efab','6d12b63f64507c11fae6294dc3675ef3b8e4a30729825323052cb71ad6577114','20e3b7a5f79a64b5e11504d88b67c3d3b6d3190b175ad03f9edc22d696d3930a','0aa06c277516403d934ed3421e8de4a11ca04c66d07ddac7d176ca3edf1d1a6e','dbc56eb13b927201190a293a68ff3035d56aa819d0221b6b62c1f5b13569eebe','7031b1f9acbe8b449d6d1eb48e25adebe5e767fadc212c08df527d0cfb291a2c','2593e0a53fedd55ccadfc50549a00e16d62d269988b34f55f3fcf7252feb6e2c','a96ead828f24e3924724348e2861c28f18aaf2e1ad1c826b5618a4fbd4d73142','92bdeb947544c7fd7714276ddb9a80ad389b546d34ab177d071e090a762db150','b336cca5ed05ba3a7b93d912467f19d3d787242c33806de024fb059a95803fb0','fdfcf4a86651f4cfbcf8650bd6d8b77455cd763041df59306884c9497e24d7e7','f620709a1020d8a34ccd9fb6c5d9ebcdab4b6622e3fb18b7e4f14f8671b279d4','49231cc5b87cbb326ad24df2ec91bf71463804228b16b65a6392f1069f2ebf15','23f00463f02d33146a225de7a25ec7ae2b3152c9a8f16a8ff3eefcc3e2a46d0e','34fa2530af107c1c956e0c68ce64fe671d49aab6bf51f23d305c3fee68325959','48a3db1e0bd19c2d8b3a915d698a19552ce74b849225fcb5ce16275c77301aba','f07beb987301dbcd18e85589509e71ba7e7c1c66be360591334ebf2790b48d79','8c5b40f5cd1a797a810c422af2f176c04798f82554826e5babe14f69eba25f0d','da9f87be27cf17aa1a3ad9b14a4092cc9b73edf530c0c9bc3757018341e74f23','4ea5faba6958e6654b5716244594a92a7f4cee679b1595d9d45d2b7e845cae4a','6e79f19bc2a2d5376279b4f8cbdd9bc8f930fe50e89d52acb17cb7181d514b34','841892c06a04820154cfb7fedba0c58455f22285a7adbea10b9f2915e96f10af','5483b4ebf06c7c5c564b952236db76f1b5e56db409bb415d74f97c3ef385ebb6','0c84bbb078fc474a51ea4c5bf7c55f535fdc987b47e5c519c43af5ef07156ca5','93bff9b633f0d20758166419b042a143c05498a3f5af4f4e2be6f8504d5f276c','2be75a9528a44c45265c44efea265c03d631b01ff3acdec4b76124e23dcc503f','5eeb5e9bdd475308186e2b6fc0a064dfc638ad8592c3b6565fc82ef4726d5d6b','b08e57e0412739316a816069e86aa8f45899cacca4ae175aa088ce1c339957a5','04965a0b22f32c299f9c82a5986e8d42079fbcf87fc5e58fab2100798987d501','83229a01c73e02168843fd7f1672a4478000abbaf19433296630630e5ddf2073','e856371d4e698737fb39c22fa0bd9b890554633aeb20a0fbdad47ed842da1d90','6f4732e57663dfff10fce1552aaad13180f366404b23908f144ff26d47631ca3','d784c2343c908c552345b77c4717c23a2d3cdaaa2ce3902445ea341525a12309','2d4eda132585365195aebe661854a093a1b85e0245941f3ac2d2297e7afb343d','b3c36a9d83892fe93468044a8ca35ec10f9bf410103fe9ce670905cc49f57249','8cb82fe1714a6f070116c3ef60c3032010b04e78e38149f08b35c27e12f340a7','c6a681fae6d29643b9dc0eae63ce88287852bc9a7ac974244bcce74e69063c83','c42a15fa59f28898379203e482823bf66d822a855480f97ba340edacdaee2550','75e71585ac8e44453696741c5a7775230e8b59a0e2f8392825321177a7be68df','73c2a8c2174f53235d34a84ff51dd5d27d3087907d56ec52630489e334049203','3429c76cbd03cdb25c1f02e01c7967c5c7cf3c95b4e1e48d2bc7af52694870ba','7b99b456240301e38f2d57747e9a812ff19937ac9572e4d3fc9964cbe21ff52d','89400146874c15a4764a2d8e422fde8c75f869685731085b4abf536a0f04e591','f0ca8f0bcc3a173e5bc91bda02ecdf9c37c4f3482d6e3e900383857cd55c4bae','bc2c66d0dca9dd18e695b7c3571536d118779841dc444728b38801533f9c0006','dec9efa53592c25697b2a89efd09cde6a7915b562aa7d9a5271bacf5aee248f4','05aaebc9826cecc540d93f1362bbbb3e0bb19686e3cd172ed761992097270c46','c726c4b215404f177e82dc08ec476a763d0b2d8992f65af0fff84e6dbe2535e6','7c0c7c8374b7f0c5de17ac7338670146b5718c662f3024a383cb15af337e1aff','110e618f134c16e44cdfe705e87eef9db598139f084e7c7b34d530bf464b8149','385fea15057d4f84c49a0b347086dc2381f859d310bda3e2827afad0280bc189') and not set(previous+('d33d431c756daebbc4ebe1ba9354e7bdb9130a78f96d0d1703317dbd51f243b1','177dfeb25ce6e8e38274861507a259b1994e18df3663fa5d84c9dcba63e55197','161954144aee75594dfc94e37acfa726f6184a82d17f16358972e958062332f3','cf03cb20253c3b9817054e93377d9387c3a46b609aa0d326ecf246ab77ab0e16','d8066b840f2bf288555e737f78f06658d4f273b2ebd4aca401d1351bf8549b80','1dec49a1961fb51f5db28441f101501ccec7e9868f54f9c325a55cb8811357fc','f2c37ada70d6478536cba302426dfc43d25ecb3d056a1dbfa305dc3a2e3ac30a','7bc0642136adf3b03aae7e579ceda4a7b7c3dc85005aa6e10e8243c3c4a4dad5','dd4ede1a0e0b7dfbb874d1f12294d1033c6f1a4c2003228dfb4c24ded8152dab'))&set(REGISTRY_BASELINES); ok=ok and passed
+    print(f"  [{'ok' if passed else 'FAIL'}] the fence includes 385fea15 (BUILD Life Skills paths), 110e618f (older Life Skills paths), 7c0c7c83 (GROW and LAUNCH Life Skills paths), c726c4b2 (the 174 Spring 1 boards counted), 05aaebc9 (listed names in public words), dec9efa5 (cover pack retired), bc2c66d0 (search index in public words), f0ca8f0b (Art link titles), 89400146 (two precise pack titles) and 7b99b456 (Community Projects title corrections) alongside exactly da9965ce (M1: cf03cb20's rows under the folder rename), 57d48639 (ENG1, Lessons #811 and #814: 3247 rows), e5ad9a99 (A2-LIST in flight, Lessons #821: 3263 rows) , 2a3fd81a (A1-AAA in flight, Lessons #822: 3340 rows) 83c05fa9 (A1-LIST in flight, Lessons #823: 3325 rows) and bfd86772 (A1-PACKS in flight, Lessons #828: 4069 rows) 6d12b63f (AAA-LANDING in flight, Lessons #825, #829 and #830: 4113 rows) and 20e3b7a5 (TT-A2 in flight, Lessons #824, #833 and #834: 4134 rows) with 0aa06c27 (PLAY-RENAMES: 4134 rows) and dbc56eb1 (SWAP-PILOT, Lessons #861: 4134 rows) and 7031b1f9 (A1-LIST-RETURN in flight, lesson swap batch 21: 4149 rows) and 2593e0a5 (A1-LIST Science weeks 1-2 in flight, lesson swap batch 27: 4163 rows) and a96ead82 (A1-LIST Vocational in flight, lesson swap batch 28: 4176 rows) and 92bdeb94 (A1-LIST Careers in flight, lesson swap batch 29: 4196 rows) and b336cca5 (A1-LIST DT in flight, lesson swap batch 46: 4208 rows) and fdfcf4a8 (A1-LIST Community Projects in flight, lesson swap batch 47: 4232 rows) and f620709a (A1-LIST Vocational strands in flight, lesson swap batch 48: 4252 rows) and 49231cc5 (A1-LIST Food pilot in flight, lesson swap batch 49: 4255 rows) and 23f00463 (A1-LIST rest of Food in flight, lesson swap batch 53: 4270 rows) and 34fa2530 (A1-LIST Life Skills in flight, lesson swap batch 50: 4288 rows) and 48a3db1e (A1-LIST Vocational personal skills in flight, lesson swap batch 54: 4300 rows) and 93bff9b6 (A2-HOSP Vocational hospitality in flight, lesson swap batch 56: 4312 rows) and 2be75a95 (A2-LIST Life Skills money in flight, lesson swap batch 57: 4316 rows) and 5eeb5e9b (A1-LIST Life Skills home in flight, lesson swap batch 58: 4321 rows), f07beb98 (SIGNAL-HEIST on the carrier: 4289 rows), 8c5b40f5 (SIGNAL-HEIST on Lessons main: 4301 rows); da9f87be (LAYER-PRESS on the carrier: 4290 rows), 4ea5faba (LAYER-PRESS on Lessons main: 4302 rows), 6e79f19b (MAGNET-MATES on the carrier: 4291 rows), 841892c0 (MAGNET-MATES on Lessons main: 4303 rows), 5483b4eb (HILL-HOUND on the carrier: 4292 rows), 0c84bbb0 (HILL-HOUND on Lessons main: 4304 rows), b08e57e0 (SKY-SEEDER and LIFT-SHIFT on the carrier: 4294 rows), 04965a0b (SKY-SEEDER and LIFT-SHIFT on Lessons main: 4323 rows), 83229a01 (RUTLINE on the carrier: 4295 rows), e856371d (RUTLINE on Lessons main: 4324 rows), 6f4732e5 (MERIDIAN-BAY on the carrier: 4295 rows), d784c234 (MERIDIAN-BAY on Lessons main: 4324 rows), 2d4eda13 (SEARCH-REFRESH on the carrier: 4295 rows) b3c36a9d (SEARCH-REFRESH on Lessons main: 4324 rows) 8cb82fe1 (SWEEP-B on the carrier: 4295 rows) c6a681fa (SWEEP-B on Lessons main: 4324 rows) and c42a15fa (GLASSWING-MANOR on carrier e6fdd516 and Lessons main: 4325 rows); 75e71585 (SPRING-1 W01+W02 on carrier e6fdd516 and Lessons main: 4441 rows); 73c2a8c2 (SPRING-1 W03-W06 on carrier e6fdd516 and Lessons main: 4673 rows), 3429c76c (CHALLENGE-V2: 4667 rows, the 6 Challenge staff-sheet rows removed); d33d431c retired at ENG1; 177dfeb2 retired at R-RAISE; dd4ede1a retired at M-AD; 7bc06421 retired at M-AB; f2c37ada retired at M-S; 1dec49a1 retired at M-N; d8066b84 retired at the B follow-up; 16195414 and cf03cb20 retired at M1; e8882f70 retired at the vg follow-up, dcc90960 at the us follow-up, 5c4fc989 at the up follow-up, 1a358a41 at the uj follow-up, 60e0cd4c at the uf follow-up and 08c427b8 at the tq follow-up; no half of any earlier W1 pair nor the io-3 pair's first half")
     # GC1 second unit: both current and historical source trees, plus firing controls.
     ict='/Lessons/ICT/Teaching_Packs/'
     legacy=row(ict+'GROW/old.pdf'); gc1=row(GC1_PREFIX+'Week_01/pupil.pdf'); ict_a2=row(ICT_A2_PUBLIC_PREFIX+'GROW_ICT_A2_W01/Public/ICT_GROW_A2_W01.html')
@@ -687,6 +894,85 @@ def self_test():
     errors,retained=registry_partition(other+[ict_a2]+reviewed,{ict:installed_gc1_rows(reviewed,True)},{ict:True})
     passed=len(errors)==0 and retained==other+[ict_a2]; ok=ok and passed
     print(f"  [{'ok' if passed else 'FAIL'}] ICT Autumn 2 Public rows stay in retained: {len(errors)} error(s), retained {len(retained)}")
+    # The reviewed offline exception, proved on planted bytes and on the real tables. Only the reviewed worker bytes and the
+    # reviewed page call pass; every other route, byte change, second call or cache call is red.
+    wr,pr_='/Lessons/kits/class_tools/w.js','/Lessons/kits/class_tools/p.html'
+    wb=b"self.addEventListener('fetch',e=>{caches.open('x')})"; call="navigator.serviceWorker.register('w.js', { scope: './p.html' })"
+    tw,tp={wr:sha256(wb).hexdigest()},{pr_:call}
+    off_cases=[  # (label, route, bytes, expected red)
+        ('the reviewed worker at its pinned bytes', wr, wb, False),
+        ('the reviewed worker with one byte added', wr, wb+b' ', True),
+        ('the reviewed worker bytes at another route', '/Lessons/kits/class_tools/other.js', wb, True),
+        ('the reviewed worker bytes on the Apps estate', '/Apps/w.js', wb, True),
+        ('the reviewed page with the call once', pr_, ('<script>'+call+'</script>').encode(), False),
+        ('the reviewed page with the call twice', pr_, ('<script>'+call+call+'</script>').encode(), True),
+        ('the reviewed page with the call and a cache call', pr_, ('<script>'+call+";caches.open('x')</script>").encode(), True),
+        ('the reviewed page registering another worker', pr_, b"<script>navigator.serviceWorker.register('evil.js')</script>", True),
+        ('the reviewed call on another page', '/Lessons/Science/x.html', ('<script>'+call+'</script>').encode(), True),
+        ('a page with no offline code', '/Lessons/Science/x.html', b'<p>plain</p>', False),
+    ]
+    for label,route,data,expected in off_cases:
+        passed=offline_cache_unreviewed(route,data,tw,tp)==expected; ok=ok and passed
+        print(f"  [{'ok' if passed else 'FAIL'}] offline exception: {label} -> {'red' if expected else 'passes'}")
+    real_page=next(iter(REVIEWED_OFFLINE_PAGE.values()))
+    passed=(list(REVIEWED_OFFLINE_WORKER)==['/Lessons/kits/class_tools/my_tools_sw.js'] and list(REVIEWED_OFFLINE_PAGE)==['/Lessons/kits/class_tools/My_tools.html']
+            and REVIEWED_OFFLINE_WORKER['/Lessons/kits/class_tools/my_tools_sw.js']=='47bbc1ae16d2d6dd4264f543a458c3a844f87d8d58f3535d4eeee3572fb66a46'
+            and offline_cache_unreviewed('/Lessons/Science/x.html',('<script>'+real_page+'</script>').encode())
+            and offline_cache_unreviewed('/Lessons/kits/class_tools/my_tools_sw.js',b"caches.open('x')")
+            and not offline_cache_unreviewed('/Lessons/kits/class_tools/My_tools.html',('<script>'+real_page+'</script>').encode()))
+    ok=ok and passed
+    print(f"  [{'ok' if passed else 'FAIL'}] the real exception is two My tools routes, the worker pinned at 47bbc1ae; CONTROL: the real call on another page and other worker bytes are red")
+    complete = {**COMPANION_PAIR, **COMPANION_PAGES}
+    passed = (set(COMPANION_PAIR) == set(REVIEWED_OFFLINE_WORKER) | set(REVIEWED_OFFLINE_PAGE)
+              and len(complete) == 13 and len(set(complete.values())) == 13
+              and not companion_mismatches(complete) and not companion_mismatches(REVIEWED_OFFLINE_WORKER))
+    passed = (passed and len(SCIENCE_SET) == 13 and len(set(SCIENCE_SET.values())) == 13
+              and not companion_mismatches(SCIENCE_SET))
+    passed = (passed and len(CATCHUP_KEYS) == 3 and len(CATCHUP_SET) == len(set(CATCHUP_SET.values())) == 13
+              and not companion_mismatches(CATCHUP_SET))
+    for route in CATCHUP_SET:
+        missing = CATCHUP_SET.copy()
+        del missing[route]
+        passed = (passed and companion_mismatches(missing) == [route]
+                  and companion_mismatches({**CATCHUP_SET, route: '0' * 64}) == [route])
+    for route in CATCHUP_KEYS:
+        passed = (passed and companion_mismatches({**CATCHUP_SET, route: SCIENCE_SET[route]}) == [route]
+                  and bool(companion_mismatches({**SCIENCE_SET, route: CATCHUP_SET[route]})))
+    for route in SCIENCE_SET:
+        missing = SCIENCE_SET.copy()
+        del missing[route]
+        passed = (passed and companion_mismatches(missing) == [route]
+                  and companion_mismatches({**SCIENCE_SET, route: '0' * 64}) == [route])
+    for route in SCIENCE_UPDATES:
+        passed = (passed and companion_mismatches({**SCIENCE_SET, route: complete[route]}) == [route]
+                  and bool(companion_mismatches({**complete, route: SCIENCE_SET[route]})))
+    page_route = CLASS_ROOT + 'My_tools.html'
+    for page_sha in SCIENCE_PAGE_SHAS:
+        updated = {**SCIENCE_SET, page_route: page_sha}
+        passed = (passed and not companion_mismatches(updated) and len(set(updated.values())) == 13 and updated != SCIENCE_SET
+                  and bool(companion_mismatches({**complete, page_route: page_sha})))
+        for route in updated:
+            missing = updated.copy()
+            del missing[route]
+            passed = (passed and companion_mismatches(missing) == [route]
+                      and companion_mismatches({**updated, route: '0' * 64}) == [route])
+        for route in set(SCIENCE_UPDATES) - {page_route}:
+            passed = passed and companion_mismatches({**updated, route: complete[route]}) == [route]
+    for page_sha in REVIEWED_PAGE_SHAS:
+        updated = {**complete, CLASS_ROOT + 'My_tools.html': page_sha}
+        passed = passed and not companion_mismatches(updated) and len(set(updated.values())) == 13 and updated != complete
+        for route in updated:
+            missing = updated.copy()
+            del missing[route]
+            passed = (passed and companion_mismatches(missing) == [route]
+                      and companion_mismatches({**updated, route: '0' * 64}) == [route])
+    for route in complete:
+        missing = complete.copy()
+        del missing[route]
+        passed = (passed and companion_mismatches(missing) == [route]
+                  and companion_mismatches({**complete, route: '0' * 64}) == [route])
+    ok = ok and passed
+    print(f"  [{'ok' if passed else 'FAIL'}] offline tools accept the complete set and reject each missing or altered file")
     for markup,expected in cases:
         p=Refs(); p.feed(markup)
         named=any('madebymatt-play.uk' in v for (t,a,v) in p.automatic)

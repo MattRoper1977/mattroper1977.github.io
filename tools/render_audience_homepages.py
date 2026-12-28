@@ -52,7 +52,7 @@ SEARCH_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="1
 # audience data file.
 TEACHER_TASKS = [
     ("teach-a-lesson", "#2F6B4D", "Teach a lesson", "Go straight to classroom-ready lessons and teaching sequences."),
-    ("plan-a-sequence", "#405FA8", "Plan a sequence", "Find BUILD, GROW, LAUNCH and other pathway or scheme material."),
+    ("plan-a-sequence", "#405FA8", "Plan a sequence", "Find BASE, TRACK, SUMMIT and other pathway or scheme material."),
     ("assess-understanding", "#9A6332", "Assess understanding", "Open quick checks, exit tickets and feedback tools."),
     ("capture-evidence", "#6E58B8", "Capture evidence", "Use evidence-aware resources and the Evidence Binder."),
     ("manage-learner-information", "#0E7490", "Manage learner information", "Reach registers, cohort tools and local data workflows."),
@@ -222,7 +222,11 @@ def scripts(audience: dict[str, Any] | None = None) -> str:
             '<script defer src="/assets/mbm-audience.js"></script>'
             '<script defer src="/assets/mbm-search.js"></script>'
             '<script defer src="/assets/mbm-recent.js"></script>'
-            '<script defer src="/assets/mbm-platform.js"></script>')
+            '<script defer src="/assets/mbm-platform.js"></script>'
+            # Public words on catalogue text (BASE/TRACK/SUMMIT, general words
+            # for names); see assets/mbm-public-words.js and
+            # tools/check_public_words.py.
+            '<script defer src="/assets/mbm-public-words.js"></script>')
     if audience is not None and not audience.get("adultFeatures"):
         base += '<script defer src="/assets/mbm-pupil-search.js"></script>'
     return base
@@ -776,7 +780,7 @@ HUD_END = "  /* MBM-HOMEPAGE-CHOICES:END */"
 # The second generated region in hud.js, from a different source: the canonical
 # game inventory. hud.js decided what kind of page it was on from four path
 # patterns, and the site's own root-level games - /echovault/, /relicforge/,
-# /fracture/, /olympics/ and the rest - matched none of them. A script tag
+# /fracture/, /worldstage/ and the rest - matched none of them. A script tag
 # alone gave them nothing, because BACK resolved null and mount() had nothing
 # to append. That is the whole reason they were stranded.
 #
