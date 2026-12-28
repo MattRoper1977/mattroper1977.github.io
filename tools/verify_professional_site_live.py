@@ -247,7 +247,7 @@ def j93_home_markers() -> tuple[str, ...]:
         '<link rel="stylesheet" href="/assets/home.css">',
         '<script defer src="/assets/home.js"></script>',
         '<div data-mbm-theme-slot>',
-        f'<a class="mbm-unified-search" href="{J93_SEARCH_TARGET}" aria-label="Search">',
+        f'<a class="mbm-unified-search" href="{J93_SEARCH_TARGET}" aria-label="Search site">',
     ) + tuple(
         f'<a class="home-door-card" data-slot-attr="href:audiences.doors.{i}.route" href="{route}">'
         for i, route in enumerate(J93_DOOR_ROUTES)
