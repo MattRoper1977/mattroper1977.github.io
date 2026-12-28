@@ -661,7 +661,7 @@ def build(output, lessons, apps=None, allow_sparse=False):
                 worker = {
                     '21aad8d700efbd1e7638b9f4bf81ee284318fc38d788d0149fb20aa90ca44e1e': 'class-tools-worker.js',
                     '7e9a98b3fae9059ab4dd230875156441c78f9d8eb59dcc603e1e0932bc0ba803': 'class-tools-worker-science.js',
-                    '2a1abaffe2530416b757003506dc62ab280dd62e9cd8344546f419c993a215df': 'class-tools-worker-catchup.js',
+                    'e9bded3229f4f8c122b2fd24655237e08b133ad4f1966e97bb5db13612306f4b': 'class-tools-worker-catchup.js',
                 }.get(hashlib.sha256(p.read_bytes()).hexdigest())
                 if worker is None:
                     raise ValueError('Review changed offline worker before publication')

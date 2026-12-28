@@ -691,6 +691,7 @@ SCIENCE_PAGE_SHAS = (SPRING2_LINK_PAGE_SHA, CHALLENGE_LINK_PAGE_SHA)
 # Require all thirteen pages and worker together. Reject either half alone.
 CATCHUP_SET = {
     **SCIENCE_SET,
+    # Frozen 28 Dec 2026. Pin the published catch-up pair and its matching offline worker.
     CLASS_ROOT + 'My_tools.html': 'e62ccac324d056f4163b3a78bcef9946fc6e5441f534b3426dc02bebcaa28934',
     CLASS_ROOT + 'Quick_capture.html': '703368f68331adce987b831627e40fe0277b67171d8dc6c4d215ecfb1b26be79',
     CLASS_ROOT + 'my_tools_sw.js': 'cc418f2a483e5b80048c9f3e3dfa46ba28d2af0340f7be6b3bd038b642beeaba',
