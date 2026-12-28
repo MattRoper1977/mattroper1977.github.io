@@ -111,8 +111,8 @@ def card_of(row):
     s = str(row.get('subject') or ''); f = str(row.get('family') or '')
     if re.search(r'science|biology|chemistry|physics', s, re.I): return 'science'
     if re.search(r'humanities|religio|\bRE\b|history|geography', s, re.I): return 'humanities-re'
-    if re.search(r'\bart\b|arts award', s, re.I): return 'art-studio'
-    if re.search(r'ASDAN|PSHE|FoodWise|D&T|life ?skills|Vocational|PfA', s + ' ' + f, re.I): return 'lifeskills'
+    if re.search(r'\bart\b|arts award|arts evidence', s, re.I): return 'art-studio'
+    if re.search(r'ASDAN|PSHE|FoodWise|Personal development|D&T|life ?skills|Vocational|PfA', s + ' ' + f, re.I): return 'lifeskills'
     return 'x-' + slugify(s)
 
 
