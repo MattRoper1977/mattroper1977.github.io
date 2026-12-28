@@ -406,10 +406,11 @@ async function suite(browser, mutation, cases = report.cases) {
           'The maker\'s note on / is rendered (box ' + Math.round(shown.w) + 'x' + Math.round(shown.h) + (shown.hiddenBy.length ? ', hidden by ' + shown.hiddenBy.join('; ') : '') + (shown.checked ? '' : ', checkVisibility false') + ')');
         assert.equal(sha256(normNote(shown.innerText)), sha256(normNote(drafted[0])), 'The maker\'s note on / renders the draft\'s own note (sha256 of its normalised innerText)');
       }
-      // EDU-HEADER-BRAND-20260915: once in the header brand lock-up, once in the footer.
+      // Redesign choice 4 (Matt, 22 November 2026): the line is in the footer only; the header is one row without it.
       const lbe = (text.match(/Learn • Build • Explore/g) || []).length;
-      assert.equal(lbe, 2, '"Learn • Build • Explore" exactly twice on ' + route + ' (header brand and footer)');
-      assert.equal(await page.locator(HEADER + ' .mbm-unified-brand small').count(), 1, 'The header line is the brand lock-up tagline on ' + route);
+      assert.equal(lbe, 1, '"Learn • Build • Explore" exactly once on ' + route + ' (the footer)');
+      assert.equal(await page.locator(HEADER + ' .mbm-unified-brand small').count(), 0, 'The header carries no tagline on ' + route);
+      assert.equal(await page.locator('footer').evaluateAll(fs => fs.reduce((n, f) => n + (f.textContent.match(/Learn • Build • Explore/g) || []).length, 0)), 1, 'The one line is inside the footer on ' + route);
       // vocabulary grep: each occurrence is the surviving name or a listed defect
       const defects = (fixtures.appendix.vocabularyDefects.routes[route] || {});
       const counts = Object.fromEntries(fixtures.appendix.vocabularyDefects.terms.map(t => [t, text.split(t).length - 1]));

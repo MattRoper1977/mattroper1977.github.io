@@ -47,6 +47,41 @@ exports.verify = async ({page, origin}) => {
     assert((await result.first().getAttribute('href')).endsWith(encodeURI(lesson.file)));
   }
   await page.setViewportSize({width:390,height:844});
+  // Spring 2 uses query-string links. Preserve every code, and keep Spring 1 Week 2 separate.
+  const spring2 = '/spring-2/?lesson=';
+  const entries = (await (await page.request.get(origin + '/data/mbm-unified-search.json')).json()).entries;
+  const boardLinks = entries.filter(e => e.route.startsWith(spring2));
+  assert.equal(boardLinks.length, 133);
+  assert.equal(new Set(boardLinks.map(e => e.route)).size, 133);
+  assert.deepEqual([1,2,3,4,5].map(n => boardLinks.filter(e =>
+    e.route.includes('_S2_W0' + n) && e.meta.startsWith('Spring 2 · Week ' + n + ' · ')).length),
+    [27,27,28,27,24]);
+  const code = 'SCI_BUILD_S2_W02_L1';
+  const directBoard = spring2 + code;
+  await page.goto(origin + '/resources/?q=Spring+2');
+  await page.locator('#lessonList a[href="' + directBoard + '"]').waitFor();
+  assert.deepEqual(await page.locator('#lessonList a[href^="/spring-"]').evaluateAll(as =>
+    as.map(a => a.getAttribute('href')).sort()), boardLinks.map(e => e.route).sort());
+  await page.locator('#rxSubs').selectOption('science');
+  await page.locator('#rxPath').selectOption('BUILD');
+  await page.locator('#rxSearch').fill('Spring 2 Week 2');
+  assert.deepEqual(await page.locator('#lessonList a[href^="/spring-"]').evaluateAll(as =>
+    as.map(a => a.getAttribute('href')).sort()), [directBoard, spring2 + 'SCI_BUILD_S2_W02_L2']);
+  await page.keyboard.press('Control+k');
+  await page.locator('#edu-cmd-input').fill(code);
+  await page.locator('#edu-cmd-list a[href="' + directBoard + '"]').waitFor();
+  await page.keyboard.press('Escape');
+  await page.goto(origin + '/for/pupils/');
+  assert.equal(await page.locator('#pupil-spring a[href="/spring-2/"]:visible').count(), 1);
+  await page.goto(origin + '/Lessons/');
+  await page.locator('#hub-spring-boards').waitFor({state: 'attached'});
+  await page.locator('#search').fill(code);
+  const springLink = page.locator('#hub-spring-list a[href="' + directBoard + '"]');
+  await springLink.waitFor();
+  assert.equal(await page.locator('#hub-spring-heading').textContent(), 'Spring 2 boards');
+  await springLink.click();
+  await page.locator('#s2menu').waitFor();
+  assert.equal(await page.locator('#title').textContent(), boardLinks.find(e => e.route === directBoard).title);
   // Week filters alone missed missing boards in the ordinary half-term list.
   await page.goto(origin+'/Lessons/');
   await page.locator('#scards a[data-spring-hub]').first().waitFor();

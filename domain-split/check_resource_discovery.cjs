@@ -185,15 +185,19 @@ async function responsiveChecks(browser) {
       await check(`${width}-${route}-obvious-learning-navigation`, page, async () => {
         await goto(page, route);
         assert.equal(await page.locator(collectionNav).count(), 1, 'Each hub needs one obvious Learning areas navigation');
-        const nav = page.locator(collectionNav), labels = await nav.innerText();
+        const nav = page.locator(collectionNav), labels = await nav.evaluate(e => e.textContent);
         for (const label of ['Lessons', 'Resources', 'Tools']) assert(labels.includes(label), `${route} lacks ${label}`);
+        const compact = !(await nav.isVisible());
+        if (compact) await page.locator('.mbm-unified-menu > summary').click();
+        const visibleLinks = compact ? page.locator('.mbm-unified-panel .mbm-menu-group').first() : nav;
         const links = [];
         for (const target of ['/Lessons/', '/resources/', '/tools/']) {
-          const link = nav.locator('a').filter({ hasText: target === '/Lessons/' ? /^Lessons$/ : target === '/resources/' ? /^Resources$/ : /^Tools$/ }).first();
+          const link = visibleLinks.locator('a').filter({ hasText: target === '/Lessons/' ? /^Lessons$/ : target === '/resources/' ? /^Resources$/ : /^Tools$/ }).first();
           assert.equal(routeOf(await link.getAttribute('href'), route), routeOf(target));
           links.push({ target, bounds: await hitTarget(link) });
         }
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), 'Horizontal overflow on discovery hub');
+        if (compact) await page.locator('.mbm-unified-menu > summary').click();
         await page.evaluate(() => scrollTo(0, 0));
         return { links, screenshot: await shot(page, `${width}-${route === '/' ? 'home' : route}-discovery`) };
       });

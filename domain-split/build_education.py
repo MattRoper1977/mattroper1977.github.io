@@ -547,6 +547,47 @@ def clean_shell(text, is_game, prefix):
 SPRING_SKILLS = ('Money', 'Time', 'Measuring', 'Vocabulary', 'Speaking', 'Forms')
 
 
+def add_spring_two(site, data, lanes, lessons, quick):
+    """Use only the seven public fields in the card table. Verify against the actual picker."""
+    from ast import literal_eval
+    from collections import Counter
+
+    hub = site / 'spring-2'
+    page = hub / 'index.html'
+    if hub.is_symlink() or page.is_symlink() or not page.is_file():
+        raise ValueError('Missing or linked Spring 2 picker')
+    source = page.read_text(encoding='utf-8')
+    if (source.count('const lessons=') != 1 or data.count('const springTwo = ') != 1
+            or data.count('const springRoutes = ') != 1):
+        raise ValueError('Expected one public Spring 2 table, route map and picker')
+    # Read literals only. No script execution, board answers or activity text in either search index.
+    picker, _ = json.JSONDecoder().raw_decode(source.split('const lessons=', 1)[1])
+    rows, _ = json.JSONDecoder().raw_decode(data.split('const springTwo = ', 1)[1])
+    routes = literal_eval(data.split('const springRoutes = ', 1)[1].split(';', 1)[0])
+    if (len(rows) != 133 or len(picker) != len(rows) or {row[0] for row in rows} != set(picker)
+            or Counter(row[-1] for row in rows) != {1: 27, 2: 27, 3: 28, 4: 27, 5: 24}
+            or {row[1] for row in rows} != set(routes)):
+        raise ValueError('Spring 2 search, subjects and five teaching weeks must agree')
+    for code, subject, pathway, part, title, summary, week in rows:
+        cards = routes[subject]
+        board = picker[code]
+        lane = lanes[pathway]
+        match = re.fullmatch(r'[A-Z_]+_S2_W0([1-5])(?:_L([1-3]))?', code)
+        if (not match or int(match[1]) != week or int(match[2] or 1) != part
+                or (title, subject, summary, week) != (board['title'], board['subject'], board['goal'], board['week'])
+                or board['lane'] != ('All pathways' if lane == 'ALL' else lane.title())
+                or not isinstance(cards, list) or not cards
+                or not all(re.fullmatch(r'[a-z0-9-]+', card) for card in cards)):
+            raise ValueError('Invalid Spring 2 search entry or destination: ' + code)
+        keys = [code, subject, pathway, lane, f'Lesson {part}', f'Week {week}', 'Spring 2', summary]
+        route = f'/spring-2/?lesson={code}'
+        lessons.append(dict(type='lesson', title=f'{title} · Spring 2 · Week {week}', subject=subject,
+                            keywords=keys, _href=route, _fmt='html', _tier=pathway, _cards=cards))
+        quick.append(dict(title=title, route=route, kind='lessons',
+                          meta=f'Spring 2 · Week {week} · {subject} · {lane}',
+                          hay=' '.join([title, *keys]).lower()))
+
+
 def index_spring_boards(site, ordered):
     """Add the same reviewed board routes to Resources and Quick find, without creating pack rows."""
     from collections import Counter
@@ -598,20 +639,27 @@ def index_spring_boards(site, ordered):
                           meta=f'Spring 1 · Week {week} · {subject} · {lane}',
                           hay=' '.join([title, *keys]).lower()))
 
+    add_spring_two(site, data, lanes, lessons, quick)
+
     # Leave the first twelve header suggestions and the existing sort order intact.
     if len(ordered) < 12 or {row['route'] for row in ordered} & {row['route'] for row in quick}:
-        raise ValueError('Quick find defaults or Spring 1 routes have changed')
+        raise ValueError('Quick find defaults or spring routes have changed')
     page = (site / 'resources/index.html').read_text(encoding='utf-8')
     render = 'function render(){'
     selector = ('  const lessons=(q||unit)?S.rows.filter(r=>isLesson(r)&&(!sub||r._card===sub)'
                 '&&(!pw||r._tier===pw)&&(!unit||r.unit===unit)&&matches(r,q)):[];')
     if page.count(render) != 1 or page.count(selector) != 1 or 'const boardLessons=' in page:
-        raise ValueError('Review the Resources filters before adding Spring 1 search')
+        raise ValueError('Review the Resources filters before adding spring search')
     payload = json.dumps(lessons, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     page = page.replace(render, 'const boardLessons=' + payload + ';\n' + render)
     # Search only. Keep the catalogue's default view and unit filters unchanged.
-    extra = ("  if(q&&!unit) lessons.unshift(...boardLessons.filter(r=>(!sub||r._cards.includes(sub))"
-             "&&(!pw||r._tier===pw||r._tier==='ALL')&&matches(r,q)));")
+    # A term or week number must match the label. "Spring 2" must not match Spring 1 Week 2.
+    extra = r"""  if(q&&!unit) {
+    const labels=q.match(/\b(?:spring|week)\s+\d+\b/g)||[];
+    lessons.unshift(...boardLessons.filter(r=>(!sub||r._cards.includes(sub))
+      &&(!pw||r._tier===pw||r._tier==='ALL')
+      &&labels.every(label=>r.keywords.some(k=>k.toLowerCase()===label.replace(/\s+/g,' ')))&&matches(r,q)));
+  }"""
     write(site, 'resources/index.html', page.replace(selector, selector + '\n' + extra))
     ordered[12:12] = quick
     return len(quick)
@@ -688,6 +736,25 @@ def build(output, lessons, apps=None, allow_sparse=False):
             if name=='lessons' and p.suffix=='.html' and (lessons/'assets/catalogue/lesson-navigation.js').is_file():
                 text=target.read_text()
                 public_text=reviewed_art_copy(relative, p, text) if relative.startswith("Art/") else text
+                # The original staff guidance is a source-only file. Keep the reviewed
+                # checklist here so the public observation page has no missing destination.
+                if relative == 'Humanities/Pupil_Voice_Loop_Humanities/specimens/START_HERE.html':
+                    original_link = ' · <a href="SPECIMEN_ACCEPTANCE.md">Acceptance standard</a></p>'
+                    if public_text.count(original_link) != 1:
+                        raise ValueError('Review the Humanities checklist against the source page')
+                    public_text = public_text.replace(original_link, """</p>
+<details><summary>Acceptance standard</summary>
+<p>Use these checks before trying the activity again.</p>
+<ul>
+<li>Keep the source lesson and the original pupil-written ending intact. Give pupils a real choice within clear limits.</li>
+<li>Use evidence to decide what is historically accurate. Explain the source of each example and identify constructed material.</li>
+<li>Ask the audience to listen and restate what they heard. Report back on what changed because of the pupils’ contribution.</li>
+<li>Record one teaching change and one next step. Avoid extra codes, tallies, marks, copies or follow-up queues.</li>
+<li>Change how pupils take part while keeping the same historical judgement. Keep the ideas and wording their own.</li>
+<li>Keep personal or family disclosure optional. Follow school procedures for concerns and keep safeguarding details out of the record.</li>
+<li>Make only claims supported by the evidence. Have pupil wording reviewed and approved before use.</li>
+</ul>
+<p>If a check fails, simplify the activity before using it again.</p></details>""")
                 shown=public_lesson_notes(lesson_display.correct(public_text,relative))
                 # Class tools match on their own word lists and keep offline copies by digest.
                 if not relative.startswith('kits/'):
@@ -858,6 +925,11 @@ def build(output, lessons, apps=None, allow_sparse=False):
         report['spring_board_count'] = index_spring_boards(output / 'education-site', ordered)
         write(output / 'education-site', 'data/mbm-unified-search.json', json.dumps({'schema': 1, 'entries': ordered}, ensure_ascii=False))
         report['unified_search_count'] = len(ordered)
+        # The source manifest and each archived file were verified by lessons_archive.
+        from quick_find import refresh as refresh_quick_find
+        archive = lessons / LESSONS_ARCHIVE
+        if archive.is_file():
+            report['archived_search_links'] = refresh_quick_find(output, json.loads(archive.read_text(encoding='utf-8')))
     # Enrichment must never reintroduce excluded discovery records. Run after
     # every generator, including overlays, Apps, audiences and usage metadata.
     for name, (_, prefix) in roots.items():
