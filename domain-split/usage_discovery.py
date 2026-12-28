@@ -93,6 +93,8 @@ def retain_catalogue_identity(rows):
     build input only. Public catalogue wording comes directly from Lessons.
     """
     raw = (HERE / 'catalogue-usage-aliases.json').read_bytes()
+    # Pinned on 28 December 2026 for Lessons #931 to preserve existing usage records.
+    # Recheck the route and field mappings against the published registry before updating this digest.
     if sha256(raw).hexdigest() != 'e3321eac76fa950fa2e9d634f848624e478ac463f49229b9fee1c3d3a754c519':
         raise ValueError('Review the catalogue usage aliases')
     aliases = json.loads(raw)
