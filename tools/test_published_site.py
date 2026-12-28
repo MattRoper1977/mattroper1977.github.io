@@ -419,6 +419,14 @@ class PublishedChromeControls(unittest.TestCase):
         self.assertNotIn('class="mbm-unified-header"', result)
         self.assertNotIn('class="mbm-unified-menu"', result)
 
+    def test_live_check_expects_the_search_link_the_header_really_builds(self):
+        # The live check runs only after a merge, so a renamed search link must fail here first.
+        import verify_professional_site_live as professional
+        expected = [m for m in professional.j93_home_markers() if 'mbm-unified-search' in m]
+        self.assertEqual(len(expected), 1)
+        built = self.navigation.header('/', [('/for/pupils/', 'Pupils')], search=professional.J93_SEARCH_TARGET)
+        self.assertEqual(built.count(expected[0]), 1)
+
     def test_record_text_is_escaped_and_never_reinterpreted_as_template(self):
         result = self.navigation.header('/', [('/for/example/?q="<&>', '{{search}} <A & B>')],
                                         search='/resources/?q="<&>{{menu}}')
