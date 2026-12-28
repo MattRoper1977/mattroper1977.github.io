@@ -369,7 +369,7 @@ def teaching_download_pages(output, lessons, site_source, rows):
         target=local_file(output,route)
         if not target or not target.is_file() or target.suffix.lower()!='.html':continue
         text=target.read_text()
-        if 'data-game-moved' in text or 'data-lesson-moved' in text:continue  # M1: moved-lesson stubs name no download
+        if any(mark in text for mark in ('data-game-moved', 'data-lesson-moved', 'data-page-moved')):continue  # M1: moved-lesson stubs name no download
         parser=Links();parser.feed(text)
         hits=[]
         for link in parser.rows:

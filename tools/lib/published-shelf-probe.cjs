@@ -129,7 +129,12 @@ function presentationContract(catalogue, discovery) {
   const canonical = [...catalogue.games, ...catalogue.activities, ...catalogue.staff];
   members(discovery.games.map(g => route(g.route)), canonical.map(g => route(g.route)), 'Presentation membership');
   const overlay = JSON.parse(fs.readFileSync('domain-split/play/activity-metadata.json', 'utf8')).routes;
-  if (previousD2(discovery)) {
+  // The pre-release probe also runs against Games #254. Require its exact feed
+  // for the former single label. New feeds must match each reviewed route.
+  const legacy = previousD2(discovery);
+  const priorLabels = legacy || require('node:crypto').createHash('sha256')
+    .update(JSON.stringify(discovery)).digest('hex') === 'efbe79225b35c1523ffba76b78104b321715904038a6070b6b7fec00177aacc9';
+  if (legacy) {
     // These four series joins were added after the prior release.
     for (const r of ['/apexrally/', '/apextennis/', '/relicforge/', '/fracture/']) delete overlay[r];
   }
@@ -141,6 +146,12 @@ function presentationContract(catalogue, discovery) {
     assert.equal(row.id, expected.id, 'Presentation identity');
     assert.equal(row.title, expected.title, 'Presentation title');
     assert.equal(row.group, group, 'Presentation audience');
+    if (group === 'activities' && !priorLabels) {
+      assert(extra.activityLabel?.trim(), 'Missing reviewed classroom label');
+      assert.equal(row.activityLabel, extra.activityLabel, 'Teacher corner label for ' + row.route);
+    } else {
+      assert.equal(row.activityLabel, undefined, 'Unexpected classroom label');
+    }
     assert.equal(Boolean(row.featured), Boolean(expected.featured), 'Presentation featured selection');
     for (const key of ['displayTitle', 'series']) assert.equal(row[key] || '', extra[key] || expected[key] || '', `Presentation ${key}`);
     assert.equal(row.genre, evidence[route(row.route)]?.genre || expected.subject || 'Other', 'Presentation genre');
@@ -204,7 +215,7 @@ async function shelfShape(page) {
 // from the page being judged.
 const MOODS_FILE = 'domain-split/play/discovery-moods.json';
 const fold = s => String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
-// The 70-game source census stays intact. Ten independent additions are
+// The 70-game source census stays intact. Sixteen independent additions are
 // verified separately. The retired runner remains available via old saves and URLs.
 // Four editions are grouped on the initial shelf and searchable separately.
 const retiredId = 'game-lessons-games-trekkers-trail-runner-tees-coast-html';
@@ -294,7 +305,7 @@ async function d2Classroom(page, activities, staff) {
     const game = activities.find(g => g.id === row.id);
     assert(row.visible, 'Teacher corner row is hidden once opened');
     assert.equal(row.title, shownTitle(game), 'Activity title');
-    assert.equal(row.label, 'Lesson activity', 'Visible audience boundary');
+    assert.equal(row.label, game.activityLabel ?? 'Lesson activity', 'Visible audience boundary');
     assert.equal(row.links.length, 1, 'Activity play link count');
     assert.equal(row.links[0].id, game.id, 'Activity play identity');
     assert.equal(route(row.links[0].href), route(game.route), 'Activity destination');

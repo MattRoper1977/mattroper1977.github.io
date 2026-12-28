@@ -11,11 +11,13 @@ REVIEW = {
     # Music lesson downloads, reviewed 20 December 2026. Each pinned pair binds
     # the curriculum source to its accessible links and three print choices.
     'ae3feece3dbe0304f5a31e82e11566b2a5084edd3c1255e7c30233f02d5c8ad1': (
-        'ca1f0751e0468f4fdbb9b704d092a177a3d80301c91ae22169b412a21d5dd217',
-        '10097ac37092259b7e410e77db712691681feade799e989b1220bb62fa0004a1', 1),
+        ('ca1f0751e0468f4fdbb9b704d092a177a3d80301c91ae22169b412a21d5dd217',
+         '66bf01b8ac6f340d4872d667d8fc6d3c794ef681789dc703a7150efcd5cc9249'),
+        'aa61aa93a7a237c1923c56a0614ba03f8d42f98388cdb44c6a3c63da1e567919', 1),
     '37b9196e50647b85b104c98dedcd17d6db66d29479bdbf158743a6c1475b169f': (
-        '7682e8254eff47f426f74941f1de57e258796fb6308570fcf77200a3ffc60083',
-        '75711ae9e42f64ad924878aa50f537b6d3684232a7d1d95e8c0570ac756e6cf7', 2),
+        ('7682e8254eff47f426f74941f1de57e258796fb6308570fcf77200a3ffc60083',
+         'c18e9583320f10686de1798f26aeec3002b94f5d4eb73a6474aaf3ae26e92e06'),
+        '219114fc53b4a9314afd20b06f955fccefdc641f71c318ec135df68ee683bd75', 2),
     # First three unit pages. The expected public bytes repair the catalogue
     # links and titles while preserving the lesson configuration.
     '3251a0f5eab172ed7e39d5f1235339ba6341676a3d0e3530c9f43f72f4ab3e24': (
@@ -80,7 +82,8 @@ def _print_choices(text):
 
 
 def _score_choices(text):
-    text = _change(text, 'href="../../../index.html"', 'href="../../../../index.html"')
+    if 'href="../../../index.html"' in text:
+        text = _change(text, 'href="../../../index.html"', 'href="../../../../index.html"')
     text = _change(text, 'Independent: keep your own part.', 'Guided: follow the score and keep your own part.')
     text = _change(text, 'Aspire: add repeats, comparison or a cue.',
                    'Independent: add a repeat, compare two attempts or give a cue.')
@@ -109,10 +112,22 @@ def _music(text, lesson, stem):
         label = escape(f'{unescape(caption)} · Art lesson {lesson} · {kind.upper()}')
         return f'<a href="{filename}" aria-label="{label}">{caption}</a>'
 
-    # The public files are siblings without the printed folder and numbering.
-    text = re.sub(r'<a href="(?:[^"/]+/)?\d{2}%20([^"/]+\.(pdf|pptx|docx))">([^<>]+)</a>', download, text)
-    if len(targets) != 14:
-        raise ValueError('Expected fourteen distinct downloads per Art lesson')
+    # The previous source numbered files in a print folder. Current pages
+    # point directly to the ten pupil files, already omitting staff material.
+    if lesson == 1:
+        text = _change(text, 'Download the whole lesson pack (zip)', 'Staff: download the whole lesson pack (ZIP)')
+    if 'Staff%20only/' in text:
+        notice = '<span>Staff can find answers, the TA brief, the cover plan and editable files in the staff pack.</span>'
+        text = _once(text, r'<a href="Staff%20only/[^"]+_Staff_Answers.pdf">Staff Answers</a>', notice)
+        staff = r'<a href="Staff%20only/[^"]+">[^<]+</a>'
+        if lesson == 1:
+            staff = r'<li style="margin:4px 0">' + staff + '</li>'
+        text, removed = re.subn(staff, '', text)
+        if removed != 3:
+            raise ValueError('Unexpected Art staff links')
+    text = re.sub(r'<a href="(?:\d{2}%20)?([^"/]+\.(pdf|pptx|docx))"(?: aria-label="[^"]+")?>([^<>]+)</a>', download, text)
+    if len(targets) != 10:
+        raise ValueError('Expected ten distinct pupil downloads per Art lesson')
     return text
 
 
@@ -161,7 +176,8 @@ def reviewed_art_copy(relative, source, text):
     if review is None:
         return text
     original, expected, music = review
-    if sha256(source.read_bytes()).hexdigest() != original:
+    accepted = original if isinstance(original, tuple) else (original,)
+    if sha256(source.read_bytes()).hexdigest() not in accepted:
         raise ValueError('Art source changed. Review before publishing.')
     result = _music(text, music, source.stem) if music else _unit(text)
     if sha256(result.encode()).hexdigest() != expected:

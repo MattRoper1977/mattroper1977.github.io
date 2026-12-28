@@ -380,42 +380,97 @@
   let cmdKind = '';
   let lastOpener = null;
 
+  const pupilPage = document.body.dataset.page === 'pupils' || /^\/for\/pupils(?:\/(?:index\.html)?)?$/.test(location.pathname);
+  const archive = /^https:\/\/github\.com\/MattRoper1977\/Lessons\/raw\/[a-f0-9]{40}\/([^?#]+)$/;
+
+  function searchRoute(value, memberPath) {
+    if (typeof value !== 'string' || !value) return '';
+    try {
+      // Two teaching tools are recorded with a full first-party address.
+      const home = 'https://madebymatt.uk';
+      if (!memberPath && value.startsWith(home + '/')) value = value.slice(home.length);
+      const match = archive.exec(value);
+      const path = decodeURIComponent(match ? match[1] : value.split(/[?#]/, 1)[0]);
+      if (/[\\\x00-\x1f\x7f]/.test(decodeURIComponent(value)) || /[:%]|\/\/|(?:^|\/)\.{1,2}(?:\/|$)/.test(path)) return '';
+      if (match) {
+        if (/[?#]/.test(path) || path.startsWith('/') || (memberPath && path !== memberPath)) return '';
+        return value;
+      }
+      return !memberPath && value.startsWith('/') && new URL(value, location.origin).origin === location.origin ? value : '';
+    } catch (_) { return ''; }
+  }
+
+  function fallbackEntries() {
+    // The general hub and page anchors may include teacher-only resources.
+    if (pupilPage) return [];
+    const fallback = [];
+    const known = new Set();
+    const rows = window.MBM_HUB?.state?.rows;
+    if (Array.isArray(rows)) rows.forEach(r => {
+      const path = r._path || r.file || r.url;
+      if (typeof path !== 'string' || !path) return;
+      const local = path.startsWith('/') ? path : '/Lessons/' + path;
+      const member = r.kind === 'pack' && Array.isArray(r.files) && r.files.find(f => f?.path === path);
+      const route = member?.download ? searchRoute(member.download, path) : searchRoute(local);
+      known.add(local);
+      if (!route) return;
+      known.add(route);
+      fallback.push({
+        title: r.displayTitle || r.title || path,
+        route,
+        kind: r.kind === 'pack' ? 'packs' : 'lessons',
+        meta: [r.subject, r.halfTerm, r._tier].filter(Boolean).join(' · '),
+        hay: [r.displayTitle, r.title, r.subject, r.family, r.unit, r.halfTerm, ...(r.keywords || [])].join(' '),
+      });
+    });
+    document.querySelectorAll('main a[href]').forEach(a => {
+      const href = searchRoute(a.getAttribute('href'));
+      const text = (a.textContent || '').replace(/\s+/g, ' ').trim();
+      if (href.startsWith('/') && text && !known.has(href)) {
+        known.add(href);
+        fallback.push({ title: text, route: href, kind: 'tools', meta: href, hay: text + ' ' + href });
+      }
+    });
+    return fallback;
+  }
+
   function loadUnifiedEntries() {
     if (searchEntries) return Promise.resolve(searchEntries);
     if (searchLoading) return searchLoading;
-    searchLoading = fetch('/data/mbm-unified-search.json', { credentials: 'same-origin' })
+    // Use the existing reviewed pupil search feed, including its explicit
+    // audience decisions, instead of downloading the staff index here.
+    const source = pupilPage ? '/data/domain-catalogue.json' : '/data/mbm-unified-search.json';
+    searchLoading = fetch(source, { credentials: 'same-origin' })
       .then(res => (res.ok ? res.json() : Promise.reject()))
       .then(data => {
-        const list = Array.isArray(data.entries) ? data.entries : [];
-        searchEntries = list;
-        return searchEntries;
-      })
-      .catch(() => {
-        const fallback = [];
-        if (window.MBM_HUB?.state?.rows) {
-          window.MBM_HUB.state.rows.forEach(r => {
-            if (r._path) {
-              fallback.push({
-                title: r.displayTitle || r.title || r._path,
-                route: '/Lessons/' + String(r._path).replace(/^\/+/, ''),
-                kind: r.kind === 'pack' ? 'packs' : 'lessons',
-                meta: [r.subject, r.halfTerm, r._tier].filter(Boolean).join(' · '),
-                hay: [r.displayTitle, r.title, r.subject, r.family, r.unit, r.halfTerm, ...(r.keywords || [])].join(' '),
-              });
-            }
-          });
-        }
-        document.querySelectorAll('main a[href]').forEach(a => {
-          const href = a.getAttribute('href') || '';
-          const text = (a.textContent || '').replace(/\s+/g, ' ').trim();
-          if (href.startsWith('/') && text) {
-            fallback.push({ title: text, route: href, kind: 'tools', meta: href, hay: text + ' ' + href });
-          }
+        if (!pupilPage) return data.entries.flatMap(item => {
+          const route = searchRoute(item?.route);
+          return route ? [{ ...item, route }] : [];
         });
-        searchEntries = fallback;
-        return searchEntries;
+        return data.pupils.filter(item => item?.safeForPupils === true && searchRoute(item.route)
+          && (item.route.startsWith('/') || data.externalRoutes?.includes(item.route))).map(item => ({
+          title: item.title, route: item.route, meta: item.subject,
+          kind: archive.test(item.route) ? 'packs' : 'lessons',
+          hay: [item.title, item.subject, item.description, ...(item.keywords || [])].join(' '),
+        }));
+      })
+      .catch(fallbackEntries)
+      .then(entries => {
+        searchEntries = entries;
+        if (!entries.length) searchEntries = searchLoading = null;
+        return entries;
       });
     return searchLoading;
+  }
+
+  // Check the board's own term and week, not numbers inside its code, title or outcome.
+  function entryMatches(item, query) {
+    if (/^\/spring-[12]\//.test(item.route)) {
+      const labels = query.toLowerCase().match(/\b(?:spring|week)\s+\d+\b/g) || [];
+      const meta = (item.meta || '').toLowerCase().split(' · ');
+      if (labels.some(label => !meta.includes(label.replace(/\s+/g, ' ')))) return false;
+    }
+    return tokensMatch(item.hay || (item.title + ' ' + (item.meta || '')), query);
   }
 
   function ensureCmdDialog() {
@@ -449,15 +504,16 @@
 
     function renderResults() {
       const q = (input.value || '').trim();
-      const rows = (searchEntries || []).filter(item => (!cmdKind || item.kind === cmdKind) && tokensMatch(item.hay || (item.title + ' ' + item.meta), q));
+      const rows = (searchEntries || []).filter(item => (!cmdKind || item.kind === cmdKind) && entryMatches(item, q));
       const shown = rows.slice(0, 12);
-      status.textContent = q ? `${rows.length} matches${rows.length > 12 ? ' (showing first 12)' : ''}` : `${rows.length} items indexed`;
+      status.textContent = !searchEntries?.length ? 'Quick find is unavailable. Please use the page search.' : q ? `${rows.length} matches${rows.length > 12 ? ' (showing first 12)' : ''}` : `${rows.length} items indexed`;
       listEl.replaceChildren();
       shown.forEach(item => {
         const li = document.createElement('li');
         li.className = 'edu-cmd-item';
         const a = document.createElement('a');
         a.href = item.route;
+        if (item.route.startsWith('https://')) a.rel = 'noreferrer external';
         const strong = document.createElement('strong');
         strong.textContent = item.title;
         const small = document.createElement('small');
@@ -552,8 +608,7 @@
     }
   });
 
-  // Spring 1 boards beside the Lessons hub search (21 Dec 2026, ruling item 4 option A).
-  // The hub's own search reads the Lessons catalogue, which holds no /spring-1/ board, so on
+  // The Lessons catalogue contains neither set of spring boards, so on
   // /Lessons/ only, and only while a query is typed, a separate labelled list shows the
   // matching boards from the same rows and matching (tokensMatch) as Quick find. The hub's
   // own results and the #search control are never touched; with no script nothing changes.
@@ -572,6 +627,7 @@
         '<h2 class="hub-spring-heading" id="hub-spring-heading">Spring 1 boards</h2>' +
         '<ul class="edu-cmd-list" id="hub-spring-list" aria-label="Spring 1 boards that match your search"></ul>' +
         '<p class="hub-spring-more"><a href="/spring-1/">All Spring 1 lessons, week by week</a></p>' +
+        '<p class="hub-spring-more"><a href="/spring-2/">All Spring 2 lessons, week by week</a></p>' +
         '</div>';
       hubBar.parentNode.insertBefore(box, hubBar.nextSibling);
       const statusEl = box.querySelector('#hub-spring-status');
@@ -580,17 +636,28 @@
       let springTimer = 0;
       let springTurn = 0;
       const clearSpring = () => { body.hidden = true; list.replaceChildren(); statusEl.textContent = ''; };
-      const renderSpring = () => {
-        const q = (hubSearch.value || '').trim();
+      const renderSpring = (initial) => {
+        const q = (hubSearch.value || (initial === true && new URLSearchParams(location.search).get('q')) || '').trim();
         const turn = ++springTurn;
         if (!q) { clearSpring(); return; }
         loadUnifiedEntries().then(entries => {
           if (turn !== springTurn) return;
-          const rows = (entries || []).filter(item => typeof item.route === 'string'
-            && /^\/spring-1\/[A-Z0-9_]+\/$/.test(item.route)
-            && tokensMatch(item.hay || (item.title + ' ' + (item.meta || '')), q));
-          if (!rows.length) { clearSpring(); return; }
-          list.replaceChildren(...rows.slice(0, SPRING_CAP).map(item => {
+          const first = entries.filter(item => typeof item.route === 'string'
+            && /^\/spring-1\/[A-Z0-9_]+\/$/.test(item.route) && entryMatches(item, q));
+          const second = entries.filter(item => typeof item.route === 'string'
+            && /^\/spring-2\/\?lesson=[A-Z0-9_]+$/.test(item.route) && entryMatches(item, q));
+          const count = first.length + second.length;
+          if (!count) { clearSpring(); return; }
+          const term = first.length && second.length ? 'Spring' : first.length ? 'Spring 1' : 'Spring 2';
+          box.querySelector('#hub-spring-heading').textContent = term + ' boards';
+          list.setAttribute('aria-label', term + ' boards that match your search');
+          box.querySelector('[href="/spring-1/"]').parentElement.hidden = !first.length;
+          box.querySelector('[href="/spring-2/"]').parentElement.hidden = !second.length;
+          // Give both terms a share of the eight results when the query is broad.
+          const split = Math.max(SPRING_CAP / 2, SPRING_CAP - second.length);
+          const shown = first.slice(0, split);
+          shown.push(...second.slice(0, SPRING_CAP - shown.length));
+          list.replaceChildren(...shown.map(item => {
             const li = document.createElement('li');
             li.className = 'edu-cmd-item';
             const a = document.createElement('a');
@@ -604,13 +671,21 @@
             return li;
           }));
           body.hidden = false;
-          statusEl.textContent = rows.length === 1 ? '1 Spring 1 board matches'
-            : rows.length + ' Spring 1 boards match' + (rows.length > SPRING_CAP ? ' (showing the first ' + SPRING_CAP + ')' : '');
+          statusEl.textContent = count === 1 ? '1 ' + term + ' board matches'
+            : count + ' ' + term + ' boards match' + (count > SPRING_CAP ? ' (showing the first ' + SPRING_CAP + ')' : '');
         }).catch(clearSpring);
       };
       hubSearch.addEventListener('input', () => { clearTimeout(springTimer); springTimer = setTimeout(renderSpring, 150); });
       hubSearch.addEventListener('search', renderSpring);
-      if ((hubSearch.value || '').trim()) renderSpring();
+      // Loading the hub catalogue may populate the field after this deferred script.
+      document.addEventListener('click', event => {
+        if (event.target.closest('[data-clear-filters]')) {
+          clearTimeout(springTimer);
+          ++springTurn;
+          clearSpring();
+        }
+      });
+      renderSpring(true);
     }
   }
 

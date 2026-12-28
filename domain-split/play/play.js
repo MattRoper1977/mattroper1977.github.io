@@ -148,11 +148,12 @@
     return {week, pack, today};
   }
   window.__playSchedule = iso => { const [Y, M, D] = iso.split('-').map(Number), s = schedule(new Date(Y, M - 1, D), null); return {date: iso, week: s.week, pack: s.pack.slug, packGames: [...s.pack.games], today: s.today, feature:feature(new Date(Y, M - 1, D))?.game.id}; };
-  function renderPick() {
-    const now = new Date(), s = schedule(now, forcedPack()), y = schedule(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1), null);
-    const heroId = data.hero && data.hero.id;
-    $('pack-tag').textContent = 'This week: ' + s.pack.name;
-    const pool = data.todayPool || [], n = pool.length, di = dayIndex(now.getFullYear(), now.getMonth(), now.getDate());
+  // The scheduled pick can be replaced when it is also Game of the week.
+  // Reconstruct yesterday's actual card using the feature in force on that date.
+  const fallbackHeroId = data.hero?.id;
+  function pickSlots(date, forced) {
+    const s = schedule(date, forced), heroId = feature(date)?.game.id || fallbackHeroId;
+    const pool = data.todayPool || [], n = pool.length, di = dayIndex(date.getFullYear(), date.getMonth(), date.getDate());
     const packIds = [...new Set(s.pack.games.filter(id => id !== heroId && byId.has(id)))];
     let todayId = s.today !== heroId && byId.has(s.today) && !packIds.includes(s.today) ? s.today : null;
     for (let step = 0; packIds.length < 3 && step < n; step++) {
@@ -166,8 +167,14 @@
       }
     }
     const slots = [...packIds.slice(0, 3), ...(todayId ? [todayId] : [])].map(id => byId.get(id)).filter(Boolean);
+    return {pack: s.pack, slots, today: byId.get(todayId)};
+  }
+  function renderPick() {
+    const now = new Date(), {pack, slots} = pickSlots(now, forcedPack());
+    $('pack-tag').textContent = 'This week: ' + pack.name;
     paint($('pick-grid'), slots.map((g, i) => cardHTML(g, 'lg', {eager: true, today: i === 3})).join(''));
-    const yg = byId.get(y.today);
+    const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+    const yg = pickSlots(yesterday, null).today;
     $('yesterday-bar').innerHTML = yg ? '<span>Yesterday’s pick:</span> <a class="yesterday-link" href="' + esc(yg.route) + '" data-play="' + esc(yg.id) + '">' + esc(title(yg)) + '</a>' : '';
   }
 
@@ -526,7 +533,7 @@
   function openInfo(g, trigger) {
     if (!g || typeof dialog.showModal !== 'function') return;
     heroTeardown(); stopMedia(); activeGame = g; returnFocus = trigger || returnFocus;
-    $('dialog-title').textContent = title(g); $('dialog-kind').textContent = g.group === 'games' && moods.get(d(g).primary) ? moods.get(d(g).primary).label : 'Lesson activity';
+    $('dialog-title').textContent = title(g); $('dialog-kind').textContent = g.group === 'games' && moods.get(d(g).primary) ? moods.get(d(g).primary).label : (g.activityLabel || 'Lesson activity');
     $('dialog-description').textContent = (d(g).blurb || g.description) + (g.chapter ? ' New chapter: ' + g.chapter + '.' : '');
     const facts = g.details || {};
     $('dialog-mood').hidden = !g.moodReason; $('dialog-mood').textContent = g.moodReason || '';

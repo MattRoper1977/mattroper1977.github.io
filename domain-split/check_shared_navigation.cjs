@@ -51,6 +51,7 @@ async function chromeFocus(control,surface,label,redProof=false) {
 (async () => {
   const browser = await chromium.launch({ headless: true });
   try {
+    await require('./check_quick_find.cjs').preflight(browser);
     const expectedTokens = await tokenReference(browser);
     for (const javaScriptEnabled of [true, false]) {
       const context = await browser.newContext({ javaScriptEnabled, viewport: { width: 390, height: 844 } });
