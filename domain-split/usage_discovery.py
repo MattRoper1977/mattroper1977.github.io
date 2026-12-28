@@ -84,6 +84,30 @@ class Links(HTMLParser):
             self.current['text']=' '.join(' '.join(self.current['text']).split());self.rows.append(self.current);self.current=None
 
 
+
+def retain_catalogue_identity(rows):
+    """Keep the established lesson reporting labels through the #931 wording update.
+
+    Each lookup binds the exact route AND proposed field value. Never change
+    a route, resource ID, event, consent choice or count. The alias file is
+    build input only. Public catalogue wording comes directly from Lessons.
+    """
+    raw = (HERE / 'catalogue-usage-aliases.json').read_bytes()
+    # Pinned on 28 December 2026 for Lessons #931 to preserve existing usage records.
+    # Recheck the route and field mappings against the published registry before updating this digest.
+    if sha256(raw).hexdigest() != 'e3321eac76fa950fa2e9d634f848624e478ac463f49229b9fee1c3d3a754c519':
+        raise ValueError('Review the catalogue usage aliases')
+    aliases = json.loads(raw)
+    for row in rows:
+        if row['source'] != 'education' or 'lesson_open' not in row['event_types']:
+            continue
+        for field in ('source_ids', 'title'):
+            identity = json.dumps([row['route'], row[field]], ensure_ascii=False).encode()
+            prior = aliases[field].get(sha256(identity).hexdigest())
+            if prior is not None:
+                row[field] = prior
+
+
 def registry(output, lessons, site_source, play_only=False):
     records={}; provenance=defaultdict(set)
     def add(source, route, title, event_type, source_id=''):
@@ -184,6 +208,8 @@ def registry(output, lessons, site_source, play_only=False):
         if 'lesson_open' in row['event_types'] and SEALED_BOARD.fullmatch(row['route']): row['count_on']='link'
         if (row['source'],row['resource_id']) in ids: raise ValueError('Duplicate shared resource identity')
         ids.add((row['source'],row['resource_id']))
+    if not play_only:
+        retain_catalogue_identity(records.values())
     return sorted(records.values(),key=lambda row:(row['source'],row['resource_id']))
 
 
