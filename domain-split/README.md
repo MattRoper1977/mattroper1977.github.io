@@ -45,7 +45,7 @@ The existing live estate stays available until its replacement is verified. Roll
 
 ## Other work
 
-David's lesson packs and Lessons PR #327 belong to the paused Lessons lane and are not rebuilt or merged here. Refresh source pins after that work is published. No changes are made to the held Site PR #216, the held form activation PR #25, or game engines. Branch protection and required checks remain enabled.
+Staff's lesson packs and Lessons PR #327 belong to the paused Lessons lane and are not rebuilt or merged here. Refresh source pins after that work is published. No changes are made to the held Site PR #216, the held form activation PR #25, or game engines. Branch protection and required checks remain enabled.
 
 ## Authoritative setup references
 

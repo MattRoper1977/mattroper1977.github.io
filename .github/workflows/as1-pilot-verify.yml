@@ -28,6 +28,18 @@ jobs:
       # AS1-H authority pinned on 2026-09-11: contains the immutable 51-conflict registry blob.
       - run: git fetch --no-tags --depth=1 origin 816ce3cbb745a1e798fdb3bb50d84644d6638f40
       - run: node tools/as1/storage-verify.cjs --self-test
+      # A stacked PR can retain its original comparison SHA after main advances.
+      # Keep the two-parent checkout and fetch that exact commit only if missing.
+      - name: Make the recorded pull request base available for storage comparison
+        if: github.event_name == 'pull_request'
+        env:
+          REVIEW_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          [[ "$REVIEW_BASE" =~ ^[0-9a-f]{40}$ ]]
+          if ! git cat-file -e "$REVIEW_BASE^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "$REVIEW_BASE"
+          fi
+          git rev-parse --verify "$REVIEW_BASE^{commit}"
       - run: node tools/as1/storage-verify.cjs data/as1-storage-registry.json
   probe:
     # Runner pin (ruling tx, as tr-1): ubuntu-latest moved to 26.04, where Playwright 1.55

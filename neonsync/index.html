@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Neon Sync — Made by Matt</title>
+<title>Neon Sync · Made by Matt</title>
 <link rel="canonical" href="https://madebymatt.uk/neonsync/">
 <meta name="description" content="A bright 3v3 arena with Point Control, Escort Rush, four teamwork-led heroes and a rhythm-reflex cabinet.">
 <meta name="theme-color" content="#080b20">
@@ -44,7 +44,7 @@ body.large-hud .objrow{font-size:15px}body.large-hud .contest{font-size:13px}bod
 <body>
 <noscript><div style="min-height:100vh;display:grid;place-items:center;padding:24px;background:#080b20;color:#fff;text-align:center"><div><h1>Neon Sync needs JavaScript</h1><p style="margin-top:10px;color:#a9b3d4">Enable JavaScript to play this offline Canvas 2D game.</p></div></div></noscript>
 <div id="app">
-<div id="splash"><div class="splash-inner"><div class="splash-name">Made by Matt</div><div class="splash-version">NEON SYNC v1.1</div><div class="splash-rule"></div></div></div>
+<div id="splash"><div class="splash-inner"><div class="splash-name">Made by Matt</div><div class="splash-version">NEON SYNC</div><div class="splash-rule"></div></div></div>
 <canvas id="game" tabindex="0" aria-label="Neon Sync arena. Move with W A S D or arrow keys, aim with the pointer, use primary with mouse or F, abilities with Q and E, and ultimate with R."></canvas>
 <div id="noCanvas"><div class="guard"><h1>Canvas unavailable</h1><p style="margin-top:10px;color:#a9b3d4">This browser cannot start Neon Sync. Try a current browser with Canvas 2D enabled.</p></div></div>
 <div id="hud" class="hidden" aria-hidden="true">
@@ -62,7 +62,7 @@ body.large-hud .objrow{font-size:15px}body.large-hud .contest{font-size:13px}bod
 </div>
 <script>
 /* ========================================================================
-   NEON SYNC v1.1 — deterministic DOM-free simulation contract
+   NEON SYNC — deterministic DOM-free simulation contract
    NS:CORE:BEGIN
    ======================================================================== */
 var NS=(function(){
@@ -144,7 +144,7 @@ function syncExitHome(){document.body.classList.toggle('has-exit-home',!!documen
 function focusFirstInDialog(){var sc=byId('screens').querySelector('.screen');if(!sc)return;var el=sc.querySelector('button:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])');if(el&&el.focus)try{el.focus({preventScroll:true})}catch(e){el.focus()}}
 function getDialogTabList(){var sc=byId('screens').querySelector('.screen');if(!sc)return null;var raw=Array.prototype.slice.call(sc.querySelectorAll('a[href],button:not([disabled]),select:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])'));var exits=Array.prototype.slice.call(document.querySelectorAll('#mbmexit-back,#mbmexit-home,#mbmhud-back,#mbmhud-home'));var all=exits.concat(raw);return all.filter(function(el){if(!el||!el.isConnected)return false;var st=getComputedStyle(el);if(st.display==='none'||st.visibility==='hidden')return false;var r=el.getBoundingClientRect();return r.width>0&&r.height>0})}
 function quietMotion(){return !!S.reduced||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}
-function showTitle(restoreFocusId){Rhythm.close();stopGame();var avg=T.ratings.length?Math.round(T.ratings.reduce(function(a,b){return a+b},0)/T.ratings.length):0;var body='<div class="titlebox"><div><h1 class="logo">NEON<span>SYNC</span></h1><span class="version-mark">v1.1 · VOLT + ESCORT RUSH</span><p class="strap">Were you <b>the teammate you’d pick?</b></p><p class="lede">Choose a role-slot 3v3 team, read the floor and combine movement, cover and objective play. Point Control and Escort Rush share one Synergy Rating.</p><div class="stat-grid"><div class="stat"><b>'+P.wins+'</b><span>wins</span></div><div class="stat"><b>'+avg+'</b><span>avg rating</span></div><div class="stat"><b>'+P.honor+'</b><span>honor level</span></div></div><div class="mode-grid"><button class="card" id="pointCard"><b>Play Point Control</b><span class="role">3v3 · offline</span><small>Race to 100%. Six-minute cap. Overtime while contested.</small></button><button class="card" id="escortCard"><b>Play Escort Rush</b><span class="role">Sound Float · 5:00</span><small>Push or hold the Float along one route and one checkpoint.</small></button><button class="card" id="heroCard"><b>Hero select</b><span class="role">Current: '+esc(NS.HEROES[G.playerHero].name)+'</span><small>Vibe enables, Prism anchors, Zest flanks and Volt disrupts.</small></button><button class="card" id="rhythmCard"><span class="cabinet-label"><i class="cabinet-light"></i><b>Rhythm Reflex</b></span><span class="role">Lounge cabinet</span><small>Four lanes. DFJK, arrows or touch. Exit safely at any moment.</small></button><button class="card" id="settingsCard"><b>Settings</b><span class="role">Accessibility</span><small>Colour presets, quiet motion, audio and control options.</small></button><button class="card" id="shopCard"><b>Dye lab</b><span class="role">Beat Coins only</span><small>Existing visual palettes and trail colours. Gameplay never changes.</small></button></div><p class="note" style="margin-top:18px">Made by Matt · offline-first · no accounts · progress stays on this device</p></div></div>';screen(panel('Neon Sync v1.1',body),'title');byId('pointCard').onclick=function(){G.mode='point';startMatch('point','attack')};byId('escortCard').onclick=function(){G.returnFocusId='escortCard';showEscortSide()};byId('heroCard').onclick=function(){G.returnFocusId='heroCard';showHeroes()};byId('rhythmCard').onclick=function(){G.returnFocusId='rhythmCard';showRhythm()};byId('settingsCard').onclick=function(){G.returnFocusId='settingsCard';showSettings()};byId('shopCard').onclick=function(){G.returnFocusId='shopCard';showShop()};if(typeof restoreFocusId==='string'&&restoreFocusId&&byId(restoreFocusId)){try{byId(restoreFocusId).focus({preventScroll:true})}catch(e){byId(restoreFocusId).focus()}}}
+function showTitle(restoreFocusId){Rhythm.close();stopGame();var avg=T.ratings.length?Math.round(T.ratings.reduce(function(a,b){return a+b},0)/T.ratings.length):0;var body='<div class="titlebox"><div><h1 class="logo">NEON<span>SYNC</span></h1><span class="version-mark">VOLT + ESCORT RUSH</span><p class="strap">Were you <b>the teammate you’d pick?</b></p><p class="lede">Choose a role-slot 3v3 team, read the floor and combine movement, cover and objective play. Point Control and Escort Rush share one Synergy Rating.</p><div class="stat-grid"><div class="stat"><b>'+P.wins+'</b><span>wins</span></div><div class="stat"><b>'+avg+'</b><span>avg rating</span></div><div class="stat"><b>'+P.honor+'</b><span>honor level</span></div></div><div class="mode-grid"><button class="card" id="pointCard"><b>Play Point Control</b><span class="role">3v3 · offline</span><small>Race to 100%. Six-minute cap. Overtime while contested.</small></button><button class="card" id="escortCard"><b>Play Escort Rush</b><span class="role">Sound Float · 5:00</span><small>Push or hold the Float along one route and one checkpoint.</small></button><button class="card" id="heroCard"><b>Hero select</b><span class="role">Current: '+esc(NS.HEROES[G.playerHero].name)+'</span><small>Vibe enables, Prism anchors, Zest flanks and Volt disrupts.</small></button><button class="card" id="rhythmCard"><span class="cabinet-label"><i class="cabinet-light"></i><b>Rhythm Reflex</b></span><span class="role">Lounge cabinet</span><small>Four lanes. DFJK, arrows or touch. Exit safely at any moment.</small></button><button class="card" id="settingsCard"><b>Settings</b><span class="role">Accessibility</span><small>Colour presets, quiet motion, audio and control options.</small></button><button class="card" id="shopCard"><b>Dye lab</b><span class="role">Beat Coins only</span><small>Existing visual palettes and trail colours. Gameplay never changes.</small></button></div><p class="note" style="margin-top:18px">Made by Matt · offline-first · no accounts · progress stays on this device</p></div></div>';screen(panel('Neon Sync v1.1',body),'title');byId('pointCard').onclick=function(){G.mode='point';startMatch('point','attack')};byId('escortCard').onclick=function(){G.returnFocusId='escortCard';showEscortSide()};byId('heroCard').onclick=function(){G.returnFocusId='heroCard';showHeroes()};byId('rhythmCard').onclick=function(){G.returnFocusId='rhythmCard';showRhythm()};byId('settingsCard').onclick=function(){G.returnFocusId='settingsCard';showSettings()};byId('shopCard').onclick=function(){G.returnFocusId='shopCard';showShop()};if(typeof restoreFocusId==='string'&&restoreFocusId&&byId(restoreFocusId)){try{byId(restoreFocusId).focus({preventScroll:true})}catch(e){byId(restoreFocusId).focus()}}}
 function showEscortSide(){var body='<p class="lede">Attackers guide the Sound Float to delivery. Defenders hold it until the five-minute horn. Overtime survives only while attackers are actively pushing.</p><div class="side-grid"><button class="card" id="attackSide"><b>Attack</b><span class="role">Push the Float</span><small>Stay within 3 m with no defender contesting. The Float rolls back after five unattended seconds.</small></button><button class="card" id="defendSide"><b>Defend</b><span class="role">Hold the route</span><small>Contest the Float to stop it and protect the checkpoint floor.</small></button></div>';screen(panel('Choose your Escort side',body,'<button class="btn sec" id="back">Back</button>'),'escort');byId('attackSide').onclick=function(){G.mode='escort';G.side='attack';startMatch('escort','attack')};byId('defendSide').onclick=function(){G.mode='escort';G.side='defend';startMatch('escort','defend')};byId('back').onclick=function(){showTitle(G.returnFocusId||'escortCard')};focusFirstInDialog()}
 function heroCard(id){var h=NS.HEROES[id];return'<button class="card '+(G.playerHero===id?'selected':'')+'" data-hero="'+id+'" aria-pressed="'+String(G.playerHero===id)+'"><b>'+h.name+'</b><span class="role">'+h.role+' · '+h.hp+' HP</span><small>'+h.primary.name+' · '+h.a1.name+' · '+h.a2.name+' · '+h.ult.name+'</small><div class="kit">Passive: '+h.passive.name+'</div></button>'}
 function showHeroes(keepFocusHero){var body='<p class="note">Each team keeps Vibe, Prism and one Striker slot. Choosing Zest or Volt claims that slot; choosing Vibe or Prism lets the Striker slot roll independently.</p><div class="hero-grid">'+Object.keys(NS.HEROES).map(heroCard).join('')+'</div>';screen(panel('Choose your hero',body,'<button class="btn sec" id="back">Back</button><button class="btn" id="play">Point Control as '+NS.HEROES[G.playerHero].name+'</button>'),'heroes');document.querySelectorAll('[data-hero]').forEach(function(b){b.onclick=function(){G.playerHero=b.getAttribute('data-hero');showHeroes(G.playerHero)}});byId('back').onclick=function(){showTitle(G.returnFocusId||'heroCard')};byId('play').onclick=function(){startMatch('point','attack')};if(typeof keepFocusHero==='string'){var sel=document.querySelector('[data-hero="'+keepFocusHero+'"]');if(sel)sel.focus()}else focusFirstInDialog()}
@@ -217,5 +217,54 @@ if(document.body)mount();else document.addEventListener("DOMContentLoaded",mount
 }catch(e){}
 })();</script>
 <!-- MBM-INLINE-EXIT:END -->
+<script>
+/* Short screen entry. The existing action keeps its own validation and save handling. */
+(function(){
+ const actions=[["#pointCard", "Point control"]];
+ const dock=document.createElement('div');
+ dock.id='play-shortcuts';
+ dock.setAttribute('role','group');
+ dock.setAttribute('aria-label','Quick start');
+ const css=document.createElement('style');
+ css.textContent=`#play-shortcuts{display:flex;gap:6px;position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 9px);transform:translateX(-50%);z-index:2147479900;max-width:96vw;pointer-events:none}
+ #play-shortcuts button{all:unset;box-sizing:border-box;display:block;cursor:pointer;pointer-events:auto;background:#a1f6da;color:#10253a;box-shadow:0 3px 0 #147d6d,0 0 0 2px #112238,0 4px 18px #04122666;border-radius:16px;font:800 15px/1.15 system-ui,sans-serif;min-height:46px;min-width:112px;max-width:45vw;text-align:center;padding:10px 16px;touch-action:manipulation}
+ #play-shortcuts button+button{background:#ffde72;box-shadow:0 3px 0 #945014,0 0 0 2px #112238}
+ #play-shortcuts button:focus-visible{outline:3px solid white;outline-offset:4px}
+ #play-shortcuts button[hidden],#play-shortcuts[hidden]{display:none!important}`;
+ document.head.append(css);document.body.append(dock);
+ let finished=false;
+ const controls=[];
+ const late=new MutationObserver(bind);
+ let pending=actions.slice();
+ function measure(){
+   if(finished)return;
+   for(const [el,button] of controls){
+     const r=el.getBoundingClientRect();
+     button.hidden=Boolean(el.disabled||!r.width||!r.height||el.closest('[inert]')||r.top<0||r.bottom<=innerHeight-1||getComputedStyle(el).visibility!=='visible');
+   }
+ }
+ function finish(){finished=true;late.disconnect();dock.remove();observer.disconnect();sizes.disconnect();window.removeEventListener('resize',measure);document.removeEventListener('scroll',measure,true)}
+ const sizes=new ResizeObserver(measure);sizes.observe(document.documentElement);sizes.observe(document.body);
+ const observer=new IntersectionObserver(measure,{threshold:[0,0.1,0.95,1]});
+ function bind(){
+   if(finished)return;
+   const missing=[];
+   for(const [selector,label] of pending){
+   const el=document.querySelector(selector);if(!el){missing.push([selector,label]);continue;}
+   const button=document.createElement('button'); button.type='button';button.textContent=label;button.hidden=true;
+   button.addEventListener('click',event=>{event.stopPropagation();if(!el.disabled&&el.getClientRects().length){el.click();}});
+   el.addEventListener('click',finish,{once:true});
+   dock.append(button);controls.push([el,button]);observer.observe(el);sizes.observe(el);
+ }
+ pending=missing;
+   if(!pending.length)late.disconnect();
+   measure();
+ }
+ late.observe(document.body,{childList:true,subtree:true});bind();
+ setTimeout(()=>{late.disconnect();if(!controls.length)finish();},15000);
+ window.addEventListener('resize',measure);window.addEventListener('resize',()=>{if(!finished){requestAnimationFrame(measure);setTimeout(measure,110);}});document.addEventListener('scroll',measure,{capture:true,passive:true});
+ measure();[100,350,700,1200,2000,2600,3700,5000].forEach(n=>setTimeout(measure,n));
+})();
+</script>
 </body>
 </html>

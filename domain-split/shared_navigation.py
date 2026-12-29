@@ -4,17 +4,15 @@ Source activities and downloads are never passed through this transform.
 The disclosure is native HTML: navigation remains usable without JavaScript.
 
 UX2 B1: the component is Appendix A §MENU exactly — a "Menu" title with a
-44px close control, three groups (Learning · Who are you here for? · Your
+44px close control, three groups (Find and teach · For you · Your
 account), no deep links and no Play row (no-games rule, 23 Nov 2026: the
 footer keeps the one plain Play link). Audience rows are read from
 data/audience-homepages.json (label and route, record order); the one route
 the record does not hold, /for/governors-trustees/, is the build's own page
 and is appended from the same constant that writes it. Pupil surfaces render
 the pupil subset of the SAME component. The header carries the mark, the
-wordmark with "Learn • Build • Explore" beneath it (EDU-HEADER-BRAND-20260915,
-CX2 §5.2), a search control and the menu. The footer keeps its own tagline
-once per page, so a published page censuses one header tagline (inside the
-brand lock-up, never elsewhere in the header) and one footer tagline.
+wordmark, a search control, display options and the menu. New headers
+leave the tagline in the footer. The census below still accepts old markup.
 """
 from html import escape
 from html.parser import HTMLParser
@@ -81,8 +79,8 @@ def build_audiences():
 
 PLAY = 'https://www.madebymatt-play.uk/'
 MENU_TITLE = 'Menu'
-GROUP_LEARNING = 'Learning'
-GROUP_WHO = 'Who are you here for?'
+GROUP_LEARNING = 'Find and teach'
+GROUP_WHO = 'For you'
 GROUP_ACCOUNT = 'Your account'
 PLAY_LABEL = 'Made by Matt Play ↗'
 LEARNING = [('/Lessons/', 'Lessons'), ('/resources/', 'Resources'),
@@ -252,9 +250,10 @@ def header(route, audiences, adult=False, pupil=False, theme=False, primary=Fals
     learning = LEARNING_PUPIL if pupil else LEARNING
     who = [row for row in audiences if row[0] == '/for/pupils/'] if pupil else list(audiences)
     account = ACCOUNT if adult else ACCOUNT_SHARED
-    groups = group(GROUP_LEARNING, learning) + group(GROUP_WHO, who) + group(GROUP_ACCOUNT, account)
-    if theme:
-        groups += '<details class="mbm-menu-display"><summary>Display options</summary><div data-mbm-theme-slot></div></details>'
+    display_row = '<button type="button" class="mbm-menu-display-open">Display options</button>' if theme else ''
+    account_group = ('<section class="mbm-menu-group"><h2>' + escape(GROUP_ACCOUNT) + '</h2>' + display_row
+                     + ''.join(link(x) for x in account) + '</section>')
+    groups = group(GROUP_LEARNING, learning) + group(GROUP_WHO, who) + account_group
     # No-games rule (23 Nov 2026): the education menu carries no Play row; the
     # one Play link left on the education site is the footer's last link.
     menu = chrome_template('menu-sheet.html', 'published-education', {
@@ -271,6 +270,7 @@ def header(route, audiences, adult=False, pupil=False, theme=False, primary=Fals
     return chrome_template('header.html', 'published-education', {
         'search': escape(search, quote=True), 'menu': menu,
         'variant': 'adult' if adult else 'pupil', 'navigation': navigation,
+        'display': chrome_template('header.html', 'published-display', {}) if theme else '',
         'saved': chrome_template('nav-row.html', 'published-saved', {}) if adult else '',
     })
 
@@ -309,8 +309,7 @@ def refresh(output, site_source):
     # Auth controls remain server-side. These mixed teaching catalogues are not
     # declared adult surfaces, so they take the privacy-only drawer, as the
     # subject pages do: undeclared = privacy-only.
-    for relative in ['Science/index.html','Humanities/index.html',
-                     'Humanities/David_Cover_Autumn1_W3-W7/index.html']:
+    for relative in ['Science/index.html','Humanities/index.html']:
         pages.append((output/'education-lessons'/relative,'/Lessons/'+relative.removesuffix('index.html'),False))
     inserted = {'/asdan/','/uas/'}
     pages += [(site/route.strip('/')/'index.html',route,route.strip('/')+'/index.html' in adult_pages) for route in sorted(inserted)]

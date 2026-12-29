@@ -23,8 +23,10 @@ import re
 import shutil
 from urllib.parse import unquote, urlparse, quote
 if __package__:
+    from .addition_payloads import publish as publish_additions
     from .source_revisions import registry, validate_report, review_lessons
 else:
+    from addition_payloads import publish as publish_additions
     from source_revisions import registry, validate_report, review_lessons
 
 HERE = Path(__file__).resolve().parent
@@ -282,7 +284,7 @@ def slim(row):
     # the body, the sheet's "What you do" lines and input pills, the band pill and
     # the facet filter. session_modes stay in the manifest.
     for k in ('id', 'title', 'displayTitle', 'description', 'line', 'route', 'image', 'imageCaption', 'genre', 'group', 'controls', 'modes', 'instructions', 'moods', 'moodReason', 'details', 'series', 'editions', 'featured', 'spotlight', 'chapter',
-              'subGenre', 'pitch', 'whatYouDo', 'inputs', 'sessionBand', 'facets'):
+              'subGenre', 'pitch', 'whatYouDo', 'inputs', 'sessionBand', 'facets', 'activityLabel'):
         if k in row and row[k] not in (None, '', [], False):
             out[k] = row[k]
     m = row.get('media') or {}
@@ -301,6 +303,7 @@ def refresh(output, review=False, source_revisions=None):
     manifest = json.loads(MANIFEST.read_text(encoding='utf-8'))
     manifest_rows = {key(m['href']): m for m in manifest['games']}
     band_labels = manifest.get('session_band_labels', {})
+    earlier_guides = read('previous-lessons-guides.json', {})
     discovery_review = read('discovery-review.json', {'routes': {}})['routes']
     screens = {key(s['route']): s for s in read('screens/manifest.json', {'screens': []})['screens']}
     approved_revisions = registry()
@@ -368,6 +371,9 @@ def refresh(output, review=False, source_revisions=None):
                            inputs=list(m.get('controls', [])), facets=list(m.get('classroom_facets', [])),
                            sessionBand=band if band in band_labels and band != 'unstated' else '')
                 row['sessionBandLabel'] = band_labels.get(row['sessionBand'], '') if row['sessionBand'] else ''
+            # Show fresh updates only, retaining the historical date in evidence.
+            if row.get('updated') and (date.today() - date.fromisoformat(row['updated']['date'])).days > 30:
+                row['updated'] = None
             actual_hash = hashlib.sha256(payload.read_bytes()).hexdigest()
             # Independent publishers intentionally use different approved game
             # revisions. Optional discovery assets may only describe their exact
@@ -381,12 +387,26 @@ def refresh(output, review=False, source_revisions=None):
                 if not row['media']:
                     omitted_discovery.append({'route':row['route'], 'kind':'clip', 'reason':'Different approved game revision'})
             reviewed = discovery_review.get(key(path))
+            # The preceding Lessons pin may still be live. Use its reviewed
+            # guide and controls only for that exact pair of approved payloads.
+            earlier = earlier_guides.get(key(path))
+            if earlier and reviewed and earlier['successor'] == reviewed['published_sha256']:
+                previous = earlier['selection']
+                if previous['published_sha256'] not in reviewed_hashes or earlier['successor'] not in reviewed_hashes:
+                    raise ValueError('Unreviewed guide transition: ' + entry['title'])
+                if previous['published_sha256'] == actual_hash:
+                    reviewed = previous
+                    row['controls'] = earlier['controls']
             if reviewed:
                 if reviewed['published_sha256'] not in reviewed_hashes:
                     raise ValueError('Unreviewed discovery binding: ' + entry['title'])
                 if not reviewed['moods'] or not set(reviewed['moods']) <= {'Calm','Fast','Thinky','Together'}:
                     raise ValueError('Invalid reviewed mood: ' + entry['title'])
                 if reviewed['published_sha256'] == actual_hash:
+                    # A timed mode may be quicker than the full campaign.
+                    if 'band' in reviewed:
+                        row['sessionBand'] = reviewed['band']
+                        row['sessionBandLabel'] = band_labels[reviewed['band']]
                     row.update(moods=reviewed['moods'], moodReason=reviewed['reason'], details=reviewed.get('details', {}))
                 else:
                     omitted_discovery.append({'route':row['route'], 'kind':'selection', 'reason':'Different approved game revision'})
@@ -435,12 +455,14 @@ def refresh(output, review=False, source_revisions=None):
     for route, extra in overlay.items():
         row = by_key.get(key(route))
         if row is None: raise ValueError('activity-metadata.json names a route that is not published: ' + route)
-        for k in ('displayTitle', 'series'):
+        for k in ('displayTitle', 'series', 'activityLabel'):
             if k in extra:
                 if not isinstance(extra[k], str) or not extra[k].strip(): raise ValueError('activity-metadata.json ' + k + ' must be a non-empty string: ' + route)
                 if k in row and row[k] != extra[k]: raise ValueError('activity-metadata.json contradicts the shelf for ' + k + ': ' + route)
                 row[k] = extra[k]
     for row in rows:
+        if (row['group'] == 'activities') != ('activityLabel' in row):
+            raise ValueError('Teacher corner labels are required only for classroom activities: ' + row['route'])
         if row.get('displayTitle') == row['title']: raise ValueError('displayTitle repeats title: ' + row['title'])
     # Series: every named series must have at least two editions across the
     # 69 routes; the LEAD (the card the grid shows) is the first catalogue
@@ -473,7 +495,12 @@ def refresh(output, review=False, source_revisions=None):
             assert hashlib.sha256(source.read_bytes()).hexdigest()==expected
             (assets/'media').mkdir(exist_ok=True)
             shutil.copyfile(source,assets/'media'/name)
-    (target/'data/play-discovery.json').write_text(json.dumps({'counts':counts,'games':rows},ensure_ascii=False))
+    # The cross-site catalogue and all of its checks stay at 70 + 7.
+    # Play-only titles join the public grid after those records are verified.
+    additions = read('additions.json', {})['items']
+    standalone = publish_additions(target, HERE/'additions', additions, rows, band_labels)
+    (target/'data/play-discovery.json').write_text(json.dumps(
+        {'counts':counts,'games':rows,'additions':standalone},ensure_ascii=False))
 
     # --- Render (PLAY-D2, 2026-11-21) ---------------------------------------
     # The front page is the D2 "front door": four Pick-a-game cards, the mood
@@ -491,7 +518,9 @@ def refresh(output, review=False, source_revisions=None):
     if len(spot_lead) > 1:
         raise ValueError('more than one spotlight row: ' + ', '.join(r['title'] for r in spot_lead))
     featured = spot_lead + [r for r in games if r['featured'] and not r.get('spotlight')]
-    discovery = discovery_join(games, target)
+    games += standalone
+    pupil_rows += standalone
+    discovery = discovery_join(games, target, additions)
     genre_counts = Counter(r['genre'] for r in games)
     genres = sorted(genre_counts, key=lambda g: (-genre_counts[g], g))
     az = sorted(games, key=lambda r: shown_title(r).casefold())
@@ -510,6 +539,7 @@ def refresh(output, review=False, source_revisions=None):
     if len(start_ids) < START_MIN: raise ValueError('Start here shows fewer than four games once the game of the week is left out')
     by_id = by_id_of(games)
     start_cards = [start_card(by_id[gid], discovery['rows'][gid], mood_by_id) for gid in start_ids]
+    added_cards = [start_card(r, discovery['rows'][r['id']], mood_by_id, marker='added') for r in standalone]
     template = (HERE/'index.html').read_text()
     # Use the exact supplied mark approved by the user, with a checked file hash.
     brand = read('brand.json', {})
@@ -535,6 +565,15 @@ def refresh(output, review=False, source_revisions=None):
                               + '"><span class="mood-ic" aria-hidden="true">' + icon_svg(m['id']) + '</span><span class="mood-label">' + esc(m['label'])
                               + '</span><span class="mood-count" aria-hidden="true">' + str(mood_counts[m['id']]) + '</span></button>' for m in discovery['moods']))
     classroom = ''.join(activity_item(r) for r in activities)
+    # Validate every date, card and image up front, including weeks without a clip.
+    rota = read('weekly.json', [])
+    if not rota or len({w['monday'] for w in rota}) != len(rota):
+        raise ValueError('Missing or repeated Play week')
+    for i, week in enumerate(rota):
+        stamp = date.fromisoformat(week['monday'])
+        if stamp.weekday() or (stamp-date.fromisoformat(rota[0]['monday'])).days != i*7:
+            raise ValueError('The Play rota must run on consecutive Mondays')
+        _resolve_hero_entry(games, discovery['rows'], target, week['id'], week['line'])
     hero_data = {'id': hero['row']['id'], 'slug': hero['slug']}
     if hero['video']:
         hero_data.update(video=hero['video'], poster=hero['poster'], duration=hero['duration'])
@@ -549,11 +588,11 @@ def refresh(output, review=False, source_revisions=None):
             'series': series, 'moods': [{'id': m['id'], 'label': m['label'], 'icon': m['icon'], 'count': mood_counts[m['id']]} for m in discovery['moods']],
             'allLabel': discovery['all_label'], 'allIcon': discovery['all_icon'], 'packs': discovery['packs'], 'todayPool': discovery['today_pool'],
             'synonyms': discovery['synonyms'], 'eager': EAGER_CARDS, 'collapsed': COLLAPSED_CARDS,
-            'hero': hero_data,
+            'hero': hero_data, 'weekly': rota,
             'games': [{**slim(r), **({'discovery': discovery['rows'][r['id']]} if r['group'] == 'games' else {})} for r in pupil_rows]}
     substitutions = {'@@SPRITE@@': sprite(discovery), '@@LOGO@@': logo, '@@FOOTERLOGO@@': footer_logo, '@@HERO@@': hero_section(hero), '@@START@@': ''.join(start_cards), '@@STARTCOUNT@@': str(len(start_cards)),
-                     '@@MOODS@@': mood_buttons, '@@ALLTITLE@@': esc(discovery['all_label']) + ' games',
-                     '@@COUNT@@': str(len(games)) + ' games', '@@SHOWALL@@': 'Show all ' + str(len(games)), '@@GRID@@': ''.join(cards),
+                     '@@ADDITIONS@@': ''.join(added_cards), '@@MOODS@@': mood_buttons, '@@ALLTITLE@@': esc(discovery['all_label']) + ' games',
+                     '@@COUNT@@': str(discovery['listed']) + ' games', '@@SHOWALL@@': 'Show all ' + str(discovery['listed']), '@@GRID@@': ''.join(cards),
                      '@@CLASSROOM@@': classroom, '@@ACTIVITIES@@': str(len(activities)), '@@NOSCRIPT@@': noscript_list(pupil_rows),
                      '@@DATA@@': json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')}
     for a, b in substitutions.items():
@@ -570,7 +609,7 @@ def refresh(output, review=False, source_revisions=None):
     assert (target/'data/domain-catalogue.json').read_bytes() == original
     report={'counts':counts,'total':len(rows),'catalogue_sha256':hashlib.sha256(original).hexdigest(),
             'brand_status':brand.get('status','original-asset-unresolved'), 'accepted_clips':len(clips_by_route),
-            'grid_cards':len(cards),'series':{k:len(v) for k,v in series.items()},'genres':genres,
+            'grid_cards':len(cards),'play_additions':[g['route'] for g in standalone],'series':{k:len(v) for k,v in series.items()},'genres':genres,
             'featured':[r['route'] for r in featured],
             'moods':mood_counts,'packs':[p['slug'] for p in discovery['packs']],'today_pool':len(discovery['today_pool']),
             'covers':sorted(discovery['covers']),'pictures':dict(Counter(v['pictureKind'] for v in discovery['rows'].values())),
@@ -622,6 +661,7 @@ def needs_keys(row):
     return bool(row['controls']) and 'touch' not in row['controls']
 
 SHELF = HERE / 'shelf.json'
+ADDITIONS = HERE / 'additions.json'
 LINTER = HERE / 'play_catalogue_lint.py'
 
 def shelf_join(out, by_key, rows_by_route):
@@ -638,13 +678,16 @@ def shelf_join(out, by_key, rows_by_route):
         if lint.run_selftests() != 0: raise ValueError('play_catalogue_lint.py self-test failed: ' + err.getvalue())
     import os
     if os.environ.get('PLAY_NAMES_TERMS_FILE'): lint.set_extra_terms(lint.load_terms_file(Path(os.environ['PLAY_NAMES_TERMS_FILE'])))
-    report = lint.lint_catalogue_file(SHELF)
-    if not report.ok or report.warn_count:
-        raise ValueError('shelf.json fails play_catalogue_lint.py:\n' + '\n'.join(f'{f.severity} {f.code} {f.item_id}: {f.message}' for f in report.findings))
-    shelf = json.loads(SHELF.read_text(encoding='utf-8'))
-    if shelf.get('schema') != 1: raise ValueError('Unsupported shelf.json schema')
+    notes = []
+    for source in (SHELF, ADDITIONS):
+        report = lint.lint_catalogue_file(source)
+        if not report.ok or report.warn_count:
+            raise ValueError(source.name + ' fails play_catalogue_lint.py:\n' + '\n'.join(f'{f.severity} {f.code} {f.item_id}: {f.message}' for f in report.findings))
+        shelf = json.loads(source.read_text(encoding='utf-8'))
+        if shelf.get('schema') != 1: raise ValueError('Unsupported schema for ' + source.name)
+        notes.extend(shelf['items'])
     seen = set()
-    for item in shelf['items']:
+    for item in notes:
         k = key(item['url'])
         if k not in by_key: raise ValueError('shelf.json names a url that is not a catalogue game: ' + item['url'])
         if k in seen: raise ValueError('shelf.json repeats a game: ' + item['url'])
@@ -656,7 +699,9 @@ def shelf_join(out, by_key, rows_by_route):
             if field not in item: raise ValueError('shelf.json item needs time, first30 and blurb: ' + item['title'])
         out[row['id']].update(time=item['time'], first30=list(item['first30']), blurb=item['blurb'])
 
-def discovery_join(games, target):
+RETIRED_ID = 'game-lessons-games-trekkers-trail-runner-tees-coast-html'
+
+def discovery_join(games, target, additions=()):
     """Join discovery-moods.json to the catalogue by route and prove every rule the
     D2 brief sets for it. Raises on the first broken rule; returns the joined data."""
     spec = json.loads(DISCOVERY.read_text(encoding='utf-8'))
@@ -669,6 +714,10 @@ def discovery_join(games, target):
     by_key = {key(r['route']): r for r in games}
     rows_by_route = {key(k): v for k, v in spec['games'].items()}
     if len(rows_by_route) != len(spec['games']): raise ValueError('discovery-moods.json repeats a route')
+    for item in additions:
+        k = key(item['url'])
+        if k in rows_by_route: raise ValueError('Play addition repeats catalogue route: ' + k)
+        rows_by_route[k] = item
     missing = sorted(set(by_key) - set(rows_by_route)); extra = sorted(set(rows_by_route) - set(by_key))
     if missing or extra: raise ValueError('discovery-moods.json must hold every catalogue game once: missing ' + json.dumps(missing) + ' extra ' + json.dumps(extra))
     covers = spec['covers']
@@ -707,8 +756,9 @@ def discovery_join(games, target):
             kind = 'card'
         else:
             raise ValueError('Picture must be a cover, a screen, an accepted poster or a published card: ' + picture)
-        counts[primary] += 1
-        if secondary: counts[secondary] += 1
+        if row['id'] != RETIRED_ID:
+            counts[primary] += 1
+            if secondary: counts[secondary] += 1
         out[row['id']] = {'primary': primary, 'secondary': secondary, 'hook': hook, 'picture': picture, 'pictureKind': kind,
                           'wholeClass': spec_row['whole_class'] is True, 'twoPlayer': spec_row['two_player'] is True,
                           'keysOnly': needs_keys(row), 'words': ' '.join(str(spec_row.get('words', '')).split())}
@@ -735,6 +785,11 @@ def discovery_join(games, target):
     pool = ids(spec['today_pool'], 'today_pool')
     bad = [m for m in pool if not ready(m)]
     if bad: raise ValueError('Today pool games must be touch-ready and not whole-class: ' + json.dumps(bad))
+    packed = {gid for pack in packs for gid in pack['games']}
+    for item in additions:
+        gid = by_key[key(item['url'])]['id']
+        if gid not in packed or gid not in pool:
+            raise ValueError('Play addition missing from weekly packs or daily picks: ' + item['url'])
     if len(pool) < 7 + 3: raise ValueError('Today pool too small to avoid the week pack and repeats')
     # Start here (23 Nov): four to six easy first games, committed in order. Each one is a
     # catalogue game that works by touch, is not whole-class, is not keys-only and has a
@@ -745,8 +800,9 @@ def discovery_join(games, target):
     if bad: raise ValueError('start_here games must be touch-ready, not whole-class, not keys-only and pictured: ' + json.dumps(bad))
     synonyms = spec['synonyms']
     if not all(isinstance(v, list) and all(isinstance(s, str) for s in v) for v in synonyms.values()): raise ValueError('synonyms must map a word to a list of words')
-    all_label = spec['all_label'].replace('{n}', str(len(games)))
-    return {'rows': out, 'counts': {m: counts[m] for m in MOOD_IDS}, 'moods': moods, 'all_label': all_label, 'all_icon': spec['all_icon'],
+    listed = sum(row['id'] != RETIRED_ID for row in games)
+    all_label = spec['all_label'].replace('{n}', str(listed))
+    return {'rows': out, 'listed': listed, 'counts': {m: counts[m] for m in MOOD_IDS}, 'moods': moods, 'all_label': all_label, 'all_icon': spec['all_icon'],
             'packs': packs, 'today_pool': pool, 'start_here': start, 'synonyms': synonyms, 'covers': covers}
 
 def by_id_of(rows):
@@ -785,13 +841,13 @@ def card_time(d):
     """Shelf notes time badge (shelf.json), outside .card-hook so the hook stays one sentence."""
     return ('<span class="card-time">' + esc(d['time']) + '</span>') if d.get('time') else ''
 
-def start_card(row, d, moods):
+def start_card(row, d, moods, marker='start'):
     """Start here card: the grid card's picture, title and hook as ONE Play link, with no
     heart and no Updated ribbon (the grid card keeps the one release marker per game).
     data-start, not data-card, so the grid stays exactly one card per catalogue game."""
     title = shown_title(row)
     mood = d['primary']
-    return ('<article class="card card-sm start-card" data-start="' + esc(row['id']) + '" data-mood="' + esc(mood) + '">'
+    return ('<article class="card card-sm start-card" data-' + marker + '="' + esc(row['id']) + '" data-mood="' + esc(mood) + '">'
             '<a class="card-link" href="' + esc(row['route']) + '" data-play="' + esc(row['id']) + '" aria-label="Play ' + esc(title) + '">'
             '<span class="card-media thumb"><img src="' + esc(d['picture']) + '" alt="" width="640" height="360" loading="lazy" decoding="async">'
             '<span class="thumb-title" aria-hidden="true">' + esc(title) + '</span>'
@@ -801,7 +857,7 @@ def start_card(row, d, moods):
 
 def activity_item(row):
     return ('<li class="activity-item" data-activity="' + esc(row['id']) + '"><a class="activity-link" data-play="' + esc(row['id']) + '" href="' + esc(row['route']) + '">'
-            '<span class="activity-name">' + esc(shown_title(row)) + '</span><span class="activity-sub">Lesson activity</span></a></li>')
+            '<span class="activity-name">' + esc(shown_title(row)) + '</span><span class="activity-sub">' + esc(row['activityLabel']) + '</span></a></li>')
 
 
 def _resolve_hero_entry(live_games, discovery_rows, target, slug, line):

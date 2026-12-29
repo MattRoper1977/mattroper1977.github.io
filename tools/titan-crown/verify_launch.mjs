@@ -109,10 +109,10 @@ gate('Titan core is below the V5.1 ceiling with five WebPs and zero PNG data URI
 gate('Titan V5.1 version strings are exact and unshared with V5', () => {
   assert.equal(count(titan, `version:"${TITAN_VERSION}"`), 2, 'release and API version stamps');
   assert.equal(count(titan, 'version:"5.0.0"'), 0, 'a V5 version stamp survives');
-  assert.equal(count(titan, 'Release V5.1</title>'), 1, 'document title');
+  assert.equal(count(titan, '<title>Titan Forge · Made by Matt</title>'), 1, 'document title');
   assert.equal(count(titan, '<h4>RELEASE V5.1</h4>'), 1, 'settings heading');
   assert.equal(count(titan, 'Release V5</title>') + count(titan, '<h4>RELEASE V5</h4>'), 0, 'a V5 label survives');
-  return `version ${TITAN_VERSION}, title and settings heading say V5.1, no V5 stamp left`;
+  return `version ${TITAN_VERSION}, branded document title and V5.1 settings heading, no V5 stamp left`;
 });
 
 gate('Titan has no new off-origin/runtime request surface', () => {
@@ -128,6 +128,7 @@ gate('Titan storage, touch and wall-clock timing contracts are present', () => {
   assert(count(titan, 'mbm_titanforge_save_v1') >= 1, 'core storage key missing');
   const keys = [...new Set([...titan.matchAll(/mbm_titanforge_[a-z0-9_]+/g)].map(match => match[0]))].sort();
   assert.deepEqual(keys, [...TITAN_STORAGE_KEYS].sort(), 'storage key set drifted from the declared V5 set');
+  assert.equal(count(titan, "const key='mbm.titanforge.view.v1'"), 1, 'display preference key');
   assert(titan.includes('touch-action:manipulation'), 'touch-action manipulation missing');
   assert(titan.includes('function mbmTitanTimingPosition'), 'analytic timing function missing');
   assert(titan.includes('requestAnimationFrame'), 'rAF timing loop missing');
@@ -210,5 +211,5 @@ gate('both generated splash and exit regions are present exactly once', () => {
   }
 });
 
-console.log(`\nstatic launch contract: ${passed}/12 passed`);
+console.log(`\nstatic launch contract: ${passed}/13 passed`);
 if (process.exitCode) process.exit(process.exitCode);

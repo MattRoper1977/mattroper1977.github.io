@@ -21,7 +21,6 @@ SITE_ADULT = {
     '/uas/app.html', '/evidence-binder/moderator-pro/',
 }
 LESSON_ADULT = {
-    '/Lessons/Humanities/David_Cover_Autumn1_W3-W7/',
     '/Lessons/Science/Teaching_Packs/',
 }
 # HC3 §8. The Lessons index and the Science / Humanities hubs are where a pupil
@@ -72,7 +71,8 @@ def pupil_protected(route, document):
     body = document.body
     return (route in PROTECTED or '/pupil_tools/' in route or
             body.get('data-page') == 'pupils' or body.get('data-mbm-audience-face') == 'pupils' or
-            body.get('data-mbm-adult-features') == 'off' or 'data-game-moved' in body or 'data-lesson-moved' in body)
+            body.get('data-mbm-adult-features') == 'off' or 'data-game-moved' in body or 'data-lesson-moved' in body or
+            'data-page-moved' in body)
 
 
 class Links(HTMLParser):

@@ -385,7 +385,12 @@ def render(kind, origin, bp):
         body += '<section class="fd-section wrap"><div class="fd-section-head"><h2>Browse by subject</h2><a href="/Lessons/">All subjects →</a></div>' + subjects + '</section>'
         body += '<section class="fd-maker"><div class="wrap"><h2>Made by a teacher. For real classrooms.</h2><p>Questions, ideas or something your class needs?</p><a href="mailto:contactmadebymatt@gmail.com">Contact Matt →</a><p>' + mailing_link() + '</p></div></section>'
         note = record['teachers']
-        body += '<section class="fd-section fd-safety wrap" id="teacher-note"><h2 id="teacher-note-title">' + esc(note['noteTitle']) + '</h2><p>' + esc(note['note']) + '</p></section>'
+        body += '<section class="fd-section fd-safety wrap" id="teacher-note"><h2 id="teacher-note-title">' + esc(note['noteTitle']) + '</h2><p>' + esc(note['note']) + '</p>'
+        # The four information pages (tools/trust_pages) are found from the teachers' page.
+        body += ('<h2>Using the site in school</h2>'
+                 '<p>What it stores, what your IT team needs to allow, how accessible it is, and how to work with me.</p>'
+                 '<p class="fd-footer-links"><a href="/stored/">What is stored on this computer</a><a href="/it-facts/">Facts for IT staff</a>'
+                 '<a href="/accessibility/">Accessibility</a><a href="/support/">Work with me and support</a></p></section>')
     else:
         pupil_picks = ''.join('<button type="button" class="fd-topic-btn" data-search-pick="' + esc(t) + '" aria-pressed="false">' + esc(t) + '</button>'
                               for t in ('Forces', 'Plants', 'History', 'Drawing', 'Money'))
@@ -404,6 +409,15 @@ def render(kind, origin, bp):
                 '<section class="fd-section wrap" id="pupil-search"><h2>Find your activity</h2>' + search(kind)
                 + '<div class="fd-topic-picks" role="group" aria-label="Try a topic">' + pupil_picks + '</div>'
                 + '<p class="fd-muted">Nothing to install. Ask your teacher if you are not sure where to start.</p></section>'
+                # Keep pupil search eligibility unchanged. Give each term a plain link of its own.
+                '<section class="fd-section wrap" id="pupil-spring" aria-labelledby="pupil-spring-title">'
+                '<h2 id="pupil-spring-title">Spring lessons</h2><div class="fd-shortcuts">'
+                '<a class="fd-shortcut" href="/spring-1/"><h3>Spring 1 lessons</h3>'
+                '<p>Every Spring 1 lesson board, week by week. Open the one your teacher names.</p>'
+                '<span class="fd-shortcut-arrow" aria-hidden="true">→</span></a>'
+                '<a class="fd-shortcut" href="/spring-2/"><h3>Spring 2 lessons</h3>'
+                '<p>Choose your week and subject, then open your lesson.</p>'
+                '<span class="fd-shortcut-arrow" aria-hidden="true">→</span></a></div></section>'
                 '<section class="fd-section wrap" id="pupil-recent" hidden aria-labelledby="pupil-recent-title">'
                 '<div class="fd-section-head"><h2 id="pupil-recent-title">Continue your recent lesson</h2></div>'
                 '<div class="fd-recent-grid" id="pupil-recent-list"></div></section>'

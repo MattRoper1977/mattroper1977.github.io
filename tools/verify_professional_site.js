@@ -15,6 +15,7 @@
 const fs = require('fs');
 const path = require('path');
 const cp = require('child_process');
+const { createHash } = require('node:crypto');
 
 const ROOT = path.resolve(__dirname, '..');
 const SENTINEL = 'mbm-site-professional-design-upgrade-2026-08-07';
@@ -180,11 +181,22 @@ function canonicalToolsCopy(html, failures, label) {
     failures.push(`${label}: approved tools refresh declaration is missing or invalid`);
     return s;
   }
+  const drawer = /<section\b(?=[^>]*\bclass=["']tx-tools["'])(?=[^>]*\bid=["']drawer["'])[^>]*>[\s\S]*?<\/section>/gi;
   for (const change of refresh.exactReplacements) {
     if (!change.name || typeof change.before !== 'string' || !change.before ||
         typeof change.after !== 'string' || !change.after || change.before === change.after) {
       failures.push(`${label}: approved tools refresh has an invalid exact replacement`);
       continue;
+    }
+    // Review 997 changes one science studio card after the existing accreditation
+    // region has been normalised. Only the complete reviewed drawer can take
+    // the previous public wording through the original exact comparisons.
+    if (change.name === 'public-words-tools-drawer') {
+      const versions = [...s.matchAll(drawer)];
+      if (versions.length === 1 && createHash('sha256').update(versions[0][0]).digest('hex') ===
+          'd5251fe6a470a343f67e83420962347018ab032f5e46bb9cdd136a1ef050a51f') {
+        s = s.replace(versions[0][0], () => change.after);
+      }
     }
     const occurrences = value => s.split(value).length - 1;
     const before = occurrences(change.before), after = occurrences(change.after);
@@ -196,7 +208,6 @@ function canonicalToolsCopy(html, failures, label) {
     .map(match => match[1]);
   assert(refresh.sectionOrders.some(allowed => JSON.stringify(allowed) === JSON.stringify(order)),
     `${label}: approved tools layout has an unreviewed section order`, failures);
-  const drawer = /<section\b(?=[^>]*\bclass=["']tx-tools["'])(?=[^>]*\bid=["']drawer["'])[^>]*>[\s\S]*?<\/section>/gi;
   const matches = [...s.matchAll(drawer)];
   assert(matches.length === 1 && matchCount(s, /<\/main>/gi) === 1,
     `${label}: approved tools layout requires exactly one complete drawer and main`, failures);
@@ -567,6 +578,13 @@ function requireMutation(home, from, to, label) {
  * (INCONCLUSIVE) rather than claiming a pass it has not earned.
  */
 const SELF_TEST_CONTROLS = Object.freeze([
+  {
+    name: 'tools hub: changing the reviewed science studio title is rejected',
+    page: 'tools/index.html',
+    mutate: html => requireMutation(html, 'v4 FieldOps · Teacher Studio', 'v4 FieldOps · Unapproved title', 'tools science studio mutation'),
+    expect: 'new-finding-matching',
+    needle: 'approved tools refresh public-words-tools-drawer'
+  },
   {
     name: 'tools hub: unapproved hero claim is rejected',
     page: 'tools/index.html',

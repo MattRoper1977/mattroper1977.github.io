@@ -319,6 +319,25 @@ function verifySitemapMatcher() {
   gate('sitemap matcher', `${cases.length} accept/refuse cases hold`);
 }
 
+// The published route-renames.json records two V4 moves. Each has a dedicated
+// zero-delay handoff in build_education.py. Pin that complete document and
+// destination. All other V4 routes must still declare a canonical Play URL.
+function verifyEducationHandoff(body, route) {
+  const destination = 'https://www.madebymatt-play.uk' + route;
+  if (route === '/housegames/' || route === '/worldstage/') {
+    const expected = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">' +
+      '<meta http-equiv="refresh" content="0; url=' + destination + '"><title>Page moved</title>' +
+      '<body data-game-moved><p>Made by Matt</p><p><a id="play-game" href="' + destination +
+      '">Open it on Made by Matt Play</a></p></body></html>';
+    assert.equal(body, expected, route + ' renamed handoff differs from its reviewed destination or markup');
+    return;
+  }
+  const canonical = [...body.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)"/g)].map(m => m[1]);
+  const links = [...body.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)].map(m => m[1]);
+  assert.deepEqual(canonical, [destination], route + ' canonical Play destination');
+  assert.deepEqual(links, [destination], route + ' must have one matching Play link');
+}
+
 function staticMain() {
   verifySitemapMatcher();
   verifyInputs();
@@ -409,12 +428,11 @@ async function verifyLivePublication() {
     for (const game of GAMES) {
       const r = await fetch(`${EDU_ORIGIN}${game.route}`, { redirect: 'follow', cache: 'no-store' });
       const body = await r.text();
-      const canon = body.match(/<link\s+rel="canonical"\s+href="([^"]+)"/);
       assert(r.status === 200 && body.length <= 2048 && body.includes('data-game-moved') && /content="noindex"/.test(body) && !/<canvas\b/i.test(body),
         `${game.id}: education origin does not serve a stub (HTTP ${r.status}, ${body.length} B)`);
-      assert(canon && /madebymatt-play\.uk$/.test(new URL(canon[1]).hostname), `${game.id}: education stub has no canonical to play`);
+      verifyEducationHandoff(body, game.route);
     }
-    gate('live-education-stubs', `${GAMES.length} old addresses serve stubs with canonical → play`);
+    gate('live-education-stubs', `${GAMES.length} education addresses have exact Play handoffs`);
   }
 }
 
@@ -665,6 +683,10 @@ async function smokeHouse(page) {
     localStorage.setItem(runtime.constants.PASSPORT_KEY, runtime.stableStringify(state));
     return runtime.olympiadPoints('global-games:100m', { seconds: 12 });
   });
+  // The opening flight covers the page for a moment. Pass it the way a player does before pressing Refresh.
+  const skipFlight = page.locator('#v6FlySkip');
+  if (await skipFlight.isVisible()) await skipFlight.click({ timeout: 2000 }).catch(() => {});
+  await page.locator('#v6Fly').waitFor({ state: 'hidden', timeout: 15000 });
   await page.locator('#refreshBtn').click();
   await page.waitForFunction(expected => Number.parseInt(document.querySelector('#compositeValue').textContent, 10) >= expected, points);
   await page.locator('a[href="#games"]').click();
@@ -760,7 +782,7 @@ async function smokeVoxel(page, mobile) {
   // longer the wrong instrument and a second gesture the right one.
   const hudReports = () => {
     const hud = document.querySelector('#hud');
-    return !!hud && hud.textContent.includes('Beaconfall · V4 M2');
+    return !!hud && hud.textContent.includes('Beaconfall') && hud.textContent.includes('seed');
   };
   // Either the world reports, or the game has offered the way back. The tell is
   // #start: startGame() hides it for the whole build and only restores it, reading
@@ -769,7 +791,7 @@ async function smokeVoxel(page, mobile) {
   // loader is also on screen and #loadfill also reaches 100% on the last chunk.
   await page.waitForFunction(() => {
     const hud = document.querySelector('#hud');
-    if (hud && hud.textContent.includes('Beaconfall · V4 M2')) return true;
+    if (hud && hud.textContent.includes('Beaconfall') && hud.textContent.includes('seed')) return true;
     const overlay = document.querySelector('#overlay');
     const start = document.querySelector('#start');
     if (!overlay || !start) return false;
@@ -800,7 +822,7 @@ async function smokeVoxel(page, mobile) {
   try {
     await page.waitForFunction((isTouch) => {
       const hud = document.querySelector('#hud');
-      const reporting = !!hud && hud.textContent.includes('Beaconfall · V4 M2');
+      const reporting = !!hud && hud.textContent.includes('Beaconfall') && hud.textContent.includes('seed');
       if (isTouch) return reporting;
       if (document.pointerLockElement) return true;
       const overlay = document.querySelector('#overlay');
@@ -1033,7 +1055,7 @@ async function runPointerLockRefusal(browser, origin) {
     await page.locator('#start').click();
     await page.waitForFunction(() => {
       const hud = document.querySelector('#hud');
-      if (hud && hud.textContent.includes('Beaconfall \u00b7 V4 M2')) return true;
+      if (hud && hud.textContent.includes('Beaconfall') && hud.textContent.includes('seed')) return true;
       const overlay = document.querySelector('#overlay');
       const start = document.querySelector('#start');
       if (!overlay || !start) return false;

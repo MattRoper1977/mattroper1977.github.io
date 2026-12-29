@@ -12,7 +12,18 @@
   'use strict';
   const data = JSON.parse(document.getElementById('play-data').textContent);
   const rows = data.games, byId = new Map(rows.map(g => [g.id, g]));
-  const catalogue = rows.filter(g => g.group === 'games');
+  // Fold only the ordinary shelf. A search, favourite or deep link still
+  // opens the precise edition with its existing address and progress.
+  const retired = 'game-lessons-games-trekkers-trail-runner-tees-coast-html';
+  const catalogue = rows.filter(g => g.group === 'games' && g.id !== retired);
+  const editionLeads = new Map([
+    ['game-lessons-games-cup-final-html','game-lessons-games-cup-showdown-html'],
+    ['game-lessons-games-match-director-html','game-lessons-games-cup-showdown-html'],
+    ['game-lessons-games-slipstream-gp-html','game-hyperdraft'],
+    ['game-apexrally','game-apex-tennis']
+  ]);
+  const shelfCount = catalogue.length - editionLeads.size;
+  document.querySelector('#mood-grid [data-mood="all"] .mood-label').textContent = 'All ' + shelfCount;
   const keys = {favourites: 'mbm_play_favourites_v1', recent: 'mbm_play_recently_opened_v1', position: 'mbm_play_browse_position_v1', calm: 'mbm_play_calm_v1'};
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -81,7 +92,44 @@
   }
   function paint(host, html) { host.innerHTML = html; bindImages(host); }
 
-  /* ---- date maths: this week's pack by ISO week, Today's pick by local date ---- */
+  /* Count local Mondays using UTC day numbers, independent of daylight saving. */
+  function feature(date) {
+    const stamp = Date.UTC(date.getFullYear(),date.getMonth(),date.getDate());
+    const weeks = data.weekly || [];
+    if (!weeks.length) return null;
+    const offset = Math.floor((stamp - Date.parse(weeks[0].monday)) / 604800000);
+    if (offset < 0) return null;
+    // Keep rotating when the dated plan ends, using evergreen hooks.
+    const week = weeks[offset % weeks.length], game = byId.get(week.id);
+    return game && game.discovery ? {game, line: offset < weeks.length ? week.line : d(game).hook} : null;
+  }
+  function showFeature(date) {
+    const slot = feature(date);
+    if (!slot) return; // retain the server-rendered feature as a safe fallback
+    const {game:g, line} = slot, card = document.querySelector('.hero-card-primary');
+    const media = $('hero-media'), m = g.media || {}, hasVideo = Boolean(m.video && m.poster);
+    data.hero.id = g.id;
+    card.dataset.hero = g.id; card.dataset.mood = d(g).primary;
+    $('hero-title').textContent = title(g); $('hero-line').textContent = line;
+    const play = $('hero-play'); play.href = g.route; play.dataset.play = g.id;
+    play.setAttribute('aria-label', 'Play ' + title(g));
+    const img = media.querySelector('img');
+    img.src = hasVideo ? m.poster : d(g).picture;
+    img.alt = title(g) + (hasVideo ? ' gameplay preview' : ' game artwork');
+    media.querySelector('.thumb-title').textContent = title(g);
+    const clip = $('hero-clip-btn'), pill = media.querySelector('.hero-clip-pill');
+    if (hasVideo && clip && pill) {
+      media.dataset.heroVideo = m.video; media.dataset.heroPoster = m.poster;
+      clip.dataset.heroClip = g.id;
+      pill.querySelector('span').textContent = Math.round(m.duration_seconds) + 's clip';
+    } else {
+      delete media.dataset.heroVideo; delete media.dataset.heroPoster;
+      clip?.remove(); pill?.remove();
+    }
+    const start = $('start-grid');
+    for(const item of [...start.children]) if(item.dataset.start === g.id) item.remove();
+    start.dataset.count = start.children.length;
+  }
   const isoWeek = (y, m, day) => { const t = new Date(Date.UTC(y, m, day)), n = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - n); const start = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return Math.ceil((((t - start) / 86400000) + 1) / 7); };
   const dayIndex = (y, m, day) => Math.floor(Date.UTC(y, m, day) / 86400000);
   function forcedPack() {
@@ -92,17 +140,20 @@
   }
   function schedule(date, forced) {
     const y = date.getFullYear(), m = date.getMonth(), day = date.getDate(), week = isoWeek(y, m, day);
-    const pack = forced || data.packs[week % data.packs.length], pool = data.todayPool, n = pool.length, di = dayIndex(y, m, day);
+    const di = dayIndex(y, m, day), nPacks = data.packs.length;
+    const index = 5 + Math.floor((di - dayIndex(2026,11,28)) / 7);
+    const pack = forced || data.packs[((index % nPacks) + nPacks) % nPacks], pool = data.todayPool, n = pool.length;
     let today = pool[((di % n) + n) % n];
     for (const s of [0, 18, 12, 24, 6, 30]) { const c = pool[(((di + s) % n) + n) % n]; if (!pack.games.includes(c)) { today = c; break; } }
     return {week, pack, today};
   }
-  window.__playSchedule = iso => { const [Y, M, D] = iso.split('-').map(Number), s = schedule(new Date(Y, M - 1, D), null); return {date: iso, week: s.week, pack: s.pack.slug, packGames: [...s.pack.games], today: s.today}; };
-  function renderPick() {
-    const now = new Date(), s = schedule(now, forcedPack()), y = schedule(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1), null);
-    const heroId = data.hero && data.hero.id;
-    $('pack-tag').textContent = 'This week: ' + s.pack.name;
-    const pool = data.todayPool || [], n = pool.length, di = dayIndex(now.getFullYear(), now.getMonth(), now.getDate());
+  window.__playSchedule = iso => { const [Y, M, D] = iso.split('-').map(Number), s = schedule(new Date(Y, M - 1, D), null); return {date: iso, week: s.week, pack: s.pack.slug, packGames: [...s.pack.games], today: s.today, feature:feature(new Date(Y, M - 1, D))?.game.id}; };
+  // The scheduled pick can be replaced when it is also Game of the week.
+  // Reconstruct yesterday's actual card using the feature in force on that date.
+  const fallbackHeroId = data.hero?.id;
+  function pickSlots(date, forced) {
+    const s = schedule(date, forced), heroId = feature(date)?.game.id || fallbackHeroId;
+    const pool = data.todayPool || [], n = pool.length, di = dayIndex(date.getFullYear(), date.getMonth(), date.getDate());
     const packIds = [...new Set(s.pack.games.filter(id => id !== heroId && byId.has(id)))];
     let todayId = s.today !== heroId && byId.has(s.today) && !packIds.includes(s.today) ? s.today : null;
     for (let step = 0; packIds.length < 3 && step < n; step++) {
@@ -116,8 +167,14 @@
       }
     }
     const slots = [...packIds.slice(0, 3), ...(todayId ? [todayId] : [])].map(id => byId.get(id)).filter(Boolean);
+    return {pack: s.pack, slots, today: byId.get(todayId)};
+  }
+  function renderPick() {
+    const now = new Date(), {pack, slots} = pickSlots(now, forcedPack());
+    $('pack-tag').textContent = 'This week: ' + pack.name;
     paint($('pick-grid'), slots.map((g, i) => cardHTML(g, 'lg', {eager: true, today: i === 3})).join(''));
-    const yg = byId.get(y.today);
+    const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+    const yg = pickSlots(yesterday, null).today;
     $('yesterday-bar').innerHTML = yg ? '<span>Yesterday’s pick:</span> <a class="yesterday-link" href="' + esc(yg.route) + '" data-play="' + esc(yg.id) + '">' + esc(title(yg)) + '</a>' : '';
   }
 
@@ -222,9 +279,44 @@
   }
 
   /* ---- Play again: up to three recent launches, then Saved ---- */
+  // Jump to the existing shelves. No new history, storage or duplicate game links.
+  const shelfNav = document.createElement('nav');
+  shelfNav.className = 'shelf-links';
+  shelfNav.setAttribute('aria-label', 'Your games on this device');
+  shelfNav.hidden = true;
+  function shelfLink(target, heading) {
+    const link = document.createElement('a');
+    link.href = '#' + target;
+    link.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
+      const section = $(target);
+      if (!section || section.hidden) return;
+      e.preventDefault();
+      const title = $(heading);
+      title.tabIndex = -1;
+      title.focus({preventScroll:true});
+      section.scrollIntoView({block:'start'});
+    });
+    shelfNav.append(link);
+    return link;
+  }
+  const againLink = shelfLink('again-section', 'again-heading');
+  const savedLink = shelfLink('saved-block', 'saved-heading');
+  $('trust-strip').after(shelfNav);
+
   function renderAgain() {
     const rec = recent.map(id => byId.get(id)).filter(g => g && g.group === 'games').slice(0, 3), fav = favourites.map(id => byId.get(id)).filter(g => g && g.group === 'games');
     $('again-section').hidden = !rec.length && !fav.length;
+    shelfNav.hidden = $('again-section').hidden;
+    againLink.hidden = !rec.length;
+    savedLink.hidden = !fav.length;
+    if (rec.length) {
+      againLink.textContent = 'Play again';
+      const last = document.createElement('span');
+      last.textContent = title(rec[0]);
+      againLink.append(last);
+    }
+    if (fav.length) savedLink.textContent = 'Saved (' + fav.length + ')';
     $('recent-block').hidden = !rec.length; $('clear-again-btn').hidden = !rec.length; paint($('recent-grid'), rec.map(g => cardHTML(g, 'sm')).join(''));
     $('saved-block').hidden = !fav.length; paint($('saved-grid'), fav.map(g => cardHTML(g, 'sm')).join(''));
   }
@@ -232,13 +324,24 @@
   /* ---- the A-Z grid: server-rendered, filtered here; word-start search ---- */
   const grid = $('game-grid'), query = $('query'), status = $('result-count');
   const gridCards = [...grid.querySelectorAll('[data-card]')];
+  for (const id of new Set([...editionLeads.values(),'game-relicforge','game-relicforge-fracture-engine'])) {
+    const card = gridCards.find(c => c.dataset.card === id), g = byId.get(id);
+    if (!card || !g?.editions) continue;
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'edition-switch';
+    button.textContent = g.series === 'The Forge' ? 'Both chapters' : g.editions.length + ' editions';
+    button.setAttribute('aria-label', 'Choose a game in ' + g.series);
+    button.setAttribute('aria-haspopup','dialog');
+    button.addEventListener('click', () => openInfo(g,button));
+    card.append(button);
+  }
   if (coarse()) { gridCards.filter(c => c.hasAttribute('data-keys-only')).forEach(c => grid.append(c)); }
   const fold = s => String(s).normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
   const synonyms = {};
   for (const [word, list] of Object.entries(data.synonyms || {})) synonyms[fold(word)] = list.map(fold).filter(Boolean);
   const blobs = new Map(catalogue.map(g => {
     const x = d(g), m1 = moods.get(x.primary), m2 = x.secondary ? moods.get(x.secondary) : null;
-    return [g.id, ' ' + fold([title(g), g.title, g.series || '', x.hook, x.primary, x.secondary || '', m1 ? m1.label : '', m2 ? m2.label : '', x.words, x.twoPlayer ? '2p 2 player two player mates versus' : '', x.wholeClass ? 'class team quiz' : ''].join(' '))];
+    return [g.id, ' ' + fold([title(g), title(g).replace(/['’]/g, ''), g.title, g.series || '', x.hook, x.primary, x.secondary || '', m1 ? m1.label : '', m2 ? m2.label : '', x.words, x.twoPlayer ? '2p 2 player two player mates versus' : '', x.wholeClass ? 'class team quiz' : ''].join(' '))];
   }));
   function matches(g, raw) {
     const q = fold(raw); if (!q) return true;
@@ -246,23 +349,86 @@
     if (synonyms[q] && [q, ...synonyms[q]].some(v => v && has(v))) return true;
     return q.split(' ').every(t => has(t) || (synonyms[t] || []).some(has));
   }
+  // Both rows use the original A–Z cards and the same live search. Unlabelled
+  // durations stay out of the short list. Saved uses the current device list.
+  const choices = new Map([
+    ['all',   {label:'All games', icon:icon('all'), keep:()=>true}],
+    ['quick', {label:'Under 5 min', icon:'<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l4 2"/></svg>', keep:g=>g.sessionBand==='quick'}],
+    ['pair',  {label:'2 players', icon:icon('mates'), keep:g=>Boolean(d(g).twoPlayer)}],
+    ['pad',   {label:'Controller', icon:icon('mates'), keep:g=>g.controls.includes('gamepad')}],
+    ['saved', {label:'Saved', icon:HEART, keep:g=>favourites.includes(g.id)}]
+  ]);
+  let filter = 'all';
+  function filters(jump) {
+    const row = document.createElement('div');
+    row.className = 'game-choices' + (jump ? ' game-jump' : '');
+    row.setAttribute('role','group');
+    row.setAttribute('aria-label',jump ? 'Jump to games' : 'Filter games');
+    for (const [key, info] of choices) {
+      if (jump && (key === 'saved' || key === 'pad')) continue; // Saved already has its own shelf shortcut.
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.showGames = key;
+      button.innerHTML = info.icon;
+      button.append(document.createTextNode(info.label));
+      button.setAttribute('aria-controls','game-grid');
+      button.addEventListener('click', () => {
+        if (jump) query.value = '';
+        filter = key;
+        renderGrid();
+        if (jump) {
+          $('all-games').scrollIntoView({block:'start'});
+          gridFilters.querySelector('[data-show-games="'+key+'"]').focus({preventScroll:true});
+        }
+      });
+      row.append(button);
+    }
+    return row;
+  }
+  const gridFilters = filters(false);
+  $('discovery-form').after(gridFilters);
+  shelfNav.before(filters(true));
+  function clearSearch() {
+    filter = 'all';
+    query.value = '';
+    renderGrid();
+  }
   let expanded = false;
   function renderGrid({url = true} = {}) {
-    const q = query.value.slice(0, 100), searching = Boolean(fold(q));
+    const q = query.value.slice(0, 100), searching = Boolean(fold(q)) || filter !== 'all';
+    for (const button of gridFilters.children) {
+      button.setAttribute('aria-pressed',String(button.dataset.showGames === filter));
+    }
     let shown = 0, listed = 0;
     for (const card of grid.querySelectorAll('[data-card]')) {
-      const ok = matches(byId.get(card.dataset.card), q);
+      const game = byId.get(card.dataset.card);
+      const ok = (game.id !== retired || filter === 'saved') &&
+        (searching || !editionLeads.has(game.id)) && choices.get(filter).keep(game) && matches(game,q);
       if (ok) listed++;
       card.hidden = !ok || (!searching && !expanded && listed > data.collapsed);
       if (!card.hidden) shown++;
     }
-    status.textContent = searching ? listed + ' of ' + catalogue.length + ' games' : catalogue.length + ' games';
-    $('query-clear').hidden = !q;
+    // A search or filter expands the editions. Announce only the one count below.
+    $('all-games-title').textContent = searching ? 'All editions' : 'All games';
+    const total = catalogue.length + Number(filter==='saved' && favourites.includes(retired));
+    status.textContent = searching ? listed + ' of ' + total + ' games' : shelfCount + ' games';
+    $('query-clear').hidden = !q && filter === 'all';
+    const reset = filter === 'all' ? 'Clear search' : 'Clear search and filter';
+    $('query-clear').setAttribute('aria-label',reset);
+    $('empty-reset').textContent = reset;
+    $('empty-description').textContent = filter === 'saved' && !q ?
+      'Tap the heart on a game to save it on this device.' :
+      filter === 'all' ? 'No games matched that word.' : 'No matching games. Try a different filter.';
     $('empty-state').hidden = listed > 0;
     $('expand-wrap').hidden = searching || listed <= data.collapsed;
-    $('expand-btn').textContent = expanded ? 'Show fewer' : 'Show all ' + catalogue.length;
+    $('expand-btn').textContent = expanded ? 'Show fewer' : 'Show all ' + shelfCount;
     $('expand-btn').setAttribute('aria-expanded', String(expanded));
-    if (url) { const u = new URL(location.href); if (searching) u.searchParams.set('q', q); else u.searchParams.delete('q'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }
+    if (url) {
+      const u = new URL(location.href);
+      if (fold(q)) u.searchParams.set('q',q); else u.searchParams.delete('q');
+      if (filter !== 'all') u.searchParams.set('show',filter); else u.searchParams.delete('show');
+      history.replaceState(history.state,'',u.pathname + u.search + u.hash);
+    }
     return shown;
   }
   function paintFavourites() {
@@ -290,22 +456,52 @@
   }
 
   /* ---- Pick for me: respects the mood and the device; no repeat of the last six ---- */
-  let pickHistory = [], pickOpener = null;
+  // Shared daily and weekly challenges require no accounts or public scores.
+  function challenges(now) {
+    const week = Math.floor((dayIndex(now.getFullYear(),now.getMonth(),now.getDate()) - dayIndex(2026,11,21)) / 7);
+    const ghost = ['game-lessons-games-oneguy-html','game-lessons-games-grapple-html','game-lessons-games-marble-html'][((week%3)+3)%3];
+    const line = [
+      ['game-todaysfive','solve','Today’s Five','The same five puzzles for everyone.'],
+      ['game-housegames','sport','House Cup','Five events. A fresh cup every Monday.'],
+      week%2 ? [ghost,'race','Beat the ghost','Try a friend’s run in '+title(byId.get(ghost))+'.'] :
+          ['game-signalheist','plan','Build a vault','Make a level and share its code.'],
+      ['game-physics-current-rush','fast','Current Rush','Guide a spark with one button.'],
+      ['game-games-kids-vs-staff-studio-v8','mates','Kids vs Staff','Run a studio game show together.']
+    ];
+    paint($('challenge-grid'),line.map(([id,symbol,label,copy])=>{
+      const game = byId.get(id);
+      return '<a data-play="'+esc(id)+'" href="'+esc(game.route)+'">'+icon(symbol)+'<span><strong>'+esc(label)+'</strong><small>'+esc(copy)+'</small></span></a>';
+    }).join(''));
+  }
+  let pickHistory = [], pickOpener = null, timeChoice = '';
+  const hasTime = (g,t) => !t || (t === 'long' ? ['long','open'].includes(g.sessionBand) : g.sessionBand === t);
+  function timeButtons() {
+    const allowed=pickPool();
+    for(const b of $('pick-time').querySelectorAll('button')){
+      b.disabled=!allowed.some(g=>hasTime(g,b.dataset.time));
+      b.setAttribute('aria-pressed',String(timeChoice===b.dataset.time));
+    }
+  }
+  $('pick-time').addEventListener('click',e=>{
+    const button=e.target.closest('button'); if (!button || button.disabled) return;
+    timeChoice=button.dataset.time;timeButtons();
+    const g=choose(); if(g) paintPick(g);
+  });
   function pickPool() {
-    return catalogue.filter(g => { const x = d(g); if (coarse() && x.keysOnly) return false; if (activeMood !== 'mates' && x.wholeClass) return false; return activeMood === 'all' || x.primary === activeMood || x.secondary === activeMood; });
+    return catalogue.filter(g => { if (!choices.get(filter).keep(g) || !matches(g, query.value)) return false; const x = d(g); if (coarse() && x.keysOnly) return false; if (activeMood !== 'mates' && x.wholeClass) return false; return activeMood === 'all' || x.primary === activeMood || x.secondary === activeMood; });
   }
   function choose() {
-    const pool = pickPool(); if (!pool.length) return null;
+    const pool = pickPool().filter(g=>hasTime(g,timeChoice)); if (!pool.length) return null;
     const blocked = new Set(pickHistory.slice(-Math.min(6, pool.length - 1))), fresh = pool.filter(g => !blocked.has(g.id)), list = fresh.length ? fresh : pool;
     const g = list[Math.floor(Math.random() * list.length)]; pickHistory = [...pickHistory, g.id].slice(-12); return g;
   }
   function paintPick(g) {
     const x = d(g), m = moods.get(x.primary);
-    $('pick-context').textContent = activeMood === 'all' ? 'From all ready games' : 'From ' + moods.get(activeMood).label;
+    $('pick-context').textContent = [activeMood === 'all' ? 'From all ready games' : 'From ' + moods.get(activeMood).label, filter === 'all' ? '' : choices.get(filter).label, query.value.trim()].filter(Boolean).join(' · ');
     paint($('pick-card'), '<div class="card pick-media" data-mood="' + esc(x.primary) + '"><span class="card-media thumb"><img src="' + esc(x.picture) + '" alt="" width="640" height="360"><span class="thumb-title" aria-hidden="true">' + esc(title(g)) + '</span><span class="mood-chip" aria-hidden="true">' + icon(m.id) + '<span>' + esc(m.label) + '</span></span></span></div><div class="pick-card-copy"><h3 class="pick-card-title" id="pick-card-title">' + esc(title(g)) + '</h3><p class="pick-card-hook">' + esc(x.hook) + '</p></div>');
     const play = $('pick-play'); play.href = g.route; play.dataset.play = g.id; play.setAttribute('aria-label', 'Play ' + title(g)); $('pick-dialog').dataset.picked = g.id;
   }
-  function openPick(trigger) { const g = choose(); if (!g) return; pickOpener = trigger; paintPick(g); if (!$('pick-dialog').open) $('pick-dialog').showModal(); $('pick-play').focus(); }
+  function openPick(trigger) { timeChoice=''; timeButtons(); const g = choose(); if (!g) { status.textContent = 'No picks fit those filters on this device. Try All games.'; query.focus(); return; } pickOpener = trigger; paintPick(g); if (!$('pick-dialog').open) $('pick-dialog').showModal(); $('pick-play').focus(); }
   function closePick() { if ($('pick-dialog').open) $('pick-dialog').close(); if (pickOpener && pickOpener.isConnected) pickOpener.focus(); }
 
   /* ---- How to play guides: every game, each opening its game sheet ---- */
@@ -337,7 +533,7 @@
   function openInfo(g, trigger) {
     if (!g || typeof dialog.showModal !== 'function') return;
     heroTeardown(); stopMedia(); activeGame = g; returnFocus = trigger || returnFocus;
-    $('dialog-title').textContent = title(g); $('dialog-kind').textContent = g.group === 'games' && moods.get(d(g).primary) ? moods.get(d(g).primary).label : 'Lesson activity';
+    $('dialog-title').textContent = title(g); $('dialog-kind').textContent = g.group === 'games' && moods.get(d(g).primary) ? moods.get(d(g).primary).label : (g.activityLabel || 'Lesson activity');
     $('dialog-description').textContent = (d(g).blurb || g.description) + (g.chapter ? ' New chapter: ' + g.chapter + '.' : '');
     const facts = g.details || {};
     $('dialog-mood').hidden = !g.moodReason; $('dialog-mood').textContent = g.moodReason || '';
@@ -354,7 +550,7 @@
     $('dialog-watch').hidden = !(g.media && g.media.video);
     const editions = $('dialog-editions'), members = (g.editions || []).map(id => byId.get(id)).filter(Boolean);
     editions.hidden = members.length < 2;
-    editions.querySelector('ul').innerHTML = members.map(m => '<li' + (m.id === g.id ? ' aria-current="true"' : '') + '><button type="button" class="btn edition-open" data-edition="' + esc(m.id) + '">' + esc(title(m)) + '</button><a class="btn btn-primary play small" data-play="' + esc(m.id) + '" href="' + esc(m.route) + '">Play<span class="sr-only"> ' + esc(title(m)) + '</span></a></li>').join('');
+    editions.querySelector('ul').innerHTML = members.map(m => '<li' + (m.id === g.id ? ' aria-current="true"' : '') + '><button type="button" class="btn edition-open" data-edition="' + esc(m.id) + '">' + esc(m.id === 'game-lessons-games-slipstream-gp-html' ? 'Slipstream GP Classic' : m.id === 'game-apexrally' ? 'Apex Rally · Arcade' : title(m)) + '</button><a class="btn btn-primary play small" data-play="' + esc(m.id) + '" href="' + esc(m.route) + '">Play<span class="sr-only"> ' + esc(title(m)) + '</span></a></li>').join('');
     // Shelf notes (shelf.json): three first-30-seconds steps and a time badge replace the catalogue lines when present.
     const first30 = d(g).first30 || [], lines = first30.length ? first30 : g.whatYouDo || [];
     const timePill = d(g).time ? '<span class="chip pill-time">' + esc(d(g).time) + '</span>' : (bandLabel(g) ? '<span class="chip pill-session">' + esc(bandLabel(g)) + '</span>' : '');
@@ -434,9 +630,9 @@
   });
   $('discovery-form').addEventListener('submit', e => { e.preventDefault(); renderGrid(); });
   query.addEventListener('input', () => renderGrid());
-  query.addEventListener('keydown', e => { if (e.key === 'Escape' && query.value && !dialog.open) { e.preventDefault(); e.stopPropagation(); query.value = ''; renderGrid(); } });
-  $('query-clear').addEventListener('click', () => { query.value = ''; renderGrid(); query.focus(); });
-  $('empty-reset').addEventListener('click', () => { query.value = ''; renderGrid(); $('all-games-title').focus(); });
+  query.addEventListener('keydown', e => { if (e.key === 'Escape' && (query.value || filter !== 'all') && !dialog.open) { e.preventDefault(); e.stopPropagation(); clearSearch(); } });
+  $('query-clear').addEventListener('click', () => { clearSearch(); query.focus(); });
+  $('empty-reset').addEventListener('click', () => { clearSearch(); $('all-games-title').focus(); });
   $('expand-btn').addEventListener('click', () => { expanded = !expanded; renderGrid({url: false}); });
   document.addEventListener('click', e => {
     if (e.target.closest('#dialog-share')) { share(); return; }
@@ -447,6 +643,8 @@
     if (fav && byId.has(fav.dataset.favourite)) {
       const id = fav.dataset.favourite; favourites = favourites.includes(id) ? favourites.filter(x => x !== id) : [...favourites, id];
       saveList('favourites', favourites); renderAgain(); paintFavourites(); storageNotice();
+      if (filter === 'saved') renderGrid({url:false});
+      if (fav.isConnected && fav.closest('#game-grid [hidden]')) focusResults();
       if (!fav.isConnected) { const twin = document.querySelector('#game-grid [data-favourite="' + CSS.escape(id) + '"]'); (twin && twin.getClientRects().length ? twin : $('all-games-title')).focus(); }
       return;
     }
@@ -475,12 +673,31 @@
   window.addEventListener('pageshow', event => { if (durable) { favourites = readList('favourites'); recent = readList('recent'); } renderAll(); restorePosition(event); heroSync(); });
   window.addEventListener('storage', e => { if (e.key === keys.favourites || e.key === keys.recent) { favourites = readList('favourites'); recent = readList('recent'); renderAll(); } });
 
+  // The Just added row works with native scrolling and links without this script.
+  const added = $('added-grid');
+  function addedControls() {
+    $('added-prev').setAttribute('aria-disabled', String(added.scrollLeft <= 1));
+    $('added-next').setAttribute('aria-disabled', String(added.scrollLeft + added.clientWidth >= added.scrollWidth - 1));
+  }
+  function stepAdded(direction) {
+    const step = added.children[1].offsetLeft - added.firstElementChild.offsetLeft;
+    added.scrollBy({left: direction * step * Math.max(1, Math.floor(added.clientWidth / step))});
+  }
+  $('added-prev').addEventListener('click', () => stepAdded(-1));
+  $('added-next').addEventListener('click', () => stepAdded(1));
+  added.addEventListener('scroll', addedControls, {passive: true});
+  window.addEventListener('resize', addedControls);
+  addedControls();
+
   /* ---- first paint ---- */
   document.querySelectorAll('.js-only[hidden]').forEach(el => { el.hidden = false; });
   if (coarse()) document.querySelectorAll('[data-needs-keyboard]').forEach(b => { b.hidden = false; });
   initCalm();
+  showFeature(new Date());
+  challenges(new Date());
   initHeroMotion();
   const params = new URLSearchParams(location.search);
+  if (choices.has(params.get('show'))) filter = params.get('show');
   if (params.get('q')) query.value = params.get('q').slice(0, 100);
   renderPick();
   activeMood = moodFromHash(); renderMoods();

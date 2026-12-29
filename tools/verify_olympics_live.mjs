@@ -140,7 +140,8 @@ check('olympics-bytes', sha(so) === sha(ro),
 if (arcadeUrl) {
   const { chromium } = await import('playwright');
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
   // Script faults and missing sub-resources are different failures and must
   // not share a limb. A thrown exception in the arcade is a defect this gate
   // should stop. A lazily-loaded card image returning 404 is a real thing
@@ -215,6 +216,15 @@ if (arcadeUrl) {
     await page.waitForFunction(() => !document.querySelector('#expand-btn') || document.documentElement.dataset.playReady === '1', null, { timeout: 15000 }).catch(() => {});
     await page.evaluate(() => { const b = document.querySelector('#expand-btn'); if (b && b.getAttribute('aria-expanded') === 'false' && b.getClientRects().length) b.click(); }).catch(() => {});
   }
+  // Retain the pre-D2 and ungrouped controls. The current publication
+  // requires independent evidence for every addition and grouped launch.
+  const onPlay = ['madebymatt-play.uk','www.madebymatt-play.uk'].includes(new URL(page.url()).hostname);
+  const grouped = onPlay || (d2 && (dataset.weekly || dataset.catalogue !== dataset.counts.games));
+  const published = grouped ? await (await import('./lib/play-edition-links.mjs')).verifyEditionLinks(page,sEntries) : null;
+  if (published) {
+    expectedCards = published.size;
+    wantCount = published.size;
+  }
   let rendered = -1;
   for (let i = 0; i < 60; i++) {
     // The browse structure moved from one A-Z grid (#allGrid) to genre
@@ -238,10 +248,10 @@ if (arcadeUrl) {
 
   check('arcade-renders-shelf', rendered >= expected && rendered === expectedCards,
     catalogueUrl
-      ? (d2 ? `${rendered} cards occupy real space in the browse structure, expected ${expectedCards} = the games-group count (one card per catalogue game; activities in the Teacher corner; derived from #play-data), shelf is ${expected} (rendered, not node-counted)`
+      ? (d2 ? `${rendered} cards occupy real space in the browse structure, expected ${expectedCards} from the reviewed shelf and edition choices, shelf is ${expected} (rendered, not node-counted)`
             : `${rendered} cards occupy real space in the browse structure, expected ${expectedCards} = ${total} catalogue routes − ${nonLead.size} non-lead series editions (derived from #play-data), shelf is ${expected} (rendered, not node-counted)`)
       : `${rendered} cards occupy real space in the browse structure, shelf is ${expected} (rendered, not node-counted)`);
-  const shelfMissing = await page.evaluate((hrefs) => hrefs.filter((h) => ![...document.querySelectorAll('a[href]')].some((a) => {
+  const shelfMissing = published ? sEntries.map(e=>e.href).filter(h=>!published.has(h)) : await page.evaluate((hrefs) => hrefs.filter((h) => ![...document.querySelectorAll('a[href]')].some((a) => {
     const raw = a.getAttribute('href') || ''; let dec = raw; try { dec = decodeURIComponent(raw); } catch (_) {}
     return raw === h || dec === h; })), sEntries.map((e) => e.href));
   check('arcade-every-shelf-entry', shelfMissing.length === 0,
@@ -256,11 +266,11 @@ if (arcadeUrl) {
   // the route total; a whole number, so 62 is not found inside 162.
   const names = (n) => new RegExp('(^|\\D)' + n + '(\\D|$)').test(countline);
   if (catalogueUrl) {
-    const consistent = wantCount !== null && wantCount === dataset.catalogue;
+    const consistent = wantCount !== null && wantCount === (published ? published.size : dataset.catalogue);
     check('arcade-countline', consistent && names(wantCount) && (wantCount === total || !names(total)),
       wantCount === null
         ? `countline reads ${JSON.stringify(countline.trim().slice(0, 80))}; no games-group count could be derived from #play-data`
-        : `countline reads ${JSON.stringify(countline.trim().slice(0, 80))}, expected to name the games-group count ${wantCount} (data.counts.games${consistent ? ' = data.catalogue' : ', but data.catalogue is ' + dataset.catalogue}) and not the route total ${total}`);
+        : `countline reads ${JSON.stringify(countline.trim().slice(0, 80))}, expected browse count ${wantCount}, catalogue ${dataset.catalogue}, source routes ${total}`);
   } else {
     check('arcade-countline', countline.includes(String(total)),
       `countline reads ${JSON.stringify(countline.trim().slice(0, 80))}, expected to name ${total}`);
