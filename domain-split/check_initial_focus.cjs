@@ -15,7 +15,8 @@ async function run(){
     if(planted)await page.route(origin+route,async r=>{
      const response=await r.fetch();let text=await response.text();const original=text;
      text=text.replace('if(first&&(!document.activeElement||document.activeElement===document.body))first.focus({preventScroll:true});','if(first)first.focus({preventScroll:true});')
-      .replace("if(!document.activeElement||document.activeElement===document.body){if(first&&!$('#seg').hidden)first.focus();else $('#search').focus();}","if(first&&!$('#seg').hidden)first.focus();else $('#search').focus();");
+      .replace("if(!document.activeElement||document.activeElement===document.body){if(first&&!$('#seg').hidden)first.focus();else $('#search').focus();}","if(first&&!$('#seg').hidden)first.focus();else $('#search').focus();")
+      .replace("if(!document.activeElement||document.activeElement===document.body){if(first&&!$('#seg').hidden)first.focus({preventScroll:true});else $('#search').focus({preventScroll:true});}","if(first&&!$('#seg').hidden)first.focus({preventScroll:true});else $('#search').focus({preventScroll:true});");
      assert.notEqual(text,original,'Plant the original focus-stealing code');await r.fulfill({response,body:text});
     });
     try{

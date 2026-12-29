@@ -106,6 +106,14 @@ def adopt_palette(text, route, adult, template):
     }
     if route in initial_focus and 'H.loadAll(' in text:
         old, new = initial_focus[route]
+        if route == '/Lessons/subject.html':
+            # Accept exactly one reviewed subject boot sequence across the two releases.
+            mobile = old.replace('.focus()', '.focus({preventScroll:true})')
+            if text.count(old) + text.count(mobile) != 1:
+                raise ValueError('Catalogue initial focus owner changed: ' + route)
+            if mobile in text:
+                new = new.replace(old, mobile)
+                old = mobile
         if text.count(old) != 1: raise ValueError('Catalogue initial focus owner changed: ' + route)
         text = text.replace(old, new, 1)
     return text
