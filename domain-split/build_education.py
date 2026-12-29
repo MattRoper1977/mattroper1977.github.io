@@ -26,6 +26,7 @@ from usage_discovery import refresh as refresh_usage
 from shared_navigation import refresh as refresh_navigation
 from education_support import refresh as refresh_support
 from art_publication import reviewed_art_copy
+from education_publication_admission import GROW_PROJECTS, check_grow_project
 from education_policy import PLAY, MIGRATIONS, classifier, excluded_asset, filter_catalogue
 
 HERE = Path(__file__).resolve().parent
@@ -142,6 +143,46 @@ def planning_source_only(name, relative, path, reviewed=PLANNING_SOURCE_ONLY):
     return True
 
 
+def grow_project_controls(control):
+    """Exercise member checks independently of the outer Git object pin."""
+    from io import BytesIO
+    from zipfile import ZipFile
+    from education_publication_admission import _check_grow_archive
+
+    svg = b'<svg xmlns="http://www.w3.org/2000/svg"/>'
+    asset_id = hashlib.md5(svg, usedforsecurity=False).hexdigest()
+    name = asset_id + '.svg'
+    costume = {'assetId': asset_id, 'md5ext': name, 'dataFormat': 'svg'}
+    target = {'costumes': [costume], 'sounds': []}
+
+    def sample(files, extensions=()):
+        stream = BytesIO()
+        with ZipFile(stream, 'w') as archive:
+            archive.writestr('project.json', json.dumps({'targets': [target], 'extensions': extensions}))
+            for path, data in files.items():
+                archive.writestr(path, data)
+        return stream.getvalue()
+
+    def refused(check, path, data):
+        try:
+            check(path, data)
+        except ValueError:
+            return True
+        return False
+
+    good = sample({name: svg})
+    _check_grow_archive('fixture.sb3', good)
+    control('GROW: reviewed set contains all 23 projects', len(GROW_PROJECTS) == 23)
+    for label, data in [('missing costume', sample({})),
+                        ('changed costume', sample({name: svg + b' '})),
+                        ('extra member', sample({name: svg, 'extra.txt': b'extra'})),
+                        ('extension', sample({name: svg}, ['pen'])),
+                        ('invalid ZIP', b'not a ZIP')]:
+        control('GROW: refused ' + label, refused(_check_grow_archive, 'fixture.sb3', data))
+    control('GROW: matching assets do not authorize a replacement project',
+            refused(check_grow_project, next(iter(GROW_PROJECTS)), good))
+
+
 def self_test():
     """§0.4: the allowlist admits exactly what it names, and can be seen to refuse."""
     ok = True
@@ -240,6 +281,7 @@ def self_test():
             control('A changed copy stops the build without naming it', 'a.pdf' not in str(exc))
         else:
             control('A changed copy stops the build', False)
+    grow_project_controls(control)
     from subject_slots import self_test as subject_slots_self_test
     control('J91: the subject-page slots pass their own self-test', subject_slots_self_test())
     print('self-test', 'PASS' if ok else 'FAIL')
@@ -700,6 +742,10 @@ def build(output, lessons, apps=None, allow_sparse=False):
                         stub = decorate(target, stub)
                     write(dest,relative,stub);migrated.append(relative)
                 continue
+            if name == 'lessons' and relative in GROW_PROJECTS:
+                if p.is_symlink():
+                    raise ValueError('Unexpected linked Scratch project: ' + relative)
+                check_grow_project(relative, p.read_bytes())
             if relative in REVIEWED_ARCHIVE_DOCUMENTS:
                 assert name == 'lessons' and hashlib.sha256(p.read_bytes()).hexdigest() == REVIEWED_ARCHIVE_DOCUMENTS[relative], 'Historical guidance changed; review before publication: '+relative
             if planning_source_only(name, relative, p): continue
