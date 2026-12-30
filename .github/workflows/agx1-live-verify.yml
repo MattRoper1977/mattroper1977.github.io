@@ -160,8 +160,9 @@ jobs:
           build.date = PublicationDate
           runpy.run_path(sys.argv[0], run_name='__main__')
           PY
-            # Independently require every rebuilt alias to match the original
-            # standalone-games-review artifact 18020838748 before live checks.
+            # SHA-256 pinned to the six identical catalogue pages delivered
+            # on 2026-12-28 by Games #257, standalone-games-review artifact
+            # 18020838748. Reject badge drift before comparing every live URL.
             for page in {,games/,for/pupils/,main/,Games/,Lessons/}index.html; do
               echo "b59a421dff3188c41222df8971d16838ed8fdc1dd0179c7ce1ea5b2fd410fefa  _play-site/domain-split/output/games/$page" | sha256sum --check -
             done
