@@ -380,6 +380,7 @@ def render(kind, origin, bp):
         body += ('<section class="fd-section wrap" id="teacher-fast-start" aria-labelledby="teacher-fast-heading">'
                  '<div class="fd-section-head fd-section-head-stack"><p class="fd-kicker">Cover lessons and tutoring</p>'
                  '<h2 id="teacher-fast-heading">Get ready in three steps</h2></div>'
+                 '<p class="fd-lead">Find a lesson, gather your resources and get ready to teach.</p>'
                  '<p class="fd-hero-sub">Choose a subject, then look for <strong class="fd-path-word fd-path-base">BASE</strong>, <strong class="fd-path-word fd-path-track">TRACK</strong> or <strong class="fd-path-word fd-path-summit">SUMMIT</strong>.</p>'
                  '<div class="fd-bento-grid fd-bento-three">'
                  + ''.join('<article class="fd-bento-card ' + cls + '"><div class="fd-bento-copy"><p class="fd-bento-kicker">' + esc(step) + '</p>'
