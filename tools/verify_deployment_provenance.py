@@ -59,6 +59,8 @@ import argparse
 import ast
 import hashlib
 import json
+import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -116,7 +118,14 @@ class Transport:
             "Accept": "application/vnd.github+json",
             "User-Agent": "mbm-deployment-provenance",
         })
+        # Read the public Pages deployment only. Never forward a credential
+        # to another repository, a redirect or the public site.
+        token = os.environ.get("GITHUB_TOKEN")
+        if token and url == deployment_url(DEFAULT_REPO):
+            request.add_unredirected_header("Authorization", "Bearer " + token)
         with urllib.request.urlopen(request, timeout=timeout) as response:
+            if response.geturl() != url:
+                raise ValueError("Deployment lookup changed destination")
             return json.loads(response.read().decode("utf-8"))
 
     def get_bytes(self, url: str, timeout: float = 30.0) -> tuple[int, bytes]:
@@ -207,7 +216,18 @@ def is_served(rel: str) -> bool:
 
 
 def changed_served_files(base: str, expected: str) -> list[str]:
-    code, out = git("diff", "--name-only", base, expected)
+    # Positive witnesses only: a served path deleted between the two commits has
+    # no bytes at the expected commit to compare, so it is checked separately by
+    # removed_served_files() as a negative witness (the origin must stop serving it).
+    code, out = git("diff", "--name-only", "--diff-filter=d", base, expected)
+    if code != 0:
+        return []
+    return sorted(rel for rel in out.splitlines() if rel and is_served(rel))
+
+
+def removed_served_files(base: str, expected: str) -> list[str]:
+    """Served paths deleted between the two commits: each must now answer HTTP 404."""
+    code, out = git("diff", "--name-only", "--diff-filter=D", base, expected)
     if code != 0:
         return []
     return sorted(rel for rel in out.splitlines() if rel and is_served(rel))
@@ -309,34 +329,28 @@ def witness_pair() -> tuple[str, str] | None:
     return None
 
 
+def deployment_url(repo: str) -> str:
+    return f"https://api.github.com/repos/{repo}/deployments?environment=github-pages&per_page=1"
+
+
 def deployed_sha(transport: Transport, repo: str) -> tuple[str | None, str]:
-    """What GitHub says is deployed, and where that answer came from.
+    """Read the Pages Actions deployment independently of the expected SHA.
 
-    Two sources are tried because access to them differs by token and by
-    environment. A source that errors is reported; it never silently becomes a
-    pass, and running out of sources is a failure, not an absence of opinion.
+    The old pages/builds/latest API still returns the last branch build from
+    September. It cannot attest an Actions deployment, even as a fallback.
+    The education receipt independently requires a successful deploy job.
     """
-    attempts = []
     try:
-        latest = transport.get_json(f"https://api.github.com/repos/{repo}/pages/builds/latest")
-        sha = (latest or {}).get("commit")
-        if sha:
-            return sha, "pages/builds/latest"
-        attempts.append("pages/builds/latest returned no commit")
-    except Exception as error:  # noqa: BLE001 - the reason is reported, not swallowed
-        attempts.append(f"pages/builds/latest unavailable ({type(error).__name__})")
-
-    try:
-        deployments = transport.get_json(
-            f"https://api.github.com/repos/{repo}/deployments?environment=github-pages&per_page=1"
-        )
-        if isinstance(deployments, list) and deployments:
-            return deployments[0]["sha"], "deployments?environment=github-pages"
-        attempts.append("deployments listed none")
-    except Exception as error:  # noqa: BLE001
-        attempts.append(f"deployments unavailable ({type(error).__name__})")
-
-    return None, "; ".join(attempts)
+        rows = transport.get_json(deployment_url(repo))
+    except Exception as error:
+        return None, f"deployments unavailable ({type(error).__name__})"
+    if not isinstance(rows, list) or len(rows) != 1 or not isinstance(rows[0], dict):
+        return None, "expected a single github-pages deployment"
+    row = rows[0]
+    sha = row.get("sha")
+    if row.get("environment") != "github-pages" or not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{40}", sha):
+        return None, "invalid github-pages deployment"
+    return sha, "deployments?environment=github-pages"
 
 
 def check_once(transport: Transport, expected: str, base_url: str, repo: str) -> list[tuple[str, str, str]]:
@@ -364,6 +378,7 @@ def check_once(transport: Transport, expected: str, base_url: str, repo: str) ->
         return findings
 
     source_witnesses = changed_served_files(reference, expected)
+    removed_witnesses = removed_served_files(reference, expected)
     if PUBLISHED_ROOT is not None:
         try:
             if expected != PUBLISHED_SHA:
@@ -398,6 +413,7 @@ def check_once(transport: Transport, expected: str, base_url: str, repo: str) ->
                              "publisher-excluded input is absent at origin (HTTP 404)" if status == 404
                              else f"excluded input must answer HTTP 404, origin answered HTTP {status}"))
         source_witnesses = [rel for rel in source_witnesses if rel not in excluded]
+        removed_witnesses = [rel for rel in removed_witnesses if rel not in source_only and rel not in excluded]
         # Builder-only commits have no changed raw public-source path. Always
         # inspect the real outputs named by the education publication contract,
         # then include every public source path that changed. A passing deploy
@@ -405,7 +421,19 @@ def check_once(transport: Transport, expected: str, base_url: str, repo: str) ->
         witnesses = list(dict.fromkeys(EDUCATION_OUTPUT_WITNESSES + tuple(source_witnesses)))
     else:
         witnesses = source_witnesses[:3]
-    if not witnesses:
+        removed_witnesses = removed_witnesses[:3]
+    # Negative witnesses: a served file this deployment deletes must be gone at
+    # the origin. Absence is the evidence, so only 404 or 410 passes.
+    for rel in removed_witnesses:
+        status, _ = transport.get_bytes(base_url.rstrip("/") + served_url(rel))
+        if status in (404, 410):
+            findings.append((f"3 removed path {rel}", PASS, f"deleted at the expected commit and absent at origin (HTTP {status})"))
+        elif status == 0:
+            findings.append((f"3 removed path {rel}", FAIL, "the origin could not be reached from here at all"))
+        else:
+            findings.append((f"3 removed path {rel}", FAIL,
+                             f"deleted at the expected commit but the origin still answered HTTP {status}"))
+    if not witnesses and not removed_witnesses:
         findings.append(("3 origin witness", INCONCLUSIVE,
                          f"no served file differs between {short(reference)} and {short(expected)}, so the "
                          f"origin cannot tell them apart. Layer 2 carries the proof for this deployment"))
@@ -507,7 +535,7 @@ class FakeTransport(Transport):
     def get_json(self, url: str, timeout: float = 30.0):
         if "pages/builds/latest" in url:
             raise urllib.error.URLError("no pages access in the control")
-        return [{"sha": self.deployed}] if self.deployed else []
+        return [{"sha": self.deployed, "environment": "github-pages"}] if self.deployed else []
 
     def get_bytes(self, url: str, timeout: float = 30.0) -> tuple[int, bytes]:
         path = url.split("://", 1)[-1].split("/", 1)[-1]
@@ -544,6 +572,24 @@ def witness_history_controls() -> None:
                 (ROOT / "docs/note.md").write_text("Tooling-only history " + str(index) + "\n")
                 commit("Documentation history " + str(index))
             assert witness_pair() == (before, after), "Older served-file witness was hidden by tooling history"
+            # A deleted served file is a negative witness, never a positive one.
+            (ROOT / "gone.html").write_text("<!doctype html><title>Going</title>\n")
+            kept = commit("Served page that will be removed")
+            (ROOT / "gone.html").unlink()
+            (ROOT / "index.html").write_text("<!doctype html><title>After removal</title>\n")
+            removed = commit("Remove a served page and change another")
+            assert changed_served_files(kept, removed) == ["index.html"], "A deleted file was offered as a positive witness"
+            assert removed_served_files(kept, removed) == ["gone.html"], "A deleted served file was not listed for the 404 check"
+            new_home = (200, b"<!doctype html><title>After removal</title>\n")
+            gone_404 = check_once(FakeTransport(deployed=removed, files={"/": new_home}), removed,
+                                  "https://example.invalid/", "o/r")
+            assert verdict(gone_404) == PASS and any(l == "3 removed path gone.html" and st == PASS for l, st, _ in gone_404), \
+                ("A removed file answering 404 must pass", gone_404)
+            still = check_once(FakeTransport(deployed=removed, files={"/": new_home,
+                                                                       "/gone.html": (200, b"old")}), removed,
+                               "https://example.invalid/", "o/r")
+            assert verdict(still) == FAIL and any("still answered HTTP 200" in d for _, _, d in still), \
+                ("A removed file still served must go red", still)
     finally:
         ROOT = original_root
 
@@ -786,7 +832,7 @@ def main() -> int:
                   f"so it cannot serve as a negative control. Pass a commit that is not deployed.",
                   file=sys.stderr)
             return 1
-        if "expected" not in detail and "no source" not in detail:
+        if state != FAIL or not detail.startswith("deployed is ") or f", expected {expected[:7]} (via " not in detail:
             print(f"[FAIL] Layer 2 went red, but not because of the SHA - "
                   f"it did not reach the gate it tests ({detail})", file=sys.stderr)
             return 1

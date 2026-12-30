@@ -40,8 +40,18 @@ const GAME = process.env.NB_GAME_FILE || path.join(ROOT, 'neonbreach', 'index.ht
 // and user-scalable=no, so a pupil can pinch-zoom the page. The game deliberately
 // moved, so the pin moves in the same commit. Previous:
 //   c69ada9231108b694ec3540d7eccdf7fa5ec1a43048cac167355c7c5933d30bb / 124354 B
-const PINNED_SHA = '91eab251b87f910e5f39ca7b820796fabcb8d540bfe378b56de935f7bf11ca8a';
-const PINNED_BYTES = 166117;
+// Moved 2026-12-22: the top bar now starts clear of the back arrow, which sat on
+// top of the first readout on narrower screens. Previous:
+//   91eab251b87f910e5f39ca7b820796fabcb8d540bfe378b56de935f7bf11ca8a / 166117 B
+// 2026-12-24: change only the browser title from MadeByMatt — Neon Breach FPS
+// to Neon Breach · Made by Matt. The disclosed Open Graph block agrees.
+// Previous 5116cc62fc823e6d9927cfb73895f50ab656373c63e7e1ff821c996d9ddc52a4 / 166495 B.
+// 2026-12-26: one style block (id mbm-phone-text) on the closing head line, so
+// labels under 11px read at 11px on phones and the top bar no longer runs its
+// title into the readouts on narrow screens. No line is added and no script is
+// touched. Previous 6b3b162a725c9cc28cc437bece0ac3ae02ad1e65c4ef268e35a72da689a1c74a / 166497 B.
+const PINNED_SHA = 'b873470f06b8bfe9166c888846732d49ba39cdc0b74826ac2180b224f44ab0ca';
+const PINNED_BYTES = 167328;
 // HC3 §1.1: the served copy on the play origin carries the rewritten host in
 // its canonical/og:url lines; the workflow passes NB_CANON for that run.
 const CANON = process.env.NB_CANON || 'https://madebymatt.uk/neonbreach/';
@@ -57,7 +67,7 @@ const HEAD_BLOCK =
   '  <!-- canonical/og added on landing; every other byte identical to the pinned source -->\n' +
   '  <link rel="canonical" href="' + CANON + '">\n' +
   '  <meta property="og:type" content="website">\n' +
-  '  <meta property="og:title" content="MadeByMatt — Neon Breach FPS">\n' +
+  '  <meta property="og:title" content="Neon Breach · Made by Matt">\n' +
   '  <meta property="og:url" content="' + CANON + '">\n' +
   '  <meta property="og:description" content="Survive escalating drone waves in a procedural neon arena. Three weapons, a perk draft after every wave clear, full touch controls, and nothing to download.">\n';
 

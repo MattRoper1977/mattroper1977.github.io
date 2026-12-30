@@ -73,9 +73,11 @@ def load_pages():
             raise ValueError(f'The {key} page must list the three publisher groups in order')
         if len(page['prompts']) != 4:
             raise ValueError(f'The {key} page needs four conversation prompts')
+        if key == 'parents' and 'homeGuide' not in page:
+            raise ValueError('Missing parent home guide')
         if 'homeGuide' in page:
             guide = page['homeGuide']
-            if not isinstance(guide, dict) or not guide.get('ways') or len(guide.get('levels', ())) != 3:
+            if not isinstance(guide, dict) or len(guide.get('ways', ())) != 5 or len(guide.get('levels', ())) != 3:
                 raise ValueError(f'Invalid homeGuide on {key}')
             if [lvl.get('key') for lvl in guide['levels']] != ['base', 'track', 'summit']:
                 raise ValueError(f'homeGuide levels on {key} must use public keys base, track, summit')

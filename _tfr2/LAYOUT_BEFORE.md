@@ -3,7 +3,7 @@
 Input: Titan_Forge_AAA_Release_V4.html (sha256 fc9699b5…418f8f), untouched.
 Harness: `_tfr2/tools/phone_proof.mjs` — headless Chromium (Playwright 1.56), coarse pointer
 via CDP `Emulation.setEmulatedMedia`, touch + mobile emulation on the three phone sizes, all
-off-page network aborted and counted. Captures in `_tfr2/shots/before/`.
+off-page network aborted and counted. Captures in [`_tfr2/shots/before/`](https://github.com/MattRoper1977/mattroper1977.github.io/tree/a4a49b50b7330ecda670cfb746f0429373695500/_tfr2/shots/before).
 
 | size | pointer:coarse | lift-button fully inside viewport at scroll 0 | console height | lift box (y) | phase-track visible | head not clipped | popup box overlapping lift button | failed requests |
 |---|---|---|---|---|---|---|---|---|

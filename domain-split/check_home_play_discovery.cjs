@@ -221,13 +221,14 @@ async function educationOnly(page, requests, start) {
         await target(link);
         await Promise.all([page.waitForURL(canonicalPlay + '/'), link.click()]); await settle(page);
         assert.equal(page.url(), canonicalPlay + '/');
-        const educationLink = page.locator('a.education-return[href="https://madebymatt.uk/"]').first();
-        assert(await educationLink.count(), 'Play shelf has no explicit return to Education');
-        // Mobile shelf navigation is allowed to use its existing menu button.
-        if (!await educationLink.isVisible()) {
-          const menus = page.getByRole('button', { name: /menu/i });
-          if (await menus.count()) await menus.first().click();
-        }
+        // Exercise the current Play menu by its accessible name and destination.
+        const menu = page.locator('header details').filter({has:page.locator('summary[aria-label="Menu"]')});
+        const toggle = menu.locator('summary');
+        await target(toggle);
+        if (!(await menu.evaluate(el => el.open))) await toggle.click();
+        const educationLink = menu.getByRole('link', {name:'Education site', exact:true});
+        await educationLink.waitFor({state:'visible'});
+        assert.equal(await educationLink.getAttribute('href'), canonicalEducation + '/');
         await target(educationLink); await noOverflow(page);
         const screenshot = await shot(page, `${width}-play-education-return`);
         await Promise.all([page.waitForURL(canonicalEducation + '/'), educationLink.click()]); await settle(page);

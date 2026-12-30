@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101014">
-  <title>MadeByMatt — Neon Breach FPS</title>
+  <title>Neon Breach · Made by Matt</title>
   <!-- canonical/og added on landing; every other byte identical to the pinned source -->
   <link rel="canonical" href="https://madebymatt.uk/neonbreach/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="MadeByMatt — Neon Breach FPS">
+  <meta property="og:title" content="Neon Breach · Made by Matt">
   <meta property="og:url" content="https://madebymatt.uk/neonbreach/">
   <meta property="og:description" content="Survive escalating drone waves in a procedural neon arena. Three weapons, a perk draft after every wave clear, full touch controls, and nothing to download.">
   <style>
@@ -1042,7 +1042,7 @@
       .ma-orb{left:calc(50% - 6px)}
     }
   </style>
-</head>
+<style id="mbm-phone-text">@media (max-width:900px),(max-height:500px){.brand-mark span,.brand-sub,.hud-stats,.label-row,.label-row b,.perk-badge,#weapon-hint,.eyebrow,.menu-stat,.control-note,.skin-title,.skin-choice span,.skin-choice small,.perk-choice p,.perk-choice small,.setting-toggle b,.setting-toggle span,.touch-btn,#rotate-hint,.ma-skip{font-size:11px!important}}@media (max-width: 760px){.brand-title,.hud-stat strong,#weapon-name{font-size:11px!important}}@media (orientation: landscape) and (max-width: 1100px){.touch-ui #weapon-name{font-size:11px!important}}@media (max-width:900px),(max-height:500px){#ma-splash .ma-tag{font-size:11px!important}}@media (max-width:620px){.brand-title{display:none!important}.label-row{letter-spacing:0!important;gap:6px!important}.label-row b{white-space:nowrap!important}}</style></head>
 <body>
   <div id="ma-splash" aria-hidden="true">
     <canvas id="splash-canvas"></canvas>
@@ -1103,7 +1103,7 @@
 
   <div id="start-overlay" class="overlay">
     <section class="modal" role="dialog" aria-modal="true" aria-labelledby="start-title">
-      <div class="eyebrow">Single-file WebGL survival FPS</div>
+      <div class="eyebrow">Stay on the move and hold the line.</div>
       <h1 id="start-title">Neon Breach</h1>
       <p class="modal-copy">Enter a procedural industrial arena, survive escalating drone waves, chain an eight-times combat multiplier, and draft a tactical upgrade after every clear.</p>
 
@@ -3869,6 +3869,12 @@
   setTimeout(done, reduced?900:3200);
 })();
 </script>
+<style id="mbm-exit-clear">
+/* Keeps this game's own readouts and buttons clear of the back arrow in the top-left corner. */
+html:has(#mbmexit-back,#mbmhud-back){--exit-gap:58px}
+html:has(#mbmexit-back):has(#mbmexit-home),html:has(#mbmhud-back):has(#mbmhud-home){--exit-gap:108px}
+@media (max-width:1100px){.topbar{padding-left:max(9px,var(--exit-gap,0px))!important}}
+</style>
 <script defer src="/hud.js"></script>
 </body>
 </html>

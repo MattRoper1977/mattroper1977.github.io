@@ -14,8 +14,9 @@ Where each slot comes from (uz-6 (b)):
   the draft (the spec section 6 masthead string). They are confirmed, never
   retyped: title equals og:title, description equals og:description equals the
   h1. seo.canonical and seo.ogUrl are origin + '/', as the legacy render wrote.
-* brand.credit is confirmed equal to the <strong> credit of the chrome's
-  published-education header fragment (tools/chrome/header.html).
+* brand.credit is confirmed against the strings of record: the <strong> credit of
+  the chrome's published-education header fragment (tools/chrome/header.html) is
+  exactly CHROME_CREDIT, and the homepage's two credits are exactly HOME_CREDIT.
 * audiences.doors.{0..3}: data/audience-homepages.json by key (pupils,
   teachers, parents, schools), as subject_slots.py reads it.
 * flagship: Science, Autumn 2 Week 6, one Lessons registry row (resources.json)
@@ -117,6 +118,9 @@ TEMPLATE_SHA256 = 'cef1a1e599d07868d4179923dc9a32b88f1338851cd027872a529e30b4e93
 NODE_SCRIPT = HERE / 'home_hub_counts.cjs'
 RECORD = 'data/audience-homepages.json'
 HEADER = 'tools/chrome/header.html'
+# The wordmark as the one-row header writes it, and as the homepage (the owner's words) writes it.
+CHROME_CREDIT = 'Made by Matt'
+HOME_CREDIT = 'MADE BY MATT'
 TOOLS_PAGE = 'tools/index.html'
 SPINE = 'data/calendar-spine.json'
 
@@ -187,6 +191,10 @@ TEXT_SLOT = re.compile(r'(<(\w+)\b([^>]*?)\sdata-slot="([^"]+)"([^>]*)>)([^<]*)(
 START_TAG = re.compile(r'<(\w+)\b[^>]*>')
 ATTR_SLOT = re.compile(r'\sdata-slot-attr="([^"]+)"')
 CURRENT_TERM = ' data-current-term="true" aria-current="step"'
+# Ruling 21 Dec 2026 (evening re-check (2)): the page marks the current half-term from the
+# date (assets/home.js reads each strip item's data-term-start, which this build copies from
+# the calendar spine). With no script the static mark is Spring 1, the next teaching half-term.
+STATIC_CURRENT_HALF_TERM = 'Spring 1'
 SAMPLE = ' data-sample="none"'
 # vd-1 (b): the stamped SEO-1 line, and the keys a contact detail would use (none may appear).
 HOME_CSS_LINK = '<link rel="stylesheet" href="/assets/home.css">\n'
@@ -292,6 +300,15 @@ def half_terms(lessons_root, hub_terms):
     return labels
 
 
+def term_starts(lessons_root, labels):
+    """Each half-term's first day (YYYY-MM-DD) from the calendar spine, in strip order."""
+    blocks = json.loads((Path(lessons_root) / SPINE).read_text(encoding='utf-8'))['blocks']
+    starts = [blocks.get(k, {}).get('start') for k in labels]
+    if not all(isinstance(s, str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', s) for s in starts) or starts != sorted(set(starts)):
+        raise ValueError('The calendar spine has no rising start date per half-term')
+    return starts
+
+
 def teacher_tools(site_root, hub_links):
     """{card: (route, label) or None}; None = the route is not served, so the card is omitted."""
     by_label = {label: route for route, label in hub_links}
@@ -388,6 +405,7 @@ def gather(origin, site_root, lessons_root, subject_cards, hub_links, play):
                      'pathways': dict(view.get('pathways', {}).get(slug) or {})})
     return {'origin': origin, 'credit': chrome_credit(site_root), 'doors': audience_doors(site_root),
             'hubs': hubs, 'halfTerms': half_terms(lessons_root, view['halfTerms']),
+            'termStarts': term_starts(lessons_root, view['halfTerms']),
             'flagship': flagship(view, lessons_root, hubs),
             'tools': teacher_tools(site_root, hub_links), 'play': play}
 
@@ -409,7 +427,11 @@ def confirm(text, sources):
     if len(described) != 2 or len(masthead) != 1 or set(described) != {html.unescape(masthead[0])}:
         raise ValueError('seo.description and seo.ogDescription are not the masthead string')
     credits = re.findall(r'<strong data-slot="brand.credit">([^<]*)</strong>', text)
-    if len(credits) != 2 or {html.unescape(c) for c in credits} != {sources['credit']}:
+    # Exact, both ways: the header wordmark is the sentence-case string of record (November 2026),
+    # and the homepage's two credits are the owner's capitals of record.
+    if sources['credit'] != CHROME_CREDIT:
+        raise ValueError('The chrome header credit is not the wordmark of record')
+    if len(credits) != 2 or {html.unescape(c) for c in credits} != {HOME_CREDIT}:
         raise ValueError('brand.credit is not the chrome header credit')
 
 
@@ -530,6 +552,8 @@ def bind(template, sources, check_digest=True):
     current = sources['flagship']['weekLabel'].split(' · ', 1)[0]
     if current not in sources['halfTerms']:
         raise ValueError('The flagship week names no half-term of the spine: ' + current)
+    if STATIC_CURRENT_HALF_TERM not in sources['halfTerms'] or len(sources.get('termStarts') or ()) != len(sources['halfTerms']):
+        raise ValueError('The static current half-term or the term start dates do not match the spine')
 
     def flagship_span(page):
         return re.search(r'<section class="home-section home-flagship".*?</section>', page, re.S).span()
@@ -557,9 +581,11 @@ def bind(template, sources, check_digest=True):
                 raise ValueError('A path slot needs data-derive: ' + key)
             found = found[1][0 if derive_kind.group(1) == 'ext' else 1]
         start = start.replace(SAMPLE, '')
-        if re.fullmatch(r'subjects\.hubs\.\d+\.halfTermLabels\.\d+', key) and found == current:
-            # vj-3 (d): the current half-term in each strip.
-            start = start[:-1] + CURRENT_TERM + '>'
+        term = re.fullmatch(r'subjects\.hubs\.\d+\.halfTermLabels\.(\d+)', key)
+        if term:
+            # vj-3 (d), ruling 21 Dec: each item carries its first day; the static mark is Spring 1.
+            start = (start[:-1] + ' data-term-start="' + sources['termStarts'][int(term.group(1))] + '"'
+                     + (CURRENT_TERM if found == STATIC_CURRENT_HALF_TERM else '') + '>')
         return start + esc_text(found) + end
 
     text = TEXT_SLOT.sub(text_slot, text)
@@ -637,6 +663,7 @@ def neutral(text):
     text = WHATS_NEW.sub('', text)
     text = LD_LINE.sub('', text)
     text = text.replace(CURRENT_TERM, '')
+    text = re.sub(r' data-term-start="[0-9-]+"', '', text)
     text = PACK_LIST.sub(lambda m: m.group(1) + m.group(3).splitlines(keepends=True)[0] + '§PACK§\n' + m.group(4), text)
     text = TEXT_SLOT.sub(lambda m: m.group(1).replace(SAMPLE, '') + '§' + m.group(7), text)
 
@@ -718,6 +745,7 @@ def self_test(lessons_root=None):
                                                       'title': 'supplement', 'desc': 'x', 'weekLabel': 'x'})
             src = {'origin': origin, 'credit': chrome_credit(site_root), 'doors': audience_doors(site_root),
                    'hubs': hubs, 'halfTerms': ['Autumn 1', 'Autumn 2', 'Spring 1', 'Spring 2', 'Summer 1', 'Summer 2'],
+                   'termStarts': ['2026-08-31', '2026-11-02', '2027-01-04', '2027-02-22', '2027-04-12', '2027-06-07'],
                    'flagship': flagship(view, temp, hubs),
                    'tools': teacher_tools(over.pop('site_root', site_root), shared_navigation.HUB_LINKS), 'play': play}
             over.pop('term_label', None)
@@ -769,9 +797,14 @@ def self_test(lessons_root=None):
         bare_split = bind(template, fake_sources(no_pathways=(2,)))
         control('vj-3 (c): a hub with no pathway counts gets an empty line, never a typed one',
                 'data-slot="subjects.hubs.2.pathwaySplit"></p>' in bare_split)
-        marked = re.findall(r'<li data-slot="subjects\.hubs\.\d\.halfTermLabels\.(\d)"' + re.escape(CURRENT_TERM) + r'>([^<]*)</li>', page)
-        control('vj-3 (d): the current half-term (the flagship week\'s) is marked once per strip, data-current-term and aria-current',
-                len(marked) == 4 and {lab for _, lab in marked} == {'Autumn 2'} and page.count('aria-current="step"') == 4, str(len(marked)))
+        marked = re.findall(r'<li data-slot="subjects\.hubs\.\d\.halfTermLabels\.(\d)" data-term-start="[0-9-]+"' + re.escape(CURRENT_TERM) + r'>([^<]*)</li>', page)
+        control('vj-3 (d), ruling 21 Dec: the static current half-term is Spring 1, marked once per strip, data-current-term and aria-current',
+                len(marked) == 4 and {lab for _, lab in marked} == {STATIC_CURRENT_HALF_TERM} and page.count('aria-current="step"') == 4, str(len(marked)))
+        dated = re.findall(r'data-slot="subjects\.hubs\.0\.halfTermLabels\.\d" data-term-start="([0-9-]+)"', page)
+        control('ruling 21 Dec: every strip item carries its half-term start date, in strip order',
+                dated == base['termStarts'] and page.count('data-term-start="') == 24, '/'.join(dated[:3]))
+        control('ruling 21 Dec plant: term start dates that do not match the strip are refused',
+                'term start dates' in refusal(bind, template, fake_sources(termStarts=base['termStarts'][:5])))
         control('vj-3 (d) plant: a flagship week naming no spine half-term is refused',
                 'no half-term' in refusal(bind, template, fake_sources(term_label='Aut2')))
         starts = re.findall(r'<a class="home-btn home-btn-primary home-start-btn" data-slot-attr="href:flagship\.(\d)\.lessonPath" href="([^"]+)"', page)
@@ -884,7 +917,7 @@ def self_test(lessons_root=None):
 
         # With a real Lessons checkout: the sources of record, end to end.
         if lessons_root:
-            lessons_root = Path(lessons_root)
+            lessons_root = Path(lessons_root).resolve()  # absolute: the plants below symlink into it from a temp folder
             reads = []
             real_open = builtins.open
             def watched(file, *a, **k):
@@ -906,21 +939,39 @@ def self_test(lessons_root=None):
             control('real: every lesson file exists and its badge links /Lessons/<file>',
                     all(c['lessonExists'] and c['lessonHref'] == '/Lessons/' + quote(c['file'], safe=URI_SAFE) for c in fl['cards']))
             real_badges = [len(c['badges']) for c in fl['cards']]
-            control('real: badges per card (9 or 13)', len(real_badges) == 3 and all(b in (9, 13) for b in real_badges), str(real_badges))
-            control('real: the regenerated badge lists match each card\'s 8- or 12-member pack (ext, label and order; slot values blanked)',
+            # Ruling 21 Dec 2026 (e): the flagship packs grew (two more tier packs, a classroom page),
+            # so the badge test no longer pins two exact pack shapes. It pins what must hold for
+            # any pack: every member is a badge, in file order; the five core members are there;
+            # every label is a known pack member (a stray file in the folder would show on the
+            # front page); and no card absorbs a sibling lesson's files (the prefix trap: a code
+            # with no lesson suffix matches every P1/P2 file in the folder).
+            core = {('DOCX', 'Editable Pack'), ('PDF', 'Knowledge Organiser'), ('PDF', 'Pupil Resources'),
+                    ('PDF', 'TA Brief'), ('PDF', 'Word Page')}
+            known = core | {('PPTX', 'Editable Slides'), ('PPTX', 'Slides'), ('PDF', 'Staff Answers'),
+                            ('DOCX', 'Teacher Notes'), ('PDF', 'Teacher Notes'),
+                            ('DOCX', 'Teacher and Cover Plan'), ('PDF', 'Teacher and Cover Plan'),
+                            ('HTML', 'Classroom')} | {('PDF', 'Tier Pack ' + t) for t in
+                                                      ('Standard', 'Stretch', 'Supported', 'Aspire', 'Independent')}
+            def on_disk(c):
+                folder = (lessons_root / c['file']).parent
+                return [derive(m, c['code']) for m in pack_members(folder, Path(c['file']).name)]
+            control('real: badges per card = the lesson + every pack member, 6 to 16 in all',
+                    len(real_badges) == 3 and all(6 <= b <= 16 and b == 1 + len(c['members'])
+                                                  for b, c in zip(real_badges, fl['cards'])), str(real_badges))
+            control('real: the regenerated badge lists match each card\'s pack (ext, label and order; slot values blanked)',
                     [neutral(m.group(3)).splitlines()[1:] for m in PACK_LIST.finditer(real_page)]
                     == [neutral('\n'.join(pack_list(m, real).splitlines()[1:-1]) + '\n').splitlines()[1:] for m in PACK_LIST.finditer(template)]
-                    and all(c['badges'][1:] in (
-                        [('DOCX', 'Editable Pack'), ('PPTX', 'Editable Slides'), ('PDF', 'Knowledge Organiser'), ('PDF', 'Pupil Resources'),
-                         ('PDF', 'TA Brief'), ('DOCX', 'Teacher Notes'), ('PDF', 'Teacher Notes'), ('PDF', 'Word Page')],
-                        [('DOCX', 'Editable Pack'), ('PDF', 'Knowledge Organiser'), ('PDF', 'Pupil Resources'), ('PPTX', 'Slides'),
-                         ('PDF', 'Staff Answers'), ('PDF', 'TA Brief'), ('DOCX', 'Teacher and Cover Plan'), ('PDF', 'Teacher and Cover Plan'),
-                         ('PDF', 'Tier Pack Standard'), ('PDF', 'Tier Pack Stretch'), ('PDF', 'Tier Pack Supported'), ('PDF', 'Word Page')],
-                    ) for c in fl['cards']))
+                    and all(c['badges'][1:] == on_disk(c) for c in fl['cards']))
+            control('real: every pack holds the five core members and only known pack members',
+                    all(core <= set(c['badges'][1:]) and set(c['badges'][1:]) <= known for c in fl['cards']),
+                    '; '.join(sorted({lab for c in fl['cards'] for _, lab in c['badges'][1:]} - {lab for _, lab in known}))[:120])
+            control('real: no card holds another lesson\'s files',
+                    all(not re.match(r'(?:[LP]\d|W\d)', lab) for c in fl['cards'] for _, lab in c['badges'][1:]))
             real_links = re.findall(r'packMembers\.\d+\.sizeLabel" href="([^"]+)" title="([^"]+)"', real_page)
             exists = [(lessons_root / unquote(h[len('/Lessons/'):])).is_file() for h, _ in real_links]
             control('real: the pack links resolve to files in the tree, each titled with its size',
-                    len(real_links) == sum(b - 1 for b in real_badges) and len(real_links) in (24, 32, 36) and all(exists),
+                    len(real_links) == sum(b - 1 for b in real_badges) and all(exists)
+                    and all(re.fullmatch(r'\d+(?:\.\d)? (?:KB|MB)', t) for _, t in real_links),
                     f'{sum(exists)}/{len(real_links)}')
             real_splits = re.findall(r'data-slot="subjects\.hubs\.\d\.pathwaySplit">([^<]*)<', real_page)
             control('real: four pathway lines from the hub counts', len(real_splits) == 4 and all(real_splits), ' | '.join(real_splits[:1]))
@@ -949,7 +1000,11 @@ def self_test(lessons_root=None):
                 control('real plant: lesson files absent -> each lesson badge links the subject hub (vb-3 (a))',
                         [c['lessonHref'] for c in bare['flagship']['cards']] == [bare['flagship']['route']] * 3
                         and bind(template, bare).count('href="' + bare['flagship']['route'] + '"') >= 6)
-                keep = [r for r in rows if r.get('file') not in {c['file'] for c in fl['cards']}]
+                # A2-LIST weeks hold L2/L3 (P2) rows beside each flagship lesson, in the same week
+                # folder; removing only the three chosen rows promotes those, so the plant removes
+                # every registry row of the flagship week folders.
+                week_dirs = {c['file'].rsplit('/', 1)[0] + '/' for c in fl['cards']}
+                keep = [r for r in rows if not any(str(r.get('file') or '').startswith(d) for d in week_dirs)]
                 (plant / 'resources.json').write_text(json.dumps(keep), encoding='utf-8')
                 # A2-LIST (Lessons #828, 2026-11-08): the fallback week (Humanities/RE Autumn 2 Week 1)
                 # resolves today, so removing the flagship rows binds the fallback rather than refusing.

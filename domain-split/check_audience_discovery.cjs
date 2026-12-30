@@ -105,7 +105,9 @@ async function check(name, run) {
               assert.equal(await page.locator(`#trusted-resources a[href="/education-hub/?origin=external&source=${name}"]`).count(),1);
             assert.equal(await page.locator(`#parent-tips a[href="${eef}"]`).count(),1);
             assert((await page.locator('#parent-tips').innerText()).includes('7 December 2018'));
-            if(spec.homeGuide) {
+            assert(spec.homeGuide, "Parent guide is required");
+            {
+              assert.equal(spec.homeGuide.ways.length,5);
               const ways=page.locator(`#${spec.homeGuide.waysId} details.aud-way-item`);
               assert.equal(await ways.count(),spec.homeGuide.ways.length,'Five calm ways in rendered');
               for(const item of await ways.all()) {

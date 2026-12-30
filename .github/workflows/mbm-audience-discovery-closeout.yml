@@ -65,6 +65,11 @@ jobs:
         if: always()
         run: python3 tools/build_mbm_search_index.py --check
 
+      - name: Search index is written in public words
+        id: s03b-search-index-public-words
+        if: always()
+        run: python3 tools/test_search_index_public_words.py
+
       - name: Education hub metadata and derived status
         id: s04-education-hub-metadata-and-derived-statu
         if: always()

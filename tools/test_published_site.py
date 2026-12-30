@@ -5,7 +5,9 @@ from pathlib import Path
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 import zipfile
+from lib import publication_artifacts as pa
 from lib.publication_artifacts import (Inconclusive, validate_artifact, publication_run_matches,
                                          extract_archive, prepare_one, digest, select_artifact)
 
@@ -98,25 +100,153 @@ class ProvenanceControls(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp, self.assertRaises(Inconclusive):
             prepare_one('lessons', 'a'*40, Path(temp), GitHub())
 
-    def test_verified_archive_accepts_and_download_mutation_fails(self):
+    def client(self, body, **metadata):
         outer = self
-        archive = self.archive()
-        class GitHub:
-            deadline = time.monotonic()+30
-            mutate = False
-            def read(self, route, raw=False):
+        class Client(pa.GitHub):
+            def __init__(self):
+                self.deadline = time.monotonic() + 30
+                self.opened = False
+            def read(self, route):
                 if '/workflows/' in route: return {'workflow_runs': [outer.run]}
                 if '/jobs?' in route: return {'jobs': outer.jobs}
-                if '/artifacts?' in route: return {'artifacts': [{**outer.artifact, 'digest': digest(archive)}]}
-                if route.endswith('/zip'): return archive + (b'x' if self.mutate else b'')
+                if '/artifacts?' in route:
+                    return {'artifacts': [{**outer.artifact, 'size_in_bytes': len(body),
+                                           'digest': digest(body), **metadata}]}
                 raise AssertionError(route)
+            def _open(self, route, deadline):
+                outer.assertTrue(route.endswith('/artifacts/456/zip'))
+                self.opened = True
+                self.transfer_deadline = deadline
+                return io.BytesIO(body)
+        return Client()
+
+    def test_verified_archive_accepts_and_download_mutation_fails(self):
+        archive = self.archive()
         with tempfile.TemporaryDirectory() as temp:
-            evidence = prepare_one('lessons', 'a'*40, Path(temp), GitHub())
+            evidence = prepare_one('lessons', 'a'*40, Path(temp), self.client(archive))
             self.assertEqual(evidence['deployment'], 'success')
             self.assertEqual(Path(evidence['root'], 'index.html').read_bytes(), b'approved')
+        for body, why in [(archive[:-1]+b'!', 'digest differs'),
+                          (archive+b'x', 'exceeds'), (archive[:-1], 'Incomplete')]:
+            with self.subTest(why=why), tempfile.TemporaryDirectory() as temp:
+                bad = self.client(body, size_in_bytes=len(archive), digest=digest(archive))
+                with self.assertRaisesRegex(Inconclusive, why):
+                    prepare_one('lessons', 'a'*40, Path(temp), bad)
+                self.assertEqual(list(Path(temp).iterdir()), [])
+
+    def test_size_from_artifact_is_checked_before_transfer(self):
+        for size in (False, None, 0, -1, '100', pa.ARCHIVE_LIMIT + 1):
+            with self.subTest(size=size), tempfile.TemporaryDirectory() as temp:
+                client = self.client(self.archive(), size_in_bytes=size)
+                with self.assertRaisesRegex(Inconclusive, 'invalid archive size'):
+                    prepare_one('lessons', 'a'*40, Path(temp), client)
+                self.assertFalse(client.opened)
+        # Today's 1.32 GB Lessons review must reach the transport. A truncated
+        # fixture must still be rejected, never treated as a successful ZIP.
         with tempfile.TemporaryDirectory() as temp:
-            bad = GitHub(); bad.mutate = True
-            with self.assertRaises(Inconclusive): prepare_one('lessons', 'a'*40, Path(temp), bad)
+            client = self.client(self.archive(), size_in_bytes=1_318_505_573)
+            with self.assertRaisesRegex(Inconclusive, 'Incomplete'):
+                prepare_one('lessons', 'a'*40, Path(temp), client)
+            self.assertTrue(client.opened)
+
+    def test_streamed_selected_members_and_independent_transfer_deadline(self):
+        data = io.BytesIO()
+        with zipfile.ZipFile(data, 'w') as z:
+            z.writestr('index.html', b'approved')
+            z.writestr('unrelated.bin', b'x' * (2 * pa.CHUNK_BYTES))
+        client = self.client(data.getvalue())
+        deadline = client.deadline
+        with tempfile.TemporaryDirectory() as temp, patch.object(pa, 'API_LIMIT', 20):
+            prepare_one('lessons', 'a'*40, Path(temp), client, members={'index.html'}, transfer_seconds=420)
+            self.assertEqual(deadline, client.deadline)
+            self.assertGreater(client.transfer_deadline, deadline)
+            self.assertEqual([p.name for p in (Path(temp)/'lessons').iterdir()], ['index.html'])
+
+    def test_bad_unselected_entries_block_the_whole_publication(self):
+        link = zipfile.ZipInfo('sym')
+        link.external_attr = 0o120777 << 16
+        for name in ('../out', 'folder//file', './index.html', link):
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as temp:
+                data = io.BytesIO()
+                with zipfile.ZipFile(data, 'w') as z:
+                    z.writestr('index.html', b'approved')
+                    z.writestr(name, b'other')
+                with self.assertRaises(Inconclusive):
+                    prepare_one('lessons', 'a'*40, Path(temp), self.client(data.getvalue()), members={'index.html'})
+                self.assertEqual(list(Path(temp).iterdir()), [])
+
+    def test_large_index_and_expansion_bounds_apply_before_any_extraction(self):
+        data = io.BytesIO()
+        with zipfile.ZipFile(data, 'w', compression=zipfile.ZIP_DEFLATED) as z:
+            z.writestr('index.html', b'approved')
+            z.writestr('other.bin', b'x' * 8192)
+        with tempfile.TemporaryDirectory() as temp:
+            for bound, size in [('ZIP_READ_LIMIT', 64), ('ARCHIVE_LIMIT', 4096)]:
+                with self.subTest(bound=bound), patch.object(pa, bound, size), self.assertRaises(Inconclusive):
+                    extract_archive(data.getvalue(), Path(temp)/'out', members={'index.html'})
+                self.assertEqual(list(Path(temp).iterdir()), [])
+
+    def test_deadline_applies_during_transfer_and_extraction(self):
+        client = self.client(b'abcdef')
+        with patch.object(pa, 'CHUNK_BYTES', 2), patch.object(pa.time, 'monotonic', side_effect=[1, 2, 10]):
+            sink = io.BytesIO()
+            with self.assertRaisesRegex(Inconclusive, 'download deadline'):
+                client.download('/artifacts/456/zip', sink, 6, deadline=5)
+            self.assertEqual(sink.getvalue(), b'abcd')
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaisesRegex(Inconclusive, 'extraction deadline'):
+                extract_archive(self.archive(), Path(temp)/'staged', deadline=0)
+            self.assertEqual(list(Path(temp).iterdir()), [])
+
+
+class DeploymentLookupControls(unittest.TestCase):
+    def test_read_access_is_confined_to_the_expected_github_queries(self):
+        import os
+        import verify_deployment_provenance as p
+        api = 'https://api.github.com/repos/' + p.DEFAULT_REPO
+        urls = (api + '/deployments?environment=github-pages&per_page=1',)
+        with patch.dict(os.environ, {'GITHUB_TOKEN': 'fixture'}), patch('urllib.request.urlopen') as opened:
+            response = opened.return_value.__enter__.return_value
+            response.read.return_value = b'[]'
+            for url in (*urls, api + '/pages/builds/latest', api + '/other', 'https://example.invalid/'):
+                response.geturl.return_value = url
+                p.Transport().get_json(url)
+                req = opened.call_args.args[0]
+                self.assertEqual(req.get_header('Authorization'), 'Bearer fixture' if url in urls else None)
+                self.assertNotIn('Authorization', req.headers)
+            response.geturl.return_value = 'https://example.invalid/'
+            with self.assertRaises(ValueError):
+                p.Transport().get_json(urls[0])
+
+    def test_actions_deployment_wins_over_stale_branch_build(self):
+        import verify_deployment_provenance as p
+        current = 'a' * 40
+        url = 'https://api.github.com/repos/' + p.DEFAULT_REPO + '/deployments?environment=github-pages&per_page=1'
+        valid = {'sha': current, 'environment': 'github-pages'}
+        for response, wanted in [([valid], current), ([], None), ([{}], None),
+                                 ([dict(valid, environment='preview')], None),
+                                 ([dict(valid, sha='bad')], None), ([valid, valid], None),
+                                 (None, None), ({'commit': current}, None)]:
+            def read(endpoint):
+                return response if endpoint == url else {'commit': 'b' * 40}
+            with self.subTest(response=response), patch.object(p.Transport, 'get_json', side_effect=read) as reader:
+                self.assertEqual(p.deployed_sha(p.Transport(), p.DEFAULT_REPO)[0], wanted)
+                reader.assert_called_once_with(url)
+        with patch.object(p.Transport, 'get_json', side_effect=OSError('unavailable')) as reader:
+            self.assertIsNone(p.deployed_sha(p.Transport(), p.DEFAULT_REPO)[0])
+            reader.assert_called_once_with(url)
+
+    def test_missing_or_invalid_api_answer_cannot_prove_a_negative(self):
+        import verify_deployment_provenance as p
+        expected = 'a' * 40
+        with patch.object(p.sys, 'argv', ['verify', '--expected-sha', expected, '--must-not-be-deployed']), \
+             patch.object(p, 'resolve', return_value=expected), patch.object(p, 'check_once') as check:
+            for detail, rc in [('no source could say which commit is deployed', 1),
+                               ('deployed is bbbbbbb, expected aaaaaaa (via fixture)', 0)]:
+                check.return_value = [('2 GitHub API', p.FAIL, detail)]
+                self.assertEqual(p.main(), rc)
+        with patch.object(p.Transport, 'get_json', side_effect=[{}, [{'sha': 'invalid'}]]):
+            self.assertIsNone(p.deployed_sha(p.Transport(), p.DEFAULT_REPO)[0])
 
 
 class PublishedWitnessControls(unittest.TestCase):
@@ -289,6 +419,14 @@ class PublishedChromeControls(unittest.TestCase):
         self.assertNotIn('class="mbm-unified-header"', result)
         self.assertNotIn('class="mbm-unified-menu"', result)
 
+    def test_live_check_expects_the_search_link_the_header_really_builds(self):
+        # The live check runs only after a merge, so a renamed search link must fail here first.
+        import verify_professional_site_live as professional
+        expected = [m for m in professional.j93_home_markers() if 'mbm-unified-search' in m]
+        self.assertEqual(len(expected), 1)
+        built = self.navigation.header('/', [('/for/pupils/', 'Pupils')], search=professional.J93_SEARCH_TARGET)
+        self.assertEqual(built.count(expected[0]), 1)
+
     def test_record_text_is_escaped_and_never_reinterpreted_as_template(self):
         result = self.navigation.header('/', [('/for/example/?q="<&>', '{{search}} <A & B>')],
                                         search='/resources/?q="<&>{{menu}}')
@@ -306,7 +444,20 @@ class PublishedChromeControls(unittest.TestCase):
         self.assertIn('<p>Retained prose.</p>', result)
         self.assertIn('<a href="/commission/">Contact</a>', result)
         self.assertNotIn('>Commission a resource</a>', result)
-        self.assertIn('<a href="/main/#about">About</a>', result)
+        for link in ['<a href="/main/#about">About</a>', '<a href="/mailing-list/">Teacher updates</a>',
+                     '<a href="/Lessons/">Lessons</a>', '<a href="/privacy/">Privacy</a>']:
+            self.assertIn(link, result)
+
+    def test_signoff_with_trust_line_is_written_once_by_both_passes(self):
+        # Redesign Phase 1 regression: the trust line made the second pass miss the
+        # whole signoff and nest a copy inside it. One signoff, one line of each.
+        from education_palette import adopt_palette
+        source = '<html><head></head><body><footer><p>Authored.</p></footer></body></html>'
+        result = adopt_palette(self.navigation.complete_chrome(source), '/', False, self.navigation.chrome_template)
+        self.assertEqual(result.count('class="mbm-chrome-signoff"'), 1)
+        self.assertEqual(result.count('Learn • Build • Explore'), 1)
+        self.assertEqual(result.count('Free to use. No pupil sign-in needed.'), 1)
+        self.assertIn('<p>Authored.</p>', result)
 
     def test_published_tokens_and_signoff_preserve_authored_footer_and_body(self):
         source = ('<!doctype html><html><head><title>Test</title></head><body>'
@@ -361,9 +512,24 @@ class PublishedChromeControls(unittest.TestCase):
         complete = ('<html><head><link rel="stylesheet" href="/assets/mbm-tokens.css"></head><body>' + brand
                     + '<footer>Learn • Build • Explore</footer></body></html>')
         self.assertEqual(self.navigation.complete_chrome(complete), complete)
-        rendered = self.navigation.header('/', [('/for/teachers/', 'Teachers')], adult=True)
-        self.assertEqual(rendered.count('<strong>MADE BY MATT</strong><small>Learn • Build • Explore</small>'), 1)
-        self.assertEqual(self.navigation.ChromeDocument(rendered).taglines(), {'all': 1, 'header': 1, 'footer': 0})
+        # Redesign choice 4 (Matt, 22 November 2026): the header this renderer writes
+        # is one row with no tagline. The census above still admits a page that an
+        # older builder wrote with the line in its header, so a consumer publication
+        # that has not yet moved to this builder is not refused.
+        rendered = self.navigation.header('/', [('/for/teachers/', 'Teachers')], adult=True, theme=True)
+        self.assertEqual(rendered.count('<strong>Made by Matt</strong>'), 1)
+        self.assertNotIn('<small>', rendered)
+        self.assertEqual(self.navigation.ChromeDocument(rendered).taglines(), {'all': 0, 'header': 0, 'footer': 0})
+        self.assertEqual(rendered.count('class="mbm-unified-display"'), 1)
+        self.assertEqual(rendered.count('data-mbm-theme-slot'), 1)
+        self.assertEqual(rendered.count('class="mbm-unified-saved"'), 1)
+        for route in ['/Matt-s-Apps-/', '/Lessons/', '/for/pupils/']:
+            safe = self.navigation.header(route, [('/for/pupils/', 'Pupils')], pupil=route == '/for/pupils/', theme=True)
+            for forbidden in ('mbm-unified-saved', 'madebymatt-play', '/account/', '/mailing-list/'):
+                self.assertNotIn(forbidden, safe)
+            self.assertIn('href="/privacy/"', safe)
+            if route == '/Matt-s-Apps-/':
+                self.assertEqual(safe.count('<a href="/tools/" aria-current="true">Tools</a>'), 2)
 
     def subject_publication_fixture(self, root, subject):
         """Use the real refresh path; unrelated front doors are small fixtures."""
@@ -372,7 +538,6 @@ class PublishedChromeControls(unittest.TestCase):
         for path in ['education-lessons/index.html', 'education-lessons/primary/index.html',
                      'education-apps/index.html', 'education-lessons/Science/index.html',
                      'education-lessons/Humanities/index.html',
-                     'education-lessons/Humanities/David_Cover_Autumn1_W3-W7/index.html',
                      'education-site/asdan/index.html', 'education-site/uas/index.html']:
             target = output / path
             target.parent.mkdir(parents=True, exist_ok=True)

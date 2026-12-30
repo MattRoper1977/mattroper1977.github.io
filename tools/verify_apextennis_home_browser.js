@@ -164,7 +164,8 @@ function releaseContract(rendered){
     rec('no-door-newly-unresolvable-vs-base',newlyOff.length===0,newlyOff.length?JSON.stringify(newlyOff):`${offRepo.length} off-repo door(s), all of them already off-repo on the base branch`);
   }else rec('no-door-newly-unresolvable-vs-base',false,`NOT RUN — no base site.json at ${BASE_SITE}; recorded as unverified, not as a pass`);
   const unresolved=[];
-  for(const d of inRepo){let status=0;try{const r=await fetch(BASE+d.href,{redirect:'follow'});status=r.status;}catch(e){status=-1;}if(status>=400||status<0)unresolved.push({title:d.title,href:d.href,status});}
+  // Read each reply to the end: a half-read page left open can crash the request library when the test server hangs up.
+  for(const d of inRepo){let status=0;try{const r=await fetch(BASE+d.href,{redirect:'follow'});status=r.status;await r.arrayBuffer();}catch(e){status=-1;}if(status>=400||status<0)unresolved.push({title:d.title,href:d.href,status});}
   rec('every-in-repo-door-target-resolves',unresolved.length===0,unresolved.length?JSON.stringify(unresolved):`${inRepo.length}/${inRepo.length} resolved`);
 
   const calm=await browser.newContext({viewport:{width:1024,height:768},reducedMotion:'reduce'}),calmPage=await calm.newPage();await isolate(calmPage);await calmPage.goto(BASE+HOME_ROUTE,{waitUntil:'domcontentloaded'});await waitForDoors(calmPage);const reduced=await calmPage.evaluate(()=>({sports:document.querySelectorAll('#homeSports [data-sport-game]').length,transition:getComputedStyle(document.querySelector('[data-sport-game="Apex Tennis"]')).transitionDuration,overflow:document.documentElement.scrollWidth===innerWidth}));rec('reduced-motion',reduced.sports===SPORTS_IN_MARKUP&&(reduced.transition==='0s'||parseFloat(reduced.transition)<.01)&&reduced.overflow,JSON.stringify(reduced));await calm.close();

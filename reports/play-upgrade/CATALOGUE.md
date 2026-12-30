@@ -2,9 +2,9 @@
 
 Input: the unchanged generated `data/domain-catalogue.json`, itself derived from the existing catalogue and retained-activity sources. No duplicate catalogue is introduced. Supplementary control/content evidence is keyed by normalized existing route and bound to the copied payload SHA-256.
 
-**76 unique payloads = 69 main catalogue entries + six additional classroom activities + one staff activity.** Four of the 69 main entries are themselves classroom games (Kids vs Staff and the three World Cup variants). The existing builder report calls all seven extras `additional_classroom_activities`; the Play UI distinguishes the staff item explicitly. No games were added, removed, renamed or rebalanced in this lane.
+**77 unique payloads = 70 main catalogue entries + six additional classroom activities + one staff activity.** Four of the 70 main entries are themselves classroom games (Kids vs Staff and the three World Cup variants). The existing builder report calls all seven extras `additional_classroom_activities`; the Play UI distinguishes the staff item explicitly. No games were added, removed, renamed or rebalanced in this lane.
 
-Displayed totals and filters derive from these records. Source instructions support control labels for 60 of 76 entries and player-mode labels for 20 of 76. Remaining fields explicitly say “Not yet verified”; homepage responsiveness is not compatibility evidence. Offline and network behavior is not generalized across the collection.
+Displayed totals and filters derive from these records. Source instructions support control labels for 61 of 77 entries and player-mode labels for 21 of 77. Remaining fields explicitly say “Not yet verified”; homepage responsiveness is not compatibility evidence. Offline and network behavior is not generalized across the collection.
 
 | Title | Collection | Genre | Source-supported controls | Source-supported players | Original route |
 |---|---|---|---|---|---|

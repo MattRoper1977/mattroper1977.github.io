@@ -15,31 +15,62 @@ def publication_inputs(root=ROOT, builder_text=None, census_loader=None):
                              and any(isinstance(t, ast.Name) and t.id == 'CENSUS' for t in n.targets))
     census_path = next(n.value for n in ast.walk(census_assignment.value)
                        if isinstance(n, ast.Constant) and isinstance(n.value, str))
-    rows = (census_loader(census_path) if census_loader else json.loads((root / census_path).read_text()))['rows']
-    inputs = {'mattroper1977.github.io': {'files': set(), 'directories': set()},
-              'Lessons': {'files': set(), 'directories': set()}}
-    for row in rows:
-        source = row['source']
-        target = inputs['mattroper1977.github.io' if source['repository'] == 'Site' else 'Lessons']
+    def read(path):
+        return census_loader(path) if census_loader else json.loads((root / path).read_text())
+
+    rows = read(census_path)['rows']
+    inputs = {repo: {'files': set(), 'directories': set()} for repo in SOURCES.values()}
+    site = inputs['mattroper1977.github.io']
+    # Follow the actual builder in both checkouts. Old names are still copied
+    # as redirects. A change under a new game name must count as well.
+    loops = {}
+    for node in ast.walk(builder):
+        if not isinstance(node, ast.For):
+            continue
+        if isinstance(node.target, ast.Name) and node.target.id in {'directory', 'sibling', 'name'}:
+            if not isinstance(node.iter, (ast.List, ast.Tuple)):
+                raise ValueError('Play copied-input loop needs review')
+            loops[node.target.id] = ast.literal_eval(node.iter)
+        elif (isinstance(node.target, ast.Tuple) and ast.unparse(node.target) == '(name, source)'
+              and ast.unparse(node.iter) == 'root_assets.items()'):
+            assignments = [a for a in ast.walk(builder) if isinstance(a, ast.Assign)
+                           and any(isinstance(t, ast.Name) and t.id == 'root_assets' for t in a.targets)]
+            if len(assignments) != 1:
+                raise ValueError('Expected one Play root asset register')
+            call = assignments[0].value
+            if ast.unparse(call) != "json.loads((HERE / 'play/root-assets.json').read_text())":
+                raise ValueError('Play root asset register location changed')
+            register = 'domain-split/play/root-assets.json'
+            assets = read(register)
+            if not isinstance(assets, dict) or not assets:
+                raise ValueError('Missing Play root assets')
+            loops['name'] = list(assets.values())
+            site['files'].add(register)
+    if not {'directory', 'name'} <= loops.keys():
+        raise ValueError('Play copied-input loops changed; pin measurement needs review')
+    for values in loops.values():
+        if not values or any(not isinstance(v, str) or not v or Path(v).is_absolute()
+                             or '..' in Path(v).parts for v in values):
+            raise ValueError('Invalid Play input path')
+    site['directories'].update(v + '/' for v in loops['directory'])
+    site['files'].update(loops['name'])
+    sources = [row['source'] for row in rows]
+    if any(isinstance(n, ast.Call) and ast.unparse(n.func) == 'project_game_routes' for n in ast.walk(builder)):
+        register = 'domain-split/play/route-renames.json'
+        site['files'].add(register)
+        for move in read(register)['renames']:
+            if not any(s['repository'] == move['repository'] and s['path'] == move['old'] for s in sources):
+                raise ValueError('Play rename missing from census')
+            sources.append({'repository': move['repository'], 'path': move['new']})
+    for source in sources:
+        target = {'Site': site, 'Lessons': inputs['Lessons']}[source['repository']]
         path = Path(source['path'])
         target['files'].add(path.as_posix())
-        target['directories'].add((path.parent if source['repository'] == 'Site' else path.parent / 'vendor').as_posix() + '/')
-    # These two literal loops are the builder's copied shared assets. Read the
-    # call site, not a separate hand-maintained URL or dependency table.
-    found = set()
-    for node in ast.walk(builder):
-        if not isinstance(node, ast.For) or not isinstance(node.target, ast.Name):
-            continue
-        if node.target.id not in {'directory', 'name'} or not isinstance(node.iter, ast.List):
-            continue
-        values = [n.value for n in node.iter.elts if isinstance(n, ast.Constant) and isinstance(n.value, str)]
-        if len(values) != len(node.iter.elts):
-            raise ValueError('Play copied-input loop is no longer a literal list')
-        found.add(node.target.id)
-        field = 'directories' if node.target.id == 'directory' else 'files'
-        inputs['mattroper1977.github.io'][field].update(v + '/' if field == 'directories' else v for v in values)
-    if found != {'directory', 'name'}:
-        raise ValueError('Play copied-input loops changed; pin measurement needs review')
+        if source['repository'] == 'Site':
+            target['directories'].add(path.parent.as_posix() + '/')
+        else:
+            for sibling in loops.get('sibling', ['vendor']):
+                target['directories'].add((path.parent / sibling).as_posix() + '/')
     return inputs
 
 
@@ -47,18 +78,43 @@ def touches(paths, inputs):
     return sorted({p for p in paths if p in inputs['files'] or any(p.startswith(d) for d in inputs['directories'])})
 
 
+def file_paths(files):
+    if not isinstance(files, list) or not all(row.get('filename') for row in files):
+        raise ValueError('Incomplete changed-file evidence')
+    return {row['filename'] for row in files} | {row['previous_filename'] for row in files if row.get('previous_filename')}
+
+
 def commit_paths(api, repo, sha):
     paths = set()
     for page in range(1, 32):
         result = api(f'/repos/MattRoper1977/{repo}/commits/{sha}?per_page=100&page={page}')
-        rows = result.get('files', [])
-        for row in rows:
-            paths.add(row['filename'])
-            if row.get('previous_filename'):
-                paths.add(row['previous_filename'])
+        rows = result['files']
+        paths.update(file_paths(rows))
         if len(rows) < 100:
             return paths
     raise ValueError(f'{repo}/{sha}: GitHub changed-file pagination was not complete')
+
+
+def unpublished_paths(api, repo, commit, ahead):
+    """Exclude files inherited unchanged from a published merge parent."""
+    sha = commit['sha']
+    paths = commit_paths(api, repo, sha)
+    # GitHub lists changes against the first parent. When a topic branch
+    # brings in the already published main, those include the release itself.
+    # A parent missing from the complete ahead set is in the pin's history.
+    # Keep edits made in the merge, including rename sources and deletions.
+    for parent in commit.get('parents', [])[1:]:
+        base = parent['sha']
+        if base in ahead:
+            continue
+        delta = api(f'/repos/MattRoper1977/{repo}/compare/{base}...{sha}?per_page=100&page=1')
+        if delta['status'] != 'ahead' or delta['merge_base_commit']['sha'] != base:
+            raise ValueError(f'{repo}/{sha}: unexpected merge base')
+        # Compare only returns the first 300 files. At the limit keep the
+        # paginated first-parent evidence rather than hiding a possible edit.
+        if len(delta['files']) < 300:
+            paths.intersection_update(file_paths(delta['files']))
+    return paths
 
 
 def rows(api, now=None, inputs=None):
@@ -93,11 +149,12 @@ def rows(api, now=None, inputs=None):
             if len(part) < 100:
                 break
             page += 1
-        if len(commits) != comparison['ahead_by'] or len({c['sha'] for c in commits}) != len(commits):
+        ahead = {c['sha'] for c in commits}
+        if len(commits) != comparison['ahead_by'] or len(ahead) != len(commits):
             raise ValueError(f'{repo}: incomplete or duplicate compare history')
         game_commits, builder_commits = [], []
         for commit in commits:
-            paths = commit_paths(api, repo, commit['sha'])
+            paths = unpublished_paths(api, repo, commit, ahead)
             selected = touches(paths, inputs[repo])
             stamp = datetime.datetime.fromisoformat(commit['commit']['committer']['date'].replace('Z', '+00:00'))
             entry = {'sha': commit['sha'], 'committedAt': stamp.isoformat(), 'ageDays': round((now-stamp).total_seconds()/86400, 3)}
