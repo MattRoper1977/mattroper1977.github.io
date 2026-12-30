@@ -700,7 +700,9 @@ CATCHUP_KEYS = tuple(k for k in CATCHUP_SET if CATCHUP_SET[k] != SCIENCE_SET[k])
 # Lessons #1219 (30 Dec 2026) removes marking labels from the packed text of 31 Spring 1 lessons, starts
 # once-a-week subjects on their first Spring lesson, and changes no worker, cache or storage-manager line. It needs the same twelve other files as the page above.
 SPRING1_START_PAGE_SHA = '2c0533d3554df001ebfdebe96867c7ce2313009f547363d066d5ad1dd41979a5'
-CATCHUP_PAGE_SHAS = (SPRING1_START_PAGE_SHA,)
+# Lessons #1220 (30 Dec 2026) opens the rebuilt boards for 16 carried lessons in Spring 1. No worker, cache or storage-manager line changes.
+CARRIED_BOARDS_PAGE_SHA = '1148995739f309330564e60fc27289fd8b0179d266f2371c4303013a6f3a770c'
+CATCHUP_PAGE_SHAS = (SPRING1_START_PAGE_SHA, CARRIED_BOARDS_PAGE_SHA)
 
 def catchup_set_for(page_digest):
     route = CLASS_ROOT + 'My_tools.html'
