@@ -12,7 +12,7 @@ const evidence = JSON.parse(fs.readFileSync(input, 'utf8'));
 const output = path.dirname(input);
 const results = [];
 const sha = data => crypto.createHash('sha256').update(data).digest('hex');
-const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+const paint = page => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 let blocked = false;
 const server = http.createServer((req, res) => {
   res.writeHead(200, {'content-type': 'text/html'});
@@ -32,16 +32,20 @@ async function pinch(page) {
     }, {x,y});
     const before = await page.evaluate(() => visualViewport.scale);
     // Send actual two-finger input; do not set page scale or override the DOM.
+    // Use a 130–346 CSS pixel span on the centre line so Chromium recognises
+    // the gesture. Keep the smaller corner probe inside the 390px viewport.
+    const start = x === 195 ? 65 : 20;
+    const increment = x === 195 ? 9 : 2.5;
     const points=distance=>[{id:1,x:x-distance,y,radiusX:2,radiusY:2,force:1},{id:2,x:x+distance,y,radiusX:2,radiusY:2,force:1}];
-    await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:points(20)});
+    await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:points(start)});
     for(let step=1;step<=12;step++){
-      await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:points(20+step*2.5)});
-      await delay(20);
+      await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:points(start+step*increment)});
+      await paint(page);
     }
     await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-    await delay(200);
+    await paint(page);
     const after = await page.evaluate(() => visualViewport.scale);
-    attempts.push({x,y,target,before,after});
+    attempts.push({x,y,target,before,after,startSpan:2*start,endSpan:2*(start+12*increment)});
     if (after > before * 1.5) break;
   }
   await session.detach();
@@ -54,20 +58,21 @@ async function control(browser) {
     const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
     const page=await ctx.newPage();
     await page.goto('http://127.0.0.1:'+server.address().port+'/');
-    await delay(800);
-    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    await paint(page);
     const result=await pinch(page);
     records.push({plantedBlock:state,...result});
     console.log('PINCH CONTROL',JSON.stringify(records.at(-1)));
     fs.writeFileSync(path.join(output,'zoom-controls.json'),JSON.stringify(records,null,2)+'\n');
     assert.equal(result.passed,!state,'Pinch firing control failed');
+    if (state) assert(result.attempts.every(({before,after}) =>
+      Math.abs(before-1)<0.01 && Math.abs(after-1)<0.01), 'Planted zoom block allowed scaling');
     await ctx.close();
   }
   return records;
 }
 async function route(browser,row,width) {
   const errors=[],failed=[],thirdParty=[],consoleErrors=[],httpErrors=[];
-  const ctx=await browser.newContext({viewport:{width,height:844},isMobile:width===390,hasTouch:width===390,deviceScaleFactor:1});
+  const ctx=await browser.newContext({viewport:{width,height:width===1366?768:844},isMobile:width===390,hasTouch:width===390,deviceScaleFactor:1});
   const page=await ctx.newPage();
   page.on('pageerror', error=>errors.push(error.message));
   page.on('console', message=>{if(message.type()==='error')consoleErrors.push(message.text());});
@@ -86,7 +91,12 @@ async function route(browser,row,width) {
     const body=await response.body();
     result.servedSHA256=sha(body);result.finalURL=page.url();
     assert.equal(result.servedSHA256,row.sha256,'Served bytes differ from successful publication artifact');
-    await delay(500);
+    // Observe delayed startup errors for at least the original half second.
+    await page.evaluate(() => new Promise(resolve => {
+      const start=performance.now();
+      const observe = now => now-start>=500 ? resolve() : requestAnimationFrame(observe);
+      requestAnimationFrame(observe);
+    }));
     if(width===390){
       result.pinch=await pinch(page);
       assert(result.pinch.passed,'Actual touch pinch remained blocked at all recorded interface points');
@@ -120,7 +130,9 @@ async function route(browser,row,width) {
   try{
     const controls=await control(browser);
     fs.writeFileSync(path.join(output,'zoom-controls.json'),JSON.stringify(controls,null,2)+'\n');
-    for(const row of evidence.rows)for(const width of [390,1280])await route(browser,row,width);
+    assert.equal(evidence.rows.length,26,'Incomplete historical population');
+    for(const row of evidence.rows)for(const width of [390,1280,1366])await route(browser,row,width);
+    assert.equal(results.length,78,'Missing phone, desktop or laptop measurements');
     assert(results.every(row=>row.status==='PASS'),'One or more served routes failed');
   }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
 })().catch(error=>{console.error(error);process.exitCode=1;});

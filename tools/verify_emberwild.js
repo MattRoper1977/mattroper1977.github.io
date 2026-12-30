@@ -23,12 +23,13 @@ const childProcess = require('child_process');
 const crypto = require('crypto');
 
 const ROOT = path.resolve(__dirname, '..');
-// Release acceptance for the user-supplied 3.5.0 attachment: 989,794 raw bytes,
-// SHA-256 d5e6e77b6b86b1d778b3747d23980431a5ad0f206a8cb6687b98b7c26564d7d0.
+// Release acceptance for the 3.5.1 AAA upgrade with games round 2 batch 7 (28 Nov 2026) and the
+// phone label sizes of 26 Dec 2026 (style rules only): 964,130 raw bytes, SHA-256
+// 631e635812e38de524f0c10ee8296c43ea7c1db4feff91d530061f9f955a0827.
 // The former 400 KiB limit described 2.0.1. Keep a bounded 1 MiB raw-file
 // ceiling for this release; functional, furniture and accessibility gates stay.
-const RELEASE_VERSION = '3.5.0';
-const RELEASE_BUILD = 'emberwild-ascension-3.5.0-commercial-systems-repair-2026-09-04';
+const RELEASE_VERSION = '3.5.1';
+const RELEASE_BUILD = 'emberwild-ascension-3.5.1-resonance-field-kit-2026-10-27';
 const MAX_GAME_BYTES = 1024 * 1024;
 
 // Consume the generator itself rather than keeping a second copy of its

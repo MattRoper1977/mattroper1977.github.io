@@ -1,0 +1,48 @@
+name: AS1 independent Play publication checks
+on:
+  pull_request:
+    paths:
+      - 'domain-split/build_publications.py'
+      - 'domain-split/play/**'
+      - 'tools/verify_as1_play_manifest.py'
+      - '.github/workflows/as1-independent-verify.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: MattRoper1977/Lessons
+          # Lessons source baseline pinned on 2026-09-11 for reproducible AS1 verification.
+          # Moved 2026-11-22 (Block_Builder pin fix, ruling thread 22 November): the pin aad04718 -> 357d841fbb3e7da9fb6bde1eab2e18e0650637b4,
+          # the merge of Lessons #810 and the Lessons commit Games/play-publication.json selects. The Play manifest has named
+          # Games/Block_Builder.html since the 6 Nov rename, and the old pin predates that file, so the build stopped at
+          # 'Required file missing'. Only this value moves: no assertion, threshold or allow-list. A planted missing manifest
+          # file still fails the build. Derived with git rev-parse on the Lessons checkout, never typed.
+          ref: 357d841fbb3e7da9fb6bde1eab2e18e0650637b4
+          path: .sources/Lessons
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install lxml
+      - name: Prove non-route allowlist and manifest-link controls
+        run: python tools/verify_as1_play_manifest.py --self-test
+      # J93 (B1): this step proves Play output only, and its checker and upload read only the games tree.
+      # At the legacy builder 0c1fd6c6 the --publication games build of this pin emits a games tree
+      # byte-identical to the default build's, so scoping it changes no checked byte; it only stops the
+      # education homepage binding (a newer Lessons contract) from running.
+      - name: Build unchanged game routes and verify emitted Play manifest
+        run: |
+          python domain-split/build_publications.py --lessons .sources/Lessons --output /tmp/as1-publication --publication games
+          python tools/verify_as1_play_manifest.py --output /tmp/as1-publication/games
+      - uses: actions/upload-artifact@v4
+        with:
+          name: as1-play-review
+          path: /tmp/as1-publication/games
+          if-no-files-found: error
+          retention-days: 7

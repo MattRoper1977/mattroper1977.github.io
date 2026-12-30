@@ -16,6 +16,10 @@ PDF_DESCRIPTION = ('Create a PDF from a blank page, annotate an existing documen
 PDF_KEYWORDS = ['PDF', 'PDF generator', 'PDF Studio', 'merge', 'split', 'extract', 'annotate']
 ASDAN = '/Lessons/?subject=ASDAN%20%26%20life%20skills&year=all'
 PATHWAYS = ['BUILD', 'GROW', 'LAUNCH']
+# Public pathway words (owner, 22 and 23 Nov 2026): visible titles use these; routes and search tags keep the record names.
+PUBLIC_PATHWAY = {'BUILD': 'BASE', 'GROW': 'TRACK', 'LAUNCH': 'SUMMIT'}
+# UX2 B4 pre-gate: kind scored below 18/20 — the one sentence /resources/ and the teacher page use.
+KIND_NOTE = json.loads((Path(__file__).resolve().parent/'ux2/appendix-a-site.json').read_text())['derivedNotes']['kindDiscarded']
 
 
 def read(path):
@@ -53,13 +57,6 @@ def local_file(output, route):
     return target/'index.html' if target.is_dir() else target
 
 
-def learning_nav(active=''):
-    links = [('/Lessons/', 'Lessons'), ('/resources/', 'Resources'),
-             ('/Matt-s-Apps-/', 'Apps & tools'), ('/tools/', 'Teacher tools')]
-    return '<nav class="collection-nav" aria-label="Learning areas"><div class="wrap">'+''.join(
-        '<a href="'+url+'"'+(' aria-current="page"' if url==active else '')+'>'+escape(label)+'</a>' for url, label in links)+'</div></nav>'
-
-
 def pdf_feature():
     return ('<section class="discovery-feature" id="pdf-studio-feature"><div class="wrap">'
             '<p class="eyebrow">Documents &amp; downloads</p><h2>PDF Studio</h2><p>'+PDF_DESCRIPTION+'</p>'
@@ -67,20 +64,20 @@ def pdf_feature():
 
 
 def collections():
-    asdan_links = ''.join('<a href="/Lessons/'+p+'_ASDAN/'+p+'_ASDAN_Hub.html">'+p+' ASDAN collection</a>' for p in PATHWAYS)
+    asdan_links = ''.join('<a href="/Lessons/'+p+'_ASDAN/'+p+'_ASDAN_Hub.html">'+PUBLIC_PATHWAY[p]+' life skills collection</a>' for p in PATHWAYS)
     return ('<section class="discovery-collections" id="resource-collections"><div class="wrap">'
             '<p class="eyebrow">Start with a collection</p><h2>Resources for every part of teaching.</h2>'
             '<p>Browse learning activities, worksheets, teaching packs and downloads from all years.</p>'
             '<div class="collection-grid"><article class="collection-card" id="asdan-learning">'
-            '<h3>ASDAN learning resources</h3><p>Practical learning, life skills and evidence activities. '
+            '<h3>Life skills learning resources</h3><p>Practical learning, life skills and evidence activities. '
             'Browse the existing pathway collections, including older resources.</p>'+asdan_links+
-            '<a href="'+escape(ASDAN, quote=True)+'">Find ASDAN resources · all years</a>'
+            '<a href="'+escape(ASDAN, quote=True)+'">Find life skills resources · all years</a>'
             '<p class="collection-note">For recording evidence and progress, use the separate '
-            '<a href="/asdan/">ASDAN Register</a>.</p></article>'
+            '<a href="/asdan/">Course credits register</a>.</p></article>'
             '<article class="collection-card"><h3>Worksheets, packs &amp; downloads</h3>'
             '<p>Open a subject collection for its existing teaching sheets and downloads.</p>'
-            '<a href="/Lessons/Humanities_Teesside/David_Cover_Autumn1_W3-W7/index.html">Humanities &amp; RE teaching packs</a>'
-            '<a href="/Lessons/Science_Teesside/index.html">Science resources &amp; packs</a>'
+            '<a href="/Lessons/Humanities/Teaching_Packs/index.html">Humanities &amp; RE teaching packs</a>'
+            '<a href="/Lessons/Science/index.html">Science resources &amp; packs</a>'
             '<a href="/resources/?q=worksheet">Find worksheets</a>'
             '<a href="/resources/?type=Support">Browse support packs</a>'
             '<a href="/Lessons/?year=all">Browse lessons from all years</a></article>'
@@ -124,49 +121,56 @@ def refresh(output, lessons, apps, site_source):
     for pathway in PATHWAYS:
         route = '/Lessons/'+pathway+'_ASDAN/'+pathway+'_ASDAN_Hub.html'
         if not local_file(output, route).is_file(): raise ValueError('Missing existing ASDAN collection: '+route)
-        extras.append({'title': pathway+' ASDAN learning collection', 'description': 'Existing '+pathway+' ASDAN learning activities, worksheets and evidence routines.',
-                       'subject': 'ASDAN learning resources', 'type': 'Resource', 'path': route,
+        extras.append({'title': PUBLIC_PATHWAY[pathway]+' life skills learning collection', 'description': 'Existing '+PUBLIC_PATHWAY[pathway]+' life skills learning activities, worksheets and evidence routines.',
+                       'subject': 'Life skills learning resources', 'type': 'Resource', 'path': route,
                        'tags': ['ASDAN', pathway, 'learning', 'worksheets', 'older resources'], 'status': 'Published'})
     save(site/'data/resource-collections.json', extras)
 
     resource_path = site/'resources/index.html'
     text = resource_path.read_text()
-    text = replace_once(text, '<div class="rx-body">', collections()+'<div class="rx-body">')
-    text = replace_once(text, "Promise.all([grab('/Lessons/resources.json'),grab('/data/resources.json')]).then(([les,site])=>{",
-                        "Promise.all([grab('/Lessons/resources.json'),grab('/data/resources.json'),grab('/data/resource-collections.json')]).then(([les,site,collections])=>{")
-    before = "ALL=[...normLessons(Array.isArray(les)?les:[]),...normSite(Array.isArray(site)?site:[])];"
-    after = before+"\n"+"""const routeKey=path=>{try{const u=new URL(path,location.origin);return u.origin+decodeURI(u.pathname).replace(/index\\.html$/,'').replace(/\\/$/,'')}catch(_){return path}};
-const byRoute=new Map(ALL.filter(r=>r.path).map(r=>[routeKey(r.path),r]));
-for(const row of normSite(Array.isArray(collections)?collections:[])){const key=routeKey(row.path);const existing=byRoute.get(key);if(existing){existing.tags=[...new Set([...existing.tags,...row.tags,row.title])]}else{ALL.push(row);byRoute.set(key,row)}}"""
-    text = replace_once(text, before, after)
-    text = replace_once(text, 'const q=$("#rxSearch").value.toLowerCase();',
-                        'const q=$("#rxSearch").value.toLowerCase().trim();\n$("#resource-collections").hidden=!!(q||SUB||TYPE);')
-    text = replace_once(text, "[r.title,r.description,r.subject,r.type,...(r.tags||[])].join(' ').toLowerCase().includes(q)",
-                        "q.trim().split(/\\s+/).every(word=>[r.title,r.description,r.subject,r.type,...(r.tags||[])].join(' ').toLowerCase().includes(word))")
-    text = text.replace('Search science, humanities, evidence…', 'Try ASDAN, worksheet, PDF generator…')
-    text = replace_once(text, '<a href="/Lessons/">Open the lesson finder</a>',
-                        '<a href="/Lessons/">Open the lesson finder</a><a href="#resource-collections">Browse collections</a><a href="'+PDF+'">PDF Studio</a>')
-    text = replace_once(text, 'function stickTop(){',
-                        'document.querySelector(\'a[href="#resource-collections"]\').addEventListener("click",()=>{$("#rxSearch").value="";SUB="";TYPE="";chips();render()});\nfunction stickTop(){')
+    # UX2 B4: /resources/ is Appendix A §RESOURCES and reads the served Lessons catalogue and
+    # /data/resources.json itself; the collections section, the third fetch and the jump links
+    # are retired (their destinations are catalogue rows, the Teacher tools pillar or menu rows —
+    # UX2_LEDGER.md). The kind note is the one sentence the teacher page also uses.
+    text = replace_once(text, '<!-- DATA-STAMP:END -->', '<!-- DATA-STAMP:END -->\n<script>window.MBM_KIND_NOTE='+json.dumps(KIND_NOTE, ensure_ascii=False)+';</script>')
     resource_path.write_text(text)
 
     app_path = app_root/'index.html'
     text = app_path.read_text()
+    # CX2 §5 (2026-09-16): Apps main carries its own SW2 A front door (main[data-sw2-apps-hub]:
+    # the "Apps & tools" heading, breadcrumb and lead, no trio or featured-studio sections).
+    # That source keeps the finder, the PDF feature and the search aliases from here and
+    # nothing else; the older source still takes the full rewrite. Any other shape is refused.
+    front_door = text.count('<main id="main" data-sw2-apps-hub>') == 1
+    if front_door and ('<section class="trio"' in text or 'THE CREATOR' in text):
+        raise ValueError('Discovery source anchor changed: Apps front door carries a superseded section')
     text = replace_once(text, 'class="mbm-hub mbm-hub-apps"', 'class="mbm-hub mbm-hub-apps mbm-education-hub"')
-    text = replace_once(text, '<h1>THE CREATOR <span>HUB</span></h1>', '<h1>Apps <span>&amp; tools</span></h1>')
-    text = replace_once(text, 'A Made by Matt collection</p>', 'The Creator Hub · A Made by Matt collection</p>')
-    text = replace_once(text, '<section class="trio"', pdf_feature()+'<section class="trio"')
+    if front_door:
+        if text.count('<h1>Apps &amp; tools</h1>') != 1:
+            raise ValueError('Discovery source anchor changed: Apps front door heading')
+        text = replace_once(text, '<div class="segrow rail"', pdf_feature()+'<div class="segrow rail"')
+    else:
+        text = replace_once(text, '<h1>THE CREATOR <span>HUB</span></h1>', '<h1>Apps <span>&amp; tools</span></h1>')
+        text = replace_once(text, 'A Made by Matt collection</p>', 'The Creator Hub · A Made by Matt collection</p>')
+        text = replace_once(text, '<section class="trio"', pdf_feature()+'<section class="trio"')
     text = replace_once(text, '[it.n,it.d].join(" ").toLowerCase().includes(Q)',
                         'Q.split(/\\s+/).every(word=>[it.n,it.d,...(it.n==="PDF Studio"?'+json.dumps(PDF_KEYWORDS)+':[])].join(" ").toLowerCase().includes(word))')
     text = replace_once(text, 'DATA=d;chips();render();', 'DATA=d;Q=(new URLSearchParams(location.search).get("q")||"").toLowerCase().trim();$("#search").value=Q;chips();render();')
     text = replace_once(text, '</head>', '<link rel="stylesheet" href="/assets/education-navigation.css"></head>')
+    if front_door:
+        # The front door binds the hero heading to --mbm-primary with !important at a higher
+        # specificity than the hub's own high-lumen rule (html[data-theme="highlumen"] .hero *),
+        # so the estate's high-lumen ink (#000 on #fff, check_reading_variants.cjs) was lost on
+        # this one heading. Restore it here, above both; the Apps source keeps its rule.
+        text = replace_once(text, '</head>', '<style>html[data-theme="highlumen"] body.mbm-hub.mbm-hub-apps .hero h1{color:#000!important}</style></head>')
     text = text.replace('Try: poster, quiz, stop-motion…', 'Try PDF generator, poster, quiz…')
     # Keep the useful promotional collections, with the finder before them.
-    start = text.index('<section class="trio"')
-    end = text.index('<div class="segrow rail"', start)
-    promotions = text[start:end]
-    text = text[:start]+text[end:]
-    text = replace_once(text, '<div id="groups"></div>', '<div id="groups"></div>'+promotions)
+    if not front_door:
+        start = text.index('<section class="trio"')
+        end = text.index('<div class="segrow rail"', start)
+        promotions = text[start:end]
+        text = text[:start]+text[end:]
+        text = replace_once(text, '<div id="groups"></div>', '<div id="groups"></div>'+promotions)
     start = text.index('<div class="toolbar"')
     end = text.index('</div>', start)+len('</div>')
     finder = text[start:end]
@@ -177,29 +181,20 @@ for(const row of normSite(Array.isArray(collections)?collections:[])){const key=
                         '$("#pdf-studio-feature").hidden=!!(Q||CAT||AUD);\nconst spaces=DATA.spaces.map')
     app_path.write_text(text)
 
-    tools_path = site/'tools/index.html'
-    text = tools_path.read_text()
-    card = ('<article class="tcard" data-cat="util" data-s="pdf pdf generator pdf studio annotate create merge split extract rotate pages">'
-            '<span class="ci" aria-hidden="true">📄</span><h3>PDF Studio</h3><p>'+PDF_DESCRIPTION+'</p>'
-            '<a class="go" href="'+PDF+'">OPEN PDF STUDIO →</a></article>')
-    text = replace_once(text, '<div class="tgrid" data-sec="util">', '<div class="tgrid" data-sec="util">'+card)
-    for pathway in PATHWAYS:
-        card = ('<article class="tcard" data-cat="browse" data-s="asdan '+pathway.lower()+' learning resources worksheets packs collection">'
-                '<h3>'+pathway+' ASDAN learning resources</h3><p>Open the existing lesson collection and teaching resources.</p>'
-                '<a class="go" href="/Lessons/'+pathway+'_ASDAN/'+pathway+'_ASDAN_Hub.html">OPEN LEARNING COLLECTION →</a></article>')
-        text = replace_once(text, '<div class="tgrid" data-sec="browse">', '<div class="tgrid" data-sec="browse">'+card)
-    text = replace_once(text, '<a href="#drawer">Find a tool</a>', '<a href="#drawer">Find a tool</a><a href="'+PDF+'">PDF Studio</a><a href="/Matt-s-Apps-/">All apps &amp; studios</a>')
-    text = text.replace('href="../asdan/app.html"', 'href="/asdan/"')
-    tools_path.write_text(text)
+    # D4: tools/index.html is written by tools_hub.build() (see below); nothing is injected here.
+    # The page copy above (shell cleaning, the education-navigation stylesheet) is preserved:
+    # the build replaces only the page's drawer.
+    from tools_hub import build as build_tools_hub
+    build_tools_hub(app_root/'apps.json', site_source/'data/tools-shelves.src.json',
+                    site_source/'tools/index.template.html', site, '/Matt-s-Apps-/', preserve_shell=True)
 
-    for path in [site/'index.html', site/'main/index.html', site/'for/teachers/index.html', resource_path, tools_path, app_path]:
-        text = path.read_text()
-        active = {resource_path: '/resources/', tools_path: '/tools/', app_path: '/Matt-s-Apps-/'}.get(path, '')
-        text = replace_once(text, '</header>', '</header>'+learning_nav(active))
-        if path in {site/'index.html', site/'main/index.html'}:
-            text = replace_once(text, '<a href="/tools/">Classroom tools</a>',
-                                '<a href="/tools/">Classroom tools</a><a href="'+escape(ASDAN, quote=True)+'">ASDAN · all years</a>')
-        path.write_text(text)
+    # UX2 B2: the homepage carries no learning-areas bar (its "Three places, one
+    # site" cards and the menu's Learning group are those destinations) and no
+    # "Ready to teach?" strip (its links relocated — see UX2_LEDGER.md).
+    # UX2 B3: the teacher page's Learning destinations are menu rows; /tools/ and /teach/ sit
+    # on its Assess card, so the bar stays on the three catalogue hubs only.
+    # §26: shared_navigation owns the complete public row on all four hubs.
+    # Do not add a second partial/duplicate strip beneath that header.
 
     # Keep teacher search in step with the same existing destinations. Pupil
     # eligibility and its reviewed catalogue are deliberately not broadened.

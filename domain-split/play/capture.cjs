@@ -6,8 +6,20 @@ const base=process.env.PLAY_REVIEW_URL||'http://127.0.0.1:4173';
 const root=path.resolve(process.env.PLAY_OUTPUT||'.play-review/output/games'),out=path.resolve(process.env.PLAY_CAPTURE||'.play-review/capture');
 fs.mkdirSync(out,{recursive:true});
 const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
-const manifest={schema:1,captured_at:new Date().toISOString(),lessons_commit:cp.execFileSync('git',['-C','.sources/Lessons','rev-parse','HEAD'],{encoding:'utf8'}).trim(),source_commit:cp.execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),clips:[]};
+const manifest={schema:1,captured_at:new Date().toISOString(),lessons_commit:JSON.parse(fs.readFileSync(path.join(root,'..','build-report.json'))).source_heads.Lessons,source_commit:cp.execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),clips:[]};
 const requested=JSON.parse(fs.readFileSync(path.join(__dirname,'capture-request.json')));
+const clips=Array.isArray(requested)?requested:requested.clips||[];
+if(!Array.isArray(requested)&&requested.screens?.length){
+ const report=JSON.parse(fs.readFileSync(path.join(root,'..','build-report.json')));
+ if(report.source_heads.Lessons!==requested.lessons_commit)throw Error('Screen capture source differs from request');
+ cp.execFileSync(process.execPath,['tools/capture_play_screens.cjs','--output='+root,'--routes='+requested.screens.join(',')],{stdio:'inherit'});
+ // Re-apply the same overlay so acceptance serves the newly captured poster.
+ cp.execFileSync('python3',['-c',"import sys;from pathlib import Path;sys.path.insert(0,'domain-split');from play.build import refresh,ALIASES;from usage_discovery import inject;p=Path(sys.argv[1]);refresh(p,review=True);[inject(p/'games'/r,choice=True,compact=True) for r in ALIASES]",path.resolve(root,'..')],{stdio:'inherit'});
+ fs.copyFileSync(path.join(__dirname,'screens/manifest.json'),path.join(out,'screens-manifest.json'));
+ fs.copyFileSync(path.join(__dirname,'capture-request.json'),path.join(out,'capture-request.json'));
+ for(const route of requested.screens){const entry=JSON.parse(fs.readFileSync(path.join(__dirname,'screens/manifest.json'))).screens.find(s=>s.route===route);if(!entry)throw Error('Requested screen missing');fs.copyFileSync(path.join(__dirname,'screens',entry.file),path.join(out,entry.file));}
+}
+
 const titles=[['emberwild','Emberwild','/emberwild/'],['apexkick','Apex Kick','/apexkick/'],['voxel','Voxel Frontier','/voxel/'],['offbrand','Off-Brand: After Hours','/offbrand/'],['lumins','Lumins','/Lessons/Games/Lumins.html'],['novasiege','Vector Overdrive: Nova Siege','/novasiege/']];
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function press(page,key,ms=400){await page.keyboard.down(key);await wait(ms);await page.keyboard.up(key);}
@@ -27,8 +39,9 @@ async function start(page,id){
    if(i>3)break;await wait(500);
   }
  }else if(id==='apexkick'){
-  if(!await optional(page,'#bPractice')){await optional(page,'#bModes');await page.locator('#mPractice').click();}
-  await wait(4000);await optional(page,'#v6SkipFlyin');
+  // V10 (AK10-T): Keeper Glove Mode from the hub, through its own buttons. Its camera faces out of the
+  // goal, so no stadium board text is in frame.
+  await page.locator('.mode-card[data-mode="keeper"]').click();await page.locator('#btn-start-match').click();await wait(400);
  }else if(id==='voxel'){
   await page.locator('[data-mode="creative"]').click();const b=await page.locator('#start').boundingBox();page.capturePointer={x:b.x+b.width/2,y:b.y+b.height/2};await page.locator('#start').click();await wait(1800);if(!await page.evaluate(()=>!!document.pointerLockElement))await page.locator('#start').click();await page.waitForFunction(()=>!!document.pointerLockElement);
  }else if(id==='offbrand'){
@@ -53,9 +66,16 @@ async function action(page,id){
   return 'Restore a companion at the hearth, then walk from Wayfinder’s Rest into the village.';
  }
  if(id==='apexkick'){
-  await page.locator('canvas').first().click({position:{x:500,y:200}});
-  for(let i=0;i<3;i++){await press(page,'ArrowRight',230);await page.keyboard.press('q');await page.keyboard.press('Space');await wait(4400);}
-  return 'Aim and take practice free kicks, showing the real ball flight and result.';
+  // Read each run-up and dive with the game's own A/S/D keys the moment the striker shoots (the
+  // GET SET banner clears on the strike). Observations only; no state is written.
+  const shown=()=>page.evaluate(()=>document.getElementById('center-banner').classList.contains('show'));
+  for(const key of ['a','d','s','d','a']){
+   const t0=Date.now();while(await shown()&&Date.now()-t0<6000)await wait(40);
+   await wait(120);await page.keyboard.press(key);
+   const t1=Date.now();while(!await shown()&&Date.now()-t1<6000)await wait(60);
+   await wait(1700);
+  }
+  return 'Keeper Glove Mode: read the striker’s run-up and dive left, right or centre to save the shot.';
  }
  if(id==='voxel'){
   const point=page.capturePointer;await page.mouse.move(point.x,point.y+380,{steps:12});await wait(700);await page.keyboard.press('7');
@@ -88,7 +108,7 @@ async function action(page,id){
  }
 }
 (async()=>{const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']});manifest.browser=browser.version();fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify(manifest,null,2));
-for(const[id,title,route]of titles.filter(t=>requested.includes(t[0]))){const viewport={width:960,height:540};const dir=path.join(out,id);fs.mkdirSync(dir,{recursive:true});const context=await browser.newContext({viewport,recordVideo:{dir,size:viewport},acceptDownloads:true});const page=await context.newPage();page.setDefaultTimeout(10000);const began=Date.now();let clipStart=0;const errors=[];page.on('pageerror',e=>errors.push(e.message));const item={id,title,route,status:'needs-visual-review',viewport,device:'Desktop Chrome in CI; fresh isolated context',captured_at:new Date().toISOString(),source_commit:manifest.source_commit,lessons_commit:manifest.lessons_commit,published_sha256:hash(path.join(root,decodeURIComponent(route.replace(/^\//,'')),route.endsWith('/')?'index.html':''))};
+for(const[id,title,route]of titles.filter(t=>clips.includes(t[0]))){const viewport={width:960,height:540};const dir=path.join(out,id);fs.mkdirSync(dir,{recursive:true});const context=await browser.newContext({viewport,recordVideo:{dir,size:viewport},acceptDownloads:true});const page=await context.newPage();page.setDefaultTimeout(10000);const began=Date.now();let clipStart=0;const errors=[];page.on('pageerror',e=>errors.push(e.message));const item={id,title,route,status:'needs-visual-review',viewport,device:'Desktop Chrome in CI; fresh isolated context',captured_at:new Date().toISOString(),source_commit:manifest.source_commit,lessons_commit:manifest.lessons_commit,published_sha256:hash(path.join(root,decodeURIComponent(route.replace(/^\//,'')),route.endsWith('/')?'index.html':''))};
 try{
  await page.goto(base+'/404.html');if(await page.evaluate(()=>localStorage.length)!==0)throw Error('Capture profile was not empty');
  await page.goto(base+route,{waitUntil:'load'});await wait(2800);await shot(page,id+'-start');await start(page,id);await shot(page,id+'-ready');clipStart=(Date.now()-began)/1000;

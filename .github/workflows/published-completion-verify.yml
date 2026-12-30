@@ -12,7 +12,7 @@ concurrency:
 jobs:
   verify:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -21,8 +21,109 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: MattRoper1977/Lessons
-          # Pinned reviewed catalogue and native teaching pack source (PR #338).
-          ref: ae2d534b095423716aa1adaecc36299ba1210b23
+          # Pinned 2026-09-16 to the Lessons commit the education publication publishes from (PLAY-Q1 batch 2, #557), held equal to it.
+          # Moved 2026-09-25 (RULING RS1-G3b R1): the Lessons pin b54c9006 -> 7aed39b3e2e6c38fc162a4639aba80deaaa44e23, the squash
+          # merge of Lessons #673 -- the commit the four EQUAL pins in domain-split-verify.yml and education-publication.yml hold.
+          # At b54c9006 this job failed on every Site publication since at least 2026-09-22 ("BUILD collection lost or duplicated
+          # teaching versions"): the stale checkout's expected BUILD collection predates later decks. At this commit it passes
+          # against the served bytes, locally and live. HELD EQUAL TO THE FOUR EQUAL PINS from 2026-09-25 (RULING RS1-G3b R1),
+          # so the #655 route's EQUAL window discharges this pin with them at every future window. Derived with git rev-parse
+          # on the Lessons checkout, never typed.
+          # Moved 2026-09-25 (LAND-A2 Science window W2, ruling R6) with the four EQUAL pins, as RULING RS1-G3b R1 holds it: the
+          # Lessons pin 7aed39b3 -> c0b9b51f76d26c03f3de13951e85fa38497a509e, the squash merge of Lessons #677. Derived with git rev-parse on
+          # the Lessons checkout, never typed.
+          # Moved 2026-09-26 (DLG-1 window W2, LAND-A2 R11) with the four EQUAL pins, as RULING RS1-G3b R1 holds it: the
+          # Lessons pin c0b9b51f -> 5c9e02a8309ca81ffd83b609068d525b7bf57fd1, the squash merge of Lessons #679. Derived with git rev-parse on
+          # the Lessons checkout, never typed.
+          # Moved 2026-10-04 (Science Week 8 window W2, ruling ex) with the four EQUAL pins, as RULING RS1-G3b R1 holds it: the
+          # Lessons pin 5c9e02a8 -> 966204729232da46683e4687439f8be618b4bdb6, the squash merge of Lessons #683. Derived with git rev-parse on
+          # the Lessons checkout, never typed.
+          # Moved 2026-10-05 (RE Week 8 window W2, rulings fm-6 and fp-3) with the four EQUAL pins, as RULING RS1-G3b R1 holds it: the
+          # Lessons pin 96620472 -> 32cf241dc6ecf75ef01129815bc9cf8b3e77ba57, the squash merge of Lessons #685. Derived with git rev-parse on
+          # the Lessons checkout, never typed.
+          # Moved 2026-10-08 (Names fix window W2, rulings fv-2 and fm-6) with the four EQUAL pins, as RULING RS1-G3b R1 holds it: the
+          # Lessons pin 32cf241d -> 033a33db52cf03451a44a4d884a4dd7eb9371004, the squash merge of Lessons #688. Derived with git rev-parse on
+          # the Lessons checkout, never typed.
+          # Moved 2026-10-09 (Names fix PR 9 window W2, rulings lv, lw, md and mf) with the four EQUAL pins, as RULING RS1-G3b R1 holds it: the
+          # Lessons pin 033a33db -> 747452c89077a6be2aaa07c3e16041e1fcb27038, the squash merge of Lessons #690. Derived with git rev-parse on
+          # the Lessons checkout, never typed.
+          # Moved 2026-10-10 (jw-1 subject hub window W2, rulings mh-7 and ok-4) with the four EQUAL pins, as RULING RS1-G3b R1 holds it: the
+          # Lessons pin 747452c8 -> ed55c3be55263e3163f0a3e63bb4276e0970d08f, the squash merge of Lessons #693. Derived with git rev-parse on
+          # the Lessons checkout, never typed.
+          # Moved 2026-10-12 (os-4 patch set A25 window W2, ruling qx (qx-5)) with the four EQUAL pins, as RULING RS1-G3b R1 holds it: the
+          # Lessons pin ed55c3be -> 52c99679ea7645c725c0d20ff357007a7ee3a30f, the squash merge of Lessons #694. Derived with git rev-parse on
+          # the Lessons checkout, never typed.
+          # Moved 2026-10-13 (io-3 Autumn 2 Week 1 window W2, ruling rf-3) with the two EQUAL pins, as RULING RS1-G3b R1 holds it: the
+          # Lessons pin 52c99679 -> 127ad77578aee1391e9df593737a2c6b6ba781b7, the squash merge of Lessons #697. Derived with git rev-parse on
+          # the Lessons checkout, never typed.
+          # Moved 2026-10-15 (Humanities Spring 1 window W1, ruling sb) with the two EQUAL pins, as RULING RS1-G3b R1 holds it: the
+          # Lessons pin 127ad775 -> 9ed44bdf1615f42967e7fd268a1b9dc00c61e8fa, the squash merge of Lessons #699. Derived with git rev-parse on
+          # the Lessons checkout, never typed.
+          # Moved 2026-10-27 (M1 folder rename, rulings wd-8 and we-4, landed together with its admission): the Lessons pin 9ed44bdf -> 12ad298a25ce82118a945170dad076c029425f1d, the squash
+          # merge of Lessons #719 (the moves commit 9cbc5f83 plus the paths, data, gates and pins that follow it); the two admission rows it changes
+          # (Science/index.html, resources.json) are re-folded in this same commit under AB-4. Order of record we-4: Lessons, then this Site PR, then the Apps
+          # gate-copy companion (Apps #223), which moves no published path. Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved again 2026-10-27 (ruling wf-3, L31) WITH its Apps companion below: the Lessons pin 12ad298a -> 9b2d03bb685bdf750d649add949e6d02097dca38, the squash
+          # merge of Lessons #721 (wf-2: the catalogue checker rejects an underivable companion-pack catalogue instead of crashing; no published
+          # path moves). Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved 2026-11-17 (lesson swap carrier move, ruling thread 17 November) WITH the two other EQUAL pins (education-publication.yml,
+          # published-completion-verify.yml, domain-split-verify.yml), per L31: the Lessons pin 357d841f -> c308e2daa50bd70d762be0285d41feec4d0b80d2, the merge of
+          # Lessons #888 on Lessons main. Every published path that moved between the two commits is already admitted by a row holding both
+          # digests (the lesson swap admissions of 16 and 17 November, the last being Site #675), so this move changes no admission row.
+          # Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved again 2026-11-17 (second lesson swap carrier move, ruling thread 17 November) WITH the two other EQUAL pins (education-publication.yml,
+          # published-completion-verify.yml, domain-split-verify.yml), per L31: the Lessons pin c308e2da -> baca32ab146ec6650cff65b77b061b79d16da272, the merge of
+          # Lessons #893 on Lessons main. Every published path that moved between the two commits is already admitted by a row holding both
+          # digests or by an ARRIVING row (Site #677 and #678, then the lesson swap admissions Site #679, #680 and #681), so this move changes
+          # no admission row. Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved again 2026-11-18 (third lesson swap carrier move, ruling thread 18 November) WITH the two other EQUAL pins (education-publication.yml,
+          # published-completion-verify.yml, domain-split-verify.yml), per L31: the Lessons pin baca32ab -> bba7ad7d86035af5066defc4490d80b57940d172, the merge of
+          # Lessons #897 on Lessons main. Every published path that moved between the two commits is already admitted by a row holding both
+          # digests or by an ARRIVING row (Site #683, then the lesson swap admissions Site #684, #685 and #686), so this move changes
+          # no admission row. Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved again 2026-11-18 (fourth lesson swap carrier move, ruling thread 18 November) WITH the two other EQUAL pins (education-publication.yml,
+          # published-completion-verify.yml, domain-split-verify.yml), per L31: the Lessons pin bba7ad7d -> 05cc35929b2a730277b658a1c1fe138b3458517c, the merge of
+          # Lessons #899 on Lessons main. Every published path that moved between the two commits is already admitted by a row holding both
+          # digests or by an ARRIVING row (the lesson swap admissions Site #689 and #690), so this move changes
+          # no admission row. Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved again 2026-11-18 (fifth lesson swap carrier move, ruling thread 18 November) WITH the two other EQUAL pins (education-publication.yml,
+          # published-completion-verify.yml, domain-split-verify.yml), per L31: the Lessons pin 05cc3592 -> 09fcdbe027adb2a3462d5a40a396f89a35edaedf, the merge of
+          # Lessons #901 on Lessons main. Every published path that moved between the two commits is already admitted by a row holding both
+          # digests or by an ARRIVING row (the lesson swap admissions Site #692 and #693), so this move changes
+          # no admission row. Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved again 2026-11-24 (sixth lesson swap carrier move, ruling thread 24 November) WITH the two other EQUAL pins (education-publication.yml,
+          # published-completion-verify.yml, domain-split-verify.yml) and WITH the Apps pin below, per L31: the Lessons pin 09fcdbe0 -> 1611f8f40521ad59b7638b49abf5c1744a77ac6d, the merge of
+          # Lessons #955 on Lessons main. Every published path that moved between the two commits is already admitted: Lessons main builds
+          # with pending 0 against this record (served-digest census on this branch), so this move changes no admission row.
+          # It retires the stale carrier whose catalogue evidence failed check_catalogue_static.py. Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved again 2026-11-24 (Apps BASE v4 Site-tree step, ruling thread) WITH the two other EQUAL pins (education-publication.yml,
+          # published-completion-verify.yml, domain-split-verify.yml) and WITH the Apps pin below, per L31: the Lessons pin 1611f8f4 -> e6fdd516d940db060bfadd7ce611fa3f3b201e8e, the merge of
+          # Lessons #958 on Lessons main (a publisher pin move only; no published Lessons path moved), so this move changes no admission row.
+          # Derived with git rev-parse on the Lessons checkout, never typed.
+          # Lessons 18b9e996 keeps the verified Apps b7f1a86d pair and upgrades
+          # My Tools to v4.0 (250-entry hot sync journal with IndexedDB vault
+          # and v4.0 desk receipt bar). All three Lessons pins advance together.
+          # Lessons #1154 at 1066cd1e includes the five reviewed Community Projects titles,
+          # My Tools, and corrected exports. The three Lessons references stay together.
+          # Lesson source records (r1262, ruling 21 Dec 2026), Lessons #1173 at ae179cd8. The three Lessons references stay together.
+          # The Humanities cover pack retirement (21 Dec 2026, option C), Lessons #1165 at 769c42a5. The three Lessons references stay together.
+          # The Thursday Challenge folder link (26 December 2026), Lessons #1198. All three Lessons references move together.
+          # The shorter game first screens (26 December 2026), Lessons #1199. All three Lessons references move together.
+          # Pinned 26 December 2026 for the tools accessibility fixes: this Lessons commit expects the Apps commit pinned below. All three Lessons references move together.
+          # Pinned 26 December 2026 for the pupil voice folder rename: the head of Lessons #1201. All three Lessons references move together.
+          # Pinned 27 December 2026 at Lessons #1201 with its publisher moved to Site f08ee8cd; it expects the Apps commit pinned below. All three Lessons references move together.
+          # The phone label batch (26 December 2026), Lessons #1203, on top of the folder rename. All three Lessons references move together.
+          # Pinned 27 December 2026 for the Life Skills pupil voice folder rename: the head of its Lessons request. All three Lessons references move together.
+          # Pinned 27 December 2026 for the GROW and LAUNCH Life Skills folder rename: the head of its Lessons request. All three Lessons references move together.
+          # Pinned 27 December 2026 for the GROW and LAUNCH Life Skills folder names: the head of its Lessons request. All three Lessons references move together.
+          # Pinned 27 December 2026 for the older Life Skills folder: the head of its Lessons request. All three Lessons references move together.
+          # Pinned 27 December 2026 for the older Life Skills folder and the working Local Choice hub: the head of its Lessons request. All three Lessons references move together.
+          # Pinned 27 December 2026 for the older Life Skills folder, one folder name shortened: the head of its Lessons request. All three Lessons references move together.
+          # Pinned 27 December 2026 for saved lessons that follow a moved page: the head of its Lessons request. All three Lessons references move together.
+          # Pinned 27 December 2026 for the BUILD Life Skills folder rename: the head of its Lessons request. All three Lessons references move together.
+          # Pinned 27 December 2026 for the renamed Art pages: the head of its Lessons request. All three Lessons references move together.
+          # Pin Lessons #1214 for catch-up and Spring 2 packs.
+          ref: 3a87475241824acc5be30b746811071d54086de3
           path: .sources/Lessons
           persist-credentials: false
       - uses: actions/setup-node@v4

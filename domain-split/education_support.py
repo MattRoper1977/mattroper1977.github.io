@@ -14,15 +14,14 @@ import shutil
 HERE = Path(__file__).resolve().parent
 KOFI = 'https://ko-fi.com/madebymattuk'
 SITE_ADULT = {
-    '/', '/main/', '/for/governors-trustees/', '/tools/', '/teach/',
+    '/', '/main/', '/for/governors-trustees/', '/tools/', '/teach/', '/commission/',
     '/education-hub/', '/account/', '/members/', '/mailing-list/', '/privacy/',
     '/stats/', '/owner/stats/', '/thanks/', '/artsaward/',
     '/asdan/', '/asdan/app.html', '/asdan/moderation-lab/', '/uas/',
     '/uas/app.html', '/evidence-binder/moderator-pro/',
 }
 LESSON_ADULT = {
-    '/Lessons/Humanities_Teesside/David_Cover_Autumn1_W3-W7/',
-    '/Lessons/Science_Teesside/Teaching_Packs/',
+    '/Lessons/Science/Teaching_Packs/',
 }
 # HC3 §8. The Lessons index and the Science / Humanities hubs are where a pupil
 # lands; they carry no support footer. More generally NO route a pupil can reach
@@ -72,7 +71,8 @@ def pupil_protected(route, document):
     body = document.body
     return (route in PROTECTED or '/pupil_tools/' in route or
             body.get('data-page') == 'pupils' or body.get('data-mbm-audience-face') == 'pupils' or
-            body.get('data-mbm-adult-features') == 'off' or 'data-game-moved' in body)
+            body.get('data-mbm-adult-features') == 'off' or 'data-game-moved' in body or 'data-lesson-moved' in body or
+            'data-page-moved' in body)
 
 
 class Links(HTMLParser):

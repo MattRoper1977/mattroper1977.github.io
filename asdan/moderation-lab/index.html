@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ASDAN Moderation Lab · Made by Matt</title>
-<meta name="description" content="A free, offline-first moderation workbench for ASDAN centres: risk-based IV sampling, portfolio readiness checks, evidence redaction and print-ready moderation packs. Nothing is uploaded — everything stays in your browser.">
+<title>Moderation lab · Made by Matt</title>
+<meta name="description" content="A free, offline-first moderation workbench for course centres: risk-based IV sampling, portfolio readiness checks, evidence redaction and print-ready moderation packs. Nothing is uploaded — everything stays in your browser.">
 <meta name="theme-color" content="#0d514b">
 <link rel="canonical" href="https://madebymatt.uk/asdan/moderation-lab/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ASDAN Moderation Lab · Made by Matt">
+<meta property="og:title" content="Moderation lab · Made by Matt">
 <meta property="og:description" content="Risk-based IV sampling, readiness checks, evidence redaction and print-ready moderation packs. Free, offline-first, nothing uploaded.">
 <meta property="og:url" content="https://madebymatt.uk/asdan/moderation-lab/">
 <style>
@@ -152,7 +152,7 @@ main{max-width:1480px;margin:0 auto;padding:20px 16px 90px}.view{display:none}.v
 <a class="skip-link" href="#app-main">Skip to main content</a>
 <header class="app-header">
   <div class="header-top">
-    <div class="brand">ASDAN Moderation Lab<small>2026-08-14c · Made by Matt</small></div>
+    <div class="brand">Moderation lab<small>2026-08-14c · Made by Matt</small></div>
     <span class="test-flag">SEPARATE FROM THE DAILY REGISTER</span>
     <div class="header-actions">
       <button class="icon-btn labelled" id="global-storage" title="Storage status">💾 <span id="global-storage-text">Checking…</span></button>
@@ -312,7 +312,7 @@ main{max-width:1480px;margin:0 auto;padding:20px 16px 90px}.view{display:none}.v
       <div class="panel-head"><h2>Last three rolling snapshots</h2><button class="btn secondary small" id="refresh-snapshots">Refresh</button></div><div id="snapshot-list"></div>
     </div>
     <div class="panel">
-      <h2>Demonstration data</h2><p class="subtle">The Lab opens with fictional records so every workflow can be explored safely. Anything printed while demonstration data is loaded is stamped <b>DEMONSTRATION DATA</b> so it can never be mistaken for real centre paperwork. Clear it before you enter real candidates.</p><div class="row"><button class="btn secondary" id="reset-demo">Reset fictional demo</button><button class="btn danger" id="wipe-test">Delete everything in the Lab</button></div>
+      <h2>Demonstration data</h2><p class="subtle">The Lab opens with fictional records so every workflow can be explored safely. Anything printed while demonstration data is loaded is stamped <b>DEMONSTRATION DATA</b> so it can never be mistaken for real centre paperwork. Clear it before you enter real candidates.</p><div class="row"><button class="btn secondary" id="reset-demo">Reset fictional demo</button><button class="btn danger" id="wipe-test">Delete everything in the Lab</button><button type="button" class="btn danger" id="wipe-device-btn">Delete all data on this device</button></div><div class="row" id="wipe-device-confirm" style="display:none;margin-top:8px;align-items:center"><span class="subtle" style="color:var(--danger);font-weight:700">Permanently delete all local databases, snapshots and caches on this device?</span><button type="button" class="btn danger" id="wipe-device-yes">Confirm delete all data</button><button type="button" class="btn secondary" id="wipe-device-no">Cancel</button></div>
     </div>
   </div>
 </section>
@@ -472,6 +472,7 @@ let blurStartX = 0, blurStartY = 0;
 
 /* ------------------------- IndexedDB ------------------------- */
 function openDB(){
+  if(window.name==="mbm_wiped_modlab")window.name="";
   return new Promise((resolve,reject)=>{
     const request=indexedDB.open(DB_NAME,DB_VERSION);
     request.onupgradeneeded=event=>{
@@ -506,30 +507,34 @@ function txDone(tx){
   });
 }
 async function kvGet(key){
+  if(!db)return undefined;
   const tx=db.transaction(STORE_KV,"readonly");
   return idbRequest(tx.objectStore(STORE_KV).get(key)).then(x=>x?x.value:undefined);
 }
 async function kvPutMany(rows){
+  if(!db)await openDB();
   const tx=db.transaction(STORE_KV,"readwrite"),store=tx.objectStore(STORE_KV);
   for(const row of rows)store.put(row);
   await txDone(tx);
 }
 async function assetPut(asset){
+  if(!db)await openDB();
   const tx=db.transaction(STORE_ASSETS,"readwrite");
   tx.objectStore(STORE_ASSETS).put(asset);
   await txDone(tx);
 }
 async function assetGet(id){
-  if(!id)return null;
+  if(!id||!db)return null;
   const tx=db.transaction(STORE_ASSETS,"readonly");
   return idbRequest(tx.objectStore(STORE_ASSETS).get(id));
 }
 async function assetAll(){
+  if(!db)return [];
   const tx=db.transaction(STORE_ASSETS,"readonly");
   return idbRequest(tx.objectStore(STORE_ASSETS).getAll());
 }
 async function assetGetByHash(hash){
-  if(!hash)return null;
+  if(!hash||!db)return null;
   const tx=db.transaction(STORE_ASSETS,"readonly"),store=tx.objectStore(STORE_ASSETS);
   if(store.indexNames.contains("sha256"))return idbRequest(store.index("sha256").get(hash));
   const rows=await idbRequest(store.getAll());return rows.find(x=>x.sha256===hash)||null;
@@ -539,6 +544,7 @@ async function assetDelete(id){
     URL.revokeObjectURL(assetURLCache.get(id));
     assetURLCache.delete(id);
   }
+  if(!db)return;
   const tx=db.transaction(STORE_ASSETS,"readwrite");
   tx.objectStore(STORE_ASSETS).delete(id);
   await txDone(tx);
@@ -546,16 +552,19 @@ async function assetDelete(id){
 async function assetClear(){
   assetURLCache.forEach(url=>URL.revokeObjectURL(url));
   assetURLCache.clear();
+  if(!db)return;
   const tx=db.transaction(STORE_ASSETS,"readwrite");
   tx.objectStore(STORE_ASSETS).clear();
   await txDone(tx);
 }
 async function snapshotAll(){
+  if(!db)return [];
   const tx=db.transaction(STORE_SNAPSHOTS,"readonly");
   const rows=await idbRequest(tx.objectStore(STORE_SNAPSHOTS).getAll());
   return rows.sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
 }
 async function snapshotAdd(label){
+  if(!db)await openDB();
   const record={id:uid("snap"),createdAt:new Date().toISOString(),label,state:deepClone(S)};
   const tx=db.transaction(STORE_SNAPSHOTS,"readwrite");
   tx.objectStore(STORE_SNAPSHOTS).put(record);
@@ -591,10 +600,10 @@ function seedDemoState(){
   /* Forename + surname-initial is the format schools use to anonymise REAL pupils, so it
      is indistinguishable from live data on a public URL. These are unmistakably fictional. */
   state.pupils=[
-    {id:"p-riley-r",forename:"Riley",surname:"Demo",candidateNo:"DEMO-4012",uln:"",group:"DEMO COHORT",archived:false},
-    {id:"p-zach-r",forename:"Zach",surname:"Demo",candidateNo:"DEMO-4013",uln:"",group:"DEMO COHORT",archived:false},
-    {id:"p-leo-m",forename:"Leo",surname:"Demo",candidateNo:"DEMO-4014",uln:"",group:"DEMO COHORT",archived:false},
-    {id:"p-ava-t",forename:"Ava",surname:"Demo",candidateNo:"DEMO-4015",uln:"",group:"DEMO COHORT",archived:false}
+    {id:"p-pupil-a-d",forename:"Pupil A",surname:"Demo",candidateNo:"DEMO-4012",uln:"",group:"DEMO COHORT",archived:false},
+    {id:"p-pupil-b-d",forename:"Pupil B",surname:"Demo",candidateNo:"DEMO-4013",uln:"",group:"DEMO COHORT",archived:false},
+    {id:"p-pupil-c-d",forename:"Pupil C",surname:"Demo",candidateNo:"DEMO-4014",uln:"",group:"DEMO COHORT",archived:false},
+    {id:"p-pupil-d-d",forename:"Pupil D",surname:"Demo",candidateNo:"DEMO-4015",uln:"",group:"DEMO COHORT",archived:false}
   ];
   const short={
     id:"prog-independent-living",kind:"short",code:"IL",title:"Independent Living",pathway:"GROW",targetCredits:2,
@@ -633,22 +642,22 @@ function seedDemoState(){
       state.enrolments.push({id:`${program.id}:${pupilId}`,programId:program.id,pupilId,criteria:{},challenges:{},closingDocs:defaultClosingDocs(),overflowPolicy:"",createdAt:new Date().toISOString()});
     }
   }
-  const rileyShort=state.enrolments.find(e=>e.programId===short.id&&e.pupilId==="p-riley-r");
-  rileyShort.challenges["il-m1-c1"]={w:true,p:true,r:true,date:todayISO(),assessorInitials:"MR",evidenceRefs:["IL-M1-C1-W1"]};
-  rileyShort.challenges["il-m1-c2"]={w:true,p:true,r:false,date:todayISO(),assessorInitials:"MR",evidenceRefs:[]};
-  rileyShort.closingDocs.summaryOfAchievement=true;
-  const zachShort=state.enrolments.find(e=>e.programId===short.id&&e.pupilId==="p-zach-r");
-  zachShort.challenges["il-m1-c1"]={w:true,p:true,r:true,date:todayISO(),assessorInitials:"MR",evidenceRefs:["IL-M1-C1-W1"]};
-  const rileyPeq=state.enrolments.find(e=>e.programId===peq.id&&e.pupilId==="p-riley-r");
-  rileyPeq.criteria["com-1-1"]={dateAchieved:todayISO(),assessorInitials:"MR",evidenceRefs:["COMSK1-AC1-1-E1","COMSK1-AC1-1-WS1"],method:"Product / Witness",glhContributedMinutes:180};
-  rileyPeq.criteria["com-2-1"]={dateAchieved:todayISO(),assessorInitials:"MR",evidenceRefs:["COMSK1-AC2-1-WS1"],method:"Witness",glhContributedMinutes:120};
+  const pupilAShort=state.enrolments.find(e=>e.programId===short.id&&e.pupilId==="p-pupil-a-d");
+  pupilAShort.challenges["il-m1-c1"]={w:true,p:true,r:true,date:todayISO(),assessorInitials:"MR",evidenceRefs:["IL-M1-C1-W1"]};
+  pupilAShort.challenges["il-m1-c2"]={w:true,p:true,r:false,date:todayISO(),assessorInitials:"MR",evidenceRefs:[]};
+  pupilAShort.closingDocs.summaryOfAchievement=true;
+  const pupilBShort=state.enrolments.find(e=>e.programId===short.id&&e.pupilId==="p-pupil-b-d");
+  pupilBShort.challenges["il-m1-c1"]={w:true,p:true,r:true,date:todayISO(),assessorInitials:"MR",evidenceRefs:["IL-M1-C1-W1"]};
+  const pupilAPeq=state.enrolments.find(e=>e.programId===peq.id&&e.pupilId==="p-pupil-a-d");
+  pupilAPeq.criteria["com-1-1"]={dateAchieved:todayISO(),assessorInitials:"MR",evidenceRefs:["COMSK1-AC1-1-E1","COMSK1-AC1-1-WS1"],method:"Product / Witness",glhContributedMinutes:180};
+  pupilAPeq.criteria["com-2-1"]={dateAchieved:todayISO(),assessorInitials:"MR",evidenceRefs:["COMSK1-AC2-1-WS1"],method:"Witness",glhContributedMinutes:120};
   state.evidenceLinks=[
-    {id:"evlink-demo-riley",assetId:"asset-demo-worksheet",ref:"COMSK1-AC1-1-E1",pupilId:"p-riley-r",programId:peq.id,targetType:"criterion",targetId:"com-1-1",evidenceType:"E",caption:"Workplace communication scenario worksheet with callout pins",date:todayISO(),assessorInitials:"MR",createdAt:new Date().toISOString(),multiCaptureId:"capture-demo"},
-    {id:"evlink-demo-zach",assetId:"asset-demo-worksheet",ref:"COMSK1-AC1-1-E1",pupilId:"p-zach-r",programId:peq.id,targetType:"criterion",targetId:"com-1-1",evidenceType:"E",caption:"Workplace communication scenario worksheet with callout pins",date:todayISO(),assessorInitials:"MR",createdAt:new Date().toISOString(),multiCaptureId:"capture-demo"}
+    {id:"evlink-demo-pupil-a",assetId:"asset-demo-worksheet",ref:"COMSK1-AC1-1-E1",pupilId:"p-pupil-a-d",programId:peq.id,targetType:"criterion",targetId:"com-1-1",evidenceType:"E",caption:"Workplace communication scenario worksheet with callout pins",date:todayISO(),assessorInitials:"MR",createdAt:new Date().toISOString(),multiCaptureId:"capture-demo"},
+    {id:"evlink-demo-pupil-b",assetId:"asset-demo-worksheet",ref:"COMSK1-AC1-1-E1",pupilId:"p-pupil-b-d",programId:peq.id,targetType:"criterion",targetId:"com-1-1",evidenceType:"E",caption:"Workplace communication scenario worksheet with callout pins",date:todayISO(),assessorInitials:"MR",createdAt:new Date().toISOString(),multiCaptureId:"capture-demo"}
   ];
   state.witnessStatements=[
-    {id:"ws-demo-riley-1",ref:"COMSK1-AC1-1-WS1",pupilId:"p-riley-r",programId:peq.id,targetType:"criterion",targetId:"com-1-1",text:"Riley independently distinguished between a formal email and a verbal handover, and explained why a written record was useful.",tags:["Demonstrated independently","Explained reasoning clearly"],assessor:"Matt Roper",signature:"M. Roper",date:todayISO(),createdAt:new Date().toISOString()},
-    {id:"ws-demo-riley-2",ref:"COMSK1-AC2-1-WS1",pupilId:"p-riley-r",programId:peq.id,targetType:"criterion",targetId:"com-2-1",text:"During a simulated customer handover, Riley listened carefully, confirmed the task and completed the stock check with one verbal prompt.",tags:["Required verbal prompt","Health & safety followed"],assessor:"Matt Roper",signature:"M. Roper",date:todayISO(),createdAt:new Date().toISOString()}
+    {id:"ws-demo-pupil-a-1",ref:"COMSK1-AC1-1-WS1",pupilId:"p-pupil-a-d",programId:peq.id,targetType:"criterion",targetId:"com-1-1",text:"Pupil A independently distinguished between a formal email and a verbal handover, and explained why a written record was useful.",tags:["Demonstrated independently","Explained reasoning clearly"],assessor:"Class teacher",signature:"Class teacher",date:todayISO(),createdAt:new Date().toISOString()},
+    {id:"ws-demo-pupil-a-2",ref:"COMSK1-AC2-1-WS1",pupilId:"p-pupil-a-d",programId:peq.id,targetType:"criterion",targetId:"com-2-1",text:"During a simulated customer handover, Pupil A listened carefully, confirmed the task and completed the stock check with one verbal prompt.",tags:["Required verbal prompt","Health & safety followed"],assessor:"Class teacher",signature:"Class teacher",date:todayISO(),createdAt:new Date().toISOString()}
   ];
   const day=new Date().getDay()||1;
   state.slots=[
@@ -656,11 +665,11 @@ function seedDemoState(){
     {id:"slot-com",name:"Communication Skills",programId:peq.id,minutes:50,days:[1,2,3,4,5,day]}
   ];
   state.hours=[
-    {id:"demo-hour-1",pupilId:"p-riley-r",programId:peq.id,targetId:"com-1-1",date:todayISO(),minutes:60,kind:"adhoc",attendance:"catchup",note:"Completed communication scenario review",tutorInitials:"MR"},
-    {id:"demo-hour-2",pupilId:"p-zach-r",programId:peq.id,targetId:"",date:todayISO(),minutes:50,kind:"register",attendance:"P",note:"Communication skills lesson",tutorInitials:"MR"}
+    {id:"demo-hour-1",pupilId:"p-pupil-a-d",programId:peq.id,targetId:"com-1-1",date:todayISO(),minutes:60,kind:"adhoc",attendance:"catchup",note:"Completed communication scenario review",tutorInitials:"MR"},
+    {id:"demo-hour-2",pupilId:"p-pupil-b-d",programId:peq.id,targetId:"",date:todayISO(),minutes:50,kind:"register",attendance:"P",note:"Communication skills lesson",tutorInitials:"MR"}
   ];
   state.ivSamples=[
-    {id:"iv-demo-riley",programId:peq.id,pupilId:"p-riley-r",sampled:true,method:"stratified",riskScore:24,riskTier:"medium",reason:"Demonstration moderation sample",checklist:{authenticity:true,sufficiency:false,currency:true,validity:true},status:"actions",actions:"Add a second source of evidence for criterion 1.2 before final claim.",ivName:"H. Jenkins",signature:"H. Jenkins",date:todayISO(),createdAt:new Date().toISOString()}
+    {id:"iv-demo-pupil-a",programId:peq.id,pupilId:"p-pupil-a-d",sampled:true,method:"stratified",riskScore:24,riskTier:"medium",reason:"Demonstration moderation sample",checklist:{authenticity:true,sufficiency:false,currency:true,validity:true},status:"actions",actions:"Add a second source of evidence for criterion 1.2 before final claim.",ivName:"the IV",signature:"the IV",date:todayISO(),createdAt:new Date().toISOString()}
   ];
   return state;
 }
@@ -1867,11 +1876,33 @@ function bindEvents(){
   $("#refresh-snapshots").addEventListener("click",renderSnapshots);
   $("#reset-demo").addEventListener("click",async()=>{if(!confirm("Reset the Lab to fictional demonstration data? Anything you have entered here will be replaced."))return;await assetClear();await snapshotClear();S=seedDemoState();undoStack=[];await ensureDemoAsset();await persistState("Fictional demo reset",true);selectedProgrammeId=S.programmes[0]?.id||"";await renderCurrentView();updateGlobalUI();await updateStorageStats();showToast("Fictional demo restored");});
   $("#wipe-test").addEventListener("click",async()=>{if(!confirm("Delete every record and image from the Lab? The daily ASDAN Register is not affected."))return;if(!confirm("This test data will be removed. Continue?"))return;await assetClear();await snapshotClear();S=blankState();undoStack=[];await persistState("Isolated test database cleared",true);selectedProgrammeId="";UI={trackProgramme:"",trackPupil:"",matrixProgramme:"",readyProgramme:"",ivProgramme:"",evidencePupil:"",evidenceProgramme:"",printProgramme:"",printPupil:""};await renderCurrentView();updateGlobalUI();await updateStorageStats();showToast("All isolated test data deleted");});
+  $("#wipe-device-btn")?.addEventListener("click",()=>{const bar=$("#wipe-device-confirm");if(bar){bar.style.display="flex";$("#wipe-device-yes")?.focus();}});
+  $("#wipe-device-no")?.addEventListener("click",()=>{const bar=$("#wipe-device-confirm");if(bar)bar.style.display="none";$("#wipe-device-btn")?.focus();});
+  $("#wipe-device-yes")?.addEventListener("click",async()=>{
+    assetURLCache.forEach(u=>URL.revokeObjectURL(u));assetURLCache.clear();
+    S=blankState();undoStack=[];
+    try{localStorage.clear();}catch(e){}
+    try{sessionStorage.removeItem("mbm_splash_asdanlab");sessionStorage.clear();}catch(e){}
+    try{if(window.caches&&typeof caches.keys==="function"){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}}catch(e){}
+    if(db){try{db.close();}catch(e){}db=null;}
+    const dbs=new Set([DB_NAME,"asdan_moderation_lab_v1"]);
+    try{if(indexedDB.databases){for(const d of await indexedDB.databases())if(d&&d.name)dbs.add(d.name);}}catch(e){}
+    for(const n of dbs){await new Promise(r=>{try{const rq=indexedDB.deleteDatabase(n);rq.onsuccess=rq.onerror=rq.onblocked=()=>r();}catch(e){r();}});}
+    window.name="mbm_wiped_modlab";
+    location.reload();
+  });
 }
 
 /* ------------------------- Bootstrap ------------------------- */
 async function init(){
   try{
+    if(window.name==="mbm_wiped_modlab"){
+      S=blankState();bindEvents();bindStudioEvents();
+      $("#track-date").value=todayISO();selectedProgrammeId="";
+      await showView("today");updateGlobalUI();await updateStorageStats();
+      window.ASDAN_TEST={get state(){return S;},evidencePlateItems,evidenceBuckets,evidencePageMap,buildEvidencePages,buildIndexPage,auditCandidate,trackHoursPanel,openMatrixInspector,generateVerificationStamp,riskProfile,stratifiedRiskSample,renderStudioCanvas,saveEvidenceCapture,exportFullBackup,DB_NAME,SCHEMA_VERSION};
+      return;
+    }
     await openDB();
     const stored=await kvGet(STATE_KEY),expected=await kvGet("state_checksum");
     let recoveryMessage="";
@@ -1903,15 +1934,15 @@ init();
       <path d="M76 20l2.6 5.6L84 28l-5.4 2.4L76 36l-2.6-5.6L68 28l5.4-2.4z" fill="#F2A24A"/>
     </svg>
     <p class="mbm-word">Made by Matt</p>
-    <p class="mbm-sub">ASDAN Moderation Lab</p>
-    <p class="mbm-tag">Built in a Teesside classroom. Free, offline-first, and nothing you type ever leaves this device.</p>
+    <p class="mbm-sub">Moderation lab</p>
+    <p class="mbm-tag">Built in a real classroom. Free, offline-first, and nothing you type ever leaves this device.</p>
     <button class="mbm-skip" id="mbm-splash-skip" type="button">Open the Lab</button>
   </div>
 </div>
 
 <footer class="mbm-footer">
   <p><strong>Made by Matt</strong> · <a href="https://madebymatt.uk/">madebymatt.uk</a> · <a href="../app.html">the daily ASDAN Register</a></p>
-  <p>Single-file · offline-first · nothing uploaded · hand-built in Teesside.</p>
+  <p>Single-file · offline-first · nothing uploaded · hand-built.</p>
   <p>This Lab supports your centre's own moderation arrangements. It is not an ASDAN product and does not encode ASDAN's published requirements.</p>
 </footer>
 
@@ -1921,6 +1952,7 @@ init();
   try{
     var KEY="mbm_splash_asdanlab", el=document.getElementById("mbm-splash");
     if(!el)return;
+    if(window.name==="mbm_wiped_modlab"){el.remove();return;}
     var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var seen=false; try{seen=sessionStorage.getItem(KEY)==="1";}catch(e){}
     if(seen){el.remove();return;}

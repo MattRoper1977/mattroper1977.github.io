@@ -164,12 +164,12 @@
   },
   {
    "route": "/apexkick/",
-   "verifier": "tools/verify_v4_games_deployment.mjs",
+   "verifier": "tools/verify_apexkick_v10.mjs",
    "gates": [
-    "single self-contained AAA V4 payload with zero script src dependencies",
-    "generated inline way out is keyboard- and touch-reachable"
+    "single self-contained V10 payload: zero network requests beyond the page and its vendored three.js r128",
+    "generated inline way out resolves to /games/"
    ],
-   "note": "World Stage AAA V4 is delivered as a standalone one-file game; its way out remains inline rather than introducing /hud.js."
+   "note": "Apex Kick: World Stage V10 (AK10, 2026-10-21) is a standalone one-file game with one vendored script; its way out remains inline rather than introducing /hud.js."
   },
   {
    "route": "/auroralinks/",
@@ -181,16 +181,16 @@
    "note": "Northern Lights Tour AAA V4 embeds both runtime and renderer. The inline exit adds no request, and the focused verifier also exercises the legacy round-save upgrade."
   },
   {
-   "route": "/houseolympiad/",
+   "route": "/housegames/",
    "verifier": "tools/verify_v4_games_deployment.mjs",
    "gates": [
     "single self-contained Sports V4 dashboard with canonical route links",
     "generated inline way out is keyboard- and touch-reachable"
    ],
-   "note": "House Olympiad is a self-contained local dashboard. Its canonical discipline links and inline exit need no runtime shell dependency."
+   "note": "House Games is a self-contained local dashboard. Its canonical discipline links and inline exit need no runtime shell dependency."
   },
   {
-   "route": "/olympics/",
+   "route": "/worldstage/",
    "verifier": "tools/verify_v4_games_deployment.mjs",
    "gates": [
     "single self-contained World Stage V4 payload with zero script src dependencies",
@@ -262,7 +262,98 @@
     "SG7 real-input playability: launch, one air target destroyed, mission ends with a rank, profile persists"
    ],
    "note": "Declared at launch. Skybreak Vector is a single-file WebGL 2 flight-combat game with an optional phone HOTAS over local WebRTC (iceServers:[], no relay). The generated inline exit supplies the estate way out without retracting that boundary; the named verifier checks the declaration and the rendered control."
-   }
+  },
+  {
+   "route": "/hillhound/",
+   "verifier": "tools/verify_hillhound.mjs",
+   "gates": [
+    "HHG1 single file: no script src, no stylesheet link, no remote URL in the source, and zero non-same-origin requests while a round is played",
+    "HHG2 storage goes only through the SafeStore helper and the mbm_hillhound_ keys, and every key written while played carries the prefix, observed at runtime",
+    "HHG3 generated inline exit: region byte-identical to the generator, rendered at 44 px or more, on top and reachable by keyboard; the top HUD clears the exit at every measured width",
+    "HHG4 every visible title-screen and in-play button is 44 px or more at 390, 768 and 1366 wide",
+    "HHG5 reduced motion turns Calm Mode on by default, proven against a no-preference control",
+    "HHG6 the game boots without a page error, renders the 3D meadow, and keeps working with storage blocked"
+   ],
+   "note": "Declared at launch. Hill Hound is a single-file WebGL sheepdog herding game: one inline script, zero external references, so a <script src=\"/hud.js\"> tag would retract the promise the file makes and the generated inline exit region carries the way out instead. Its save keys carry the mbm_hillhound_ prefix from first publication."
+  },
+  {
+   "route": "/magnetmates/",
+   "verifier": "tools/verify_magnetmates.mjs",
+   "gates": [
+    "MMG1 single file: no script src, no stylesheet link, no remote URL in the source, and zero non-same-origin requests while a shift is played",
+    "MMG2 storage goes only through the helpers that add the mbm_magnetmates_ prefix, and every key written while played carries it, observed at runtime",
+    "MMG3 generated inline exit: region byte-identical to the generator, rendered at 44 px or more, reachable by keyboard; the canvas score pills clear the exit and the button bar, read from the canvas pixels",
+    "MMG4 every visible title-screen and in-play button is 44 px or more at 390, 768 and 1366 wide",
+    "MMG5 reduced motion turns Calm Mode on by default, proven against a no-preference control",
+    "MMG6 the game boots without a page error and keeps working with storage blocked"
+   ],
+   "note": "Declared at launch. Magnet Mates is a single-file magnet co-op arcade game: one inline script, zero external references, so a <script src=\"/hud.js\"> tag would retract the promise the file makes and the generated inline exit region carries the way out instead. Its save keys carry the mbm_magnetmates_ prefix from first publication."
+  },
+  {
+   "route": "/layerpress/",
+   "verifier": "tools/verify_layerpress.mjs",
+   "gates": [
+    "LPG1 single file: no script src, no stylesheet link, no remote URL in the source, and zero non-same-origin requests while a drop is played",
+    "LPG2 every localStorage key the game writes while played carries the mbm_layerpress_ prefix, observed at runtime",
+    "LPG3 generated inline exit: region byte-identical to the generator, rendered at 44 px or more, reachable by keyboard",
+    "LPG4 every visible title-screen and play-screen button is 44 px or more at 390, 768 and 1440 wide",
+    "LPG5 reduced motion turns Calm Mode on by default, proven against a no-preference control",
+    "LPG6 the game boots without a page error and keeps working with storage blocked"
+   ],
+   "note": "Declared at launch. Layer Press is a single-file streetwear print studio puzzle: one inline script, zero external references, so a <script src=\"/hud.js\"> tag would retract the promise the file makes and the generated inline exit region carries the way out instead. Its save keys carry the mbm_layerpress_ prefix from first publication."
+  },
+  {
+   "route": "/signalheist/",
+   "verifier": "tools/verify_signalheist.mjs",
+   "gates": [
+    "SHG1 single file: no script src, no stylesheet link, no remote URL in the source, and zero non-same-origin requests while a run is played",
+    "SHG2 every localStorage key the game writes while played carries the mbm_signalheist_ prefix, observed at runtime",
+    "SHG3 generated inline exit: region byte-identical to the generator, rendered at 44 px or more, reachable by keyboard",
+    "SHG4 every visible start-screen button is 44 px or more at 390, 768 and 1440 wide",
+    "SHG5 reduced motion changes rendered behaviour (intro sweep and bloom off), proven against a negative control",
+    "SHG6 the game boots without a page error and a started run reaches the playing screen"
+   ],
+   "note": "Declared at launch. Signal Heist is a single-file canvas stealth runner: one inline script, zero external references, so a <script src=\"/hud.js\"> tag would retract the promise the file makes and the generated inline exit region carries the way out instead. Its save keys were renamed to the mbm_signalheist_ prefix before first publication, so no player save predates the rename."
+  },
+  {
+   "route": "/skyseeder/",
+   "verifier": "tools/verify_skyseeder.mjs",
+   "gates": [
+    "SSG1 single file: no script src, no stylesheet link, no remote URL in the source, and zero non-same-origin requests while a flight is played",
+    "SSG2 storage goes only through the safe storage helpers and the mbm_skyseeder_ prefix, and every key written while played carries the prefix, observed at runtime",
+    "SSG3 generated inline exit: region byte-identical to the generator, rendered at 44 px or more, on top and reachable by keyboard; the top HUD clears the exit at every measured width",
+    "SSG4 every visible title-screen and in-flight button is 44 px or more at 390, 768 and 1366 wide",
+    "SSG5 reduced motion turns Calm Mode on by default, proven against a no-preference control",
+    "SSG6 the game boots without a page error, renders the 3D sky islands, and keeps working with storage blocked"
+   ],
+   "note": "Declared at launch. Sky Seeder is a single-file WebGL glider game: one inline script, zero external references, so a <script src=\"/hud.js\"> tag would retract the promise the file makes and the generated inline exit region carries the way out instead. Its save keys carry the mbm_skyseeder_ prefix from first publication."
+  },
+  {
+   "route": "/liftshift/",
+   "verifier": "tools/verify_liftshift.mjs",
+   "gates": [
+    "LSG1 single file: no script src, no stylesheet link, no remote URL in the source, and zero non-same-origin requests while a shift is played",
+    "LSG2 storage goes only through the safe storage helpers and the mbm_liftshift_ prefix, and every key written while played carries the prefix, observed at runtime",
+    "LSG3 generated inline exit: region byte-identical to the generator, rendered at 44 px or more, on top and reachable by keyboard; the top HUD clears the exit at every measured width",
+    "LSG4 every visible title-screen and in-play button is 44 px or more at 390, 768 and 1366 wide",
+    "LSG5 reduced motion turns Calm Mode on by default, proven against a no-preference control",
+    "LSG6 the game boots without a page error, draws the lift shaft, and keeps working with storage blocked"
+   ],
+   "note": "Declared at launch. Lift Shift is a single-file canvas lift-balancing puzzle: one inline script, zero external references, so a <script src=\"/hud.js\"> tag would retract the promise the file makes and the generated inline exit region carries the way out instead. Its save keys carry the mbm_liftshift_ prefix from first publication."
+  },
+  {
+   "route": "/rutline/",
+   "verifier": "tools/verify_rutline.mjs",
+   "gates": [
+    "RLG1 single file: no script src, no stylesheet link, no remote URL in the source beyond its own canonical address, and zero non-same-origin requests while a ride is played",
+    "RLG2 storage goes only through the Storage helper and the mbm_rutline_ prefix, and every key written while played carries the prefix, observed at runtime",
+    "RLG3 generated inline exit: region byte-identical to the generator, rendered at 44 px or more, on top and reachable by keyboard; the title card and the top HUD clear the exit at every measured width",
+    "RLG4 every visible title-screen and in-ride button is 44 px or more at 390, 768 and 1366 wide",
+    "RLG5 Rider Assist is on by default and the first story chapter is the short warm-up ride",
+    "RLG6 the game boots without a page error, renders the 3D valley, and keeps working with storage blocked"
+   ],
+   "note": "Declared at launch. Rutline is a single-file WebGL2 motocross sandbox: one inline script, zero external references, so a <script src=\"/hud.js\"> tag would retract the promise the file makes and the generated inline exit region carries the way out instead. Its save keys carry the mbm_rutline_ prefix from first publication; a one-time read copies keys a play-test build wrote under an older prefix."
+  }
  ],
  "_amendedWhy": "THE LEDGER HAD TWO CATEGORIES AND NEEDED THREE. It measured the games it DECLINED to wire and listed them under `excluded`. It did not check whether any of the ten it DID wire carried the same single-file contract. apexgolf did: verify_apexgolf.js G17 asserted `no <script src> at all`, so the Stage 2B line broke it on 10 August 2026 and it stayed red for fifteen days - invisible, because a `grep | wc -l` step under `pipefail` in apexgolf-verify.yml died before the verifier ever ran, and the workflow is pull_request-only and filtered. Two faults, one day, and the noisy one hid the real one. Found by Order T's estate census, 25 August 2026. This list is the third category: wired, contract retained, verifier amended to say so.",
  "amended": [
@@ -312,8 +403,8 @@
   }
  },
  "makerSplash": {
-  "_what": "The estate-wide Made by Matt introduction and its rolling 24-hour suppression. tools/render_maker_splash.py is the only writer of the stamped block; the visual donor is the CyberPulse Made by / Matt / presents form and every applied block is byte-identical.",
-  "_state": "Application census resolved against route-owned before/after verifiers: thirty-one Site routes are declined on unchanged exact assertions; every remaining applied route is generator-owned pending browser-matrix confirmation.",
+  "_what": "The estate-wide Made by Matt loader: once per day full, quick on other visits. tools/render_maker_splash.py is the only writer of the stamped block; the visual donor is the CyberPulse Made by / Matt / presents form and every applied block is byte-identical.",
+  "_state": "Application census resolved against route-owned before/after verifiers: thirty-one Site routes are declined on unchanged exact assertions; every remaining applied route is generator-owned pending browser-matrix confirmation. PLAY-Q1 batch 1 (2026-09-16): the region paints the Play lockup on the Play host; four applied routes with accepted gameplay clips are held at the earlier region, pinned by digest, until batch 1b recaptures their clips. AK10 (2026-10-21): /apexkick/ moves from held to applied. It was held only for its accepted gameplay clip; Apex Kick: World Stage V10 replaces the payload and that clip is retired (ruling AK10-N), so there is nothing left to recapture and the current generated region is stamped. L1 (2026-11-21): universal Made by Matt loader updated to once per day full, quick on other visits (opaque from the first frame); ten applied routes re-rendered. L2 (2026-11-22): five routes with their own Made by Matt screen (/medevac/, /hyperdraft/, /trailrunner/, /auroralinks/, /housegames/) move to declined-own-screen and have the generic MBM-MAKER-SPLASH region removed through tools/render_maker_splash.py so each shows only its own Made by Matt screen on first load.",
   "applied": [
    {
     "route": "/cyberpulse/"
@@ -322,52 +413,28 @@
     "route": "/echovault/"
    },
    {
-    "route": "/medevac/"
-   },
-   {
     "route": "/neonmeridian/"
    },
    {
     "route": "/rallyvector3d/"
    },
    {
-    "route": "/hyperdraft/"
-   },
-   {
     "route": "/townlife/"
    },
    {
-    "route": "/novasiege/"
-   },
-   {
-    "route": "/offbrand/"
-   },
-   {
-    "route": "/trailrunner/"
-   },
-   {
-    "route": "/apexkick/"
-   },
-   {
-    "route": "/auroralinks/"
-   },
-   {
-    "route": "/houseolympiad/"
-   },
-   {
-    "route": "/olympics/"
+    "route": "/worldstage/"
    },
    {
     "route": "/relicforge/"
    },
    {
-    "route": "/voxel/"
-    },
-    {
-     "route": "/touchline/"
+    "route": "/touchline/"
    },
-    {
-     "route": "/skybreak/"
+   {
+    "route": "/skybreak/"
+   },
+   {
+    "route": "/apexkick/"
    }
   ],
   "declined-with-reason": [
@@ -476,7 +543,51 @@
     "reason": "tools/verify_maker_splash.mjs — exact runtime assertion: the way-out control is reachable within 30 Tab presses and Enter leaves the route (observed 31 presses, not reached, URL unchanged)"
    }
   ],
-  "variant-retained-with-reason": []
+  "declined-own-screen": [
+   {
+    "route": "/medevac/",
+    "selector": "#splash",
+    "reason": "L2: carries its own Made by Matt introduction screen (#splash); the generic MBM-MAKER-SPLASH region must stay absent so players see only one Made by Matt screen."
+   },
+   {
+    "route": "/hyperdraft/",
+    "selector": "#splash",
+    "reason": "L2: carries its own Made by Matt title splash (#splash); the generic MBM-MAKER-SPLASH region must stay absent so players see only one Made by Matt screen."
+   },
+   {
+    "route": "/trailrunner/",
+    "selector": "#splash",
+    "reason": "L2: carries its own Made by Matt splash screen (#splash); the generic MBM-MAKER-SPLASH region must stay absent so players see only one Made by Matt screen."
+   },
+   {
+    "route": "/auroralinks/",
+    "selector": "#splash",
+    "reason": "L2: carries its own Made by Matt splash screen (#splash); the generic MBM-MAKER-SPLASH region must stay absent so players see only one Made by Matt screen."
+   },
+   {
+    "route": "/housegames/",
+    "selector": "#v6Fly",
+    "reason": "L2: carries its own Made by Matt ceremony screen (#v6Fly); the generic MBM-MAKER-SPLASH region must stay absent so players see only one Made by Matt screen."
+   }
+  ],
+  "variant-retained-with-reason": [],
+  "held-at-previous-region-with-reason": [
+   {
+    "route": "/voxel/",
+    "region_sha256": "88c7c6bc0f739c1ad14b0eb1a0788b92ee42c28d7d99e5b28c6adcd83e74a3ff",
+    "reason": "PLAY-Q1 batch 1b: keeps the accepted 2026-08-27 canon region until its accepted gameplay clip (domain-split/play/media) is recaptured against the new bytes in the Play capture job and accepted; a clip bound to different published bytes is refused by the builder."
+   },
+   {
+    "route": "/offbrand/",
+    "region_sha256": "88c7c6bc0f739c1ad14b0eb1a0788b92ee42c28d7d99e5b28c6adcd83e74a3ff",
+    "reason": "PLAY-Q1 batch 1b: keeps the accepted 2026-08-27 canon region until its accepted gameplay clip (domain-split/play/media) is recaptured against the new bytes in the Play capture job and accepted; a clip bound to different published bytes is refused by the builder."
+   },
+   {
+    "route": "/novasiege/",
+    "region_sha256": "88c7c6bc0f739c1ad14b0eb1a0788b92ee42c28d7d99e5b28c6adcd83e74a3ff",
+    "reason": "PLAY-Q1 batch 1b: keeps the accepted 2026-08-27 canon region until its accepted gameplay clip (domain-split/play/media) is recaptured against the new bytes in the Play capture job and accepted; a clip bound to different published bytes is refused by the builder."
+   }
+  ]
  },
  "_emberwild": "/emberwild/ is NOT excluded, and must not be added here. Issue #149 is RESOLVED, and not by declaring it. Measured 2026-08-15: the game carried the generated inline exit region all along - the same one /relicforge/ has, rendering at 44x44 - and a keyboard player still could not use it. Tab reached ZERO focusable elements in 60 presses, because the game bound Tab to its own menu and preventDefaulted it, and Enter was swallowed by the same handler so the control would not fire even once focused. Adding /hud.js was tried in a scratch copy and did NOT fix it: the chip rendered at 44x44 covering none of the game's controls, and was equally unreachable - 0 of 60 presses - which would have turned this gate green while leaving the player exactly as stuck. Both defects were repaired in the game instead: Tab is no longer a game key and the handler stands down when the focus is on a control. The exit is now reached in 13 presses and navigates to /games/, against /relicforge/'s 8. verify_hud_on_games.py now classifies a route three ways - wired, covered by a working inline exit region, or declared - and the region branch is held to reaching and navigating, not to the region existing, because the region existing is exactly what was true while it was broken."
 }

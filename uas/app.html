@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UAS Register · Made by Matt</title>
-<meta name="description" content="Claim, track and file AQA Unit Award Scheme units in one place. Runs in your browser, works offline, and every record stays on your device.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Unit evidence register · Made by Matt</title>
+<meta name="description" content="Claim, track and file accredited units in one place. Runs in your browser, works offline, and every record stays on your device.">
 <link rel="canonical" href="https://madebymatt.uk/uas/app.html">
-<meta property="og:title" content="UAS Register — Made by Matt">
-<meta property="og:description" content="Claim, track and file AQA Unit Award Scheme units in one place. Offline, and nothing leaves your device.">
+<meta property="og:title" content="Unit evidence register — Made by Matt">
+<meta property="og:description" content="Claim, track and file accredited units in one place. Offline, and nothing leaves your device.">
 <meta property="og:url" content="https://madebymatt.uk/uas/app.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Made by Matt">
 <meta property="og:image" content="https://madebymatt.uk/assets/og-cover.png">
@@ -204,7 +205,7 @@ table.ssg .vert{writing-mode:vertical-rl;transform:rotate(180deg);white-space:no
 <body>
 
 <header class="app">
-  <div class="brand">UAS Register<small>AQA Unit Award Scheme · Made by Matt</small></div>
+  <div class="brand">Unit evidence register<small>Accredited units · Made by Matt</small></div>
   <nav class="tabs" aria-label="Sections">
     <button data-view="pupils" aria-current="true">Pupils</button>
     <button data-view="units">Units</button>
@@ -216,7 +217,7 @@ table.ssg .vert{writing-mode:vertical-rl;transform:rotate(180deg);white-space:no
 </header>
 
 <main>
-<h1 class="mbm-vh">UAS Register</h1>
+<h1 class="mbm-vh">Unit evidence register</h1>
 
 <!-- ============ PUPILS ============ -->
 <section id="view-pupils" class="view active">
@@ -306,7 +307,7 @@ table.ssg .vert{writing-mode:vertical-rl;transform:rotate(180deg);white-space:no
     <p>On <b>Units</b>, press <b>Import an outcome sheet</b>. Four routes, most reliable first:</p>
     <p><b>Paste text</b> — open the AQA unit document in Word, select all, copy, paste. Works offline, reads everything.<br>
     <b>PDF upload</b> — for PDFs saved straight from Word (real text inside).<br>
-    <b>Scan / photo (OCR)</b> — for photocopies and photos. Slower, but it runs entirely in this browser with no internet connection, when the app is opened from the website (not inside a Claude preview).<br>
+    <b>Scan / photo (OCR)</b> — for photocopies and photos. Slower, but it runs entirely in this browser with no internet connection, when you open the app on the website.<br>
     <b>Type it in</b> — blank unit, you type the outcomes yourself.</p>
     <p>Every route lands on the <b>Check what was read</b> screen. Skim it — fix any misread words, add or remove outcomes — then <b>Save unit</b>.</p>
 
@@ -342,7 +343,7 @@ table.ssg .vert{writing-mode:vertical-rl;transform:rotate(180deg);white-space:no
     <div class="row">
       <div class="field"><label for="set-centre">Centre name</label><input id="set-centre" placeholder="Your school / centre name"></div>
       <div class="field"><label for="set-cno">Centre number</label><input id="set-cno" maxlength="6" style="width:110px"></div>
-      <div class="field"><label for="set-teacher">Unit teacher (signature)</label><input id="set-teacher" placeholder="Matt Roper"></div>
+      <div class="field"><label for="set-teacher">Unit teacher (signature)</label><input id="set-teacher" placeholder="Your name"></div>
       <button class="btn" id="set-save">Save</button>
     </div>
   </div>
@@ -367,7 +368,12 @@ table.ssg .vert{writing-mode:vertical-rl;transform:rotate(180deg);white-space:no
   </div>
   <div class="panel">
     <h2>Danger zone</h2>
-    <button class="btn danger" id="wipe">Delete all data</button>
+    <button type="button" class="btn danger" id="wipe">Delete all data on this device</button>
+    <div id="wipe-confirm-bar" class="row" style="display:none;margin-top:8px;align-items:center">
+      <span class="hint" style="color:var(--danger);font-weight:600">Permanently delete all local register, pupil and evidence data on this device?</span>
+      <button type="button" class="btn danger" id="wipe-confirm-yes">Confirm delete all data</button>
+      <button type="button" class="btn ghost" id="wipe-confirm-no">Cancel</button>
+    </div>
   </div>
 </section>
 
@@ -446,7 +452,7 @@ table.ssg .vert{writing-mode:vertical-rl;transform:rotate(180deg);white-space:no
     <h2 id="evadd-title">Add a work example</h2>
     <img class="evpreview" id="evadd-img" alt="Preview of the work example">
     <div class="evmeta" id="evadd-ctx"></div>
-    <div class="field"><label for="evadd-cap">Caption (optional)</label><input id="evadd-cap" placeholder="e.g. Ava's finished dish"></div>
+    <div class="field"><label for="evadd-cap">Caption (optional)</label><input id="evadd-cap" placeholder="e.g. Pupil A's finished dish"></div>
     <h3>Whose work is this?</h3>
     <div class="pchips" id="evadd-chips"></div>
     <button class="btn" id="evadd-save">Save work example</button>
@@ -487,7 +493,7 @@ function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show"
 /* ---------- IndexedDB ---------- */
 const DB_NAME="uas_register",DB_VER=2;
 let db=null;
-function openDB(){return new Promise((res,rej)=>{
+function openDB(){if(window.name==="mbm_wiped_uas")window.name="";return new Promise((res,rej)=>{
   const rq=indexedDB.open(DB_NAME,DB_VER);
   rq.onupgradeneeded=e=>{
     const d=e.target.result;
@@ -501,7 +507,7 @@ function openDB(){return new Promise((res,rej)=>{
   rq.onsuccess=e=>{db=e.target.result;res(db)};
   rq.onerror=()=>rej(rq.error);
 })}
-function tx(store,mode,fn){return new Promise((res,rej)=>{
+async function tx(store,mode,fn){if(!db)await openDB();return new Promise((res,rej)=>{
   const t=db.transaction(store,mode),s=t.objectStore(store);
   let out;try{out=fn(s)}catch(err){rej(err);return}
   t.oncomplete=()=>res(out&&"result"in out?out.result:undefined);
@@ -509,11 +515,11 @@ function tx(store,mode,fn){return new Promise((res,rej)=>{
 })}
 const dbPut=(st,val)=>tx(st,"readwrite",s=>s.put(val));
 const dbDel=(st,key)=>tx(st,"readwrite",s=>s.delete(key));
-function dbAll(st){return new Promise((res,rej)=>{
+function dbAll(st){if(!db)return Promise.resolve([]);return new Promise((res,rej)=>{
   const t=db.transaction(st,"readonly"),rq=t.objectStore(st).getAll();
   rq.onsuccess=()=>res(rq.result||[]);rq.onerror=()=>rej(rq.error);
 })}
-function dbGet(st,key){return new Promise((res,rej)=>{
+function dbGet(st,key){if(!db)return Promise.resolve(undefined);return new Promise((res,rej)=>{
   const t=db.transaction(st,"readonly"),rq=t.objectStore(st).get(key);
   rq.onsuccess=()=>res(rq.result);rq.onerror=()=>rej(rq.error);
 })}
@@ -833,6 +839,11 @@ async function ensurePdfJs(){
   if(window.pdfjsLib)return;
   await loadScript("vendor/pdfjs/pdf.min.js");
   window.pdfjsLib.GlobalWorkerOptions.workerSrc="vendor/pdfjs/pdf.worker.min.js";
+  const origGetDoc=window.pdfjsLib.getDocument.bind(window.pdfjsLib);
+  window.pdfjsLib.getDocument=function(src){
+    const opts=(src&&typeof src==="object"&&!ArrayBuffer.isView(src)&&!(src instanceof ArrayBuffer))?Object.assign({},src,{isEvalSupported:false}):{data:src,isEvalSupported:false};
+    return origGetDoc(opts);
+  };
 }
 async function ensureTesseract(){
   if(window.Tesseract)return;
@@ -867,7 +878,7 @@ async function handlePdfText(file){
   try{
     await ensurePdfJs();
     const buf=await file.arrayBuffer();
-    const pdf=await window.pdfjsLib.getDocument({data:buf}).promise;
+    const pdf=await window.pdfjsLib.getDocument({data:buf,isEvalSupported:false}).promise;
     let text="";
     for(let p=1;p<=pdf.numPages;p++){
       const page=await pdf.getPage(p);
@@ -900,7 +911,7 @@ async function handleOcr(files){
     for(const f of files){
       if(f.type==="application/pdf"||/\.pdf$/i.test(f.name)){
         await ensurePdfJs();
-        const pdf=await window.pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+        const pdf=await window.pdfjsLib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise;
         for(let p=1;p<=pdf.numPages;p++){
           const page=await pdf.getPage(p);
           const vp=page.getViewport({scale:2});
@@ -1652,12 +1663,24 @@ $("#bk-file").addEventListener("change",async e=>{
     await loadAll();showView("pupils");toast("Backup restored");
   }catch(err){alert("Import failed: "+(err.message||err))}
 });
-$("#wipe").addEventListener("click",async()=>{
-  if(!confirm("Delete every pupil, unit, mark, session and work example? Export a backup first if in doubt."))return;
-  if(!confirm("Really sure? This cannot be undone."))return;
-  for(const st of["pupils","units","marks","sessions","evidence","kv"])await dbClear(st);
+$("#wipe").addEventListener("click",()=>{
+  const bar=$("#wipe-confirm-bar");if(bar){bar.style.display="flex";$("#wipe-confirm-yes")?.focus();}
+});
+$("#wipe-confirm-no").addEventListener("click",()=>{
+  const bar=$("#wipe-confirm-bar");if(bar)bar.style.display="none";$("#wipe")?.focus();
+});
+$("#wipe-confirm-yes").addEventListener("click",async()=>{
   evURLs.forEach(u=>URL.revokeObjectURL(u));evURLs.clear();
-  await loadAll();showView("pupils");toast("All data deleted");
+  S.pupils=[];S.units=[];S.marks=[];S.sessions=[];S.evidence=[];S.settings={centre:"",centreNo:"",teacher:""};
+  try{localStorage.removeItem("uas_register_v25");localStorage.removeItem("uas_register_v2");localStorage.clear();}catch(e){}
+  try{sessionStorage.removeItem("mbm-bknag-hidden");sessionStorage.clear();}catch(e){}
+  try{if(window.caches&&typeof caches.keys==="function"){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}}catch(e){}
+  if(db){try{db.close();}catch(e){}db=null;}
+  const dbs=new Set([DB_NAME,"uas_evidence_v1"]);
+  try{if(indexedDB.databases){for(const d of await indexedDB.databases())if(d&&d.name)dbs.add(d.name);}}catch(e){}
+  for(const n of dbs){await new Promise(r=>{try{const rq=indexedDB.deleteDatabase(n);rq.onsuccess=rq.onerror=rq.onblocked=()=>r();}catch(e){r();}});}
+  window.name="mbm_wiped_uas";
+  location.reload();
 });
 
 /* ---------- init ---------- */
@@ -1716,6 +1739,7 @@ async function backupNag(){
 }
 
 async function init(){
+  if(window.name==="mbm_wiped_uas"){renderPupils();return;}
   await openDB();
   await loadAll();
   renderPupils();

@@ -2,34 +2,131 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Made by Matt Play · Find your next game</title>
-<meta name="description" content="Explore Made by Matt games, classroom activities and staff activities. Browse by genre, save favourites in this browser and watch real gameplay.">
-<meta name="theme-color" content="#081422"><link rel="canonical" href="https://www.madebymatt-play.uk/">
+<title>Made by Matt Play</title>
+<meta name="description" content="Pick a game and play straight in your browser. No login, no ads, and your progress stays on this device.">
+<meta name="theme-color" content="#090c12"><link rel="canonical" href="https://www.madebymatt-play.uk/">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/mbm-tokens.css">
 <link rel="stylesheet" href="/assets/play/play.css">
+<script>document.documentElement.classList.add('js')</script>
 <script defer src="/assets/play/play.js"></script>
 </head>
-<body data-site-kind="games" data-page="games">
-<a class="skip" href="#browse">Skip to games</a>
-<header class="masthead"><a class="brand" href="/">@@LOGO@@<span>Made by Matt <strong>Play</strong></span></a>
-<details class="menu"><summary>Menu <span aria-hidden="true">☰</span></summary><nav aria-label="Main menu"><a href="#browse">Browse games</a><a href="#your-browser">Favourites &amp; recent</a><a href="/game-saves/">Transfer game saves</a><a href="/privacy/">Privacy &amp; saved progress</a><a href="/stats/">Statistics</a><a href="https://madebymatt.uk/">Made by Matt Education ↗</a></nav></details></header>
-<main>
-<section class="intro"><div><p class="eyebrow">Explore • Play • Discover</p><h1>Find a world.<br><span>Make it yours.</span></h1><p>Adventure, sport, building and brain-teasers. Pick something that feels like you.</p><form id="hero-search" action="/#browse" method="get"><label for="hero-query">Find your next game</label><div class="search-row"><input id="hero-query" name="q" type="search" maxlength="160" placeholder="Search games and activities" autocomplete="off"><button type="submit">Search</button></div></form><div class="hero-actions"><a class="button primary" href="#browse">Browse games</a><a class="button quiet" href="#your-browser">Your favourites</a></div></div><div class="intro-side"><span class="large-number">@@TOTAL@@</span><p>games &amp; activities to explore</p><p class="muted">@@COUNTS@@</p></div></section>
-<div class="quick-genres" aria-label="Quick genre choices"><a href="?genre=Adventure#browse">Adventure</a><a href="?genre=Sport#browse">Sport</a><a href="?genre=Creative#browse">Creative</a><a href="?genre=Puzzles#browse">Puzzles</a></div>
-@@SHOWCASE@@
-<section id="browse" aria-labelledby="browse-title"><div class="section-heading"><div><p class="eyebrow">Find your kind of game</p><h2 id="browse-title">The games collection</h2></div><p class="muted">@@COUNTS@@</p></div>
-<form id="discovery-form" action="/#browse" method="get" role="search"><label class="search-label" for="query">Search games</label><div class="search-row"><input id="query" name="q" type="search" placeholder="Try Emberwild, football or puzzles…" autocomplete="off"><button class="button primary" type="submit">Search</button></div>
-<div class="filters"><label>Genre<select name="genre" id="genre"><option value="">All genres</option>@@GENRES@@</select></label><label>Collection<select name="group" id="group"><option value="">All collections</option><option value="games">Catalogue games</option><option value="activities">Classroom activities</option><option value="staff">Staff activities</option></select></label><label>Controls<select name="control" id="control"><option value="">All / unverified included</option><option value="touch">Touch supported</option><option value="keyboard">Keyboard / mouse supported</option><option value="gamepad">Gamepad supported</option><option value="unknown">Not yet verified</option></select></label><label>Players<select name="mode" id="mode"><option value="">All / unverified included</option><option value="single">Single-player supported</option><option value="local">Local multiplayer supported</option><option value="unknown">Not yet verified</option></select></label></div>
-<div class="filter-bottom"><label>Show<select name="list" id="list"><option value="">All games</option><option value="favourites">Favourites</option><option value="recent">Recently opened</option></select></label><button type="reset">Reset search &amp; filters</button></div></form>
-<noscript><p class="notice">All games are listed below. Search, filters and favourites need JavaScript; direct Play links work without it.</p></noscript>
-<div class="result-status"><p id="result-count" role="status" aria-live="polite">@@TOTAL@@ games and activities</p><p class="muted">Open Game info for controls and support details.</p></div>
-<p><a id="previous-results" hidden>Return to your previous results</a></p>
-<div id="empty-state" class="empty-state" hidden><h3>No games found</h3><p id="empty-description">Try a different word or clear a filter.</p><button type="button" id="empty-reset">Show all games</button></div>
-<div id="game-grid" class="game-grid">@@CARDS@@</div></section>
-@@UPDATES@@
-<section id="your-browser" class="browser-section" aria-labelledby="browser-title"><div><p class="eyebrow">Keep your own shortlist</p><h2 id="browser-title">Your games, in this browser</h2><p>Favourites and recently opened games stay in this browser on this device. They are separate from your game saves and do not sync to other devices.</p><p id="storage-status" role="status"></p></div><div class="browser-actions"><a class="button quiet" href="?list=favourites#browse">View favourites</a><a class="button quiet" href="?list=recent#browse">Recently opened</a><button type="button" id="clear-favourites" hidden>Clear favourites</button><button type="button" id="clear-recent" hidden>Clear recently opened</button><p class="muted">These clear controls never delete game saves.</p></div></section>
-<section class="migration"><h2>Played here before the move?</h2><p>Saves belong to the website address where you played. Use the existing <a href="/game-saves/">save transfer guide</a> to move supported saves from Education. Keep using this same HTTPS Play address.</p></section>
+<body data-site-kind="games" data-page="games">@@SPRITE@@
+<a class="skip skip-link" href="#hero-section">Skip to games</a>
+<header class="site-header masthead" data-mbm-chrome="play" data-theme="dark"><div class="wrap head-inner">
+<a class="brand" href="/">@@LOGO@@<span class="brand-text"><span>Made by Matt</span> <strong>Play</strong></span></a>
+<div class="head-actions">
+<a class="hbtn" id="search-jump" href="#query"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><circle cx="8.8" cy="8.8" r="5.3" stroke-width="2"/><path d="m13 13 4.2 4.2" stroke-width="2.2" stroke-linecap="round"/></svg><span>Find</span></a>
+<button type="button" class="hbtn hbtn-pick icon-only-sm js-only" id="pick-btn" aria-label="Pick for me" aria-haspopup="dialog" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="15" height="15" rx="3.2" stroke-width="1.9"/><circle cx="6.8" cy="6.8" r="1.2" fill="currentColor" stroke="none"/><circle cx="13.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r="1.2" fill="currentColor" stroke="none"/><circle cx="6.8" cy="13.2" r="1.2" fill="currentColor" stroke="none"/><circle cx="13.2" cy="13.2" r="1.2" fill="currentColor" stroke="none"/></svg><span class="btn-label">Pick for me</span></button>
+<button type="button" class="hbtn js-only" id="calm-btn" aria-pressed="false" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path d="M15.4 12.6A6.5 6.5 0 0 1 7.4 4.6a6.6 6.6 0 1 0 8 8Z" stroke-width="1.9" stroke-linejoin="round"/></svg><span>Calm</span></button>
+<details class="menu menu-wrap"><summary class="hbtn icon-only-sm" aria-label="Menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13" stroke-width="2" stroke-linecap="round"/></svg><span class="btn-label">Menu</span></summary>
+<nav class="menu-panel" aria-label="Main menu">
+<a class="menu-item" href="https://madebymatt.uk/"><span>Education site</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path d="M7 5h8v8M15 5l-9 9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="menu-item" href="/game-saves/"><span>Save Vault</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><rect x="3" y="4" width="14" height="12" rx="2.2" stroke-width="1.8"/><circle cx="10" cy="10" r="2.2" stroke-width="1.8"/></svg></a>
+<a class="menu-item" id="menu-guides" href="#guides"><span>How to play guides</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7" stroke-width="1.8"/><path d="M8.5 8a1.7 1.7 0 1 1 2.4 1.6c-.7.3-.9.7-.9 1.4M10 14h.01" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+<a class="menu-item" id="menu-teacher" href="#classroom"><span>Teacher corner</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path d="M4 6h12M4 10h12M4 14h8" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+</nav></details>
+</div></div></header>
+<main class="wrap">
+@@HERO@@
+<aside class="trust-strip" id="trust-strip" aria-label="Safe for schools">
+<p class="trust-line"><span class="trust-title"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path d="M10 2.6 4 5v4.6c0 3.8 2.6 6.6 6 7.8 3.4-1.2 6-4 6-7.8V5Z" stroke-width="1.8" stroke-linejoin="round"/><path d="m7.3 10 1.9 1.9 3.6-3.8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Safe for schools</span><span class="trust-items"><span>No login</span><span>No adverts</span><span>Saves stay on this device</span><span>Plays in the browser</span></span></p>
+<p class="trust-teacher"><a class="trust-link" href="https://madebymatt.uk/"><span class="trust-by">Built by a teacher.</span><span class="trust-go">Free lessons at madebymatt.uk</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path d="M7 5h8v8M15 5l-9 9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+</aside>
+<section class="sec js-only" id="pick-section" aria-labelledby="pick-heading">
+<div class="sec-head"><h2 class="sec-title" id="pick-heading">More to play</h2><span class="pack-tag" id="pack-tag"></span></div>
+<div class="pick-grid" id="pick-grid"></div>
+<p class="yesterday-bar" id="yesterday-bar"></p>
+</section>
+<section class="sec" id="added-section" aria-labelledby="added-heading">
+<div class="sec-head"><h2 class="sec-title" id="added-heading">Just added</h2>
+<div class="added-tools js-only" hidden>
+<button type="button" class="btn" id="added-prev" aria-label="Previous new games" aria-controls="added-grid">←</button>
+<button type="button" class="btn" id="added-next" aria-label="Next new games" aria-controls="added-grid">→</button>
+</div></div>
+<div id="added-grid" role="group" aria-labelledby="added-heading" tabindex="0">@@ADDITIONS@@</div>
+</section>
+<section class="sec" id="start-section" aria-labelledby="start-heading">
+<div class="sec-head"><h2 class="sec-title" id="start-heading">Start here</h2><p class="sec-sub">Quick to learn. Tap or keys.</p></div>
+<div class="start-grid" id="start-grid" data-count="@@STARTCOUNT@@">@@START@@</div>
+</section>
+<section class="sec js-only" id="challenges" aria-labelledby="challenge-heading" hidden>
+<h2 id="challenge-heading" class="sec-title">Challenges</h2>
+<div class="challenge-grid" id="challenge-grid"></div>
+</section>
+<section class="sec js-only" id="mood-section" aria-labelledby="mood-heading">
+<div class="sec-head"><h2 class="sec-title" id="mood-heading">What do you feel like?</h2></div>
+<div class="mood-grid" id="mood-grid" role="group" aria-label="Game moods">@@MOODS@@</div>
+<div class="mood-results" id="mood-results" hidden><div class="mood-results-head"><h3 class="mood-results-title" id="mood-results-title"></h3><button type="button" class="btn" id="mood-back-btn">All games</button></div><div class="mood-cards" id="mood-cards"></div></div>
+</section>
+<section class="sec again-sec" id="again-section" aria-labelledby="again-heading" hidden>
+<div class="sec-head"><div><h2 class="sec-title" id="again-heading">Play again</h2><p class="sec-sub">On this device</p></div><button type="button" class="btn" id="clear-again-btn">Clear this list</button></div>
+<div id="recent-block" hidden><div class="again-grid" id="recent-grid"></div></div>
+<div id="saved-block" hidden><h3 class="sub-label" id="saved-heading">Saved</h3><div class="again-grid" id="saved-grid"></div></div>
+</section>
+<p class="status-note" id="storage-status" role="status" aria-live="polite"></p>
+<section class="sec" id="all-games" aria-labelledby="all-games-title">
+<div class="sec-head"><h2 class="sec-title" id="all-games-title" tabindex="-1">@@ALLTITLE@@</h2><p class="sec-sub" id="result-count" role="status" aria-live="polite">@@COUNT@@</p></div>
+<form class="search-bar" id="discovery-form" action="/" method="get" role="search"><label class="sr-only" for="query">Search games</label><div class="search-box"><svg class="search-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><circle cx="8.8" cy="8.8" r="5.3" stroke-width="2"/><path d="m13 13 4.2 4.2" stroke-width="2.2" stroke-linecap="round"/></svg><input class="search-input" id="query" name="q" type="search" maxlength="100" autocomplete="off" placeholder="Search games (try pool, cars, chill, 2 player)"><button type="button" class="search-clear" id="query-clear" aria-label="Clear search" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" stroke-width="2" stroke-linecap="round"/></svg></button></div></form>
+<noscript><p class="notice">Every game is listed below as a direct Play link. Search, moods and saving need JavaScript.</p></noscript>@@NOSCRIPT@@
+<div class="all-grid" id="game-grid">@@GRID@@</div>
+<div class="expand-wrap js-only" id="expand-wrap"><button type="button" class="btn" id="expand-btn">@@SHOWALL@@</button></div>
+<div class="empty-box" id="empty-state" hidden><p id="empty-description">No games matched that word.</p><button type="button" class="btn" id="empty-reset">Clear search</button></div>
+</section>
+<section class="sec" id="teacher-section" aria-label="Teacher corner">
+<details class="teacher-box" id="classroom"><summary class="teacher-summary"><span>Teacher corner</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path d="m5 8 5 5 5-5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="teacher-body"><p class="sec-sub">Classroom games and lessons (@@ACTIVITIES@@)</p><ul class="activity-list">@@CLASSROOM@@</ul><a class="btn" id="teacher-guides" href="#guides">How to play guides</a></div></details>
+</section>
 </main>
-<footer><p><strong>Made by Matt Play</strong> · Explore • Play • Discover</p><p>Made by a teacher, for curious minds. Explore new worlds, build something of your own and find your next challenge.</p><nav aria-label="Footer"><a href="/privacy/">Privacy &amp; saved progress</a><a href="mailto:contactmadebymatt@gmail.com">Report a problem</a><a class="education-return" href="https://madebymatt.uk/">Made by Matt Education ↗</a></nav><p class="muted">@@COLLECTION_NOTE@@ Check each game's instructions for devices and local multiplayer limits.</p></footer>
-<dialog id="game-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><p class="eyebrow" id="dialog-kind"></p><button type="button" id="dialog-close" autofocus>Close <span aria-hidden="true">×</span></button></div><h2 id="dialog-title"></h2><div id="dialog-media"></div><p id="dialog-description"></p><dl id="dialog-details"></dl><div class="dialog-actions"><a class="button primary" id="dialog-play">Play game</a><button type="button" id="dialog-watch" hidden>Watch gameplay</button><a id="dialog-report">Report a problem</a></div><p id="media-status" role="status"></p><p class="muted">Use browser Back to return to these results. Progress is stored according to the individual game.</p></dialog>
+<footer class="site-footer"><div class="wrap"><p class="footer-line"><a class="footer-brand" href="/">@@FOOTERLOGO@@<span>Made by Matt Play</span></a><span aria-hidden="true">·</span><span>No login</span><span aria-hidden="true">·</span><span>Your progress stays on this device</span><span aria-hidden="true">·</span><a href="/privacy/">Privacy and saved progress</a><span aria-hidden="true">·</span><a href="mailto:contactmadebymatt@gmail.com">Report a problem</a></p></div></footer>
+<dialog class="modal" id="pick-dialog" aria-labelledby="pick-dialog-title">
+<div class="modal-head"><h2 class="modal-title" id="pick-dialog-title">Pick for me</h2><button type="button" class="modal-close" id="pick-close" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<div class="modal-body"><div class="game-choices time-choices" id="pick-time" role="group" aria-label="How much time?">
+<button type="button" data-time="" aria-pressed="true">Any time</button>
+<button type="button" data-time="quick" aria-pressed="false">Under 5 min</button>
+<button type="button" data-time="long" aria-pressed="false">Longer play</button></div><p class="pick-context" id="pick-context"></p><div class="pick-card" id="pick-card"></div>
+<div class="pick-actions"><a class="btn btn-primary" id="pick-play" href="/"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.2 2.8 13.4 8 4.2 13.2Z"/></svg><span>Play</span></a><button type="button" class="btn" id="pick-another"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="15" height="15" rx="3.2" stroke-width="1.9"/><circle cx="6.8" cy="6.8" r="1.2" fill="currentColor" stroke="none"/><circle cx="13.2" cy="13.2" r="1.2" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg><span>Another</span></button></div></div>
+</dialog>
+<dialog class="modal modal-wide" id="guides-dialog" aria-labelledby="guides-dialog-title">
+<div class="modal-head"><h2 class="modal-title" id="guides-dialog-title">How to play guides</h2><button type="button" class="modal-close" id="guides-close" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<div class="modal-body"><label class="sr-only" for="guides-search">Find a game guide</label><input class="search-input" id="guides-search" type="search" maxlength="80" autocomplete="off" placeholder="Find a game guide"><ul class="guide-list" id="guides-list"></ul></div>
+</dialog>
+<dialog id="game-dialog" class="modal modal-wide hub-dialog" aria-labelledby="dialog-title">
+<div class="sheet-top modal-head"><div class="hub-badges"><span class="chip chip-accent" id="dialog-kind"></span><span id="dialog-mood" class="hub-mood" hidden></span></div><button type="button" class="btn" id="dialog-close" autofocus>Close <span aria-hidden="true">×</span></button></div>
+<div class="hub-grid modal-body">
+<div class="hub-stage">
+<div id="dialog-media"></div>
+<p id="media-status" role="status"></p>
+<div class="hub-story">
+<h2 id="dialog-title"></h2>
+<p id="dialog-description"></p>
+<section id="dialog-what-you-do" class="hub-feature-box" hidden><h3 id="dialog-what-title">What you do</h3><ul id="dialog-what-list"></ul><div id="dialog-inputs" class="card-meta"></div></section>
+</div>
+</div>
+<div class="hub-sidebar">
+<div class="hub-launch-card">
+<div id="dialog-support" class="card-meta"></div>
+<p id="dialog-keyboard" class="warn-line" hidden>Needs a keyboard</p>
+<div class="hub-cta-stack">
+<a class="btn btn-primary play big" id="dialog-play">Play</a>
+<button type="button" class="btn watch-cta" id="dialog-watch" hidden>Watch gameplay</button>
+</div>
+<div class="hub-utility-row">
+<button type="button" class="btn" id="dialog-favourite" aria-pressed="false">Favourite</button>
+<button type="button" class="btn" id="dialog-share">Share</button>
+<button type="button" class="btn" id="dialog-remove-recent" hidden>Remove recent</button>
+</div>
+<p id="share-status" role="status"></p>
+</div>
+<section class="hub-specs" aria-label="Game specifications">
+<div class="spec-tile"><h3>Controls</h3><p id="dialog-controls"></p></div>
+<div class="spec-tile"><h3>Players</h3><p id="dialog-players"></p></div>
+<div class="spec-tile"><h3>Comfort &amp; access</h3><p id="dialog-accessibility"></p></div>
+<div class="spec-tile progress"><h3>Your progress</h3><p id="dialog-saves"></p><a class="spec-link" href="/game-saves/"><span>Transfer saves</span> <span aria-hidden="true">→</span></a></div>
+</section>
+<section id="dialog-editions" class="hub-related" hidden><h3>Editions</h3><ul></ul></section>
+</div>
+</div>
+</dialog>
 <script id="play-data" type="application/json">@@DATA@@</script>
 </body></html>

@@ -91,6 +91,13 @@ def main():
     require(len({row['origin']+row['route'] for row in rows}) == len(rows), 'Duplicate route population')
     require(sum(row['kind'] == 'apps' for row in rows) == 19, 'Historical Apps population changed')
     require(sum(row['kind'] == 'games' for row in rows) == 7, 'Historical game population changed')
+    # Keep HC4's independent inventory, including the non-index Medevac variant.
+    manifest = 'tools/hc4/zoom_population.json'
+    expected = json.loads((ROOT / manifest).read_text())['routes']
+    require(len(expected) == len(rows) and
+            {(row['kind'], row['route']) for row in expected} ==
+            {('education' if row['kind'] == 'apps' else 'play', row['route']) for row in rows},
+            'Historical route set differs from the HC4 inventory')
     for row in rows:
         root = Path(publications[row['kind']]['root'])
         file = root / row['relative']
@@ -99,7 +106,7 @@ def main():
         row['bytes'] = file.stat().st_size
     report = {'scope': 'Exact deployed publications; read-only browser checks, not candidate content',
               'instrument_sha': head(ROOT), 'publications': publications,
-              'population_manifests': ['Apps/apps.json', 'Site/reports/v6fin/V6FIN_W7_69_ROUTE_CENSUS_2026-09-03.json'],
+              'population_manifests': ['Apps/apps.json', 'Site/reports/v6fin/V6FIN_W7_69_ROUTE_CENSUS_2026-09-03.json', manifest],
               'historical_changes': history, 'rows': rows}
     (args.output / 'zoom-publications.json').write_text(json.dumps(report, indent=2)+'\n')
     print(f'Bound {len(rows)} routes to successful source/deploy/artifact identities')

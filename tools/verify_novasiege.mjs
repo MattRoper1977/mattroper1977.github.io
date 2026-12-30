@@ -102,7 +102,7 @@ g('source');
   check('screenFlash is RM-gated', /function screenFlash\([^)]*\)\{if\(settings\.reducedFX\)return;/.test(SOURCE),
     'screenFlash returns early under reducedFX');
 
-  check('title carries the suffix', /<title>[^<]*—\s*Made by Matt<\/title>/.test(SOURCE),
+  check('title carries the suffix', /<title>Nova Siege · Made by Matt<\/title>/.test(SOURCE),
     (SOURCE.match(/<title>([^<]*)<\/title>/) || [])[1] || 'no title');
 
   check('canonical present', /<link rel="canonical" href="https:\/\/madebymatt\.uk\/novasiege\/">/.test(SOURCE), 'canonical → /novasiege/');
@@ -408,11 +408,11 @@ if (SELFTEST) {
   // Weaken the real file in memory and prove the source limbs go red.
   const weakened = SOURCE
     .replace('function screenFlash(alpha,color){if(settings.reducedFX)return;', 'function screenFlash(alpha,color){')
-    .replace(/<title>([^<]*)—\s*Made by Matt<\/title>/, '<title>$1</title>');
+    .replace('<title>Nova Siege · Made by Matt</title>', '<title>Nova Siege</title>');
   const gated = /function screenFlash\([^)]*\)\{if\(settings\.reducedFX\)return;/.test(weakened);
-  const titled = /<title>[^<]*—\s*Made by Matt<\/title>/.test(weakened);
+  const titled = /<title>Nova Siege · Made by Matt<\/title>/.test(weakened);
   check('control: ungated flash detected', gated === false, 'removing the RM guard flips the source limb red');
-  check('control: missing suffix detected', titled === false, 'removing the suffix flips the title limb red');
+  check('control: missing suffix detected', weakened.includes('<title>Nova Siege</title>') && titled === false, 'removing the suffix flips the title limb red');
 }
 
 await browser.close();

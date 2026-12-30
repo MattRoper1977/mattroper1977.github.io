@@ -18,3 +18,21 @@ The workflow checks the candidate instrument against the active publications. It
 record distinguishes instrument SHA, source main SHA, publication SHA and live
 bytes. Missing/expired publication evidence is INCONCLUSIVE, never replaced with
 a new local build. No Science publisher, owned route or game source is edited.
+
+## Current publication check, 30 December 2026
+
+The measurements at ea0876b2 remain invalid. HC4 already checks declarations
+and recorded local measurements. This check adds a comparison against the two
+deployed archives and keyboard navigation on the live routes. Compare the full
+set with HC4's independent inventory as well as the original PRs and census.
+
+At 390 × 844, use two actual touch contacts. The centre probes expand from
+130 to 346 CSS pixels, with animation frames between moves. Keep the smaller
+corner probe within the viewport. Never set page scale. The unblocked and
+restored controls must each exceed 1.5 times the starting scale. The planted
+block must keep all four probes at scale 1 within 1%. Check focus at both
+1280 × 844 and 1366 × 768.
+
+The automated result describes Chromium mobile emulation. It cannot establish
+physical phone behaviour. Keep the manual check in docs/HC4_PINCH_PHONECHECK.md
+separate. A successful local replay does not replace the live workflow.

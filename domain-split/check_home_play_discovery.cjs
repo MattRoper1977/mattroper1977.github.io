@@ -4,6 +4,10 @@
 // Exercise assembled publications with the existing CI Playwright runtime.
 // Canonical domain navigations are fulfilled from the corresponding local
 // publication, so clicks retain their real URLs without contacting live games.
+// J93 (rulings uz-6 (h), vb-3 (e)): / and /main/ are the bound J93 homepage. The "Here for someone else?" rows
+// (#audiences, institutional routes from the record) are replaced by the four door cards (#doors), which are the
+// record's pupils, teachers, parents and schools routes and labels in key order; the institutional routes remain
+// menu rows and are each held to the same target rule there. /#audiences -> /#doors.
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -115,30 +119,48 @@ async function educationOnly(page, requests, start) {
       const context = await mappedContext(browser, width), page = await context.newPage();
       page.setDefaultTimeout(15000); const requests = watch(page);
       for (const home of ['/', '/main/']) await check(`${width}-${home === '/' ? 'home' : 'main'}-audiences-primary-and-play`, async () => {
+        // UX2 B2: the homepage is Appendix A §HOME. Primary lessons and Play are
+        // menu rows, Play is also the footer's last link, and the audience routes
+        // were the "Here for someone else?" rows (#audiences); J93 replaces them with the four door cards (#doors).
         const start = requests.length; await goto(page, home);
-        const nav = page.getByRole('navigation', { name: 'Explore Made by Matt', exact: true });
-        for (const [name, href] of [['Primary', '/Lessons/primary/'], ['Families & organisations', '/#audiences'], ['Made by Matt Play', canonicalPlay + '/']]) {
-          const link = nav.getByRole('link', { name, exact: true }); assert.equal(await link.getAttribute('href'), href); await target(link);
+        assert.equal(await page.locator('.mbm-explore-nav').count(), 0, 'No explore bar on the homepage');
+        const menu = page.locator('.mbm-unified-menu > summary'); await menu.click();
+        for (const [name, href] of [['Primary lessons', '/Lessons/primary/']]) {
+          const link = page.locator('#mbm-navigation-panel').getByRole('link', { name, exact: true }); assert.equal(await link.getAttribute('href'), href); await target(link);
         }
+        // No-games rule (23 Nov 2026): no Play row in the menu, no Play button in the masthead,
+        // no games wording anywhere above the footer. The footer keeps the one Play link.
+        assert.equal(await page.locator('#mbm-navigation-panel a[href*="madebymatt-play"]').count(), 0, 'No Play row in the menu');
+        assert.equal(await page.locator('main a[href*="madebymatt-play"], header a[href*="madebymatt-play"]').count(), 0, 'No Play link above the footer');
+        assert(!/\bgames?\b/i.test(await page.locator('main').innerText()), 'No games wording on the homepage');
+        // J93: the institutional audience routes are not doors; they stay menu rows, each a clear target.
+        for (const route of audienceRoutes) await target(page.locator(`#mbm-navigation-panel a[href="${route}"]`));
+        await page.keyboard.press('Escape');
+        const footerPlay = page.locator('footer').getByRole('link', { name: 'Made by Matt Play ↗', exact: true });
+        assert.equal(await footerPlay.getAttribute('href'), canonicalPlay + '/'); await target(footerPlay);
         await noOverflow(page);
         const prefix = `${width}-${home === '/' ? 'home' : 'main'}`;
         const entry = await shot(page, prefix + '-entrances');
-        await page.locator('#audiences').scrollIntoViewIfNeeded();
-        assert.equal(await page.locator('#audiences .mbm-audience-card').count(), 6);
-        for (const route of audienceRoutes) await target(page.locator(`#audiences a[href="${route}"]`));
-        const audiences = await shot(page, prefix + '-audiences', page.locator('#audiences'));
+        await page.locator('#doors').scrollIntoViewIfNeeded();
+        const record = JSON.parse(fs.readFileSync(path.join(siteRoot, 'data/audience-homepages.json'), 'utf8')).audiences;
+        const expectedDoors = ['pupils', 'teachers', 'parents', 'schools'].map(key => [record[key].route, record[key].label]);
+        const doors = await page.locator('#doors a.home-door-card').evaluateAll(nodes => nodes.map(a => [a.getAttribute('href'), (a.querySelector('h3')?.textContent || '').trim()]));
+        assert.deepEqual(doors, expectedDoors, 'The four door cards are the record routes and labels, in key order');
+        assert.equal(await page.locator('#audiences, .audience-row').count(), 0, 'The retired #audiences rows are gone');
+        for (const [route] of expectedDoors) await target(page.locator(`#doors a.home-door-card[href="${route}"]`));
+        const audiences = await shot(page, prefix + '-doors', page.locator('#doors'));
         const details = await educationOnly(page, requests, start);
-        // Inspect each assembled home before the /#audiences shortcut leaves
-        // /main/. Then exercise the actual shared-navigation destination.
-        await nav.getByRole('link', { name: 'Families & organisations', exact: true }).click();
-        await page.waitForURL(url('/#audiences'));
-        assert(await page.locator('#audiences').isVisible());
-        return { inspectedRoute: home, audienceShortcut: page.url(), audiences: audienceRoutes, primary: '/Lessons/primary/', ...details, screenshots: [entry, audiences] };
+        await page.goto(url('/#doors'));
+        assert(await page.locator('#doors').isVisible(), 'The /#doors anchor resolves to the door cards');
+        assert.equal(await page.locator('#doors a.home-door-card').count(), 4, 'The /#doors anchor shows four doors');
+        return { inspectedRoute: home, doorShortcut: page.url(), doors: expectedDoors.map(d => d[0]), menuAudiences: audienceRoutes, primary: '/Lessons/primary/', ...details, screenshots: [entry, audiences] };
       }, page);
       await check(`${width}-parents-education-only`, async () => {
         const start = requests.length; await goto(page, '/for/parents-carers/');
         const result = await educationOnly(page, requests, start);
-        const external = page.locator('.mbm-external-play a'); assert.equal(await external.getAttribute('href'), canonicalPlay+'/');
+        // Education names no games: no Play line in the page body; the shared footer keeps the one quiet Play link.
+        assert.equal(await page.locator('.mbm-external-play, #audience-play-showcase').count(), 0, 'Play line in the parents page body');
+        assert.equal(await page.locator(`footer a[href="${canonicalPlay}/"]`).count(), 1, 'Footer keeps one Play link');
         return { ...result, screenshot: await shot(page, `${width}-parents-education-only`) };
       }, page);
       await check(`${width}-education-search-excludes-recreational-games`, async () => {
@@ -159,15 +181,24 @@ async function educationOnly(page, requests, start) {
         return evidence;
       }, page);
       await check(`${width}-teacher-and-pupil-explore-links`, async () => {
+        // UX2 B3: the teacher and pupil pages are Appendix A — Primary lessons and Play are
+        // menu rows (the pupil subset keeps both), Play is the footer's last link, and the
+        // audience routes are the homepage's "Here for someone else?" rows.
         for (const route of ['/for/teachers/', '/for/pupils/']) {
           await goto(page, route);
-          const nav = page.getByRole('navigation', { name: 'Explore Made by Matt', exact: true });
-          await target(nav.getByRole('link', { name: 'Primary', exact: true }));
-          await target(nav.getByRole('link', { name: 'Families & organisations', exact: true }));
-          const playLink = nav.getByRole('link', { name: 'Made by Matt Play', exact: true });
-          assert.equal(await playLink.getAttribute('href'), canonicalPlay + '/'); await target(playLink); await noOverflow(page);
+          assert.equal(await page.locator('.mbm-explore-nav').count(), 0, 'No explore bar on ' + route);
+          await page.locator('.mbm-unified-menu > summary').click();
+          const panel = page.locator('#mbm-navigation-panel');
+          await target(panel.getByRole('link', { name: 'Primary lessons', exact: true }));
+          assert.equal(await panel.locator('a[href*="madebymatt-play"]').count(), 0, 'No Play row in the menu on ' + route);
+          await page.keyboard.press('Escape');
+          // No-games rule (23 Nov 2026): Play left the menu; the pupil footer is the approved learning subset.
+          await noOverflow(page);
+          // J93: the homepage anchor is #doors; no page relies on the retired #audiences anchor.
+          assert.equal((await page.request.get(url('/#doors'))).status(), 200);
+          assert.equal(await page.locator('a[href$="#audiences"]').count(), 0, 'No link to the retired /#audiences anchor on ' + route);
         }
-        return { routes: ['/for/teachers/', '/for/pupils/'], visibleEntrances: ['Primary', 'Families & organisations', 'Made by Matt Play'] };
+        return { routes: ['/for/teachers/', '/for/pupils/'], visibleEntrances: ['Primary', 'Working with schools and organisations'] };
       }, page);
       await check(`${width}-preserved-play-media-native-control-fixture`, async () => {
         // The former Education preview UI is intentionally absent. Preserve
@@ -186,24 +217,34 @@ async function educationOnly(page, requests, start) {
       }, page);
       await check(`${width}-canonical-play-roundtrip`, async () => {
         await goto(page, '/');
-        const link = page.getByRole('navigation', {name:'Explore Made by Matt',exact:true}).getByRole('link', {name:'Made by Matt Play',exact:true});
+        const link = page.locator('footer').getByRole('link', {name:'Made by Matt Play ↗',exact:true});
         await target(link);
         await Promise.all([page.waitForURL(canonicalPlay + '/'), link.click()]); await settle(page);
         assert.equal(page.url(), canonicalPlay + '/');
-        const educationLink = page.locator('a.education-return[href="https://madebymatt.uk/"]').first();
-        assert(await educationLink.count(), 'Play shelf has no explicit return to Education');
-        // Mobile shelf navigation is allowed to use its existing menu button.
-        if (!await educationLink.isVisible()) {
-          const menus = page.getByRole('button', { name: /menu/i });
-          if (await menus.count()) await menus.first().click();
-        }
+        // Exercise the current Play menu by its accessible name and destination.
+        const menu = page.locator('header details').filter({has:page.locator('summary[aria-label="Menu"]')});
+        const toggle = menu.locator('summary');
+        await target(toggle);
+        if (!(await menu.evaluate(el => el.open))) await toggle.click();
+        const educationLink = menu.getByRole('link', {name:'Education site', exact:true});
+        await educationLink.waitFor({state:'visible'});
+        assert.equal(await educationLink.getAttribute('href'), canonicalEducation + '/');
         await target(educationLink); await noOverflow(page);
         const screenshot = await shot(page, `${width}-play-education-return`);
         await Promise.all([page.waitForURL(canonicalEducation + '/'), educationLink.click()]); await settle(page);
         assert.equal(page.url(), canonicalEducation + '/');
-        assert(await page.locator('#audiences').count());
+        assert.equal(await page.locator('#doors a.home-door-card').count(), 4, 'The Education return lands on the J93 homepage and its four doors');
         return { outbound: canonicalPlay + '/', returned: canonicalEducation + '/', screenshot };
       }, page);
+      // The canonical-play cases route madebymatt-play.uk through this context's
+      // own request API, so a card image can still be in flight when the context
+      // closes. That fetch then rejects inside the route callback, unhandled,
+      // and Node ends the process with a non-zero exit AFTER every case above has
+      // already passed — which reads as a failing check but measures nothing.
+      // Playwright's own remedy: drop the routes before closing. No case, no
+      // assertion and no predicate changes, and report.ok still demands all 23
+      // cases present and green, so this cannot hide a case that did not run.
+      await context.unrouteAll({ behavior: 'ignoreErrors' });
       await context.close();
     }
     await check('no-browser-errors', async () => { assert.deepEqual(report.pageErrors, []); return { pageErrors: 0 }; });

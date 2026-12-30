@@ -2,10 +2,9 @@ name: Domain split publication
 on:
   pull_request:
     branches: [main]
-    paths: ['domain-split/**', 'supabase/**', '.github/workflows/domain-split-verify.yml']
   push:
     branches: [main]
-    paths: ['domain-split/**', 'supabase/**', '.github/workflows/domain-split-verify.yml']
+    paths: ['domain-split/**', 'supabase/**', '.github/workflows/domain-split-verify.yml', 'data/featured-lines.json', 'tools/render_featured_lines.py', 'data/source-manifests/games.json']
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,51 +12,529 @@ concurrency:
   group: domain-split-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
-  publications:
-    name: Complete separated publications
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
+  # One 53-minute job became parts that run side by side (21 Dec 2026). Every step of the old job is
+  # still here, once, in one of the parts. The last job keeps the old name and is green only when
+  # every part is, so that name can be required before a merge.
+  #
+  # A required check must always report, so the pull request trigger has no path filter. This first
+  # job applies the same list instead: with none of those files touched, the parts are skipped and
+  # the last job says so.
+  scope:
+    name: Does this change touch the publications?
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      run: ${{ steps.files.outputs.run }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Compare the changed files with the list
+        id: files
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PULL: ${{ github.event.pull_request.number }}
+          TOTAL: ${{ github.event.pull_request.changed_files }}
+        run: |
+          set -euo pipefail
+          if [ -z "$PULL" ]; then echo 'run=true' >> "$GITHUB_OUTPUT"; echo 'Not a pull request: every part runs.'; exit 0; fi
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PULL/files?per_page=100" > files.json
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import fnmatch, json, os, sys
+          LIST = ['domain-split/**', 'supabase/**', '.github/workflows/domain-split-verify.yml', 'data/featured-lines.json', 'tools/render_featured_lines.py', 'data/source-manifests/games.json']
+          text, at, rows, decoder = open('files.json').read(), 0, [], json.JSONDecoder()
+          while text[at:].strip():
+              page, end = decoder.raw_decode(text[at:].lstrip())
+              at = len(text) - len(text[at:].lstrip()) + end
+              rows += page
+          names = {row[key] for row in rows for key in ('filename', 'previous_filename') if row.get(key)}
+          hits = sorted(n for n in names if any(fnmatch.fnmatchcase(n, p.replace('/**', '/*')) for p in LIST))
+          # The files list stops at 3,000. A change it cannot show in full is always checked in full.
+          whole = len(rows) == int(os.environ['TOTAL'])
+          print('%d changed files, %d on the list, list complete: %s' % (len(rows), len(hits), whole), file=sys.stderr)
+          print('run=' + ('true' if hits or not whole else 'false'))
+          PY
+
+  build:
+    name: Build the publications
+    needs: scope
+    if: needs.scope.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      input_digest: ${{ steps.fault_inputs.outputs.digest }}
+    steps:
+      - &site
+        uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - &lessons
+        uses: actions/checkout@v4
         with:
           repository: MattRoper1977/Lessons
-          # Pinned reviewed original Science packs and public discovery;
-          # preserve the original lesson routes and paired catalogue contract.
-          ref: ae2d534b095423716aa1adaecc36299ba1210b23
+          # Re-pinned 2026-09-19 (ORDER SX3-PASSES): BUILDER-PIN MOVE under
+          # release-red precedence, named as such. This pin is documented above
+          # as held EQUAL to Lessons main so the site-triggered and
+          # Lessons-triggered publishers build the same bytes -- and it had
+          # drifted from that invariant, b54c9006 against a main many releases
+          # ahead. The drift is not cosmetic: check_education_separation.py
+          # holds ONE baseline_sha for the retained usage registry, this job
+          # built b54c9006 (retained digest ec7dc075) while the publication
+          # carrier built main (d0dc6b3e after this release), and no single
+          # value satisfies both. Moving the pin restores the stated invariant
+          # and keeps baseline_sha single-valued; widening the fence to a set
+          # would have loosened it permanently, because this pin is fixed and
+          # the disagreement never collapses on its own.
+          #
+          # The Lessons #581 head carrying the reviewed evidence re-stamp. That
+          # re-stamp is what this pin move made necessary AND possible to see:
+          # step 22 runs the Lessons check_catalogue_static.py against this
+          # checkout, and at b54c9006 it never saw the release's bytes, so a
+          # breach already on Lessons main (20 of 875 hashed entries) went
+          # unreported. Derived with rev-parse, never transcribed.
+          #
+          # FIVE further Lessons pins in this repository still sit on b54c9006
+          # and are NOT moved here: education-publication.yml's own fallback
+          # (which agx1-live-verify.yml reads), play-discovery-verify.yml,
+          # published-completion-verify.yml and splash-region-records.yml twice.
+          # That is why the admission registry keeps its transition pairs rather
+          # than collapsing to single digests.
+          #
+          # Pinned 2026-09-19 to Lessons 124f513b, the #581 head carrying the
+          # reviewed evidence re-stamp. (tools/census_typed_literals.py reads a
+          # 12-line window above the literal, so the naming line belongs here
+          # rather than only at the top of this block.)
+          # Moved 2026-09-19 (ORDER FINISH S4, PASS 6) with education-publication.yml's
+          # fallback to the SAME head: Lessons b32bf1c7, the #594 carrier re-cut, HELD
+          # EQUAL TO LESSONS MAIN. tools/lessons_pin_lag_control.py now measures that
+          # claim for every Lessons pin in this repository (13 found, not six), and is
+          # RED when an EQUAL-declared pin lags a published path: at the move, 2
+          # commits behind main 545d9e8b by SHA, 0 published paths moved. Pinned below,
+          # derived with git log --grep '(#594)' against origin/main, never typed.
+          # Moved 2026-09-20 (ORDER FINISH-2 §5, the one Site window): b32bf1c7 -> Lessons
+          # main 6bb8238f, HELD EQUAL TO LESSONS MAIN at the move (the #411 method), derived
+          # with git rev-parse origin/main on the Lessons checkout, never typed. Measured by
+          # tools/lessons_pin_lag_control.py at the move: 0 commits behind, 0 published paths
+          # moved. The F3 and HUM-D5 Lessons merges that follow this window move 21 published
+          # paths and add 1750; the registry's transition pairs and ARRIVING markers admit
+          # both byte-states, so both publishers stay green until the next pin move.
+          # Moved 2026-09-20 (ORDER FINISH-3): 6bb8238f -> Lessons main 5e496ba5f00fc08e02c13dd33c4f6a7eb2e07d77, the
+          # squash merge of #600 (the 13 HUM-D5 packs, 1750 files, and the manifest pin).
+          # Derived with git rev-parse origin/main on the Lessons checkout, never typed.
+          # This discharges the EQUAL declaration that tools/lessons_pin_lag_control.py
+          # reported RED before this PR: at 6bb8238f the pin was 3 commits behind main
+          # with 1771 published paths moved. It moves WITH its Apps companion below (L31).
+          # Moved 2026-09-22 (STOP-R2 explicit document tags): 0d4817de -> Lessons main 1e668ee48aa8159b14fba0ec0058e8ea9ae880bd,
+          # the squash merge of #642. Derived with git rev-parse on the Lessons checkout, never
+          # typed. This pin moves WITH its Apps companion below (L31).
+          # Moved 2026-09-22 (title derivation, the one Site window): 1e668ee4 -> Lessons main
+          # 4f19ac9eca8830f9483bce2fd5c1e25341d04230, the squash merge of #644. Lessons #644 rebuilt
+          # Lessons/Science/index.html under the corrected title rule and re-derived
+          # Lessons/data/resource-sizes.json with it (repo-qualified: neither exists in THIS
+          # repository, and s10 refuses an unqualified path that names no Site file); both are
+          # served, so the merge refused the all-file
+          # admission on Lessons main (run 35714663331) and this window admits them. Derived with
+          # git rev-parse on the Lessons checkout, never typed. HELD EQUAL to Lessons main; moves
+          # WITH its Apps companion below and WITH both education-publication.yml pins (L31).
+          # Moved 2026-09-22 (STOP-RESP-2 step 3, the sixth-pin discharge): 4f19ac9e -> b5b873616790c88e12ae9977b8462466b3af371a,
+          # the squash merge of Lessons #647 -- the Summer 1 responsive re-delivery with its L33
+          # carrier folded in. #647 moved 27 published paths plus the derived size table, all of
+          # which Site #430 and #431 admit, so this discharges the EQUAL declaration this pin
+          # carries. It moves WITH its Apps companion below, per STANDING RULE L31. Derived with
+          # git rev-parse on the Lessons checkout, never typed.
+          # Moved 2026-09-22 (the Science hub generation order, Matt's ruling on the S02 STOP; the
+          # EQUAL window of that fold): the Lessons pin b5b87361 -> b1c70b0e007d7292e0b5bb55546e1d1781acde71, the squash
+          # merge of Lessons #655. #655 moved 3 published paths (Lessons/Science/index.html,
+          # Lessons/assets/catalogue/science-hub-bindings.json, Lessons/data/resource-sizes.json --
+          # repo-qualified, because s10 refuses an unqualified path that names no Site file), all of
+          # which Site #433 admits, and its publication
+          # built them to exactly the admitted pending digests; so this discharges the EQUAL
+          # declaration this pin carries. It moves WITH its Apps companion below, per STANDING RULE
+          # L31. Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved 2026-09-23 (PASS C Autumn 2 batch 1, rulings S1 and S3; the EQUAL window of that
+          # fold): the Lessons pin b1c70b0e -> be82fe867fb9e1c3e4e89f9d3648f32123464a40, the squash merge of
+          # Lessons #662. #662 moved 16 published paths (the 11 transplanted Science decks, three
+          # Launch pack manifests, and the derived lesson order and size table), all of which Site
+          # #436 admits, and its publication run 35823783961 built them to exactly the admitted
+          # pending digests; so this discharges the EQUAL declaration this pin carries. It moves WITH
+          # its Apps companion below, per STANDING RULE L31. Derived with git rev-parse on the
+          # Lessons checkout, never typed.
+          # Moved 2026-09-23 (the Science hub follow-on after PASS C batch 1, route C; its EQUAL
+          # window): the Lessons pin be82fe86 -> 3560dc0e87cdf77398a73332a39bace7ff22ad0a, the squash merge of
+          # Lessons #663. #663 moved 3 published paths (the Science hub page, its bindings and the
+          # derived size table), all of which Site #437 admits, and its publication run 35829540162
+          # built them to exactly the admitted pending digests; so this discharges the EQUAL
+          # declaration this pin carries. It moves WITH its Apps companion below, per STANDING RULE
+          # L31. Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved 2026-09-23 (HUB1 v2's EQUAL window): the Lessons pin 3560dc0e -> 6d5a05ad5723096b70c0c68ff2442239dc5b8e14, the squash
+          # merge of Lessons #667 (which also carries D3 #666 and the docs-only #669, neither of which moves a
+          # published path). #667 moved 6 published paths, all of which Site #440 admits, and its publication
+          # run 35855223506 built them to exactly the admitted pending digests; so this discharges the EQUAL
+          # declaration this pin carries. It moves WITH its Apps companion below, per STANDING RULE L31.
+          # Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved 2026-09-25 (Q12's EQUAL window, ORDER RS1-G3 section 1): the Lessons pin 6d5a05ad -> 7aed39b3e2e6c38fc162a4639aba80deaaa44e23, the squash
+          # merge of Lessons #673 (the Science hub links its science-shelf stylesheet again; carrier at Site #444). Between the
+          # old and new pins only #672 (a pure carrier, no published path) and #673 land; #673 moved 2 published paths (the
+          # Science hub page and its size-table row), both admitted by Site #444, and its publication run 36133728912 built them to
+          # exactly the admitted pending digests; so this discharges the EQUAL declaration this pin carries. It moves WITH its
+          # Apps companion below, per STANDING RULE L31. Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved 2026-09-25 (LAND-A2 Science window W2, ruling R6): the Lessons pin 7aed39b3 -> c0b9b51f76d26c03f3de13951e85fa38497a509e, the squash
+          # merge of Lessons #677 (the 21 Autumn 2 Science lessons). Between the old and new pins #674 (a pure carrier) and #676
+          # (docs only) move no published path, #671 moves none (its staff layer is never served), and #677 moves 218 (210 added, 8
+          # changed) and, through the Site's build of them, 3 education-site files, all admitted by Site #448 (210 as ARRIVING, 11 as
+          # transition pairs); its publication run 36190411317 built them to exactly the admitted pending digests; so this
+          # discharges the EQUAL declaration this pin carries. It moves WITH its Apps companion below, per
+          # STANDING RULE L31. Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved 2026-09-26 (DLG-1 window W2, LAND-A2 R11): the Lessons pin c0b9b51f -> 5c9e02a8309ca81ffd83b609068d525b7bf57fd1, the squash
+          # merge of Lessons #679 (DLG-1: each "Question" control takes the audience of the dialog it opens, on 173 pages). Between
+          # the old and new pins #678 (a pure carrier) moves no published path, and #679 moves 194 (0 added, 194 changed), all
+          # admitted by Site #450 as transition pairs; its publication run 36234304966 built them to exactly the admitted pending
+          # digests, and all 194 serve them live; so this discharges the EQUAL declaration this pin carries. It moves WITH its Apps
+          # companion below, per STANDING RULE L31. Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved 2026-10-04 (Science Week 8 window W2, ruling ex): the Lessons pin 5c9e02a8 -> 966204729232da46683e4687439f8be618b4bdb6, the squash
+          # merge of Lessons #683 (Science Week 8: the seven Autumn 1 return-week lessons). Between the old and new pins #680 (a pure
+          # carrier), #681 and #682 move no published path, and #683 moves 58 (47 added, 11 changed: 8 Lessons files and 3
+          # education-site files), all admitted by Site #453 (47 ARRIVING rows and 11 transition pairs); its publication run
+          # 37196962487 published them, and a full build of this pin gives exactly the admitted pending digest on all 58; so this
+          # discharges the EQUAL declaration this pin carries. It moves WITH its Apps companion below, per STANDING RULE L31.
+          # Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved 2026-10-05 (RE Week 8 window W2, rulings fm-6 and fp-3): the Lessons pin 96620472 -> 32cf241dc6ecf75ef01129815bc9cf8b3e77ba57, the squash
+          # merge of Lessons #685 (RE Week 8: the three Autumn 1 lessons). Between the old and new pins #684 (a pure
+          # carrier) moves no published path, and #685 moves 39 (30 added, 9 changed), all admitted by
+          # Site #455 (30 ARRIVING rows and 9 transition pairs); its publication run 37305966376 built them to exactly
+          # the admitted pending digests, and all 39 serve them live; so this discharges the EQUAL declaration this pin carries. The
+          # catalogue mirror is unchanged by #685, so there is no search or provenance refresh. It moves WITH its Apps
+          # companion below, per STANDING RULE L31. Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved 2026-10-08 (Names fix window W2, rulings fv-2 and fm-6): the Lessons pin 32cf241d -> 033a33db52cf03451a44a4d884a4dd7eb9371004, the squash
+          # merge of Lessons #688. Between the old and new pins are #686 (a pure carrier) and #687 (the names-fix
+          # pages); every path Site #457 admitted builds to its pending digest with this pin, except the one Apps pair, which waits for
+          # its own Apps change; so this discharges the EQUAL declaration this pin carries. It moves WITH its Apps companion below,
+          # per STANDING RULE L31. Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved 2026-10-09 (Names fix PR 9 window W2, rulings lv, lw, md and mf): the Lessons pin 033a33db -> 747452c89077a6be2aaa07c3e16041e1fcb27038, the squash
+          # merge of Lessons #690. Between the old and new pins is #689 (a pure carrier); with this pin every
+          # path Site #460 (window W1) and Site #461 (window W1b) admitted builds to its pending digest, so this discharges the
+          # EQUAL declaration this pin carries. It moves WITH its Apps companion below, per STANDING RULE L31. Derived with git
+          # rev-parse on the Lessons checkout, never typed.
+          # Moved 2026-10-10 (jw-1 subject hub window W2, rulings mh-7 and ok-4): the Lessons pin 747452c8 -> ed55c3be55263e3163f0a3e63bb4276e0970d08f, the squash
+          # merge of Lessons #693. Between the old and new pins are #691 (a pure carrier) and #692 (the
+          # names-fix PR 9 carriers); with this pin the one path Site #465 (window W1) admitted builds to its pending digest, so this
+          # discharges the EQUAL declaration this pin carries. It moves WITH its Apps companion below, per STANDING RULE L31. Derived with git
+          # rev-parse on the Lessons checkout, never typed.
+          # Moved 2026-10-12 (os-4 patch set A25 window W2, ruling qx (qx-5)): the Lessons pin ed55c3be -> 52c99679ea7645c725c0d20ff357007a7ee3a30f, the squash
+          # merge of Lessons #694, which moves 86 published paths (0 added, 86 changed: 83 Lessons files and 3
+          # education-site files), all admitted by Sites #467, #468, #469; its publication run 38197636197 published them, and a full build of
+          # this pin gives exactly the admitted pending digest on all 86; so this discharges the EQUAL declaration this pin carries.
+          # It moves WITH its Apps companion below, per STANDING RULE L31. Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved 2026-10-13 (io-3 Autumn 2 Week 1 window W2, ruling rf-3): the Lessons pin 52c99679 -> 127ad77578aee1391e9df593737a2c6b6ba781b7, the squash
+          # merge of Lessons #697, which moves 111 published paths (110 added, 1 changed: 0 Lessons files and 1
+          # education-site file), all admitted by Site #471; Lessons #695 and #696 between the pins move no published path. Its publication run
+          # 38402438211 published them, and a full build of this pin gives exactly the admitted pending digest on all 111; so this
+          # discharges the EQUAL declaration this pin carries. It moves WITH its Apps companion below, per STANDING RULE L31, and
+          # to the commit education-publication.yml's pin already holds (Site #472). Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved 2026-10-15 (Humanities Spring 1 window W1, ruling sb, landed together with its admission): the Lessons pin 127ad775 -> 9ed44bdf1615f42967e7fd268a1b9dc00c61e8fa, the squash
+          # merge of Lessons #699, which moves 26 published paths (0 added, 26 changed: 23 Lessons files and 3 education-site files), all admitted in this
+          # same commit by 26 transition pairs [main, Lessons #699], with the 15 new Humanities download rows in the approved list (861 -> 876). It moves WITH
+          # its Apps companion below, per STANDING RULE L31. Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved 2026-10-27 (M1 folder rename, rulings wd-8 and we-4, landed together with its admission): the Lessons pin 9ed44bdf -> 12ad298a25ce82118a945170dad076c029425f1d, the squash
+          # merge of Lessons #719 (the moves commit 9cbc5f83 plus the paths, data, gates and pins that follow it); the two admission rows it changes
+          # (Science/index.html, resources.json) are re-folded in this same commit under AB-4. Order of record we-4: Lessons, then this Site PR, then the Apps
+          # gate-copy companion (Apps #223), which moves no published path. Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved again 2026-10-27 (ruling wf-3, L31) WITH its Apps companion below: the Lessons pin 12ad298a -> 9b2d03bb685bdf750d649add949e6d02097dca38, the squash
+          # merge of Lessons #721 (wf-2: the catalogue checker rejects an underivable companion-pack catalogue instead of crashing; no published
+          # path moves). Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved 2026-11-17 (lesson swap carrier move, ruling thread 17 November) WITH the two other EQUAL pins (education-publication.yml,
+          # published-completion-verify.yml, domain-split-verify.yml), per L31: the Lessons pin 357d841f -> c308e2daa50bd70d762be0285d41feec4d0b80d2, the merge of
+          # Lessons #888 on Lessons main. Every published path that moved between the two commits is already admitted by a row holding both
+          # digests (the lesson swap admissions of 16 and 17 November, the last being Site #675), so this move changes no admission row.
+          # Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved again 2026-11-17 (second lesson swap carrier move, ruling thread 17 November) WITH the two other EQUAL pins (education-publication.yml,
+          # published-completion-verify.yml, domain-split-verify.yml), per L31: the Lessons pin c308e2da -> baca32ab146ec6650cff65b77b061b79d16da272, the merge of
+          # Lessons #893 on Lessons main. Every published path that moved between the two commits is already admitted by a row holding both
+          # digests or by an ARRIVING row (Site #677 and #678, then the lesson swap admissions Site #679, #680 and #681), so this move changes
+          # no admission row. Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved again 2026-11-18 (third lesson swap carrier move, ruling thread 18 November) WITH the two other EQUAL pins (education-publication.yml,
+          # published-completion-verify.yml, domain-split-verify.yml), per L31: the Lessons pin baca32ab -> bba7ad7d86035af5066defc4490d80b57940d172, the merge of
+          # Lessons #897 on Lessons main. Every published path that moved between the two commits is already admitted by a row holding both
+          # digests or by an ARRIVING row (Site #683, then the lesson swap admissions Site #684, #685 and #686), so this move changes
+          # no admission row. Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved again 2026-11-18 (fourth lesson swap carrier move, ruling thread 18 November) WITH the two other EQUAL pins (education-publication.yml,
+          # published-completion-verify.yml, domain-split-verify.yml), per L31: the Lessons pin bba7ad7d -> 05cc35929b2a730277b658a1c1fe138b3458517c, the merge of
+          # Lessons #899 on Lessons main. Every published path that moved between the two commits is already admitted by a row holding both
+          # digests or by an ARRIVING row (the lesson swap admissions Site #689 and #690), so this move changes
+          # no admission row. Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved again 2026-11-18 (fifth lesson swap carrier move, ruling thread 18 November) WITH the two other EQUAL pins (education-publication.yml,
+          # published-completion-verify.yml, domain-split-verify.yml), per L31: the Lessons pin 05cc3592 -> 09fcdbe027adb2a3462d5a40a396f89a35edaedf, the merge of
+          # Lessons #901 on Lessons main. Every published path that moved between the two commits is already admitted by a row holding both
+          # digests or by an ARRIVING row (the lesson swap admissions Site #692 and #693), so this move changes
+          # no admission row. Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved again 2026-11-24 (sixth lesson swap carrier move, ruling thread 24 November) WITH the two other EQUAL pins (education-publication.yml,
+          # published-completion-verify.yml, domain-split-verify.yml) and WITH the Apps pin below, per L31: the Lessons pin 09fcdbe0 -> 1611f8f40521ad59b7638b49abf5c1744a77ac6d, the merge of
+          # Lessons #955 on Lessons main. Every published path that moved between the two commits is already admitted: Lessons main builds
+          # with pending 0 against this record (served-digest census on this branch), so this move changes no admission row.
+          # It retires the stale carrier whose catalogue evidence failed check_catalogue_static.py. Derived with git rev-parse on the Lessons checkout, never typed.
+          # Moved again 2026-11-24 (Apps BASE v4 Site-tree step, ruling thread) WITH the two other EQUAL pins (education-publication.yml,
+          # published-completion-verify.yml, domain-split-verify.yml) and WITH the Apps pin below, per L31: the Lessons pin 1611f8f4 -> e6fdd516d940db060bfadd7ce611fa3f3b201e8e, the merge of
+          # Lessons #958 on Lessons main (a publisher pin move only; no published Lessons path moved), so this move changes no admission row.
+          # Derived with git rev-parse on the Lessons checkout, never typed.
+          # Lessons 18b9e996 keeps the verified Apps b7f1a86d pair and upgrades
+          # My Tools to v4.0 (250-entry hot sync journal with IndexedDB vault
+          # and v4.0 desk receipt bar). All three Lessons pins advance together.
+          # Use the reviewed classroom and Planning versions with the 23 private replacements.
+          # All three source references advance together.
+          # Lesson source records (r1262, ruling 21 Dec 2026), Lessons #1173 at ae179cd8. All three source references advance together.
+          # The Humanities cover pack retirement (21 Dec 2026, option C), Lessons #1165 at 769c42a5. All three source references advance together.
+          # Pinned 24 December classroom changes for the linked project publications.
+          # The Thursday Challenge folder link (26 December 2026), Lessons #1198. All three Lessons references move together.
+          # The shorter game first screens (26 December 2026), Lessons #1199. All three Lessons references move together.
+          # Pinned 26 December 2026 for the tools accessibility fixes: this Lessons commit expects the Apps commit pinned below. All three Lessons references move together.
+          # Pinned 26 December 2026 for the pupil voice folder rename: the head of Lessons #1201. All three Lessons references move together.
+          # Pinned 27 December 2026 at Lessons #1201 with its publisher moved to Site f08ee8cd; it expects the Apps commit pinned below. All three Lessons references move together.
+          # The phone label batch (26 December 2026), Lessons #1203, on top of the folder rename. All three Lessons references move together.
+          # Pinned 27 December 2026 for the Life Skills pupil voice folder rename: the head of its Lessons request. All three Lessons references move together.
+          # Pinned 27 December 2026 for the GROW and LAUNCH Life Skills folder rename: the head of its Lessons request. All three Lessons references move together.
+          # Pinned 27 December 2026 for the GROW and LAUNCH Life Skills folder names: the head of its Lessons request. All three Lessons references move together.
+          # Pinned 27 December 2026 for the older Life Skills folder: the head of its Lessons request. All three Lessons references move together.
+          # Pinned 27 December 2026 for the older Life Skills folder and the working Local Choice hub: the head of its Lessons request. All three Lessons references move together.
+          # Pinned 27 December 2026 for the older Life Skills folder, one folder name shortened: the head of its Lessons request. All three Lessons references move together.
+          # Pinned 27 December 2026 for saved lessons that follow a moved page: the head of its Lessons request. All three Lessons references move together.
+          # Pinned 27 December 2026 for the BUILD Life Skills folder rename: the head of its Lessons request. All three Lessons references move together.
+          # Pinned 27 December 2026 for the renamed Art pages: the head of its Lessons request. All three Lessons references move together.
+          # Pin Lessons #1214 for catch-up and Spring 2 packs.
+          ref: 3a87475241824acc5be30b746811071d54086de3
           path: .sources/Lessons
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - &apps
+        uses: actions/checkout@v4
         with:
           repository: MattRoper1977/Matt-s-Apps-
-          # Exact paired catalogue contract; Apps resources are unchanged.
-          ref: 3ad0a7df958274e5401e8d40d0a94096be0962bc
+          # Pinned 2026-09-16 (CX2 §5 EDU-D3, documented pin move under SW2_LEDGER.md
+          # §0): Apps main. The Lessons catalogue controls above copy the gate's
+          # canonical files from this checkout (the tokens stylesheet, the SW2
+          # token-inertness check and the LundyLoop live-bytes test), which exist
+          # together only from this commit; it carries the SW2 A Apps
+          # front door that education_discovery.py now recognises. Held EQUAL to
+          # education-publication.yml so this control builds the published bytes.
+          # Moved 2026-09-20 (ORDER FINISH-2 §5) WITH the Lessons pin above, because the two
+          # move together or not at all: verify_catalogue_contract_controls.py builds its
+          # Apps fixture from this checkout and runs the LESSONS gate copy against it, so a
+          # Lessons pin whose gate copy has moved and an Apps pin whose copy has not is red
+          # ("Unmodified Apps fixture retains its complete cross-estate checks"). Measured:
+          # Lessons 6bb8238f + Apps a7d330b8 PASS 273; Lessons 6bb8238f + Apps dfca094b FAIL;
+          # Site main's own pair (b32bf1c7 + dfca094b) PASS 274, so this red is this PR's.
+          # a7d330b8 is the Apps #119 companion head, the Apps arm of the Lessons commit
+          # the pin above now names; both gate copies are byte-identical at 1796ab50.
+          # Moved 2026-09-20 (ORDER FINISH-3) WITH the Lessons pin above, per STANDING RULE
+          # L31: a Site pin pair is ALWAYS a Lessons pin and ITS Apps companion, never a
+          # Lessons pin beside the previous Apps main. a7d330b8 -> Apps main 2a9cb8e8ce81d94e030c901d8bf069eb41e19a3e,
+          # the squash merge of #122, which is the Apps arm of the same commit: both gate
+          # copies are byte-identical there, gateSha256 e91a97bb. Verified locally before
+          # push with verify_catalogue_contract_controls.py (280 controls, 0 FAIL).
+          # Moved 2026-09-22 (STOP-R2 explicit document tags) WITH the Lessons pin above, per STANDING
+          # RULE L31: 4e98e48f -> Apps main ad8063055175fd9477c97b59a2fa4b0d6e950d16, the squash merge of #162, the Apps
+          # arm of the same act: both gate copies are byte-identical there, gateSha256 7abf0bc4.
+          # Moved 2026-09-22 (title derivation) WITH the Lessons pin above, per STANDING RULE L31:
+          # ad806305 -> Apps main ecc78fff0c66023a23915ccfb520e36b1736e43f, the squash merge of #164,
+          # the Apps arm of the same act: both gate copies are byte-identical there, gateSha256
+          # cd3202d0 (measured, sha256 of Lessons/tools/verify_cross_estate_unification.py --
+          # repo-qualified, the gate copy lives in Lessons and Apps, never here -- at BOTH Lessons
+          # 4f19ac9e and Apps ecc78fff -- the 7abf0bc4 named above is the previous pair's value).
+          # Moved 2026-09-22 (STOP-RESP-2 step 3) WITH the Lessons pin above, per L31: ecc78fff ->
+          # 86933c995419987ff281d3f1513712b2b4f34dfc, the squash merge of Apps #169 -- the last of the three gate-copy
+          # companions this fold needed, each one cut after the Site merge it depended on. Derived
+          # with git rev-parse on the Apps checkout, never typed.
+          # Moved 2026-09-22 (the Science hub fold's EQUAL window) WITH the Lessons pin above, per
+          # L31: the Apps pin 86933c99 -> 7a69b63d632ab2efdbe4780fc063667027003607, the squash merge of Apps #172,
+          # the gate-copy companion cut after Site #433 merged. Both gate copies byte-identical
+          # there at 243f6ce1e9a6. Derived with git rev-parse on the Apps checkout, never typed.
+          # Moved 2026-09-23 (PASS C Autumn 2 batch 1's EQUAL window) WITH the Lessons pin above, per
+          # L31: the Apps pin 7a69b63d -> 96d1ef19c2653c79522c42c459d5bcb60aa42fdf, the squash merge of Apps #176,
+          # the gate-copy companion cut after Site #436 merged. Both gate copies byte-identical
+          # there at 26363228459d. Derived with git rev-parse on the Apps checkout, never typed.
+          # Moved 2026-09-23 (the hub follow-on's EQUAL window) WITH the Lessons pin above, per L31:
+          # the Apps pin 96d1ef19 -> 3b90f1a86c74b79ddf85bfccb50dd2f85459a63c, the squash merge of Apps #177, the
+          # gate-copy companion cut after Site #437 merged. Both gate copies byte-identical there at
+          # f7187d3d479a. Derived with git rev-parse on the Apps checkout, never typed.
+          # Moved 2026-09-23 (HUB1 v2's EQUAL window) WITH the Lessons pin above, per L31: the Apps pin
+          # 3b90f1a8 -> 2fd5621e985d257b272d46d4f368bc023f010bce, the squash merge of Apps #180 (Apps #179, D3's gate-copy companion,
+          # is in its history). Both gate copies byte-identical there at 4a7e791e2ffd. Derived with git
+          # rev-parse on the Apps checkout, never typed.
+          # Moved 2026-09-25 (Q12's EQUAL window) WITH the Lessons pin above, per L31: the Apps pin
+          # 2fd5621e -> 045088e8ca2a1032207f88eeb3180a812bb21cf1, the squash merge of Apps #184 (Apps #183, the gate-copy companion of the
+          # HUB1 v2 pure carrier, is in its history). Both gate copies byte-identical there at df52ea19df0f. Derived with git
+          # rev-parse on the Apps checkout, never typed.
+          # Moved 2026-09-25 (LAND-A2 Science window W2) WITH the Lessons pin above, per L31: the Apps pin
+          # 045088e8 -> 1ad001c5d395acc3bcaa95e9024c7be46adc170e, the squash merge of Apps #187 (Apps #185 and #182, earlier gate-copy
+          # companions, are in its history; none moves a published path). Both gate copies byte-identical there at 093c83fde6b7.
+          # Derived with git rev-parse on the Apps checkout, never typed.
+          # Moved 2026-09-26 (DLG-1 window W2) WITH the Lessons pin above, per L31: the Apps pin
+          # 1ad001c5 -> 9dc252315b2d7d6c39f0e058ded43f20056ef98f, the squash merge of Apps #189 (Apps #188, an earlier gate-copy
+          # companion, is in its history; neither moves a published path). Both gate copies byte-identical there at 78d68631124d.
+          # Derived with git rev-parse on the Apps checkout, never typed.
+          # Moved 2026-10-04 (Science Week 8 window W2) WITH the Lessons pin above, per L31: the Apps pin
+          # 9dc25231 -> 525dfb5c24939d67afb722d5b7811eaa5cd39d12, the squash merge of Apps #191 (Apps #190, an earlier gate-copy
+          # companion, is in its history; neither moves a published path). Both gate copies byte-identical there at 578fb3d82460.
+          # Derived with git rev-parse on the Apps checkout, never typed.
+          # Moved 2026-10-05 (RE Week 8 window W2) WITH the Lessons pin above, per L31: the Apps pin
+          # 525dfb5c -> a3cbbf8bd4f7e57ee8be5558976177605a17f474, the squash merge of Apps #193 (Apps #192, the companion of the Science pure
+          # carrier, is in its history; neither moves a published path). Both gate copies byte-identical there at e550f85b6c8d.
+          # Derived with git rev-parse on the Apps checkout, never typed.
+          # Moved 2026-10-08 (Names fix window W2) WITH the Lessons pin above, per L31: the Apps pin
+          # a3cbbf8b -> f998c185338feec2739484cb6998dc6500770e7e, the squash merge of Apps #195 (Apps #194, the companion of the RE pure
+          # carrier, is in its history; neither moves a published path). Both gate copies byte-identical there at 3aec43504479.
+          # Derived with git rev-parse on the Apps checkout, never typed.
+          # Moved 2026-10-09 (Names fix PR 9 window W2) WITH the Lessons pin above, per L31: the Apps pin
+          # f998c185 -> a24e63ea4c7e36352e53ad2e4124b61cce266adf, the squash merge of Apps #198 (Apps #196, a pure carrier, and
+          # #197, the Design Studio names fix, are in its history). Both gate copies byte-identical there at f7a8ff61c8cb.
+          # Derived with git rev-parse on the Apps checkout, never typed.
+          # Moved 2026-10-10 (jw-1 subject hub window W2) WITH the Lessons pin above, per L31: the Apps pin
+          # a24e63ea -> ec959709d8462cf55bb9f657f4bddb5dd6718d98, the squash merge of Apps #200 (Apps #199, the gate copy for the Lessons
+          # pure carrier, is in its history). Both gate copies byte-identical there at 026e105ad1a3.
+          # Derived with git rev-parse on the Apps checkout, never typed.
+          # Moved 2026-10-12 (os-4 patch set A25 window W2) WITH the Lessons pin above, per L31: the Apps pin
+          # ec959709 -> ed28514952b7cacd331cef2a752219a112bbd266, the squash merge of Apps #201, which changes only the gate copy (no published path).
+          # Both gate copies byte-identical there at 441f3b54533b. Derived with git rev-parse on the Apps checkout, never typed.
+          # Moved 2026-10-13 (io-3 Autumn 2 Week 1 window W2) WITH the Lessons pin above, per L31: the Apps pin
+          # ed285149 -> ddd0733155619d34340311f52d3720442efc6e91, the squash merge of Apps #203 (Apps #202 is in its history), which changes only the gate copy
+          # (no published path). Both gate copies byte-identical there at e24fa25aeaec. Derived with git rev-parse on the Apps checkout, never typed.
+          # Moved 2026-10-15 (Humanities Spring 1 window W1, ruling sb) WITH the Lessons pin above, per STANDING RULE L31: the Apps pin
+          # ddd07331 -> 49708f6d28a3c87aae7011b434e251e9e67eaa53, the squash merge of Apps #205, which changes only the gate copy (no published path).
+          # Both gate copies byte-identical there at fcb874249b4d. Derived with git rev-parse on the Apps checkout, never typed.
+          # Moved 2026-10-27 (M1, ruling wf-3) WITH the Lessons pin above, per STANDING RULE L31: the Apps pin 49708f6d -> dd908441664339a27dc59f5bd0364024c7a1c231,
+          # the squash merge of Apps #223, M1's gate-copy companion, which moves no published path. Both gate copies byte-identical there.
+          # Derived with git rev-parse on the Apps checkout, never typed.
+          # Moved 2026-11-24 (sixth lesson swap carrier move, ruling thread 24 November) WITH the Lessons pin above, per STANDING RULE L31: the Apps pin
+          # dd908441 -> f16d1bc1639171e1cd304afc7f8843f45afebb9f, the merge of Apps #248 on Apps main. The one published Apps path that moved
+          # (education-apps/index.html) is already admitted at both digests, so this move changes no admission row.
+          # Derived with git rev-parse on the Apps checkout, never typed.
+          # Moved 2026-11-24 (Apps BASE v4 Site-tree step, ruling thread) WITH the Lessons pin above, per STANDING RULE L31: the Apps pin
+          # f16d1bc1 -> b7f1a86d7d93a0b660e2535412a85d6d25194746, the merge of Apps #250 on Apps main (the BASE v4 card title). The Apps page, apps.json and the five Site
+          # files that carry the card title are admitted at their BASE v4 digests by Site #778, so this pin publishes them on the Site tree.
+          # Derived with git rev-parse on the Apps checkout, never typed.
+          # Pinned 24 December classroom changes for the linked project publications.
+          # Accessibility fixes on 28 tool pages (26 December 2026), Apps #276.
+          # Art Studio saves again, and clearer control names on 20 other tools (27 December 2026), Apps #278.
+          ref: bd9a874933cde39ad01a2d60c9f1a7ce4c913af5
           path: .sources/Apps
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - &python
+        uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - uses: actions/setup-node@v4
+      - &node
+        uses: actions/setup-node@v4
         with: {node-version: '22'}
-      - name: Install publication HTML parser
+      - &parser
+        name: Install publication HTML parser
         run: python -m pip install lxml==6.0.1
-      - name: Build all games with local dependencies
+      - &games
+        name: Build all games with local dependencies
         run: python domain-split/build_publications.py --lessons .sources/Lessons
+      - name: Top Picks lines equal the play shelf's own lines (ruling ug-4)
+        run: |
+          python tools/render_featured_lines.py --self-test
+          python tools/render_featured_lines.py --discovery domain-split/output/games/data/play-discovery.json --check
+      - name: Build education trees from complete source checkouts
+        run: |
+          python domain-split/build_education.py --self-test
+          python domain-split/lesson_display.py --self-test
+          python domain-split/build_education.py --lessons .sources/Lessons --apps .sources/Apps
+      - name: Report every changed digest for review if the build was rejected
+        if: failure()
+        run: |
+          PYTHONPATH=domain-split python - <<'PY'
+          from education_publication_admission import load_registry, admitted, census, HERE, TREES
+          expected = load_registry()['trees']
+          for tree in TREES:
+              folder = HERE / 'output' / tree
+              if not folder.is_dir():
+                  continue
+              actual = census(folder)
+              for path in sorted(set(expected[tree]) & set(actual)):
+                  if actual[path] not in admitted(expected[tree][path]):
+                      print('REVIEW', tree, actual[path], path)
+              print('Tree totals', tree, len(actual), 'extra', len(actual.keys()-expected[tree].keys()), 'absent', len(expected[tree].keys()-actual.keys()))
+          PY
+      - name: Fingerprint the education files and archive used by the browser checks
+        id: fault_inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s .sources/Lessons/tools/catalogue/PUBLICATION_ARCHIVE.json
+          digest=$(
+            find domain-split/output/education-{site,lessons,apps} .sources/Lessons/tools/catalogue/PUBLICATION_ARCHIVE.json -type f -print0 \
+              | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1
+          )
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ux2-inputs-${{ github.run_id }}
+          path: .sources/Lessons/tools/catalogue/PUBLICATION_ARCHIVE.json
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: domain-split-publications
+          path: domain-split/output
+          include-hidden-files: true
+          retention-days: 30
+
+  revisions:
+    name: Released revisions and save handoff
+    needs: scope
+    if: needs.scope.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - *site
+      - *lessons
+      - *python
+      - *node
+      - *parser
+      - *games
       - name: Check out the previously released Lessons pin for independent-release controls
         uses: actions/checkout@v4
         with:
           repository: MattRoper1977/Lessons
-          ref: 1a8e3b29ee4c5d306b9ce0fe0f601dacf3443a98
+          # Moved 2026-11-22 (Block_Builder pin fix, ruling thread 22 November): the pin 1a8e3b29 -> 357d841fbb3e7da9fb6bde1eab2e18e0650637b4,
+          # the merge of Lessons #810 and the Lessons commit Games/play-publication.json selects. The Play manifest has named
+          # Games/Block_Builder.html since the 6 Nov rename, and the old pin predates that file, so the build stopped at
+          # 'Required file missing'. Only this value moves: no assertion, threshold or allow-list. A planted missing manifest
+          # file still fails the build. Derived with git rev-parse on the Lessons checkout, never typed.
+          ref: 357d841fbb3e7da9fb6bde1eab2e18e0650637b4
           path: .sources/Previous-Lessons
           persist-credentials: false
-      - name: Prove both reviewed Orbital revisions and reject planted bytes
+      # J93 (B1): this control proves Play output only, and its checker reads only build-report.json and
+      # the games tree. At the legacy builder 0c1fd6c6 the --publication games build of this pin emits a
+      # games tree and build-report.json byte-identical to the default build's, so scoping it changes no
+      # checked byte; it only stops the education homepage binding (a newer Lessons contract) from running.
+      - name: Prove every registered revision route and reject planted bytes
         run: |
+          python domain-split/test_retired_planning.py --lessons .sources/Previous-Lessons
           mkdir -p audit-output/source-revisions
           python domain-split/play/check_source_revision_controls.py --lessons .sources/Lessons --output domain-split/output > audit-output/source-revisions/current.json
-          python domain-split/build_publications.py --lessons .sources/Previous-Lessons --output .previous-play-output
+          python domain-split/build_publications.py --lessons .sources/Previous-Lessons --output .previous-play-output --publication games
           python domain-split/play/check_source_revision_controls.py --lessons .sources/Previous-Lessons --output .previous-play-output > audit-output/source-revisions/previous.json
+      - name: Check out the exact reviewed Glitch receiver candidate
+        uses: actions/checkout@v4
+        with:
+          repository: MattRoper1977/Lessons
+          # Moved 2026-11-22 (Block_Builder pin fix, ruling thread 22 November): the pin 95146202 -> 357d841fbb3e7da9fb6bde1eab2e18e0650637b4,
+          # the merge of Lessons #810 and the Lessons commit Games/play-publication.json selects. The Play manifest has named
+          # Games/Block_Builder.html since the 6 Nov rename, and the old pin predates that file, so the build stopped at
+          # 'Required file missing'. Only this value moves: no assertion, threshold or allow-list. A planted missing manifest
+          # file still fails the build. Derived with git rev-parse on the Lessons checkout, never typed.
+          ref: 357d841fbb3e7da9fb6bde1eab2e18e0650637b4
+          path: .sources/Receiver-Lessons
+          persist-credentials: false
+      # J93 (B1): this control proves Play output only, and its checker reads only build-report.json and
+      # the games tree. At the legacy builder 0c1fd6c6 the --publication games build of this pin emits a
+      # games tree and build-report.json byte-identical to the default build's, so scoping it changes no
+      # checked byte; it only stops the education homepage binding (a newer Lessons contract) from running.
+      - name: Prove the receiver publication and every registered byte guard
+        run: |
+          python domain-split/build_publications.py --lessons .sources/Receiver-Lessons --output .receiver-play-output --publication games
+          python domain-split/play/check_source_revision_controls.py --lessons .sources/Receiver-Lessons --output .receiver-play-output > audit-output/source-revisions/receiver.json
       - name: Verify preview and save-transfer boundaries
         run: |
           python domain-split/check_preview.py
@@ -67,10 +544,63 @@ jobs:
           cmp domain-split/game-saves.html game-saves/index.html
           cmp domain-split/game-saves.js assets/game-saves.js
           cmp domain-split/game-storage-allowlist.json data/game-storage-allowlist.json
-      - name: Build education trees from complete source checkouts
+      - &browser_runtime
+        name: Install the established education browser test runtime
         run: |
-          python domain-split/build_education.py --self-test
-          python domain-split/build_education.py --lessons .sources/Lessons --apps .sources/Apps
+          npm install --no-save --no-package-lock playwright@1.54.2 linkedom@0.18.12
+          npx playwright install --with-deps chromium
+      - name: Prove the native save handoff and its planted preservation failures
+        run: |
+          node domain-split/check_stub_handoff.cjs
+          python3 domain-split/stub_handoff.py --fixture-output .receiver-play-output
+          python3 tools/hc3_handoff_publications.py --control .receiver-play-output
+          node domain-split/check_stub_handoff_browser.cjs .receiver-play-output audit-output/hc3-handoff
+      - name: Retain native handoff controls on every outcome
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: domain-split-native-handoff-${{ github.run_id }}-${{ github.run_attempt }}
+          path: audit-output/hc3-handoff/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-revisions-${{ github.run_id }}
+          path: audit-output/source-revisions/
+          retention-days: 30
+
+  separation:
+    name: Publication separation and retained education
+    needs: [scope, build]
+    if: needs.scope.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - *site
+      - *lessons
+      - *apps
+      - *python
+      - *node
+      - *parser
+      - &built
+        uses: actions/download-artifact@v4
+        with:
+          name: domain-split-publications
+          path: domain-split/output
+      - &same_bytes
+        name: The files under test are the files that were built
+        shell: bash
+        env:
+          EXPECTED: ${{ needs.build.outputs.input_digest }}
+        run: |
+          set -euo pipefail
+          actual=$(
+            find domain-split/output/education-{site,lessons,apps} .sources/Lessons/tools/catalogue/PUBLICATION_ARCHIVE.json -type f -print0 \
+              | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1
+          )
+          test "$actual" = "$EXPECTED"
+      - name: Prove AS1 authoring files cannot leak into education
+        run: python tools/as1/education-input-controls.py
       - name: Verify publication separation and retained education
         run: |
           python domain-split/check_publications.py
@@ -79,6 +609,11 @@ jobs:
           python domain-split/verify_education_tree_has_no_games.py --self-test
           python domain-split/verify_education_tree_has_no_games.py --output domain-split/output
           python domain-split/check_education_support.py
+          # UX2 B5 (s16): the homepage's audience rows and extra subject tiles follow a planted record
+          python domain-split/check_ux2_home.py --self-test
+          python domain-split/check_pathway_definitions.py --self-test --lessons .sources/Lessons
+          # Ruling 21 Dec 2026 (e): the front page slot builder, end to end against the pinned Lessons tree
+          python domain-split/home_slots.py --self-test --lessons .sources/Lessons
       # HC3 §8.2: the one Ko-fi URL the estate links must resolve. ko-fi.com
       # answers 200 for unknown pages too (measured: a nonsense slug came back
       # 200 on the first run), so the status line proves nothing on its own. The
@@ -101,6 +636,18 @@ jobs:
           python3 tools/count_marker.py --describe /tmp/kofi-real.html /tmp/kofi-control.html
           echo "configured $url -> HTTP $real_code, handle '$handle' appears $real_hits time(s)"
           echo "control   -> HTTP $ctrl_code, handle appears $ctrl_hits time(s)"
+          # 25 Nov 2026, owner's decision (ruling thread decision card): the host puts
+          # a bot wall in front of this runner on some days. When BOTH the page and
+          # the control come back 403 carrying the wall's own title, nothing about
+          # the link was measured, so the step warns and passes. One walled answer
+          # on its own, any other status, or a real page without the handle still
+          # fails below exactly as before.
+          real_wall=$(python3 tools/count_marker.py "<title>Just a moment" /tmp/kofi-real.html)
+          ctrl_wall=$(python3 tools/count_marker.py "<title>Just a moment" /tmp/kofi-control.html)
+          if [ "$real_code" = "403" ] && [ "$ctrl_code" = "403" ] && [ "$real_wall" -ge 1 ] && [ "$ctrl_wall" -ge 1 ]; then
+            echo "::warning::NOT CHECKED TODAY: the donation host walled both the configured page and the control (HTTP 403, bot interstitial). The link was not measured on this run."
+            exit 0
+          fi
           if [ "$real_code" != "200" ] || [ "$real_hits" -lt 1 ]; then echo "::error::the configured Ko-fi URL did not resolve to a page carrying the account handle"; exit 1; fi
           if [ "$ctrl_hits" -ge 1 ]; then echo "::error::the control page carries the handle too - this measurement cannot tell the account page from any other"; exit 1; fi
       - name: Verify shared usage database and service controls without production traffic
@@ -110,15 +657,43 @@ jobs:
           npm test
       - name: Verify current-source lesson discovery and audience preservation
         run: python domain-split/check_lesson_discovery.py --lessons .sources/Lessons
-      - name: Install the established education browser test runtime
-        run: |
-          npm install --no-save --no-package-lock playwright@1.54.2 linkedom@0.18.12
-          npx playwright install --with-deps chromium
+
+  catalogue:
+    name: Lesson catalogue and its preservation controls
+    needs: scope
+    if: needs.scope.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - *site
+      - *lessons
+      - *apps
+      - *python
+      - *node
+      - *parser
+      - *browser_runtime
       - name: Check lesson catalogue and its preservation controls
         run: |
           python .sources/Lessons/tools/catalogue/check_catalogue_static.py
           node .sources/Lessons/tools/catalogue/check_catalogue_dom.cjs
           python .sources/Lessons/tools/catalogue/verify_catalogue_contract_controls.py --lessons .sources/Lessons --apps .sources/Apps --canonical .
+
+  browser:
+    name: Browser checks on the education publication
+    needs: [scope, build]
+    if: needs.scope.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - *site
+      - *lessons
+      - *apps
+      - *python
+      - *node
+      - *parser
+      - *built
+      - *same_bytes
+      - *browser_runtime
       - name: Mount and exercise the actual education publication
         shell: bash
         env:
@@ -145,7 +720,7 @@ jobs:
             sleep 1
           done
           browser_status=0
-          node .sources/Lessons/tools/catalogue/verify_education_navigation.cjs || browser_status=1
+          node domain-split/check_education_navigation.cjs || browser_status=1
           node domain-split/check_resource_discovery.cjs || browser_status=1
           node domain-split/check_print_navigation.cjs || browser_status=1
           node domain-split/check_audience_discovery.cjs || browser_status=1
@@ -155,6 +730,12 @@ jobs:
           node domain-split/check_usage_discovery.cjs || browser_status=1
           node domain-split/check_shared_navigation.cjs || browser_status=1
           node domain-split/check_completion.cjs || browser_status=1
+          # UX2 B5: two-tap reachability of every pre-order href, money/third-party on / and pupil
+          # routes, the consent bar driven both ways, Appendix A copy and vocabulary, hrefs, hero,
+          # tiles = hub cards, sitemap — the dependent job runs the same gate with every planted mutation.
+          node domain-split/check_ux2_education.cjs || browser_status=1
+          # HC4 §7.1: /stats/on-this-device/ answers and reads one record back on BOTH origins (real → planted → restored)
+          node domain-split/check_device_stats_record.cjs _navigation-served domain-split/output/games || browser_status=1
           exit "$browser_status"
       - name: Save navigation and print evidence
         if: always()
@@ -162,6 +743,13 @@ jobs:
         with:
           name: education-navigation-${{ github.run_id }}
           path: audit-output/education-navigation/
+          retention-days: 30
+      - name: Save UX2 education gate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ux2-education-${{ github.run_id }}
+          path: audit-output/ux2-education/
           retention-days: 30
       - name: Save resource and app discovery evidence
         if: always()
@@ -183,11 +771,101 @@ jobs:
             audit-output/usage-discovery/
             audit-output/print-navigation/
             audit-output/completion/
-            audit-output/source-revisions/
           retention-days: 30
-      - uses: actions/upload-artifact@v4
+
+  ux2_faults:
+    name: Detect all nine planted education faults
+    needs: [scope, build]
+    if: needs.scope.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    # Nine complete browser runs took 29m31s on 22 December. Keep every
+    # negative control and its own limits, allowing time for runner setup.
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ux2-inputs-${{ github.run_id }}
+          path: ${{ runner.temp }}/ux2-inputs
+      - uses: actions/download-artifact@v4
         with:
           name: domain-split-publications
           path: domain-split/output
-          include-hidden-files: true
+      - name: Verify the previous job's exact education inputs
+        shell: bash
+        env:
+          EXPECTED: ${{ needs.build.outputs.input_digest }}
+        run: |
+          set -euo pipefail
+          mkdir -p .sources/Lessons/tools/catalogue
+          cp "$RUNNER_TEMP/ux2-inputs/PUBLICATION_ARCHIVE.json" .sources/Lessons/tools/catalogue/
+          actual=$(
+            find domain-split/output/education-{site,lessons,apps} .sources/Lessons/tools/catalogue/PUBLICATION_ARCHIVE.json -type f -print0 \
+              | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1
+          )
+          test "$actual" = "$EXPECTED"
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install the established education browser test runtime
+        run: |
+          npm install --no-save --no-package-lock playwright@1.54.2 linkedom@0.18.12
+          npx playwright install --with-deps chromium
+      - name: Exercise every planted fault against the same loopback publication
+        shell: bash
+        env:
+          MBM_EDUCATION_ORIGIN: http://127.0.0.1:4173
+          MBM_REQUIRE_TEACHING_PACKS: 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p _navigation-served/Lessons _navigation-served/Matt-s-Apps-
+          rsync -a domain-split/output/education-site/ _navigation-served/
+          rsync -a domain-split/output/education-lessons/ _navigation-served/Lessons/
+          rsync -a domain-split/output/education-apps/ _navigation-served/Matt-s-Apps-/
+          python -m http.server 4173 --bind 127.0.0.1 --directory _navigation-served > /tmp/navigation-http.log 2>&1 &
+          server=$!
+          python -m http.server 4174 --bind 127.0.0.1 --directory domain-split/output/games > /tmp/play-http.log 2>&1 &
+          play_server=$!
+          trap 'kill "$server" "$play_server" || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/Lessons/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node domain-split/check_ux2_education.cjs --red-proof
+      - name: Save fault detection evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ux2-faults-${{ github.run_id }}-${{ github.run_attempt }}
+          path: audit-output/ux2-education/ux2-education-red.json
+          if-no-files-found: error
           retention-days: 30
+
+  publications:
+    name: Complete separated publications
+    needs: [scope, build, revisions, separation, catalogue, browser, ux2_faults]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Every part passed, or none of its files changed
+        shell: bash
+        env:
+          PARTS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          parts = json.loads(os.environ['PARTS'])
+          scope = parts.pop('scope')
+          run = scope['outputs'].get('run')
+          for name, part in parts.items():
+              print(name + ': ' + part['result'])
+          want = {'true': 'success', 'false': 'skipped'}.get(run)
+          assert scope['result'] == 'success' and want and len(parts) == 6, 'The change could not be read, so nothing is proved.'
+          assert all(part['result'] == want for part in parts.values()), 'Not every part passed.'
+          print('Every part passed.' if run == 'true' else 'None of the listed files changed, so there was nothing to check.')
+          PY

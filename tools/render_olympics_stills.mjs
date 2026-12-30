@@ -27,7 +27,7 @@ const { chromium } = require('playwright');
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..');
-const OUT = path.join(ROOT, 'olympics');
+const OUT = path.join(ROOT, 'worldstage');
 const MAX_BYTES = 500 * 1024;
 
 function serve() {
@@ -72,9 +72,9 @@ const CLOCK = `(() => {
    Thumbnails stay real frames at the game's native 16:9, because a thumbnail
    SHOULD be a moment from play. */
 const SHOTS = [
-  { name: 'thumb-ceremony.png', w: 1280, h: 720, scene: 'ceremony', why: 'candidate 1 — the medal ceremony podium' },
-  { name: 'thumb-sprint.png', w: 1280, h: 720, scene: 'sprint', why: 'candidate 2 — the 100m under way' },
-  { name: 'thumb-skijump.png', w: 1280, h: 720, scene: 'skiJump', why: 'candidate 3 — the ski jump in flight' }
+  { name: 'thumb-ceremony.png', w: 960, h: 540, scene: 'ceremony', why: 'candidate 1 — the medal ceremony podium' },
+  { name: 'thumb-sprint.png', w: 960, h: 540, scene: 'sprint', why: 'candidate 2 — the 100m under way' },
+  { name: 'thumb-skijump.png', w: 960, h: 540, scene: 'skiJump', why: 'candidate 3 — the ski jump in flight' }
 ];
 
 /* Every string below is the game's own. "GLOBAL GAMES" and "CHAMPIONSHIP
@@ -134,7 +134,7 @@ for (const shot of (BANNER_ONLY ? [] : SHOTS)) {
   const ctx = await browser.newContext({ viewport: { width: shot.w, height: shot.h }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
   await page.addInitScript(CLOCK);
-  await page.goto(base + '/olympics/index.html', { waitUntil: 'commit' });
+  await page.goto(base + '/worldstage/index.html', { waitUntil: 'commit' });
   await page.waitForFunction(() => typeof window.__drive === 'function', null, { timeout: 20000 });
   for (let i = 0; i < 60; i++) await page.evaluate(() => window.__drive(8));
   await page.waitForFunction(() => !!window.__olympics, null, { timeout: 20000 });
@@ -143,9 +143,11 @@ for (const shot of (BANNER_ONLY ? [] : SHOTS)) {
     const drive = window.__drive;
     const app = window.MBMGlobalGames.app;
     const skip = document.querySelector('.mbm-skip'); if (skip) skip.click();
+    const mSkip = document.querySelector('[data-mbm-maker-splash]'); if (mSkip) mSkip.click();
     drive(80);
     if (scene === 'ambient') { drive(240); return; }   /* let the title scene settle into motion */
     document.getElementById('newGamesBtn').click(); drive(10);
+    const vSkip = document.querySelector('#v6-intro .v6-skip'); if (vSkip) vSkip.click(); drive(10);
     document.querySelector('[data-mode="ultimate"]').click(); drive(10);
     document.getElementById('autoAttrs').click(); drive(10);
     document.getElementById('beginTournament').click(); drive(20);
@@ -212,5 +214,5 @@ srv.close();
 
 console.log('Global Games — deterministic stills\n');
 for (const w of written) console.log(`  ${w.name.padEnd(22)} ${String((w.bytes / 1024).toFixed(0)).padStart(4)} KB   ${w.why}`);
-console.log(`\n${written.length}/${SHOTS.length} written to olympics/`);
+console.log(`\n${written.length}/${SHOTS.length} written to worldstage/`);
 process.exit(written.length === (BANNER_ONLY ? 1 : SHOTS.length + 1) ? 0 : 1);

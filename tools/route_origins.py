@@ -53,6 +53,13 @@ CENSUS = ROOT / 'reports/v6fin/V6FIN_W7_69_ROUTE_CENSUS_2026-09-03.json'
 POLICY = ROOT / 'domain-split/education_policy.py'
 BUILDER = ROOT / 'domain-split/build_education.py'
 CONFIG = ROOT / 'domain-split/config.json'
+
+# The builder's rename table, imported at load so a missing or broken module fails loudly.
+_DOMAIN_SPLIT = str(ROOT / 'domain-split')
+if _DOMAIN_SPLIT not in sys.path:
+    sys.path.insert(0, _DOMAIN_SPLIT)
+from play.route_renames import project as project_renames  # noqa: E402
+
 TEXT_SUFFIXES = {'.html', '.js', '.css', '.json', '.svg', '.webmanifest'}
 
 
@@ -100,6 +107,9 @@ def load_records(shelf=SHELF, census=CENSUS, policy=POLICY, builder=BUILDER, con
         cfg = json.loads(Path(config).read_text(encoding='utf-8'))
     except (OSError, ValueError, KeyError) as exc:
         raise Inconclusive(f'record unreadable: {exc}') from exc
+    # The census is frozen; read it through the builder's own rename projection so both sides
+    # match. Outside the try on purpose: a broken projection fails loudly, never INCONCLUSIVE.
+    census_rows = project_renames(census_rows)
     if not shelf_rows or not census_rows:
         raise Inconclusive('an empty shelf or census derives nothing')
     return dict(
@@ -199,7 +209,7 @@ def self_test():
     control('run 1: an alias stub points at its play destination',
             url_for(table, rec, '/Lessons/Games/Voxel_Frontier.html') == rec['play'] + '/voxel/')
     control('run 1: a lesson is education, unchanged',
-            origin_for(table, rec, '/Lessons/Science_Teesside/Build/SCI_B_W3_Backbones.html')[0] == rec['education'])
+            origin_for(table, rec, '/Lessons/Science/Build/SCI_B_W3_Backbones.html')[0] == rec['education'])
     n_stubs = len(stub_routes(table))
     control('run 1: the stub set is non-empty and every shelf route is in it',
             n_stubs > 0 and all(r in stub_routes(table) for r in rec['shelf'] if r not in rec['retained']),

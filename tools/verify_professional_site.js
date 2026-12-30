@@ -15,6 +15,7 @@
 const fs = require('fs');
 const path = require('path');
 const cp = require('child_process');
+const { createHash } = require('node:crypto');
 
 const ROOT = path.resolve(__dirname, '..');
 const SENTINEL = 'mbm-site-professional-design-upgrade-2026-08-07';
@@ -119,6 +120,21 @@ const HOME_TRUTH_REGIONS = Object.freeze([
     name: 'device-local-counter-panel',
     pattern: /<section\b(?=[^>]*\bid\s*=\s*["']mbmStats["'])[^>]*>[\s\S]*?<\/section>/i,
     replacement: '__MBM_AUTHORISED_LOCAL_COUNTER_PANEL__'
+  },
+  // Owner-chosen rename, 2026-11-22: the city driving game at /neonmeridian/
+  // takes the display name "Meridian Bay: Open Drive". Its New releases box
+  // names the game twice in visible copy. Each region admits exactly the old
+  // name or the new one inside the otherwise unchanged sentence, so every
+  // other word in the box stays in the preservation comparison.
+  {
+    name: 'city-driving-release-heading-name',
+    pattern: /<h3>NEW &middot; (?:Neon Meridian|Meridian Bay): Open Drive &mdash; a city built for driving\.<\/h3>/,
+    replacement: '<h3>NEW &middot; __MBM_AUTHORISED_CITY_DRIVING_NAME__: Open Drive &mdash; a city built for driving.</h3>'
+  },
+  {
+    name: 'city-driving-release-button-name',
+    pattern: /(<a class="dx-chip dx-main" href="\/neonmeridian\/">)Play (?:Neon Meridian|Meridian Bay) &rarr;(<\/a>)/,
+    replacement: '$1Play __MBM_AUTHORISED_CITY_DRIVING_NAME__ &rarr;$2'
   }
 ]);
 
@@ -146,8 +162,8 @@ const HOME_TRUTH_REGIONS = Object.freeze([
 const TOOLS_TRUTH_REGIONS = Object.freeze([
   {
     name: 'accreditation-tool-cards',
-    pattern: /(<div\b(?=[^>]*\bclass=["']tgrid["'])(?=[^>]*\bdata-sec=["']acc["'])[^>]*>)\s*(?:<article\b(?=[^>]*\bclass=["']tcard["'])(?=[^>]*\bdata-cat=["']acc["'])[^>]*>[\s\S]*?<\/article>\s*)+/i,
-    replacement: '$1__MBM_AUTHORISED_TOOLS_ACC_CARDS__\n'
+    pattern: /(<div\b(?=[^>]*\bclass=["']tgrid["'])(?=[^>]*\bdata-sec=["']acc["'])[^>]*>)\s*(?:<article\b(?=[^>]*\bclass=["']tcard["'])(?=[^>]*\bdata-cat=["']acc["'])[^>]*>[\s\S]*?<\/article>\s*)+|(<div\b(?=[^>]*\bclass=["']th-group["'])(?=[^>]*\bid=["']classroom-accreditation["'])[^>]*>\s*<h3\b[\s\S]*?<\/h3>\s*<ul\b[^>]*\bclass=["']th-grid["'][^>]*>)\s*(?:<li\b(?=[^>]*\bclass=["']tcard["'])(?=[^>]*\bdata-cat=["']acc["'])[^>]*>[\s\S]*?<\/li>\s*)+/i,
+    replacement: '$1$2__MBM_AUTHORISED_TOOLS_ACC_CARDS__\n'
   }
 ]);
 
@@ -165,11 +181,22 @@ function canonicalToolsCopy(html, failures, label) {
     failures.push(`${label}: approved tools refresh declaration is missing or invalid`);
     return s;
   }
+  const drawer = /<section\b(?=[^>]*\bclass=["']tx-tools["'])(?=[^>]*\bid=["']drawer["'])[^>]*>[\s\S]*?<\/section>/gi;
   for (const change of refresh.exactReplacements) {
     if (!change.name || typeof change.before !== 'string' || !change.before ||
         typeof change.after !== 'string' || !change.after || change.before === change.after) {
       failures.push(`${label}: approved tools refresh has an invalid exact replacement`);
       continue;
+    }
+    // Review 997 changes one science studio card after the existing accreditation
+    // region has been normalised. Only the complete reviewed drawer can take
+    // the previous public wording through the original exact comparisons.
+    if (change.name === 'public-words-tools-drawer') {
+      const versions = [...s.matchAll(drawer)];
+      if (versions.length === 1 && createHash('sha256').update(versions[0][0]).digest('hex') ===
+          'd5251fe6a470a343f67e83420962347018ab032f5e46bb9cdd136a1ef050a51f') {
+        s = s.replace(versions[0][0], () => change.after);
+      }
     }
     const occurrences = value => s.split(value).length - 1;
     const before = occurrences(change.before), after = occurrences(change.after);
@@ -181,7 +208,6 @@ function canonicalToolsCopy(html, failures, label) {
     .map(match => match[1]);
   assert(refresh.sectionOrders.some(allowed => JSON.stringify(allowed) === JSON.stringify(order)),
     `${label}: approved tools layout has an unreviewed section order`, failures);
-  const drawer = /<section\b(?=[^>]*\bclass=["']tx-tools["'])(?=[^>]*\bid=["']drawer["'])[^>]*>[\s\S]*?<\/section>/gi;
   const matches = [...s.matchAll(drawer)];
   assert(matches.length === 1 && matchCount(s, /<\/main>/gi) === 1,
     `${label}: approved tools layout requires exactly one complete drawer and main`, failures);
@@ -553,6 +579,13 @@ function requireMutation(home, from, to, label) {
  */
 const SELF_TEST_CONTROLS = Object.freeze([
   {
+    name: 'tools hub: changing the reviewed science studio title is rejected',
+    page: 'tools/index.html',
+    mutate: html => requireMutation(html, 'v4 FieldOps · Teacher Studio', 'v4 FieldOps · Unapproved title', 'tools science studio mutation'),
+    expect: 'new-finding-matching',
+    needle: 'approved tools refresh public-words-tools-drawer'
+  },
+  {
     name: 'tools hub: unapproved hero claim is rejected',
     page: 'tools/index.html',
     mutate: html => requireMutation(html, 'More teaching.', 'Guaranteed results.', 'tools hero claim mutation'),
@@ -576,7 +609,7 @@ const SELF_TEST_CONTROLS = Object.freeze([
   {
     name: 'tools hub: unrelated utility wording stays protected after reorder',
     page: 'tools/index.html',
-    mutate: html => requireMutation(html, 'Name picker, timer, groups and noise meter — ready on the whiteboard.', 'Unapproved new classroom claim.', 'tools utility wording mutation'),
+    mutate: html => requireMutation(html, '<h2 id="classroom-h">Classroom tools</h2>', '<h2 id="classroom-h">Unapproved new classroom claim</h2>', 'tools utility wording mutation'),
     expect: 'new-finding-matching',
     needle: 'authored body wording changed'
   },
@@ -603,8 +636,8 @@ const SELF_TEST_CONTROLS = Object.freeze([
     page: 'tools/index.html',
     mutate: (html) => requireMutation(
       html,
-      '<div class="bridge">',
-      '<article class="tcard" data-cat="acc" data-s="control probe"><span class="ci" aria-hidden="true">\u2705</span><h3>Control Probe</h3><p>Inserted by the self-test.</p><a class="go" href="../tools/">OPEN →</a></article>\n<div class="bridge">',
+      '</ul></div><div class="th-group" id="classroom-utilities"',
+      '<li class="tcard" data-cat="acc" data-s="control probe"><a class="th-card" href="/tools/" data-shelf="classroom" data-search="control probe"><span class="th-card-body"><span class="th-card-title">Control Probe</span><span class="th-card-desc">Inserted by the self-test.</span></span></a></li></ul></div><div class="th-group" id="classroom-utilities"',
       'tools accreditation-card mutation'
     ),
     expect: 'no-new-findings'
@@ -614,8 +647,8 @@ const SELF_TEST_CONTROLS = Object.freeze([
     page: 'tools/index.html',
     mutate: (html) => requireMutation(
       html,
-      'THE PROGRAMMES THE REGISTERS TRACK',
-      'THE PROGRAMMES THESE REGISTERS TRACK',
+      'Lesson collections that feed these registers',
+      'Lesson collections that feed all registers',
       'tools out-of-region prose mutation'
     ),
     expect: 'new-finding-matching',

@@ -35,6 +35,9 @@ on:
       - 'ouroboros/index.html'
       - 'novasiege/index.html'
       - 'games/index.html'
+      - 'tools/verify_published_live.mjs'
+      - 'tools/lib/play-edition-links.mjs'
+      - 'domain-split/play/additions.json'
       - '.github/workflows/published-live-verify.yml'
   schedule:
     - cron: '17 6 * * 1'
@@ -45,7 +48,7 @@ permissions:
 jobs:
   live:
     name: Prove the published paths are served
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       # TWO trees. The instrument comes from THIS ref because it is the thing

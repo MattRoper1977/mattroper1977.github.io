@@ -5,6 +5,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Account · Made by Matt</title>
 <meta name="description" content="Create, verify and manage your Made by Matt account. Sign in on another device to access the same account-backed member data.">
 <meta name="theme-color" content="#161D3D">
@@ -14,16 +15,17 @@
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="/assets/mbm-platform.css">
 <link rel="stylesheet" href="/assets/mbm-account.css">
+<!-- mbm-chrome:tokens --><link rel="stylesheet" href="/assets/mbm-tokens.css"><!-- /mbm-chrome:tokens -->
 </head>
 <body class="ma-page" data-mbm-adult-features="on">
 <a class="skip" href="#main">Skip to content</a>
-<header class="header mbm-site-header"><div class="bar"><a class="brand" href="/main/"><img src="/assets/brand/micro_mark.svg" alt=""><span><strong>MADE BY MATT</strong><small>Learn • Build • Explore</small></span></a><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav class="nav mbm-site-nav" id="nav" aria-label="Site navigation"><div class="mbm-primary-links"><a href="/games/">Games</a><a href="/Lessons/">Lessons</a><a href="/Matt-s-Apps-/">Apps</a><a href="/tools/">Tools</a><a href="/resources/">Resources</a></div><details class="mbm-nav-more"><summary>More</summary><div class="mbm-nav-panel"><a href="/main/">Main homepage</a><a href="/">Choose homepage</a><a href="/account/" aria-current="page">Account</a><a href="/members/">Members</a><a href="/stats/">Stats</a><a href="/main/#about">About</a><a href="/privacy/">Privacy</a></div></details></nav></div></header>
+<header class="header mbm-site-header"><div class="bar"><a class="brand" href="/main/"><img src="/assets/brand/micro_mark.svg" alt=""><span><strong>MADE BY MATT</strong></span></a><!-- mbm-chrome:menu --><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><!-- /mbm-chrome:menu --><nav class="nav mbm-site-nav" id="nav" aria-label="Site navigation"><div class="mbm-primary-links"><a href="/games/">Games</a><a href="/Lessons/">Lessons</a><a href="/Matt-s-Apps-/">Apps</a><a href="/tools/">Tools</a><a href="/resources/">Resources</a></div><details class="mbm-nav-more"><summary>More</summary><div class="mbm-nav-panel"><a href="/main/">Main homepage</a><a href="/">Choose homepage</a><a href="/account/" aria-current="page">Account</a><a href="/members/">Members</a><a href="/stats/">Stats</a><a href="/main/#about">About</a><a href="/privacy/">Privacy</a></div></details></nav></div></header>
 
 <main id="main">
 <section class="ma-hero">
 <p class="ma-eyebrow">Made by Matt account</p>
 <h1>One account, across your devices</h1>
-<p>Create an account once, then use the same sign-in on another computer, phone or browser. Public games, lessons, apps, tools and resources stay public.</p>
+<p>Create an account once, then use the same sign-in on another computer, phone or browser. Public lessons, apps, tools and resources stay public.</p>
 </section>
 
 <div class="ma-wrap">
@@ -73,7 +75,7 @@
 <h2>Useful, not a paywall</h2>
 <ul class="ma-list">
 <li>Your member favourites and account settings can follow you between devices.</li>
-<li>Existing public Games, Lessons, Apps, Tools and Resources remain available without an account.</li>
+<li>Existing public Lessons, Apps, Tools and Resources remain available without an account.</li>
 <li>Offline-first content keeps working; cloud sync simply waits until a connection returns.</li>
 <li>Joining the mailing list is a separate choice. Creating an account never subscribes you.</li>
 </ul>
@@ -96,7 +98,7 @@
 <div class="ma-panel">
 <p class="ma-kicker">Signed in</p>
 <div class="ma-identity"><div class="ma-avatar" id="avatar" aria-hidden="true">M</div><div><b id="accountName">Made by Matt member</b><span id="accountEmail"></span></div></div>
-<div class="ma-actions"><a class="ma-btn" href="/members/">Open Members</a><button class="ma-btn secondary" id="logoutBtn" type="button">Log out</button></div>
+<div class="ma-actions"><a class="ma-btn" href="/members/">Open Members</a><a class="ma-btn secondary" href="/account/admin/">Member admin</a><button class="ma-btn secondary" id="logoutBtn" type="button">Log out</button></div>
 <p class="ma-status" id="accountStatus" role="status" aria-live="polite"></p>
 </div>
 
@@ -124,7 +126,7 @@
 <h2>Delete account</h2>
 <p>Account deletion removes the authentication identity, profile and synchronised member data. It is permanent and cannot be undone.</p>
 <p>Mailing-list subscription is deliberately separate and is <b>not</b> removed by deleting your account. Unsubscribe first using Mailing preferences below, or the link in any mailing.</p>
-<p>Anything saved by a game or lesson on this device, and anything synced by a seven-word code, is not held against your account and is not reached by this deletion.</p>
+<p>Anything saved by a lesson or activity on this device, and anything synced by a seven-word code, is not held against your account and is not reached by this deletion.</p>
 <div class="ma-field"><label for="deleteConfirm">Type DELETE to confirm</label><input id="deleteConfirm" type="text" autocomplete="off" spellcheck="false"></div>
 <div class="ma-actions"><button class="ma-btn danger" id="deleteBtn" type="button">Delete my account</button></div>
 <p class="ma-status" id="deleteStatus" role="status" aria-live="polite"></p>
@@ -150,7 +152,7 @@
 </div>
 </main>
 
-<footer class="footer"><div class="bar"><div class="brand"><img src="/assets/brand/micro_mark.svg" alt=""><span><strong>MADE BY MATT</strong><small>Learn • Build • Explore</small></span></div><span class="muted">Interactive lessons, simulations and games · madebymatt.uk</span></div></footer>
+<footer class="footer"><div class="bar"><div class="brand"><img src="/assets/brand/micro_mark.svg" alt=""><span><strong>MADE BY MATT</strong><small>Learn • Build • Explore</small></span></div><span class="muted">Interactive lessons and simulations · madebymatt.uk</span></div></footer>
 <script src="/assets/mbm-account.js"></script>
 <script defer src="/assets/mbm-platform.js"></script>
 <script>
@@ -158,7 +160,18 @@
 'use strict';
 var $=function(s){return document.querySelector(s)};
 function setStatus(id,text,kind){var el=$(id);if(!el)return;el.textContent=text||'';el.className='ma-status'+(kind?' '+kind:'');}
-function busy(form,on){Array.prototype.forEach.call(form.querySelectorAll('button,input'),function(el){if(el.type!=='email'&&el.type!=='password'&&el.type!=='text'||on)el.disabled=!!on;});}
+var busyControls=new WeakMap();
+function busy(form,on){
+ if(on){
+  if(busyControls.has(form))return;
+  var controls=Array.prototype.map.call(form.querySelectorAll('button,input,select,textarea'),function(el){return {el:el,disabled:el.disabled}});
+  busyControls.set(form,controls);form.setAttribute('aria-busy','true');
+  controls.forEach(function(item){item.el.disabled=true});
+ }else{
+  (busyControls.get(form)||[]).forEach(function(item){item.el.disabled=item.disabled});
+  busyControls.delete(form);form.removeAttribute('aria-busy');
+ }
+}
 function showMode(mode,focusField){
  var login=$('#loginForm'),reg=$('#registerForm'),reset=$('#resetForm');
  login.hidden=mode!=='login';reg.hidden=mode!=='register';reset.hidden=mode!=='reset';
@@ -179,14 +192,14 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-show]'),function(b
 
 $('#loginForm').addEventListener('submit',function(e){e.preventDefault();var form=this;setStatus('#loginStatus','Logging in…');busy(form,true);MBMAccount.login($('#loginEmail').value,$('#loginPassword').value).then(function(){setStatus('#loginStatus','Logged in.','ok');form.reset()}).catch(function(err){setStatus('#loginStatus',err.message,'err')}).finally(function(){busy(form,false)})});
 var lastVerificationEmail='';
-$('#registerForm').addEventListener('submit',function(e){e.preventDefault();var form=this,p=$('#registerPassword').value,c=$('#registerConfirm').value,email=$('#registerEmail').value;if(p!==c){setStatus('#registerStatus','The two passwords do not match.','err');return}setStatus('#registerStatus','Creating your account…');busy(form,true);MBMAccount.register($('#registerName').value,email,p).then(function(r){lastVerificationEmail=r.email||email;if(r.needsConfirmation){setStatus('#registerStatus','Account created. Check your email to verify it, then return here to log in. If the message does not arrive, use Resend verification email.','ok');}else{setStatus('#registerStatus','Account created and signed in.','ok')}form.reset();if(lastVerificationEmail)$('#registerEmail').value=lastVerificationEmail}).catch(function(err){setStatus('#registerStatus',err.message,'err')}).finally(function(){busy(form,false)})});
+$('#registerForm').addEventListener('submit',function(e){e.preventDefault();var form=this,p=$('#registerPassword').value,c=$('#registerConfirm').value,email=$('#registerEmail').value;if(!$('#registerEmail').checkValidity()){setStatus('#registerStatus','Please enter a valid email address.','err');$('#registerEmail').focus();return}if(p.length<10){setStatus('#registerStatus','Use at least 10 characters for your password.','err');$('#registerPassword').focus();return}if(p!==c){setStatus('#registerStatus','The two passwords do not match.','err');$('#registerConfirm').focus();return}setStatus('#registerStatus','Creating your account…');busy(form,true);MBMAccount.register($('#registerName').value,email,p).then(function(r){lastVerificationEmail=r.email||email;if(r.needsConfirmation){setStatus('#registerStatus','Account created. Check your email to verify it, then return here to log in. If the message does not arrive, use Resend verification email.','ok');}else{setStatus('#registerStatus','Account created and signed in.','ok')}form.reset();if(lastVerificationEmail)$('#registerEmail').value=lastVerificationEmail}).catch(function(err){setStatus('#registerStatus',err.message,'err')}).finally(function(){busy(form,false)})});
 $('#resendVerification').addEventListener('click',function(){var email=($('#registerEmail').value||$('#loginEmail').value||lastVerificationEmail).trim();if(!email){setStatus('#registerStatus','Enter the account email address first, then resend verification.','err');return}this.disabled=true;setStatus('#registerStatus','Sending a new verification email…');MBMAccount.resendVerification(email).then(function(){lastVerificationEmail=email;setStatus('#registerStatus','A fresh verification email has been requested. Check your inbox and spam folder.','ok')}).catch(function(err){setStatus('#registerStatus',err.message,'err')}).finally(function(){$('#resendVerification').disabled=false})});
 $('#resetForm').addEventListener('submit',function(e){e.preventDefault();var form=this;setStatus('#resetStatus','Sending reset link…');busy(form,true);MBMAccount.resetPassword($('#resetEmail').value).then(function(){setStatus('#resetStatus','If that address belongs to an account, check its inbox for the reset link.','ok')}).catch(function(err){setStatus('#resetStatus',err.message,'err')}).finally(function(){busy(form,false)})});
 $('#recoveryForm').addEventListener('submit',function(e){e.preventDefault();var form=this,p=$('#newPassword').value,c=$('#newPasswordConfirm').value;if(p!==c){setStatus('#recoveryStatus','The two passwords do not match.','err');return}setStatus('#recoveryStatus','Updating password…');busy(form,true);MBMAccount.updatePassword(p).then(function(){setStatus('#recoveryStatus','Password updated. You can keep using this signed-in session.','ok');form.reset()}).catch(function(err){setStatus('#recoveryStatus',err.message,'err')}).finally(function(){busy(form,false)})});
 $('#profileForm').addEventListener('submit',function(e){e.preventDefault();var form=this;setStatus('#profileStatus','Saving…');busy(form,true);MBMAccount.updateDisplayName($('#profileName').value).then(function(){setStatus('#profileStatus','Display name saved.','ok')}).catch(function(err){setStatus('#profileStatus',err.message,'err')}).finally(function(){busy(form,false)})});
 $('#logoutBtn').addEventListener('click',function(){setStatus('#accountStatus','Logging out…');MBMAccount.logout().catch(function(err){setStatus('#accountStatus',err.message,'err')})});
 $('#migrateLegacy').addEventListener('click',function(){setStatus('#legacyStatus','Copying the old display name…');MBMAccount.migrateLegacyDisplayName().then(function(){setStatus('#legacyStatus','Display name copied. The old password record was not uploaded.','ok')}).catch(function(err){setStatus('#legacyStatus',err.message,'err')})});
-$('#removeLegacy').addEventListener('click',function(){if(MBMAccount.clearLegacyAccount()){setStatus('#legacyStatus','Old local account record removed from this browser. Existing game saves were not deleted.','ok');$('#removeLegacy').disabled=true}else setStatus('#legacyStatus','Could not remove the old browser record.','err')});
+$('#removeLegacy').addEventListener('click',function(){if(MBMAccount.clearLegacyAccount()){setStatus('#legacyStatus','Old local account record removed from this browser. Existing saved progress was not deleted.','ok');$('#removeLegacy').disabled=true}else setStatus('#legacyStatus','Could not remove the old browser record.','err')});
 $('#mailUnsubBtn').addEventListener('click',function(){var b=this;b.disabled=true;setStatus('#mailUnsubStatus','Updating your mailing preferences…');
  MBMAccount.unsubscribeMailing().then(function(state){
   /* This caller is authenticated and asking about their own verified address,
@@ -207,7 +220,7 @@ MBMAccount.subscribe(function(s){
  var name=(s.profile&&(s.profile.display_name||s.profile.name))||s.user.name||'Made by Matt member';
  $('#accountName').textContent=name;$('#accountEmail').textContent=s.user.email||'';$('#avatar').textContent=(name.trim().charAt(0)||'M').toUpperCase();$('#profileName').value=name==='Made by Matt member'?'':name;
  $('#syncLabel').textContent=s.online?'Member data is connected to your account and can follow you to another device.':'You are offline. Public content and local saves still work; account sync will resume when the connection returns.';
- var legacy=MBMAccount.legacyLocalProfile();$('#legacyPanel').hidden=!legacy;if(legacy){$('#legacyText').textContent='An older on-device profile for '+legacy.email+' exists in this browser. You can copy only its display name; its password record is never uploaded. If this cloud account uses the same email, existing per-account game save slots keep the same local slot tag.'}
+ var legacy=MBMAccount.legacyLocalProfile();$('#legacyPanel').hidden=!legacy;if(legacy){$('#legacyText').textContent='An older on-device profile for '+legacy.email+' exists in this browser. You can copy only its display name; its password record is never uploaded. If this cloud account uses the same email, existing per-account save slots keep the same local slot tag.'}
 });
 })();
 </script>

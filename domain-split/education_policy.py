@@ -1,3 +1,4 @@
+from play.route_renames import project as project_game_routes
 """Education publication boundary. Source and Play files are never removed.
 
 Classification follows the actual activity, not a marketing category. The
@@ -37,7 +38,15 @@ SOURCE_ONLY = {'README.md', 'HANDOVER.md', 'BACKLOG.md', 'PHONE_TEST_99.md',
                'images/README.md', 'data/visual-provenance.json', 'data/source-manifests/games.json',
                'data/source-manifests/lessons-resources.json', 'data/mbm-search-editorial.json',
                'data/new-release-occupants.json', 'data/tag-backfill.csv',
-               'data/hud-coverage.json', 'Lessons/data/hud-coverage.json', 'data/audience-homepages.json'}
+               'data/hud-coverage.json', 'Lessons/data/hud-coverage.json', 'data/audience-homepages.json',
+               # SW2-F W2. A verifier input, not site content: it is generated from this
+               # module's own classifier so tools can ask "who serves this route" without
+               # writing an origin down. Publishing it would serve readers nothing and would
+               # put a review-gated hash on a file that is regenerated whenever the split
+               # changes. SOURCE_ONLY is the estate's existing name for exactly that, which
+               # is why it already holds data/source-manifests/games.json and
+               # data/hud-coverage.json.
+               'data/estate-map.json'}
 
 
 def canonical(value, prefix='/'):
@@ -61,15 +70,18 @@ def excluded_asset(value, prefix='/'):
 
 
 def classifier(site, lessons):
-    census = json.loads((site/'reports/v6fin/V6FIN_W7_69_ROUTE_CENSUS_2026-09-03.json').read_text())['rows']
+    from play.route_renames import RENAMES
+    census = project_game_routes(json.loads((site/'reports/v6fin/V6FIN_W7_69_ROUTE_CENSUS_2026-09-03.json').read_text())['rows'])
     entries = json.loads((site/'data/mbm-search-index.json').read_text())['entries']
     known = {route_key(row['normalizedDecodedRoute']) for row in census}
+    known.update(route_key(m[k]) for m in RENAMES for k in ('old_route','route'))
     known.update(route_key(row['route']) for row in entries if row.get('category') == 'game')
     known.update(route_key('/Lessons/'+row['file']) for row in json.loads((lessons/'resources.json').read_text()) if row.get('type') == 'game')
     known.update(route_key(route) for route in MIGRATIONS)
     known.update({'/games', '/Games'})
     retained = {route_key(route) for route in EDUCATIONAL_ACTIVITIES}
     directories = {row['source']['path'].split('/')[0] for row in census if row['source']['repository'] == 'Site'}
+    directories.update(m['old'].split('/')[0] for m in RENAMES if m['repository']=='Site')
     directories.update(urlparse(row['route']).path.strip('/').split('/')[0] for row in entries if row.get('category') == 'game' and not row['route'].startswith(('/Lessons/', '/Games/')))
 
     def is_game(value, prefix='/'):

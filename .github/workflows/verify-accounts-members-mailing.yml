@@ -20,8 +20,13 @@ on:
       - 'supabase-schema.sql'
       - 'supabase/**'
       - 'tools/verify_accounts_members_mailing.js'
+      - 'tools/null_body_responses.js'
+      - 'tools/check_mailing_functions_live.py'
       - 'tools/verify_professional_site.js'
       - 'tools/test_member_merge.js'
+      - 'tools/test_account_admin_browser.cjs'
+      - 'domain-split/analytics-backend/tests/account-admin.test.mjs'
+      - 'domain-split/analytics-backend/package*.json'
       - 'docs/ACCOUNTS_MAILING_SETUP.md'
       - '.github/workflows/verify-accounts-members-mailing.yml'
   workflow_dispatch:
@@ -29,7 +34,7 @@ permissions:
   contents: read
 jobs:
   static-gate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -38,7 +43,27 @@ jobs:
       - name: Verify fail-closed account and mailing architecture
         run: |
           node tools/verify_accounts_members_mailing.js
+          python3 tools/check_mailing_functions_live.py --self-test
           node tools/test_member_merge.js
           node --check assets/mbm-account.js
           node --check assets/mbm-mailing.js
           node --check assets/mbm-platform.js
+      - name: Verify protected member administration in isolated PostgreSQL
+        run: |
+          npm ci --prefix domain-split/analytics-backend
+          node --test domain-split/analytics-backend/tests/account-admin.test.mjs
+      - name: Install browser for account retry and admin review
+        run: |
+          npm install --no-save --no-package-lock playwright@1.54.2
+          npx playwright install --with-deps chromium
+      - name: Verify form recovery and admin browser boundaries
+        env:
+          ACCOUNT_EVIDENCE_DIR: artifacts/account-admin
+        run: node tools/test_account_admin_browser.cjs
+      - name: Save member admin review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: account-admin-review
+          path: artifacts/account-admin
+          if-no-files-found: ignore

@@ -42,9 +42,15 @@ const html = fs.readFileSync(FILE, 'utf8');
 const bytes = Buffer.byteLength(html);
 const sha = crypto.createHash('sha256').update(html).digest('hex');
 
-/* The delivered artifact, pinned. Immutable historical fact, not a HEAD state. */
-const DELIVERED_SHA256 = 'c34226418ff016f1fae62ffadf14e15053935550d65e311e493d48c7b84cef04';
-const DELIVERED_BYTES = 50832;
+/* The delivered artifact, pinned. Immutable historical fact, not a HEAD state.
+ * Moved 2026-11-21 for the games upgrade batch 01 rebuild (ruling thread: the
+ * provenance pin moves to the newly gated bytes in the same PR, permitted edits
+ * re-derived). The upgraded file carries E1 x2, E2 x3 lines, E3, E4 x1 and E5 x1
+ * exactly as before; reversing them gives the pin below. The previous delivered
+ * artifact (c3422641..., 50832 bytes) stays recorded in
+ * reports/close/2026-08-05-apexrally-landing.md. */
+const DELIVERED_SHA256 = 'b4cfd88baf8e1e3d317b20d442c23c4cda5d6cf3d43b1a2918b4560e439cdaac';
+const DELIVERED_BYTES = 109317;
 
 /* The two permitted edits, as reversible rules. */
 const E1 = { name: 'storage key rename', from: "'mbm_apexrally_v1'", to: "'apexRally.v1'", expect: 2 };
@@ -54,6 +60,15 @@ const E1 = { name: 'storage key rename', from: "'mbm_apexrally_v1'", to: "'apexR
 const E4 = {
   from: '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
   to: '<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">',
+  expect: 1
+};
+/* E5 - the declaration unblock, 2026-09-07 (HC4 §3.3). The delivered court
+ * canvas declared touch-action:none, which blocks the browser's own pinch-zoom
+ * by declaration; the shipped file says pinch-zoom. Reversible like E1-E4, so
+ * DELIVERED_SHA256 stays the historical fact. */
+const E5 = {
+  from: '#court{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pinch-zoom}',
+  to: '#court{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}',
   expect: 1
 };
 const E2_LINES = [
@@ -81,6 +96,7 @@ function reverseEdits(src) {
    * handed over, not a number that drifts every time the platform adds a control. */
   s = stripExitRegion(s);
   s = s.split(E4.from).join(E4.to);
+  s = s.split(E5.from).join(E5.to);
   for (const line of E2_LINES) s = s.replace(line, '');
   s = s.split(E1.from).join(E1.to);
   return s;

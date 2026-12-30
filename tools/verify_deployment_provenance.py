@@ -56,10 +56,14 @@ Usage
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
+import os
+import re
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -114,7 +118,14 @@ class Transport:
             "Accept": "application/vnd.github+json",
             "User-Agent": "mbm-deployment-provenance",
         })
+        # Read the public Pages deployment only. Never forward a credential
+        # to another repository, a redirect or the public site.
+        token = os.environ.get("GITHUB_TOKEN")
+        if token and url == deployment_url(DEFAULT_REPO):
+            request.add_unredirected_header("Authorization", "Bearer " + token)
         with urllib.request.urlopen(request, timeout=timeout) as response:
+            if response.geturl() != url:
+                raise ValueError("Deployment lookup changed destination")
             return json.loads(response.read().decode("utf-8"))
 
     def get_bytes(self, url: str, timeout: float = 30.0) -> tuple[int, bytes]:
@@ -205,7 +216,18 @@ def is_served(rel: str) -> bool:
 
 
 def changed_served_files(base: str, expected: str) -> list[str]:
-    code, out = git("diff", "--name-only", base, expected)
+    # Positive witnesses only: a served path deleted between the two commits has
+    # no bytes at the expected commit to compare, so it is checked separately by
+    # removed_served_files() as a negative witness (the origin must stop serving it).
+    code, out = git("diff", "--name-only", "--diff-filter=d", base, expected)
+    if code != 0:
+        return []
+    return sorted(rel for rel in out.splitlines() if rel and is_served(rel))
+
+
+def removed_served_files(base: str, expected: str) -> list[str]:
+    """Served paths deleted between the two commits: each must now answer HTTP 404."""
+    code, out = git("diff", "--name-only", "--diff-filter=D", base, expected)
     if code != 0:
         return []
     return sorted(rel for rel in out.splitlines() if rel and is_served(rel))
@@ -214,6 +236,64 @@ def changed_served_files(base: str, expected: str) -> list[str]:
 def committed_bytes(sha: str, rel: str) -> bytes | None:
     code, out = git_bytes("show", f"{sha}:{rel}")
     return out if code == 0 else None
+
+
+def education_generator_inputs(sha: str) -> set[str]:
+    """Read the publisher's explicit policy at the expected immutable source.
+
+    Parse only the literal declaration; never execute historical builder code
+    or infer an exclusion from a missing publication file.
+    """
+    source = committed_bytes(sha, "domain-split/build_education.py")
+    if source is None:
+        raise ValueError("expected source has no education publisher policy")
+    try:
+        declarations = [node.value for node in ast.parse(source).body
+                        if isinstance(node, ast.Assign) and any(
+                            isinstance(target, ast.Name) and target.id == "SITE_GENERATOR_INPUTS"
+                            for target in node.targets)]
+        if len(declarations) != 1:
+            raise ValueError("expected one SITE_GENERATOR_INPUTS declaration")
+        paths = ast.literal_eval(declarations[0])
+        if not isinstance(paths, set) or not paths or any(
+                not isinstance(path, str) or not path or path.startswith("/")
+                or "\\" in path or any(part in {"", ".", ".."} for part in path.split("/"))
+                or "?" in path or "#" in path for path in paths):
+            raise ValueError("invalid SITE_GENERATOR_INPUTS paths")
+        return paths
+    except (SyntaxError, TypeError, ValueError) as error:
+        raise ValueError(f"invalid expected publisher exclusion policy: {error}") from error
+
+
+def education_source_only(sha: str) -> set[str]:
+    """Paths the education policy keeps out of the served tree by declaration.
+
+    domain-split/education_policy.py names them in SOURCE_ONLY (ledgers, source
+    manifests, the estate map). They are not publisher inputs with a 404 to
+    assert; they are files no visitor could ever download from this origin, so a
+    commit that changes one has not changed anything a witness could compare.
+    Read literally at the expected immutable source, like SITE_GENERATOR_INPUTS;
+    an older commit without the module declares nothing.
+    """
+    source = committed_bytes(sha, "domain-split/education_policy.py")
+    if source is None:
+        return set()
+    try:
+        declarations = [node.value for node in ast.parse(source).body
+                        if isinstance(node, ast.Assign) and any(
+                            isinstance(target, ast.Name) and target.id == "SOURCE_ONLY"
+                            for target in node.targets)]
+        if len(declarations) != 1:
+            raise ValueError("expected one SOURCE_ONLY declaration")
+        paths = ast.literal_eval(declarations[0])
+        if not isinstance(paths, set) or not paths or any(
+                not isinstance(path, str) or not path or path.startswith("/")
+                or "\\" in path or any(part in {"", ".", ".."} for part in path.split("/"))
+                or "?" in path or "#" in path for path in paths):
+            raise ValueError("invalid SOURCE_ONLY paths")
+        return paths
+    except (SyntaxError, TypeError, ValueError) as error:
+        raise ValueError(f"invalid expected source-only policy: {error}") from error
 
 
 def data_stamp_of(sha: str) -> str | None:
@@ -231,7 +311,7 @@ def data_stamp_of(sha: str) -> str | None:
     return ",".join(digests)
 
 
-def witness_pair(limit: int = 40) -> tuple[str, str] | None:
+def witness_pair() -> tuple[str, str] | None:
     """The most recent (parent, commit) where a *served* file changed.
 
     The controls need a pair Layer 3 can actually witness. Taking HEAD and its
@@ -239,7 +319,7 @@ def witness_pair(limit: int = 40) -> tuple[str, str] | None:
     docs/ leaves no witness, and the control then passes having exercised
     nothing - species 3, in the tool written to demonstrate species 3.
     """
-    code, out = git("rev-list", f"--max-count={limit}", "HEAD")
+    code, out = git("rev-list", "HEAD")
     if code != 0:
         return None
     for sha in out.split():
@@ -249,34 +329,28 @@ def witness_pair(limit: int = 40) -> tuple[str, str] | None:
     return None
 
 
+def deployment_url(repo: str) -> str:
+    return f"https://api.github.com/repos/{repo}/deployments?environment=github-pages&per_page=1"
+
+
 def deployed_sha(transport: Transport, repo: str) -> tuple[str | None, str]:
-    """What GitHub says is deployed, and where that answer came from.
+    """Read the Pages Actions deployment independently of the expected SHA.
 
-    Two sources are tried because access to them differs by token and by
-    environment. A source that errors is reported; it never silently becomes a
-    pass, and running out of sources is a failure, not an absence of opinion.
+    The old pages/builds/latest API still returns the last branch build from
+    September. It cannot attest an Actions deployment, even as a fallback.
+    The education receipt independently requires a successful deploy job.
     """
-    attempts = []
     try:
-        latest = transport.get_json(f"https://api.github.com/repos/{repo}/pages/builds/latest")
-        sha = (latest or {}).get("commit")
-        if sha:
-            return sha, "pages/builds/latest"
-        attempts.append("pages/builds/latest returned no commit")
-    except Exception as error:  # noqa: BLE001 - the reason is reported, not swallowed
-        attempts.append(f"pages/builds/latest unavailable ({type(error).__name__})")
-
-    try:
-        deployments = transport.get_json(
-            f"https://api.github.com/repos/{repo}/deployments?environment=github-pages&per_page=1"
-        )
-        if isinstance(deployments, list) and deployments:
-            return deployments[0]["sha"], "deployments?environment=github-pages"
-        attempts.append("deployments listed none")
-    except Exception as error:  # noqa: BLE001
-        attempts.append(f"deployments unavailable ({type(error).__name__})")
-
-    return None, "; ".join(attempts)
+        rows = transport.get_json(deployment_url(repo))
+    except Exception as error:
+        return None, f"deployments unavailable ({type(error).__name__})"
+    if not isinstance(rows, list) or len(rows) != 1 or not isinstance(rows[0], dict):
+        return None, "expected a single github-pages deployment"
+    row = rows[0]
+    sha = row.get("sha")
+    if row.get("environment") != "github-pages" or not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{40}", sha):
+        return None, "invalid github-pages deployment"
+    return sha, "deployments?environment=github-pages"
 
 
 def check_once(transport: Transport, expected: str, base_url: str, repo: str) -> list[tuple[str, str, str]]:
@@ -304,7 +378,42 @@ def check_once(transport: Transport, expected: str, base_url: str, repo: str) ->
         return findings
 
     source_witnesses = changed_served_files(reference, expected)
+    removed_witnesses = removed_served_files(reference, expected)
     if PUBLISHED_ROOT is not None:
+        try:
+            if expected != PUBLISHED_SHA:
+                raise ValueError("Publication artifact belongs to another expected SHA")
+            excluded = education_generator_inputs(expected)
+            if excluded.intersection(EDUCATION_OUTPUT_WITNESSES):
+                raise ValueError("publisher exclusion conflicts with mandatory output witnesses")
+            source_only = education_source_only(expected)
+            if source_only.intersection(EDUCATION_OUTPUT_WITNESSES):
+                raise ValueError("source-only policy conflicts with mandatory output witnesses")
+        except ValueError as error:
+            findings.append(("3 publisher exclusion policy", FAIL, str(error)))
+            return findings
+        # A changed source-only path (a ledger the generator reads, a source manifest)
+        # is never served, so it can be neither a witness nor a negative witness.
+        # Say which ones were set aside rather than dropping them silently.
+        set_aside = [rel for rel in source_witnesses if rel in source_only]
+        if set_aside:
+            findings.append(("3 source-only policy", PASS,
+                             f"{len(set_aside)} changed source-only path(s) not witnessed by policy: "
+                             + ", ".join(set_aside)))
+        source_witnesses = [rel for rel in source_witnesses if rel not in source_only]
+        # Excluded inputs are negative witnesses, not omitted checks. Check the
+        # complete explicit set, even on commits changing only another file.
+        for rel in sorted(excluded):
+            local = PUBLISHED_ROOT / rel
+            if local.exists() or local.is_symlink():
+                findings.append((f"3 excluded input {rel}", FAIL,
+                                 "publisher-excluded input leaked into the publication artifact"))
+            status, _ = transport.get_bytes(base_url.rstrip("/") + served_url(rel))
+            findings.append((f"3 excluded input {rel}", PASS if status == 404 else FAIL,
+                             "publisher-excluded input is absent at origin (HTTP 404)" if status == 404
+                             else f"excluded input must answer HTTP 404, origin answered HTTP {status}"))
+        source_witnesses = [rel for rel in source_witnesses if rel not in excluded]
+        removed_witnesses = [rel for rel in removed_witnesses if rel not in source_only and rel not in excluded]
         # Builder-only commits have no changed raw public-source path. Always
         # inspect the real outputs named by the education publication contract,
         # then include every public source path that changed. A passing deploy
@@ -312,7 +421,19 @@ def check_once(transport: Transport, expected: str, base_url: str, repo: str) ->
         witnesses = list(dict.fromkeys(EDUCATION_OUTPUT_WITNESSES + tuple(source_witnesses)))
     else:
         witnesses = source_witnesses[:3]
-    if not witnesses:
+        removed_witnesses = removed_witnesses[:3]
+    # Negative witnesses: a served file this deployment deletes must be gone at
+    # the origin. Absence is the evidence, so only 404 or 410 passes.
+    for rel in removed_witnesses:
+        status, _ = transport.get_bytes(base_url.rstrip("/") + served_url(rel))
+        if status in (404, 410):
+            findings.append((f"3 removed path {rel}", PASS, f"deleted at the expected commit and absent at origin (HTTP {status})"))
+        elif status == 0:
+            findings.append((f"3 removed path {rel}", FAIL, "the origin could not be reached from here at all"))
+        else:
+            findings.append((f"3 removed path {rel}", FAIL,
+                             f"deleted at the expected commit but the origin still answered HTTP {status}"))
+    if not witnesses and not removed_witnesses:
         findings.append(("3 origin witness", INCONCLUSIVE,
                          f"no served file differs between {short(reference)} and {short(expected)}, so the "
                          f"origin cannot tell them apart. Layer 2 carries the proof for this deployment"))
@@ -414,15 +535,152 @@ class FakeTransport(Transport):
     def get_json(self, url: str, timeout: float = 30.0):
         if "pages/builds/latest" in url:
             raise urllib.error.URLError("no pages access in the control")
-        return [{"sha": self.deployed}] if self.deployed else []
+        return [{"sha": self.deployed, "environment": "github-pages"}] if self.deployed else []
 
     def get_bytes(self, url: str, timeout: float = 30.0) -> tuple[int, bytes]:
         path = url.split("://", 1)[-1].split("/", 1)[-1]
         return self.files.get("/" + path, (404, b""))
 
 
+def witness_history_controls() -> None:
+    """An actual old served-file change must survive arbitrary tooling history."""
+    global ROOT
+    original_root = ROOT
+    try:
+        with tempfile.TemporaryDirectory(prefix="provenance-history-") as temporary:
+            ROOT = Path(temporary)
+            assert witness_pair() is None, "Unreadable Git history cannot supply a witness"
+            def run(*args):
+                code, output = git(*args)
+                assert code == 0, (args, output)
+                return output.strip()
+            def commit(message):
+                run("add", ".")
+                run("-c", "user.name=HC3 fixture", "-c", "user.email=fixture@example.invalid",
+                    "commit", "--quiet", "-m", message)
+                return resolve("HEAD")
+            run("init", "--quiet")
+            (ROOT / "docs").mkdir()
+            (ROOT / "docs/note.md").write_text("No published content yet\n")
+            commit("Documentation only")
+            assert witness_pair() is None, "No served-file history must remain inconclusive"
+            (ROOT / "index.html").write_text("<!doctype html><title>Before</title>\n")
+            before = commit("Original served page")
+            (ROOT / "index.html").write_text("<!doctype html><title>After</title>\n")
+            after = commit("Changed served page")
+            for index in range(45):
+                (ROOT / "docs/note.md").write_text("Tooling-only history " + str(index) + "\n")
+                commit("Documentation history " + str(index))
+            assert witness_pair() == (before, after), "Older served-file witness was hidden by tooling history"
+            # A deleted served file is a negative witness, never a positive one.
+            (ROOT / "gone.html").write_text("<!doctype html><title>Going</title>\n")
+            kept = commit("Served page that will be removed")
+            (ROOT / "gone.html").unlink()
+            (ROOT / "index.html").write_text("<!doctype html><title>After removal</title>\n")
+            removed = commit("Remove a served page and change another")
+            assert changed_served_files(kept, removed) == ["index.html"], "A deleted file was offered as a positive witness"
+            assert removed_served_files(kept, removed) == ["gone.html"], "A deleted served file was not listed for the 404 check"
+            new_home = (200, b"<!doctype html><title>After removal</title>\n")
+            gone_404 = check_once(FakeTransport(deployed=removed, files={"/": new_home}), removed,
+                                  "https://example.invalid/", "o/r")
+            assert verdict(gone_404) == PASS and any(l == "3 removed path gone.html" and st == PASS for l, st, _ in gone_404), \
+                ("A removed file answering 404 must pass", gone_404)
+            still = check_once(FakeTransport(deployed=removed, files={"/": new_home,
+                                                                       "/gone.html": (200, b"old")}), removed,
+                               "https://example.invalid/", "o/r")
+            assert verdict(still) == FAIL and any("still answered HTTP 200" in d for _, _, d in still), \
+                ("A removed file still served must go red", still)
+    finally:
+        ROOT = original_root
+
+
+def education_exclusion_controls() -> list[tuple[str, str, str]]:
+    """Exercise the publication path, including intentional absence and leaks."""
+    from unittest.mock import patch
+    module = sys.modules[__name__]
+    head = resolve("HEAD")
+    excluded = education_generator_inputs(head)
+    hook = "assets/arcade/rally-hooks.js"
+    assert hook in excluded
+    public = "assets/game-saves.js"
+    stub = "driving/RallyVector.html"
+    results = []
+    with tempfile.TemporaryDirectory(prefix="provenance-publication-") as temp:
+        root = Path(temp)
+        paths = (*EDUCATION_OUTPUT_WITNESSES, public, stub)
+        files = {}
+        for rel in paths:
+            target = root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(("published fixture " + rel).encode())
+            files[served_url(rel)] = (200, target.read_bytes())
+
+        def prove(name, want=FAIL, needle="", served=None, deployed=None):
+            findings = check_once(FakeTransport(deployed=deployed or head,
+                                                files=files if served is None else served),
+                                  head, "https://example.invalid/", "o/r")
+            assert verdict(findings) == want, (name, findings)
+            assert any(needle in detail and state == want for _, state, detail in findings), (name, findings)
+            if want == PASS:
+                matched = {layer.removeprefix("3 origin witness ") for layer, state, _ in findings
+                           if layer.startswith("3 origin witness ") and state == PASS}
+                assert set(paths) <= matched, (name, matched)
+                assert len([1 for layer, state, _ in findings
+                            if layer.startswith("3 excluded input ") and state == PASS]) == len(excluded)
+            results.append((name, PASS, f"{want}: {needle}"))
+
+        ledger = "data/hud-coverage.json"
+        assert ledger in education_source_only(head), "the fixture's source-only path must be declared by the policy"
+        with patch.object(module, "PUBLISHED_ROOT", root), patch.object(module, "PUBLISHED_SHA", head), \
+                patch.object(module, "changed_served_files", return_value=[hook, public, stub]), \
+                patch.object(module, "data_stamp_of", return_value=None):
+            prove("education excluded input absent; all output witnesses match", PASS, "served bytes match")
+            # A changed source-only path is set aside by policy, and said so; without the
+            # policy the same path is an unlisted missing asset and fails, as below.
+            with patch.object(module, "changed_served_files", return_value=[hook, public, stub, ledger]):
+                prove("changed source-only ledger is set aside by policy, visibly", PASS,
+                      "source-only path(s) not witnessed by policy: " + ledger)
+                with patch.object(module, "education_source_only", return_value=set()):
+                    prove("without the source-only policy the same ledger fails as missing",
+                          needle="not present at the expected commit")
+            with patch.object(module, "education_source_only", return_value={"index.html"}):
+                prove("source-only policy cannot name a mandatory output", needle="source-only policy conflicts")
+            leak = root / hook
+            leak.parent.mkdir(parents=True, exist_ok=True)
+            leak.write_bytes(b"leak")
+            prove("excluded input leaked into artifact", needle="leaked into the publication artifact")
+            leak.unlink()
+            for status in (200, 302, 403, 500, 0):
+                prove(f"excluded origin response {status} cannot pass", needle=f"origin answered HTTP {status}",
+                      served={**files, served_url(hook): (status, b"leak or error")})
+            (root / public).unlink()
+            prove("unlisted missing public asset cannot become an exclusion", needle="not present at the expected commit")
+            (root / public).write_bytes(files[served_url(public)][1])
+            prove("missing public origin asset still fails", needle="origin answered HTTP 404",
+                  served={key: value for key, value in files.items() if key != served_url(public)})
+            prove("stale mandatory output still fails", needle="origin is serving other bytes",
+                  served={**files, "/": (200, b"stale")})
+            prove("wrong deployed source SHA still fails", needle="expected", deployed=resolve("HEAD^"))
+            with patch.object(module, "PUBLISHED_SHA", "0" * 40):
+                prove("wrong artifact source SHA still fails", needle="another expected SHA")
+            with patch.object(module, "committed_bytes", return_value=None):
+                prove("missing source policy fails closed", needle="no education publisher policy")
+            with patch.object(module, "committed_bytes", return_value=b"SITE_GENERATOR_INPUTS = {'../escape'}"):
+                prove("unsafe exclusion policy fails closed", needle="invalid SITE_GENERATOR_INPUTS")
+            with patch.object(module, "committed_bytes", return_value=b"SITE_GENERATOR_INPUTS = {'index.html'}"):
+                prove("mandatory outputs cannot be excluded", needle="conflicts with mandatory output")
+            policy = committed_bytes(head, "domain-split/build_education.py")
+            with patch.object(module, "committed_bytes", return_value=policy) as reader:
+                assert education_generator_inputs(head) == excluded
+                reader.assert_called_once_with(head, "domain-split/build_education.py")
+            results.append(("policy is read at the expected immutable SHA", PASS, head))
+            prove("education publication restores green", PASS, "served bytes match")
+    return results
+
+
 def self_test() -> int:
     """Every control runs; none of them stops the others."""
+    witness_history_controls()
     head = resolve("HEAD")
     parent = resolve("HEAD^")
     if not head or not parent:
@@ -436,7 +694,7 @@ def self_test() -> int:
     # - would otherwise have produced a passing control that exercised nothing.
     pair = witness_pair()
     if pair is None:
-        print("  [ERROR] no commit in recent history changes a served file, so the "
+        print("  [ERROR] no commit in available history changes a served file, so the "
               "Layer 3 controls cannot be built", file=sys.stderr)
         return 1
     witness_parent, witness_commit = pair
@@ -457,7 +715,7 @@ def self_test() -> int:
         return served
 
     problems = 0
-    results: list[tuple[str, str, str]] = []
+    results: list[tuple[str, str, str]] = education_exclusion_controls()
 
     # The domain-split release picked domain-split/.gitignore as its third
     # witness and failed on the expected 404. Keep the real save-transfer
@@ -574,7 +832,7 @@ def main() -> int:
                   f"so it cannot serve as a negative control. Pass a commit that is not deployed.",
                   file=sys.stderr)
             return 1
-        if "expected" not in detail and "no source" not in detail:
+        if state != FAIL or not detail.startswith("deployed is ") or f", expected {expected[:7]} (via " not in detail:
             print(f"[FAIL] Layer 2 went red, but not because of the SHA - "
                   f"it did not reach the gate it tests ({detail})", file=sys.stderr)
             return 1

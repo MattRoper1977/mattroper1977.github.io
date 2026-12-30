@@ -9,7 +9,9 @@ on:
       - 'apexkick/**'
       - 'auroralinks/**'
       - 'houseolympiad/**'
+      - 'housegames/**'
       - 'olympics/**'
+      - 'worldstage/**'
       - 'relicforge/**'
       - 'voxel/**'
       - 'assets/cards/house-olympiad.svg'
@@ -34,7 +36,9 @@ on:
       - 'apexkick/**'
       - 'auroralinks/**'
       - 'houseolympiad/**'
+      - 'housegames/**'
       - 'olympics/**'
+      - 'worldstage/**'
       - 'relicforge/**'
       - 'voxel/**'
       - 'assets/cards/house-olympiad.svg'
@@ -111,8 +115,8 @@ jobs:
           node --check tools/verify_v4_games_deployment.mjs
           node --check tools/benchmark_v4_games_deployment.mjs
           node tools/verify_v4_games_deployment.mjs | tee artifacts/v4-games/static.log
-          sha256sum offbrand/index.html trailrunner/index.html apexkick/index.html auroralinks/index.html houseolympiad/index.html olympics/index.html relicforge/index.html voxel/index.html | tee artifacts/v4-games/deployed-sha256.txt
-          wc -c offbrand/index.html trailrunner/index.html apexkick/index.html auroralinks/index.html houseolympiad/index.html olympics/index.html relicforge/index.html voxel/index.html | tee artifacts/v4-games/deployed-bytes.txt
+          sha256sum offbrand/index.html trailrunner/index.html auroralinks/index.html housegames/index.html worldstage/index.html relicforge/index.html voxel/index.html | tee artifacts/v4-games/deployed-sha256.txt
+          wc -c offbrand/index.html trailrunner/index.html auroralinks/index.html housegames/index.html worldstage/index.html relicforge/index.html voxel/index.html | tee artifacts/v4-games/deployed-bytes.txt
 
       - name: Canonical generators and discovery gates
         env:
@@ -137,7 +141,7 @@ jobs:
   browser:
     name: Chromium, Android, Firefox and WebKit
     needs: static
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
@@ -181,7 +185,7 @@ jobs:
     name: Pinned 30-second before and after samples
     if: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.live != true) }}
     needs: static
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
