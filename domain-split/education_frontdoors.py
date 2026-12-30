@@ -360,13 +360,12 @@ def render(kind, origin, bp):
         teacher_picks = ''.join('<button type="button" class="fd-topic-btn" data-search-pick="' + esc(t) + '" aria-pressed="false">' + esc(PUBLIC_PATHWAY.get(t, t)) + '</button>'
                                 for t in ('Science', 'Humanities', 'Lifeskills', 'Art', 'BUILD', 'GROW', 'LAUNCH'))
         body = ('<section class="fd-hero fd-door-hero fd-hero-teachers wrap"><div class="fd-hero-panel"><p class="fd-eyebrow">TEACHERS</p><h1>Ready for your next lesson?</h1>'
-                '<p class="fd-lead">Find a lesson, gather your resources and get ready to teach.</p>'
-                '<p class="fd-hero-sub">Choose a subject, then look for <strong class="fd-path-word fd-path-base">BASE</strong>, <strong class="fd-path-word fd-path-track">TRACK</strong> or <strong class="fd-path-word fd-path-summit">SUMMIT</strong>.</p>'
                 + search(kind)
                 + '<div class="fd-topic-picks" role="group" aria-label="Quick search filters">' + teacher_picks + '</div>'
-                + '<div class="fd-actions">' + action('/Lessons/', 'Browse lessons →') + action('/resources/', 'Find unit packs', True)
-                + action('/spring-1/', 'Spring 1 lessons', True) + action('/spring-2/', 'Spring 2 lessons', True) + '</div></div>'
-                + hero_art(bp, kind) + '</section>')
+                + '</div>' + hero_art(bp, kind) + '</section>')
+        body += ('<div class="wrap"><div class="fd-actions" role="group" aria-label="Lessons and resources">'
+                 + action('/Lessons/', 'Browse lessons →') + action('/resources/', 'Find unit packs', True)
+                 + action('/spring-1/', 'Spring 1 lessons', True) + action('/spring-2/', 'Spring 2 lessons', True) + '</div></div>')
         body += ('<section class="fd-section wrap" id="teacher-recent" hidden aria-labelledby="teacher-recent-title">'
                  '<div class="fd-section-head"><h2 id="teacher-recent-title">Recently opened on this device</h2></div>'
                  '<div class="fd-recent-grid" id="teacher-recent-list"></div></section>')
@@ -381,6 +380,7 @@ def render(kind, origin, bp):
         body += ('<section class="fd-section wrap" id="teacher-fast-start" aria-labelledby="teacher-fast-heading">'
                  '<div class="fd-section-head fd-section-head-stack"><p class="fd-kicker">Cover lessons and tutoring</p>'
                  '<h2 id="teacher-fast-heading">Get ready in three steps</h2></div>'
+                 '<p class="fd-hero-sub">Choose a subject, then look for <strong class="fd-path-word fd-path-base">BASE</strong>, <strong class="fd-path-word fd-path-track">TRACK</strong> or <strong class="fd-path-word fd-path-summit">SUMMIT</strong>.</p>'
                  '<div class="fd-bento-grid fd-bento-three">'
                  + ''.join('<article class="fd-bento-card ' + cls + '"><div class="fd-bento-copy"><p class="fd-bento-kicker">' + esc(step) + '</p>'
                            '<h3>' + esc(title) + '</h3><p>' + esc(copy) + '</p></div></article>' for step, cls, title, copy in fast_steps)
