@@ -105,9 +105,9 @@ jobs:
           path: _play-lessons
           persist-credentials: false
 
-      - name: Reproduce the actual committed education and games publications
+      - name: Reproduce the committed Education publication
         # Main's builder makes the education SUBJECT. Games/main's pinned
-        # builder makes its independently deployed SUBJECT. The PR supplies
+        # builder makes its independently deployed SUBJECT below. The PR supplies
         # only the instruments. Using _tools/domain-split here would confuse
         # proposed pages with pages already authorised and deployed.
         #
@@ -127,7 +127,48 @@ jobs:
           python domain-split/build_education.py --lessons _education-lessons --apps _education-apps
           python domain-split/check_publications.py
           node domain-split/check_game_saves.cjs
-          python _play-site/domain-split/build_publications.py --lessons _play-lessons
+      # The Education fallback cannot reproduce Play. Fail independently if
+      # the pinned Play builder, its release receipt or its save checks fail.
+      - name: Reproduce the deployed Play catalogue and check saves
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$(git -C _shelf rev-parse HEAD)" == "7a27b3192d6a7e123e6a7d57fa1dcadd3e97f7e1" ]]; then
+            # Games #257, run 52223740531, build job 161495432106 at
+            # 2026-12-28 04:24 UTC. Only this pinned builder's 30-day
+            # update badges need the original calendar day for replay.
+            test "$(git -C _play-site rev-parse HEAD)" = "a969da85b96f40e361fe3823dddcc81cb03c8b57"
+            test "$(git -C _play-lessons rev-parse HEAD)" = "615744d34a9d3470bc9ccc5c95677d931c685548"
+            python - _play-site/domain-split/build_publications.py --lessons _play-lessons <<'PY'
+          from datetime import date
+          from pathlib import Path
+          import runpy
+          import sys
+
+          sys.argv = sys.argv[1:]
+          root = Path(sys.argv[0]).resolve().parent
+          sys.path.insert(0, str(root))
+          from play import build
+          if Path(build.__file__).resolve() != root / 'play/build.py':
+              raise RuntimeError('Play renderer outside the pinned checkout')
+
+          class PublicationDate(date):
+              @classmethod
+              def today(cls):
+                  return cls(2026, 12, 28)
+
+          build.date = PublicationDate
+          runpy.run_path(sys.argv[0], run_name='__main__')
+          PY
+            # SHA-256 pinned to the six identical catalogue pages delivered
+            # on 2026-12-28 by Games #257, standalone-games-review artifact
+            # 18020838748. Reject badge drift before comparing every live URL.
+            for page in {,games/,for/pupils/,main/,Games/,Lessons/}index.html; do
+              echo "b59a421dff3188c41222df8971d16838ed8fdc1dd0179c7ce1ea5b2fd410fefa  _play-site/domain-split/output/games/$page" | sha256sum --check -
+            done
+          else
+            python _play-site/domain-split/build_publications.py --lessons _play-lessons
+          fi
           node _play-site/domain-split/check_game_saves.cjs
 
       - name: Check out the merge ref (main + this pull request) as the candidate
