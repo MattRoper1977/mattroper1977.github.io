@@ -697,10 +697,10 @@ CATCHUP_SET = {
     CLASS_ROOT + 'my_tools_sw.js': 'cc418f2a483e5b80048c9f3e3dfa46ba28d2af0340f7be6b3bd038b642beeaba',
 }
 CATCHUP_KEYS = tuple(k for k in CATCHUP_SET if CATCHUP_SET[k] != SCIENCE_SET[k])
-# Lessons #1219 (30 Dec 2026) removes marking labels from the packed text of 31 Spring 1 lessons and
-# changes no worker, cache or storage-manager line. It needs the same twelve other files as the page above.
-CARD_LABEL_PAGE_SHA = 'eabaff6c50dbf83299763817706359e657829b6e60a7aa1f73691cca5329acc6'
-CATCHUP_PAGE_SHAS = (CARD_LABEL_PAGE_SHA,)
+# Lessons #1219 (30 Dec 2026) removes marking labels from the packed text of 31 Spring 1 lessons, starts
+# once-a-week subjects on their first Spring lesson, and changes no worker, cache or storage-manager line. It needs the same twelve other files as the page above.
+SPRING1_START_PAGE_SHA = '2c0533d3554df001ebfdebe96867c7ce2313009f547363d066d5ad1dd41979a5'
+CATCHUP_PAGE_SHAS = (SPRING1_START_PAGE_SHA,)
 
 def catchup_set_for(page_digest):
     route = CLASS_ROOT + 'My_tools.html'
