@@ -704,7 +704,9 @@ SPRING1_START_PAGE_SHA = '2c0533d3554df001ebfdebe96867c7ce2313009f547363d066d5ad
 CARRIED_BOARDS_PAGE_SHA = '1148995739f309330564e60fc27289fd8b0179d266f2371c4303013a6f3a770c'
 # Pinned 30 December 2026: the My tools page of Lessons #1221, which sets the agreed LAUNCH RSE order and opens three more rebuilt boards. No worker, cache or storage-manager line changes.
 RSE_ORDER_PAGE_SHA = '191de8c26ff3a0e4fb9963cd4221c0d4babafb1c95db3a3394d3e346b29fe8f9'
-CATCHUP_PAGE_SHAS = (CARRIED_BOARDS_PAGE_SHA, RSE_ORDER_PAGE_SHA)
+# Pinned 30 December 2026: the My tools page of Lessons #1222, which rewords one board step and stops a lesson showing another lesson's steps. No worker, cache or storage-manager line changes.
+STEP_WORDING_PAGE_SHA = 'c9aaaecca0766371ecb1588245b0134b4258975da27f28c24fcaeeef03a30813'
+CATCHUP_PAGE_SHAS = (RSE_ORDER_PAGE_SHA, STEP_WORDING_PAGE_SHA)
 
 def catchup_set_for(page_digest):
     route = CLASS_ROOT + 'My_tools.html'
