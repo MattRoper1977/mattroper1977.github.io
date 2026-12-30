@@ -697,6 +697,14 @@ CATCHUP_SET = {
     CLASS_ROOT + 'my_tools_sw.js': 'cc418f2a483e5b80048c9f3e3dfa46ba28d2af0340f7be6b3bd038b642beeaba',
 }
 CATCHUP_KEYS = tuple(k for k in CATCHUP_SET if CATCHUP_SET[k] != SCIENCE_SET[k])
+# Lessons #1219 (30 Dec 2026) removes marking labels from the packed text of 31 Spring 1 lessons, starts
+# once-a-week subjects on their first Spring lesson, and changes no worker, cache or storage-manager line. It needs the same twelve other files as the page above.
+SPRING1_START_PAGE_SHA = '2c0533d3554df001ebfdebe96867c7ce2313009f547363d066d5ad1dd41979a5'
+CATCHUP_PAGE_SHAS = (SPRING1_START_PAGE_SHA,)
+
+def catchup_set_for(page_digest):
+    route = CLASS_ROOT + 'My_tools.html'
+    return {**CATCHUP_SET, route: page_digest} if page_digest in CATCHUP_PAGE_SHAS else CATCHUP_SET
 
 def science_page_for(page_digest):
     route = CLASS_ROOT + 'My_tools.html'
@@ -704,8 +712,9 @@ def science_page_for(page_digest):
 
 
 def companion_mismatches(found):
-    if any(found.get(k) == CATCHUP_SET[k] for k in CATCHUP_KEYS):
-        return [k for k, v in CATCHUP_SET.items() if found.get(k) != v]
+    wanted = catchup_set_for(found.get(CLASS_ROOT + 'My_tools.html'))
+    if any(found.get(k) == wanted[k] for k in CATCHUP_KEYS):
+        return [k for k, v in wanted.items() if found.get(k) != v]
     page = science_page_for(found.get(CLASS_ROOT + 'My_tools.html'))
     if any(found.get(route) == value for route, value in {**SCIENCE_UPDATES, **page}.items()):
         return [route for route, value in {**SCIENCE_SET, **page}.items() if found.get(route) != value]
@@ -721,7 +730,7 @@ def offline_cache_unreviewed(route,data,worker=None,page=None):
     """True when these bytes at this route register a service worker or open a cache outside the reviewed exception."""
     if worker is None and page is None and route in COMPANION_PAIR:
         digest = sha256(data).hexdigest()
-        if digest in (CATCHUP_SET[route], companion_pair_for(digest)[route], {**SCIENCE_SET, **science_page_for(digest)}[route]):
+        if digest in (catchup_set_for(digest)[route], companion_pair_for(digest)[route], {**SCIENCE_SET, **science_page_for(digest)}[route]):
             return False
     worker=REVIEWED_OFFLINE_WORKER if worker is None else worker; page=REVIEWED_OFFLINE_PAGE if page is None else page
     text=data.decode('utf-8',errors='replace')
@@ -930,14 +939,17 @@ def self_test():
               and not companion_mismatches(SCIENCE_SET))
     passed = (passed and len(CATCHUP_KEYS) == 3 and len(CATCHUP_SET) == len(set(CATCHUP_SET.values())) == 13
               and not companion_mismatches(CATCHUP_SET))
-    for route in CATCHUP_SET:
-        missing = CATCHUP_SET.copy()
-        del missing[route]
-        passed = (passed and companion_mismatches(missing) == [route]
-                  and companion_mismatches({**CATCHUP_SET, route: '0' * 64}) == [route])
-    for route in CATCHUP_KEYS:
-        passed = (passed and companion_mismatches({**CATCHUP_SET, route: SCIENCE_SET[route]}) == [route]
-                  and bool(companion_mismatches({**SCIENCE_SET, route: CATCHUP_SET[route]})))
+    for catchup in (CATCHUP_SET, *(catchup_set_for(page_sha) for page_sha in CATCHUP_PAGE_SHAS)):
+        passed = (passed and len(set(catchup.values())) == 13 and not companion_mismatches(catchup))
+        for route in catchup:
+            missing = catchup.copy()
+            del missing[route]
+            passed = (passed and companion_mismatches(missing) == [route]
+                      and companion_mismatches({**catchup, route: '0' * 64}) == [route])
+        for route in CATCHUP_KEYS:
+            passed = (passed and companion_mismatches({**catchup, route: SCIENCE_SET[route]}) == [route]
+                      and bool(companion_mismatches({**SCIENCE_SET, route: catchup[route]})))
+    passed = passed and all(catchup_set_for(page_sha) != CATCHUP_SET for page_sha in CATCHUP_PAGE_SHAS)
     for route in SCIENCE_SET:
         missing = SCIENCE_SET.copy()
         del missing[route]
