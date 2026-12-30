@@ -702,7 +702,9 @@ CATCHUP_KEYS = tuple(k for k in CATCHUP_SET if CATCHUP_SET[k] != SCIENCE_SET[k])
 SPRING1_START_PAGE_SHA = '2c0533d3554df001ebfdebe96867c7ce2313009f547363d066d5ad1dd41979a5'
 # Lessons #1220 (30 Dec 2026) opens the rebuilt boards for 16 carried lessons in Spring 1. No worker, cache or storage-manager line changes.
 CARRIED_BOARDS_PAGE_SHA = '1148995739f309330564e60fc27289fd8b0179d266f2371c4303013a6f3a770c'
-CATCHUP_PAGE_SHAS = (SPRING1_START_PAGE_SHA, CARRIED_BOARDS_PAGE_SHA)
+# Lessons #1221 (30 Dec 2026) sets the agreed LAUNCH RSE order and opens three more rebuilt boards. No worker, cache or storage-manager line changes.
+RSE_ORDER_PAGE_SHA = '191de8c26ff3a0e4fb9963cd4221c0d4babafb1c95db3a3394d3e346b29fe8f9'
+CATCHUP_PAGE_SHAS = (CARRIED_BOARDS_PAGE_SHA, RSE_ORDER_PAGE_SHA)
 
 def catchup_set_for(page_digest):
     route = CLASS_ROOT + 'My_tools.html'
