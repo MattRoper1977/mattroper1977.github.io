@@ -1,9 +1,7 @@
-/* Shared hub tile component & AAA studio polish (S-1-2, S-7-3).
+/* Shared hub tile component (S-1-2, design ruling 16:47Z).
  * Scoped strictly to hub surfaces (home, the five audience pages, Lessons, Resources, Tools).
  * Preserves education-palette surface backgrounds, 12px border-radius and elevation while
- * enforcing 44x44px touch targets, high-visibility focus rings, house-style illustrations,
- * compact hero, current-week featured block, 3 primary chips + All files, 160/180ms motion
- * (prefers-reduced-motion honoured) and WCAG AAA (>= 7:1) contrast.
+ * enforcing 44x44px touch targets, high-visibility focus rings and WCAG AAA (>= 7:1) contrast.
  */
 
 :root {
@@ -14,11 +12,7 @@
   --mbm-tile-kicker: #472300;
   --mbm-tile-focus: #0b3d2c;
   --mbm-tile-chip-bg: #f4efe4;
-  --mbm-tile-chip-border: #8e9bb0;
-  --mbm-tile-border: #d5ccbc;
-  --mbm-polish-fast: 160ms;
-  --mbm-polish-reveal: 180ms;
-  --mbm-polish-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --mbm-tile-chip-border: #b8c2d4;
 }
 
 html[data-theme="dark"],
@@ -30,8 +24,7 @@ body[data-theme="dark"] {
   --mbm-tile-kicker: #ffd8a8;
   --mbm-tile-focus: #f2b84b;
   --mbm-tile-chip-bg: #182e49;
-  --mbm-tile-chip-border: #5a789e;
-  --mbm-tile-border: #263e5c;
+  --mbm-tile-chip-border: #4a6688;
 }
 
 html[data-theme="highlumen"],
@@ -44,10 +37,9 @@ body[data-theme="highlumen"] {
   --mbm-tile-focus: #000000;
   --mbm-tile-chip-bg: #ffffff;
   --mbm-tile-chip-border: #000000;
-  --mbm-tile-border: #000000;
 }
 
-/* 1. Base geometry, touch-target floor (44x44px) & 160/180ms motion for all hub tiles */
+/* 1. Base geometry & touch-target floor (44x44px) for all hub tiles */
 .mbm-tile,
 [data-mbm-tile],
 .home-door-card,
@@ -71,40 +63,6 @@ a.home-subject-tile,
   min-height: 44px;
   color: var(--mbm-tile-ink);
   position: relative;
-  border-color: var(--mbm-tile-border);
-  transition: transform var(--mbm-polish-fast) var(--mbm-polish-ease),
-              box-shadow var(--mbm-polish-fast) var(--mbm-polish-ease),
-              border-color var(--mbm-polish-fast) var(--mbm-polish-ease);
-  animation: mbm-tile-reveal var(--mbm-polish-reveal) var(--mbm-polish-ease) both;
-}
-
-@keyframes mbm-tile-reveal {
-  from {
-    box-shadow: 0 0 0 rgba(13, 30, 45, 0);
-  }
-  to {
-    box-shadow: var(--mbm-tile-shadow);
-  }
-}
-
-a.mbm-tile:hover,
-.mbm-tile[data-mbm-tile-bound="true"]:hover,
-.home-door-card:hover,
-a.home-subject-tile:hover,
-.home-tool-card:hover,
-.th-card:hover {
-  border-color: var(--mbm-tile-focus);
-  box-shadow: 0 6px 18px rgba(13, 30, 45, 0.14);
-}
-
-a.mbm-tile:active,
-.mbm-tile[data-mbm-tile-bound="true"]:active,
-.home-door-card:active,
-a.home-subject-tile:active,
-.home-tool-card:active,
-.th-card:active {
-  box-shadow: 0 2px 6px rgba(13, 30, 45, 0.1);
-  transition-duration: 100ms;
 }
 
 /* Interactive controls inside hub tiles: >= 44x44px touch targets */
@@ -137,9 +95,12 @@ a.home-subject-tile:active,
 }
 
 a.home-door-card,
-a.home-subject-tile,
 a.home-tool-card,
-a.th-card,
+a.th-card {
+  text-decoration: none;
+}
+
+a.home-subject-tile,
 .tiles > a.tile,
 #added-rail a.acard {
   display: flex;
@@ -157,169 +118,7 @@ a.th-card,
   gap: 0.5rem;
 }
 
-/* 2. Compact hero ("Real lessons, real packs, real games") & house-style illustrations */
-.home-masthead {
-  padding-block: 1.5rem;
-}
-
-.home-masthead-inner {
-  gap: 1rem;
-}
-
-.home-brand-copy h1#home-title.home-descriptor {
-  font-size: clamp(1.5rem, 2.2vw + 0.95rem, 2.125rem);
-  line-height: 1.18;
-  letter-spacing: -0.022em;
-}
-
-.home-brand-copy h1#home-title .mbm-hero-sub {
-  display: block;
-  margin-top: 0.35rem;
-  font-size: clamp(0.9375rem, 0.35vw + 0.85rem, 1.0625rem);
-  font-weight: 600;
-  line-height: 1.45;
-  letter-spacing: normal;
-  color: var(--mbm-tile-muted);
-}
-
-.home-masthead-inner::after {
-  content: "";
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  height: 96px;
-  border-radius: 12px;
-  border: 1px solid var(--mbm-tile-border);
-  background: var(--mbm-tile-chip-bg) url("/assets/tiles/hero-classroom.webp") center / cover no-repeat;
-  flex-shrink: 0;
-}
-
-@media (min-width: 48rem) {
-  .home-masthead-inner::after {
-    width: 220px;
-    height: 112px;
-  }
-}
-
-.home-door-card::before,
-.ad-card::before,
-.home-tool-card::before,
-.th-card::before {
-  content: "";
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  height: 84px;
-  margin-bottom: 0.65rem;
-  border-radius: 8px;
-  border: 1px solid var(--mbm-tile-border);
-  background-color: var(--mbm-tile-chip-bg);
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  flex-shrink: 0;
-}
-
-.home-door-card:nth-child(1)::before {
-  background-image: url("/assets/tiles/door-pupils.webp");
-}
-
-.home-door-card:nth-child(2)::before {
-  background-image: url("/assets/tiles/door-teachers.webp");
-}
-
-.home-door-card:nth-child(3)::before {
-  background-image: url("/assets/tiles/door-parents.webp");
-}
-
-.home-door-card:nth-child(4)::before {
-  background-image: url("/assets/tiles/door-schools.webp");
-}
-
-.ad-card:nth-child(1)::before {
-  background-image: url("/assets/tiles/door-schools.webp");
-}
-
-.ad-card:nth-child(2)::before {
-  background-image: url("/assets/tiles/door-teachers.webp");
-}
-
-.ad-card:nth-child(3)::before {
-  background-image: url("/assets/tiles/tool-uas.webp");
-}
-
-.home-tool-card:nth-child(1)::before,
-.th-card:nth-child(odd)::before {
-  background-image: url("/assets/tiles/tool-asdan.webp");
-}
-
-.home-tool-card:nth-child(2)::before,
-.home-tool-card:nth-child(3)::before,
-.th-card:nth-child(even)::before {
-  background-image: url("/assets/tiles/tool-uas.webp");
-}
-
-html[data-theme="highlumen"] .home-masthead-inner::after,
-body[data-theme="highlumen"] .home-masthead-inner::after,
-html[data-theme="highlumen"] .home-door-card::before,
-body[data-theme="highlumen"] .home-door-card::before,
-html[data-theme="highlumen"] .ad-card::before,
-body[data-theme="highlumen"] .ad-card::before,
-html[data-theme="highlumen"] .home-tool-card::before,
-body[data-theme="highlumen"] .home-tool-card::before,
-html[data-theme="highlumen"] .th-card::before,
-body[data-theme="highlumen"] .th-card::before {
-  display: none !important;
-}
-
-/* 3. Current-week featured block (#pathways.home-flagship) */
-#pathways.home-flagship > .home-wrap {
-  background-color: var(--mbm-tile-chip-bg);
-  border: 1px solid var(--mbm-tile-border);
-  border-radius: 16px;
-  padding-block: 1.5rem;
-}
-
-#pathways .home-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.25rem 0.7rem;
-  margin-bottom: 0.45rem;
-  border-radius: 999px;
-  border: 1px solid var(--mbm-tile-chip-border);
-  background-color: var(--edu-card, #ffffff);
-  color: var(--mbm-tile-kicker) !important;
-}
-
-.home-pathway-card[data-pathway-card="BUILD"] {
-  border-top: 4px solid #7a3e00 !important;
-}
-
-.home-pathway-card[data-pathway-card="GROW"] {
-  border-top: 4px solid #0d422b !important;
-}
-
-.home-pathway-card[data-pathway-card="LAUNCH"] {
-  border-top: 4px solid #4a3800 !important;
-}
-
-html[data-theme="dark"] .home-pathway-card[data-pathway-card="BUILD"],
-body[data-theme="dark"] .home-pathway-card[data-pathway-card="BUILD"] {
-  border-top-color: #ffd8a8 !important;
-}
-
-html[data-theme="dark"] .home-pathway-card[data-pathway-card="GROW"],
-body[data-theme="dark"] .home-pathway-card[data-pathway-card="GROW"] {
-  border-top-color: #a3f0c2 !important;
-}
-
-html[data-theme="dark"] .home-pathway-card[data-pathway-card="LAUNCH"],
-body[data-theme="dark"] .home-pathway-card[data-pathway-card="LAUNCH"] {
-  border-top-color: #f9e79f !important;
-}
-
-/* 4. Visible focus states (WCAG AAA focus indicator) */
+/* 2. Visible focus states (WCAG AAA focus indicator) */
 a.mbm-tile:focus-visible,
 button.mbm-tile:focus-visible,
 [data-mbm-tile]:focus-visible,
@@ -329,7 +128,6 @@ button.mbm-tile:focus-visible,
 [data-mbm-tile] button:focus-visible,
 .home-door-card:focus-visible,
 .home-pathway-card a:focus-visible,
-.home-pathway-card button:focus-visible,
 a.home-subject-tile:focus-visible,
 .home-tool-card:focus-visible,
 .ad-card a:focus-visible,
@@ -356,7 +154,7 @@ li.mbm-tile:focus-within,
   border-color: var(--mbm-tile-focus);
 }
 
-/* 5. AAA contrast (>= 7:1) across all hub tile headings, copy, metadata & actions */
+/* 3. AAA contrast (>= 7:1) across all hub tile headings, copy, metadata & actions */
 .mbm-tile h2,
 .mbm-tile h3,
 .mbm-tile h4,
@@ -413,7 +211,6 @@ li.mbm-tile:focus-within,
 
 /* Action links and directional arrows inside tiles (>= 9.5:1 AAA) */
 .home-card-link,
-.home-door-arrow,
 .home-tile-action,
 .home-tile-action span,
 .ad-card .ad-action,
@@ -478,66 +275,109 @@ body[data-theme="dark"] .ad-steps > li::before {
   color: #081422 !important;
 }
 
-/* 6. Three primary chips + "All files" & neutral high-contrast file chips */
-.home-pack-badge {
-  background-color: transparent !important;
-}
-
-.home-pack-badge a,
+/* Subject chips and resource chips (>= 8.5:1 AAA + 44px height) */
 #subjects .scard .chip,
 #subjects .scard .chips .chip,
 .rx-cardx .chip {
   background-color: var(--mbm-tile-chip-bg) !important;
-  border: 1px solid var(--mbm-tile-chip-border) !important;
+  border-color: var(--mbm-tile-chip-border) !important;
   color: var(--mbm-tile-ink) !important;
   padding-inline: 0.65rem;
   gap: 0.35rem;
 }
 
-.home-pack-badge [data-derive="label"],
 .rx-cardx .chip b {
   color: var(--mbm-tile-ink) !important;
 }
 
+/* Pack format pills: colour-coded container + solid high-contrast ext tag (>= 8.9:1 AAA) */
+.home-pack-badge a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.45rem !important;
+  min-height: 44px !important;
+  min-width: 44px !important;
+  padding: 0.35rem 0.7rem 0.35rem 0.45rem !important;
+  border-radius: 10px !important;
+  border: 1.5px solid #c9c1b0 !important;
+  font-weight: 650 !important;
+  text-decoration: none !important;
+}
+
+.home-pack-badge a:focus-visible {
+  outline: 3px solid #161d3d !important;
+  outline-offset: 2px !important;
+}
+
 .home-pack-badge [data-derive="ext"] {
-  background-color: var(--mbm-tile-ink) !important;
-  color: var(--mbm-tile-chip-bg) !important;
-  padding: 0.1rem 0.38rem;
-  border-radius: 4px;
-  font-size: 0.6875rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0.16rem 0.44rem !important;
+  border-radius: 6px !important;
+  font-size: 0.75rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1.2 !important;
 }
 
-ul.home-pack-badges.mbm-pack-collapsible:not(.is-expanded) > li.home-pack-badge:nth-child(n+4) {
-  display: none !important;
+.home-pack-badge.home-format-html a {
+  background-color: #eaf6ef !important;
+  border-color: #7fb899 !important;
+  color: #0b3b24 !important;
+}
+.home-pack-badge.home-format-html [data-derive="label"] {
+  color: #0b3b24 !important;
+}
+.home-pack-badge.home-format-html [data-derive="ext"] {
+  background-color: #0f5438 !important;
+  color: #ffffff !important;
+  border: 1px solid #0f5438 !important;
 }
 
-.mbm-pack-more-btn {
-  margin-top: 0.5rem;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0.35rem 0.75rem;
-  border-radius: 12px;
-  border: 1px solid var(--mbm-tile-action) !important;
-  background-color: var(--mbm-tile-chip-bg) !important;
-  color: var(--mbm-tile-action) !important;
-  font-family: inherit;
-  font-size: 0.75rem;
-  font-weight: 800;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform var(--mbm-polish-fast) var(--mbm-polish-ease),
-              box-shadow var(--mbm-polish-fast) var(--mbm-polish-ease);
+.home-pack-badge.home-format-docx a {
+  background-color: #edf3fc !important;
+  border-color: #8aaad9 !important;
+  color: #0d254c !important;
+}
+.home-pack-badge.home-format-docx [data-derive="label"] {
+  color: #0d254c !important;
+}
+.home-pack-badge.home-format-docx [data-derive="ext"] {
+  background-color: #163a70 !important;
+  color: #ffffff !important;
+  border: 1px solid #163a70 !important;
 }
 
-.mbm-pack-more-btn:hover {
-  transform: translateY(-1px);
+.home-pack-badge.home-format-pdf a {
+  background-color: #fdeded !important;
+  border-color: #d49090 !important;
+  color: #4a1010 !important;
+}
+.home-pack-badge.home-format-pdf [data-derive="label"] {
+  color: #4a1010 !important;
+}
+.home-pack-badge.home-format-pdf [data-derive="ext"] {
+  background-color: #7a1c1c !important;
+  color: #ffffff !important;
+  border: 1px solid #7a1c1c !important;
 }
 
-/* Pathway pills: WCAG AAA (>= 8.5:1) across light and dark modes */
+.home-pack-badge.home-format-pptx a {
+  background-color: #fbf1e3 !important;
+  border-color: #c99a63 !important;
+  color: #422000 !important;
+}
+.home-pack-badge.home-format-pptx [data-derive="label"] {
+  color: #422000 !important;
+}
+.home-pack-badge.home-format-pptx [data-derive="ext"] {
+  background-color: #6e3700 !important;
+  color: #ffffff !important;
+  border: 1px solid #6e3700 !important;
+}
+
+/* Pathway & tier pills: WCAG AAA (>= 8.5:1) across light and dark modes */
 .home-pathway-badge[data-pathway="BUILD"],
 .home-pathway-badge.home-chip-build,
 #subjects .scard .chip.tier[data-tier="BUILD"],
@@ -577,7 +417,7 @@ html[data-theme="dark"] body.mbm-hub #subjects .scard .chips .chip {
   background: #182e49 !important;
   background-color: #182e49 !important;
   color: #f3f7fa !important;
-  border-color: #5a789e !important;
+  border-color: #4a6688 !important;
 }
 
 html[data-theme="dark"] .home-pathway-badge[data-pathway="BUILD"],
@@ -625,6 +465,105 @@ html[data-theme="dark"] #added-rail .acard .t-LAUNCH {
   border-color: #857128 !important;
 }
 
+html[data-theme="dark"] .home-pack-badge a:focus-visible,
+body[data-theme="dark"] .home-pack-badge a:focus-visible {
+  outline-color: #8ee6cb !important;
+}
+
+html[data-theme="dark"] .home-pack-badge.home-format-html a,
+body[data-theme="dark"] .home-pack-badge.home-format-html a {
+  background-color: #0e2c21 !important;
+  border-color: #2e7d5b !important;
+  color: #dcf7e8 !important;
+}
+html[data-theme="dark"] .home-pack-badge.home-format-html [data-derive="label"],
+body[data-theme="dark"] .home-pack-badge.home-format-html [data-derive="label"] {
+  color: #dcf7e8 !important;
+}
+html[data-theme="dark"] .home-pack-badge.home-format-html [data-derive="ext"],
+body[data-theme="dark"] .home-pack-badge.home-format-html [data-derive="ext"] {
+  background-color: #7be3b3 !important;
+  color: #062115 !important;
+  border-color: #7be3b3 !important;
+}
+
+html[data-theme="dark"] .home-pack-badge.home-format-docx a,
+body[data-theme="dark"] .home-pack-badge.home-format-docx a {
+  background-color: #102442 !important;
+  border-color: #3b6db3 !important;
+  color: #e0ecff !important;
+}
+html[data-theme="dark"] .home-pack-badge.home-format-docx [data-derive="label"],
+body[data-theme="dark"] .home-pack-badge.home-format-docx [data-derive="label"] {
+  color: #e0ecff !important;
+}
+html[data-theme="dark"] .home-pack-badge.home-format-docx [data-derive="ext"],
+body[data-theme="dark"] .home-pack-badge.home-format-docx [data-derive="ext"] {
+  background-color: #93c0ff !important;
+  color: #071936 !important;
+  border-color: #93c0ff !important;
+}
+
+html[data-theme="dark"] .home-pack-badge.home-format-pdf a,
+body[data-theme="dark"] .home-pack-badge.home-format-pdf a {
+  background-color: #331419 !important;
+  border-color: #9e444f !important;
+  color: #ffe3e6 !important;
+}
+html[data-theme="dark"] .home-pack-badge.home-format-pdf [data-derive="label"],
+body[data-theme="dark"] .home-pack-badge.home-format-pdf [data-derive="label"] {
+  color: #ffe3e6 !important;
+}
+html[data-theme="dark"] .home-pack-badge.home-format-pdf [data-derive="ext"],
+body[data-theme="dark"] .home-pack-badge.home-format-pdf [data-derive="ext"] {
+  background-color: #ffadb5 !important;
+  color: #2b070b !important;
+  border-color: #ffadb5 !important;
+}
+
+html[data-theme="dark"] .home-pack-badge.home-format-pptx a,
+body[data-theme="dark"] .home-pack-badge.home-format-pptx a {
+  background-color: #30200d !important;
+  border-color: #9c6b2e !important;
+  color: #ffefd6 !important;
+}
+html[data-theme="dark"] .home-pack-badge.home-format-pptx [data-derive="label"],
+body[data-theme="dark"] .home-pack-badge.home-format-pptx [data-derive="label"] {
+  color: #ffefd6 !important;
+}
+html[data-theme="dark"] .home-pack-badge.home-format-pptx [data-derive="ext"],
+body[data-theme="dark"] .home-pack-badge.home-format-pptx [data-derive="ext"] {
+  background-color: #ffc978 !important;
+  color: #261400 !important;
+  border-color: #ffc978 !important;
+}
+
+html[data-theme="highlumen"] .home-pack-badge.home-format-html a,
+html[data-theme="highlumen"] .home-pack-badge.home-format-docx a,
+html[data-theme="highlumen"] .home-pack-badge.home-format-pdf a,
+html[data-theme="highlumen"] .home-pack-badge.home-format-pptx a,
+body[data-theme="highlumen"] .home-pack-badge.home-format-html a,
+body[data-theme="highlumen"] .home-pack-badge.home-format-docx a,
+body[data-theme="highlumen"] .home-pack-badge.home-format-pdf a,
+body[data-theme="highlumen"] .home-pack-badge.home-format-pptx a {
+  background-color: #ffffff !important;
+  border: 2px solid #000000 !important;
+  color: #000000 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="highlumen"] .home-pack-badge [data-derive="label"],
+body[data-theme="highlumen"] .home-pack-badge [data-derive="label"] {
+  color: #000000 !important;
+}
+
+html[data-theme="highlumen"] .home-pack-badge [data-derive="ext"],
+body[data-theme="highlumen"] .home-pack-badge [data-derive="ext"] {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #000000 !important;
+}
+
 .home-halfterm-strip li {
   color: var(--mbm-tile-muted) !important;
 }
@@ -639,24 +578,55 @@ html[data-theme="dark"] #added-rail .acard .t-LAUNCH {
   .mbm-tile,
   [data-mbm-tile],
   .mbm-tile *,
-  [data-mbm-tile] *,
-  .mbm-pack-more-btn {
+  [data-mbm-tile] * {
     transition: none !important;
     animation: none !important;
-    transform: none !important;
   }
 }
 
-@media print {
-  .home-masthead-inner::after,
-  .home-door-card::before,
-  .ad-card::before,
-  .home-tool-card::before,
-  .th-card::before,
-  .mbm-pack-more-btn {
-    display: none !important;
+/* Home and Tools only. Keep the subject-coloured edges and icons, with
+   deeper fills behind the three white arrows for at least 7:1 contrast. */
+a.home-door-card[href="/for/teachers/"] .home-door-arrow {
+  background-color: #1b4b8a;
+}
+a.home-door-card[href="/for/schools-semh/"] .home-door-arrow {
+  background-color: #593c90;
+}
+a.home-tool-card[href="/tools/"] .home-door-arrow {
+  background-color: #0f5438;
+}
+:is(html, body)[data-theme="highlumen"] a[href] .home-door-arrow {
+  background-color: #000;
+  color: #fff;
+}
+
+/* Keep the native links and their immediate focus outlines. Reveal the
+   featured card's frame on focus without moving its individual links. */
+@media screen and (forced-colors: none) {
+  html:not([data-theme="highlumen"]) body:not([data-theme="highlumen"]) .home-pathway-card:focus-within {
+    box-shadow: 0 0 0 2px var(--mbm-tile-focus), var(--mbm-card-shadow);
   }
-  ul.home-pack-badges.mbm-pack-collapsible > li.home-pack-badge {
-    display: inline-flex !important;
+}
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :is(a.home-door-card, a.home-subject-tile, a.home-tool-card, a.th-card),
+  :is(.home-door-card, .home-tool-card, .th-card) :is(.home-door-arrow, .th-card-arrow) {
+    transition: transform 160ms var(--mbm-motion-ease);
+  }
+  .home-pathway-card {
+    transition: box-shadow 180ms var(--mbm-motion-ease);
+  }
+  :is(a.home-door-card, a.home-subject-tile, a.home-tool-card, a.th-card):active {
+    transform: translateY(0);
+  }
+}
+
+/* A zero-duration transition alone still lets the Tools arrow jump on hover. */
+@media print, (prefers-reduced-motion: reduce), (forced-colors: active) {
+  :is(a.th-card, a.home-door-card, a.home-tool-card, a.home-subject-tile),
+  a.th-card .th-card-arrow,
+  :is(a.home-door-card, a.home-tool-card) .home-door-arrow,
+  a.home-subject-tile .home-tile-action span {
+    transform: none !important;
+    transition: none !important;
   }
 }

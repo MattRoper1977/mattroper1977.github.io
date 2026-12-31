@@ -23,7 +23,7 @@ function audit(html,quiet){
   push('sentinel-first-line',html.startsWith('<!-- sentinel: biopunkhive-build-2026-08-04 -->'));
   push('sentinel-near-file-end',/<!-- sentinel: biopunkhive-build-2026-08-04 -->\s*<\/body>\s*<\/html>\s*$/.test(html));
   push('canonical-path',/<link rel="canonical" href="https:\/\/madebymatt\.uk\/biopunkhive\/">/.test(html));
-  push('title-contract',/<title>Biopunk Hive — Made by Matt<\/title>/.test(html));
+  push('title-contract',/<title>Biopunk Hive · Made by Matt<\/title>/.test(html));
   push('no-script-src',!/<script\b[^>]*\bsrc\s*=/i.test(html));
   push('no-network-styles-or-fonts',!/<link\b[^>]*rel=["'](?:stylesheet|preload|modulepreload)["']/i.test(html)&&!/@import\s|url\(\s*["']?https?:/i.test(html));
   push('no-runtime-network-apis',!/(?:\bfetch\s*\(|XMLHttpRequest|WebSocket|EventSource|sendBeacon\s*\(|import\s*\()/i.test(html));
@@ -39,8 +39,19 @@ function audit(html,quiet){
      game's storage. Scope the scan to the game, or this gate reports the
      platform's control as a leak in the game's isolation. */
   const game=stripExitRegion(html);
-  const writes=[...game.matchAll(/localStorage\.(?:setItem|removeItem)\(([^\n;]+)/g)].map(m=>m[1]);
-  const reads=[...game.matchAll(/localStorage\.getItem\(([^\n;]+)/g)].map(m=>m[1]);
+  const display = [...game.matchAll(/<script id="mbm-display-script">([\s\S]*?)<\/script>/g)];
+  const view = display[0]?.[1] || '';
+  const readView = "if(localStorage.getItem(key)==='pro') view='pro'";
+  const writeView = 'localStorage.setItem(key,id);';
+  push('view-preference-exact-key-and-access',display.length===1 &&
+    (view.match(/\bconst key='mbm\.biopunkhive\.view\.v1'/g)||[]).length===1 &&
+    view.includes(readView) && view.includes(writeView) &&
+    (view.match(/\blocalStorage\b/g)||[]).length===2);
+  // Only the two display-preference calls are exempt from the save-helper rule.
+  // Any further read, write or removal still goes through the original checks.
+  const saves=game.replace(display[0]?.[0] || '',block=>block.replace(readView,'').replace(writeView,''));
+  const writes=[...saves.matchAll(/localStorage\.(?:setItem|removeItem)\(([^\n;]+)/g)].map(m=>m[1]);
+  const reads=[...saves.matchAll(/localStorage\.getItem\(([^\n;]+)/g)].map(m=>m[1]);
   push('all-storage-writes-through-helper',writes.length===2&&writes.every(x=>/this\.key\(k\)/.test(x)),writes.join(' | '));
   push('all-storage-reads-through-helper',reads.length===1&&reads.every(x=>/this\.key\(k\)/.test(x)),reads.join(' | '));
   push('one-storage-helper',(html.match(/var Store=\{/g)||[]).length===1);
@@ -154,11 +165,12 @@ function audit(html,quiet){
 }
 if(SELF){
   const tampered=source
+    .replace('mbm.biopunkhive.view.v1','mbm.another.view.v1')
     .replace('mbm_biopunkhive_','mbm_biopunkBROKEN_')
     .replace('<!-- sentinel: biopunkhive-build-2026-08-04 -->','<!-- sentinel: tampered -->')
     .replace('</body>','<script>alert("tampered")<\/script></body>');
   const r=audit(tampered,true),fails=r.filter(x=>!x.ok).map(x=>x.name);
-  const expected=['sentinel-exactly-top-and-bottom','sentinel-first-line','storage-prefix-exact','no-alert-or-confirm'];
+  const expected=['view-preference-exact-key-and-access','sentinel-exactly-top-and-bottom','sentinel-first-line','storage-prefix-exact','no-alert-or-confirm'];
   const detected=expected.every(x=>fails.includes(x));
   console.log(`TAMPER TEST ${detected?'PASS':'FAIL'} · ${fails.length} contract checks failed as expected`);
   if(!detected){console.log('Missing expected failures: '+expected.filter(x=>!fails.includes(x)).join(', '));process.exit(1)}

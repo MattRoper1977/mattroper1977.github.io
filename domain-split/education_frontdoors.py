@@ -23,7 +23,7 @@ def esc(value):
 def search(kind):
     ident = 'home-resource-query' if kind == 'home' else kind + '-q'
     placeholder = {'home': 'Try Science, Humanities or PDF Studio', 'teachers': 'Try Science or PDF Studio', 'pupils': 'Type the name your teacher gave you'}[kind]
-    label = 'Find your activity' if kind == 'pupils' else 'Search lessons and resources'
+    label = 'Type the name or code of your activity' if kind == 'pupils' else 'Search lessons and resources'
     button = 'Find it' if kind == 'pupils' else 'Search'
     if kind == 'home':
         button = line_icon('search')
@@ -45,9 +45,62 @@ ICONS = {
     'search': '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
 }
 
+FRONTDOOR_ICONS = {
+    'saved': '<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/><path d="m9 10 2 2 4-4"/>',
+    'planning': '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h4"/>',
+    'primary': '<path d="M12 20V9"/><path d="M12 13c-4 0-6-2.5-6-6 3.5 0 6 2 6 6Z"/><path d="M12 11c0-3.5 2.5-6 6-6 0 3.5-2 6-6 6Z"/>',
+    'workspace': '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4M12 16v4M7 9h6M7 12h10"/>',
+    'recommended': '<polygon points="12 2 14.9 8.6 22 9.3 16.6 14 18.2 21 12 17.3 5.8 21 7.4 14 2 9.3 9.1 8.6"/>',
+    'assembly': '<path d="M3 11v2a2 2 0 0 0 2 2h2l3 4h2l-1-4h2l6 3V6l-6 3H5a2 2 0 0 0-2 2Z"/>',
+    'baseline': '<circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/>',
+    'careers': '<path d="M12 3v18M5 6h11l3 2.5L16 11H5V6ZM19 13H8l-3 2.5L8 18h11v-5Z"/>',
+    'community': '<circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="8" r="2.5"/><path d="M3.5 19v-2a4.5 4.5 0 0 1 9 0v2M11.5 19v-2a4.5 4.5 0 0 1 9 0v2"/>',
+    'dt': '<path d="M4 20V4h5v11h11v5H4Z"/><path d="M9 8H6M9 12H6M12 15v3M16 15v3"/>',
+    'ict': '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M8 9l-2 2 2 2M16 9l2 2-2 2M13 8l-2 6"/>',
+    'intervention': '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>',
+    'local': '<path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10Z"/><circle cx="12" cy="11" r="2"/>',
+    'rse': '<path d="M12 20s-7-4.5-7-9.5A4 4 0 0 1 12 7.5a4 4 0 0 1 7 3C19 15.5 12 20 12 20Z"/>',
+    'rshe': '<path d="M12 20s-7-4.5-7-9.5A4 4 0 0 1 12 7.5a4 4 0 0 1 7 3C19 15.5 12 20 12 20Z"/><path d="M9 11h6M12 8v6"/>',
+    'rivers': '<path d="M3 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 13c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>',
+    'cpd': '<path d="m2 9 10-5 10 5-10 5-10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v6"/>',
+    'trekkers': '<path d="m3 19 6-10 4 6 3-4 5 8H3Z"/><path d="m9 9 2 3"/>',
+    'tutor': '<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4V6Z"/><path d="M8 9h8M8 13h5"/>',
+}
+
 
 def line_icon(name):
-    return '<svg class="fd-icon" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICONS.get(name, ICONS['book']) + '</svg>'
+    path = ICONS.get(name) or FRONTDOOR_ICONS.get(name, ICONS['book'])
+    return '<svg class="fd-icon" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + path + '</svg>'
+
+
+def subject_meta(slug, raw_name):
+    exact = {
+        'science': ('science', 'fd-acc-science', 'Science', 'Experiments, nature, forces and space', 'Biology, chemistry, physics and enquiry'),
+        'humanities-re': ('humanities-re', 'fd-acc-humanities', 'Humanities & RE', 'History, places, beliefs and big questions', 'History, geography, ethics and worldviews'),
+        'art-studio': ('art-studio', 'fd-acc-art', 'Art Studio', 'Drawing, painting, making and artists', 'Visual art, studio practice and projects'),
+        'lifeskills': ('lifeskills', 'fd-acc-lifeskills', 'Lifeskills', 'Everyday skills, wellbeing and independence', 'Personal development, money and life skills'),
+        'x-assembly': ('assembly', 'fd-acc-humanities', 'Assemblies & Themes', 'Whole-school stories and big questions', 'Whole-school themes and reflection'),
+        'x-baseline': ('baseline', 'fd-acc-science', 'Starting Checks', 'Short tasks to show what you already know', 'Initial subject and skill snapshots'),
+        'x-careers': ('careers', 'fd-acc-lifeskills', 'Careers & Future Plans', 'Jobs, workplaces and next steps', 'Workplaces, pathways and future options'),
+        'x-community-projects': ('community', 'fd-acc-wellbeing', 'Community Projects', 'Teamwork and local action tasks', 'Practical teamwork and community action'),
+        'x-dt': ('dt', 'fd-acc-art', 'Design & Making (DT)', 'Plan, build and test practical ideas', 'Design, making and practical builds'),
+        'x-food': ('lifeskills', 'fd-acc-lifeskills', 'Food & Cooking', 'Food groups, safe kitchens and simple snacks', 'Food groups, kitchen safety and simple cooking'),
+        'x-ict': ('ict', 'fd-acc-digital', 'Computing & Digital (ICT)', 'Digital skills, safety and creative tech', 'Computing tasks and digital literacy'),
+        'x-intervention-y10': ('intervention', 'fd-acc-science', 'Focused Boost (Year 10)', 'Guided catch-up and confidence builders', 'Targeted Year 10 catch-up sessions'),
+        'x-local-choice': ('local', 'fd-acc-humanities', 'Local Area Topics', 'Places, heritage and nature enquiries', 'Place-based enrichment enquiries'),
+        'x-planning': ('planning', 'fd-acc-lifeskills', 'Organising & Study Skills', 'Plan tasks and track your steps', 'Curriculum and session organisation'),
+        'x-rse': ('rse', 'fd-acc-wellbeing', 'Relationships & Growing Up', 'Respect, friendships and staying safe', 'Relationships and safety lessons'),
+        'x-rshe': ('rshe', 'fd-acc-wellbeing', 'Health, Wellbeing & Relationships', 'Healthy habits, feelings and safety', 'Health, wellbeing and relationships'),
+        'x-rivers': ('rivers', 'fd-acc-humanities', 'Rivers & Landscapes', 'Water, valleys and fieldwork enquiries', 'Physical geography enquiries'),
+        'x-staff-cpd': ('cpd', 'fd-acc-digital', 'Staff Guides (Ask Your Teacher)', 'Adult training materials for staff', 'Professional development sessions'),
+    }
+    if slug in exact:
+        return exact[slug]
+    if 'trekkers' in slug:
+        return ('trekkers', 'fd-acc-wellbeing', 'Outdoor & Trail Challenges', 'Navigation, teamwork and outdoor routes', 'Outdoor learning and route challenges')
+    if 'tutor-time' in slug:
+        return ('tutor', 'fd-acc-lifeskills', 'Form & Tutor Time', 'Daily check-ins, citizenship and staying safe', 'Tutor-time discussion and safeguarding')
+    return ('book', 'fd-acc-science', raw_name, 'Classroom activities and lessons', 'Classroom lessons and materials')
 
 
 def preview_data(bp):
@@ -72,12 +125,25 @@ def preview_data(bp):
     return valid
 
 
-def subject_tiles(bp, lessons, featured=False):
+def subject_tiles(bp, lessons, featured=False, pupil_calm=False):
     cards = bp.subject_pathway_cards(lessons)
     extras = [] if featured else bp.extra_subject_tiles(lessons)
-    return '<div class="fd-subjects" data-subject-tiles>' + ''.join(
-        '<a class="fd-subject ' + esc(slug) + '" href="/Lessons/subject.html?subject=' + esc(slug) + '"><h3>' + esc(name) + '</h3><span class="fd-symbol" aria-hidden="true">' + line_icon(slug) + '</span><span class="fd-arrow" aria-hidden="true">→</span></a>'
-        for slug, name in [(c['slug'], c['name']) for c in cards] + extras) + '</div>'
+    def tile_html(slug, name):
+        icon_key, accent_cls, pupil_title, pupil_cue, teacher_cue = subject_meta(slug, name)
+        title = pupil_title if pupil_calm else name
+        cue = pupil_cue if pupil_calm else teacher_cue
+        return ('<a class="fd-subject ' + esc(slug) + ' ' + accent_cls + '" href="/Lessons/subject.html?subject=' + esc(slug) + '">'
+                '<h3>' + esc(title) + '</h3>'
+                '<p class="fd-subject-cue">' + esc(cue) + '</p>'
+                '<span class="fd-symbol" aria-hidden="true">' + line_icon(icon_key) + '</span>'
+                '<span class="fd-arrow" aria-hidden="true">→</span></a>')
+    primary_html = ''.join(tile_html(c['slug'], c['name']) for c in cards)
+    if pupil_calm and extras:
+        extra_html = ('<details class="fd-extra-subjects"><summary class="fd-extra-summary"><span>More classroom areas</span>'
+                      '<span class="fd-extra-count">' + str(len(extras)) + ' areas</span></summary>'
+                      '<div class="fd-subjects fd-extra-grid">' + ''.join(tile_html(s, n) for s, n in extras) + '</div></details>')
+        return '<div class="fd-subjects" data-subject-tiles>' + primary_html + extra_html + '</div>'
+    return '<div class="fd-subjects" data-subject-tiles>' + primary_html + ''.join(tile_html(s, n) for s, n in extras) + '</div>'
 
 
 PATHWAY_MANIFEST = 'pathway-definitions.json'
@@ -123,6 +189,9 @@ def pathways(bp):
 HERO_MANIFEST = 'education-hero.json'
 FEATURE_MANIFEST = 'homepage-feature.json'
 PATHWAYS = {'BUILD', 'GROW', 'LAUNCH'}
+# Public pathway words (owner, 22 and 23 Nov 2026): what a page shows for each record pathway name.
+# The record names stay as keys (classes, data attributes, search picks); they are never visible text.
+PUBLIC_PATHWAY = {'BUILD': 'BASE', 'GROW': 'TRACK', 'LAUNCH': 'SUMMIT'}
 
 
 def hero_art(bp, kind):
@@ -198,8 +267,8 @@ def try_lesson_slide(feature, index, total, first):
     label = str(index + 1) + ' of ' + str(total) + ': ' + feature['displayTitle']
     return ('<li class="fd-try-slide" data-try-slide="' + esc(feature['packId']) + '" aria-roledescription="slide" aria-label="' + esc(label) + '"' + ('' if first else ' hidden') + '>'
             + '<div class="fd-pack-copy"><h2>' + esc(feature['displayTitle']) + '</h2><p>' + esc(feature['description']) + '</p>'
-            + '<div class="fd-chips"><span class="fd-chip ' + feature['pathway'].lower() + '">' + esc(feature['pathway']) + '</span>'
-            # tm-4(c): a screen reader hears "BUILD · Science", not "BUILDScience".
+            + '<div class="fd-chips"><span class="fd-chip ' + feature['pathway'].lower() + '">' + esc(PUBLIC_PATHWAY.get(feature['pathway'], feature['pathway'])) + '</span>'
+            # tm-4(c): a screen reader hears "BASE · Science", not "BASEScience".
             + '<span class="fd-sep"> · </span><span class="fd-feature-meta">' + esc(feature['subject']) + ' · ' + esc(feature['duration']) + '</span></div>'
             + '<p class="fd-muted">Reference: ' + esc(feature['reference']) + '</p>'
             + action(feature['lessonRoute'], 'Try this lesson →')
@@ -266,7 +335,7 @@ def render(kind, origin, bp):
         import home_slots
         return home_slots.render_home(origin, bp)
     record = json.loads(bp.AUDIENCE_RECORD.read_text())['audiences']
-    subjects = subject_tiles(bp, bp.LESSONS_ROOT, featured=kind == 'home')
+    subjects = subject_tiles(bp, bp.LESSONS_ROOT, featured=kind == 'home', pupil_calm=kind == 'pupils')
     primary = bp.LESSONS_ROOT is not None and (bp.LESSONS_ROOT / 'primary/index.html').is_file()
     if kind == 'home':
         hero = '<p class="fd-eyebrow">MADE BY A TEACHER. BUILT FOR REAL CLASSROOMS.</p><h1>Big on ideas. Light on prep.</h1><p class="fd-lead">Interactive lessons, practical resources and useful teaching tools—all in one place, ready to help you bring learning to life.</p>' + search(kind) + '<div class="fd-actions">' + action('/Lessons/', 'Browse lessons →', True) + action('/resources/?type=pack', 'Teaching packs', True) + '</div>'
@@ -288,16 +357,185 @@ def render(kind, origin, bp):
         body += '<section class="fd-maker" id="about"><div class="wrap">' + line_icon('person') + '<h2>Made by a teacher. For real classrooms.</h2><a href="/commission/#about-matt">Meet Matt →</a>' + mailing_link() + '</div></section>'
         body += '<script type="application/json" id="home-preview-data">' + json.dumps(preview_data(bp), ensure_ascii=True).replace('<', '\\u003c') + '</script>'
     elif kind == 'teachers':
-        body = '<section class="fd-hero wrap"><div><p class="fd-eyebrow">TEACHERS</p><h1>Ready for your next lesson?</h1><p class="fd-lead">Find a lesson, gather your resources and get ready to teach.</p>' + search(kind) + '<div class="fd-actions">' + action('/Lessons/', 'Browse lessons →') + action('/resources/', 'Find unit packs', True) + '</div></div>' + hero_art(bp, kind) + '</section>'
-        shortcuts = [('/Lessons/?view=saved', 'Saved lessons', 'Return to lessons saved on this device.'), ('/resources/', 'Planning and evidence', 'Find schemes of work and evidence packs.'), ('/Matt-s-Apps-/', 'Classroom tools', 'Open tools for your lesson.')]
-        if primary: shortcuts.append(('/Lessons/primary/', 'Primary lessons', 'Explore lessons for primary pupils.'))
-        body += '<section class="fd-section wrap"><h2>Your teaching shortcuts</h2><div class="fd-shortcuts">' + ''.join('<a class="fd-shortcut" href="' + esc(r) + '"><h3>' + esc(t) + '</h3><p>' + esc(d) + '</p><span aria-hidden="true">→</span></a>' for r, t, d in shortcuts) + '</div></section>'
+        teacher_picks = ''.join('<button type="button" class="fd-topic-btn" data-search-pick="' + esc(t) + '" aria-pressed="false">' + esc(PUBLIC_PATHWAY.get(t, t)) + '</button>'
+                                for t in ('Science', 'Humanities', 'Lifeskills', 'Art', 'BUILD', 'GROW', 'LAUNCH'))
+        body = ('<section class="fd-hero fd-door-hero fd-hero-teachers wrap"><div class="fd-hero-panel"><p class="fd-eyebrow">TEACHERS</p><h1>Ready for your next lesson?</h1>'
+                + search(kind)
+                + '<div class="fd-topic-picks" role="group" aria-label="Quick search filters">' + teacher_picks + '</div>'
+                + '</div>' + hero_art(bp, kind) + '</section>')
+        body += ('<div class="wrap"><div class="fd-actions" role="group" aria-label="Lessons and resources">'
+                 + action('/Lessons/', 'Browse lessons →') + action('/resources/', 'Find unit packs', True)
+                 + action('/spring-1/', 'Spring 1 lessons', True) + action('/spring-2/', 'Spring 2 lessons', True) + '</div></div>')
+        body += ('<section class="fd-section wrap" id="teacher-recent" hidden aria-labelledby="teacher-recent-title">'
+                 '<div class="fd-section-head"><h2 id="teacher-recent-title">Recently opened on this device</h2></div>'
+                 '<div class="fd-recent-grid" id="teacher-recent-list"></div></section>')
+        fast_steps = [
+            ('Step 1', 'fd-bento-top-summit', 'Pick a subject and pathway',
+             'Open Lessons and choose the topic. Check the pathway with the class teacher if you are covering a lesson.'),
+            ('Step 2', 'fd-bento-top-track', 'Check the first task',
+             'Read the teacher notes where available. Choose one example to show before pupils try the task.'),
+            ('Step 3', 'fd-bento-top-base', 'Prepare the board or task sheet',
+             'Open the board at the first step. If the lesson includes task sheets, preview the one you need before printing.'),
+        ]
+        body += ('<section class="fd-section wrap" id="teacher-fast-start" aria-labelledby="teacher-fast-heading">'
+                 '<div class="fd-section-head fd-section-head-stack"><p class="fd-kicker">Cover lessons and tutoring</p>'
+                 '<h2 id="teacher-fast-heading">Get ready in three steps</h2></div>'
+                 '<p class="fd-lead">Find a lesson, gather your resources and get ready to teach.</p>'
+                 '<p class="fd-hero-sub">Choose a subject, then look for <strong class="fd-path-word fd-path-base">BASE</strong>, <strong class="fd-path-word fd-path-track">TRACK</strong> or <strong class="fd-path-word fd-path-summit">SUMMIT</strong>.</p>'
+                 '<div class="fd-bento-grid fd-bento-three">'
+                 + ''.join('<article class="fd-bento-card ' + cls + '"><div class="fd-bento-copy"><p class="fd-bento-kicker">' + esc(step) + '</p>'
+                           '<h3>' + esc(title) + '</h3><p>' + esc(copy) + '</p></div></article>' for step, cls, title, copy in fast_steps)
+                 + '</div></section>')
+        shortcuts = [
+            ('/Lessons/?view=saved', 'Saved lessons', 'Return to lessons saved on this device.'),
+            ('/resources/', 'Planning and evidence', 'Find schemes of work and evidence packs.'),
+            ('/Matt-s-Apps-/', 'Classroom tools', 'Open tools for your lesson.'),
+        ]
+        if primary:
+            shortcuts.append(('/Lessons/primary/', 'Primary lessons', 'Explore lessons for primary pupils.'))
+        shortcuts.extend([
+            ('/teach/', 'Teaching workspace', 'Plan sequences, print packs and classroom routines.'),
+            ('/Lessons/?view=recommended', 'Recommended shelf', 'Open ready-to-teach lessons picked for this term.'),
+        ])
+        body += ('<section class="fd-section wrap"><h2>Your teaching shortcuts</h2><div class="fd-shortcuts">'
+                 + ''.join('<a class="fd-shortcut" href="' + esc(r) + '"><h3>' + esc(t) + '</h3><p>' + esc(d) + '</p><span class="fd-shortcut-arrow" aria-hidden="true">→</span></a>' for r, t, d in shortcuts)
+                 + '</div></section>')
         body += '<section class="fd-section wrap"><div class="fd-section-head"><h2>Browse by subject</h2><a href="/Lessons/">All subjects →</a></div>' + subjects + '</section>'
-        body += '<section class="fd-maker"><div class="wrap"><h2>Made by a teacher. For real classrooms.</h2><p>Questions, ideas or something your class needs?</p><a href="mailto:contactmadebymatt@gmail.com">Contact Matt →</a><p>' + mailing_link() + '</p></div></section>'
+        moves = [
+            ('Show the first step', 'Move 1',
+             'Put the first task on the board before pupils arrive. Give them a question they can answer by pointing or speaking.',
+             None),
+            ('Help a pupil catch up quietly', 'Move 2',
+             'Point to the part the class has reached. Give the pupil one example and a moment to look at it before checking in.',
+             None),
+            ('Offer a way to start writing', 'Move 3',
+             'Ask the pupil to say the first sentence aloud. Write down their opening words or offer a sentence starter.',
+             ('/Matt-s-Apps-/Writing_Frames.html', 'Open writing frames')),
+            ('Give time to think', 'Move 4',
+             'Share the question first. Let pupils rehearse an answer with a partner or pass and come back to it.',
+             None),
+            ('Plan a short pause', 'Move 5',
+             'Show what comes next and agree when to return to the task. Use a timer if the group finds it helpful.',
+             ('/Matt-s-Apps-/Classroom_Toolkit.html', 'Open classroom timers & transitions')),
+            ('Let the learner set the pace', 'Move 6',
+             'When working one to one, let the learner choose when to move to the next step. Ask which part they would like to practise again.',
+             None),
+        ]
+        moves_html = ''.join(
+            '<details class="fd-playbook-item" open>'
+            '<summary><span>' + esc(m_title) + '</span><span class="fd-playbook-badge">' + esc(m_tag) + '</span></summary>'
+            '<div class="fd-playbook-body"><p>' + esc(m_body) + '</p>'
+            + ('<div class="fd-playbook-actions"><a class="fd-action-link" href="' + esc(m_link[0]) + '"><span>' + esc(m_link[1]) + '</span><span aria-hidden="true">→</span></a></div>' if m_link else '')
+            + '</div></details>'
+            for m_title, m_tag, m_body, m_link in moves
+        )
+        body += ('<section class="fd-section wrap" id="teacher-playbook" aria-labelledby="teacher-playbook-heading">'
+                 '<div class="fd-playbook-shell"><p class="fd-kicker">In the classroom</p>'
+                 '<h2 id="teacher-playbook-heading">Six ways to help pupils get started</h2>'
+                 '<p class="fd-playbook-lead">Choose an idea to try with your class. Select a heading to show or hide the instructions.</p>'
+                 '<div class="fd-playbook-list">' + moves_html + '</div></div></section>')
+        pack_links = [
+            ('/Lessons/', 'fd-action-solid', 'Open lessons by subject'),
+            ('/resources/', 'fd-action-accent', 'Browse unit packs & schemes'),
+            ('/Lessons/pathways.html', '', 'Pathways guide (BASE · TRACK · SUMMIT)'),
+        ]
+        tool_links = [
+            ('/tools/', 'fd-action-solid', 'Open all classroom tools'),
+            ('/Matt-s-Apps-/Classroom_Toolkit.html', '', 'Timers & classroom transitions'),
+            ('/Matt-s-Apps-/Evidence_Binder.html', '', 'Portfolio & evidence binder'),
+            ('/Matt-s-Apps-/Rubric_Studio.html', '', 'Rubric & feedback builder'),
+        ]
+        body += ('<section class="fd-section wrap" id="teacher-directory" aria-labelledby="teacher-directory-heading">'
+                 '<div class="fd-section-head fd-section-head-stack"><p class="fd-kicker">Quick links</p>'
+                 '<h2 id="teacher-directory-heading">Lesson packs and classroom tools</h2></div>'
+                 '<div class="fd-bento-grid fd-bento-two">'
+                 '<article class="fd-bento-card fd-bento-top-track"><div class="fd-bento-copy">'
+                 '<h3>Plan a lesson</h3>'
+                 '<p>Find a lesson, check the pathways and see which resources are available to print.</p></div>'
+                 '<ul class="fd-action-stack">'
+                 + ''.join('<li><a class="fd-action-link' + (' ' + c if c else '') + '" href="' + esc(h) + '"><span>' + esc(lbl) + '</span><span aria-hidden="true">→</span></a></li>' for h, c, lbl in pack_links)
+                 + '</ul></article>'
+                 '<article class="fd-bento-card fd-bento-top-summit"><div class="fd-bento-copy">'
+                 '<h3>Run an activity</h3>'
+                 '<p>Set a timer, organise evidence or prepare feedback.</p></div>'
+                 '<ul class="fd-action-stack">'
+                 + ''.join('<li><a class="fd-action-link' + (' ' + c if c else '') + '" href="' + esc(h) + '"><span>' + esc(lbl) + '</span><span aria-hidden="true">→</span></a></li>' for h, c, lbl in tool_links)
+                 + '</ul></article></div></section>')
+        body += ('<section class="fd-maker"><div class="wrap"><div class="fd-maker-card">'
+                 '<h2>Made by a teacher. For real classrooms.</h2><p>Questions, ideas or something your class needs?</p>'
+                 '<div class="fd-maker-links"><a href="mailto:contactmadebymatt@gmail.com">Contact Matt →</a><p>' + mailing_link() + '</p></div>'
+                 '</div></div></section>')
         note = record['teachers']
-        body += '<section class="fd-section fd-safety wrap" id="teacher-note"><h2 id="teacher-note-title">' + esc(note['noteTitle']) + '</h2><p>' + esc(note['note']) + '</p></section>'
+        body += '<section class="fd-section fd-safety wrap" id="teacher-note"><div class="fd-safety-card"><h2 id="teacher-note-title">' + esc(note['noteTitle']) + '</h2><p>' + esc(note['note']) + '</p>'
+        # The four information pages (tools/trust_pages) are found from the teachers' page.
+        body += ('<h2>Using the site in school</h2>'
+                 '<p>What it stores, what your IT team needs to allow, how accessible it is, and how to work with me.</p>'
+                 '<p class="fd-footer-links"><a href="/stored/">What is stored on this computer</a><a href="/it-facts/">Facts for IT staff</a>'
+                 '<a href="/accessibility/">Accessibility</a><a href="/support/">Work with me and support</a></p></div></section>')
     else:
-        body = '<section class="fd-hero wrap"><div><p class="fd-eyebrow">PUPILS</p><h1>What are you learning today?</h1><p class="fd-lead">Choose your subject. Your teacher will help you find your pathway and lesson.</p></div></section><section class="fd-section wrap"><h2>Choose your subject</h2>' + subjects + '</section><section class="fd-section wrap" id="pupil-search"><h2>Find your activity</h2>' + search(kind) + '<p class="fd-muted">Nothing to install. Ask your teacher if you are not sure where to start.</p></section>'
+        pupil_picks = ''.join('<button type="button" class="fd-topic-btn" data-search-pick="' + esc(t) + '" aria-pressed="false">' + esc(t) + '</button>'
+                              for t in ('Forces', 'Plants', 'History', 'Drawing', 'Money'))
+        pupil_pathway_cards = ''.join(
+            '<article class="fd-pupil-pathway" data-pathway="' + esc(k) + '">'
+            '<span class="fd-tier-pill ' + esc(k) + '">' + esc(label) + '</span>'
+            '<p>' + esc(desc) + '</p></article>'
+            for k, label, desc in [
+                ('build', 'BASE', 'Short, clear steps with visual prompts and steady support.'),
+                ('grow', 'TRACK', 'Everyday topics with helpful hints as you work more independently.'),
+                ('launch', 'SUMMIT', 'Deeper challenges for independent study and planning what comes next.'),
+            ]
+        )
+        pupil_ways = [
+            ('fd-bento-top-summit', 'Need a first sentence?',
+             'Choose a writing frame. Read the first sentence starter and try saying the rest aloud.',
+             '/Matt-s-Apps-/Writing_Frames.html', 'fd-action-solid', 'Open writing frames'),
+            ('fd-bento-top-track', 'Missed the last lesson?',
+             'Open the lesson your teacher names. Ask them to show you where to start.',
+             '/Lessons/', 'fd-action-accent', 'Open Lessons'),
+            ('fd-bento-top-base', 'Need a break?',
+             'Use the calm space for a short pause. Come back when you are ready.',
+             '/Matt-s-Apps-/Regulation_Station.html', 'fd-action-warm', 'Open calm reset space'),
+        ]
+        pupil_ways_html = ''.join(
+            '<article class="fd-bento-card ' + cls + '"><div class="fd-bento-copy"><h3>' + esc(w_title) + '</h3><p>' + esc(w_copy) + '</p></div>'
+            '<a class="fd-action-link ' + btn_cls + '" href="' + esc(href) + '"><span>' + esc(btn_lbl) + '</span><span aria-hidden="true">→</span></a></article>'
+            for cls, w_title, w_copy, href, btn_cls, btn_lbl in pupil_ways
+        )
+        body = ('<section class="fd-hero fd-door-hero fd-hero-pupils wrap"><div class="fd-hero-panel"><p class="fd-eyebrow">PUPILS</p><h1>What are you learning today?</h1>'
+                '<p class="fd-lead">Choose your subject. Your teacher will help you find your pathway and lesson.</p>'
+                '<p class="fd-hero-sub">Look for <strong class="fd-path-word fd-path-base">BASE</strong>, <strong class="fd-path-word fd-path-track">TRACK</strong> or <strong class="fd-path-word fd-path-summit">SUMMIT</strong>.</p>'
+                '<ul class="fd-trust-pills" aria-label="How this page works"><li>No login needed</li><li>No pupil accounts</li></ul>'
+                '</div></section>'
+                '<section class="fd-section wrap" id="pupil-search"><div class="fd-search-card"><h2>Find your activity</h2>' + search(kind)
+                + '<div class="fd-topic-picks" role="group" aria-label="Try a topic">' + pupil_picks + '</div>'
+                + '<p class="fd-muted">Nothing to install. Ask your teacher if you are not sure where to start.</p></div></section>'
+                # Keep pupil search eligibility unchanged. Give each term a plain link of its own.
+                '<section class="fd-section wrap" id="pupil-spring" aria-labelledby="pupil-spring-title">'
+                '<h2 id="pupil-spring-title">Spring lessons</h2><div class="fd-shortcuts">'
+                '<a class="fd-shortcut" href="/spring-1/"><h3>Spring 1 lessons</h3>'
+                '<p>Every Spring 1 lesson board, week by week. Open the one your teacher names.</p>'
+                '<span class="fd-shortcut-arrow" aria-hidden="true">→</span></a>'
+                '<a class="fd-shortcut" href="/spring-2/"><h3>Spring 2 lessons</h3>'
+                '<p>Choose your week and subject, then open your lesson.</p>'
+                '<span class="fd-shortcut-arrow" aria-hidden="true">→</span></a></div></section>'
+                '<section class="fd-section wrap" id="pupil-recent" hidden aria-labelledby="pupil-recent-title">'
+                '<div class="fd-section-head"><h2 id="pupil-recent-title">Continue your recent lesson</h2></div>'
+                '<div class="fd-recent-grid" id="pupil-recent-list"></div></section>'
+                '<section class="fd-section wrap"><div class="fd-section-head"><h2>Choose your subject</h2></div>' + subjects + '</section>'
+                '<section class="fd-section wrap" id="pupil-pathways" aria-labelledby="pupil-pathways-title">'
+                '<div class="fd-section-head fd-section-head-stack"><h2 id="pupil-pathways-title">Which pathway do I pick?</h2>'
+                '<p class="fd-muted">Your teacher will tell you whether to open BASE, TRACK or SUMMIT inside your subject.</p></div>'
+                '<div class="fd-pupil-pathway-grid">' + pupil_pathway_cards + '</div></section>'
+                '<section class="fd-section wrap" id="pupil-ways-in" aria-labelledby="pupil-ways-heading">'
+                '<div class="fd-playbook-shell"><p class="fd-kicker">Getting started</p>'
+                '<h2 id="pupil-ways-heading">What would help you now?</h2>'
+                '<div class="fd-bento-grid fd-bento-three">' + pupil_ways_html + '</div></div></section>'
+                '<section class="fd-section wrap" id="pupil-support" aria-labelledby="pupil-support-heading">'
+                '<div class="fd-support-shell"><div class="fd-support-head"><div>'
+                '<h2 id="pupil-support-heading">Worried about something?</h2>'
+                '<p class="fd-muted">Talk to an adult you trust. The help page shows who you can contact. This site cannot take reports.</p>'
+                '</div><a class="fd-button" href="/Lessons/report-a-concern.html">Find help or report a concern →</a></div>'
+                '</div></section>')
     route = '/' if kind == 'home' else record[kind]['route']
     title = {'home': 'Big on ideas. Light on prep.', 'teachers': 'Teachers', 'pupils': 'Pupils'}[kind]
     description = 'Interactive lessons, practical resources and useful teaching tools—all in one place, ready to help you bring learning to life.' if kind == 'home' else 'Practical lessons and teaching packs, ready to adapt.'

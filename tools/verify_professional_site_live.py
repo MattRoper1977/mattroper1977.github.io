@@ -247,7 +247,7 @@ def j93_home_markers() -> tuple[str, ...]:
         '<link rel="stylesheet" href="/assets/home.css">',
         '<script defer src="/assets/home.js"></script>',
         '<div data-mbm-theme-slot>',
-        f'<a class="mbm-unified-search" href="{J93_SEARCH_TARGET}" aria-label="Search">',
+        f'<a class="mbm-unified-search" href="{J93_SEARCH_TARGET}" aria-label="Search site">',
     ) + tuple(
         f'<a class="home-door-card" data-slot-attr="href:audiences.doors.{i}.route" href="{route}">'
         for i, route in enumerate(J93_DOOR_ROUTES)
@@ -410,8 +410,8 @@ EDUCATION_PAGE_MARKERS = {
                     '<h1>What are you learning today?</h1>',
                     'data-site-kind="education" data-page="pupils"',
                     'src="/assets/domain-site.js"', 'id="pupil-search"'),
-    "/games/": ('<title>This game has moved · Made by Matt</title>',
-               'data-game-moved', '<h1>This game has moved</h1>',
+    "/games/": ('<title>This page has moved · Made by Matt</title>',
+               'data-game-moved', '<h1>This page has moved</h1>',
                '<a id="play-game" href="https://www.madebymatt-play.uk/">'),
 }
 # The legacy education homepage's markers, unchanged, for the transition form above only: applied

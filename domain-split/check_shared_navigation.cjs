@@ -19,8 +19,7 @@ const routes = ['/', '/main/', '/account/', '/members/', '/mailing-list/', '/pri
   '/for/trusts/', '/for/councils-organisations/', '/for/partners/',
   '/for/governors-trustees/', '/Lessons/', '/Lessons/primary/', '/Matt-s-Apps-/',
   '/stats/on-this-device/', '/asdan/', '/uas/', '/commission/', '/Lessons/Science/',
-  '/Lessons/Humanities/', '/Lessons/Humanities/David_Cover_Autumn1_W3-W7/',
-  '/Lessons/Science/Teaching_Packs/', '/Lessons/subject.html'];
+  '/Lessons/Humanities/', '/Lessons/Science/Teaching_Packs/', '/Lessons/subject.html'];
 const restricted = ['/for/pupils/', '/resources/', '/Lessons/primary/', '/Lessons/subject.html'];
 const ux2Routes = ['/', '/commission/', '/for/pupils/', '/for/teachers/', '/resources/'];
 const themeRoutes = ['/Lessons/', '/Matt-s-Apps-/', '/Lessons/Science/', '/Lessons/Humanities/', '/Lessons/subject.html'];
@@ -52,6 +51,7 @@ async function chromeFocus(control,surface,label,redProof=false) {
 (async () => {
   const browser = await chromium.launch({ headless: true });
   try {
+    await require('./check_quick_find.cjs').preflight(browser);
     const expectedTokens = await tokenReference(browser);
     for (const javaScriptEnabled of [true, false]) {
       const context = await browser.newContext({ javaScriptEnabled, viewport: { width: 390, height: 844 } });
@@ -62,6 +62,7 @@ async function chromeFocus(control,surface,label,redProof=false) {
       page.on('pageerror', error => pageErrors.push(error.message));
       await require('./check_education_hub_links.cjs').verify({page,origin,javaScriptEnabled});
       await require('./check_education_hub_links.cjs').verify({page,origin,javaScriptEnabled,consumerFixtures:true});
+      await require('./check_education_hub_links.cjs').verifyLegacyHeader({page,origin,javaScriptEnabled});
       for (const route of routes) {
         assert.equal((await page.goto(origin + route)).status(), 200, route);
         assert.equal(await page.locator(header).count(), 1, 'One header: ' + route);
@@ -89,7 +90,7 @@ async function chromeFocus(control,surface,label,redProof=false) {
         assert(await lessonLink.isVisible(),'Learning destination: '+route);
         assert.equal(new URL(await lessonLink.getAttribute('href'),page.url()).pathname,'/Lessons/','Keep catalogue return selection: '+route);
         // UX2 B1 — Appendix A §MENU exactly: title + 44px close, three groups in
-        // order, audience rows from the record, no deep links, rows ≥48px, Play last.
+        // order, audience rows from the record, no deep links, rows ≥48px, no Play link.
         {
           const record = JSON.parse(fs.readFileSync(path.join(siteRoot, 'data/audience-homepages.json'), 'utf8')).audiences;
           const pupil = route === record.pupils.route;
@@ -97,7 +98,7 @@ async function chromeFocus(control,surface,label,redProof=false) {
           const closeBox = await page.locator(panel + ' .mbm-menu-close').boundingBox();
           assert(closeBox && closeBox.width >= 44 && closeBox.height >= 44, 'Close control is 44px: ' + route + ' ' + JSON.stringify(closeBox));
           const titles = await page.locator(panel + ' .mbm-menu-group h2').evaluateAll(nodes => nodes.map(n => n.textContent.trim()));
-          assert.deepEqual(titles, ['Learning', 'Who are you here for?', 'Your account'], 'Three groups in order: ' + route);
+          assert.deepEqual(titles, ['Find and teach', 'For you', 'Your account'], 'Three groups in order: ' + route);
           // The Lessons adapter rewrites a[href="/Lessons/"] at runtime to carry the
           // catalogue return selection (asserted above); compare that row by path.
           const groups = await page.locator(panel + ' .mbm-menu-group').evaluateAll(nodes => nodes.map(n => [...n.querySelectorAll('a')].map(a => { const h = a.getAttribute('href'); return [new URL(h, location.href).pathname === '/Lessons/' ? '/Lessons/' : h, a.textContent.trim()]; })));
@@ -118,24 +119,43 @@ async function chromeFocus(control,surface,label,redProof=false) {
           else assert.deepEqual(account, ['/privacy/'], 'Undeclared = privacy-only account group: ' + route);
           const hrefs = await page.locator(panel + ' a').evaluateAll(nodes => nodes.map(a => new URL(a.getAttribute('href'), location.href).pathname === '/Lessons/' ? '/Lessons/' : a.getAttribute('href')));
           assert.deepEqual(hrefs.filter(h => /[?]|\.html$|#/.test(h)), [], 'No deep links in the menu: ' + route);
-          const last = page.locator(panel + ' a').last();
-          assert.equal(await last.innerText(), 'Made by Matt Play ↗', 'Play is last: ' + route);
-          assert.equal(await last.getAttribute('href'), 'https://www.madebymatt-play.uk/', 'Play is a link: ' + route);
+          // No-games rule (23 Nov 2026): the education menu names no games and links no Play site.
+          const menuText = await page.locator(panel).innerText();
+          assert(!/\bgames?\b|Made by Matt Play/i.test(menuText), 'No games wording in the menu: ' + route);
+          assert.equal(await page.locator(panel + ' a[href*="madebymatt-play"]').count(), 0, 'No Play link in the menu: ' + route);
+          const displayRow = page.locator(panel + ' .mbm-menu-group').nth(2).locator('.mbm-menu-display-open');
+          assert.equal(await displayRow.count(), 1, 'One Display options row: ' + route);
+          assert.equal(await displayRow.isVisible(), javaScriptEnabled, 'Display options row is shown only when it can work: ' + route);
           const short = await page.locator(panel + ' a').evaluateAll(nodes => nodes.map(a => a.getBoundingClientRect().height).filter(h => h > 0 && h < 48));
           assert.deepEqual(short, [], 'Every menu row is at least 48px: ' + route);
-          // EDU-HEADER-BRAND-20260915: the tagline sits beneath the wordmark, inside the brand lock-up, and nowhere else in the header.
-          assert.equal(await page.locator(header + ' .mbm-unified-brand small').count(), 1, 'One brand tagline in the header: ' + route);
-          assert.equal((await page.locator(header + ' .mbm-unified-brand small').innerText()).trim(), 'Learn • Build • Explore', 'Brand tagline text: ' + route);
+          // Redesign choice 4 (Matt, 22 November 2026): the header is one row and carries no
+          // tagline; the line lives in the footer. Saved stays on declared adult pages.
+          assert.equal(await page.locator(header + ' .mbm-unified-brand small').count(), 0, 'No tagline element in the header: ' + route);
+          assert.equal(await page.locator(header).evaluate(el => (el.textContent.match(/Learn\s*•\s*Build\s*•\s*Explore/g) || []).length), 0, 'No tagline text in the header: ' + route);
+          const savedLink = page.locator(header + ' .mbm-unified-saved');
+          assert.equal(await savedLink.count(), adultPages.has(route) ? 1 : 0, 'Saved control on adult pages only: ' + route);
+          if (adultPages.has(route)) {
+            assert.equal(await savedLink.getAttribute('href'), '/Lessons/?view=saved');
+            assert(await savedLink.isVisible(), 'Saved is available on phones: ' + route);
+          }
           const brandGeometry = await page.locator(header + ' .mbm-unified-brand').evaluate(el => {
-            const strong = el.querySelector('strong'), small = el.querySelector('small'), bar = el.closest('.mbm-unified-bar');
-            const s = strong.getBoundingClientRect(), t = small.getBoundingClientRect(), b = bar.getBoundingClientRect();
+            const strong = el.querySelector('strong'), bar = el.closest('.mbm-unified-bar');
+            const s = strong.getBoundingClientRect(), b = bar.getBoundingClientRect(), h = el.closest('header').getBoundingClientRect();
             const lines = node => { const r = document.createRange(); r.selectNodeContents(node); return r.getClientRects().length; };
-            return {wordmarkLines: lines(strong), taglineLines: lines(small), taglineBelow: t.top >= s.bottom - 1,
-                    taglinePx: parseFloat(getComputedStyle(small).fontSize), overflow: s.right > b.right + 1 || t.right > b.right + 1 || el.scrollWidth > el.clientWidth + 1};
+            const tops = [...bar.children].filter(c => c.getBoundingClientRect().height > 0 && getComputedStyle(c).position !== 'absolute').map(c => { const r = c.getBoundingClientRect(); return Math.round(r.top + r.height / 2); });
+            return {wordmark: strong.textContent, wordmarkLines: lines(strong), headerHeight: Math.round(h.height), rowSpread: Math.max(...tops) - Math.min(...tops),
+                    overflow: s.right > b.right + 1 || el.scrollWidth > el.clientWidth + 1 || strong.scrollWidth > strong.clientWidth + 1};
           });
-          assert.equal(brandGeometry.wordmarkLines, 1, 'MADE BY MATT on one line: ' + route + ' ' + JSON.stringify(brandGeometry));
-          assert.equal(brandGeometry.taglineLines, 1, 'Tagline on one line beneath the wordmark: ' + route + ' ' + JSON.stringify(brandGeometry));
-          assert(brandGeometry.taglineBelow && brandGeometry.taglinePx >= 12 && !brandGeometry.overflow, 'Tagline beneath the wordmark, at least 12px, no overflow: ' + route + ' ' + JSON.stringify(brandGeometry));
+          assert.equal(brandGeometry.wordmark, 'Made by Matt', 'Wordmark text: ' + route);
+          assert.equal(brandGeometry.wordmarkLines, 1, 'Made by Matt on one line: ' + route + ' ' + JSON.stringify(brandGeometry));
+          assert(!brandGeometry.overflow, 'Wordmark does not overflow: ' + route + ' ' + JSON.stringify(brandGeometry));
+          assert(brandGeometry.headerHeight >= 56 && brandGeometry.headerHeight <= 58 && brandGeometry.rowSpread <= 2, 'Header is one 56px row at 390px: ' + route + ' ' + JSON.stringify(brandGeometry));
+          assert(!await page.locator(header + ' .mbm-unified-nav').isVisible(), 'The catalogue links move to the Menu on a phone: ' + route);
+          const aa = page.locator(header + ' .mbm-unified-display > summary');
+          assert.equal(await aa.count(), 1, 'One Display options control: ' + route);
+          assert.equal(await aa.getAttribute('aria-label'), 'Display options', 'Display options is named: ' + route);
+          assert.equal(await aa.isVisible(), javaScriptEnabled, 'Display options is shown only when it can work: ' + route);
+          if (javaScriptEnabled) { const aaBox = await aa.boundingBox(); assert(aaBox && aaBox.width >= 44 && aaBox.height >= 44, 'Display options control is 44px: ' + route); }
           const searchLink = page.locator(header + ' .mbm-unified-search');
           const searchBox = await searchLink.boundingBox();
           assert(searchBox && searchBox.width >= 44 && searchBox.height >= 44, 'Header search control is 44px: ' + route);
@@ -254,16 +274,14 @@ async function chromeFocus(control,surface,label,redProof=false) {
         for (const width of [320,390]) for (const route of themeRoutes) {
           await page.setViewportSize({width,height:844});
           await page.goto(origin+route);
-          await page.locator(menu+' > summary').click();
-          await page.locator('.mbm-menu-display > summary').click();
+          await page.locator('.mbm-unified-display > summary').click();
           const blue=page.locator('[data-mbm-theme-slot] button[data-t="blue"]');
           await blue.click();
           assert.equal(await page.locator('html').getAttribute('data-theme'),'blue');
           assert.equal(await blue.getAttribute('aria-pressed'),'true');
           await page.reload();
           assert.equal(await page.locator('html').getAttribute('data-theme'),'blue','Stored theme survives reload');
-          await page.locator(menu+' > summary').click();
-          await page.locator('.mbm-menu-display > summary').click();
+          await page.locator('.mbm-unified-display > summary').click();
           await page.locator('[data-mbm-theme-slot] button[data-t="cream"]').click();
           assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
         }

@@ -70,12 +70,14 @@ const EXIT_BYTES = 3222;      // block plus its trailing newline
 // dragging it back to the start control, so a focus move the page did not
 // originate -- which is how a screen reader or switch access reaches the exit --
 // can settle there and Tab onward; before it, a Tab pressed on the exit returned
-// focus to the exit, two runs in three). The pin tracks the estate value; it is
-// not a target the route gets to pick. Proved by the generator itself, which
-// reports "14 applied target(s); 0 written; 0 divergent" across every route
-// carrying the block, /cyberpulse/ included, after regeneration (the four
-// clip-bearing routes are held at the earlier region by declaration).
-const SPLASH_BYTES = 20559;
+// focus to the exit, two runs in three), and 22669 after L1 (2026-11-21:
+// universal Made by Matt loader — opaque from frame 0, once-per-day full with
+// 4 h floor, quick loader on other visits, ?splash=quick). The pin tracks the
+// estate value; it is not a target the route gets to pick. Proved by the
+// generator itself, which reports "10 applied target(s); 0 written; 0
+// divergent" across every applied route carrying the block, /cyberpulse/
+// included, after regeneration.
+const SPLASH_BYTES = 22669;
 const ENGINE_VERSION = 'v1.5';
 const RELEASE_VERSION = '6.0.2';
 // Re-pinned 2026-09-02 for build 6.0.1: the authority block gained the
@@ -87,7 +89,14 @@ const RELEASE_VERSION = '6.0.2';
 // shadowBlur through glow(), which the software-rasterizer verdict zeroes
 // (SC1 finding: shadow blur under software raster blocked the main thread
 // 10.7 s then >60 s at 6x throttle; 52 fps with it zeroed; shadowColor made transparent as well, since the shadow pass still ran at blur 0). 164785 bytes.
-const AUTHORITY_SHA = '8b3f6b7731923a832488aaf5e18535c7997da48fc44ed6470007ec13df1b0fe9';
+// Re-pinned 2026-11-27 for AAA CC0 WebGL2/2D overhaul: embeds CC0 Poly Haven
+// WebP textures into WebGL2 FS_MESH and 2D fallback, removes desynchronized:true
+// 2D-over-WebGL compositor bug, and fixes top-left HUD clearance. Previous pin
+// 8b3f6b7731923a832488aaf5e18535c7997da48fc44ed6470007ec13df1b0fe9 (164785 bytes). 201277 bytes.
+// Re-pinned 2026-12-22: the fight now waits while the opening card covers it
+// (it used to run, and could be lost, behind the card). Previous pin
+// b7224efda9df10bddd17e7c7bae01a1fbcc2f6b5812ff257bcf57d483d916ffa (201277 bytes). 201428 bytes.
+const AUTHORITY_SHA = '78f0e537679e64ef86a8c4d1adc659b3c06c530fbf259d978cf1920fc4976d7b';
 const FROZEN_SOURCE_BYTES = 208310;
 
 // ---------------------------------------------------------------------------
@@ -110,8 +119,11 @@ function staticGates(html, manifestRaw) {
   // CP2 keeps both honest version surfaces: the frozen CP120 engine remains
   // v1.5 while the shipping package is AAA V6. Conflating them would require
   // editing the authority block merely to repaint release furniture.
-  const inTitle = /<title>[^<]*AAA V6\b/.test(html);
-  const inKicker = /class="kicker"[^>]*>[^<]*AAA V6\b/.test(html);
+  // The package version stays on its release API and in the catalogue.
+  // The public surfaces carry the exact pupil-facing name and credit.
+  const inTitle = html.includes('<title>Blackout Pulse · Made by Matt</title>')
+    && html.includes('<h1 class="logo">BLACKOUT</h1><div class="logo2">PULSE</div>');
+  const inKicker = html.includes('<div class="kicker">Made by Matt <span id="rendererStatus"');
   const inEngine = new RegExp(`const VERSION=['"]${ENGINE_VERSION}['"]`).test(html);
   const inRelease = new RegExp(`var VERSION=['"]${RELEASE_VERSION}['"]`).test(html)
     && /window\.__MBM_V6_RELEASE__\s*=/.test(html);
@@ -220,6 +232,15 @@ function staticGates(html, manifestRaw) {
   // are the sixteen source legs; C17-C22 are exercised in a real browser below.
   const authority = blocks.find((block) => block.includes('CYBERPULSE: BLACKOUT — native WebGL2')) || '';
   const authoritySha = crypto.createHash('sha256').update(authority).digest('hex');
+  // Keep the original four scripts and the authority pin. The two optional
+  // settings scripts and the entry shortcut are independently byte-bound.
+  const approvedExtras = [
+    [0, '9d03d5ee51c664e31d48e44d066f880f299cf89271e7667d8cba2171239d3189'],
+    [1, 'c17d9651ba57fd6c3bd7071b3dd16d392ebeb9fe908cdca2d409495f7fe2fa40'],
+    [6, 'e0760e48f8b27bd2e58280709bfb430a79a6f9895b6957e106b95c83cc9e92fd']
+  ];
+  const extrasIntact = approvedExtras.every(([i, sha]) => blocks[i]
+    && crypto.createHash('sha256').update(blocks[i]).digest('hex') === sha);
   const bytes = Buffer.byteLength(html, 'utf8');
   const externalTags = [...html.matchAll(/<(?:script|link|img|audio|video|source)\b[^>]*(?:src|href)=['"](https?:|\/\/)[^'"]*['"][^>]*>/gi)];
   const viewportTag = (html.match(/<meta[^>]+name=['"]viewport['"][^>]*>/i) || [''])[0];
@@ -239,7 +260,7 @@ function staticGates(html, manifestRaw) {
     ['C13', 'Game-specific forecast or intent', /id="v6CyberIntel"/.test(html) && /v6CyberMission/.test(html) && /v6CyberThreat/.test(html), 'mission, threat, and renderer readout'],
     ['C14', 'Skippable cinematic presentation', /id="v6CyberIntro"/.test(html) && /id="v6CyberSkip"/.test(html) && /skip\.addEventListener\('click',closeIntro\)/.test(html), 'bounded intro + explicit skip'],
     ['C15', 'No external runtime dependency tags', externalTags.length === 0, externalTags.length ? externalTags[0][0] : '0 external runtime tags'],
-    ['C16', `Inline JavaScript parses (${blocks.length} blocks)`, syntaxOK && blocks.length === 4, `${blocks.length} parsed blocks`]
+    ['C16', `Inline JavaScript parses (${blocks.length} blocks)`, syntaxOK && blocks.length === 4 + approvedExtras.length && extrasIntact, `${blocks.length} parsed blocks`]
   ];
   for (const [id, title, ok, detail] of contract) gate(id, title, ok, detail);
 }
@@ -572,7 +593,11 @@ async function browserGates(gameDir) {
     };
     const playFrames = async (pg) => {
       await pg.evaluate(() => { const b = document.getElementById('startBtn'); if (b) b.click(); });
-      await pg.evaluate(() => new Promise((resolve) => { let n = 0; const tick = () => { n += 1; if (n >= 90) resolve(); else requestAnimationFrame(tick); }; requestAnimationFrame(tick); }));
+      // The fight is held while the opening card is up, so close it the way a player does.
+      await pg.evaluate(() => { const card = document.getElementById('v6CyberIntro'), skip = document.getElementById('v6CyberSkip'); if (card && !card.hidden && skip) skip.click(); });
+      // 90 frames at least, then on until something that glows has been drawn: the first
+      // enemies arrive on a timer, so frame 90 can come while the lane is still empty.
+      await pg.evaluate(() => new Promise((resolve) => { let n = 0; const tick = () => { n += 1; const seen = window.__blur.zero + window.__blur.nonZero > 0; if ((n >= 90 && seen) || n >= 600) resolve(); else requestAnimationFrame(tick); }; requestAnimationFrame(tick); }));
       return pg.evaluate(() => ({ ...window.__blur, badge: (document.getElementById('rendererStatus') || {}).textContent, mode: document.body.className }));
     };
     const blurPage = await context.newPage();
@@ -659,8 +684,14 @@ function selftest(html, manifestRaw) {
   const mutations = [
     { gate: 'CP1s', why: 'add an http(s) reference',
       mutate: (s) => [s.replace('</head>', '<script src="https://cdn.jsdelivr.net/npm/three/build/three.min.js"></script></head>'), manifestRaw] },
-    { gate: 'CP2s', why: 'drift the version in the title',
-      mutate: (s) => [s.replace('<title>CYBERPULSE: BLACKOUT · AAA V6', '<title>CYBERPULSE: BLACKOUT · AAA V7'), manifestRaw] },
+    { gate: 'CP2s', why: 'drift the public game title',
+      mutate: (s) => [s.replace('<title>Blackout Pulse', '<title>Wrong title'), manifestRaw] },
+    { gate: 'CP2s', why: 'drift the publisher credit',
+      mutate: (s) => [s.replace('<div class="kicker">Made by Matt', '<div class="kicker">Other'), manifestRaw] },
+    { gate: 'C16', why: 'change a valid optional script without a syntax error',
+      mutate: (s) => [s.replace('MBM R2 KIT (head)', 'CHANGED HEAD'), manifestRaw] },
+    { gate: 'C16', why: 'change the shortcut while keeping the same script count',
+      mutate: (s) => [s.replace("dock.id='play-shortcuts'", "dock.id='wrong'"), manifestRaw] },
     { gate: 'CP2s', why: 'drift the version in the release record only',
       // Mutate the record through JSON, not through a text search. The first
       // attempt matched forward from "/cyberpulse/" for the next "v1.5" — but

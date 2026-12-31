@@ -13,7 +13,10 @@ const HOME_PATH=fs.existsSync(path.join(ROOT,'main','index.html'))?path.join(ROO
 const HOME_ROUTE=HOME_PATH.endsWith(path.join('main','index.html'))?'/main/':'/';
 const HOME=fs.readFileSync(HOME_PATH,'utf8');
 const rootHref=h=>{const s=String(h||'');return !s||s.startsWith('/')||/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(s)?s:'/'+s.replace(/^\.\//,'');};
-const EXPECT=(SITE.doors||[]).map(d=>({title:d.title,href:rootHref(d.href),sourceHref:d.href,zone:d.zone}));
+// Public words, 29 Nov 2026: when the home page loads the display-only public words mapper, a door shows its
+// title as the mapper writes it, so the expected title is that same exact string (checks stay exact).
+const PUBLIC_WORDS=/\/assets\/mbm-public-words\.js/.test(HOME)?(()=>{const w={};new Function('window','document',fs.readFileSync(path.join(ROOT,'assets','mbm-public-words.js'),'utf8'))(w,{readyState:'complete',body:null,title:''});return w.MBM_PUBLIC_WORDS;})():(t=>t);
+const EXPECT=(SITE.doors||[]).map(d=>({title:PUBLIC_WORDS(d.title),href:rootHref(d.href),sourceHref:d.href,zone:d.zone}));
 const EXPECT_DOORS=EXPECT.length;
 const EXPECT_GAMES=EXPECT.filter(d=>d.zone==='games').length;
 
@@ -161,7 +164,8 @@ function releaseContract(rendered){
     rec('no-door-newly-unresolvable-vs-base',newlyOff.length===0,newlyOff.length?JSON.stringify(newlyOff):`${offRepo.length} off-repo door(s), all of them already off-repo on the base branch`);
   }else rec('no-door-newly-unresolvable-vs-base',false,`NOT RUN — no base site.json at ${BASE_SITE}; recorded as unverified, not as a pass`);
   const unresolved=[];
-  for(const d of inRepo){let status=0;try{const r=await fetch(BASE+d.href,{redirect:'follow'});status=r.status;}catch(e){status=-1;}if(status>=400||status<0)unresolved.push({title:d.title,href:d.href,status});}
+  // Read each reply to the end: a half-read page left open can crash the request library when the test server hangs up.
+  for(const d of inRepo){let status=0;try{const r=await fetch(BASE+d.href,{redirect:'follow'});status=r.status;await r.arrayBuffer();}catch(e){status=-1;}if(status>=400||status<0)unresolved.push({title:d.title,href:d.href,status});}
   rec('every-in-repo-door-target-resolves',unresolved.length===0,unresolved.length?JSON.stringify(unresolved):`${inRepo.length}/${inRepo.length} resolved`);
 
   const calm=await browser.newContext({viewport:{width:1024,height:768},reducedMotion:'reduce'}),calmPage=await calm.newPage();await isolate(calmPage);await calmPage.goto(BASE+HOME_ROUTE,{waitUntil:'domcontentloaded'});await waitForDoors(calmPage);const reduced=await calmPage.evaluate(()=>({sports:document.querySelectorAll('#homeSports [data-sport-game]').length,transition:getComputedStyle(document.querySelector('[data-sport-game="Apex Tennis"]')).transitionDuration,overflow:document.documentElement.scrollWidth===innerWidth}));rec('reduced-motion',reduced.sports===SPORTS_IN_MARKUP&&(reduced.transition==='0s'||parseFloat(reduced.transition)<.01)&&reduced.overflow,JSON.stringify(reduced));await calm.close();

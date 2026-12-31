@@ -14,7 +14,11 @@ class BrandingRegion(HTMLParser):
     This avoids a regex across nested divs and leaves all other bytes intact.
     """
     void = {'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}
-    branding = re.compile(r'(?:made by matt(?:\s*·\s*(?:learning|resources))?\s*(?:·\s*)?)?learn\s*•\s*build\s*•\s*explore', re.I)
+    # The shared signoff carries one trust line after the tagline (redesign Phase 1).
+    # It is part of the same branding group, so a second pass finds the whole
+    # signoff and replaces it with itself instead of nesting a copy inside it.
+    branding = re.compile(r'(?:made by matt(?:\s*·\s*(?:learning|resources))?\s*(?:·\s*)?)?learn\s*•\s*build\s*•\s*explore'
+                          r'(?:\s*free to use\. no pupil sign-in needed\.)?', re.I)
 
     def __init__(self, source):
         super().__init__(); self.source = source
@@ -102,6 +106,14 @@ def adopt_palette(text, route, adult, template):
     }
     if route in initial_focus and 'H.loadAll(' in text:
         old, new = initial_focus[route]
+        if route == '/Lessons/subject.html':
+            # Accept exactly one reviewed subject boot sequence across the two releases.
+            mobile = old.replace('.focus()', '.focus({preventScroll:true})')
+            if text.count(old) + text.count(mobile) != 1:
+                raise ValueError('Catalogue initial focus owner changed: ' + route)
+            if mobile in text:
+                new = new.replace(old, mobile)
+                old = mobile
         if text.count(old) != 1: raise ValueError('Catalogue initial focus owner changed: ' + route)
         text = text.replace(old, new, 1)
     return text

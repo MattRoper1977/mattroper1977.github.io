@@ -2,7 +2,7 @@
 
 Build: `tools/build.py` → `_tfr2/titanforge.html`. New layer sources `src/v5-graphics.css`, `src/v5-graphics.js`;
 G3 lives inside `mbm-titan-mobile-v2-script` via 11 anchored single-match patches. Screenshots at 412x915 in
-`_tfr2/shots/p3/`: `p3-idle`, `p3-perfect`, `p3-formchange`, `p3-trial-last3s`, `reduced`.
+[`_tfr2/shots/p3/`](https://github.com/MattRoper1977/mattroper1977.github.io/tree/a4a49b50b7330ecda670cfb746f0429373695500/_tfr2/shots/p3): `p3-idle`, `p3-perfect`, `p3-formchange`, `p3-trial-last3s`, `reduced`.
 
 ## What shipped
 - **G1 parallax** — sky = the painted arena background, offset via registered `--mbm-px/--mbm-py` on lift impact
