@@ -712,7 +712,9 @@ OPENING_LINKS_PAGE_SHA = 'dbc08e81b27cc6b49ddfb79df712d5eb2c2a208cd9c66a5ef6f115
 STAFF_ROWS_PAGE_SHA = 'ca3baf8b948720f7f4892e04fccee96a654b37a4153f47bd650184302549844e'
 # Pinned 31 December 2026: the My tools page of Lessons #1228, whose print desk copies of 12 lessons take agreed wording fixes. No worker, cache or storage-manager line changes.
 PRINT_DESK_WORDING_PAGE_SHA = 'fa8ea822cb2eefd7b2c0b64b2fb593f746eb4ef52d5c3f3a4c41f2846b94ff9b'
-CATCHUP_PAGE_SHAS = (STAFF_ROWS_PAGE_SHA, PRINT_DESK_WORDING_PAGE_SHA)
+# Pinned 31 December 2026: the My tools page of Lessons #1230, where four carried lessons open their own Drive folder in Spring 1. Folder ids only. No worker, cache or storage-manager line changes.
+DRIVE_FOLDERS_PAGE_SHA = 'eb8bfee6288acd068e4987cd8919bc50d7a756ac24b6ff52d3a85e4817eefa5d'
+CATCHUP_PAGE_SHAS = (PRINT_DESK_WORDING_PAGE_SHA, DRIVE_FOLDERS_PAGE_SHA)
 
 def catchup_set_for(page_digest):
     route = CLASS_ROOT + 'My_tools.html'
@@ -730,7 +732,7 @@ LEVELS_UPDATES = {
     CLASS_ROOT + 'Class_names.html': '2bb7bb66acd9a26bb75fe16740b8dde780ce0415f48c40dd9603b239b9af26b8',
     CLASS_ROOT + 'my_tools_sw.js': '89d670a8fb1025d7793c7488c8a0d6aa37de532f5c369f69b5da776b07444611',
 }
-LEVELS_PAGE_SHAS = (PRINT_DESK_WORDING_PAGE_SHA,)
+LEVELS_PAGE_SHAS = (PRINT_DESK_WORDING_PAGE_SHA, DRIVE_FOLDERS_PAGE_SHA)
 
 def levels_set_for(page_digest):
     # Any other My tools page beside a new half is reported as the mismatch.
