@@ -710,7 +710,9 @@ STEP_WORDING_PAGE_SHA = 'c9aaaecca0766371ecb1588245b0134b4258975da27f28c24fcaeee
 OPENING_LINKS_PAGE_SHA = 'dbc08e81b27cc6b49ddfb79df712d5eb2c2a208cd9c66a5ef6f115cd3fecf790'
 # Pinned 31 December 2026: the My tools page of Lessons #1226, which adds staff sheet rows for three lessons and rewords two print desk entries. No worker, cache or storage-manager line changes.
 STAFF_ROWS_PAGE_SHA = 'ca3baf8b948720f7f4892e04fccee96a654b37a4153f47bd650184302549844e'
-CATCHUP_PAGE_SHAS = (OPENING_LINKS_PAGE_SHA, STAFF_ROWS_PAGE_SHA)
+# Pinned 31 December 2026: the My tools page of Lessons #1228, whose print desk copies of 12 lessons take agreed wording fixes. No worker, cache or storage-manager line changes.
+PRINT_DESK_WORDING_PAGE_SHA = 'fa8ea822cb2eefd7b2c0b64b2fb593f746eb4ef52d5c3f3a4c41f2846b94ff9b'
+CATCHUP_PAGE_SHAS = (STAFF_ROWS_PAGE_SHA, PRINT_DESK_WORDING_PAGE_SHA)
 
 def catchup_set_for(page_digest):
     route = CLASS_ROOT + 'My_tools.html'
