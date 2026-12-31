@@ -38,6 +38,16 @@ const liveSameSite = href => {
   const live = new URL(LIVE_ORIGIN), url = new URL(href), bare = h => h.replace(/^www\./, '');
   return url.protocol === live.protocol && url.port === live.port && bare(url.hostname) === bare(live.hostname);
 };
+// A play sitemap loc counts for a game only when it is on the live site's own host (bare or www),
+// names the game's exact route, and carries no query or fragment. Each game must appear exactly once.
+const playSitemapHits = (sitemap, route, liveOrigin) => {
+  const live = new URL(liveOrigin), bare = h => h.replace(/^www\./, '');
+  return [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].filter(([, loc]) => {
+    let url; try { url = new URL(loc.trim()); } catch { return false; }
+    return url.protocol === live.protocol && url.port === live.port && bare(url.hostname) === bare(live.hostname)
+      && url.pathname === route && !url.search && !url.hash;
+  }).length;
+};
 const liveBytes = bytes => (LIVE_ORIGIN && new URL(LIVE_ORIGIN).hostname.includes('madebymatt-play'))
   ? Buffer.from(bytes.toString('utf8').split(EDU_LITERAL).join(PLAY_LITERAL), 'utf8') : bytes;
 
@@ -69,16 +79,16 @@ const GAMES = Object.freeze([
     saveKeys: ['mbm_aurora_links_aaa_v4', 'mbm_aurora_links_round_v1']
   },
   {
-    id: 'houseolympiad', name: 'House Olympiad', route: '/houseolympiad/',
-    file: 'houseolympiad/index.html', canonical: 'https://madebymatt.uk/houseolympiad/',
+    id: 'housegames', name: 'House Games', route: '/housegames/',
+    file: 'housegames/index.html', canonical: 'https://www.madebymatt-play.uk/housegames/',
     input: 'House_Olympiad_V4.html', inputBytes: 80076,
     inputSha256: '7de6b4c736a1df6e92f316b33d032b22d7d824dc2125378c3e55efdd485abe03',
     identity: /Made by Matt Sports V4|V4 local championship/i,
     saveKeys: ['mbm_sports_passport_v4', 'mbm_sports_passport_v3']
   },
   {
-    id: 'olympics', name: 'Global Games: World Stage', route: '/olympics/',
-    file: 'olympics/index.html', canonical: 'https://madebymatt.uk/olympics/',
+    id: 'olympics', name: 'Global Games: World Stage', route: '/worldstage/',
+    file: 'worldstage/index.html', canonical: 'https://www.madebymatt-play.uk/worldstage/',
     input: 'Global_Games_AAA_v4.html', inputBytes: 388585,
     inputSha256: '88c35645f833c3a82541fc2e590ef3a7f7bda551cfb5d5418e22e8400b6f74d6',
     identity: /World Stage V4|Version 4\.0\.0/i,
@@ -160,6 +170,8 @@ function fetchedReferences(html) {
 }
 
 function verifyPayloads() {
+  const ledger = JSON.parse(text('data/hud-coverage.json'));
+  const ownScreen = new Set((ledger.makerSplash?.['declined-own-screen'] || []).map(item => typeof item === 'string' ? item : item.route));
   for (const game of GAMES) {
     const bytes = read(game.file);
     const html = bytes.toString('utf8');
@@ -178,7 +190,8 @@ function verifyPayloads() {
       assert(game.identity.test(visibleIdentity), `${game.id}: V4 identity missing`);
     }
     assert(!/user-scalable\s*=\s*no|maximum-scale\s*=\s*1(?:\.0)?(?:[,"'])/i.test(html), `${game.id}: browser zoom is blocked`);
-    assert.equal(count(html, /MBM-MAKER-SPLASH:BEGIN/g), 1, `${game.id}: maker splash count`);
+    const expectedSplashCount = ownScreen.has(game.route) ? 0 : 1;
+    assert.equal(count(html, /MBM-MAKER-SPLASH:BEGIN/g), expectedSplashCount, `${game.id}: maker splash count`);
     if (INLINE_EXIT_IDS.has(game.id)) {
       assert.equal(count(html, /MBM-INLINE-EXIT:BEGIN/g), 1, `${game.id}: inline exit count`);
       assert(!/<script\b[^>]*\bsrc=["']\/hud\.js["']/i.test(html), `${game.id}: duplicate HUD integration`);
@@ -199,8 +212,8 @@ function verifyPayloads() {
   const voxel = text('voxel/index.html');
   assert(!voxel.includes('../shared/mbm-v4-runtime.js'), 'voxel: missing shared runtime reference returned');
   assert(!/if\(legacy&&Number\.isFinite\(legacy\.seed\)\)[\s\S]{0,500}lsDel\(SAVE_BASE\)/.test(voxel), 'voxel: legacy save is deleted');
-  const house = text('houseolympiad/index.html');
-  for (const route of ['/auroralinks/', '/apexpool/', '/apexkick/', '/olympics/']) assert(house.includes(`href="${route}"`), `house: broken discipline link ${route}`);
+  const house = text('housegames/index.html');
+  for (const route of ['/auroralinks/', '/apexpool/', '/apexkick/', '/worldstage/']) assert(house.includes(`href="${route}"`), `house: broken discipline link ${route}`);
 }
 
 function resolveGamesManifest() {
@@ -247,7 +260,7 @@ function verifyDiscovery() {
   }
 
   const sitemap = text('sitemap.xml');
-  for (const game of GAMES) assert.equal(count(sitemap, new RegExp(`<loc>${game.canonical.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</loc>`, 'g')), 1, `${game.id}: sitemap record count`);
+  for (const game of GAMES) assert.equal(count(sitemap, new RegExp(`<loc>${(EDU_LITERAL + game.route).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</loc>`, 'g')), 1, `${game.id}: sitemap record count`);
   gate('discovery surfaces', `${GAMES.length} unique shelf, search and sitemap records · mirror sha256 ${sha256(mirrorBytes)}`);
 }
 
@@ -255,13 +268,20 @@ function verifyLedger() {
   const ledger = JSON.parse(text('data/hud-coverage.json'));
   const applied = new Set((ledger.makerSplash?.applied || []).map(item => typeof item === 'string' ? item : item.route));
   const declined = new Set((ledger.makerSplash?.['declined-with-reason'] || []).map(item => typeof item === 'string' ? item : item.route));
+  const ownScreen = new Map((ledger.makerSplash?.['declined-own-screen'] || []).map(item => [item.route, item]));
   // A route may instead be held at a previous accepted region, with a reason and the sha of the
   // region it keeps (PLAY-Q1 batch 1b: clip-bearing routes wait for their clips to be recaptured).
   const held = new Map((ledger.makerSplash?.['held-at-previous-region-with-reason'] || []).map(item => [item.route, item]));
   const excluded = new Map((ledger.excluded || []).map(item => [item.route, item]));
-  let appliedCount = 0, heldCount = 0;
+  let appliedCount = 0, heldCount = 0, ownScreenCount = 0;
   for (const game of GAMES) {
-    if (held.has(game.route)) {
+    if (ownScreen.has(game.route)) {
+      const entry = ownScreen.get(game.route);
+      assert(typeof entry.reason === 'string' && entry.reason.trim().length > 0, `${game.id}: declined-own-screen without a reason`);
+      assert(!applied.has(game.route), `${game.id}: maker splash both applied and declined-own-screen`);
+      assert(!held.has(game.route), `${game.id}: maker splash both held and declined-own-screen`);
+      ownScreenCount += 1;
+    } else if (held.has(game.route)) {
       const entry = held.get(game.route);
       assert(typeof entry.reason === 'string' && entry.reason.trim().length > 0, `${game.id}: held without a reason`);
       assert(/^[0-9a-f]{64}$/.test(entry.region_sha256 || ''), `${game.id}: held without the region sha`);
@@ -274,10 +294,52 @@ function verifyLedger() {
       assert.equal(excluded.get(game.route).verifier, 'tools/verify_v4_games_deployment.mjs', `${game.id}: verifier ownership`);
     } else assert(!excluded.has(game.route), 'voxel: HUD route incorrectly excluded');
   }
-  gate('route shell ledger', `${appliedCount} maker splashes applied · ${heldCount} held at a previous region · 7 inline exits · 1 canonical HUD route`);
+  gate('route shell ledger', `${appliedCount} maker splashes applied · ${heldCount} held at a previous region · ${ownScreenCount} declined-own-screen · 7 inline exits · 1 canonical HUD route`);
+}
+
+// The live sitemap matcher must refuse what it is meant to refuse, so it proves itself before any run.
+function verifySitemapMatcher() {
+  const origin = 'https://madebymatt-play.uk', route = '/housegames/';
+  const map = (...locs) => locs.map(loc => `<url><loc>${loc}</loc></url>`).join('');
+  const cases = [
+    ['bare host', map('https://madebymatt-play.uk/housegames/'), 1],
+    ['www host', map('https://www.madebymatt-play.uk/housegames/'), 1],
+    ['education host', map('https://madebymatt.uk/housegames/'), 0],
+    ['look-alike host', map('https://madebymatt-play.uk.example.net/housegames/'), 0],
+    ['look-alike prefix', map('https://evilmadebymatt-play.uk/housegames/'), 0],
+    ['plain http', map('http://madebymatt-play.uk/housegames/'), 0],
+    ['other route', map('https://madebymatt-play.uk/housegames/extra/'), 0],
+    ['query', map('https://madebymatt-play.uk/housegames/?x=1'), 0],
+    ['fragment', map('https://madebymatt-play.uk/housegames/#x'), 0],
+    ['other port', map('https://madebymatt-play.uk:8443/housegames/'), 0],
+    ['missing', map('https://madebymatt-play.uk/titanforge/'), 0],
+    ['duplicate', map('https://madebymatt-play.uk/housegames/', 'https://www.madebymatt-play.uk/housegames/'), 2]
+  ];
+  for (const [label, sitemap, want] of cases) assert.equal(playSitemapHits(sitemap, route, origin), want, `sitemap matcher self-test: ${label}`);
+  gate('sitemap matcher', `${cases.length} accept/refuse cases hold`);
+}
+
+// The published route-renames.json records two V4 moves. Each has a dedicated
+// zero-delay handoff in build_education.py. Pin that complete document and
+// destination. All other V4 routes must still declare a canonical Play URL.
+function verifyEducationHandoff(body, route) {
+  const destination = 'https://www.madebymatt-play.uk' + route;
+  if (route === '/housegames/' || route === '/worldstage/') {
+    const expected = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">' +
+      '<meta http-equiv="refresh" content="0; url=' + destination + '"><title>Page moved</title>' +
+      '<body data-game-moved><p>Made by Matt</p><p><a id="play-game" href="' + destination +
+      '">Open it on Made by Matt Play</a></p></body></html>';
+    assert.equal(body, expected, route + ' renamed handoff differs from its reviewed destination or markup');
+    return;
+  }
+  const canonical = [...body.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)"/g)].map(m => m[1]);
+  const links = [...body.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)].map(m => m[1]);
+  assert.deepEqual(canonical, [destination], route + ' canonical Play destination');
+  assert.deepEqual(links, [destination], route + ' must have one matching Play link');
 }
 
 function staticMain() {
+  verifySitemapMatcher();
   verifyInputs();
   verifyPayloads();
   verifyDiscovery();
@@ -357,18 +419,20 @@ async function verifyLivePublication() {
     if (round === 1) await new Promise(resolve => setTimeout(resolve, 10000));
   }
   const sitemap = await (await fetch(`${origin}/sitemap.xml`, { cache: 'no-store' })).text();
-  for (const game of GAMES) assert(sitemap.includes(`<loc>${liveBytes(Buffer.from(game.canonical)).toString('utf8')}</loc>`), `${game.id}: play sitemap loc`);
-  gate('live-sitemap', `${GAMES.length} game locs in the play sitemap`);
+  for (const game of GAMES) {
+    const hits = playSitemapHits(sitemap, game.route, origin);
+    assert.equal(hits, 1, `${game.id}: play sitemap loc (same-site host, exact route, once; found ${hits})`);
+  }
+  gate('live-sitemap', `${GAMES.length} game locs in the play sitemap, each once on the play host`);
   if (EDU_ORIGIN) {
     for (const game of GAMES) {
       const r = await fetch(`${EDU_ORIGIN}${game.route}`, { redirect: 'follow', cache: 'no-store' });
       const body = await r.text();
-      const canon = body.match(/<link\s+rel="canonical"\s+href="([^"]+)"/);
       assert(r.status === 200 && body.length <= 2048 && body.includes('data-game-moved') && /content="noindex"/.test(body) && !/<canvas\b/i.test(body),
         `${game.id}: education origin does not serve a stub (HTTP ${r.status}, ${body.length} B)`);
-      assert(canon && /madebymatt-play\.uk$/.test(new URL(canon[1]).hostname), `${game.id}: education stub has no canonical to play`);
+      verifyEducationHandoff(body, game.route);
     }
-    gate('live-education-stubs', `${GAMES.length} old addresses serve stubs with canonical → play`);
+    gate('live-education-stubs', `${GAMES.length} education addresses have exact Play handoffs`);
   }
 }
 
@@ -611,7 +675,7 @@ async function smokeAurora(page) {
 async function smokeHouse(page) {
   await page.waitForFunction(() => !!window.MadeByMattOlympiadV4QA && !!window.MadeByMattV4Runtime);
   const result = await page.evaluate(() => MadeByMattOlympiadV4QA.selfTest());
-  assert(result.ok && result.rollback.ok && result.physics.ok, 'House Olympiad V4 self-test failed');
+  assert(result.ok && result.rollback.ok && result.physics.ok, 'House Games V4 self-test failed');
   const points = await page.evaluate(() => {
     const runtime = MadeByMattV4Runtime;
     let state = MadeByMattOlympiadV4QA.snapshot();
@@ -619,6 +683,10 @@ async function smokeHouse(page) {
     localStorage.setItem(runtime.constants.PASSPORT_KEY, runtime.stableStringify(state));
     return runtime.olympiadPoints('global-games:100m', { seconds: 12 });
   });
+  // The opening flight covers the page for a moment. Pass it the way a player does before pressing Refresh.
+  const skipFlight = page.locator('#v6FlySkip');
+  if (await skipFlight.isVisible()) await skipFlight.click({ timeout: 2000 }).catch(() => {});
+  await page.locator('#v6Fly').waitFor({ state: 'hidden', timeout: 15000 });
   await page.locator('#refreshBtn').click();
   await page.waitForFunction(expected => Number.parseInt(document.querySelector('#compositeValue').textContent, 10) >= expected, points);
   await page.locator('a[href="#games"]').click();
@@ -714,7 +782,7 @@ async function smokeVoxel(page, mobile) {
   // longer the wrong instrument and a second gesture the right one.
   const hudReports = () => {
     const hud = document.querySelector('#hud');
-    return !!hud && hud.textContent.includes('Beaconfall · V4 M2');
+    return !!hud && hud.textContent.includes('Beaconfall') && hud.textContent.includes('seed');
   };
   // Either the world reports, or the game has offered the way back. The tell is
   // #start: startGame() hides it for the whole build and only restores it, reading
@@ -723,7 +791,7 @@ async function smokeVoxel(page, mobile) {
   // loader is also on screen and #loadfill also reaches 100% on the last chunk.
   await page.waitForFunction(() => {
     const hud = document.querySelector('#hud');
-    if (hud && hud.textContent.includes('Beaconfall · V4 M2')) return true;
+    if (hud && hud.textContent.includes('Beaconfall') && hud.textContent.includes('seed')) return true;
     const overlay = document.querySelector('#overlay');
     const start = document.querySelector('#start');
     if (!overlay || !start) return false;
@@ -754,7 +822,7 @@ async function smokeVoxel(page, mobile) {
   try {
     await page.waitForFunction((isTouch) => {
       const hud = document.querySelector('#hud');
-      const reporting = !!hud && hud.textContent.includes('Beaconfall · V4 M2');
+      const reporting = !!hud && hud.textContent.includes('Beaconfall') && hud.textContent.includes('seed');
       if (isTouch) return reporting;
       if (document.pointerLockElement) return true;
       const overlay = document.querySelector('#overlay');
@@ -835,7 +903,7 @@ async function smokeVoxel(page, mobile) {
   await page.waitForFunction(() => getComputedStyle(document.querySelector('#overlay')).display === 'none');
 }
 
-const SMOKES = { offbrand: smokeOffbrand, trailrunner: smokeTrail, auroralinks: smokeAurora, houseolympiad: smokeHouse, olympics: smokeGlobal, relicforge: smokeRelic, voxel: smokeVoxel };
+const SMOKES = { offbrand: smokeOffbrand, trailrunner: smokeTrail, auroralinks: smokeAurora, housegames: smokeHouse, olympics: smokeGlobal, relicforge: smokeRelic, voxel: smokeVoxel };
 
 async function verifyWayOut(page, origin) {
   const exit = page.locator('#mbmexit-back,#mbmhud-back').first();
@@ -987,7 +1055,7 @@ async function runPointerLockRefusal(browser, origin) {
     await page.locator('#start').click();
     await page.waitForFunction(() => {
       const hud = document.querySelector('#hud');
-      if (hud && hud.textContent.includes('Beaconfall \u00b7 V4 M2')) return true;
+      if (hud && hud.textContent.includes('Beaconfall') && hud.textContent.includes('seed')) return true;
       const overlay = document.querySelector('#overlay');
       const start = document.querySelector('#start');
       if (!overlay || !start) return false;

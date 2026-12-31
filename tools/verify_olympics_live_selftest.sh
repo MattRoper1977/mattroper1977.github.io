@@ -54,8 +54,12 @@ mkdir -p "$WORK/root/Games" "$WORK/served" "$WORK/run" "$WORK/data"
 cp -r "$SITE/games" "$WORK/root/"
 cp "$GAMES_JSON" "$WORK/root/Games/games.json"
 cp "$GAMES_JSON" "$WORK/served/games.json"
-cp "$SITE/olympics/index.html" "$WORK/served/olympics.html"
+cp "$SITE/worldstage/index.html" "$WORK/served/worldstage.html"
 cp "$HERE/verify_olympics_live.mjs" "$WORK/run/"
+mkdir -p "$WORK/run/lib" "$WORK/domain-split/play"
+cp "$HERE/lib/play-edition-links.mjs" "$WORK/run/lib/"
+cp "$SITE/domain-split/play/additions.json" "$WORK/domain-split/play/"
+
 
 # THE VERIFIER'S DECLARED INPUTS TRAVEL WITH IT.
 # #127 stopped the verifier restating the NEW· holder and had it read that
@@ -92,7 +96,7 @@ BASE_URL="$(serve "$WORK/root")/games/"
 run() {  # run <served-games> <served-olympics> <arcade-url>
   ( cd "$WORK/run" && node verify_olympics_live.mjs \
       --served-games "$1" --repo-games "$GAMES_JSON" \
-      --served-olympics "$2" --repo-olympics "$SITE/olympics/index.html" \
+      --served-olympics "$2" --repo-olympics "$SITE/worldstage/index.html" \
       --arcade-url "$3" 2>&1 )
 }
 
@@ -108,7 +112,7 @@ expect_red() {  # expect_red <label> <limb> <output>
 }
 
 echo "== baseline must be green =="
-out="$(run "$WORK/served/games.json" "$WORK/served/olympics.html" "$BASE_URL")"
+out="$(run "$WORK/served/games.json" "$WORK/served/worldstage.html" "$BASE_URL")"
 if grep -q "limbs pass" <<<"$out" && ! grep -q "FAILING LIMBS" <<<"$out"; then
   echo "  ok    baseline green"
 else
@@ -125,15 +129,15 @@ import json,sys
 d=json.load(open(sys.argv[1])); d['strap']=str(d.get('strap',''))+' '
 json.dump(d,open(sys.argv[2],'w'))
 PY
-expect_red "byte drift in served shelf" "games.json-bytes" "$(run "$WORK/nc1.json" "$WORK/served/olympics.html" "")"
+expect_red "byte drift in served shelf" "games.json-bytes" "$(run "$WORK/nc1.json" "$WORK/served/worldstage.html" "")"
 
 # 2 shelf-non-empty
 python3 -c "import json,sys;d=json.load(open(sys.argv[1]));d['games']=[];json.dump(d,open(sys.argv[2],'w'))" "$WORK/served/games.json" "$WORK/nc2.json"
-expect_red "empty shelf served" "shelf-non-empty" "$(run "$WORK/nc2.json" "$WORK/served/olympics.html" "")"
+expect_red "empty shelf served" "shelf-non-empty" "$(run "$WORK/nc2.json" "$WORK/served/worldstage.html" "")"
 
 # 3 shelf-count
 python3 -c "import json,sys;d=json.load(open(sys.argv[1]));d['games']=d['games'][:-1];json.dump(d,open(sys.argv[2],'w'))" "$WORK/served/games.json" "$WORK/nc3.json"
-expect_red "one entry short" "shelf-count" "$(run "$WORK/nc3.json" "$WORK/served/olympics.html" "")"
+expect_red "one entry short" "shelf-count" "$(run "$WORK/nc3.json" "$WORK/served/worldstage.html" "")"
 
 # 4 marker-sole-holder
 python3 - "$WORK/served/games.json" "$WORK/nc4.json" <<'PY'
@@ -144,7 +148,7 @@ for e in d['games']:
         e['title']='NEW · '+e['title']; break
 json.dump(d,open(sys.argv[2],'w'))
 PY
-expect_red "two games wear NEW·" "marker-sole-holder" "$(run "$WORK/nc4.json" "$WORK/served/olympics.html" "")"
+expect_red "two games wear NEW·" "marker-sole-holder" "$(run "$WORK/nc4.json" "$WORK/served/worldstage.html" "")"
 
 # 5 marker-matches-record
 # This control was written against marker-is-olympics and was never retargeted
@@ -168,11 +172,11 @@ for e in d['games']:
     if e['href']!=held: e['title']='NEW · '+e['title']; break
 json.dump(d,open(sys.argv[2],'w'))
 PY
-expect_red "marker on a game the record does not declare" "marker-matches-record" "$(run "$WORK/nc5.json" "$WORK/served/olympics.html" "")"
+expect_red "marker on a game the record does not declare" "marker-matches-record" "$(run "$WORK/nc5.json" "$WORK/served/worldstage.html" "")"
 
 # 6 olympics-bytes
-cp "$WORK/served/olympics.html" "$WORK/nc6.html"; printf '<!-- drift -->' >> "$WORK/nc6.html"
-expect_red "served /olympics/ drifted" "olympics-bytes" "$(run "$WORK/served/games.json" "$WORK/nc6.html" "")"
+cp "$WORK/served/worldstage.html" "$WORK/nc6.html"; printf '<!-- drift -->' >> "$WORK/nc6.html"
+expect_red "served /worldstage/ drifted" "olympics-bytes" "$(run "$WORK/served/games.json" "$WORK/nc6.html" "")"
 
 # 7 arcade-renders-shelf — THE node-count control.
 # All 46 cards are appended; CSS gives them no box. Node counting says 46.
@@ -192,7 +196,7 @@ s=s.replace('</head>','<style>#allGrid a.gcard,#genreSections a.gcard{display:no
 open(p,'w',encoding='utf-8').write(s)
 PY
 HIDDEN_URL="$(serve "$WORK/hidden")/games/"
-out="$(run "$WORK/served/games.json" "$WORK/served/olympics.html" "$HIDDEN_URL")"
+out="$(run "$WORK/served/games.json" "$WORK/served/worldstage.html" "$HIDDEN_URL")"
 expect_red "46 cards appended, none rendered" "arcade-renders-shelf" "$out"
 if grep -qE 'arcade-renders-shelf +0 cards' <<<"$out"; then
   echo "        (measured 0 rendered against a DOM holding 46 — node counting would have passed)"
@@ -209,7 +213,7 @@ s=s.replace('</head>','<script>setTimeout(function(){throw new Error("negative c
 open(p,'w',encoding='utf-8').write(s)
 PY
 THROW_URL="$(serve "$WORK/throw")/games/"
-expect_red "arcade throws" "arcade-no-script-error" "$(run "$WORK/served/games.json" "$WORK/served/olympics.html" "$THROW_URL")"
+expect_red "arcade throws" "arcade-no-script-error" "$(run "$WORK/served/games.json" "$WORK/served/worldstage.html" "$THROW_URL")"
 
 # 9 holder-record-readable — the harness's own declared input, controlled.
 # The limb that caught this harness has to keep being able to catch it. Take the
@@ -218,7 +222,7 @@ expect_red "arcade throws" "arcade-no-script-error" "$(run "$WORK/served/games.j
 # rejection. If a later change ever "fixed" the resolution by defaulting a
 # missing record to something plausible, this control is what refuses it.
 mv "$WORK/data/new-release-occupants.json" "$WORK/record.parked"
-expect_red "declared record absent" "holder-record-readable" "$(run "$WORK/served/games.json" "$WORK/served/olympics.html" "")"
+expect_red "declared record absent" "holder-record-readable" "$(run "$WORK/served/games.json" "$WORK/served/worldstage.html" "")"
 mv "$WORK/record.parked" "$WORK/data/new-release-occupants.json"
 
 # ---- 10-12 J92 (R5): the play-shelf derivation, controlled --------------------
@@ -273,11 +277,11 @@ PLAY_URL="$(serve "$WORK/play")"
 run_cat() {  # run_cat <served-games> <served-olympics> <arcade-url> <catalogue-url>
   ( cd "$WORK/run" && node verify_olympics_live.mjs \
       --served-games "$1" --repo-games "$GAMES_JSON" \
-      --served-olympics "$2" --repo-olympics "$SITE/olympics/index.html" \
+      --served-olympics "$2" --repo-olympics "$SITE/worldstage/index.html" \
       --arcade-url "$3" --catalogue-url "$4" 2>&1 )
 }
 
-out="$(run_cat "$WORK/served/games.json" "$WORK/served/olympics.html" "$PLAY_URL/games/" "$PLAY_URL/data/domain-catalogue.json")"
+out="$(run_cat "$WORK/served/games.json" "$WORK/served/worldstage.html" "$PLAY_URL/games/" "$PLAY_URL/data/domain-catalogue.json")"
 if grep -q "limbs pass" <<<"$out" && ! grep -q "FAILING LIMBS" <<<"$out" && grep -q "PASS  shelf-dataset-readable" <<<"$out"; then
   echo "  ok    play-shelf baseline green"
   grep -E 'arcade-renders-shelf|arcade-countline' <<<"$out" | sed 's/^/       /'
@@ -303,7 +307,7 @@ open(p,'w',encoding='utf-8').write(s)
 PY
 EDITION_URL="$(serve "$WORK/play-edition")"
 expect_red "a third edition planted in the dataset, no card removed" "arcade-renders-shelf" \
-  "$(run_cat "$WORK/served/games.json" "$WORK/served/olympics.html" "$EDITION_URL/games/" "$EDITION_URL/data/domain-catalogue.json")"
+  "$(run_cat "$WORK/served/games.json" "$WORK/served/worldstage.html" "$EDITION_URL/games/" "$EDITION_URL/data/domain-catalogue.json")"
 
 # 11 arcade-countline - the count line names the ROUTE total instead of the games-group count.
 cp -r "$WORK/play" "$WORK/play-countline"
@@ -318,7 +322,7 @@ open(p,'w',encoding='utf-8').write(s2)
 PY
 COUNTLINE_URL="$(serve "$WORK/play-countline")"
 expect_red "count line names the route total" "arcade-countline" \
-  "$(run_cat "$WORK/served/games.json" "$WORK/served/olympics.html" "$COUNTLINE_URL/games/" "$COUNTLINE_URL/data/domain-catalogue.json")"
+  "$(run_cat "$WORK/served/games.json" "$WORK/served/worldstage.html" "$COUNTLINE_URL/games/" "$COUNTLINE_URL/data/domain-catalogue.json")"
 
 # 12 shelf-dataset-readable - the page carries no #play-data, so nothing can be derived.
 cp -r "$WORK/play" "$WORK/play-nodata"
@@ -331,7 +335,67 @@ open(p,'w',encoding='utf-8').write(s2)
 PY
 NODATA_URL="$(serve "$WORK/play-nodata")"
 expect_red "no #play-data on the shelf" "shelf-dataset-readable" \
-  "$(run_cat "$WORK/served/games.json" "$WORK/served/olympics.html" "$NODATA_URL/games/" "$NODATA_URL/data/domain-catalogue.json")"
+  "$(run_cat "$WORK/served/games.json" "$WORK/served/worldstage.html" "$NODATA_URL/games/" "$NODATA_URL/data/domain-catalogue.json")"
+
+# ---- 13-14 PLAY-D2: the front page shape, controlled ---------------------------
+# A dataset carrying Pick-a-game packs and moods marks the D2 page: one card per
+# catalogue game (a series is NOT collapsed), the classroom activities listed in
+# the Teacher corner rather than as cards, no staff row on the page. Expected
+# cards = the games-group count. Built from the same fixture, nothing typed.
+# Baseline green, then: one card dropped must red arcade-renders-shelf, and the
+# series rule leaking back (a non-lead edition riding on its lead card) must too.
+echo "== play-shelf derivation (PLAY-D2): baseline must be green =="
+cp -r "$WORK/play" "$WORK/play-d2"
+python3 - "$WORK/play-d2/games/index.html" <<'PY'
+import json,re,sys,html
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+d=json.loads(re.search(r'<script id="play-data" type="application/json">(.*?)</script>',s,re.S).group(1))
+d['packs']=[]; d['moods']=[]
+games=[r for r in d['games'] if r['group']=='games']; acts=[r for r in d['games'] if r['group']=='activities']
+d['games']=games+acts
+card=lambda r:'<article class="card card-sm game-card" data-card="%s" data-games="%s"><a class="card-link" href="%s" data-play="%s">%s</a></article>'%(r['id'],r['id'],html.escape(r['route']),r['id'],html.escape(r['title']))
+teacher='<details id="classroom"><summary>Teacher corner</summary><ul>%s</ul></details>'%''.join('<li data-activity="%s"><a href="%s" data-play="%s">%s</a></li>'%(r['id'],html.escape(r['route']),r['id'],html.escape(r['title'])) for r in acts)
+page=('<!doctype html><html><head><meta charset="utf-8"><title>play-shelf D2 fixture</title>'
+      '<style>.game-card{display:block;min-height:40px;border:1px solid #000;margin:4px}</style></head><body>'
+      '<p id="result-count" role="status">%d games</p><div id="game-grid">%s</div>%s'
+      '<script id="play-data" type="application/json">%s</script></body></html>')%(len(games),''.join(card(r) for r in games),teacher,json.dumps(d).replace('<','\\u003c'))
+open(p,'w',encoding='utf-8').write(page)
+print('        D2 fixture: %d catalogue games, %d cards, %d Teacher-corner activities'%(len(games),len(games),len(acts)))
+PY
+D2_URL="$(serve "$WORK/play-d2")"
+out="$(run_cat "$WORK/served/games.json" "$WORK/served/worldstage.html" "$D2_URL/games/" "$D2_URL/data/domain-catalogue.json")"
+if grep -q "limbs pass" <<<"$out" && ! grep -q "FAILING LIMBS" <<<"$out" && grep -q "PASS  arcade-renders-shelf" <<<"$out"; then
+  echo "  ok    play-shelf D2 baseline green"
+  grep -E 'arcade-renders-shelf|arcade-countline' <<<"$out" | sed 's/^/       /'
+else
+  echo "  BROKEN play-shelf D2 baseline is not green - the controls below are meaningless"
+  echo "$out" | tail -8 | sed 's/^/         /'
+  fails=$((fails+1))
+fi
+cp -r "$WORK/play-d2" "$WORK/play-d2-drop"
+python3 - "$WORK/play-d2-drop/games/index.html" <<'PY'
+import re,sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+s2=re.sub(r'<article class="card card-sm game-card"[^>]*>.*?</article>','',s,count=1,flags=re.S)
+assert s2!=s
+open(p,'w',encoding='utf-8').write(s2)
+PY
+D2DROP_URL="$(serve "$WORK/play-d2-drop")"
+expect_red "PLAY-D2: one catalogue card dropped" "arcade-renders-shelf" \
+  "$(run_cat "$WORK/served/games.json" "$WORK/served/worldstage.html" "$D2DROP_URL/games/" "$D2DROP_URL/data/domain-catalogue.json")"
+cp -r "$WORK/play-d2" "$WORK/play-d2-collapse"
+python3 - "$WORK/play-d2-collapse/games/index.html" <<'PY'
+import json,re,sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+d=json.loads(re.search(r'<script id="play-data" type="application/json">(.*?)</script>',s,re.S).group(1))
+second=d['series']['Pair'][1]
+s2=re.sub(r'<article class="card card-sm game-card" data-card="%s"[^>]*>.*?</article>'%re.escape(second),'',s,count=1,flags=re.S)
+assert s2!=s
+open(p,'w',encoding='utf-8').write(s2)
+PY
+D2COLLAPSE_URL="$(serve "$WORK/play-d2-collapse")"
+expect_red "PLAY-D2: a series edition collapsed onto its lead" "arcade-renders-shelf" \
+  "$(run_cat "$WORK/served/games.json" "$WORK/served/worldstage.html" "$D2COLLAPSE_URL/games/" "$D2COLLAPSE_URL/data/domain-catalogue.json")"
 
 echo
 if [ "$fails" -eq 0 ]; then

@@ -6,6 +6,9 @@
 // [data-activity] cards on the Classroom shelf, category + Keyboard/Touch chips, a Spotlight of
 // every featured row, led by the one spotlight row). shelfShape() reads which one is served and every limb asserts the
 // contract of THAT shape, each derived from the same independent data as before.
+// PLAY-D2 (21 Nov 2026): a third shape, the D2 front page (one A-Z grid of one card per game,
+// eight mood buttons, Pick a game, Teacher corner, staff item absent). Its limbs derive moods,
+// packs and search from the committed domain-split/play/discovery-moods.json.
 // Derive complete membership independently from Games main and the accepted W7 census.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -42,10 +45,30 @@ function members(actual, expected, label) {
   assert.equal(new Set(expected).size, expected.length, `${label}: duplicate independent expectation`);
   assert.deepEqual([...actual].sort(), [...expected].sort(), `${label}: missing or substituted route`);
 }
+// Match route_renames.py: only historical census rows move. Never translate
+// either live feed or a rendered link, even if it points at a retired name.
+const moves = JSON.parse(fs.readFileSync('domain-split/play/route-renames.json', 'utf8'));
+function canonicalCensusRoutes(rows) {
+  assert.equal(moves.schema, 1, 'Unknown route rename schema');
+  assert.equal(moves.renames.length, 6, 'Reviewed Play route rename count changed');
+  const projected = rows.map(r => route(r.normalizedDecodedRoute));
+  const applied = new Set();
+  for (const move of moves.renames) {
+    const i = rows.findIndex(r => r.source?.repository === move.repository && r.source.path === move.old);
+    assert(i >= 0 && !applied.has(i), 'Missing or duplicate census source for ' + move.old);
+    assert.equal(rows[i].normalizedDecodedRoute, move.old_route, 'Historical census route changed');
+    const prefix = move.repository === 'Lessons' ? '/Lessons/' : '/';
+    assert.equal(move.route, prefix + move.new.replace(/index\.html$/, ''), 'Renamed route differs from source path');
+    projected[i] = route(move.route);
+    applied.add(i);
+  }
+  return projected;
+}
 function catalogueContract(manifest, census, catalogue) {
   const expectedGames = manifest.games.map(g => route(g.href));
-  assert.deepEqual(census.population, { canonicalShelfCount: 62, additionalCount: 7, totalCount: 69, uniqueNormalizedRouteCount: 69 }, 'The accepted 62 + 7 / 69 population contract changed');
-  const acceptedGames = census.rows.filter(r => r.populationClass === 'canonical-shelf').map(r => route(r.normalizedDecodedRoute));
+  assert.deepEqual(census.population, { canonicalShelfCount: 70, additionalCount: 7, totalCount: 77, uniqueNormalizedRouteCount: 77 }, 'The accepted 70 + 7 / 77 population contract changed');
+  assert.equal(census.rows.length, census.population.totalCount, 'Unexpected census population');
+  const acceptedGames = canonicalCensusRoutes(census.rows.filter(r => r.populationClass === 'canonical-shelf'));
   assert.equal(acceptedGames.length, census.population.canonicalShelfCount, 'The canonical census is incomplete');
   members(expectedGames, acceptedGames, 'Current manifest preserves every accepted canonical game');
   const additional = census.rows.filter(r => r.populationClass === 'w7-additional').map(r => route(r.normalizedDecodedRoute));
@@ -92,10 +115,29 @@ async function json(url) {
 
 // The presentation feed is checked against the independent canonical population
 // before it may supply the approved labels/genres used by the visible UI.
+// Pull requests inspect the currently served release. A missing additions
+// property is accepted only for the two exact prior D2 discovery feeds,
+// never for a new feed with its additions dropped or mislabelled.
+function previousD2(discovery) {
+  if (Object.hasOwn(discovery, 'additions')) return false;
+  const digest = require('node:crypto').createHash('sha256').update(JSON.stringify(discovery)).digest('hex');
+  // Pre-guide Site f0921e3 (same Play sources at 0cdc777) and Site 62db581.
+  return digest === 'bd790d5f9988f1f1ad8fec9f0dac7c76d90b5b1040cdbd8a8defbffdd7a7379c'
+    || digest === 'db3d2a7dd38a7c810279371b71d97e991fb69b61a9388f21c1ecc3b2c2eefc69';
+}
 function presentationContract(catalogue, discovery) {
   const canonical = [...catalogue.games, ...catalogue.activities, ...catalogue.staff];
   members(discovery.games.map(g => route(g.route)), canonical.map(g => route(g.route)), 'Presentation membership');
   const overlay = JSON.parse(fs.readFileSync('domain-split/play/activity-metadata.json', 'utf8')).routes;
+  // The pre-release probe also runs against Games #254. Require its exact feed
+  // for the former single label. New feeds must match each reviewed route.
+  const legacy = previousD2(discovery);
+  const priorLabels = legacy || require('node:crypto').createHash('sha256')
+    .update(JSON.stringify(discovery)).digest('hex') === 'efbe79225b35c1523ffba76b78104b321715904038a6070b6b7fec00177aacc9';
+  if (legacy) {
+    // These four series joins were added after the prior release.
+    for (const r of ['/apexrally/', '/apextennis/', '/relicforge/', '/fracture/']) delete overlay[r];
+  }
   const evidence = JSON.parse(fs.readFileSync('domain-split/play/evidence.json', 'utf8')).games;
   for (const row of discovery.games) {
     const expected = canonical.find(g => route(g.route) === route(row.route));
@@ -104,6 +146,12 @@ function presentationContract(catalogue, discovery) {
     assert.equal(row.id, expected.id, 'Presentation identity');
     assert.equal(row.title, expected.title, 'Presentation title');
     assert.equal(row.group, group, 'Presentation audience');
+    if (group === 'activities' && !priorLabels) {
+      assert(extra.activityLabel?.trim(), 'Missing reviewed classroom label');
+      assert.equal(row.activityLabel, extra.activityLabel, 'Teacher corner label for ' + row.route);
+    } else {
+      assert.equal(row.activityLabel, undefined, 'Unexpected classroom label');
+    }
     assert.equal(Boolean(row.featured), Boolean(expected.featured), 'Presentation featured selection');
     for (const key of ['displayTitle', 'series']) assert.equal(row[key] || '', extra[key] || expected[key] || '', `Presentation ${key}`);
     assert.equal(row.genre, evidence[route(row.route)]?.genre || expected.subject || 'Other', 'Presentation genre');
@@ -157,7 +205,206 @@ async function readUx2Cards(page, visible = false) {
   })));
 }
 async function shelfShape(page) {
-  return (await page.locator('#game-grid [data-shelf]').count()) > 0 ? 'tx' : 'ux2';
+  if ((await page.locator('#game-grid [data-shelf]').count()) > 0) return 'tx';
+  // PLAY-D2 (21 Nov 2026): one A-Z grid, eight mood buttons, Pick a game, Teacher corner.
+  if ((await page.locator('#mood-grid').count()) === 1 && (await page.locator('#pick-grid').count()) === 1) return 'd2';
+  return 'ux2';
+}
+// ---- PLAY-D2 limbs. Every expectation is derived independently: membership from the
+// canonical catalogue, moods/packs/pool from the committed discovery-moods.json, never
+// from the page being judged.
+const MOODS_FILE = 'domain-split/play/discovery-moods.json';
+const fold = s => String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
+// The 70-game source census stays intact. Sixteen independent additions are
+// verified separately. The retired runner remains available via old saves and URLs.
+// Four editions are grouped on the initial shelf and searchable separately.
+const retiredId = 'game-lessons-games-trekkers-trail-runner-tees-coast-html';
+const folded = new Map([
+  ['game-lessons-games-cup-final-html','game-lessons-games-cup-showdown-html'],
+  ['game-lessons-games-match-director-html','game-lessons-games-cup-showdown-html'],
+  ['game-lessons-games-slipstream-gp-html','game-hyperdraft'],
+  ['game-apexrally','game-apex-tennis'],
+]);
+function d2Inventory(canonical, discovery) {
+  if (previousD2(discovery)) {
+    assert.equal(canonical.length, 70, 'Previous D2 membership changed');
+    return { all: canonical, listed: canonical, leads: canonical, specs: [], groups: [] };
+  }
+  const specs = JSON.parse(fs.readFileSync('domain-split/play/additions.json', 'utf8')).items;
+  assert.equal(specs.length, 16, 'Independent additions register changed');
+  assert(Array.isArray(discovery.additions), 'Missing published additions');
+  members(discovery.additions.map(g => route(g.route)), specs.map(g => route(g.url)), 'Standalone additions');
+  for (const item of specs) {
+    const row = discovery.additions.find(g => route(g.route) === route(item.url));
+    assert.equal(row.id, 'game-' + item.id, 'Addition identity');
+    assert.equal(row.group, 'games', 'Addition audience');
+    assert.equal(row.title, item.title, 'Addition title');
+    assert.equal(shownTitle(row), item.title, 'Addition display title');
+    assert.equal(row.sessionBand, item.band, 'Addition duration');
+    assert.equal(row.image, item.picture, 'Addition image');
+    assert.deepEqual(row.details, item.details, 'Addition details');
+  }
+  const all = [...canonical, ...discovery.additions];
+  const byId = new Map(all.map(g => [g.id, g]));
+  assert.equal(byId.size, all.length, 'Reused game id');
+  assert.equal(new Set(all.map(g => route(g.route))).size, all.length, 'Reused game route');
+  const listed = all.filter(g => g.id !== retiredId);
+  const leads = listed.filter(g => !folded.has(g.id));
+  assert.equal(all.length - listed.length, 1, 'The retired game is missing from preservation');
+  assert.equal(listed.length - leads.length, folded.size, 'Missing secondary editions');
+  for (const [other, lead] of folded) {
+    assert(leads.some(g => g.id === lead), 'Missing lead ' + lead);
+    assert(byId.get(lead).editions.includes(other), 'Missing grouped edition ' + other);
+  }
+  return { all, listed, leads, byId, specs, groups: new Set(folded.values()) };
+}
+function d2Spec(games, additions) {
+  const spec = JSON.parse(fs.readFileSync(MOODS_FILE, 'utf8'));
+  const byRoute = new Map(Object.entries(spec.games).map(([r, v]) => [route(r), v]));
+  for (const item of additions) {
+    assert(!byRoute.has(route(item.url)), 'Addition overlaps an existing mood row');
+    byRoute.set(route(item.url), item);
+  }
+  for (const g of games) assert(byRoute.has(route(g.route)), 'D2: a catalogue game has no committed discovery row: ' + g.route);
+  members([...byRoute.keys()], games.map(g => route(g.route)), 'D2 committed discovery covers the catalogue');
+  const of = g => byRoute.get(route(g.route));
+  const labels = new Map(spec.moods.map(m => [m.id, m.label]));
+  const synonyms = {}; for (const [w, list] of Object.entries(spec.synonyms || {})) synonyms[fold(w)] = list.map(fold).filter(Boolean);
+  const blob = g => { const x = of(g); return ' ' + fold([shownTitle(g), g.title, g.series || '', x.hook, x.primary, x.secondary || '', labels.get(x.primary) || '', labels.get(x.secondary) || '', x.words || '', x.two_player ? '2p 2 player two player mates versus' : '', x.whole_class ? 'class team quiz' : ''].join(' ')); };
+  const matches = (g, raw) => { const q = fold(raw); if (!q) return true; const b = blob(g), has = w => b.includes(' ' + w);
+    if (synonyms[q] && [q, ...synonyms[q]].some(v => v && has(v))) return true; return q.split(' ').every(t => has(t) || (synonyms[t] || []).some(has)); };
+  return { spec, of, labels, matches };
+}
+function d2Cards(actual, expected, label) {
+  members(actual.map(c => c.id), expected.map(g => g.id), label);
+  for (const card of actual) {
+    const game = expected.find(g => g.id === card.id);
+    assert.deepEqual(card.ids, [game.id], `${label}: a card carries another game`);
+    assert.equal(card.title, shownTitle(game), `${label}: card title`);
+    assert.equal(card.links.length, 1, `${label}: missing or duplicate play link`);
+    assert.equal(card.links[0].id, game.id, `${label}: play identity`);
+    assert.equal(route(card.links[0].href), route(game.route), `${label}: play destination`);
+    assert(card.links[0].label.startsWith('Play ' + shownTitle(game)), `${label}: accessible play title`);
+  }
+}
+async function readD2Cards(page, sel = '#game-grid .game-card[data-card]:visible') {
+  return page.locator(sel).evaluateAll(nodes => nodes.map(card => ({
+    id: card.dataset.card || card.dataset.pick, ids: (card.dataset.games || card.dataset.pick || '').split(' '),
+    title: card.querySelector('.card-title')?.textContent || '',
+    links: [...card.querySelectorAll('a[href]')].map(a => ({href: a.href, id: a.dataset.play, label: a.getAttribute('aria-label') || ''})),
+  })));
+}
+async function d2Classroom(page, activities, staff) {
+  await page.evaluate(() => { const t = document.querySelector('#classroom'); if (t && 'open' in t) t.open = true; });
+  const rows = await page.locator('#classroom [data-activity]').evaluateAll(nodes => nodes.map(row => ({
+    id: row.dataset.activity, title: row.querySelector('.activity-name')?.textContent, label: row.querySelector('.activity-sub')?.textContent,
+    visible: !!row.getClientRects().length, links: [...row.querySelectorAll('a[href]')].map(a => ({id: a.dataset.play, href: a.href})),
+  })));
+  members(rows.map(r => r.id), activities.map(g => g.id), 'Teacher corner activities');
+  for (const row of rows) {
+    const game = activities.find(g => g.id === row.id);
+    assert(row.visible, 'Teacher corner row is hidden once opened');
+    assert.equal(row.title, shownTitle(game), 'Activity title');
+    assert.equal(row.label, game.activityLabel ?? 'Lesson activity', 'Visible audience boundary');
+    assert.equal(row.links.length, 1, 'Activity play link count');
+    assert.equal(row.links[0].id, game.id, 'Activity play identity');
+    assert.equal(route(row.links[0].href), route(game.route), 'Activity destination');
+  }
+  const staffLinks = await page.evaluate(hrefs => [...document.querySelectorAll('a[href]')].filter(a => hrefs.includes(new URL(a.href).pathname)).length, staff.map(g => new URL(g.route, ORIGIN).pathname));
+  assert.equal(staffLinks, 0, 'Staff audience boundary: the staff item is linked from the pupil page');
+}
+async function d2Controls(page, games, activities, staff) {
+  // Mutate real DOM; each defect must be caught by the same checkers; restore exactly.
+  const mutations = [
+    {selector:'#game-grid .game-card[data-card]:not([hidden]) a[data-play]', kind:'remove'},
+    {selector:'#classroom [data-activity]', kind:'remove'},
+    {selector:'#game-grid .game-card[data-card]:not([hidden])', kind:'identity'},
+    {selector:'#classroom [data-activity] .activity-sub', kind:'audience'},
+  ];
+  for (const mutation of mutations) {
+    assert.equal(await page.locator(mutation.selector).first().count(), 1, 'Missing mutation target');
+    await page.evaluate(({selector,kind}) => {
+      const node = document.querySelector(selector), parent=node.parentNode, next=node.nextSibling;
+      const previous = kind==='identity' ? node.getAttribute('data-card') : node.textContent;
+      window.__shelfRestore = () => { if(kind==='remove')parent.insertBefore(node,next);else if(kind==='identity')node.setAttribute('data-card',previous);else node.textContent=previous; };
+      if(kind==='remove')node.remove(); else if(kind==='identity')node.dataset.card='planted-wrong-id'; else node.textContent='Wrong audience';
+    }, mutation);
+    try {
+      await assert.rejects(async () => { d2Cards(await readD2Cards(page), games, 'DOM control'); await d2Classroom(page, activities, staff); },
+        'Planted shelf defect escaped: ' + mutation.kind);
+    } finally { await page.evaluate(() => {window.__shelfRestore();delete window.__shelfRestore;}); }
+    d2Cards(await readD2Cards(page), games, 'Restored DOM'); await d2Classroom(page, activities, staff);
+  }
+  return mutations.length;
+}
+async function d2Page(page, width, ctx) {
+  const { inventory, activities, staff, selected, target, expectedGames, additional, requests, report } = ctx;
+  const { all, listed: games, leads, byId, specs } = inventory;
+  const checkCount = async (n, filtered = true) => assert.equal(await page.locator('#result-count').innerText(),
+    filtered ? n + ' of ' + games.length + ' games' : leads.length + ' games', 'Visible count differs from public shelf');
+  await page.waitForFunction(() => document.documentElement.dataset.playReady === '1', null, { timeout: 30000 });
+  for (const selector of ['#mood-grid','#pick-grid','#expand-btn']) assert.equal(await page.locator(selector).count(), 1, `Missing current page control ${selector}`);
+  const { spec, of, labels, matches } = d2Spec(all, specs);
+  // Pick a game: one committed pack (its three games, in order) then a Today's pick from the pool.
+  const pick = await page.locator('#pick-grid > .card').evaluateAll(ns => ns.map(n => ({id: n.dataset.pick, href: n.querySelector('a[data-play]')?.href})));
+  assert.equal(pick.length, 4, 'Pick a game shows four cards');
+  const routeOf = id => games.find(g => g.id === id)?.route;
+  for (const p of pick) assert(routeOf(p.id) && route(p.href) === route(routeOf(p.id)), 'Pick-a-game destination');
+  // If the weekly hero is a pack member its slot is filled from the
+  // committed daily pool, and the weekly hero must not appear a second time.
+  const hero = await page.locator('#hero-play').getAttribute('href');
+  const pool = spec.today_pool.map(route);
+  const picked = pick.map(p => route(p.href));
+  assert.equal(new Set(picked).size, 4, 'Duplicate pick');
+  assert(!picked.includes(route(hero)), 'Weekly hero repeated in picks');
+  const pack = spec.packs.find(pk => {
+    const remaining = pk.routes.map(route).filter(r => r !== route(hero));
+    return remaining.every((r, i) => picked[i] === r) && picked.slice(remaining.length).every(r => pool.includes(r));
+  });
+  assert(pack, 'Picks do not show a committed pack and daily pool game');
+  // Check the server-rendered destinations as well as every visible lead.
+  await page.evaluate(() => { const b = document.querySelector('#expand-btn'); if (b.getAttribute('aria-expanded') === 'false') b.click(); });
+  d2Cards(await readD2Cards(page, '#game-grid .game-card[data-card]'), all, 'Complete source grid');
+  d2Cards(await readD2Cards(page), leads, 'Complete visible grid');
+  await d2Classroom(page, activities, staff); await checkCount(leads.length, false);
+  if (width === 320) report.renderedControls = await d2Controls(page, leads, activities, staff);
+  for (const lead of inventory.groups) {
+    const button = page.locator('[data-card="' + lead + '"] .edition-switch');
+    await button.click();
+    const links = await page.locator('#dialog-editions a[data-play]:visible').evaluateAll(ns => ns.map(a => ({ id:a.dataset.play, href:a.href })));
+    members(links.map(link => link.id), byId.get(lead).editions, 'Edition links ' + lead);
+    for (const link of links) assert.equal(route(link.href), route(byId.get(link.id).route), 'Edition destination');
+    await page.keyboard.press('Escape');
+    assert(await button.evaluate(node => document.activeElement === node), 'Lost keyboard focus after editions');
+  }
+  // Moods: the committed set in order, each clicked; results and count derived from the committed rows.
+  members(await page.locator('#mood-grid .mood-btn').evaluateAll(ns => ns.map(n => n.dataset.mood)), ['all', ...spec.moods.map(m => m.id)], 'Mood controls');
+  for (const m of spec.moods) {
+    const want = games.filter(g => of(g).primary === m.id || of(g).secondary === m.id);
+    assert(want.length > 0, 'Mood controls: a committed mood holds no served game: ' + m.id);
+    await page.locator('#mood-grid .mood-btn[data-mood="' + m.id + '"]').click();
+    d2Cards(await readD2Cards(page, '#mood-cards > .card'), want, 'Mood results ' + m.id);
+    const ids = await page.locator('#mood-cards > .card').evaluateAll(ns => ns.map(n => n.dataset.pick));
+    const firstSecondary = ids.findIndex(id => of(games.find(g => g.id === id)).primary !== m.id);
+    assert(firstSecondary === -1 || ids.slice(firstSecondary).every(id => of(games.find(g => g.id === id)).primary !== m.id), 'Mood results put primary games first: ' + m.id);
+    assert.equal(await page.locator('#mood-results-title').innerText(), labels.get(m.id) + ' (' + want.length + ')', 'Mood count differs from independent matching games');
+  }
+  await page.locator('#mood-grid .mood-btn[data-mood="all"]').click();
+  assert(await page.locator('#mood-results').isHidden(), 'All games did not clear the mood');
+  // Search, derived with the committed words and synonyms, against the selected game's title.
+  const hits = games.filter(g => matches(g, selected.title));
+  await page.locator('#query').fill(selected.title);
+  d2Cards(await readD2Cards(page), hits, 'Search results');
+  assert(hits.some(g => route(g.route) === target), 'Search lost selected game'); await checkCount(hits.length);
+  await page.locator('#query').fill('mbm-no-such-game-verification');
+  assert.equal(await page.locator('#game-grid .game-card:visible').count(), 0, 'Nonmatching search is not empty');
+  assert(await page.locator('#empty-state').isVisible(), 'Empty state missing'); await checkCount(0);
+  await page.locator('#query').fill('');
+  d2Cards(await readD2Cards(page), leads, 'Clearing search'); await d2Classroom(page, activities, staff);
+  assert(!(await page.locator('#empty-state').isVisible()), 'False empty state after clearing'); await checkCount(leads.length, false);
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Shelf overflows viewport');
+  assert.equal(requests.filter(u => {try{return [...expectedGames,...additional,...specs.map(item=>route(item.url))].includes(route(u));}catch{return false;}}).length, 0, 'Shelf automatically loaded game payload');
+  return { moods: spec.moods.length, pack: pack.slug };
 }
 // `shown` says whether the activities should be visible in the current filter state. UX2 rows
 // are always visible; on the TX shelves activities follow All, the Classroom chip and search.
@@ -218,7 +465,7 @@ async function verify({ href }) {
   const games = rows.filter(g => g.group === 'games'), activities = rows.filter(g => g.group !== 'games');
   const groups = expectedCards(games), target = route(href), selected = selectedGame(catalogue, href);
   assert(expectedGames.includes(target), 'The specific game is absent from the canonical shelf');
-  const report = { origin: ORIGIN, measurement: 'UX2 published shelf', cases: [], pageErrors: [] };
+  const report = { origin: ORIGIN, measurement: 'Published shelf', cases: [], pageErrors: [] };
   const out = path.resolve('audit-output/published-shelf-' + target.replaceAll('/', ''));
   fs.mkdirSync(out, { recursive: true });
   const { chromium } = require('playwright');
@@ -231,13 +478,22 @@ async function verify({ href }) {
       try {
         const response = await page.goto(ORIGIN + '/', { waitUntil: 'networkidle', timeout: 60000 });
         assert.equal(response.status(), 200); assert.equal(page.url(), ORIGIN + '/');
-        for (const selector of ['#game-grid','#result-count','#query','#empty-state','#discovery-form','#classroom','#filters-open']) {
+        const served = await shelfShape(page);
+        for (const selector of ['#game-grid','#result-count','#query','#empty-state','#discovery-form','#classroom', ...(served === 'd2' ? [] : ['#filters-open'])]) {
           assert.equal(await page.locator(selector).count(), 1, `Missing current shelf control ${selector}`);
         }
         const total = games.length;
         const checkCount = async (n, filtered = true) => assert.equal(await page.locator('#result-count').innerText(),
           filtered ? `${n} of ${total} games` : `${total} games`, 'Visible count differs from independent matching games');
         await page.waitForFunction(() => document.documentElement.classList.contains('js'));
+        if (served === 'd2') {
+          const inventory = d2Inventory(games, discovery);
+          const d2 = await d2Page(page, width, { inventory, activities: activities.filter(g => g.group === 'activities'), staff: activities.filter(g => g.group === 'staff'), selected, target, expectedGames, additional, requests, report, total, checkCount });
+          await page.screenshot({path:path.join(out, `shelf-${width}.png`),animations:'disabled'});
+          report.cases.push({width,shape:'d2',games:inventory.listed.length,cards:inventory.leads.length,activities:activities.length,moods:d2.moods,pack:d2.pack,status:'PASS'});
+          console.log(`PASS ${width}px (D2): ${inventory.listed.length} games in ${inventory.leads.length} cards + Teacher corner; Pick a game, moods/search/clear/empty/count/HTTPS/reflow/no-auto-launch, staff absent`);
+          continue;
+        }
         ux2Cards(await readUx2Cards(page, true), groups, 'Complete visible grid');
         await classroomRows(page, activities); await checkCount(total, false);
         assert(!/sports/i.test(games.find(g => g.id === selected.id).genre), 'Selected game moved to Sports');
@@ -348,9 +604,17 @@ async function verify({ href }) {
     const context = await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:900}});
     try {
       const page=await context.newPage(); const response=await page.goto(ORIGIN+'/',{waitUntil:'load'}); assert.equal(response.status(),200);
-      ux2Cards(await readUx2Cards(page,true),groups,'No-JS complete grid'); await classroomRows(page,activities);
+      let expectedLinks = expectedGames;
+      if (await shelfShape(page) === 'd2') {
+        const { all, listed } = d2Inventory(games, discovery);
+        d2Cards(await readD2Cards(page, '#game-grid .game-card[data-card]'), all, 'No-JS preserved destinations');
+        d2Cards(await readD2Cards(page), listed, 'No-JS complete public grid');
+        expectedLinks = listed.map(g => route(g.route));
+        await d2Classroom(page, activities.filter(g => g.group === 'activities'), activities.filter(g => g.group === 'staff'));
+      }
+      else { ux2Cards(await readUx2Cards(page,true),groups,'No-JS complete grid'); await classroomRows(page,activities); }
       const links=await page.locator('#game-grid .game-card[data-card] a[data-play]:visible').evaluateAll(ns=>ns.map(a=>a.href));
-      members(links.map(route),expectedGames,'No-JS visible edition links'); report.noJavaScript='PASS';
+      members(links.map(route),expectedLinks,'No-JS visible edition links'); report.noJavaScript='PASS';
     } finally {await context.close();}
     assert.equal(report.pageErrors.length,0,'Published shelf script error');
   } finally { await browser.close(); fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(report,null,2)+'\n'); }
@@ -359,6 +623,8 @@ async function verify({ href }) {
 
 function controls() {
   members(['a', 'b'], ['a', 'b'], 'working member control');
+  assert.throws(() => d2Inventory([], {games:[]}), /Missing published additions/, 'An arbitrary old feed was accepted');
+  assert.throws(() => d2Inventory([], {games:[], additions:[]}), /empty rendered container/, 'An empty additions array was accepted');
   const entry = { id: 'control', route: '/control/', title: 'Control' };
   const card = { id: entry.id, playId: entry.id, href: entry.route, title: entry.title, links: 1 };
   cardIdentities([card], [entry], 'working card control');
@@ -391,15 +657,29 @@ function controls() {
   assert.throws(() => route('http://www.madebymatt-play.uk/echovault/'), 'HTTPS downgrade was accepted');
   assert.throws(() => route('https://example.com/echovault/'), 'Foreign destination was accepted');
   assert.throws(() => route('/echovault/?pupil=private'), 'Sensitive query was accepted');
-  const games = Array.from({ length: 62 }, (_, n) => ({ href: `/control-game-${n}/` }));
+  const games = Array.from({ length: 70 }, (_, n) => ({ href: `/control-game-${n}/` }));
   const activities = Array.from({ length: 7 }, (_, n) => ({ route: `/control-activity-${n}/`, id: `activity-${n}` }));
-  const census = { population: { canonicalShelfCount: 62, additionalCount: 7, totalCount: 69, uniqueNormalizedRouteCount: 69 }, rows: [
+  const census = { population: { canonicalShelfCount: 70, additionalCount: 7, totalCount: 77, uniqueNormalizedRouteCount: 77 }, rows: [
     ...games.map(g => ({ populationClass: 'canonical-shelf', normalizedDecodedRoute: g.href })),
     ...activities.map((g, n) => ({ populationClass: 'w7-additional', normalizedDecodedRoute: g.route, governingSelector: { value: `R${n + 1}` } })),
   ] };
+  moves.renames.forEach((move, n) => {
+    census.rows[n].source = { repository: move.repository, path: move.old };
+    census.rows[n].normalizedDecodedRoute = move.old_route;
+    games[n].href = move.route;
+  });
   const catalogue = { games: games.map((g, n) => ({ route: g.href, id: `game-${n}` })),
     activities: activities.filter((_, n) => n !== 3), staff: [{ ...activities[3], safeForPupils: false }] };
   catalogueContract({ games }, census, catalogue);
+  const wrongSource = structuredClone(census);
+  wrongSource.rows[0].source.path = 'unapproved/index.html';
+  assert.throws(() => catalogueContract({ games }, wrongSource, catalogue), /census source/);
+  const wrongRoute = structuredClone(census);
+  wrongRoute.rows[0].normalizedDecodedRoute = '/unapproved/';
+  assert.throws(() => catalogueContract({ games }, wrongRoute, catalogue), /Historical census route/);
+  const retired = structuredClone(catalogue);
+  retired.games[0].route = moves.renames[0].old_route;
+  assert.throws(() => catalogueContract({ games }, census, retired), /Canonical game catalogue/);
   const reducedManifest = { games: games.slice(1) };
   const reducedCatalogue = { ...catalogue, games: catalogue.games.slice(1) };
   assert.throws(() => catalogueContract(reducedManifest, census, reducedCatalogue), /preserves every accepted canonical game/, 'A paired deletion from both feeds escaped preservation coverage');

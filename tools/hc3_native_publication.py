@@ -13,9 +13,24 @@ ROOT = Path(__file__).resolve().parents[1]
 PAYLOAD = 'Lessons/Games/Glitch_Clash.html'
 
 
-def reviewed():
+# The isolated regression fixture retains its original reviewed receiver.
+# Live checks require the revised Glitch file shipped by Play, independently
+# matched to the December release artifact. Never accept an arbitrary revision.
+# Pin releases move independently. Recognise the exact two pre-change pins
+# while they are served. All later releases must carry the new receiver.
+PREVIOUS_RECEIVER = 'play-games-check-2026-12-22'
+PREVIOUS_PINS = {'4d962bb862624d399b35c0c72d29095d6fc36aa4', 'd3d1871f237fbbcc9e40c4488dc78360811619e8'}
+LIVE_RECEIVER = 'play-2026-12-24-591c1175e234'
+
+
+def reviewed(*, live=False, pin=None):
     record = json.loads((ROOT/'domain-split/play/source-revisions.json').read_text())['payloads'][PAYLOAD]
-    return next(row for row in record['revisions'] if row['id'] == record['current'])
+    wanted = LIVE_RECEIVER if live else record['current']
+    if live and pin in PREVIOUS_PINS:
+        wanted = PREVIOUS_RECEIVER
+    matches = [row for row in record['revisions'] if row['id'] == wanted]
+    require(len(matches) == 1, 'Missing or ambiguous reviewed receiver: ' + wanted)
+    return matches[0]
 
 
 def verify_bytes(data, revision):
@@ -29,7 +44,7 @@ def main():
     parser.add_argument('--output', type=Path)
     parser.add_argument('--control', type=Path)
     args = parser.parse_args()
-    revision = reviewed()
+    revision = reviewed(live=not args.control)
     if args.control:
         original = (args.control/PAYLOAD).read_bytes()
         verify_bytes(original, revision)
@@ -45,6 +60,7 @@ def main():
     parser.error('--games and --output are required') if not args.games or not args.output else None
     args.output.mkdir(parents=True, exist_ok=True)
     config = json.loads((args.games/'play-publication.json').read_text())
+    revision = reviewed(live=True, pin=config['lessons_commit'])
     require(config['domain'] == 'madebymatt-play.uk', 'Unexpected Play domain')
     try:
         receipt = prepare_one('games', head(args.games), args.output, GitHub(time.monotonic()+300))

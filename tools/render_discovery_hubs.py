@@ -191,6 +191,8 @@ def footer() -> str:
         '<script defer src="/assets/mbm-search.js"></script>',
         '<script defer src="/assets/mbm-recent.js"></script>',
         '<script defer src="/assets/mbm-platform.js"></script>',
+        # Public words on catalogue text; see tools/check_public_words.py.
+        '<script defer src="/assets/mbm-public-words.js"></script>',
         "</body></html>",
     )
 
@@ -345,7 +347,7 @@ TEACH_SECTIONS = [
     (
         "interactive-learning",
         "Interactive learning",
-        "Games and interactive activities you can put in front of a class.",
+        "Interactive activities you can put in front of a class.",
         ["page-games-hub", "page-education-hub"],
     ),
 ]
@@ -826,9 +828,7 @@ def render_page(*, title: str, description: str, path: str, body: str) -> str:
     lines += head_lines(title=title, description=description, path=path)
     lines += header_lines()
     lines.append(body)
-    sys.path.insert(0, str(ROOT / "domain-split"))
-    from hub_tiles import annotate
-    return annotate("\n".join(lines) + "\n", path)
+    return "\n".join(lines) + "\n"
 
 
 def build() -> dict[Path, str]:

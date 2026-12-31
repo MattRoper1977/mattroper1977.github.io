@@ -35,10 +35,31 @@ HERE = Path(__file__).resolve().parent
 LIMIT = 2048
 PLAY_HOSTS = ('madebymatt-play.uk', 'www.madebymatt-play.uk')
 ALLOWED_SCRIPT = '/stub-handoff.js'
+PLAY_WWW = 'https://www.madebymatt-play.uk'
+
+# Renamed routes get the builder's short renamed stub (domain-split/build_education.py,
+# moved_page): noindex, one meta refresh and one link, both to the exact play URL, and no
+# canonical. The rename table is the builder's own, imported at load so a broken one fails loudly.
+_DOMAIN_SPLIT = str(HERE.parent / 'domain-split')
+if _DOMAIN_SPLIT not in sys.path:
+    sys.path.insert(0, _DOMAIN_SPLIT)
+from play.route_renames import RENAMES  # noqa: E402
 
 
-def judge(body: bytes, status: int, final_host: str | None, origin_host: str):
+def renamed_target(route: str | None) -> str | None:
+    """The exact play URL a renamed route's stub must send to, or None if the route is not renamed."""
+    if route is None:
+        return None
+    for m in RENAMES:
+        if route in (m['old_route'], m['route'], m['old_route'].removesuffix('/'), m['route'].removesuffix('/')):
+            # Every spelling, old or new, slash or not, lands on the move's one serving route.
+            return PLAY_WWW + m['route']
+    return None
+
+
+def judge(body: bytes, status: int, final_host: str | None, origin_host: str, route: str | None = None):
     problems = []
+    target = renamed_target(route)
     if status != 200:
         problems.append(f'HTTP {status}')
     if final_host and final_host != origin_host:
@@ -50,12 +71,25 @@ def judge(body: bytes, status: int, final_host: str | None, origin_host: str):
         problems.append('no data-game-moved marker')
     if not re.search(r'<meta\s+name="robots"\s+content="noindex"', text):
         problems.append('no noindex')
-    canon = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', text)
-    if not canon or urllib.parse.urlsplit(canon.group(1)).hostname not in PLAY_HOSTS:
-        problems.append('no canonical to the play origin')
     links = re.findall(r'<a\s+id="play-game"\s+href="([^"]+)"', text)
-    if len(links) != 1 or urllib.parse.urlsplit(links[0]).hostname not in PLAY_HOSTS:
-        problems.append('not exactly one Open-the-game link to play')
+    if target is None:
+        canon = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', text)
+        if not canon or urllib.parse.urlsplit(canon.group(1)).hostname not in PLAY_HOSTS:
+            problems.append('no canonical to the play origin')
+        if len(links) != 1 or urllib.parse.urlsplit(links[0]).hostname not in PLAY_HOSTS:
+            problems.append('not exactly one Open-the-game link to play')
+    else:
+        # The renamed shape, exactly: one refresh (any spelling counts towards the one), with no
+        # delay, to the exact play URL for this route; the one link goes to that same URL; no canonical.
+        if len(re.findall(r'http-equiv\s*=\s*["\']?refresh', text, re.I)) != 1:
+            problems.append('renamed stub: not exactly one meta refresh')
+        refresh = re.findall(r'<meta\s+http-equiv="refresh"\s+content="([^"]*)"', text)
+        if refresh != [f'0; url={target}']:
+            problems.append(f'renamed stub: refresh is not "0; url={target}"')
+        if links != [target]:
+            problems.append(f'renamed stub: the Open-the-game link is not exactly {target}')
+        if re.search(r'rel\s*=\s*["\']?canonical', text, re.I):
+            problems.append('renamed stub: carries a canonical (not part of the renamed shape)')
     # HC4 §7.4: the stub carries ONE link in total, not one play link among others.
     anchors = re.findall(r'<a\b', text, re.I)
     if len(anchors) != 1:
@@ -92,7 +126,7 @@ def run(origin: str, routes: list[str]):
         except RuntimeError as exc:
             print(f'  INCONCLUSIVE {route}: {exc}')
             return 2
-        problems = judge(body, status, final, host)
+        problems = judge(body, status, final, host, route)
         if problems:
             red += 1
             print(f'  RED  {route}: ' + '; '.join(problems))
@@ -129,7 +163,37 @@ def self_test():
             any('redirected' in p for p in judge(GOOD, 200, 'www.madebymatt-play.uk', 'madebymatt.uk')))
     four = GOOD.replace(b'<p><a id="play-game"', b'<ol><li><a href="/game-saves/">Download</a></li><li><a href="https://www.madebymatt-play.uk/game-saves/">Import</a></li></ol><p><a id="play-game"').replace(b'</p><script', b'</p><p><a href="/for/pupils/">Back</a></p><script')
     control('run 2: a planted four-link stub reds', any('links; a stub carries exactly one' in p for p in judge(four, 200, 'madebymatt.uk', 'madebymatt.uk')))
-    control('run 3: the defect removed is green again', judge(GOOD, 200, 'madebymatt.uk', 'madebymatt.uk') == [])
+    # The renamed shape (a renamed route, judged with its route).
+    R, OLD = '/housegames/', '/houseolympiad/'
+    to = 'https://www.madebymatt-play.uk/housegames/'
+    rn = ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">'
+          f'<meta http-equiv="refresh" content="0; url={to}"><title>Page moved</title>'
+          f'<body data-game-moved><p>Made by Matt</p><p><a id="play-game" href="{to}">Open it on Made by Matt Play</a></p></body></html>').encode()
+    edu = lambda body, route=R: judge(body, 200, 'madebymatt.uk', 'madebymatt.uk', route)
+    control('run 1: a to-spec renamed stub is green on its new route', edu(rn) == [])
+    control('run 1: and on its old route', edu(rn, OLD) == [])
+    control('run 1: and on both spellings without the slash', edu(rn, R.rstrip('/')) == [] and edu(rn, OLD.rstrip('/')) == [])
+    control('run 2: renamed stub without noindex reds', 'no noindex' in edu(rn.replace(b'<meta name="robots" content="noindex">', b'')))
+    control('run 2: renamed stub without a refresh reds', any('not exactly one meta refresh' in p for p in edu(re.sub(rb'<meta http-equiv="refresh"[^>]*>', b'', rn))))
+    two = rn.replace(b'<title>', b'<meta http-equiv="refresh" content="0; url=' + to.encode() + b'"><title>')
+    control('run 2: two refreshes red', any('not exactly one meta refresh' in p for p in edu(two)))
+    odd = rn.replace(b'<title>', b"<meta http-equiv='Refresh' content='5'><title>")
+    control('run 2: a second refresh in another spelling reds', any('not exactly one meta refresh' in p for p in edu(odd)))
+    for label, wrong in (('the old route', 'https://www.madebymatt-play.uk/houseolympiad/'),
+                         ('the bare play host', 'https://madebymatt-play.uk/housegames/'),
+                         ('another game', 'https://www.madebymatt-play.uk/worldstage/'),
+                         ('a look-alike host', 'https://www.madebymatt-play.uk.example.net/housegames/')):
+        bad = rn.replace(b'content="0; url=' + to.encode(), b'content="0; url=' + wrong.encode())
+        control(f'run 2: refresh to {label} reds', any('refresh is not' in p for p in edu(bad)))
+    control('run 2: a delayed refresh reds', any('refresh is not' in p for p in edu(rn.replace(b'content="0; url=', b'content="3; url='))))
+    control('run 2: link to the wrong URL reds', any('Open-the-game link is not exactly' in p for p in edu(rn.replace(b'href="' + to.encode(), b'href="https://www.madebymatt-play.uk/worldstage/'))))
+    extra = rn.replace(b'</p></body>', b'</p><p><a href="/for/pupils/">Back</a></p></body>')
+    control('run 2: a second link reds', any('links; a stub carries exactly one' in p for p in edu(extra)))
+    withcanon = rn.replace(b'<title>', b'<link rel="canonical" href="' + to.encode() + b'"><title>')
+    control('run 2: a canonical on the renamed stub reds', any('carries a canonical' in p for p in edu(withcanon)))
+    control('run 2: the generic shape on a renamed route reds', any('not exactly one meta refresh' in p for p in edu(GOOD)))
+    control('run 2: the renamed shape on an ordinary route still reds', 'no canonical to the play origin' in judge(rn, 200, 'madebymatt.uk', 'madebymatt.uk', '/apexkick/'))
+    control('run 3: the defect removed is green again', judge(GOOD, 200, 'madebymatt.uk', 'madebymatt.uk') == [] and edu(rn) == [])
     print('self-test', 'PASS' if ok else 'FAIL')
     return 0 if ok else 1
 

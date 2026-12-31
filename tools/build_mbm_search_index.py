@@ -69,6 +69,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFESTS = ROOT / "data" / "source-manifests"
+SPRING_HUB = ROOT / "spring-1"
 EDITORIAL = ROOT / "data" / "mbm-search-editorial.json"
 INDEX = ROOT / "data" / "mbm-search-index.json"
 
@@ -94,7 +95,80 @@ def finalise(entry: dict[str, Any]) -> dict[str, Any]:
     unknown = set(entry) - set(CANONICAL_KEYS)
     if unknown:
         raise SystemExit(f"entry {entry.get('id')!r} has keys outside the canonical order: {sorted(unknown)}")
-    return {k: entry[k] for k in CANONICAL_KEYS if entry.get(k) is not None}
+    return public_words({k: entry[k] for k in CANONICAL_KEYS if entry.get(k) is not None})
+
+
+# Public words at the source (ruling 21 Dec 2026). The index is a public file:
+# anyone can fetch it, and the search page reads it before the browser mapper
+# runs. So every field a person reads or types against is written already
+# mapped, with the same rules the page uses (assets/mbm-public-words.js through
+# tools/check_public_words.Mapper), and the build stops if any listed name or
+# school pathway word is left. What a person sees does not change: the page
+# would have mapped the same text on screen. Fields that are addresses or
+# filter values (id, sourceId, route, image, pathway) are not text and keep
+# their spelling; served paths and ids are named by the Lessons tree.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_public_words import MAPPER as _PW_MAPPER, Mapper as _PWMapper, load_rules as _pw_rules  # noqa: E402
+
+PUBLIC_WORDS = _PWMapper(_pw_rules((ROOT / _PW_MAPPER).read_text(encoding="utf-8")))
+NOT_TEXT_KEYS = {"id", "sourceId", "route", "image", "pathway"}
+
+
+def public_text(text: str, mapper: Any = None, pathway: bool = True) -> str:
+    """Map one string. Lower-case strings (keywords) are mapped too: the page
+    mapper skips them because it only acts on what is shown, but a keyword is
+    still published. Keywords keep the school pathway words (pathway=False):
+    they are what a teacher types, and the screen never shows a keyword."""
+    m = mapper or PUBLIC_WORDS
+    if pathway:
+        out = m.map(text)
+    else:
+        out = text
+        for rx, rep in m.phrases:
+            out = rx.sub(rep, out)
+        out = m.names_map(out)
+    hits = m.name_hits(out)
+    if not hits:
+        return out
+    res, pos = "", 0
+    for s, e, _n, value, _first in hits:
+        res += out[pos:s]
+        if not value:
+            if e < len(out) and out[e] == " ":
+                e += 1
+            elif res.endswith(" "):
+                res = res[:-1]
+        res += value
+        pos = e
+    return (res + out[pos:]).strip() if not out[:1].isspace() else res + out[pos:]
+
+
+def public_words(entry: dict[str, Any], mapper: Any = None) -> dict[str, Any]:
+    m = mapper or PUBLIC_WORDS
+    out: dict[str, Any] = {}
+    for k, v in entry.items():
+        if k in NOT_TEXT_KEYS:
+            out[k] = v
+        elif isinstance(v, str):
+            out[k] = public_text(v, m)
+        elif isinstance(v, list) and all(isinstance(x, str) for x in v):
+            mapped = [public_text(x, m, pathway=k != "keywords") for x in v]
+            if k == "keywords":
+                mapped = sorted({x for x in mapped if x})
+            out[k] = mapped
+        else:
+            out[k] = v
+    for k, v in out.items():
+        if k in NOT_TEXT_KEYS:
+            continue
+        for s in (v if isinstance(v, list) else [v]):
+            left = [x for x in m.leaks(s) if k != "keywords" or not x.startswith("pathway word")] \
+                if isinstance(s, str) else []
+            if left:
+                # The entry is named by a digest: its id can itself hold a name.
+                ref = hashlib.sha256(str(entry.get("id")).encode()).hexdigest()[:12]
+                raise SystemExit(f"public words: entry {ref} field {k} still shows {left[0]}")
+    return out
 
 # Pathway names are short and collide with ordinary English - "growth" is not
 # GROW, "Building" is not BUILD - so these match on word boundaries.
@@ -149,6 +223,8 @@ def source_hashes() -> dict[str, str]:
         "apps.json": MANIFESTS / "apps.json",
         "provenance.json": MANIFESTS / "provenance.json",
         "mbm-search-editorial.json": EDITORIAL,
+        "spring-1/subject-boards.js": SPRING_HUB / "subject-boards.js",
+        "spring-1/index.html": SPRING_HUB / "index.html",
     }
     return {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in files.items()}
 
@@ -292,8 +368,17 @@ def build_lessons_and_resources(records, rules, reclassify: set[str], dropped: s
         category = "game" if record["id"] in reclassify else spec["category"]
         text = content_text(record)
         route_text = text + " " + (record.get("file") or "").lower()
+        # Search catch-up 2026-11-23 (ruling A): everything under /Teaching_Packs/ is a teacher
+        # surface, lesson rows included. A lesson row there is indexed as a teacher-only resource,
+        # never as a pupil lesson, so it neither enters pupil search nor adds a lesson_open record
+        # beside the reviewed pack's own registry rows. Derived from the route, never listed.
+        teaching_pack_lesson = category == "lesson" and "/Teaching_Packs/" in lessons_route(record)
 
-        if category == "lesson":
+        if teaching_pack_lesson:
+            category = "resource"
+            content_type, audience, safe = "Lesson", ["teachers", "schools-semh"], False
+            action = f"Open lesson: {record['title']}"
+        elif category == "lesson":
             content_type, audience, safe = "Lesson", ["teachers", "pupils"], True
             action = f"Open lesson: {record['title']}"
         elif category == "game":
@@ -459,6 +544,77 @@ def build_pages(hubs: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return entries
 
 
+SPRING_LANES = {"BUILD": "BASE", "GROW": "TRACK", "LAUNCH": "SUMMIT", "ALL": "ALL"}
+SPRING_TILE = re.compile(
+    r'<a class="tile [a-z]+" href="\./(?P<code>[A-Z_0-9]+)/index\.html" data-code="(?P=code)" '
+    r'data-lane="(?P<lane>[A-Z]+)" data-subject="(?P<subject>[^"]+)" data-week="(?P<week>[1-6])"(?: data-skills="(?P<skills>[A-Za-z ]+)")?>'
+    r'<small>[^<]*</small><strong>(?P<title>[^<]*)</strong><span>(?P<summary>[^<]*)</span>')
+
+
+def build_spring_boards(rules) -> list[dict[str, Any]]:
+    """The Spring 1 lesson boards, one lesson entry each (r1257, 21 Dec 2026).
+
+    The source is the published board table in spring-1/subject-boards.js,
+    read as data and never executed, cross-checked against the six-week hub
+    spring-1/index.html: the same 174 codes, 29 a week, the same title,
+    summary, lane and week on both, and a board page on disk for every code.
+    Any disagreement stops the build rather than indexing a half-true list.
+    The hub itself is a page entry declared in the editorial file.
+    """
+    import html as _html
+    from collections import Counter
+    data = (SPRING_HUB / "subject-boards.js").read_text(encoding="utf-8")
+    marker = "const boards = "
+    if data.count(marker) != 1:
+        raise SystemExit("spring-1/subject-boards.js: expected one board table")
+    rows, _ = json.JSONDecoder().raw_decode(data.split(marker, 1)[1])
+    tiles = {m["code"]: m for m in SPRING_TILE.finditer((SPRING_HUB / "index.html").read_text(encoding="utf-8"))}
+    codes = [row[0] for row in rows]
+    if (len(rows) != 174 or len(set(codes)) != len(codes) or set(codes) != set(tiles)
+            or Counter(row[9] for row in rows) != {n: 29 for n in range(1, 7)}):
+        raise SystemExit("spring-1: the board table and the six-week hub must list the same 174 boards, 29 a week")
+    entries = []
+    for row in rows:
+        if len(row) != 10:
+            raise SystemExit(f"spring-1: board row {row[:1]} does not have ten fields")
+        code, cards, subject, pathway, part, title, _previous, reserve, summary, week = row
+        tile = tiles[code]
+        match = re.fullmatch(r"[A-Z_]+_S1_W0([1-6])(?:_[PL][1-3])?", code)
+        if (not match or int(match[1]) != week or tile["week"] != str(week)
+                or tile["lane"] != SPRING_LANES.get(pathway) or _html.unescape(tile["title"]) != title
+                or _html.unescape(tile["summary"]) != summary
+                or not (SPRING_HUB / code / "index.html").is_file()
+                or (SPRING_HUB / code).is_symlink()):
+            raise SystemExit(f"spring-1: board {code} disagrees with its hub tile or has no page")
+        text = " ".join([title, summary, subject]).lower()
+        entry = {
+            "id": "lesson-spring-1-" + slug(code),
+            "sourceId": code,
+            "title": f"{title} · Spring 1 · Week {week}",
+            "description": summary,
+            "route": f"/spring-1/{code}/",
+            "category": "lesson",
+            "contentType": "Lesson",
+            "subject": subject,
+            "family": subject,
+            "year": "2026-27",
+            "pathway": [pathway] if pathway in ("BUILD", "GROW", "LAUNCH") else None,
+            "format": "HTML resource",
+            # Ruling (21 Dec 2026, option A): the boards are found from /Lessons/ only, so they stay
+            # out of the pupil front door's search (/for/pupils/) and keep a teacher audience.
+            "audience": ["teachers"],
+            "source": "Spring 1",
+            "tasks": tasks_for(text, rules),
+            "keywords": keywords_for(subject, code, "Spring 1", f"Week {week}", f"Lesson {part}",
+                                     "Reserve" if reserve else None, *(tile["skills"] or "").split()),
+            "action": f"Open lesson: {title}",
+            "safeForPupils": False,
+            "external": False,
+        }
+        entries.append(finalise(entry))
+    return entries
+
+
 def serialise(index: dict[str, Any]) -> str:
     return json.dumps(index, ensure_ascii=False, indent=2) + "\n"
 
@@ -614,6 +770,12 @@ def main() -> None:
     produced: dict[str, list[dict[str, Any]]] = {c: [] for c in CATEGORY_ORDER}
     for entry in build_lessons_and_resources(records, rules, reclassify, dropped):
         produced[entry["category"]].append(entry)
+    spring = build_spring_boards(rules)
+    clash = {e["route"] for e in spring} & {e["route"] for c in produced.values() for e in c}
+    if clash:
+        raise SystemExit(f"spring-1 routes already indexed from another source: {sorted(clash)[:5]}")
+    produced["lesson"].extend(spring)
+    print(f"  spring-1   {len(spring):>4} boards    table and hub agree")
     overrides = editorial.get("gameIdOverrides", {})
     aliases = editorial.get("canonicalAliases", {})
     games = load_json(MANIFESTS / "games.json")["games"]

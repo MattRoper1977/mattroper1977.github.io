@@ -4,8 +4,12 @@ from hashlib import sha256
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import re
 from urllib.parse import urljoin
 import usage_discovery as usage
+# A resource id is a sha256 digest in hex. Named so a shelf that happens to hold this many
+# games is not mistaken for a typed copy of the shelf count (tools/census_typed_literals.py).
+SHA256_HEX_CHARS=64
 
 class Scripts(HTMLParser):
     def __init__(self):super().__init__();self.sources=[]
@@ -41,25 +45,34 @@ def device_identity_controls(text):
         device_identity(scratch.replace(wrong,real,1))
 
 def check(output, baseline=None):
-    rows=usage.read(output/'usage-registry.json');seen=set();counts={'lessons':0,'downloads':0,'games':0};checked=0
+    rows=usage.read(output/'usage-registry.json');seen=set();counts={'lessons':0,'downloads':0,'games':0};checked=boards=0
     for row in rows:
         identity=(row['source'],row['resource_id']);assert identity not in seen;seen.add(identity)
-        assert len(row['resource_id'])==64 and row['source'] in {'education','play'}
+        assert len(row['resource_id'])==SHA256_HEX_CHARS and row['source'] in {'education','play'}
         assert not any(x in row['route'] for x in ['?','#'])
         assert row['kind'] in {'lesson','pack','resource','game'}
         assert set(row['event_types'])<= {'lesson_open','download_request','game_launch'}
         path=usage.local_file(output,row['route'],row['source']);assert path and path.is_file(),row['route']
-        if 'lesson_open' in row['event_types']:
+        if row.get('count_on')=='link':
+            # Counted by its link: the board itself loads no counter and may not connect anywhere.
+            assert row['event_types']==['lesson_open'] and usage.SEALED_BOARD.fullmatch(row['route']),row['route']
+            text=path.read_text();assert '/assets/usage-client.js' not in text and "connect-src 'none'" in text,row['route']
+            counts['lessons']+=1;boards+=1
+        elif 'lesson_open' in row['event_types']:
             parser=Scripts();parser.feed(path.read_text());assert parser.sources.count('/assets/usage-client.js')==1,row['route'];counts['lessons']+=1
         if 'download_request' in row['event_types']:counts['downloads']+=1
         if 'game_launch' in row['event_types']:counts['games']+=1
         if baseline and ('download_request' in row['event_types'] or 'game_launch' in row['event_types']):
             old=usage.local_file(baseline,row['route'],row['source']);assert old.read_bytes()==path.read_bytes(),row['route'];checked+=1
+    board_list=(output/'education-site/spring-1/index.html').read_text()
+    parser=Scripts();parser.feed(board_list);assert parser.sources.count('/assets/usage-client.js')==1 and "connect-src 'self'" in board_list,'The Spring 1 list counts the boards it opens'
+    assert boards==len(re.findall(r'<a class="tile [^>]*data-code="',board_list))>0,'Every listed Spring 1 board is counted by its link'
     for part,source in [('education-site','education'),('games','play')]:
         assert usage.read(output/part/'data/usage-registry.json') == [row for row in rows if row['source']==source], 'Public registry must match its own source only'
         config=usage.read(output/part/'data/usage-config.json');assert config['source']==source;assert config['geography_enabled'] is False
         assert set(config)=={'schema','enabled','source','service_origin','allowed_origins','geography_enabled','default_choice'}
         assert config['default_choice']=='off'
+        assert source=='education' or config['enabled'] is False,'Play has no relay and must stay uncounted'
         privacy=(output/part/'privacy/index.html').read_text();assert 'id="shared-usage"' in privacy and 'data-usage-choice="deny"' in privacy
     if baseline: assert (output/'usage-registry.json').read_bytes()==(baseline/'usage-registry.json').read_bytes(), 'Installed combined registry changed; review before any backend action'
     account=(output/'education-site/assets/mbm-account.js').read_text();assert account.count('    readUsageDashboard: readUsageDashboard,')==1
