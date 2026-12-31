@@ -583,3 +583,50 @@ body[data-theme="highlumen"] .home-pack-badge [data-derive="ext"] {
     animation: none !important;
   }
 }
+
+/* Home and Tools only. Keep the subject-coloured edges and icons, with
+   deeper fills behind the three white arrows for at least 7:1 contrast. */
+a.home-door-card[href="/for/teachers/"] .home-door-arrow {
+  background-color: #1b4b8a;
+}
+a.home-door-card[href="/for/schools-semh/"] .home-door-arrow {
+  background-color: #593c90;
+}
+a.home-tool-card[href="/tools/"] .home-door-arrow {
+  background-color: #0f5438;
+}
+:is(html, body)[data-theme="highlumen"] a[href] .home-door-arrow {
+  background-color: #000;
+  color: #fff;
+}
+
+/* Keep the native links and their immediate focus outlines. Reveal the
+   featured card's frame on focus without moving its individual links. */
+@media screen and (forced-colors: none) {
+  html:not([data-theme="highlumen"]) body:not([data-theme="highlumen"]) .home-pathway-card:focus-within {
+    box-shadow: 0 0 0 2px var(--mbm-tile-focus), var(--mbm-card-shadow);
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :is(a.home-door-card, a.home-subject-tile, a.home-tool-card, a.th-card),
+  :is(.home-door-card, .home-tool-card, .th-card) :is(.home-door-arrow, .th-card-arrow) {
+    transition: transform 160ms var(--mbm-motion-ease);
+  }
+  .home-pathway-card {
+    transition: box-shadow 180ms var(--mbm-motion-ease);
+  }
+  :is(a.home-door-card, a.home-subject-tile, a.home-tool-card, a.th-card):active {
+    transform: translateY(0);
+  }
+}
+
+/* A zero-duration transition alone still lets the Tools arrow jump on hover. */
+@media print, (prefers-reduced-motion: reduce), (forced-colors: active) {
+  :is(a.th-card, a.home-door-card, a.home-tool-card, a.home-subject-tile),
+  a.th-card .th-card-arrow,
+  :is(a.home-door-card, a.home-tool-card) .home-door-arrow,
+  a.home-subject-tile .home-tile-action span {
+    transform: none !important;
+    transition: none !important;
+  }
+}

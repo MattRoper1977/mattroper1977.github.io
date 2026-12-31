@@ -50,6 +50,40 @@ function check(row,theme){
   assert.equal(row.ink,dark?'rgb(243, 247, 250)':'rgb(22, 29, 61)','Rendered body ink');
   assert(row.scrollWidth<=row.width+1,'No page overflow');
 }
+// These are the directional glyphs on the links, separate from the subject icons.
+async function checkHomeArrows(page) {
+ const arrows = await page.locator('a.home-door-card, a.home-tool-card').evaluateAll(cards => cards.map(card => {
+  const arrow = card.querySelector('.home-door-arrow');
+  if (!arrow || !arrow.offsetWidth || !arrow.textContent.trim()) throw Error('Missing arrow on '+card.pathname);
+  const style = getComputedStyle(arrow);
+  return {path:card.pathname, ink:style.color, fill:style.backgroundColor};
+ }));
+ assert(arrows.length > 4, 'Audience and tool arrows present');
+ function luminance(rgb) {
+  const match = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(rgb);
+  assert(match, 'Expected opaque arrow colour, got '+rgb);
+  const [r,g,b] = match.slice(1).map(channel => {
+   const c = Number(channel)/255;
+   return c <= .04045 ? c/12.92 : ((c+.055)/1.055)**2.4;
+  });
+  return .2126*r+.7152*g+.0722*b;
+ }
+ for (const {path,ink,fill} of arrows) {
+  const a = luminance(ink), b = luminance(fill);
+  const ratio = (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+  assert(ratio >= 7, 'Home arrow '+path+' contrast '+ratio.toFixed(2)+' below 7:1');
+ }
+}
+
+async function checkToolMotion(page) {
+ const card = page.locator('a.th-card:visible').first();
+ await card.hover();
+ assert.equal(await card.evaluate(el => el.matches(':hover')),true,'Tool hovered');
+ for (const target of [card, card.locator('.th-card-arrow')]) {
+  assert.equal(await target.evaluate(el => getComputedStyle(el).transform),'none','Reduced motion on Tools');
+ }
+}
+
 async function run(){
  const browser=await chromium.launch();const rows=[],requests=[],errors=[],appsComposition=[],tints=[];
  try{
@@ -78,6 +112,8 @@ async function run(){
      }
     }
     else assert.equal(route,'/stats/','Missing primary heading outside the compact statistics block');
+    if(['/','/main/'].includes(route))await checkHomeArrows(page);
+    if(route==='/tools/')await checkToolMotion(page);
     if(card){
      // A route names one card selector, or (J93 homepage) one per card family; each is held to the same role.
      row.cardRoles=[];
@@ -111,6 +147,7 @@ async function run(){
     const s=await page.evaluate(snapshot);
     assert.equal(s.links,1,'One token link '+route+' '+tint);
     assert.equal(s.bg,bg,'Rendered body background follows the '+tint+' theme '+route);
+    await checkHomeArrows(page);
     tints.push({route,width,tint,bg:s.bg});
    }
    appsComposition.push(await require('./sw2/check_apps_palette.cjs').verify({page,context,origin,width,theme}));
