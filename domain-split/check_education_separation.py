@@ -723,7 +723,25 @@ def science_page_for(page_digest):
     return {route: page_digest if page_digest in SCIENCE_PAGE_SHAS else SCIENCE_UPDATES[route]}
 
 
+# Pinned 31 December 2026: Lessons #1229 stops Class names dropping each pupil's saved card level on save.
+# The published Class names page and the matching reviewed worker (class-tools-worker-levels.js) move together
+# and only beside the current My tools page. Either half alone, or with an older My tools page, is red.
+LEVELS_UPDATES = {
+    CLASS_ROOT + 'Class_names.html': '2bb7bb66acd9a26bb75fe16740b8dde780ce0415f48c40dd9603b239b9af26b8',
+    CLASS_ROOT + 'my_tools_sw.js': '89d670a8fb1025d7793c7488c8a0d6aa37de532f5c369f69b5da776b07444611',
+}
+LEVELS_PAGE_SHAS = (PRINT_DESK_WORDING_PAGE_SHA,)
+
+def levels_set_for(page_digest):
+    # Any other My tools page beside a new half is reported as the mismatch.
+    page_digest = page_digest if page_digest in LEVELS_PAGE_SHAS else LEVELS_PAGE_SHAS[0]
+    return {**catchup_set_for(page_digest), **LEVELS_UPDATES}
+
+
 def companion_mismatches(found):
+    if any(found.get(route) == value for route, value in LEVELS_UPDATES.items()):
+        wanted = levels_set_for(found.get(CLASS_ROOT + 'My_tools.html'))
+        return [k for k, v in wanted.items() if found.get(k) != v]
     wanted = catchup_set_for(found.get(CLASS_ROOT + 'My_tools.html'))
     if any(found.get(k) == wanted[k] for k in CATCHUP_KEYS):
         return [k for k, v in wanted.items() if found.get(k) != v]
@@ -742,7 +760,7 @@ def offline_cache_unreviewed(route,data,worker=None,page=None):
     """True when these bytes at this route register a service worker or open a cache outside the reviewed exception."""
     if worker is None and page is None and route in COMPANION_PAIR:
         digest = sha256(data).hexdigest()
-        if digest in (catchup_set_for(digest)[route], companion_pair_for(digest)[route], {**SCIENCE_SET, **science_page_for(digest)}[route]):
+        if digest in (catchup_set_for(digest)[route], companion_pair_for(digest)[route], {**SCIENCE_SET, **science_page_for(digest)}[route], LEVELS_UPDATES.get(route)):
             return False
     worker=REVIEWED_OFFLINE_WORKER if worker is None else worker; page=REVIEWED_OFFLINE_PAGE if page is None else page
     text=data.decode('utf-8',errors='replace')
@@ -997,6 +1015,30 @@ def self_test():
                   and companion_mismatches({**complete, route: '0' * 64}) == [route])
     ok = ok and passed
     print(f"  [{'ok' if passed else 'FAIL'}] offline tools accept the complete set and reject each missing or altered file")
+    worker_route = CLASS_ROOT + 'my_tools_sw.js'; names_route = CLASS_ROOT + 'Class_names.html'
+    levels_worker = (HERE/'class-tools-worker-levels.js').read_bytes()
+    passed = (sha256(levels_worker).hexdigest() == LEVELS_UPDATES[worker_route]
+              and levels_worker.count(LEVELS_UPDATES[names_route].encode()) == 2
+              and b'998aa885' not in levels_worker and b'660e8f23' not in levels_worker
+              and not offline_cache_unreviewed(worker_route, levels_worker)
+              and offline_cache_unreviewed(worker_route, levels_worker + b' ')
+              and offline_cache_unreviewed(CLASS_ROOT + 'other.js', levels_worker))
+    for page_sha in LEVELS_PAGE_SHAS:
+        before = catchup_set_for(page_sha); levels = levels_set_for(page_sha)
+        passed = (passed and levels != before and len(levels) == len(set(levels.values())) == 13
+                  and not companion_mismatches(levels) and not companion_mismatches(before))
+        for route in levels:
+            missing = levels.copy()
+            del missing[route]
+            passed = (passed and companion_mismatches(missing) == [route]
+                      and companion_mismatches({**levels, route: '0' * 64}) == [route])
+        for route in LEVELS_UPDATES:
+            passed = (passed and companion_mismatches({**levels, route: before[route]}) == [route]
+                      and bool(companion_mismatches({**before, route: levels[route]})))
+    for page_sha in (STAFF_ROWS_PAGE_SHA, CATCHUP_SET[CLASS_ROOT + 'My_tools.html']):
+        passed = passed and page_sha not in LEVELS_PAGE_SHAS and companion_mismatches({**catchup_set_for(page_sha), **LEVELS_UPDATES}) == [CLASS_ROOT + 'My_tools.html']
+    ok = ok and passed
+    print(f"  [{'ok' if passed else 'FAIL'}] Class names and its worker move together beside the current My tools page; CONTROL: either half alone, an older My tools page and the old Class names digests in the worker are red")
     for markup,expected in cases:
         p=Refs(); p.feed(markup)
         named=any('madebymatt-play.uk' in v for (t,a,v) in p.automatic)
