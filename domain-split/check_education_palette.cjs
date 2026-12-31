@@ -3,6 +3,7 @@
 // The route census must match the existing navigation gate, so omissions fail.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const {checkHubTiles, proveTileChecks}=require('./check_hub_tiles.cjs');
 const fs=require('node:fs');
 const path=require('node:path');
 // J93 (rulings uz-6 (h), vb-3 (e)): / and /main/ are the bound J93 homepage. Retired -> replaced:
@@ -114,6 +115,8 @@ async function run(){
     else assert.equal(route,'/stats/','Missing primary heading outside the compact statistics block');
     if(['/','/main/'].includes(route))await checkHomeArrows(page);
     if(route==='/tools/')await checkToolMotion(page);
+    row.hubTiles=await checkHubTiles(page,route);
+    if(route==='/education-hub/' && width===390 && theme==='cream')await proveTileChecks(page);
     if(card){
      // A route names one card selector, or (J93 homepage) one per card family; each is held to the same role.
      row.cardRoles=[];
@@ -148,6 +151,7 @@ async function run(){
     assert.equal(s.links,1,'One token link '+route+' '+tint);
     assert.equal(s.bg,bg,'Rendered body background follows the '+tint+' theme '+route);
     await checkHomeArrows(page);
+    await checkHubTiles(page,route);
     tints.push({route,width,tint,bg:s.bg});
    }
    appsComposition.push(await require('./sw2/check_apps_palette.cjs').verify({page,context,origin,width,theme}));

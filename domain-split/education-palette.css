@@ -193,3 +193,62 @@ html[data-theme="highlumen"] body[data-mbm-palette="education"] :is(.tiles>.tile
 .mbm-teach-jumpbar a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:.4rem .85rem;border-radius:999px;border:1.5px solid var(--edu-ink,#161d3d);background:transparent;color:var(--edu-ink,#161d3d);font-weight:700;font-size:.875rem;text-decoration:none}
 .mbm-teach-jumpbar a:hover{text-decoration:underline}
 @media print{.mbm-teach-jumpbar{display:none!important}body[data-mbm-palette="education"] header.mbm-unified-header{background:white}}
+
+/* Larger, wrapping text on the existing Education hub cards. Keep the
+   authored links, reading order, icons, colours and hidden states. */
+@media screen {
+  body.mbm-hub-page main :is(.mbm-start-card, .mbm-task-card),
+  body[data-sw2-frontdoor] main :is(.fd-shortcut, .fd-subject),
+  body[data-mbm-audience-page] main .gv-card,
+  body[data-page="home"] main :is(.home-door-card, .home-tool-card, .home-pathway-card, .home-subject-tile) {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  body.mbm-hub-page main :is(.mbm-start-card, .mbm-task-card) :is(small, span),
+  body[data-sw2-frontdoor][data-page] main :is(.fd-subject, .fd-shortcut) :is(p, .fd-arrow, .fd-shortcut-arrow),
+  body[data-mbm-audience-page] main .gv-card :is(dt, dd, p, .gv-open, .gv-open span),
+  body[data-page="home"] main :is(.home-door-card, .home-tool-card, .home-pathway-card, .home-subject-tile)
+    :is(p, li, a, .home-door-arrow, .home-pathway-badge, .home-pathway-week, .home-subject-count, .home-tile-action) {
+    font-size: 1.125rem;
+  }
+
+  body.mbm-hub-page main :is(.mbm-start-card, .mbm-task-card) strong,
+  body[data-sw2-frontdoor][data-page] main :is(.fd-shortcut, .fd-subject) h3 {
+    font-size: 1.1875rem;
+    line-height: 1.3;
+  }
+
+  /* Match the scoped size overrides on the front doors and file chips. */
+  body[data-page="home"] main .home-pack-badge [data-derive="ext"],
+  body[data-sw2-frontdoor][data-page] main :is(.fd-subject, .fd-shortcut) p,
+  body.gv-page[data-mbm-audience-page] main .gv-card :is(.gv-tag, dt) {
+    font-size: 1.125rem !important;
+  }
+
+  /* Let the selection message take its own line, even with enlarged text. */
+  body.mbm-hub-page main .mbm-task-card[data-mbm-task-active]::after {
+    position: static;
+    margin-top: .5rem;
+    font-size: 1.125rem;
+  }
+  body.mbm-hub-page main :is(.mbm-task-card, .mbm-start-card):focus-visible {
+    outline: 3px solid var(--edu-ink);
+    outline-offset: 3px;
+  }
+  body[data-mbm-audience-page] main .gv-card dl > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  body[data-mbm-audience-page] main .gv-card .gv-tag {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+@media screen and (max-width: 40rem) {
+  body[data-mbm-audience-page] main .gv-card dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .125rem;
+  }
+}
