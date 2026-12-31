@@ -359,15 +359,33 @@ def render(kind, origin, bp):
     elif kind == 'teachers':
         teacher_picks = ''.join('<button type="button" class="fd-topic-btn" data-search-pick="' + esc(t) + '" aria-pressed="false">' + esc(PUBLIC_PATHWAY.get(t, t)) + '</button>'
                                 for t in ('Science', 'Humanities', 'Lifeskills', 'Art', 'BUILD', 'GROW', 'LAUNCH'))
-        body = ('<section class="fd-hero wrap"><div><p class="fd-eyebrow">TEACHERS</p><h1>Ready for your next lesson?</h1>'
-                '<p class="fd-lead">Find a lesson, gather your resources and get ready to teach.</p>'
+        body = ('<section class="fd-hero fd-door-hero fd-hero-teachers wrap"><div class="fd-hero-panel"><p class="fd-eyebrow">TEACHERS</p><h1>Ready for your next lesson?</h1>'
                 + search(kind)
                 + '<div class="fd-topic-picks" role="group" aria-label="Quick search filters">' + teacher_picks + '</div>'
-                + '<div class="fd-actions">' + action('/Lessons/', 'Browse lessons →') + action('/resources/', 'Find unit packs', True) + '</div></div>'
-                + hero_art(bp, kind) + '</section>')
+                + '</div>' + hero_art(bp, kind) + '</section>')
+        body += ('<div class="wrap"><div class="fd-actions" role="group" aria-label="Lessons and resources">'
+                 + action('/Lessons/', 'Browse lessons →') + action('/resources/', 'Find unit packs', True)
+                 + action('/spring-1/', 'Spring 1 lessons', True) + action('/spring-2/', 'Spring 2 lessons', True) + '</div></div>')
         body += ('<section class="fd-section wrap" id="teacher-recent" hidden aria-labelledby="teacher-recent-title">'
                  '<div class="fd-section-head"><h2 id="teacher-recent-title">Recently opened on this device</h2></div>'
                  '<div class="fd-recent-grid" id="teacher-recent-list"></div></section>')
+        fast_steps = [
+            ('Step 1', 'fd-bento-top-summit', 'Pick a subject and pathway',
+             'Open Lessons and choose the topic. Check the pathway with the class teacher if you are covering a lesson.'),
+            ('Step 2', 'fd-bento-top-track', 'Check the first task',
+             'Read the teacher notes where available. Choose one example to show before pupils try the task.'),
+            ('Step 3', 'fd-bento-top-base', 'Prepare the board or task sheet',
+             'Open the board at the first step. If the lesson includes task sheets, preview the one you need before printing.'),
+        ]
+        body += ('<section class="fd-section wrap" id="teacher-fast-start" aria-labelledby="teacher-fast-heading">'
+                 '<div class="fd-section-head fd-section-head-stack"><p class="fd-kicker">Cover lessons and tutoring</p>'
+                 '<h2 id="teacher-fast-heading">Get ready in three steps</h2></div>'
+                 '<p class="fd-lead">Find a lesson, gather your resources and get ready to teach.</p>'
+                 '<p class="fd-hero-sub">Choose a subject, then look for <strong class="fd-path-word fd-path-base">BASE</strong>, <strong class="fd-path-word fd-path-track">TRACK</strong> or <strong class="fd-path-word fd-path-summit">SUMMIT</strong>.</p>'
+                 '<div class="fd-bento-grid fd-bento-three">'
+                 + ''.join('<article class="fd-bento-card ' + cls + '"><div class="fd-bento-copy"><p class="fd-bento-kicker">' + esc(step) + '</p>'
+                           '<h3>' + esc(title) + '</h3><p>' + esc(copy) + '</p></div></article>' for step, cls, title, copy in fast_steps)
+                 + '</div></section>')
         shortcuts = [
             ('/Lessons/?view=saved', 'Saved lessons', 'Return to lessons saved on this device.'),
             ('/resources/', 'Planning and evidence', 'Find schemes of work and evidence packs.'),
@@ -383,14 +401,77 @@ def render(kind, origin, bp):
                  + ''.join('<a class="fd-shortcut" href="' + esc(r) + '"><h3>' + esc(t) + '</h3><p>' + esc(d) + '</p><span class="fd-shortcut-arrow" aria-hidden="true">→</span></a>' for r, t, d in shortcuts)
                  + '</div></section>')
         body += '<section class="fd-section wrap"><div class="fd-section-head"><h2>Browse by subject</h2><a href="/Lessons/">All subjects →</a></div>' + subjects + '</section>'
-        body += '<section class="fd-maker"><div class="wrap"><h2>Made by a teacher. For real classrooms.</h2><p>Questions, ideas or something your class needs?</p><a href="mailto:contactmadebymatt@gmail.com">Contact Matt →</a><p>' + mailing_link() + '</p></div></section>'
+        moves = [
+            ('Show the first step', 'Move 1',
+             'Put the first task on the board before pupils arrive. Give them a question they can answer by pointing or speaking.',
+             None),
+            ('Help a pupil catch up quietly', 'Move 2',
+             'Point to the part the class has reached. Give the pupil one example and a moment to look at it before checking in.',
+             None),
+            ('Offer a way to start writing', 'Move 3',
+             'Ask the pupil to say the first sentence aloud. Write down their opening words or offer a sentence starter.',
+             ('/Matt-s-Apps-/Writing_Frames.html', 'Open writing frames')),
+            ('Give time to think', 'Move 4',
+             'Share the question first. Let pupils rehearse an answer with a partner or pass and come back to it.',
+             None),
+            ('Plan a short pause', 'Move 5',
+             'Show what comes next and agree when to return to the task. Use a timer if the group finds it helpful.',
+             ('/Matt-s-Apps-/Classroom_Toolkit.html', 'Open classroom timers & transitions')),
+            ('Let the learner set the pace', 'Move 6',
+             'When working one to one, let the learner choose when to move to the next step. Ask which part they would like to practise again.',
+             None),
+        ]
+        moves_html = ''.join(
+            '<details class="fd-playbook-item" open>'
+            '<summary><span>' + esc(m_title) + '</span><span class="fd-playbook-badge">' + esc(m_tag) + '</span></summary>'
+            '<div class="fd-playbook-body"><p>' + esc(m_body) + '</p>'
+            + ('<div class="fd-playbook-actions"><a class="fd-action-link" href="' + esc(m_link[0]) + '"><span>' + esc(m_link[1]) + '</span><span aria-hidden="true">→</span></a></div>' if m_link else '')
+            + '</div></details>'
+            for m_title, m_tag, m_body, m_link in moves
+        )
+        body += ('<section class="fd-section wrap" id="teacher-playbook" aria-labelledby="teacher-playbook-heading">'
+                 '<div class="fd-playbook-shell"><p class="fd-kicker">In the classroom</p>'
+                 '<h2 id="teacher-playbook-heading">Six ways to help pupils get started</h2>'
+                 '<p class="fd-playbook-lead">Choose an idea to try with your class. Select a heading to show or hide the instructions.</p>'
+                 '<div class="fd-playbook-list">' + moves_html + '</div></div></section>')
+        pack_links = [
+            ('/Lessons/', 'fd-action-solid', 'Open lessons by subject'),
+            ('/resources/', 'fd-action-accent', 'Browse unit packs & schemes'),
+            ('/Lessons/pathways.html', '', 'Pathways guide (BASE · TRACK · SUMMIT)'),
+        ]
+        tool_links = [
+            ('/tools/', 'fd-action-solid', 'Open all classroom tools'),
+            ('/Matt-s-Apps-/Classroom_Toolkit.html', '', 'Timers & classroom transitions'),
+            ('/Matt-s-Apps-/Evidence_Binder.html', '', 'Portfolio & evidence binder'),
+            ('/Matt-s-Apps-/Rubric_Studio.html', '', 'Rubric & feedback builder'),
+        ]
+        body += ('<section class="fd-section wrap" id="teacher-directory" aria-labelledby="teacher-directory-heading">'
+                 '<div class="fd-section-head fd-section-head-stack"><p class="fd-kicker">Quick links</p>'
+                 '<h2 id="teacher-directory-heading">Lesson packs and classroom tools</h2></div>'
+                 '<div class="fd-bento-grid fd-bento-two">'
+                 '<article class="fd-bento-card fd-bento-top-track"><div class="fd-bento-copy">'
+                 '<h3>Plan a lesson</h3>'
+                 '<p>Find a lesson, check the pathways and see which resources are available to print.</p></div>'
+                 '<ul class="fd-action-stack">'
+                 + ''.join('<li><a class="fd-action-link' + (' ' + c if c else '') + '" href="' + esc(h) + '"><span>' + esc(lbl) + '</span><span aria-hidden="true">→</span></a></li>' for h, c, lbl in pack_links)
+                 + '</ul></article>'
+                 '<article class="fd-bento-card fd-bento-top-summit"><div class="fd-bento-copy">'
+                 '<h3>Run an activity</h3>'
+                 '<p>Set a timer, organise evidence or prepare feedback.</p></div>'
+                 '<ul class="fd-action-stack">'
+                 + ''.join('<li><a class="fd-action-link' + (' ' + c if c else '') + '" href="' + esc(h) + '"><span>' + esc(lbl) + '</span><span aria-hidden="true">→</span></a></li>' for h, c, lbl in tool_links)
+                 + '</ul></article></div></section>')
+        body += ('<section class="fd-maker"><div class="wrap"><div class="fd-maker-card">'
+                 '<h2>Made by a teacher. For real classrooms.</h2><p>Questions, ideas or something your class needs?</p>'
+                 '<div class="fd-maker-links"><a href="mailto:contactmadebymatt@gmail.com">Contact Matt →</a><p>' + mailing_link() + '</p></div>'
+                 '</div></div></section>')
         note = record['teachers']
-        body += '<section class="fd-section fd-safety wrap" id="teacher-note"><h2 id="teacher-note-title">' + esc(note['noteTitle']) + '</h2><p>' + esc(note['note']) + '</p>'
+        body += '<section class="fd-section fd-safety wrap" id="teacher-note"><div class="fd-safety-card"><h2 id="teacher-note-title">' + esc(note['noteTitle']) + '</h2><p>' + esc(note['note']) + '</p>'
         # The four information pages (tools/trust_pages) are found from the teachers' page.
         body += ('<h2>Using the site in school</h2>'
                  '<p>What it stores, what your IT team needs to allow, how accessible it is, and how to work with me.</p>'
                  '<p class="fd-footer-links"><a href="/stored/">What is stored on this computer</a><a href="/it-facts/">Facts for IT staff</a>'
-                 '<a href="/accessibility/">Accessibility</a><a href="/support/">Work with me and support</a></p></section>')
+                 '<a href="/accessibility/">Accessibility</a><a href="/support/">Work with me and support</a></p></div></section>')
     else:
         pupil_picks = ''.join('<button type="button" class="fd-topic-btn" data-search-pick="' + esc(t) + '" aria-pressed="false">' + esc(t) + '</button>'
                               for t in ('Forces', 'Plants', 'History', 'Drawing', 'Money'))
@@ -404,11 +485,30 @@ def render(kind, origin, bp):
                 ('launch', 'SUMMIT', 'Deeper challenges for independent study and planning what comes next.'),
             ]
         )
-        body = ('<section class="fd-hero wrap"><div><p class="fd-eyebrow">PUPILS</p><h1>What are you learning today?</h1>'
-                '<p class="fd-lead">Choose your subject. Your teacher will help you find your pathway and lesson.</p></div></section>'
-                '<section class="fd-section wrap" id="pupil-search"><h2>Find your activity</h2>' + search(kind)
+        pupil_ways = [
+            ('fd-bento-top-summit', 'Need a first sentence?',
+             'Choose a writing frame. Read the first sentence starter and try saying the rest aloud.',
+             '/Matt-s-Apps-/Writing_Frames.html', 'fd-action-solid', 'Open writing frames'),
+            ('fd-bento-top-track', 'Missed the last lesson?',
+             'Open the lesson your teacher names. Ask them to show you where to start.',
+             '/Lessons/', 'fd-action-accent', 'Open Lessons'),
+            ('fd-bento-top-base', 'Need a break?',
+             'Use the calm space for a short pause. Come back when you are ready.',
+             '/Matt-s-Apps-/Regulation_Station.html', 'fd-action-warm', 'Open calm reset space'),
+        ]
+        pupil_ways_html = ''.join(
+            '<article class="fd-bento-card ' + cls + '"><div class="fd-bento-copy"><h3>' + esc(w_title) + '</h3><p>' + esc(w_copy) + '</p></div>'
+            '<a class="fd-action-link ' + btn_cls + '" href="' + esc(href) + '"><span>' + esc(btn_lbl) + '</span><span aria-hidden="true">→</span></a></article>'
+            for cls, w_title, w_copy, href, btn_cls, btn_lbl in pupil_ways
+        )
+        body = ('<section class="fd-hero fd-door-hero fd-hero-pupils wrap"><div class="fd-hero-panel"><p class="fd-eyebrow">PUPILS</p><h1>What are you learning today?</h1>'
+                '<p class="fd-lead">Choose your subject. Your teacher will help you find your pathway and lesson.</p>'
+                '<p class="fd-hero-sub">Look for <strong class="fd-path-word fd-path-base">BASE</strong>, <strong class="fd-path-word fd-path-track">TRACK</strong> or <strong class="fd-path-word fd-path-summit">SUMMIT</strong>.</p>'
+                '<ul class="fd-trust-pills" aria-label="How this page works"><li>No login needed</li><li>No pupil accounts</li></ul>'
+                '</div></section>'
+                '<section class="fd-section wrap" id="pupil-search"><div class="fd-search-card"><h2>Find your activity</h2>' + search(kind)
                 + '<div class="fd-topic-picks" role="group" aria-label="Try a topic">' + pupil_picks + '</div>'
-                + '<p class="fd-muted">Nothing to install. Ask your teacher if you are not sure where to start.</p></section>'
+                + '<p class="fd-muted">Nothing to install. Ask your teacher if you are not sure where to start.</p></div></section>'
                 # Keep pupil search eligibility unchanged. Give each term a plain link of its own.
                 '<section class="fd-section wrap" id="pupil-spring" aria-labelledby="pupil-spring-title">'
                 '<h2 id="pupil-spring-title">Spring lessons</h2><div class="fd-shortcuts">'
@@ -421,11 +521,21 @@ def render(kind, origin, bp):
                 '<section class="fd-section wrap" id="pupil-recent" hidden aria-labelledby="pupil-recent-title">'
                 '<div class="fd-section-head"><h2 id="pupil-recent-title">Continue your recent lesson</h2></div>'
                 '<div class="fd-recent-grid" id="pupil-recent-list"></div></section>'
-                '<section class="fd-section wrap"><h2>Choose your subject</h2>' + subjects + '</section>'
+                '<section class="fd-section wrap"><div class="fd-section-head"><h2>Choose your subject</h2></div>' + subjects + '</section>'
                 '<section class="fd-section wrap" id="pupil-pathways" aria-labelledby="pupil-pathways-title">'
-                '<h2 id="pupil-pathways-title">Which pathway do I pick?</h2>'
-                '<p class="fd-muted">Your teacher will tell you whether to open BASE, TRACK or SUMMIT inside your subject.</p>'
-                '<div class="fd-pupil-pathway-grid">' + pupil_pathway_cards + '</div></section>')
+                '<div class="fd-section-head fd-section-head-stack"><h2 id="pupil-pathways-title">Which pathway do I pick?</h2>'
+                '<p class="fd-muted">Your teacher will tell you whether to open BASE, TRACK or SUMMIT inside your subject.</p></div>'
+                '<div class="fd-pupil-pathway-grid">' + pupil_pathway_cards + '</div></section>'
+                '<section class="fd-section wrap" id="pupil-ways-in" aria-labelledby="pupil-ways-heading">'
+                '<div class="fd-playbook-shell"><p class="fd-kicker">Getting started</p>'
+                '<h2 id="pupil-ways-heading">What would help you now?</h2>'
+                '<div class="fd-bento-grid fd-bento-three">' + pupil_ways_html + '</div></div></section>'
+                '<section class="fd-section wrap" id="pupil-support" aria-labelledby="pupil-support-heading">'
+                '<div class="fd-support-shell"><div class="fd-support-head"><div>'
+                '<h2 id="pupil-support-heading">Worried about something?</h2>'
+                '<p class="fd-muted">Talk to an adult you trust. The help page shows who you can contact. This site cannot take reports.</p>'
+                '</div><a class="fd-button" href="/Lessons/report-a-concern.html">Find help or report a concern →</a></div>'
+                '</div></section>')
     route = '/' if kind == 'home' else record[kind]['route']
     title = {'home': 'Big on ideas. Light on prep.', 'teachers': 'Teachers', 'pupils': 'Pupils'}[kind]
     description = 'Interactive lessons, practical resources and useful teaching tools—all in one place, ready to help you bring learning to life.' if kind == 'home' else 'Practical lessons and teaching packs, ready to adapt.'
