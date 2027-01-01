@@ -762,8 +762,24 @@ def codes_set_for(page_digest):
     return {**levels_set_for(None), **CODES_UPDATES, CLASS_ROOT + 'My_tools.html': page_digest}
 
 
+# Pinned 1 January 2027: Class names keeps a pupil added in a second open tab, and the private copy includes them.
+# The published Class names page and the matching reviewed worker (class-tools-worker-two-tabs.js) move together,
+# beside the Spring 2 code pages and their My tools page. Either half alone is red. The worker accepts no earlier
+# Class names copy. The previous complete set stays accepted.
+TABS_UPDATES = {
+    CLASS_ROOT + 'Class_names.html': '6d8428865167c07fc2c1595eccebde712b6db7e65b379c12837f6242c9d7b742',
+    CLASS_ROOT + 'my_tools_sw.js': '3096c5bb2d8bbd7de6d0d3b2de4c9ddf8f5a139c5eb2ac8c8615a8b74c2b9b5c',
+}
+
+def tabs_set_for(page_digest):
+    return {**codes_set_for(page_digest), **TABS_UPDATES}
+
+
 def companion_mismatches(found):
     page_digest = found.get(CLASS_ROOT + 'My_tools.html')
+    if any(found.get(route) == value for route, value in TABS_UPDATES.items()):
+        wanted = tabs_set_for(page_digest)
+        return [k for k, v in wanted.items() if found.get(k) != v]
     if page_digest in CODES_PAGE_SHAS or any(found.get(route) == value for route, value in CODES_UPDATES.items()):
         wanted = codes_set_for(page_digest)
         return [k for k, v in wanted.items() if found.get(k) != v]
@@ -788,7 +804,7 @@ def offline_cache_unreviewed(route,data,worker=None,page=None):
     """True when these bytes at this route register a service worker or open a cache outside the reviewed exception."""
     if worker is None and page is None and route in COMPANION_PAIR:
         digest = sha256(data).hexdigest()
-        if digest in (catchup_set_for(digest)[route], companion_pair_for(digest)[route], {**SCIENCE_SET, **science_page_for(digest)}[route], LEVELS_UPDATES.get(route), CODES_UPDATES.get(route), *(CODES_PAGE_SHAS if route == CLASS_ROOT + 'My_tools.html' else ())):
+        if digest in (catchup_set_for(digest)[route], companion_pair_for(digest)[route], {**SCIENCE_SET, **science_page_for(digest)}[route], LEVELS_UPDATES.get(route), CODES_UPDATES.get(route), TABS_UPDATES.get(route), *(CODES_PAGE_SHAS if route == CLASS_ROOT + 'My_tools.html' else ())):
             return False
     worker=REVIEWED_OFFLINE_WORKER if worker is None else worker; page=REVIEWED_OFFLINE_PAGE if page is None else page
     text=data.decode('utf-8',errors='replace')
@@ -1095,6 +1111,33 @@ def self_test():
                           and bool(companion_mismatches({**before, route: codes[route]})))
     ok = ok and passed
     print(f"  [{'ok' if passed else 'FAIL'}] the Spring 2 code pages, their worker and their My tools page move together; CONTROL: any one alone, another My tools page and a changed worker are red, and the previous complete set still passes")
+    tabs_worker = (HERE/'class-tools-worker-two-tabs.js').read_bytes()
+    passed = (sha256(tabs_worker).hexdigest() == TABS_UPDATES[worker_route]
+              and tabs_worker.count(TABS_UPDATES[names_route].encode()) == 2
+              and LEVELS_UPDATES[names_route].encode() not in tabs_worker
+              and tabs_worker.replace(TABS_UPDATES[names_route].encode(), LEVELS_UPDATES[names_route].encode()) == codes_worker
+              and not offline_cache_unreviewed(worker_route, tabs_worker)
+              and offline_cache_unreviewed(worker_route, tabs_worker + b' ')
+              and offline_cache_unreviewed(CLASS_ROOT + 'other.js', tabs_worker))
+    for page_sha in CODES_PAGE_SHAS:
+        before = codes_set_for(page_sha); tabs = tabs_set_for(page_sha)
+        passed = (passed and len(tabs) == len(set(tabs.values())) == 13
+                  and sorted(route for route in tabs if tabs[route] != before[route]) == sorted(TABS_UPDATES)
+                  and not companion_mismatches(tabs) and not companion_mismatches(before))
+        for route in tabs:
+            missing = tabs.copy()
+            del missing[route]
+            passed = (passed and companion_mismatches(missing) == [route]
+                      and companion_mismatches({**tabs, route: '0' * 64}) == [route])
+        for route in TABS_UPDATES:
+            other = next(r for r in TABS_UPDATES if r != route)
+            passed = (passed and companion_mismatches({**tabs, route: before[route]}) == [route]
+                      and companion_mismatches({**before, route: tabs[route]}) == [other])
+        for before_page in LEVELS_PAGE_SHAS:
+            passed = (passed and companion_mismatches({**tabs, page_route: before_page}) == [page_route]
+                      and bool(companion_mismatches({**levels_set_for(before_page), **TABS_UPDATES})))
+    ok = ok and passed
+    print(f"  [{'ok' if passed else 'FAIL'}] the two-tab Class names fix and its worker move together beside the Spring 2 code pages; CONTROL: either half alone, an older My tools page, the earlier Class names digest in the worker and a changed worker are red")
     for markup,expected in cases:
         p=Refs(); p.feed(markup)
         named=any('madebymatt-play.uk' in v for (t,a,v) in p.automatic)
