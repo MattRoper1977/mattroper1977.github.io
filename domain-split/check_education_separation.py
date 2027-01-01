@@ -776,8 +776,29 @@ def tabs_set_for(page_digest):
     return {**codes_set_for(page_digest), **TABS_UPDATES}
 
 
+# Pinned 1 January 2027: Lessons #1238 opens two science papers and two core practicals on their own February days.
+# Requests, the catch-up tracker, quick capture, the matching reviewed worker (class-tools-worker-set-periods.js)
+# and the My tools page of that change move together, beside the current Class names page. Any one of them alone, or
+# beside another My tools page, is red. The previous complete set stays accepted.
+SET_PERIODS_PAGE_SHAS = ('06bb4e15cfe1b4d22a3c2dca9872891adf1439b4b327a355800167cc05cc64fe',)
+SET_PERIODS_UPDATES = {
+    CLASS_ROOT + 'Requests.html': '17c4459bd02a6f8a6aaf1652b0db1c57580a415d31fb44a2f361a894d111c149',
+    CLASS_ROOT + 'Catch_up_Tracker.html': '057d1e3078ab9915e9f313199d9c13761740cfbbc24297b224c76e838fd7fa00',
+    CLASS_ROOT + 'Quick_capture.html': '4765c6797da90efd23759a9ee51b4e7e3850dd5f06eeb3ada4d7fa9249fcbc86',
+    CLASS_ROOT + 'my_tools_sw.js': '31b104de6bece16dd1e4eecfb90ff1426ec8957f7055c95d0ba0099cb0d3f017',
+}
+
+def set_periods_set_for(page_digest):
+    # Any other My tools page beside a new half is reported as the mismatch.
+    page_digest = page_digest if page_digest in SET_PERIODS_PAGE_SHAS else SET_PERIODS_PAGE_SHAS[0]
+    return {**tabs_set_for(None), **SET_PERIODS_UPDATES, CLASS_ROOT + 'My_tools.html': page_digest}
+
+
 def companion_mismatches(found):
     page_digest = found.get(CLASS_ROOT + 'My_tools.html')
+    if page_digest in SET_PERIODS_PAGE_SHAS or any(found.get(route) == value for route, value in SET_PERIODS_UPDATES.items()):
+        wanted = set_periods_set_for(page_digest)
+        return [k for k, v in wanted.items() if found.get(k) != v]
     if any(found.get(route) == value for route, value in TABS_UPDATES.items()):
         wanted = tabs_set_for(page_digest)
         return [k for k, v in wanted.items() if found.get(k) != v]
@@ -805,7 +826,7 @@ def offline_cache_unreviewed(route,data,worker=None,page=None):
     """True when these bytes at this route register a service worker or open a cache outside the reviewed exception."""
     if worker is None and page is None and route in COMPANION_PAIR:
         digest = sha256(data).hexdigest()
-        if digest in (catchup_set_for(digest)[route], companion_pair_for(digest)[route], {**SCIENCE_SET, **science_page_for(digest)}[route], LEVELS_UPDATES.get(route), CODES_UPDATES.get(route), TABS_UPDATES.get(route), *(CODES_PAGE_SHAS if route == CLASS_ROOT + 'My_tools.html' else ())):
+        if digest in (catchup_set_for(digest)[route], companion_pair_for(digest)[route], {**SCIENCE_SET, **science_page_for(digest)}[route], LEVELS_UPDATES.get(route), CODES_UPDATES.get(route), TABS_UPDATES.get(route), SET_PERIODS_UPDATES.get(route), *((*CODES_PAGE_SHAS, *SET_PERIODS_PAGE_SHAS) if route == CLASS_ROOT + 'My_tools.html' else ())):
             return False
     worker=REVIEWED_OFFLINE_WORKER if worker is None else worker; page=REVIEWED_OFFLINE_PAGE if page is None else page
     text=data.decode('utf-8',errors='replace')
@@ -1139,6 +1160,35 @@ def self_test():
                       and bool(companion_mismatches({**levels_set_for(before_page), **TABS_UPDATES})))
     ok = ok and passed
     print(f"  [{'ok' if passed else 'FAIL'}] the two-tab Class names fix and its worker move together beside the Spring 2 code pages; CONTROL: either half alone, an older My tools page, the earlier Class names digest in the worker and a changed worker are red")
+    set_worker = (HERE/'class-tools-worker-set-periods.js').read_bytes()
+    passed = (sha256(set_worker).hexdigest() == SET_PERIODS_UPDATES[worker_route]
+              and all(set_worker.count(value.encode()) == 1 for route, value in SET_PERIODS_UPDATES.items() if route != worker_route)
+              and all(set_worker.count(tabs_set_for(None)[route].encode()) == 1 for route in SET_PERIODS_UPDATES if route != worker_route)
+              and set_worker.count(TABS_UPDATES[names_route].encode()) == 2
+              and LEVELS_UPDATES[names_route].encode() not in set_worker
+              and not offline_cache_unreviewed(worker_route, set_worker)
+              and offline_cache_unreviewed(worker_route, set_worker + b' ')
+              and offline_cache_unreviewed(CLASS_ROOT + 'other.js', set_worker))
+    for page_sha in SET_PERIODS_PAGE_SHAS:
+        periods = set_periods_set_for(page_sha)
+        passed = (passed and page_sha not in (*CATCHUP_PAGE_SHAS, *LEVELS_PAGE_SHAS, *CODES_PAGE_SHAS)
+                  and len(periods) == len(set(periods.values())) == 13 and not companion_mismatches(periods))
+        for route in periods:
+            missing = periods.copy()
+            del missing[route]
+            passed = (passed and companion_mismatches(missing) == [route]
+                      and companion_mismatches({**periods, route: '0' * 64}) == [route])
+        for before_page in CODES_PAGE_SHAS:
+            before = tabs_set_for(before_page)
+            passed = (passed and not companion_mismatches(before)
+                      and sorted(route for route in periods if periods[route] != before[route]) == sorted((*SET_PERIODS_UPDATES, page_route))
+                      and companion_mismatches({**periods, page_route: before_page}) == [page_route]
+                      and bool(companion_mismatches({**before, page_route: page_sha})))
+            for route in SET_PERIODS_UPDATES:
+                passed = (passed and companion_mismatches({**periods, route: before[route]}) == [route]
+                          and bool(companion_mismatches({**before, route: periods[route]})))
+    ok = ok and passed
+    print(f"  [{'ok' if passed else 'FAIL'}] the February set period pages, their worker and their My tools page move together; CONTROL: any one alone, another My tools page and a changed worker are red, and the previous complete set still passes")
     for markup,expected in cases:
         p=Refs(); p.feed(markup)
         named=any('madebymatt-play.uk' in v for (t,a,v) in p.automatic)

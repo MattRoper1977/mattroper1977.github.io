@@ -759,6 +759,7 @@ def build(output, lessons, apps=None, allow_sparse=False):
                     '5f91c9ee2afcbb791959536b78a65f69d0f27da6df8048217d911a03b83389eb': 'class-tools-worker-levels.js',
                     'c263993a242c35f233ac1447ec0ef43a62a573602eb9ba63056cb8a24aaa5e13': 'class-tools-worker-codes.js',
                     'e8ad4b2d2eedc38a1cdd02988f545794b3e226e2535a1432162642e4e2ad1bd9': 'class-tools-worker-two-tabs.js',
+                    'c61ffa44e796a9edb78cc3dffb19e06ac40873cab424e7fa906c26cdaa41cf22': 'class-tools-worker-set-periods.js',
                 }.get(hashlib.sha256(p.read_bytes()).hexdigest())
                 if worker is None:
                     raise ValueError('Review changed offline worker before publication')
