@@ -780,7 +780,9 @@ def tabs_set_for(page_digest):
 # Requests, the catch-up tracker, quick capture, the matching reviewed worker (class-tools-worker-set-periods.js)
 # and the My tools page of that change move together, beside the current Class names page. Any one of them alone, or
 # beside another My tools page, is red. The previous complete set stays accepted.
-SET_PERIODS_PAGE_SHAS = ('06bb4e15cfe1b4d22a3c2dca9872891adf1439b4b327a355800167cc05cc64fe',)
+# Pinned 1 January 2027: the My tools page of Lessons #1243, without a message listener that nothing uses any more.
+# No worker, cache or companion page changes, so it joins the February set beside the page before it.
+SET_PERIODS_PAGE_SHAS = ('06bb4e15cfe1b4d22a3c2dca9872891adf1439b4b327a355800167cc05cc64fe', '3e656bd1b164dd1a8db74f42f159ce4ec7c6e9fe6e864db0347865a82c2879ef')
 SET_PERIODS_UPDATES = {
     CLASS_ROOT + 'Requests.html': '17c4459bd02a6f8a6aaf1652b0db1c57580a415d31fb44a2f361a894d111c149',
     CLASS_ROOT + 'Catch_up_Tracker.html': '057d1e3078ab9915e9f313199d9c13761740cfbbc24297b224c76e838fd7fa00',
