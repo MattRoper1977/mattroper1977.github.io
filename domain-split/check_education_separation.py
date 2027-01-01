@@ -799,7 +799,11 @@ def set_periods_set_for(page_digest):
 # matching reviewed worker (class-tools-worker-pupil-left.js) and the My tools page of that change move together.
 # Any one of them alone, or beside another My tools page, is red. The worker accepts no earlier Class names copy,
 # because an earlier one can give a leaver's number to somebody else. The previous complete set stays accepted.
-LEFT_PAGE_SHAS = ('20453f487e71c455554374ff3d07b41e1ee1f3fad744839b5c53919db19c61c7',)
+# Pinned 1 January 2027: the My tools page of Lessons #1242, on top of #1240. Another site can no longer read
+# or push the sync file: the old companion app's message listener is removed, and My tools' own Drive sync is
+# unchanged. No worker, cache or storage-manager line changes.
+BRIDGE_CLOSED_PAGE_SHA = 'd92b64faa2d5eccff53bd437aace1c3ae63765cbd3ceb959b78b0b59b99114b1'
+LEFT_PAGE_SHAS = ('20453f487e71c455554374ff3d07b41e1ee1f3fad744839b5c53919db19c61c7', BRIDGE_CLOSED_PAGE_SHA)
 LEFT_UPDATES = {
     CLASS_ROOT + 'Award_tracker.html': '93801988fd4bae9de58cebabb5bc1fce7b82cb9672b8a5c3b576c18be2b88725',
     CLASS_ROOT + 'Catch_up_Tracker.html': '70560c324c81e9805409c52dd66069a52d7d0d61801903fa9d1f5ec4bf114680',
