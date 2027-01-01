@@ -716,7 +716,9 @@ PRINT_DESK_WORDING_PAGE_SHA = 'fa8ea822cb2eefd7b2c0b64b2fb593f746eb4ef52d5c3f3a4
 DRIVE_FOLDERS_PAGE_SHA = 'eb8bfee6288acd068e4987cd8919bc50d7a756ac24b6ff52d3a85e4817eefa5d'
 # Pinned 31 December 2026: the My tools page of Lessons #1231, whose print desk cards carry a finished-early task from week 2 of Spring 1. No worker, cache or storage-manager line changes.
 FINISHED_EARLY_PAGE_SHA = 'b36a3c17ac376ea9bbad9083c188a84a5c6494a94dd54e555d41fe851ed9d231'
-CATCHUP_PAGE_SHAS = (DRIVE_FOLDERS_PAGE_SHA, FINISHED_EARLY_PAGE_SHA)
+# Pinned 1 January 2027: the My tools page of Lessons #1232, whose finished-early tasks cover weeks 3 to 6 of Spring 1. Data only. No worker, cache or storage-manager line changes.
+FINISHED_EARLY_WEEKS_PAGE_SHA = '7b5e9d6c83c7eca62760509cc02b123581ffecf13e80d6dc2e708b83a6ca0f19'
+CATCHUP_PAGE_SHAS = (DRIVE_FOLDERS_PAGE_SHA, FINISHED_EARLY_PAGE_SHA, FINISHED_EARLY_WEEKS_PAGE_SHA)
 
 def catchup_set_for(page_digest):
     route = CLASS_ROOT + 'My_tools.html'
@@ -734,7 +736,7 @@ LEVELS_UPDATES = {
     CLASS_ROOT + 'Class_names.html': '2bb7bb66acd9a26bb75fe16740b8dde780ce0415f48c40dd9603b239b9af26b8',
     CLASS_ROOT + 'my_tools_sw.js': '89d670a8fb1025d7793c7488c8a0d6aa37de532f5c369f69b5da776b07444611',
 }
-LEVELS_PAGE_SHAS = (DRIVE_FOLDERS_PAGE_SHA, FINISHED_EARLY_PAGE_SHA)
+LEVELS_PAGE_SHAS = (DRIVE_FOLDERS_PAGE_SHA, FINISHED_EARLY_PAGE_SHA, FINISHED_EARLY_WEEKS_PAGE_SHA)
 
 def levels_set_for(page_digest):
     # Any other My tools page beside a new half is reported as the mismatch.
