@@ -761,6 +761,8 @@ def build(output, lessons, apps=None, allow_sparse=False):
                     'e8ad4b2d2eedc38a1cdd02988f545794b3e226e2535a1432162642e4e2ad1bd9': 'class-tools-worker-two-tabs.js',
                     # Pinned 1 January 2027: the offline worker of Lessons #1238, reviewed as class-tools-worker-set-periods.js.
                     'c61ffa44e796a9edb78cc3dffb19e06ac40873cab424e7fa906c26cdaa41cf22': 'class-tools-worker-set-periods.js',
+                    # Pinned 1 January 2027: the offline worker of Lessons #1240, reviewed as class-tools-worker-pupil-left.js.
+                    'adbf525eed7fc259730f2ea9641478ad7d2673174d1ebed40da2fda54ee17af4': 'class-tools-worker-pupil-left.js',
                 }.get(hashlib.sha256(p.read_bytes()).hexdigest())
                 if worker is None:
                     raise ValueError('Review changed offline worker before publication')
