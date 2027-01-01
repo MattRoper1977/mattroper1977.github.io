@@ -762,7 +762,8 @@ def codes_set_for(page_digest):
     return {**levels_set_for(None), **CODES_UPDATES, CLASS_ROOT + 'My_tools.html': page_digest}
 
 
-# Pinned 1 January 2027: Class names keeps a pupil added in a second open tab, and the private copy includes them.
+# Pinned 1 January 2027: Lessons #1236. Class names keeps a pupil added in a second open tab, and the private copy
+# includes them.
 # The published Class names page and the matching reviewed worker (class-tools-worker-two-tabs.js) move together,
 # beside the Spring 2 code pages and their My tools page. Either half alone is red. The worker accepts no earlier
 # Class names copy. The previous complete set stays accepted.
