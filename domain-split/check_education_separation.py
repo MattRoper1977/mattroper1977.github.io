@@ -744,7 +744,29 @@ def levels_set_for(page_digest):
     return {**catchup_set_for(page_digest), **LEVELS_UPDATES}
 
 
+# Pinned 1 January 2027: Lessons #1233 lets Requests, the catch-up tracker and quick capture read the two Spring 2
+# lesson codes taught in Spring 1. The three published pages, the matching reviewed worker
+# (class-tools-worker-codes.js) and the My tools page of that change move together, beside the current Class names
+# page. Any one of them alone, or beside another My tools page, is red. The previous complete set stays accepted.
+CODES_PAGE_SHAS = ('52ff179650fcc88ff7ac584baa63289e75c9c5588ca061d41be2925c9cf2f9d1',)
+CODES_UPDATES = {
+    CLASS_ROOT + 'Requests.html': '166a5a40c3131168a18a79f0f25528e5a54ee8a7079b3005ff4ab27b7372d0aa',
+    CLASS_ROOT + 'Catch_up_Tracker.html': '2e3e329f329fa3136b088dcc1a74d8d652a981b529c2e8de66bbb041628ba967',
+    CLASS_ROOT + 'Quick_capture.html': 'a2be632d81da2ab6efb4e120f8bdbefd44b1e7fd82b452e3e601d683af87a51c',
+    CLASS_ROOT + 'my_tools_sw.js': 'dcfb570a1dac73e4043fc5c2c4dce5b3b67603fb4486378e902edbe6919a01e7',
+}
+
+def codes_set_for(page_digest):
+    # Any other My tools page beside a new half is reported as the mismatch.
+    page_digest = page_digest if page_digest in CODES_PAGE_SHAS else CODES_PAGE_SHAS[0]
+    return {**levels_set_for(None), **CODES_UPDATES, CLASS_ROOT + 'My_tools.html': page_digest}
+
+
 def companion_mismatches(found):
+    page_digest = found.get(CLASS_ROOT + 'My_tools.html')
+    if page_digest in CODES_PAGE_SHAS or any(found.get(route) == value for route, value in CODES_UPDATES.items()):
+        wanted = codes_set_for(page_digest)
+        return [k for k, v in wanted.items() if found.get(k) != v]
     if any(found.get(route) == value for route, value in LEVELS_UPDATES.items()):
         wanted = levels_set_for(found.get(CLASS_ROOT + 'My_tools.html'))
         return [k for k, v in wanted.items() if found.get(k) != v]
@@ -766,7 +788,7 @@ def offline_cache_unreviewed(route,data,worker=None,page=None):
     """True when these bytes at this route register a service worker or open a cache outside the reviewed exception."""
     if worker is None and page is None and route in COMPANION_PAIR:
         digest = sha256(data).hexdigest()
-        if digest in (catchup_set_for(digest)[route], companion_pair_for(digest)[route], {**SCIENCE_SET, **science_page_for(digest)}[route], LEVELS_UPDATES.get(route)):
+        if digest in (catchup_set_for(digest)[route], companion_pair_for(digest)[route], {**SCIENCE_SET, **science_page_for(digest)}[route], LEVELS_UPDATES.get(route), CODES_UPDATES.get(route), *(CODES_PAGE_SHAS if route == CLASS_ROOT + 'My_tools.html' else ())):
             return False
     worker=REVIEWED_OFFLINE_WORKER if worker is None else worker; page=REVIEWED_OFFLINE_PAGE if page is None else page
     text=data.decode('utf-8',errors='replace')
@@ -1045,6 +1067,34 @@ def self_test():
         passed = passed and page_sha not in LEVELS_PAGE_SHAS and companion_mismatches({**catchup_set_for(page_sha), **LEVELS_UPDATES}) == [CLASS_ROOT + 'My_tools.html']
     ok = ok and passed
     print(f"  [{'ok' if passed else 'FAIL'}] Class names and its worker move together beside the current My tools page; CONTROL: either half alone, an older My tools page and the old Class names digests in the worker are red")
+    codes_worker = (HERE/'class-tools-worker-codes.js').read_bytes()
+    page_route = CLASS_ROOT + 'My_tools.html'
+    passed = (sha256(codes_worker).hexdigest() == CODES_UPDATES[worker_route]
+              and all(codes_worker.count(value.encode()) == 1 for route, value in CODES_UPDATES.items() if route != worker_route)
+              and all(codes_worker.count(levels_set_for(None)[route].encode()) == 1 for route in CODES_UPDATES if route != worker_route)
+              and codes_worker.count(LEVELS_UPDATES[names_route].encode()) == 2
+              and not offline_cache_unreviewed(worker_route, codes_worker)
+              and offline_cache_unreviewed(worker_route, codes_worker + b' ')
+              and offline_cache_unreviewed(CLASS_ROOT + 'other.js', codes_worker))
+    for page_sha in CODES_PAGE_SHAS:
+        codes = codes_set_for(page_sha)
+        passed = (passed and page_sha not in CATCHUP_PAGE_SHAS and page_sha not in LEVELS_PAGE_SHAS
+                  and len(codes) == len(set(codes.values())) == 13 and not companion_mismatches(codes))
+        for route in codes:
+            missing = codes.copy()
+            del missing[route]
+            passed = (passed and companion_mismatches(missing) == [route]
+                      and companion_mismatches({**codes, route: '0' * 64}) == [route])
+        for before_page in LEVELS_PAGE_SHAS:
+            before = levels_set_for(before_page)
+            passed = (passed and not companion_mismatches(before)
+                      and companion_mismatches({**codes, page_route: before_page}) == [page_route]
+                      and bool(companion_mismatches({**before, page_route: page_sha})))
+            for route in CODES_UPDATES:
+                passed = (passed and companion_mismatches({**codes, route: before[route]}) == [route]
+                          and bool(companion_mismatches({**before, route: codes[route]})))
+    ok = ok and passed
+    print(f"  [{'ok' if passed else 'FAIL'}] the Spring 2 code pages, their worker and their My tools page move together; CONTROL: any one alone, another My tools page and a changed worker are red, and the previous complete set still passes")
     for markup,expected in cases:
         p=Refs(); p.feed(markup)
         named=any('madebymatt-play.uk' in v for (t,a,v) in p.automatic)
