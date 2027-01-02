@@ -796,8 +796,32 @@ def set_periods_set_for(page_digest):
     return {**tabs_set_for(None), **SET_PERIODS_UPDATES, CLASS_ROOT + 'My_tools.html': page_digest}
 
 
+# Pinned 1 January 2027: Lessons #1240 takes a pupil who has left off every class list and keeps their number,
+# marks and notes. Class names, the award tracker, the catch-up tracker, missed last week, quick capture, the
+# matching reviewed worker (class-tools-worker-pupil-left.js) and the My tools page of that change move together.
+# Any one of them alone, or beside another My tools page, is red. The worker accepts no earlier Class names copy,
+# because an earlier one can give a leaver's number to somebody else. The previous complete set stays accepted.
+LEFT_PAGE_SHAS = ('d92b64faa2d5eccff53bd437aace1c3ae63765cbd3ceb959b78b0b59b99114b1',)
+LEFT_UPDATES = {
+    CLASS_ROOT + 'Award_tracker.html': '93801988fd4bae9de58cebabb5bc1fce7b82cb9672b8a5c3b576c18be2b88725',
+    CLASS_ROOT + 'Catch_up_Tracker.html': '70560c324c81e9805409c52dd66069a52d7d0d61801903fa9d1f5ec4bf114680',
+    CLASS_ROOT + 'Class_names.html': 'b06d62c7443d458ac968a90d7725d24b9ee042f8d11f2ccaffa7399f16d90689',
+    CLASS_ROOT + 'Missed_last_week.html': '3cb2a5409e8759415ef5df746637522d9f1384d1b8ed52285c62aea621c912ad',
+    CLASS_ROOT + 'Quick_capture.html': 'f90aa1058d1d9f6e59a3ad7c23f002833e54cf9bd0ac66a44a8f04ff51323bde',
+    CLASS_ROOT + 'my_tools_sw.js': '354c810b8190c303658fc51f0dad7000b2eef1fa35e51e2a300ce69e1533ff1a',
+}
+
+def left_set_for(page_digest):
+    # Any other My tools page beside a new half is reported as the mismatch.
+    page_digest = page_digest if page_digest in LEFT_PAGE_SHAS else LEFT_PAGE_SHAS[0]
+    return {**set_periods_set_for(None), **LEFT_UPDATES, CLASS_ROOT + 'My_tools.html': page_digest}
+
+
 def companion_mismatches(found):
     page_digest = found.get(CLASS_ROOT + 'My_tools.html')
+    if page_digest in LEFT_PAGE_SHAS or any(found.get(route) == value for route, value in LEFT_UPDATES.items()):
+        wanted = left_set_for(page_digest)
+        return [k for k, v in wanted.items() if found.get(k) != v]
     if page_digest in SET_PERIODS_PAGE_SHAS or any(found.get(route) == value for route, value in SET_PERIODS_UPDATES.items()):
         wanted = set_periods_set_for(page_digest)
         return [k for k, v in wanted.items() if found.get(k) != v]
@@ -828,7 +852,7 @@ def offline_cache_unreviewed(route,data,worker=None,page=None):
     """True when these bytes at this route register a service worker or open a cache outside the reviewed exception."""
     if worker is None and page is None and route in COMPANION_PAIR:
         digest = sha256(data).hexdigest()
-        if digest in (catchup_set_for(digest)[route], companion_pair_for(digest)[route], {**SCIENCE_SET, **science_page_for(digest)}[route], LEVELS_UPDATES.get(route), CODES_UPDATES.get(route), TABS_UPDATES.get(route), SET_PERIODS_UPDATES.get(route), *((*CODES_PAGE_SHAS, *SET_PERIODS_PAGE_SHAS) if route == CLASS_ROOT + 'My_tools.html' else ())):
+        if digest in (catchup_set_for(digest)[route], companion_pair_for(digest)[route], {**SCIENCE_SET, **science_page_for(digest)}[route], LEVELS_UPDATES.get(route), CODES_UPDATES.get(route), TABS_UPDATES.get(route), SET_PERIODS_UPDATES.get(route), LEFT_UPDATES.get(route), *((*CODES_PAGE_SHAS, *SET_PERIODS_PAGE_SHAS, *LEFT_PAGE_SHAS) if route == CLASS_ROOT + 'My_tools.html' else ())):
             return False
     worker=REVIEWED_OFFLINE_WORKER if worker is None else worker; page=REVIEWED_OFFLINE_PAGE if page is None else page
     text=data.decode('utf-8',errors='replace')
@@ -1191,6 +1215,36 @@ def self_test():
                           and bool(companion_mismatches({**before, route: periods[route]})))
     ok = ok and passed
     print(f"  [{'ok' if passed else 'FAIL'}] the February set period pages, their worker and their My tools page move together; CONTROL: any one alone, another My tools page and a changed worker are red, and the previous complete set still passes")
+    left_worker = (HERE/'class-tools-worker-pupil-left.js').read_bytes()
+    old_set = set_periods_set_for(None)
+    left_pages = [route for route in LEFT_UPDATES if route != worker_route]
+    passed = (sha256(left_worker).hexdigest() == LEFT_UPDATES[worker_route]
+              and all(left_worker.count(LEFT_UPDATES[route].encode()) == (2 if route == names_route else 1) for route in left_pages)
+              and all(left_worker.count(old_set[route].encode()) == (0 if route == names_route else 1) for route in left_pages)
+              and LEVELS_UPDATES[names_route].encode() not in left_worker
+              and not offline_cache_unreviewed(worker_route, left_worker)
+              and offline_cache_unreviewed(worker_route, left_worker + b' ')
+              and offline_cache_unreviewed(CLASS_ROOT + 'other.js', left_worker))
+    for page_sha in LEFT_PAGE_SHAS:
+        left = left_set_for(page_sha)
+        passed = (passed and page_sha not in (*CATCHUP_PAGE_SHAS, *LEVELS_PAGE_SHAS, *CODES_PAGE_SHAS, *SET_PERIODS_PAGE_SHAS)
+                  and len(left) == len(set(left.values())) == 13 and not companion_mismatches(left))
+        for route in left:
+            missing = left.copy()
+            del missing[route]
+            passed = (passed and companion_mismatches(missing) == [route]
+                      and companion_mismatches({**left, route: '0' * 64}) == [route])
+        for before_page in SET_PERIODS_PAGE_SHAS:
+            before = set_periods_set_for(before_page)
+            passed = (passed and not companion_mismatches(before)
+                      and sorted(route for route in left if left[route] != before[route]) == sorted((*LEFT_UPDATES, page_route))
+                      and companion_mismatches({**left, page_route: before_page}) == [page_route]
+                      and bool(companion_mismatches({**before, page_route: page_sha})))
+            for route in LEFT_UPDATES:
+                passed = (passed and companion_mismatches({**left, route: before[route]}) == [route]
+                          and bool(companion_mismatches({**before, route: left[route]})))
+    ok = ok and passed
+    print(f"  [{'ok' if passed else 'FAIL'}] the pages for a pupil who has left, their worker and their My tools page move together; CONTROL: any one alone, another My tools page, an earlier Class names digest in the worker and a changed worker are red, and the previous complete set still passes")
     for markup,expected in cases:
         p=Refs(); p.feed(markup)
         named=any('madebymatt-play.uk' in v for (t,a,v) in p.automatic)
